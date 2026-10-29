@@ -1,0 +1,48 @@
+export function formatMoney(value: number): string {
+  if (value >= 1_000_000) return `€${(value / 1_000_000).toFixed(1)}m`;
+  if (value >= 1_000) return `€${Math.round(value / 1_000)}k`;
+  return `€${value}`;
+}
+
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+    .format(new Date(y, m - 1, d));
+}
+
+export function formatRating(value: number): string {
+  return value.toFixed(1);
+}
+
+export function getAge(birthDate: string, onDate: string): number {
+  const [by, bm, bd] = birthDate.slice(0, 10).split('-').map(Number);
+  const [oy, om, od] = onDate.slice(0, 10).split('-').map(Number);
+  let age = oy - by;
+  if (om < bm || (om === bm && od < bd)) age -= 1;
+  return age;
+}
+
+export function getInitials(name: string): string {
+  const words = name.split(/[\s-]+/).filter(Boolean);
+  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
+  return words.slice(0, 3).map((w) => w[0]).join('').toUpperCase();
+}
+
+export function makeId(prefix: string, ...parts: string[]): string {
+  const slug = parts
+    .map((part) =>
+      part
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, ''),
+    )
+    .filter(Boolean)
+    .join('-');
+  return `${prefix}:${slug}`;
+}
+
+export function cn(...values: Array<string | false | null | undefined>): string {
+  return values.filter(Boolean).join(' ');
+}

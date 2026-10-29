@@ -1,0 +1,348 @@
+export type CountryId = string;
+export type CompetitionId = string;
+export type ClubId = string;
+export type PlayerId = string;
+export type StaffId = string;
+export type RefereeId = string;
+export type SeasonId = string;
+export type FixtureId = string;
+export type MatchId = string;
+export type TransferId = string;
+
+export type Confederation = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'CAF' | 'AFC' | 'OFC';
+export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'DM' | 'CM' | 'AM' | 'LW' | 'RW' | 'ST';
+export type Formation = '4-3-3' | '4-2-3-1' | '4-4-2' | '3-5-2' | '5-3-2' | '4-1-4-1';
+export type Foot = 'left' | 'right' | 'both';
+export type CompetitionType = 'league' | 'continental';
+export type CompetitionTier = 1 | 2;
+export type CompetitionFormat = 'double_round_robin' | 'continental_league_phase';
+export type SeasonPhase = 'regular' | 'offseason';
+export type FixtureStatus = 'scheduled' | 'completed';
+export type FixtureStage = 'league_phase' | 'playoff' | 'round_of_16' | 'quarter_final' | 'semi_final' | 'final';
+export type ContinentalStage = FixtureStage | 'complete';
+export type TransferType = 'player' | 'staff';
+export type TransferWindow = 'midseason' | 'offseason';
+export type FormResult = 'W' | 'D' | 'L';
+export type MatchEventType =
+  | 'goal' | 'own_goal' | 'penalty_goal' | 'penalty_miss'
+  | 'yellow_card' | 'second_yellow' | 'red_card'
+  | 'injury' | 'substitution' | 'note'
+  | 'half_time' | 'full_time' | 'extra_time_start' | 'extra_time_end'
+  | 'penalty_shootout_goal' | 'penalty_shootout_miss' | 'penalty_shootout_end';
+
+export interface Country {
+  id: CountryId;
+  name: string;
+  code: string;
+  flagCode: string;
+  confederation: Confederation;
+  strength: 1 | 2 | 3 | 4 | 5;
+}
+
+export interface NamePool {
+  countryId: CountryId;
+  firstNames: string[];
+  lastNames: string[];
+  longNamePatterns?: string[];
+}
+
+export interface Competition {
+  id: CompetitionId;
+  name: string;
+  shortName: string;
+  type: CompetitionType;
+  countryId: CountryId | null;
+  tier: CompetitionTier | null;
+  logo: string | null;
+  teamCount: number;
+  format: CompetitionFormat;
+}
+
+export interface Club {
+  id: ClubId;
+  name: string;
+  shortName: string;
+  countryId: CountryId;
+  city: string;
+  stadium: string;
+  capacity: number;
+  founded: number;
+  colors: { primary: string; secondary: string };
+  logo: string | null;
+  reputation: number;
+  transferBudget: number;
+  wageBudget: number;
+  competitionId: CompetitionId;
+  tier: CompetitionTier;
+  promotionHistory: PromotionRecord[];
+}
+
+export interface PromotionRecord {
+  seasonId: SeasonId;
+  fromCompetitionId: CompetitionId;
+  toCompetitionId: CompetitionId;
+  type: 'promoted' | 'relegated';
+}
+
+export interface PlayerAttributes {
+  pace: number;
+  shooting: number;
+  passing: number;
+  dribbling: number;
+  defending: number;
+  physical: number;
+  goalkeeping: number;
+  potential: number;
+}
+
+export interface Injury {
+  type: string;
+  weeksOut: number;
+  occurredWeek: number;
+}
+
+export interface PlayerSeasonStats {
+  appearances: number;
+  goals: number;
+  assists: number;
+  yellowCards: number;
+  redCards: number;
+  minutes: number;
+  ratingSum: number;
+}
+
+export interface PlayerClubHistory {
+  seasonId: SeasonId;
+  clubId: ClubId;
+  appearances: number;
+  goals: number;
+  assists: number;
+}
+
+export interface PlayerTransferHistory {
+  transferId: TransferId;
+  seasonId: SeasonId;
+  fromClubId: ClubId | null;
+  toClubId: ClubId | null;
+  fee: number;
+}
+
+export interface Player {
+  id: PlayerId;
+  clubId: ClubId | null;
+  retired: boolean;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  fullName: string;
+  birthDate: string;
+  nationalityId: CountryId;
+  secondNationalityId?: CountryId;
+  birthCountryId: CountryId;
+  naturalized: boolean;
+  position: Position;
+  secondaryPositions: Position[];
+  foot: Foot;
+  heightCm: number;
+  weightKg: number;
+  attributes: PlayerAttributes;
+  value: number;
+  salary: number;
+  contractUntilSeason: number;
+  form: number;
+  morale: number;
+  fitness: number;
+  injuryProneness: number;
+  discipline: number;
+  injury: Injury | null;
+  injuryHistory: Injury[];
+  suspensionMatches: number;
+  seasonStats: PlayerSeasonStats;
+  clubHistory: PlayerClubHistory[];
+  transferHistory: PlayerTransferHistory[];
+}
+
+export interface StaffAttributes {
+  tactics: number;
+  motivation: number;
+  youth: number;
+  negotiation: number;
+}
+
+export interface StaffClubHistory {
+  seasonId: SeasonId;
+  clubId: ClubId;
+  role: 'head_coach' | 'assistant';
+}
+
+export interface Staff {
+  id: StaffId;
+  clubId: ClubId | null;
+  retired: boolean;
+  role: 'head_coach' | 'assistant';
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  fullName: string;
+  birthDate: string;
+  nationalityId: CountryId;
+  attributes: StaffAttributes;
+  preferredFormation: Formation;
+  style: 'attacking' | 'balanced' | 'defensive';
+  salary: number;
+  contractUntilSeason: number;
+  clubHistory: StaffClubHistory[];
+}
+
+export interface Referee {
+  id: RefereeId;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  fullName: string;
+  birthDate: string;
+  nationalityId: CountryId;
+  strictness: number;
+  consistency: number;
+  matches: number;
+  yellowCards: number;
+  redCards: number;
+  penalties: number;
+}
+
+export interface Standing {
+  competitionId: CompetitionId;
+  clubId: ClubId;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  points: number;
+  form: FormResult[];
+}
+
+export interface Fixture {
+  id: FixtureId;
+  seasonId: SeasonId;
+  competitionId: CompetitionId;
+  week: number;
+  round: number;
+  date: string;
+  homeClubId: ClubId;
+  awayClubId: ClubId;
+  status: FixtureStatus;
+  homeScore: number | null;
+  awayScore: number | null;
+  matchId: MatchId | null;
+  stage: FixtureStage | null;
+  leg: 1 | 2 | null;
+}
+
+export interface Lineup {
+  formation: Formation;
+  starters: PlayerId[];
+  bench: PlayerId[];
+  captainId: PlayerId;
+}
+
+export interface MatchStats {
+  possession: number;
+  shots: number;
+  shotsOnTarget: number;
+  corners: number;
+  fouls: number;
+  offsides: number;
+  yellowCards: number;
+  redCards: number;
+  xg: number;
+}
+
+export interface MatchEvent {
+  id: string;
+  minute: number;
+  type: MatchEventType;
+  clubId?: ClubId;
+  playerId?: PlayerId;
+  relatedPlayerId?: PlayerId;
+  detail?: string;
+  scoreAfter?: { home: number; away: number };
+  shootoutKick?: number;
+}
+
+export interface Match {
+  id: MatchId;
+  fixtureId: FixtureId;
+  competitionId: CompetitionId;
+  week: number;
+  date: string;
+  homeClubId: ClubId;
+  awayClubId: ClubId;
+  homeScore: number;
+  awayScore: number;
+  homePenaltyScore: number | null;
+  awayPenaltyScore: number | null;
+  duration: 90 | 120;
+  status: 'completed';
+  homeLineup: Lineup;
+  awayLineup: Lineup;
+  homeCoachId: StaffId;
+  awayCoachId: StaffId;
+  refereeId: RefereeId;
+  events: MatchEvent[];
+  stats: { home: MatchStats; away: MatchStats };
+  playerRatings: Record<PlayerId, number>;
+}
+
+export interface Transfer {
+  id: TransferId;
+  seasonId: SeasonId;
+  type: TransferType;
+  window: TransferWindow;
+  week: number;
+  playerId?: PlayerId;
+  staffId?: StaffId;
+  fromClubId: ClubId | null;
+  toClubId: ClubId | null;
+  fee: number;
+  salary: number;
+}
+
+export interface Season {
+  id: SeasonId;
+  year: number;
+  currentWeek: number;
+  phase: SeasonPhase;
+  offseasonWeek: number;
+  competitionClubs: Record<CompetitionId, ClubId[]>;
+  continentalStages: Record<CompetitionId, ContinentalStage>;
+  fixtures: Fixture[];
+  standings: Record<CompetitionId, Standing[]>;
+  matches: Record<MatchId, Match>;
+  transfers: Transfer[];
+  freeAgentPlayerIds: PlayerId[];
+  freeAgentStaffIds: StaffId[];
+}
+
+export interface GameState {
+  schemaVersion: 1;
+  seed: string;
+  createdAt: string;
+  updatedAt: string;
+  countries: Record<CountryId, Country>;
+  competitions: Record<CompetitionId, Competition>;
+  clubs: Record<ClubId, Club>;
+  players: Record<PlayerId, Player>;
+  staff: Record<StaffId, Staff>;
+  referees: Record<RefereeId, Referee>;
+  seasons: Season[];
+  currentSeasonId: SeasonId;
+}
+
+export interface TeamStrength {
+  attack: number;
+  midfield: number;
+  defense: number;
+  overall: number;
+}
