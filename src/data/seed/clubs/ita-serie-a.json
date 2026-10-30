@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:ita-ac-milan",
+    "name": "AC Milan",
+    "shortName": "Milan",
+    "countryId": "country:ita",
+    "city": "Milan",
+    "stadium": "San Siro",
+    "capacity": 75710,
+    "founded": 1899,
+    "colors": {
+      "primary": "#FB090B",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-ac-milan.svg",
+    "reputation": 92,
+    "transferBudget": 176400000,
+    "wageBudget": 423400000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-atalanta",
+    "name": "Atalanta BC",
+    "shortName": "Atalanta",
+    "countryId": "country:ita",
+    "city": "Bergamo",
+    "stadium": "Stadio di Bergamo",
+    "capacity": 23439,
+    "founded": 1907,
+    "colors": {
+      "primary": "#1E71B8",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-atalanta.svg",
+    "reputation": 87,
+    "transferBudget": 136900000,
+    "wageBudget": 328600000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-bologna",
+    "name": "Bologna FC 1909",
+    "shortName": "Bologna",
+    "countryId": "country:ita",
+    "city": "Bologna",
+    "stadium": "Stadio Renato Dall'Ara",
+    "capacity": 38279,
+    "founded": 1909,
+    "colors": {
+      "primary": "#1A2F48",
+      "secondary": "#A21C26"
+    },
+    "logo": "/assets/clubs/ita-bologna.svg",
+    "reputation": 82,
+    "transferBudget": 102400000,
+    "wageBudget": 245800000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-cagliari",
+    "name": "Cagliari Calcio",
+    "shortName": "Cagliari",
+    "countryId": "country:ita",
+    "city": "Cagliari",
+    "stadium": "Unipol Domus",
+    "capacity": 16416,
+    "founded": 1920,
+    "colors": {
+      "primary": "#B01E2D",
+      "secondary": "#011CA9"
+    },
+    "logo": "/assets/clubs/ita-cagliari.svg",
+    "reputation": 71,
+    "transferBudget": 44100000,
+    "wageBudget": 105800000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-como",
+    "name": "Como 1907",
+    "shortName": "Como",
+    "countryId": "country:ita",
+    "city": "Como",
+    "stadium": "Stadio Giuseppe Sinigaglia",
+    "capacity": 13602,
+    "founded": 1907,
+    "colors": {
+      "primary": "#2B4F9C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-como.svg",
+    "reputation": 76,
+    "transferBudget": 67600000,
+    "wageBudget": 162200000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-cremonese",
+    "name": "US Cremonese",
+    "shortName": "Cremonese",
+    "countryId": "country:ita",
+    "city": "Cremona",
+    "stadium": "Stadio Giovanni Zini",
+    "capacity": 20641,
+    "founded": 1912,
+    "colors": {
+      "primary": "#D2232A",
+      "secondary": "#455FAE"
+    },
+    "logo": "/assets/clubs/ita-cremonese.svg",
+    "reputation": 61,
+    "transferBudget": 12100000,
+    "wageBudget": 29000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-fiorentina",
+    "name": "ACF Fiorentina",
+    "shortName": "Fiorentina",
+    "countryId": "country:ita",
+    "city": "Florence",
+    "stadium": "Stadio Artemio Franchi",
+    "capacity": 43118,
+    "founded": 1926,
+    "colors": {
+      "primary": "#512D9D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-fiorentina.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-genoa",
+    "name": "Genoa CFC",
+    "shortName": "Genoa",
+    "countryId": "country:ita",
+    "city": "Genoa",
+    "stadium": "Stadio Luigi Ferraris",
+    "capacity": 33205,
+    "founded": 1893,
+    "colors": {
+      "primary": "#B01B2E",
+      "secondary": "#01175E"
+    },
+    "logo": "/assets/clubs/ita-genoa.svg",
+    "reputation": 77,
+    "transferBudget": 72900000,
+    "wageBudget": 175000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-hellas-verona",
+    "name": "Hellas Verona FC",
+    "shortName": "Verona",
+    "countryId": "country:ita",
+    "city": "Verona",
+    "stadium": "Stadio Marcantonio Bentegodi",
+    "capacity": 31713,
+    "founded": 1903,
+    "colors": {
+      "primary": "#0A2064",
+      "secondary": "#F7D817"
+    },
+    "logo": "/assets/clubs/ita-hellas-verona.svg",
+    "reputation": 64,
+    "transferBudget": 19600000,
+    "wageBudget": 47000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-inter",
+    "name": "Internazionale",
+    "shortName": "Inter",
+    "countryId": "country:ita",
+    "city": "Milan",
+    "stadium": "San Siro",
+    "capacity": 75710,
+    "founded": 1908,
+    "colors": {
+      "primary": "#0068A8",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-inter.svg",
+    "reputation": 94,
+    "transferBudget": 193600000,
+    "wageBudget": 464600000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-juventus",
+    "name": "Juventus FC",
+    "shortName": "Juventus",
+    "countryId": "country:ita",
+    "city": "Turin",
+    "stadium": "Allianz Stadium",
+    "capacity": 41507,
+    "founded": 1897,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-juventus.png",
+    "reputation": 93,
+    "transferBudget": 184900000,
+    "wageBudget": 443800000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-lazio",
+    "name": "SS Lazio",
+    "shortName": "Lazio",
+    "countryId": "country:ita",
+    "city": "Rome",
+    "stadium": "Stadio Olimpico",
+    "capacity": 70634,
+    "founded": 1900,
+    "colors": {
+      "primary": "#87D8F7",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-lazio.svg",
+    "reputation": 82,
+    "transferBudget": 102400000,
+    "wageBudget": 245800000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-lecce",
+    "name": "US Lecce",
+    "shortName": "Lecce",
+    "countryId": "country:ita",
+    "city": "Lecce",
+    "stadium": "Stadio Via del Mare",
+    "capacity": 30354,
+    "founded": 1908,
+    "colors": {
+      "primary": "#F5C518",
+      "secondary": "#D90A14"
+    },
+    "logo": "/assets/clubs/ita-lecce.svg",
+    "reputation": 63,
+    "transferBudget": 16900000,
+    "wageBudget": 40600000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-napoli",
+    "name": "Napoli",
+    "shortName": "Napoli",
+    "countryId": "country:ita",
+    "city": "Naples",
+    "stadium": "Stadio Diego Armando Maradona",
+    "capacity": 54732,
+    "founded": 1926,
+    "colors": {
+      "primary": "#74DDDF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-napoli.svg",
+    "reputation": 92,
+    "transferBudget": 176400000,
+    "wageBudget": 423400000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-parma",
+    "name": "Parma Calcio 1913",
+    "shortName": "Parma",
+    "countryId": "country:ita",
+    "city": "Parma",
+    "stadium": "Stadio Ennio Tardini",
+    "capacity": 22352,
+    "founded": 1913,
+    "colors": {
+      "primary": "#FFE500",
+      "secondary": "#0E2E5C"
+    },
+    "logo": "/assets/clubs/ita-parma.svg",
+    "reputation": 68,
+    "transferBudget": 32400000,
+    "wageBudget": 77800000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-pisa",
+    "name": "Pisa Sporting Club",
+    "shortName": "Pisa",
+    "countryId": "country:ita",
+    "city": "Pisa",
+    "stadium": "Arena Garibaldi",
+    "capacity": 12508,
+    "founded": 1909,
+    "colors": {
+      "primary": "#062C74",
+      "secondary": "#3A3A3A"
+    },
+    "logo": "/assets/clubs/ita-pisa.svg",
+    "reputation": 58,
+    "transferBudget": 6400000,
+    "wageBudget": 15400000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-roma",
+    "name": "AS Roma",
+    "shortName": "Roma",
+    "countryId": "country:ita",
+    "city": "Rome",
+    "stadium": "Stadio Olimpico",
+    "capacity": 70634,
+    "founded": 1927,
+    "colors": {
+      "primary": "#8E1F2F",
+      "secondary": "#F0BC42"
+    },
+    "logo": "/assets/clubs/ita-roma.svg",
+    "reputation": 90,
+    "transferBudget": 160000000,
+    "wageBudget": 384000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-sassuolo",
+    "name": "US Sassuolo Calcio",
+    "shortName": "Sassuolo",
+    "countryId": "country:ita",
+    "city": "Sassuolo",
+    "stadium": "Mapei Stadium",
+    "capacity": 21515,
+    "founded": 1922,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#00A752"
+    },
+    "logo": "/assets/clubs/ita-sassuolo.svg",
+    "reputation": 65,
+    "transferBudget": 22500000,
+    "wageBudget": 54000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-torino",
+    "name": "Torino FC",
+    "shortName": "Torino",
+    "countryId": "country:ita",
+    "city": "Turin",
+    "stadium": "Stadio Olimpico Grande Torino",
+    "capacity": 28177,
+    "founded": 1906,
+    "colors": {
+      "primary": "#6F2028",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-torino.svg",
+    "reputation": 77,
+    "transferBudget": 72900000,
+    "wageBudget": 175000000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-udinese",
+    "name": "Udinese Calcio",
+    "shortName": "Udinese",
+    "countryId": "country:ita",
+    "city": "Udine",
+    "stadium": "Bluenergy Stadium",
+    "capacity": 25132,
+    "founded": 1896,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-udinese.svg",
+    "reputation": 78,
+    "transferBudget": 78400000,
+    "wageBudget": 188200000,
+    "competitionId": "competition:ita-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

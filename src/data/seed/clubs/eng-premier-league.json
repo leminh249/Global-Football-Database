@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:eng-arsenal",
+    "name": "Arsenal",
+    "shortName": "Arsenal",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Emirates Stadium",
+    "capacity": 60704,
+    "founded": 1886,
+    "colors": {
+      "primary": "#EF0107",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-arsenal.svg",
+    "reputation": 95,
+    "transferBudget": 202500000,
+    "wageBudget": 486000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-aston-villa",
+    "name": "Aston Villa",
+    "shortName": "Aston Villa",
+    "countryId": "country:eng",
+    "city": "Birmingham",
+    "stadium": "Villa Park",
+    "capacity": 43205,
+    "founded": 1874,
+    "colors": {
+      "primary": "#670E36",
+      "secondary": "#95BFE5"
+    },
+    "logo": "/assets/clubs/eng-aston-villa.svg",
+    "reputation": 88,
+    "transferBudget": 144400000,
+    "wageBudget": 346600000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-bournemouth",
+    "name": "AFC Bournemouth",
+    "shortName": "Bournemouth",
+    "countryId": "country:eng",
+    "city": "Bournemouth",
+    "stadium": "Dean Court",
+    "capacity": 11307,
+    "founded": 1899,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/eng-bournemouth.svg",
+    "reputation": 77,
+    "transferBudget": 72900000,
+    "wageBudget": 175000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-brentford",
+    "name": "Brentford",
+    "shortName": "Brentford",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Gtech Community Stadium",
+    "capacity": 17250,
+    "founded": 1889,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-brentford.svg",
+    "reputation": 79,
+    "transferBudget": 84100000,
+    "wageBudget": 201800000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-brighton",
+    "name": "Brighton & Hove Albion",
+    "shortName": "Brighton",
+    "countryId": "country:eng",
+    "city": "Falmer",
+    "stadium": "American Express Stadium",
+    "capacity": 31876,
+    "founded": 1901,
+    "colors": {
+      "primary": "#0057B8",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-brighton.svg",
+    "reputation": 81,
+    "transferBudget": 96100000,
+    "wageBudget": 230600000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-burnley",
+    "name": "Burnley",
+    "shortName": "Burnley",
+    "countryId": "country:eng",
+    "city": "Burnley",
+    "stadium": "Turf Moor",
+    "capacity": 21990,
+    "founded": 1884,
+    "colors": {
+      "primary": "#6C1D45",
+      "secondary": "#99D6EA"
+    },
+    "logo": "/assets/clubs/eng-burnley.svg",
+    "reputation": 72,
+    "transferBudget": 48400000,
+    "wageBudget": 116200000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-chelsea",
+    "name": "Chelsea",
+    "shortName": "Chelsea",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Stamford Bridge",
+    "capacity": 40044,
+    "founded": 1905,
+    "colors": {
+      "primary": "#034694",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-chelsea.svg",
+    "reputation": 92,
+    "transferBudget": 176400000,
+    "wageBudget": 423400000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-crystal-palace",
+    "name": "Crystal Palace",
+    "shortName": "Crystal Palace",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Selhurst Park",
+    "capacity": 25194,
+    "founded": 1905,
+    "colors": {
+      "primary": "#1B458F",
+      "secondary": "#C4122E"
+    },
+    "logo": "/assets/clubs/eng-crystal-palace.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-everton",
+    "name": "Everton",
+    "shortName": "Everton",
+    "countryId": "country:eng",
+    "city": "Liverpool",
+    "stadium": "Hill Dickinson Stadium",
+    "capacity": 52769,
+    "founded": 1878,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-everton.svg",
+    "reputation": 83,
+    "transferBudget": 108900000,
+    "wageBudget": 261400000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-fulham",
+    "name": "Fulham",
+    "shortName": "Fulham",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Craven Cottage",
+    "capacity": 28800,
+    "founded": 1879,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/eng-fulham.svg",
+    "reputation": 78,
+    "transferBudget": 78400000,
+    "wageBudget": 188200000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-leeds-united",
+    "name": "Leeds United",
+    "shortName": "Leeds United",
+    "countryId": "country:eng",
+    "city": "Leeds",
+    "stadium": "Elland Road",
+    "capacity": 37645,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#FFCD00"
+    },
+    "logo": "/assets/clubs/eng-leeds-united.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-liverpool",
+    "name": "Liverpool",
+    "shortName": "Liverpool",
+    "countryId": "country:eng",
+    "city": "Liverpool",
+    "stadium": "Anfield",
+    "capacity": 61276,
+    "founded": 1892,
+    "colors": {
+      "primary": "#C8102E",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-liverpool.svg",
+    "reputation": 96,
+    "transferBudget": 211600000,
+    "wageBudget": 507800000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-manchester-city",
+    "name": "Manchester City",
+    "shortName": "Man City",
+    "countryId": "country:eng",
+    "city": "Manchester",
+    "stadium": "Etihad Stadium",
+    "capacity": 52900,
+    "founded": 1880,
+    "colors": {
+      "primary": "#6CABDD",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-manchester-city.svg",
+    "reputation": 96,
+    "transferBudget": 211600000,
+    "wageBudget": 507800000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-manchester-united",
+    "name": "Manchester United",
+    "shortName": "Man United",
+    "countryId": "country:eng",
+    "city": "Manchester",
+    "stadium": "Old Trafford",
+    "capacity": 74244,
+    "founded": 1878,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FBE122"
+    },
+    "logo": "/assets/clubs/eng-manchester-united.svg",
+    "reputation": 94,
+    "transferBudget": 193600000,
+    "wageBudget": 464600000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-newcastle-united",
+    "name": "Newcastle United",
+    "shortName": "Newcastle",
+    "countryId": "country:eng",
+    "city": "Newcastle upon Tyne",
+    "stadium": "St James' Park",
+    "capacity": 52264,
+    "founded": 1892,
+    "colors": {
+      "primary": "#241F20",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-newcastle-united.svg",
+    "reputation": 89,
+    "transferBudget": 152100000,
+    "wageBudget": 365000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-nottingham-forest",
+    "name": "Nottingham Forest",
+    "shortName": "Nottm Forest",
+    "countryId": "country:eng",
+    "city": "West Bridgford",
+    "stadium": "City Ground",
+    "capacity": 31042,
+    "founded": 1865,
+    "colors": {
+      "primary": "#DD0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-nottingham-forest.svg",
+    "reputation": 81,
+    "transferBudget": 96100000,
+    "wageBudget": 230600000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-sunderland",
+    "name": "Sunderland",
+    "shortName": "Sunderland",
+    "countryId": "country:eng",
+    "city": "Sunderland",
+    "stadium": "Stadium of Light",
+    "capacity": 48707,
+    "founded": 1879,
+    "colors": {
+      "primary": "#EB172B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-sunderland.svg",
+    "reputation": 75,
+    "transferBudget": 62500000,
+    "wageBudget": 150000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-tottenham-hotspur",
+    "name": "Tottenham Hotspur",
+    "shortName": "Spurs",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "Tottenham Hotspur Stadium",
+    "capacity": 62850,
+    "founded": 1882,
+    "colors": {
+      "primary": "#132257",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eng-tottenham-hotspur.svg",
+    "reputation": 90,
+    "transferBudget": 160000000,
+    "wageBudget": 384000000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-west-ham-united",
+    "name": "West Ham United",
+    "shortName": "West Ham",
+    "countryId": "country:eng",
+    "city": "London",
+    "stadium": "London Stadium",
+    "capacity": 62500,
+    "founded": 1895,
+    "colors": {
+      "primary": "#7A263A",
+      "secondary": "#1BB1E7"
+    },
+    "logo": "/assets/clubs/eng-west-ham-united.svg",
+    "reputation": 83,
+    "transferBudget": 108900000,
+    "wageBudget": 261400000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eng-wolverhampton-wanderers",
+    "name": "Wolverhampton Wanderers",
+    "shortName": "Wolves",
+    "countryId": "country:eng",
+    "city": "Wolverhampton",
+    "stadium": "Molineux Stadium",
+    "capacity": 31750,
+    "founded": 1877,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#231F20"
+    },
+    "logo": "/assets/clubs/eng-wolverhampton-wanderers.svg",
+    "reputation": 76,
+    "transferBudget": 67600000,
+    "wageBudget": 162200000,
+    "competitionId": "competition:eng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

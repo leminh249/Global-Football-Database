@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:ger-augsburg",
+    "name": "FC Augsburg",
+    "shortName": "Augsburg",
+    "countryId": "country:ger",
+    "city": "Augsburg",
+    "stadium": "WWK Arena",
+    "capacity": 30660,
+    "founded": 1907,
+    "colors": {
+      "primary": "#BA3733",
+      "secondary": "#46714D"
+    },
+    "logo": "/assets/clubs/ger-augsburg.svg",
+    "reputation": 72,
+    "transferBudget": 48400000,
+    "wageBudget": 116200000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-bayern-munich",
+    "name": "Bayern Munich",
+    "shortName": "Bayern",
+    "countryId": "country:ger",
+    "city": "Munich",
+    "stadium": "Allianz Arena",
+    "capacity": 75024,
+    "founded": 1900,
+    "colors": {
+      "primary": "#DC052D",
+      "secondary": "#0066B2"
+    },
+    "logo": "/assets/clubs/ger-bayern-munich.svg",
+    "reputation": 98,
+    "transferBudget": 230000000,
+    "wageBudget": 552000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-borussia-dortmund",
+    "name": "Borussia Dortmund",
+    "shortName": "Dortmund",
+    "countryId": "country:ger",
+    "city": "Dortmund",
+    "stadium": "Signal Iduna Park",
+    "capacity": 81365,
+    "founded": 1909,
+    "colors": {
+      "primary": "#FDE100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-borussia-dortmund.svg",
+    "reputation": 93,
+    "transferBudget": 184900000,
+    "wageBudget": 443800000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-borussia-moenchengladbach",
+    "name": "Borussia Mönchengladbach",
+    "shortName": "Gladbach",
+    "countryId": "country:ger",
+    "city": "Mönchengladbach",
+    "stadium": "Borussia-Park",
+    "capacity": 54057,
+    "founded": 1900,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#3A8D4C"
+    },
+    "logo": "/assets/clubs/ger-borussia-moenchengladbach.svg",
+    "reputation": 78,
+    "transferBudget": 78400000,
+    "wageBudget": 188200000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-eintracht-frankfurt",
+    "name": "Eintracht Frankfurt",
+    "shortName": "Frankfurt",
+    "countryId": "country:ger",
+    "city": "Frankfurt",
+    "stadium": "Deutsche Bank Park",
+    "capacity": 59500,
+    "founded": 1899,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E1000F"
+    },
+    "logo": "/assets/clubs/ger-eintracht-frankfurt.svg",
+    "reputation": 85,
+    "transferBudget": 122500000,
+    "wageBudget": 294000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-freiburg",
+    "name": "SC Freiburg",
+    "shortName": "Freiburg",
+    "countryId": "country:ger",
+    "city": "Freiburg im Breisgau",
+    "stadium": "Europa-Park Stadion",
+    "capacity": 34700,
+    "founded": 1904,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E2001A"
+    },
+    "logo": "/assets/clubs/ger-freiburg.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-hamburger-sv",
+    "name": "Hamburger SV",
+    "shortName": "Hamburg",
+    "countryId": "country:ger",
+    "city": "Hamburg",
+    "stadium": "Volksparkstadion",
+    "capacity": 57000,
+    "founded": 1887,
+    "colors": {
+      "primary": "#005CA9",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-hamburger-sv.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-heidenheim",
+    "name": "1. FC Heidenheim",
+    "shortName": "Heidenheim",
+    "countryId": "country:ger",
+    "city": "Heidenheim an der Brenz",
+    "stadium": "Voith-Arena",
+    "capacity": 15000,
+    "founded": 1846,
+    "colors": {
+      "primary": "#E3080F",
+      "secondary": "#004A9F"
+    },
+    "logo": "/assets/clubs/ger-heidenheim.svg",
+    "reputation": 62,
+    "transferBudget": 14400000,
+    "wageBudget": 34600000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-hoffenheim",
+    "name": "TSG Hoffenheim",
+    "shortName": "Hoffenheim",
+    "countryId": "country:ger",
+    "city": "Sinsheim",
+    "stadium": "PreZero Arena",
+    "capacity": 30150,
+    "founded": 1899,
+    "colors": {
+      "primary": "#1C63B7",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-hoffenheim.svg",
+    "reputation": 77,
+    "transferBudget": 72900000,
+    "wageBudget": 175000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-koln",
+    "name": "1. FC Köln",
+    "shortName": "Köln",
+    "countryId": "country:ger",
+    "city": "Cologne",
+    "stadium": "RheinEnergieStadion",
+    "capacity": 49698,
+    "founded": 1948,
+    "colors": {
+      "primary": "#ED1C24",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-koln.svg",
+    "reputation": 74,
+    "transferBudget": 57600000,
+    "wageBudget": 138200000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-leipzig",
+    "name": "RB Leipzig",
+    "shortName": "Leipzig",
+    "countryId": "country:ger",
+    "city": "Leipzig",
+    "stadium": "Red Bull Arena",
+    "capacity": 47800,
+    "founded": 2009,
+    "colors": {
+      "primary": "#DD013F",
+      "secondary": "#001F47"
+    },
+    "logo": "/assets/clubs/ger-leipzig.svg",
+    "reputation": 88,
+    "transferBudget": 144400000,
+    "wageBudget": 346600000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-bayer-leverkusen",
+    "name": "Bayer 04 Leverkusen",
+    "shortName": "Leverkusen",
+    "countryId": "country:ger",
+    "city": "Leverkusen",
+    "stadium": "BayArena",
+    "capacity": 30210,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E32221",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-bayer-leverkusen.svg",
+    "reputation": 88,
+    "transferBudget": 144400000,
+    "wageBudget": 346600000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-mainz-05",
+    "name": "1. FSV Mainz 05",
+    "shortName": "Mainz",
+    "countryId": "country:ger",
+    "city": "Mainz",
+    "stadium": "MEWA Arena",
+    "capacity": 33305,
+    "founded": 1905,
+    "colors": {
+      "primary": "#C10020",
+      "secondary": "#666666"
+    },
+    "logo": "/assets/clubs/ger-mainz-05.svg",
+    "reputation": 74,
+    "transferBudget": 57600000,
+    "wageBudget": 138200000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-st-pauli",
+    "name": "FC St. Pauli",
+    "shortName": "St. Pauli",
+    "countryId": "country:ger",
+    "city": "Hamburg",
+    "stadium": "Millerntor-Stadion",
+    "capacity": 29546,
+    "founded": 1910,
+    "colors": {
+      "primary": "#61330F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-st-pauli.svg",
+    "reputation": 71,
+    "transferBudget": 44100000,
+    "wageBudget": 105800000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-union-berlin",
+    "name": "Union Berlin",
+    "shortName": "Union Berlin",
+    "countryId": "country:ger",
+    "city": "Berlin",
+    "stadium": "Stadion An der Alten Försterei",
+    "capacity": 22012,
+    "founded": 1966,
+    "colors": {
+      "primary": "#EB1923",
+      "secondary": "#FFE500"
+    },
+    "logo": "/assets/clubs/ger-union-berlin.svg",
+    "reputation": 73,
+    "transferBudget": 52900000,
+    "wageBudget": 127000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-vfb-stuttgart",
+    "name": "VfB Stuttgart",
+    "shortName": "Stuttgart",
+    "countryId": "country:ger",
+    "city": "Stuttgart",
+    "stadium": "MHPArena",
+    "capacity": 60058,
+    "founded": 1893,
+    "colors": {
+      "primary": "#E32219",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-vfb-stuttgart.svg",
+    "reputation": 87,
+    "transferBudget": 136900000,
+    "wageBudget": 328600000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-werder-bremen",
+    "name": "Werder Bremen",
+    "shortName": "Bremen",
+    "countryId": "country:ger",
+    "city": "Bremen",
+    "stadium": "Weserstadion",
+    "capacity": 42100,
+    "founded": 1899,
+    "colors": {
+      "primary": "#1D9053",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-werder-bremen.svg",
+    "reputation": 78,
+    "transferBudget": 78400000,
+    "wageBudget": 188200000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-wolfsburg",
+    "name": "VfL Wolfsburg",
+    "shortName": "Wolfsburg",
+    "countryId": "country:ger",
+    "city": "Wolfsburg",
+    "stadium": "Volkswagen Arena",
+    "capacity": 30000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#65B32E",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-wolfsburg.svg",
+    "reputation": 77,
+    "transferBudget": 72900000,
+    "wageBudget": 175000000,
+    "competitionId": "competition:ger-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

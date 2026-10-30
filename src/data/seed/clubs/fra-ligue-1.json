@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:fra-angers",
+    "name": "Angers SCO",
+    "shortName": "Angers",
+    "countryId": "country:fra",
+    "city": "Angers",
+    "stadium": "Stade Raymond Kopa",
+    "capacity": 18752,
+    "founded": 1919,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-angers.svg",
+    "reputation": 62,
+    "transferBudget": 14400000,
+    "wageBudget": 34600000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-auxerre",
+    "name": "AJ Auxerre",
+    "shortName": "Auxerre",
+    "countryId": "country:fra",
+    "city": "Auxerre",
+    "stadium": "Stade Abbé-Deschamps",
+    "capacity": 21379,
+    "founded": 1905,
+    "colors": {
+      "primary": "#0070B8",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-auxerre.svg",
+    "reputation": 65,
+    "transferBudget": 22500000,
+    "wageBudget": 54000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-brest",
+    "name": "Stade Brestois 29",
+    "shortName": "Brest",
+    "countryId": "country:fra",
+    "city": "Brest",
+    "stadium": "Stade Francis-Le Blé",
+    "capacity": 15931,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-brest.svg",
+    "reputation": 69,
+    "transferBudget": 36100000,
+    "wageBudget": 86600000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-lens",
+    "name": "RC Lens",
+    "shortName": "Lens",
+    "countryId": "country:fra",
+    "city": "Lens",
+    "stadium": "Stade Bollaert-Delelis",
+    "capacity": 37705,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFE500",
+      "secondary": "#D20A0A"
+    },
+    "logo": "/assets/clubs/fra-lens.svg",
+    "reputation": 84,
+    "transferBudget": 115600000,
+    "wageBudget": 277400000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-le-havre",
+    "name": "Le Havre AC",
+    "shortName": "Le Havre",
+    "countryId": "country:fra",
+    "city": "Le Havre",
+    "stadium": "Stade Océane",
+    "capacity": 25178,
+    "founded": 1872,
+    "colors": {
+      "primary": "#005CA9",
+      "secondary": "#6CACE4"
+    },
+    "logo": "/assets/clubs/fra-le-havre.svg",
+    "reputation": 64,
+    "transferBudget": 19600000,
+    "wageBudget": 47000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-lille",
+    "name": "Lille OSC",
+    "shortName": "Lille",
+    "countryId": "country:fra",
+    "city": "Lille",
+    "stadium": "Stade Pierre-Mauroy",
+    "capacity": 50186,
+    "founded": 1944,
+    "colors": {
+      "primary": "#E01E13",
+      "secondary": "#1B1B4C"
+    },
+    "logo": "/assets/clubs/fra-lille.svg",
+    "reputation": 85,
+    "transferBudget": 122500000,
+    "wageBudget": 294000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-lorient",
+    "name": "FC Lorient",
+    "shortName": "Lorient",
+    "countryId": "country:fra",
+    "city": "Lorient",
+    "stadium": "Stade du Moustoir",
+    "capacity": 18890,
+    "founded": 1926,
+    "colors": {
+      "primary": "#F58220",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-lorient.svg",
+    "reputation": 62,
+    "transferBudget": 14400000,
+    "wageBudget": 34600000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-lyon",
+    "name": "Olympique Lyonnais",
+    "shortName": "Lyon",
+    "countryId": "country:fra",
+    "city": "Lyon",
+    "stadium": "Groupama Stadium",
+    "capacity": 59186,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#12274A"
+    },
+    "logo": "/assets/clubs/fra-lyon.svg",
+    "reputation": 86,
+    "transferBudget": 129600000,
+    "wageBudget": 311000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-marseille",
+    "name": "Olympique de Marseille",
+    "shortName": "Marseille",
+    "countryId": "country:fra",
+    "city": "Marseille",
+    "stadium": "Stade Orange Vélodrome",
+    "capacity": 67394,
+    "founded": 1899,
+    "colors": {
+      "primary": "#2FAEE0",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-marseille.svg",
+    "reputation": 90,
+    "transferBudget": 160000000,
+    "wageBudget": 384000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-metz",
+    "name": "FC Metz",
+    "shortName": "Metz",
+    "countryId": "country:fra",
+    "city": "Metz",
+    "stadium": "Stade Saint-Symphorien",
+    "capacity": 28786,
+    "founded": 1932,
+    "colors": {
+      "primary": "#7A0B20",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-metz.svg",
+    "reputation": 59,
+    "transferBudget": 8100000,
+    "wageBudget": 19400000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-monaco",
+    "name": "AS Monaco",
+    "shortName": "Monaco",
+    "countryId": "country:fra",
+    "city": "Monaco",
+    "stadium": "Stade Louis II",
+    "capacity": 18523,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E41E26",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-monaco.svg",
+    "reputation": 88,
+    "transferBudget": 144400000,
+    "wageBudget": 346600000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-nantes",
+    "name": "FC Nantes",
+    "shortName": "Nantes",
+    "countryId": "country:fra",
+    "city": "Nantes",
+    "stadium": "Stade de la Beaujoire",
+    "capacity": 35322,
+    "founded": 1943,
+    "colors": {
+      "primary": "#FCD900",
+      "secondary": "#005231"
+    },
+    "logo": "/assets/clubs/fra-nantes.svg",
+    "reputation": 69,
+    "transferBudget": 36100000,
+    "wageBudget": 86600000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-nice",
+    "name": "OGC Nice",
+    "shortName": "Nice",
+    "countryId": "country:fra",
+    "city": "Nice",
+    "stadium": "Allianz Riviera",
+    "capacity": 35624,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-nice.svg",
+    "reputation": 74,
+    "transferBudget": 57600000,
+    "wageBudget": 138200000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-paris-fc",
+    "name": "Paris FC",
+    "shortName": "Paris FC",
+    "countryId": "country:fra",
+    "city": "Paris",
+    "stadium": "Stade Jean-Bouin",
+    "capacity": 20000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#0B1EA8",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-paris-fc.png",
+    "reputation": 58,
+    "transferBudget": 6400000,
+    "wageBudget": 15400000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-paris-saint-germain",
+    "name": "Paris Saint-Germain",
+    "shortName": "PSG",
+    "countryId": "country:fra",
+    "city": "Paris",
+    "stadium": "Parc des Princes",
+    "capacity": 47926,
+    "founded": 1970,
+    "colors": {
+      "primary": "#004170",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/fra-paris-saint-germain.svg",
+    "reputation": 97,
+    "transferBudget": 220900000,
+    "wageBudget": 530200000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-rennes",
+    "name": "Stade Rennais",
+    "shortName": "Rennes",
+    "countryId": "country:fra",
+    "city": "Rennes",
+    "stadium": "Roazhon Park",
+    "capacity": 29778,
+    "founded": 1901,
+    "colors": {
+      "primary": "#E2231A",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-rennes.svg",
+    "reputation": 80,
+    "transferBudget": 90000000,
+    "wageBudget": 216000000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-strasbourg",
+    "name": "RC Strasbourg Alsace",
+    "shortName": "Strasbourg",
+    "countryId": "country:fra",
+    "city": "Strasbourg",
+    "stadium": "Stade de la Meinau",
+    "capacity": 29230,
+    "founded": 1906,
+    "colors": {
+      "primary": "#87CEEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-strasbourg.svg",
+    "reputation": 74,
+    "transferBudget": 57600000,
+    "wageBudget": 138200000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-toulouse",
+    "name": "Toulouse FC",
+    "shortName": "Toulouse",
+    "countryId": "country:fra",
+    "city": "Toulouse",
+    "stadium": "Stadium de Toulouse",
+    "capacity": 33150,
+    "founded": 1970,
+    "colors": {
+      "primary": "#582C83",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-toulouse.svg",
+    "reputation": 72,
+    "transferBudget": 48400000,
+    "wageBudget": 116200000,
+    "competitionId": "competition:fra-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

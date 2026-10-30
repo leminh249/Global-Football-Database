@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:esp-alaves",
+    "name": "Deportivo Alavés",
+    "shortName": "Alavés",
+    "countryId": "country:esp",
+    "city": "Vitoria-Gasteiz",
+    "stadium": "Mendizorroza",
+    "capacity": 19840,
+    "founded": 1921,
+    "colors": {
+      "primary": "#0761AF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-alaves.svg",
+    "reputation": 68,
+    "transferBudget": 32400000,
+    "wageBudget": 77800000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-athletic-club",
+    "name": "Athletic Club",
+    "shortName": "Athletic",
+    "countryId": "country:esp",
+    "city": "Bilbao",
+    "stadium": "San Mamés",
+    "capacity": 53289,
+    "founded": 1898,
+    "colors": {
+      "primary": "#EE2523",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-athletic-club.svg",
+    "reputation": 86,
+    "transferBudget": 129600000,
+    "wageBudget": 311000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-atletico-madrid",
+    "name": "Atlético Madrid",
+    "shortName": "Atlético",
+    "countryId": "country:esp",
+    "city": "Madrid",
+    "stadium": "Riyadh Air Metropolitano",
+    "capacity": 70692,
+    "founded": 1903,
+    "colors": {
+      "primary": "#CB3524",
+      "secondary": "#262E62"
+    },
+    "logo": "/assets/clubs/esp-atletico-madrid.svg",
+    "reputation": 92,
+    "transferBudget": 176400000,
+    "wageBudget": 423400000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-barcelona",
+    "name": "FC Barcelona",
+    "shortName": "Barcelona",
+    "countryId": "country:esp",
+    "city": "Barcelona",
+    "stadium": "Spotify Camp Nou",
+    "capacity": 105000,
+    "founded": 1899,
+    "colors": {
+      "primary": "#A50044",
+      "secondary": "#004D98"
+    },
+    "logo": "/assets/clubs/esp-barcelona.svg",
+    "reputation": 97,
+    "transferBudget": 220900000,
+    "wageBudget": 530200000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-celta-vigo",
+    "name": "Celta Vigo",
+    "shortName": "Celta",
+    "countryId": "country:esp",
+    "city": "Vigo",
+    "stadium": "Estadio Balaídos",
+    "capacity": 24870,
+    "founded": 1923,
+    "colors": {
+      "primary": "#8AC3EE",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-celta-vigo.svg",
+    "reputation": 74,
+    "transferBudget": 57600000,
+    "wageBudget": 138200000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-elche",
+    "name": "Elche CF",
+    "shortName": "Elche",
+    "countryId": "country:esp",
+    "city": "Elche",
+    "stadium": "Estadio Martínez Valero",
+    "capacity": 31388,
+    "founded": 1923,
+    "colors": {
+      "primary": "#00953B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-elche.svg",
+    "reputation": 66,
+    "transferBudget": 25600000,
+    "wageBudget": 61400000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-espanyol",
+    "name": "RCD Espanyol",
+    "shortName": "Espanyol",
+    "countryId": "country:esp",
+    "city": "Cornellà de Llobregat",
+    "stadium": "Stage Front Stadium",
+    "capacity": 37776,
+    "founded": 1900,
+    "colors": {
+      "primary": "#007FC8",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-espanyol.svg",
+    "reputation": 72,
+    "transferBudget": 48400000,
+    "wageBudget": 116200000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-getafe",
+    "name": "Getafe CF",
+    "shortName": "Getafe",
+    "countryId": "country:esp",
+    "city": "Getafe",
+    "stadium": "Estadio Coliseum",
+    "capacity": 16500,
+    "founded": 1983,
+    "colors": {
+      "primary": "#005999",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-getafe.svg",
+    "reputation": 71,
+    "transferBudget": 44100000,
+    "wageBudget": 105800000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-girona",
+    "name": "Girona FC",
+    "shortName": "Girona",
+    "countryId": "country:esp",
+    "city": "Girona",
+    "stadium": "Estadi Montilivi",
+    "capacity": 14624,
+    "founded": 1931,
+    "colors": {
+      "primary": "#CD2534",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-girona.svg",
+    "reputation": 73,
+    "transferBudget": 52900000,
+    "wageBudget": 127000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-levante",
+    "name": "Levante UD",
+    "shortName": "Levante",
+    "countryId": "country:esp",
+    "city": "Valencia",
+    "stadium": "Estadi Ciutat de València",
+    "capacity": 26354,
+    "founded": 1909,
+    "colors": {
+      "primary": "#004E9A",
+      "secondary": "#9E1B32"
+    },
+    "logo": "/assets/clubs/esp-levante.svg",
+    "reputation": 65,
+    "transferBudget": 22500000,
+    "wageBudget": 54000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-mallorca",
+    "name": "RCD Mallorca",
+    "shortName": "Mallorca",
+    "countryId": "country:esp",
+    "city": "Palma",
+    "stadium": "Estadi Mallorca Son Moix",
+    "capacity": 23142,
+    "founded": 1916,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/esp-mallorca.svg",
+    "reputation": 70,
+    "transferBudget": 40000000,
+    "wageBudget": 96000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-osasuna",
+    "name": "CA Osasuna",
+    "shortName": "Osasuna",
+    "countryId": "country:esp",
+    "city": "Pamplona",
+    "stadium": "Estadio El Sadar",
+    "capacity": 23576,
+    "founded": 1920,
+    "colors": {
+      "primary": "#0A346F",
+      "secondary": "#D95829"
+    },
+    "logo": "/assets/clubs/esp-osasuna.svg",
+    "reputation": 71,
+    "transferBudget": 44100000,
+    "wageBudget": 105800000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-oviedo",
+    "name": "Real Oviedo",
+    "shortName": "Oviedo",
+    "countryId": "country:esp",
+    "city": "Oviedo",
+    "stadium": "Estadio Carlos Tartiere",
+    "capacity": 30500,
+    "founded": 1926,
+    "colors": {
+      "primary": "#004FA3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-oviedo.svg",
+    "reputation": 59,
+    "transferBudget": 8100000,
+    "wageBudget": 19400000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-rayo-vallecano",
+    "name": "Rayo Vallecano",
+    "shortName": "Rayo",
+    "countryId": "country:esp",
+    "city": "Madrid",
+    "stadium": "Estadio de Vallecas",
+    "capacity": 14708,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E53027",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-rayo-vallecano.svg",
+    "reputation": 69,
+    "transferBudget": 36100000,
+    "wageBudget": 86600000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-real-betis",
+    "name": "Real Betis",
+    "shortName": "Betis",
+    "countryId": "country:esp",
+    "city": "Seville",
+    "stadium": "Estadio Olímpico de la Cartuja",
+    "capacity": 70000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#00954C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-real-betis.svg",
+    "reputation": 81,
+    "transferBudget": 96100000,
+    "wageBudget": 230600000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-real-madrid",
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid",
+    "countryId": "country:esp",
+    "city": "Madrid",
+    "stadium": "Santiago Bernabéu",
+    "capacity": 83186,
+    "founded": 1902,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#00529F"
+    },
+    "logo": "/assets/clubs/esp-real-madrid.svg",
+    "reputation": 98,
+    "transferBudget": 230000000,
+    "wageBudget": 552000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-real-sociedad",
+    "name": "Real Sociedad",
+    "shortName": "R. Sociedad",
+    "countryId": "country:esp",
+    "city": "San Sebastián",
+    "stadium": "Reale Arena",
+    "capacity": 39313,
+    "founded": 1909,
+    "colors": {
+      "primary": "#0067B1",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-real-sociedad.svg",
+    "reputation": 83,
+    "transferBudget": 108900000,
+    "wageBudget": 261400000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-sevilla",
+    "name": "Sevilla FC",
+    "shortName": "Sevilla",
+    "countryId": "country:esp",
+    "city": "Seville",
+    "stadium": "Estadio Ramón Sánchez-Pizjuán",
+    "capacity": 43883,
+    "founded": 1890,
+    "colors": {
+      "primary": "#D00027",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/esp-sevilla.svg",
+    "reputation": 84,
+    "transferBudget": 115600000,
+    "wageBudget": 277400000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-valencia",
+    "name": "Valencia CF",
+    "shortName": "Valencia",
+    "countryId": "country:esp",
+    "city": "Valencia",
+    "stadium": "Estadio de Mestalla",
+    "capacity": 49430,
+    "founded": 1919,
+    "colors": {
+      "primary": "#F18E00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/esp-valencia.svg",
+    "reputation": 79,
+    "transferBudget": 84100000,
+    "wageBudget": 201800000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:esp-villarreal",
+    "name": "Villarreal CF",
+    "shortName": "Villarreal",
+    "countryId": "country:esp",
+    "city": "Villarreal",
+    "stadium": "Estadio de la Cerámica",
+    "capacity": 23008,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FFE667",
+      "secondary": "#005187"
+    },
+    "logo": "/assets/clubs/esp-villarreal.svg",
+    "reputation": 85,
+    "transferBudget": 122500000,
+    "wageBudget": 294000000,
+    "competitionId": "competition:esp-la-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

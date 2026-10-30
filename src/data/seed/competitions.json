@@ -1,0 +1,134 @@
+[
+  {
+    "id": "competition:eng-premier-league",
+    "name": "Premier League",
+    "shortName": "Premier League",
+    "type": "league",
+    "countryId": "country:eng",
+    "tier": 1,
+    "logo": "/assets/competitions/eng-premier-league.png",
+    "teamCount": 20,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:eng-championship",
+    "name": "Championship",
+    "shortName": "Championship",
+    "type": "league",
+    "countryId": "country:eng",
+    "tier": 2,
+    "logo": null,
+    "teamCount": 24,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:esp-la-liga",
+    "name": "La Liga",
+    "shortName": "La Liga",
+    "type": "league",
+    "countryId": "country:esp",
+    "tier": 1,
+    "logo": "/assets/competitions/esp-la-liga.svg",
+    "teamCount": 20,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:esp-laliga-hypermotion",
+    "name": "LaLiga Hypermotion",
+    "shortName": "Hypermotion",
+    "type": "league",
+    "countryId": "country:esp",
+    "tier": 2,
+    "logo": null,
+    "teamCount": 22,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ita-serie-a",
+    "name": "Serie A",
+    "shortName": "Serie A",
+    "type": "league",
+    "countryId": "country:ita",
+    "tier": 1,
+    "logo": "/assets/competitions/ita-serie-a.svg",
+    "teamCount": 20,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ita-serie-b",
+    "name": "Serie B",
+    "shortName": "Serie B",
+    "type": "league",
+    "countryId": "country:ita",
+    "tier": 2,
+    "logo": null,
+    "teamCount": 20,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ger-bundesliga",
+    "name": "Bundesliga",
+    "shortName": "Bundesliga",
+    "type": "league",
+    "countryId": "country:ger",
+    "tier": 1,
+    "logo": "/assets/competitions/ger-bundesliga.svg",
+    "teamCount": 18,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ger-2-bundesliga",
+    "name": "2. Bundesliga",
+    "shortName": "2. Bundesliga",
+    "type": "league",
+    "countryId": "country:ger",
+    "tier": 2,
+    "logo": null,
+    "teamCount": 18,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:fra-ligue-1",
+    "name": "Ligue 1",
+    "shortName": "Ligue 1",
+    "type": "league",
+    "countryId": "country:fra",
+    "tier": 1,
+    "logo": "/assets/competitions/fra-ligue-1.svg",
+    "teamCount": 18,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:fra-ligue-2",
+    "name": "Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:fra",
+    "tier": 2,
+    "logo": null,
+    "teamCount": 18,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:uefa-champions-league",
+    "name": "UEFA Champions League",
+    "shortName": "Champions League",
+    "type": "continental",
+    "countryId": null,
+    "tier": null,
+    "logo": "/assets/competitions/uefa-champions-league.svg",
+    "teamCount": 36,
+    "format": "continental_league_phase"
+  },
+  {
+    "id": "competition:uefa-europa-league",
+    "name": "UEFA Europa League",
+    "shortName": "Europa League",
+    "type": "continental",
+    "countryId": null,
+    "tier": null,
+    "logo": "/assets/competitions/uefa-europa-league.svg",
+    "teamCount": 36,
+    "format": "continental_league_phase"
+  }
+]
