@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:ger-hertha-bsc",
+    "name": "Hertha BSC",
+    "shortName": "Hertha",
+    "countryId": "country:ger",
+    "city": "Berlin",
+    "stadium": "Olympiastadion",
+    "capacity": 74649,
+    "founded": 1892,
+    "colors": {
+      "primary": "#005CA9",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-hertha-bsc.png",
+    "reputation": 70,
+    "transferBudget": 16000000,
+    "wageBudget": 26000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-arminia-bielefeld",
+    "name": "Arminia Bielefeld",
+    "shortName": "Bielefeld",
+    "countryId": "country:ger",
+    "city": "Bielefeld",
+    "stadium": "SchücoArena",
+    "capacity": 27332,
+    "founded": 1904,
+    "colors": {
+      "primary": "#0A4A8C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-arminia-bielefeld.png",
+    "reputation": 58,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-bochum",
+    "name": "VfL Bochum",
+    "shortName": "Bochum",
+    "countryId": "country:ger",
+    "city": "Bochum",
+    "stadium": "Vonovia Ruhrstadion",
+    "capacity": 26000,
+    "founded": 1848,
+    "colors": {
+      "primary": "#005CA9",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-bochum.png",
+    "reputation": 63,
+    "transferBudget": 9000000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-eintracht-braunschweig",
+    "name": "Eintracht Braunschweig",
+    "shortName": "Braunschweig",
+    "countryId": "country:ger",
+    "city": "Braunschweig",
+    "stadium": "Eintracht-Stadion",
+    "capacity": 23325,
+    "founded": 1895,
+    "colors": {
+      "primary": "#FFE600",
+      "secondary": "#004C93"
+    },
+    "logo": "/assets/clubs/ger-eintracht-braunschweig.png",
+    "reputation": 57,
+    "transferBudget": 5000000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-darmstadt-98",
+    "name": "Darmstadt 98",
+    "shortName": "Darmstadt",
+    "countryId": "country:ger",
+    "city": "Darmstadt",
+    "stadium": "Merck-Stadion am Böllenfalltor",
+    "capacity": 17650,
+    "founded": 1898,
+    "colors": {
+      "primary": "#0A4A93",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-darmstadt-98.png",
+    "reputation": 60,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-dynamo-dresden",
+    "name": "Dynamo Dresden",
+    "shortName": "Dresden",
+    "countryId": "country:ger",
+    "city": "Dresden",
+    "stadium": "Rudolf-Harbig-Stadion",
+    "capacity": 32249,
+    "founded": 1953,
+    "colors": {
+      "primary": "#FFE500",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-dynamo-dresden.png",
+    "reputation": 61,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-fortuna-duesseldorf",
+    "name": "Fortuna Düsseldorf",
+    "shortName": "Düsseldorf",
+    "countryId": "country:ger",
+    "city": "Düsseldorf",
+    "stadium": "Merkur Spiel-Arena",
+    "capacity": 54600,
+    "founded": 1895,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-fortuna-duesseldorf.png",
+    "reputation": 64,
+    "transferBudget": 10000000,
+    "wageBudget": 18000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-elversberg",
+    "name": "SV Elversberg",
+    "shortName": "Elversberg",
+    "countryId": "country:ger",
+    "city": "Spiesen-Elversberg",
+    "stadium": "Ursapharm-Arena an der Kaiserlinde",
+    "capacity": 10000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-elversberg.png",
+    "reputation": 62,
+    "transferBudget": 9000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-greuther-fuerth",
+    "name": "SpVgg Greuther Fürth",
+    "shortName": "Fürth",
+    "countryId": "country:ger",
+    "city": "Fürth",
+    "stadium": "Sportpark Ronhof Thomas Sommer",
+    "capacity": 16626,
+    "founded": 1903,
+    "colors": {
+      "primary": "#00713F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-greuther-fuerth.png",
+    "reputation": 56,
+    "transferBudget": 4000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-hannover-96",
+    "name": "Hannover 96",
+    "shortName": "Hannover",
+    "countryId": "country:ger",
+    "city": "Hannover",
+    "stadium": "Heinz von Heiden Arena",
+    "capacity": 49000,
+    "founded": 1896,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-hannover-96.png",
+    "reputation": 66,
+    "transferBudget": 10000000,
+    "wageBudget": 18000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-kaiserslautern",
+    "name": "1. FC Kaiserslautern",
+    "shortName": "Kaiserslautern",
+    "countryId": "country:ger",
+    "city": "Kaiserslautern",
+    "stadium": "Fritz-Walter-Stadion",
+    "capacity": 49327,
+    "founded": 1900,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-kaiserslautern.png",
+    "reputation": 68,
+    "transferBudget": 12000000,
+    "wageBudget": 20000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-karlsruher-sc",
+    "name": "Karlsruher SC",
+    "shortName": "Karlsruhe",
+    "countryId": "country:ger",
+    "city": "Karlsruhe",
+    "stadium": "BBBank Wildpark",
+    "capacity": 34302,
+    "founded": 1894,
+    "colors": {
+      "primary": "#1C4E9E",
+      "secondary": "#FFE500"
+    },
+    "logo": "/assets/clubs/ger-karlsruher-sc.png",
+    "reputation": 59,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-holstein-kiel",
+    "name": "Holstein Kiel",
+    "shortName": "Holstein Kiel",
+    "countryId": "country:ger",
+    "city": "Kiel",
+    "stadium": "Holstein-Stadion",
+    "capacity": 15034,
+    "founded": 1900,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#00543C"
+    },
+    "logo": "/assets/clubs/ger-holstein-kiel.png",
+    "reputation": 62,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-magdeburg",
+    "name": "1. FC Magdeburg",
+    "shortName": "Magdeburg",
+    "countryId": "country:ger",
+    "city": "Magdeburg",
+    "stadium": "Avnet Arena",
+    "capacity": 30098,
+    "founded": 1965,
+    "colors": {
+      "primary": "#00529B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-magdeburg.png",
+    "reputation": 60,
+    "transferBudget": 7000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-preussen-muenster",
+    "name": "Preußen Münster",
+    "shortName": "Münster",
+    "countryId": "country:ger",
+    "city": "Münster",
+    "stadium": "LVM-Preußenstadion",
+    "capacity": 14300,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-preussen-muenster.png",
+    "reputation": 52,
+    "transferBudget": 3000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-nuernberg",
+    "name": "1. FC Nürnberg",
+    "shortName": "Nürnberg",
+    "countryId": "country:ger",
+    "city": "Nuremberg",
+    "stadium": "Max-Morlock-Stadion",
+    "capacity": 49923,
+    "founded": 1900,
+    "colors": {
+      "primary": "#CF081F",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-nuernberg.png",
+    "reputation": 64,
+    "transferBudget": 10000000,
+    "wageBudget": 18000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-paderborn",
+    "name": "SC Paderborn",
+    "shortName": "Paderborn",
+    "countryId": "country:ger",
+    "city": "Paderborn",
+    "stadium": "Home Deluxe Arena",
+    "capacity": 15000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#123B8E",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ger-paderborn.png",
+    "reputation": 59,
+    "transferBudget": 7000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ger-schalke-04",
+    "name": "Schalke 04",
+    "shortName": "Schalke",
+    "countryId": "country:ger",
+    "city": "Gelsenkirchen",
+    "stadium": "Veltins-Arena",
+    "capacity": 62271,
+    "founded": 1904,
+    "colors": {
+      "primary": "#005CA9",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ger-schalke-04.png",
+    "reputation": 72,
+    "transferBudget": 20000000,
+    "wageBudget": 30000000,
+    "competitionId": "competition:ger-2-bundesliga",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

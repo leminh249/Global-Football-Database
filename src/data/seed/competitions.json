@@ -17,7 +17,7 @@
     "type": "league",
     "countryId": "country:eng",
     "tier": 2,
-    "logo": null,
+    "logo": "/assets/competitions/eng-championship.png",
     "teamCount": 24,
     "format": "double_round_robin"
   },
@@ -39,7 +39,7 @@
     "type": "league",
     "countryId": "country:esp",
     "tier": 2,
-    "logo": null,
+    "logo": "/assets/competitions/esp-laliga-hypermotion.svg",
     "teamCount": 22,
     "format": "double_round_robin"
   },
@@ -61,7 +61,7 @@
     "type": "league",
     "countryId": "country:ita",
     "tier": 2,
-    "logo": null,
+    "logo": "/assets/competitions/ita-serie-b.png",
     "teamCount": 20,
     "format": "double_round_robin"
   },
@@ -83,7 +83,7 @@
     "type": "league",
     "countryId": "country:ger",
     "tier": 2,
-    "logo": null,
+    "logo": "/assets/competitions/ger-2-bundesliga.png",
     "teamCount": 18,
     "format": "double_round_robin"
   },
@@ -105,7 +105,7 @@
     "type": "league",
     "countryId": "country:fra",
     "tier": 2,
-    "logo": null,
+    "logo": "/assets/competitions/fra-ligue-2.png",
     "teamCount": 18,
     "format": "double_round_robin"
   },

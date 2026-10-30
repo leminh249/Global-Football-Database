@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:ita-avellino",
+    "name": "US Avellino",
+    "shortName": "Avellino",
+    "countryId": "country:ita",
+    "city": "Avellino",
+    "stadium": "Stadio Partenio-Adriano Lombardi",
+    "capacity": 26000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#009A40"
+    },
+    "logo": "/assets/clubs/ita-avellino.png",
+    "reputation": 55,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-bari",
+    "name": "SSC Bari",
+    "shortName": "Bari",
+    "countryId": "country:ita",
+    "city": "Bari",
+    "stadium": "Stadio San Nicola",
+    "capacity": 58270,
+    "founded": 1908,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-bari.png",
+    "reputation": 60,
+    "transferBudget": 6000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-carrarese",
+    "name": "Carrarese",
+    "shortName": "Carrarese",
+    "countryId": "country:ita",
+    "city": "Carrara",
+    "stadium": "Stadio dei Marmi",
+    "capacity": 4194,
+    "founded": 1908,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003D7C"
+    },
+    "logo": "/assets/clubs/ita-carrarese.png",
+    "reputation": 51,
+    "transferBudget": 2000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-catanzaro",
+    "name": "US Catanzaro",
+    "shortName": "Catanzaro",
+    "countryId": "country:ita",
+    "city": "Catanzaro",
+    "stadium": "Stadio Nicola Ceravolo",
+    "capacity": 14650,
+    "founded": 1929,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFDD00"
+    },
+    "logo": "/assets/clubs/ita-catanzaro.png",
+    "reputation": 56,
+    "transferBudget": 4000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-cesena",
+    "name": "Cesena FC",
+    "shortName": "Cesena",
+    "countryId": "country:ita",
+    "city": "Cesena",
+    "stadium": "Stadio Dino Manuzzi",
+    "capacity": 20194,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-cesena.png",
+    "reputation": 56,
+    "transferBudget": 4000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-empoli",
+    "name": "Empoli FC",
+    "shortName": "Empoli",
+    "countryId": "country:ita",
+    "city": "Empoli",
+    "stadium": "Stadio Carlo Castellani",
+    "capacity": 16284,
+    "founded": 1920,
+    "colors": {
+      "primary": "#003DA5",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-empoli.png",
+    "reputation": 62,
+    "transferBudget": 8000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-frosinone",
+    "name": "Frosinone Calcio",
+    "shortName": "Frosinone",
+    "countryId": "country:ita",
+    "city": "Frosinone",
+    "stadium": "Stadio Benito Stirpe",
+    "capacity": 16227,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFD500",
+      "secondary": "#0A3D91"
+    },
+    "logo": "/assets/clubs/ita-frosinone.png",
+    "reputation": 62,
+    "transferBudget": 6000000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-juve-stabia",
+    "name": "Juve Stabia",
+    "shortName": "Juve Stabia",
+    "countryId": "country:ita",
+    "city": "Castellammare di Stabia",
+    "stadium": "Stadio Romeo Menti",
+    "capacity": 7642,
+    "founded": 1907,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#003DA5"
+    },
+    "logo": "/assets/clubs/ita-juve-stabia.png",
+    "reputation": 52,
+    "transferBudget": 2000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-mantova",
+    "name": "Mantova 1911",
+    "shortName": "Mantova",
+    "countryId": "country:ita",
+    "city": "Mantua",
+    "stadium": "Stadio Danilo Martelli",
+    "capacity": 14884,
+    "founded": 1911,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-mantova.png",
+    "reputation": 54,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-modena",
+    "name": "Modena FC",
+    "shortName": "Modena",
+    "countryId": "country:ita",
+    "city": "Modena",
+    "stadium": "Stadio Alberto Braglia",
+    "capacity": 21151,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFF200",
+      "secondary": "#123190"
+    },
+    "logo": "/assets/clubs/ita-modena.png",
+    "reputation": 58,
+    "transferBudget": 5000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-monza",
+    "name": "AC Monza",
+    "shortName": "Monza",
+    "countryId": "country:ita",
+    "city": "Monza",
+    "stadium": "U-Power Stadium",
+    "capacity": 17102,
+    "founded": 1912,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-monza.png",
+    "reputation": 66,
+    "transferBudget": 10000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-padova",
+    "name": "Calcio Padova",
+    "shortName": "Padova",
+    "countryId": "country:ita",
+    "city": "Padua",
+    "stadium": "Stadio Euganeo",
+    "capacity": 32420,
+    "founded": 1910,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#D71920"
+    },
+    "logo": "/assets/clubs/ita-padova.png",
+    "reputation": 55,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-palermo",
+    "name": "Palermo FC",
+    "shortName": "Palermo",
+    "countryId": "country:ita",
+    "city": "Palermo",
+    "stadium": "Stadio Renzo Barbera",
+    "capacity": 36365,
+    "founded": 1900,
+    "colors": {
+      "primary": "#F4A2C0",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-palermo.png",
+    "reputation": 65,
+    "transferBudget": 9000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-pescara",
+    "name": "Delfino Pescara",
+    "shortName": "Pescara",
+    "countryId": "country:ita",
+    "city": "Pescara",
+    "stadium": "Stadio Adriatico",
+    "capacity": 20476,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#1478AF"
+    },
+    "logo": "/assets/clubs/ita-pescara.png",
+    "reputation": 53,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-reggiana",
+    "name": "AC Reggiana",
+    "shortName": "Reggiana",
+    "countryId": "country:ita",
+    "city": "Reggio Emilia",
+    "stadium": "MAPEI Stadium",
+    "capacity": 21525,
+    "founded": 1919,
+    "colors": {
+      "primary": "#921E2B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-reggiana.png",
+    "reputation": 56,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-sampdoria",
+    "name": "UC Sampdoria",
+    "shortName": "Sampdoria",
+    "countryId": "country:ita",
+    "city": "Genoa",
+    "stadium": "Stadio Luigi Ferraris",
+    "capacity": 33205,
+    "founded": 1946,
+    "colors": {
+      "primary": "#005CBF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-sampdoria.png",
+    "reputation": 64,
+    "transferBudget": 10000000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-spezia",
+    "name": "Spezia Calcio",
+    "shortName": "Spezia",
+    "countryId": "country:ita",
+    "city": "La Spezia",
+    "stadium": "Stadio Alberto Picco",
+    "capacity": 12273,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ita-spezia.png",
+    "reputation": 57,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-sudtirol",
+    "name": "FC Südtirol",
+    "shortName": "Südtirol",
+    "countryId": "country:ita",
+    "city": "Bolzano",
+    "stadium": "Stadio Druso",
+    "capacity": 5539,
+    "founded": 1995,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ita-sudtirol.png",
+    "reputation": 53,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-venezia",
+    "name": "Venezia FC",
+    "shortName": "Venezia",
+    "countryId": "country:ita",
+    "city": "Venice",
+    "stadium": "Stadio Pierluigi Penzo",
+    "capacity": 12048,
+    "founded": 1907,
+    "colors": {
+      "primary": "#046A38",
+      "secondary": "#F47B20"
+    },
+    "logo": "/assets/clubs/ita-venezia.png",
+    "reputation": 66,
+    "transferBudget": 10000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ita-virtus-entella",
+    "name": "Virtus Entella",
+    "shortName": "Entella",
+    "countryId": "country:ita",
+    "city": "Chiavari",
+    "stadium": "Stadio Enrico Sannazzari",
+    "capacity": 5587,
+    "founded": 1914,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#D71920"
+    },
+    "logo": "/assets/clubs/ita-virtus-entella.png",
+    "reputation": 49,
+    "transferBudget": 2000000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:ita-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

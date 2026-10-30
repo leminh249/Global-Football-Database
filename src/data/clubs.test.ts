@@ -7,23 +7,36 @@ import type { Competition } from '../domain/types';
 
 const publicPath = (assetPath: string) => resolve(process.cwd(), 'public', assetPath.replace(/^\//, ''));
 
-describe('top-division seed data', () => {
-  it('has 12 competitions and 96 top-division clubs', () => {
+describe('club seed data', () => {
+  it('has 12 competitions and 198 clubs', () => {
     expect(loadCompetitions()).toHaveLength(12);
     const clubs = loadClubs();
-    expect(clubs).toHaveLength(96);
-    expect(new Set(clubs.map((c) => c.id)).size).toBe(96);
-    expect(clubs.every((c) => c.tier === 1)).toBe(true);
+    expect(clubs).toHaveLength(198);
+    expect(new Set(clubs.map((c) => c.id)).size).toBe(198);
+    expect(clubs.filter((c) => c.tier === 1)).toHaveLength(96);
+    expect(clubs.filter((c) => c.tier === 2)).toHaveLength(102);
   });
 
   it('matches the required league sizes', () => {
     const clubs = loadClubs();
     const count = (id: string) => clubs.filter((c) => c.competitionId === id).length;
     expect(count('competition:eng-premier-league')).toBe(20);
+    expect(count('competition:eng-championship')).toBe(24);
     expect(count('competition:esp-la-liga')).toBe(20);
+    expect(count('competition:esp-laliga-hypermotion')).toBe(22);
     expect(count('competition:ita-serie-a')).toBe(20);
+    expect(count('competition:ita-serie-b')).toBe(20);
     expect(count('competition:ger-bundesliga')).toBe(18);
+    expect(count('competition:ger-2-bundesliga')).toBe(18);
     expect(count('competition:fra-ligue-1')).toBe(18);
+    expect(count('competition:fra-ligue-2')).toBe(18);
+  });
+
+  it('gives every club the tier of its competition', () => {
+    const competitions = new Map(loadCompetitions().map((c) => [c.id, c.tier]));
+    for (const club of loadClubs()) {
+      expect(club.tier, club.id).toBe(competitions.get(club.competitionId));
+    }
   });
 });
 
@@ -59,13 +72,18 @@ describe('competition seed data', () => {
     }
   });
 
-  it('has local logo files for the five top leagues and two UEFA competitions', () => {
+  it('has local logo files for the ten domestic leagues and two UEFA competitions', () => {
     const expectedLogoIds = [
       'competition:eng-premier-league',
+      'competition:eng-championship',
       'competition:esp-la-liga',
+      'competition:esp-laliga-hypermotion',
       'competition:ita-serie-a',
+      'competition:ita-serie-b',
       'competition:ger-bundesliga',
+      'competition:ger-2-bundesliga',
       'competition:fra-ligue-1',
+      'competition:fra-ligue-2',
       'competition:uefa-champions-league',
       'competition:uefa-europa-league',
     ];

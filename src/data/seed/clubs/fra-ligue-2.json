@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:fra-amiens",
+    "name": "Amiens SC",
+    "shortName": "Amiens",
+    "countryId": "country:fra",
+    "city": "Amiens",
+    "stadium": "Stade de la Licorne",
+    "capacity": 12097,
+    "founded": 1901,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#7EA8D9"
+    },
+    "logo": "/assets/clubs/fra-amiens.png",
+    "reputation": 52,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-annecy",
+    "name": "FC Annecy",
+    "shortName": "Annecy",
+    "countryId": "country:fra",
+    "city": "Annecy",
+    "stadium": "Parc des Sports",
+    "capacity": 15660,
+    "founded": 1927,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0E9AA7"
+    },
+    "logo": "/assets/clubs/fra-annecy.png",
+    "reputation": 53,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-bastia",
+    "name": "SC Bastia",
+    "shortName": "Bastia",
+    "countryId": "country:fra",
+    "city": "Bastia",
+    "stadium": "Stade Armand Cesari",
+    "capacity": 16078,
+    "founded": 1904,
+    "colors": {
+      "primary": "#2E3192",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-bastia.png",
+    "reputation": 56,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-boulogne",
+    "name": "US Boulogne",
+    "shortName": "Boulogne",
+    "countryId": "country:fra",
+    "city": "Boulogne-sur-Mer",
+    "stadium": "Stade de la Libération",
+    "capacity": 9534,
+    "founded": 1898,
+    "colors": {
+      "primary": "#C8102E",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-boulogne.png",
+    "reputation": 50,
+    "transferBudget": 2000000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-clermont",
+    "name": "Clermont Foot",
+    "shortName": "Clermont",
+    "countryId": "country:fra",
+    "city": "Clermont-Ferrand",
+    "stadium": "Stade Gabriel Montpied",
+    "capacity": 11980,
+    "founded": 1911,
+    "colors": {
+      "primary": "#1E3A6E",
+      "secondary": "#C8102E"
+    },
+    "logo": "/assets/clubs/fra-clermont.png",
+    "reputation": 54,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-dunkerque",
+    "name": "USL Dunkerque",
+    "shortName": "Dunkerque",
+    "countryId": "country:fra",
+    "city": "Dunkerque",
+    "stadium": "Stade Marcel Tribut",
+    "capacity": 4933,
+    "founded": 1909,
+    "colors": {
+      "primary": "#0A46A0",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-dunkerque.png",
+    "reputation": 54,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-grenoble",
+    "name": "Grenoble Foot",
+    "shortName": "Grenoble",
+    "countryId": "country:fra",
+    "city": "Grenoble",
+    "stadium": "Stade des Alpes",
+    "capacity": 20068,
+    "founded": 1911,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0A3D91"
+    },
+    "logo": "/assets/clubs/fra-grenoble.png",
+    "reputation": 55,
+    "transferBudget": 4000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-guingamp",
+    "name": "EA Guingamp",
+    "shortName": "Guingamp",
+    "countryId": "country:fra",
+    "city": "Guingamp",
+    "stadium": "Stade de Roudourou",
+    "capacity": 18378,
+    "founded": 1912,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-guingamp.png",
+    "reputation": 56,
+    "transferBudget": 4000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-laval",
+    "name": "Stade Lavallois",
+    "shortName": "Laval",
+    "countryId": "country:fra",
+    "city": "Laval",
+    "stadium": "Stade Francis Le Basser",
+    "capacity": 18607,
+    "founded": 1902,
+    "colors": {
+      "primary": "#F5821F",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fra-laval.png",
+    "reputation": 52,
+    "transferBudget": 2000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-le-mans",
+    "name": "Le Mans FC",
+    "shortName": "Le Mans",
+    "countryId": "country:fra",
+    "city": "Le Mans",
+    "stadium": "Stade Marie-Marvingt",
+    "capacity": 25000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFD500"
+    },
+    "logo": "/assets/clubs/fra-le-mans.png",
+    "reputation": 57,
+    "transferBudget": 5000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-montpellier",
+    "name": "Montpellier HSC",
+    "shortName": "Montpellier",
+    "countryId": "country:fra",
+    "city": "Montpellier",
+    "stadium": "Stade de la Mosson",
+    "capacity": 32900,
+    "founded": 1974,
+    "colors": {
+      "primary": "#F47B20",
+      "secondary": "#13294B"
+    },
+    "logo": "/assets/clubs/fra-montpellier.png",
+    "reputation": 64,
+    "transferBudget": 9000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-nancy",
+    "name": "AS Nancy Lorraine",
+    "shortName": "Nancy",
+    "countryId": "country:fra",
+    "city": "Nancy",
+    "stadium": "Stade Marcel Picot",
+    "capacity": 20087,
+    "founded": 1967,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-nancy.png",
+    "reputation": 55,
+    "transferBudget": 3000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-pau",
+    "name": "Pau FC",
+    "shortName": "Pau",
+    "countryId": "country:fra",
+    "city": "Pau",
+    "stadium": "Nouste Camp",
+    "capacity": 4031,
+    "founded": 1959,
+    "colors": {
+      "primary": "#FFD500",
+      "secondary": "#0A3D91"
+    },
+    "logo": "/assets/clubs/fra-pau.png",
+    "reputation": 52,
+    "transferBudget": 2500000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-red-star",
+    "name": "Red Star FC",
+    "shortName": "Red Star",
+    "countryId": "country:fra",
+    "city": "Paris",
+    "stadium": "Stade Bauer",
+    "capacity": 10000,
+    "founded": 1897,
+    "colors": {
+      "primary": "#006031",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-red-star.png",
+    "reputation": 55,
+    "transferBudget": 4000000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-reims",
+    "name": "Stade de Reims",
+    "shortName": "Reims",
+    "countryId": "country:fra",
+    "city": "Reims",
+    "stadium": "Stade Auguste Delaune",
+    "capacity": 21029,
+    "founded": 1931,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-reims.png",
+    "reputation": 66,
+    "transferBudget": 8000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-rodez",
+    "name": "Rodez AF",
+    "shortName": "Rodez",
+    "countryId": "country:fra",
+    "city": "Rodez",
+    "stadium": "Stade Paul Lignon",
+    "capacity": 5955,
+    "founded": 1929,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003D7C"
+    },
+    "logo": "/assets/clubs/fra-rodez.png",
+    "reputation": 53,
+    "transferBudget": 2500000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-saint-etienne",
+    "name": "AS Saint-Étienne",
+    "shortName": "Saint-Étienne",
+    "countryId": "country:fra",
+    "city": "Saint-Étienne",
+    "stadium": "Stade Geoffroy Guichard",
+    "capacity": 41965,
+    "founded": 1933,
+    "colors": {
+      "primary": "#007A45",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-saint-etienne.png",
+    "reputation": 71,
+    "transferBudget": 12000000,
+    "wageBudget": 18000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fra-troyes",
+    "name": "ES Troyes AC",
+    "shortName": "Troyes",
+    "countryId": "country:fra",
+    "city": "Troyes",
+    "stadium": "Stade de l'Aube",
+    "capacity": 21684,
+    "founded": 1986,
+    "colors": {
+      "primary": "#14508C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fra-troyes.png",
+    "reputation": 58,
+    "transferBudget": 5000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:fra-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]
