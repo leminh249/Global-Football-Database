@@ -15,7 +15,7 @@
     "logo": "/assets/clubs/esp-albacete.png",
     "reputation": 56,
     "transferBudget": 4000000,
-    "wageBudget": 9000000,
+    "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -36,7 +36,7 @@
     "logo": "/assets/clubs/esp-almeria.png",
     "reputation": 65,
     "transferBudget": 8000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -57,7 +57,7 @@
     "logo": "/assets/clubs/esp-andorra.png",
     "reputation": 56,
     "transferBudget": 4000000,
-    "wageBudget": 9000000,
+    "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -78,7 +78,7 @@
     "logo": "/assets/clubs/esp-burgos.png",
     "reputation": 60,
     "transferBudget": 5000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -99,7 +99,7 @@
     "logo": "/assets/clubs/esp-cadiz.png",
     "reputation": 62,
     "transferBudget": 6000000,
-    "wageBudget": 11000000,
+    "wageBudget": 5500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -120,7 +120,7 @@
     "logo": "/assets/clubs/esp-castellon.png",
     "reputation": 59,
     "transferBudget": 5000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -141,7 +141,7 @@
     "logo": "/assets/clubs/esp-ceuta.png",
     "reputation": 47,
     "transferBudget": 1500000,
-    "wageBudget": 6000000,
+    "wageBudget": 3000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -162,7 +162,7 @@
     "logo": "/assets/clubs/esp-cordoba.png",
     "reputation": 58,
     "transferBudget": 5000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -183,7 +183,7 @@
     "logo": "/assets/clubs/esp-cultural-leonesa.png",
     "reputation": 52,
     "transferBudget": 2000000,
-    "wageBudget": 7000000,
+    "wageBudget": 3500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -204,7 +204,7 @@
     "logo": "/assets/clubs/esp-deportivo-la-coruna.png",
     "reputation": 68,
     "transferBudget": 10000000,
-    "wageBudget": 15000000,
+    "wageBudget": 7500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -225,7 +225,7 @@
     "logo": "/assets/clubs/esp-eibar.png",
     "reputation": 61,
     "transferBudget": 5000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -246,7 +246,7 @@
     "logo": "/assets/clubs/esp-granada.png",
     "reputation": 66,
     "transferBudget": 8000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -267,7 +267,7 @@
     "logo": "/assets/clubs/esp-huesca.png",
     "reputation": 57,
     "transferBudget": 4000000,
-    "wageBudget": 9000000,
+    "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -288,7 +288,7 @@
     "logo": "/assets/clubs/esp-las-palmas.png",
     "reputation": 68,
     "transferBudget": 9000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -309,7 +309,7 @@
     "logo": "/assets/clubs/esp-leganes.png",
     "reputation": 63,
     "transferBudget": 8000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -330,7 +330,7 @@
     "logo": "/assets/clubs/esp-malaga.png",
     "reputation": 65,
     "transferBudget": 9000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -351,7 +351,7 @@
     "logo": "/assets/clubs/esp-mirandes.png",
     "reputation": 54,
     "transferBudget": 3000000,
-    "wageBudget": 8000000,
+    "wageBudget": 4000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -372,7 +372,7 @@
     "logo": "/assets/clubs/esp-racing-santander.png",
     "reputation": 65,
     "transferBudget": 8000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -393,7 +393,7 @@
     "logo": null,
     "reputation": 50,
     "transferBudget": 1000000,
-    "wageBudget": 5000000,
+    "wageBudget": 3000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -414,7 +414,7 @@
     "logo": "/assets/clubs/esp-sporting-gijon.png",
     "reputation": 66,
     "transferBudget": 8000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -435,7 +435,7 @@
     "logo": "/assets/clubs/esp-valladolid.png",
     "reputation": 64,
     "transferBudget": 9000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []
@@ -456,7 +456,7 @@
     "logo": "/assets/clubs/esp-zaragoza.png",
     "reputation": 60,
     "transferBudget": 5000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
     "tier": 2,
     "promotionHistory": []

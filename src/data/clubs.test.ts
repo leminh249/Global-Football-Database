@@ -73,6 +73,9 @@ describe('competition seed data', () => {
   });
 
   it('has local logo files for the ten domestic leagues and two UEFA competitions', () => {
+    const manifestCompetitionPaths = new Set(
+      Object.keys((manifest as { competitions: Record<string, string> }).competitions),
+    );
     const expectedLogoIds = [
       'competition:eng-premier-league',
       'competition:eng-championship',
@@ -96,6 +99,7 @@ describe('competition seed data', () => {
       if (comp.logo === null) continue;
       expect(comp.logo.startsWith('/assets/competitions/'), comp.id).toBe(true);
       expect(existsSync(publicPath(comp.logo)), comp.id).toBe(true);
+      expect(manifestCompetitionPaths.has(comp.logo), comp.id).toBe(true);
     }
   });
 });

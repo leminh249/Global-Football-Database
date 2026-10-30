@@ -15,7 +15,7 @@
     "logo": "/assets/clubs/eng-birmingham-city.png",
     "reputation": 63,
     "transferBudget": 12000000,
-    "wageBudget": 21000000,
+    "wageBudget": 10500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -36,7 +36,7 @@
     "logo": "/assets/clubs/eng-blackburn-rovers.png",
     "reputation": 58,
     "transferBudget": 5000000,
-    "wageBudget": 16000000,
+    "wageBudget": 8000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -57,7 +57,7 @@
     "logo": "/assets/clubs/eng-bristol-city.png",
     "reputation": 61,
     "transferBudget": 8000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -78,7 +78,7 @@
     "logo": "/assets/clubs/eng-charlton-athletic.png",
     "reputation": 56,
     "transferBudget": 4000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -99,7 +99,7 @@
     "logo": "/assets/clubs/eng-coventry-city.png",
     "reputation": 66,
     "transferBudget": 14000000,
-    "wageBudget": 22000000,
+    "wageBudget": 11000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -120,7 +120,7 @@
     "logo": "/assets/clubs/eng-derby-county.png",
     "reputation": 59,
     "transferBudget": 6000000,
-    "wageBudget": 17000000,
+    "wageBudget": 8500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -141,7 +141,7 @@
     "logo": "/assets/clubs/eng-hull-city.png",
     "reputation": 59,
     "transferBudget": 7000000,
-    "wageBudget": 17000000,
+    "wageBudget": 8500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-ipswich-town.png",
-    "reputation": 72,
+    "reputation": 68,
     "transferBudget": 15000000,
-    "wageBudget": 26000000,
+    "wageBudget": 13000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FDC614"
     },
     "logo": "/assets/clubs/eng-leicester-city.png",
-    "reputation": 75,
+    "reputation": 68,
     "transferBudget": 25000000,
-    "wageBudget": 30000000,
+    "wageBudget": 15000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -204,7 +204,7 @@
     "logo": "/assets/clubs/eng-middlesbrough.png",
     "reputation": 64,
     "transferBudget": 10000000,
-    "wageBudget": 20000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -225,7 +225,7 @@
     "logo": "/assets/clubs/eng-millwall.png",
     "reputation": 61,
     "transferBudget": 8000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -246,7 +246,7 @@
     "logo": "/assets/clubs/eng-norwich-city.png",
     "reputation": 62,
     "transferBudget": 9000000,
-    "wageBudget": 19000000,
+    "wageBudget": 9500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -267,7 +267,7 @@
     "logo": "/assets/clubs/eng-oxford-united.png",
     "reputation": 52,
     "transferBudget": 3000000,
-    "wageBudget": 12000000,
+    "wageBudget": 6000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -288,7 +288,7 @@
     "logo": "/assets/clubs/eng-portsmouth.png",
     "reputation": 56,
     "transferBudget": 4000000,
-    "wageBudget": 15000000,
+    "wageBudget": 7500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -309,7 +309,7 @@
     "logo": "/assets/clubs/eng-preston-north-end.png",
     "reputation": 57,
     "transferBudget": 4000000,
-    "wageBudget": 15000000,
+    "wageBudget": 7500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -330,7 +330,7 @@
     "logo": "/assets/clubs/eng-queens-park-rangers.png",
     "reputation": 58,
     "transferBudget": 5000000,
-    "wageBudget": 16000000,
+    "wageBudget": 8000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -351,7 +351,7 @@
     "logo": "/assets/clubs/eng-sheffield-united.png",
     "reputation": 64,
     "transferBudget": 10000000,
-    "wageBudget": 20000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -372,7 +372,7 @@
     "logo": "/assets/clubs/eng-sheffield-wednesday.png",
     "reputation": 55,
     "transferBudget": 3000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -391,9 +391,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-southampton.png",
-    "reputation": 74,
+    "reputation": 68,
     "transferBudget": 20000000,
-    "wageBudget": 28000000,
+    "wageBudget": 14000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -414,7 +414,7 @@
     "logo": "/assets/clubs/eng-stoke-city.png",
     "reputation": 62,
     "transferBudget": 9000000,
-    "wageBudget": 19000000,
+    "wageBudget": 9500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -435,7 +435,7 @@
     "logo": "/assets/clubs/eng-swansea-city.png",
     "reputation": 60,
     "transferBudget": 6000000,
-    "wageBudget": 17000000,
+    "wageBudget": 8500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -456,7 +456,7 @@
     "logo": "/assets/clubs/eng-watford.png",
     "reputation": 59,
     "transferBudget": 7000000,
-    "wageBudget": 17000000,
+    "wageBudget": 8500000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -477,7 +477,7 @@
     "logo": "/assets/clubs/eng-west-bromwich-albion.png",
     "reputation": 62,
     "transferBudget": 10000000,
-    "wageBudget": 20000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []
@@ -498,7 +498,7 @@
     "logo": "/assets/clubs/eng-wrexham.png",
     "reputation": 60,
     "transferBudget": 12000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:eng-championship",
     "tier": 2,
     "promotionHistory": []

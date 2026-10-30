@@ -105,7 +105,7 @@
     "type": "league",
     "countryId": "country:fra",
     "tier": 2,
-    "logo": "/assets/competitions/fra-ligue-2.png",
+    "logo": "/assets/competitions/fra-ligue-2.svg",
     "teamCount": 18,
     "format": "double_round_robin"
   },

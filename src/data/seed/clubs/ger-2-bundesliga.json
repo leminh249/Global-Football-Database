@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-hertha-bsc.png",
-    "reputation": 70,
+    "reputation": 68,
     "transferBudget": 16000000,
-    "wageBudget": 26000000,
+    "wageBudget": 13000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -36,7 +36,7 @@
     "logo": "/assets/clubs/ger-arminia-bielefeld.png",
     "reputation": 58,
     "transferBudget": 6000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -57,7 +57,7 @@
     "logo": "/assets/clubs/ger-bochum.png",
     "reputation": 63,
     "transferBudget": 9000000,
-    "wageBudget": 16000000,
+    "wageBudget": 8000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -78,7 +78,7 @@
     "logo": "/assets/clubs/ger-eintracht-braunschweig.png",
     "reputation": 57,
     "transferBudget": 5000000,
-    "wageBudget": 12000000,
+    "wageBudget": 6000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -99,7 +99,7 @@
     "logo": "/assets/clubs/ger-darmstadt-98.png",
     "reputation": 60,
     "transferBudget": 7000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -120,7 +120,7 @@
     "logo": "/assets/clubs/ger-dynamo-dresden.png",
     "reputation": 61,
     "transferBudget": 7000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -141,7 +141,7 @@
     "logo": "/assets/clubs/ger-fortuna-duesseldorf.png",
     "reputation": 64,
     "transferBudget": 10000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -162,7 +162,7 @@
     "logo": "/assets/clubs/ger-elversberg.png",
     "reputation": 62,
     "transferBudget": 9000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -183,7 +183,7 @@
     "logo": "/assets/clubs/ger-greuther-fuerth.png",
     "reputation": 56,
     "transferBudget": 4000000,
-    "wageBudget": 11000000,
+    "wageBudget": 5500000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -204,7 +204,7 @@
     "logo": "/assets/clubs/ger-hannover-96.png",
     "reputation": 66,
     "transferBudget": 10000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -225,7 +225,7 @@
     "logo": "/assets/clubs/ger-kaiserslautern.png",
     "reputation": 68,
     "transferBudget": 12000000,
-    "wageBudget": 20000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -246,7 +246,7 @@
     "logo": "/assets/clubs/ger-karlsruher-sc.png",
     "reputation": 59,
     "transferBudget": 7000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -262,12 +262,12 @@
     "founded": 1900,
     "colors": {
       "primary": "#FFFFFF",
-      "secondary": "#00543C"
+      "secondary": "#005CA9"
     },
     "logo": "/assets/clubs/ger-holstein-kiel.png",
     "reputation": 62,
     "transferBudget": 7000000,
-    "wageBudget": 14000000,
+    "wageBudget": 7000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -288,7 +288,7 @@
     "logo": "/assets/clubs/ger-magdeburg.png",
     "reputation": 60,
     "transferBudget": 7000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -304,12 +304,12 @@
     "founded": 1906,
     "colors": {
       "primary": "#FFFFFF",
-      "secondary": "#000000"
+      "secondary": "#008C45"
     },
     "logo": "/assets/clubs/ger-preussen-muenster.png",
     "reputation": 52,
     "transferBudget": 3000000,
-    "wageBudget": 10000000,
+    "wageBudget": 5000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -330,7 +330,7 @@
     "logo": "/assets/clubs/ger-nuernberg.png",
     "reputation": 64,
     "transferBudget": 10000000,
-    "wageBudget": 18000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -351,7 +351,7 @@
     "logo": "/assets/clubs/ger-paderborn.png",
     "reputation": 59,
     "transferBudget": 7000000,
-    "wageBudget": 13000000,
+    "wageBudget": 6500000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
@@ -370,9 +370,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-schalke-04.png",
-    "reputation": 72,
+    "reputation": 68,
     "transferBudget": 20000000,
-    "wageBudget": 30000000,
+    "wageBudget": 15000000,
     "competitionId": "competition:ger-2-bundesliga",
     "tier": 2,
     "promotionHistory": []
