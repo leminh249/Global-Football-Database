@@ -1,0 +1,64 @@
+import { POSITION_GROUP } from '../../domain/constants';
+import type { Club, Player, PlayerClubHistory, Position } from '../../domain/types';
+import type { Rng } from '../rng';
+
+const MIN_HISTORY_AGE = 24;
+const MAX_HISTORY_ENTRIES = 3;
+
+export function seedPreCareerHistory(
+  player: Player,
+  clubs: Club[],
+  rng: Rng,
+  currentSeasonYear: number,
+): Player {
+  if (clubs.length === 0) {
+    return { ...player, clubHistory: [] };
+  }
+
+  const age = currentSeasonYear - Number(player.birthDate.slice(0, 4));
+  if (!Number.isFinite(age) || age < MIN_HISTORY_AGE) {
+    return { ...player, clubHistory: [] };
+  }
+
+  const seasonCount = rng.int(0, MAX_HISTORY_ENTRIES);
+  const history: PlayerClubHistory[] = [];
+  let remainingEntries = MAX_HISTORY_ENTRIES;
+
+  // Walk from the oldest prior season to the most recent one so the history
+  // reads chronologically. A season may contain two clubs (a mid-season move),
+  // but the total stays within the three-entry contract.
+  for (let offset = seasonCount; offset >= 1 && remainingEntries > 0; offset -= 1) {
+    const seasonYear = currentSeasonYear - offset;
+    const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
+    const clubCount = Math.min(remainingEntries, rng.int(1, 2));
+    const seasonClubs = rng.shuffle(clubs).slice(0, clubCount);
+
+    for (const club of seasonClubs) {
+      const appearances = rng.int(0, 34);
+      const { goals, assists } = statLine(player.position, appearances, rng);
+      history.push({ seasonId, clubId: club.id, appearances, goals, assists });
+    }
+
+    remainingEntries -= clubCount;
+  }
+
+  return { ...player, clubHistory: history };
+}
+
+function statLine(
+  position: Position,
+  appearances: number,
+  rng: Rng,
+): { goals: number; assists: number } {
+  const group = POSITION_GROUP[position];
+  if (group === 'GK') {
+    return { goals: 0, assists: rng.int(0, Math.min(2, appearances)) };
+  }
+
+  const goalCeiling = group === 'DEF' ? 4 : group === 'MID' ? 12 : 24;
+  const assistCeiling = group === 'DEF' ? 6 : group === 'MID' ? 14 : 14;
+  return {
+    goals: rng.int(0, Math.min(goalCeiling, appearances)),
+    assists: rng.int(0, Math.min(assistCeiling, appearances)),
+  };
+}
