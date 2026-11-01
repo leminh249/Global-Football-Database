@@ -48,4 +48,37 @@ describe('generateClubStaff', () => {
     }
     expect(new Set(a.map((member) => member.displayName)).size).toBe(2);
   });
+
+  it('reuses a caller ID set so replacements cannot overwrite released staff', () => {
+    const slug = club.id.replace(/^club:/, '');
+    const releasedHeadCoachId = `staff:${slug}-head-001`;
+    const existingIds = new Set([releasedHeadCoachId]);
+    const staff = generateClubStaff({
+      club,
+      countries: countryMap,
+      namePools,
+      rng: createRng('staff-replacement'),
+      seasonYear: 2025,
+      existingIds,
+    });
+    expect(staff.map((member) => member.id)).not.toContain(releasedHeadCoachId);
+    expect(staff.every((member) => existingIds.has(member.id))).toBe(true);
+  });
+
+  it('keeps IDs disjoint across clubs', () => {
+    const ids = new Set<string>();
+    for (const squadClub of loadClubs().slice(0, 3)) {
+      for (const member of generateClubStaff({
+        club: squadClub,
+        countries: countryMap,
+        namePools,
+        rng: createRng(`staff-cross:${squadClub.id}`),
+        seasonYear: 2025,
+      })) {
+        expect(ids.has(member.id)).toBe(false);
+        ids.add(member.id);
+      }
+    }
+    expect(ids.size).toBe(6);
+  });
 });

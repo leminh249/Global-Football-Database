@@ -17,6 +17,7 @@ export interface StaffGenerationInput {
   namePools: Record<CountryId, NamePool>;
   rng: Rng;
   seasonYear: number;
+  existingIds?: Set<string>;
 }
 
 type StaffRole = Staff['role'];
@@ -46,6 +47,7 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
     (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
   );
   const usedNames = new Set<string>();
+  const usedIds = collectExistingIds(input);
   const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
 
   return ROLES.map((role) => {
@@ -55,9 +57,13 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
     const pool = foreign ? requirePool(namePools, countryId) : clubPool;
     const name = takeUniqueName(country, pool, rng, usedNames);
     const age = rng.int(35, 65);
+    const nextId = createIdSequence(
+      `staff:${clubSlug(club)}-${role === 'head_coach' ? 'head' : 'assistant'}`,
+      usedIds,
+    );
 
     return {
-      id: `staff:${clubSlug(club)}-${role === 'head_coach' ? 'head' : 'assistant'}-001`,
+      id: nextId(),
       clubId: club.id,
       retired: false,
       role,
@@ -95,6 +101,25 @@ function requirePool(namePools: Record<CountryId, NamePool>, countryId: CountryI
 
 function clubSlug(club: Club): string {
   return club.id.startsWith('club:') ? club.id.slice('club:'.length) : club.id;
+}
+
+function collectExistingIds(input: StaffGenerationInput): Set<string> {
+  // Reuse the caller's set so replacements issued in one lifecycle pass cannot
+  // overwrite staff records that were just released to free agency.
+  return input.existingIds ?? new Set<string>();
+}
+
+function createIdSequence(prefix: string, usedIds: Set<string>): () => string {
+  let counter = 1;
+  return () => {
+    let id: string;
+    do {
+      id = `${prefix}-${String(counter).padStart(3, '0')}`;
+      counter += 1;
+    } while (usedIds.has(id));
+    usedIds.add(id);
+    return id;
+  };
 }
 
 function takeUniqueName(
