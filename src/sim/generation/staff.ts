@@ -1,0 +1,145 @@
+import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import type {
+  Club,
+  Country,
+  CountryId,
+  Formation,
+  NamePool,
+  Staff,
+  StaffAttributes,
+} from '../../domain/types';
+import type { Rng } from '../rng';
+import { generatePersonName, type GeneratedName } from './names';
+
+export interface StaffGenerationInput {
+  club: Club;
+  countries: Record<CountryId, Country>;
+  namePools: Record<CountryId, NamePool>;
+  rng: Rng;
+  seasonYear: number;
+}
+
+type StaffRole = Staff['role'];
+
+const ROLES: readonly StaffRole[] = ['head_coach', 'assistant'];
+const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
+const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
+const FOREIGN_CHANCE = 0.4;
+const NAME_ATTEMPTS = 25;
+const MAX_DISPLAY_NAME_LENGTH = 20;
+
+const ROLE_OFFSETS: Record<StaffRole, StaffAttributes> = {
+  head_coach: { tactics: 7, motivation: 5, youth: -4, negotiation: 0 },
+  assistant: { tactics: -3, motivation: 0, youth: 6, negotiation: 5 },
+};
+
+const ROLE_SALARY_SHARE: Record<StaffRole, number> = {
+  head_coach: 0.02,
+  assistant: 0.01,
+};
+
+export function generateClubStaff(input: StaffGenerationInput): Staff[] {
+  const { club, countries, namePools, rng, seasonYear } = input;
+  const clubCountry = requireCountry(countries, club.countryId);
+  const clubPool = requirePool(namePools, club.countryId);
+  const foreignCountryIds = FOOTBALL_POWERS.filter(
+    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
+  );
+  const usedNames = new Set<string>();
+  const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
+
+  return ROLES.map((role) => {
+    const foreign = foreignCountryIds.length > 0 && rng.chance(FOREIGN_CHANCE);
+    const countryId = foreign ? rng.pick(foreignCountryIds) : club.countryId;
+    const country = foreign ? requireCountry(countries, countryId) : clubCountry;
+    const pool = foreign ? requirePool(namePools, countryId) : clubPool;
+    const name = takeUniqueName(country, pool, rng, usedNames);
+    const age = rng.int(35, 65);
+
+    return {
+      id: `staff:${clubSlug(club)}-${role === 'head_coach' ? 'head' : 'assistant'}-001`,
+      clubId: club.id,
+      retired: false,
+      role,
+      firstName: name.firstName,
+      lastName: name.lastName,
+      displayName: name.displayName,
+      fullName: name.fullName,
+      birthDate: `${seasonYear - age}-06-15`,
+      nationalityId: countryId,
+      attributes: buildAttributes(role, club, rng),
+      preferredFormation: rng.pick(FORMATIONS),
+      style: rng.pick(STYLES),
+      salary: Math.max(50_000, Math.round((club.wageBudget * ROLE_SALARY_SHARE[role]) / 1000) * 1000),
+      contractUntilSeason: seasonYear + rng.int(1, 4),
+      clubHistory: [{ seasonId, clubId: club.id, role }],
+    };
+  });
+}
+
+function requireCountry(countries: Record<CountryId, Country>, countryId: CountryId): Country {
+  const country = countries[countryId];
+  if (!country) {
+    throw new Error(`Unknown country: ${countryId}`);
+  }
+  return country;
+}
+
+function requirePool(namePools: Record<CountryId, NamePool>, countryId: CountryId): NamePool {
+  const pool = namePools[countryId];
+  if (!pool) {
+    throw new Error(`Missing name pool for country: ${countryId}`);
+  }
+  return pool;
+}
+
+function clubSlug(club: Club): string {
+  return club.id.startsWith('club:') ? club.id.slice('club:'.length) : club.id;
+}
+
+function takeUniqueName(
+  country: Country,
+  pool: NamePool,
+  rng: Rng,
+  usedNames: Set<string>,
+): GeneratedName {
+  let candidate = generatePersonName(country, pool, rng);
+  for (let attempt = 0; attempt < NAME_ATTEMPTS; attempt += 1) {
+    if (!usedNames.has(candidate.displayName)) {
+      usedNames.add(candidate.displayName);
+      return candidate;
+    }
+    candidate = generatePersonName(country, pool, rng);
+  }
+
+  const base = candidate.displayName.replace(/\s+\d+$/, '');
+  let suffixNumber = 2;
+  let displayName: string;
+  do {
+    const suffix = ` ${suffixNumber}`;
+    displayName = `${base.slice(0, MAX_DISPLAY_NAME_LENGTH - suffix.length).trimEnd()}${suffix}`;
+    suffixNumber += 1;
+  } while (usedNames.has(displayName));
+  usedNames.add(displayName);
+
+  return { ...candidate, displayName };
+}
+
+function buildAttributes(role: StaffRole, club: Club, rng: Rng): StaffAttributes {
+  const target = clamp(
+    Math.round(42 + club.reputation * 0.32 - (club.tier === 2 ? 5 : 0) + rng.int(-6, 6)),
+    35,
+    88,
+  );
+  const offsets = ROLE_OFFSETS[role];
+  return {
+    tactics: clamp(target + offsets.tactics + rng.int(-4, 4), 30, 95),
+    motivation: clamp(target + offsets.motivation + rng.int(-4, 4), 30, 95),
+    youth: clamp(target + offsets.youth + rng.int(-4, 4), 30, 95),
+    negotiation: clamp(target + offsets.negotiation + rng.int(-4, 4), 30, 95),
+  };
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}

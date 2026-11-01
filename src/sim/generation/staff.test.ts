@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
+import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import { createRng } from '../rng';
+import { generateClubStaff } from './staff';
+
+const countries = loadCountries();
+const namePools = loadNamePools();
+const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
+const club = loadClubs()[0];
+
+describe('generateClubStaff', () => {
+  it('creates one head coach and one assistant', () => {
+    const staff = generateClubStaff({ club, countries: countryMap, namePools, rng: createRng('staff-seed'), seasonYear: 2025 });
+    expect(staff).toHaveLength(2);
+    expect(staff.map((s) => s.role).sort()).toEqual(['assistant', 'head_coach']);
+    expect(staff.every((s) => s.clubId === club.id)).toBe(true);
+    expect(staff.every((s) => s.attributes.tactics >= 30 && s.attributes.tactics <= 95)).toBe(true);
+  });
+
+  it('satisfies the staff invariants and is deterministic', () => {
+    const input = { club, countries: countryMap, namePools, rng: createRng('staff-invariants'), seasonYear: 2025 };
+    const a = generateClubStaff(input);
+    const b = generateClubStaff({ ...input, rng: createRng('staff-invariants') });
+    expect(a).toEqual(b);
+
+    expect(new Set(a.map((member) => member.id)).size).toBe(2);
+    for (const member of a) {
+      expect(member.id).toMatch(/^staff:[a-z0-9-]+-(head|assistant)-001$/);
+      expect(member.retired).toBe(false);
+      expect(member.displayName.length).toBeLessThanOrEqual(20);
+      expect(member.nationalityId === club.countryId || FOOTBALL_POWERS.includes(member.nationalityId)).toBe(true);
+      const age = 2025 - Number(member.birthDate.slice(0, 4));
+      expect(age).toBeGreaterThanOrEqual(35);
+      expect(age).toBeLessThanOrEqual(65);
+      expect(member.contractUntilSeason).toBeGreaterThanOrEqual(2026);
+      expect(member.contractUntilSeason).toBeLessThanOrEqual(2029);
+      expect(member.salary).toBeGreaterThan(0);
+      expect(member.preferredFormation in FORMATION_SLOTS).toBe(true);
+      expect(['attacking', 'balanced', 'defensive']).toContain(member.style);
+      expect(member.clubHistory).toEqual([
+        { seasonId: 'season:2025-26', clubId: club.id, role: member.role },
+      ]);
+      for (const value of Object.values(member.attributes)) {
+        expect(value).toBeGreaterThanOrEqual(30);
+        expect(value).toBeLessThanOrEqual(95);
+      }
+    }
+    expect(new Set(a.map((member) => member.displayName)).size).toBe(2);
+  });
+});
