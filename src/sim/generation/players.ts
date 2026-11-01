@@ -1,0 +1,508 @@
+import {
+  FOOTBALL_POWERS,
+  POSITION_GROUP,
+  SQUAD_POSITION_QUOTA,
+  SQUAD_SIZE,
+} from '../../domain/constants';
+import type {
+  Club,
+  Country,
+  CountryId,
+  Foot,
+  NamePool,
+  Player,
+  PlayerAttributes,
+  Position,
+} from '../../domain/types';
+import type { Rng } from '../rng';
+import { generatePersonName, type GeneratedName } from './names';
+
+export interface PlayerGenerationInput {
+  club: Club;
+  countries: Record<CountryId, Country>;
+  namePools: Record<CountryId, NamePool>;
+  rng: Rng;
+  seasonYear: number;
+  existingIds?: Set<string>;
+  existingPlayers?: readonly Player[];
+}
+
+type OutfieldGroup = 'DEF' | 'MID' | 'FWD';
+type Group = 'GK' | OutfieldGroup;
+type AttributeValues = Omit<PlayerAttributes, 'potential'>;
+type AttributeKey = keyof AttributeValues;
+
+const MAX_DISPLAY_NAME_LENGTH = 20;
+const NAME_ATTEMPTS = 25;
+const SQUAD_WAGE_SHARE = 0.65;
+const MIN_VALUE = 50_000;
+
+// Fixed 26-slot opening distribution: the group totals are 3/8/8/7.
+const SQUAD_SLOTS: readonly Position[] = [
+  'GK', 'GK', 'GK',
+  'LB', 'LB', 'CB', 'CB', 'CB', 'CB', 'RB', 'RB',
+  'DM', 'DM', 'CM', 'CM', 'CM', 'CM', 'AM', 'AM',
+  'LW', 'LW', 'ST', 'ST', 'ST', 'RW', 'RW',
+];
+
+const GROUP_SLOTS: Record<Group, readonly Position[]> = {
+  GK: ['GK', 'GK', 'GK'],
+  DEF: ['LB', 'LB', 'CB', 'CB', 'CB', 'CB', 'RB', 'RB'],
+  MID: ['DM', 'DM', 'CM', 'CM', 'CM', 'CM', 'AM', 'AM'],
+  FWD: ['LW', 'LW', 'ST', 'ST', 'ST', 'RW', 'RW'],
+};
+
+const OUTFIELD_GROUPS: readonly OutfieldGroup[] = ['DEF', 'MID', 'FWD'];
+
+const SECONDARY_POSITIONS: Record<Position, readonly Position[]> = {
+  GK: [],
+  CB: ['LB', 'RB', 'DM'],
+  LB: ['CB', 'LW', 'DM'],
+  RB: ['CB', 'RW', 'DM'],
+  DM: ['CM', 'CB'],
+  CM: ['DM', 'AM'],
+  AM: ['CM', 'LW', 'RW', 'ST'],
+  LW: ['RW', 'AM', 'ST'],
+  RW: ['LW', 'AM', 'ST'],
+  ST: ['LW', 'RW', 'AM'],
+};
+
+const PHYSIQUE: Record<Position, { height: readonly [number, number]; weight: readonly [number, number] }> = {
+  GK: { height: [185, 200], weight: [78, 95] },
+  CB: { height: [183, 196], weight: [75, 92] },
+  LB: { height: [170, 186], weight: [63, 80] },
+  RB: { height: [170, 186], weight: [63, 80] },
+  DM: { height: [175, 191], weight: [68, 85] },
+  CM: { height: [172, 190], weight: [66, 84] },
+  AM: { height: [168, 184], weight: [60, 78] },
+  LW: { height: [168, 184], weight: [60, 78] },
+  RW: { height: [168, 184], weight: [60, 78] },
+  ST: { height: [175, 194], weight: [70, 90] },
+};
+
+const OVERALL_WEIGHTS: Record<Group, Partial<Record<AttributeKey, number>>> = {
+  GK: { goalkeeping: 0.75, physical: 0.15, passing: 0.10 },
+  DEF: { defending: 0.45, physical: 0.25, pace: 0.15, passing: 0.15 },
+  MID: { passing: 0.30, dribbling: 0.25, defending: 0.15, physical: 0.15, shooting: 0.10, pace: 0.05 },
+  FWD: { shooting: 0.35, pace: 0.25, dribbling: 0.25, physical: 0.10, passing: 0.05 },
+};
+
+const ATTRIBUTE_PROFILES: Record<Group, Record<AttributeKey, number>> = {
+  GK: {
+    pace: -22, shooting: -30, passing: -8, dribbling: -22,
+    defending: -20, physical: 2, goalkeeping: 14,
+  },
+  DEF: {
+    pace: 2, shooting: -16, passing: -2, dribbling: -8,
+    defending: 12, physical: 5, goalkeeping: 0,
+  },
+  MID: {
+    pace: 0, shooting: 2, passing: 10, dribbling: 8,
+    defending: 0, physical: 2, goalkeeping: 0,
+  },
+  FWD: {
+    pace: 8, shooting: 12, passing: -4, dribbling: 7,
+    defending: -15, physical: 2, goalkeeping: 0,
+  },
+};
+
+interface DraftPlayer {
+  player: Player;
+  age: number;
+  overall: number;
+}
+
+export function generateSquad(input: PlayerGenerationInput): Player[] {
+  const { club, countries, namePools, rng, seasonYear } = input;
+  const clubCountry = requireCountry(countries, club.countryId);
+  const clubPool = requirePool(namePools, club.countryId);
+
+  const usedIds = collectExistingIds(input);
+  const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
+  const nextId = createIdSequence(`player:${clubSlug(club)}`, usedIds);
+
+  const naturalizedCount = 2;
+  const foreignCount = club.tier === 1 ? rng.int(8, 13) : rng.int(4, 9);
+  const shuffledSlots = rng.shuffle(SQUAD_SLOTS.map((_, index) => index));
+  const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
+  const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
+
+  const foreignCountryIds = FOOTBALL_POWERS.filter(
+    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
+  );
+  if (foreignCountryIds.length === 0) {
+    throw new Error(`No foreign name pools are available for ${club.id}`);
+  }
+
+  const drafts: DraftPlayer[] = SQUAD_SLOTS.map((position, index) => {
+    const naturalized = naturalizedSlots.has(index);
+    const foreign = foreignSlots.has(index);
+
+    let nationalityId: CountryId;
+    let birthCountryId: CountryId;
+    let secondNationalityId: CountryId | undefined;
+    let nameCountry: Country;
+    let namePool: NamePool;
+
+    if (naturalized) {
+      birthCountryId = rng.pick(foreignCountryIds);
+      secondNationalityId = birthCountryId;
+      nationalityId = club.countryId;
+      nameCountry = requireCountry(countries, birthCountryId);
+      namePool = requirePool(namePools, birthCountryId);
+    } else if (foreign) {
+      birthCountryId = rng.pick(foreignCountryIds);
+      nationalityId = birthCountryId;
+      nameCountry = requireCountry(countries, birthCountryId);
+      namePool = requirePool(namePools, birthCountryId);
+    } else {
+      nationalityId = club.countryId;
+      birthCountryId = club.countryId;
+      nameCountry = clubCountry;
+      namePool = clubPool;
+    }
+
+    const name = takeUniqueName(nameCountry, namePool, rng, naturalized, usedNames);
+    const group = POSITION_GROUP[position];
+    const age = rng.int(18, 36);
+    const target = targetAbility(club, rng);
+    const current = buildAttributes(target, group, rng);
+    const overall = calculateOverall(current, group);
+    const attributes: PlayerAttributes = {
+      ...current,
+      potential: potentialFor(overall, age, rng),
+    };
+    const physique = PHYSIQUE[position];
+
+    const player: Player = {
+      id: nextId(),
+      clubId: club.id,
+      retired: false,
+      firstName: name.firstName,
+      lastName: name.lastName,
+      displayName: name.displayName,
+      fullName: name.fullName,
+      birthDate: birthDateFor(seasonYear, age),
+      nationalityId,
+      ...(secondNationalityId ? { secondNationalityId } : {}),
+      birthCountryId,
+      naturalized,
+      position,
+      secondaryPositions: secondaryPositionsFor(position, group, rng),
+      foot: pickFoot(position, rng),
+      heightCm: rng.int(physique.height[0], physique.height[1]),
+      weightKg: rng.int(physique.weight[0], physique.weight[1]),
+      attributes,
+      value: calculateValue(overall, age, club),
+      salary: 0,
+      contractUntilSeason: seasonYear + rng.int(1, 5),
+      form: Math.round((5 + rng.next() * 2.5) * 10) / 10,
+      morale: rng.int(60, 90),
+      fitness: rng.int(85, 100),
+      injuryProneness: rng.int(20, 80),
+      discipline: rng.int(40, 85),
+      injury: null,
+      injuryHistory: [],
+      suspensionMatches: 0,
+      seasonStats: {
+        appearances: 0,
+        goals: 0,
+        assists: 0,
+        yellowCards: 0,
+        redCards: 0,
+        minutes: 0,
+        ratingSum: 0,
+      },
+      clubHistory: [],
+      transferHistory: [],
+    };
+
+    return { player, age, overall };
+  });
+
+  const salaries = allocateSalaries(drafts, club);
+  return drafts.map(({ player }, index) => ({ ...player, salary: salaries[index] }));
+}
+
+export function generateYouthPlayer(input: PlayerGenerationInput): Player {
+  const { club, countries, namePools, rng, seasonYear } = input;
+  const clubCountry = requireCountry(countries, club.countryId);
+  const clubPool = requirePool(namePools, club.countryId);
+
+  const usedIds = collectExistingIds(input);
+  const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
+
+  const group = chooseYouthGroup(input.existingPlayers, rng);
+  const position = rng.pick(GROUP_SLOTS[group]);
+  const age = rng.int(16, 18);
+  const current = buildYouthAttributes(group, rng);
+  const overall = calculateOverall(current, group);
+  const potential = Math.max(overall, rng.int(70, 95));
+  const attributes: PlayerAttributes = { ...current, potential };
+  const physique = PHYSIQUE[position];
+  const name = takeUniqueName(clubCountry, clubPool, rng, false, usedNames);
+  const nextId = createIdSequence(`player:${clubSlug(club)}-youth`, usedIds);
+  const youthSalary = Math.max(10_000, Math.min(Math.round(club.wageBudget * 0.01 / 1000) * 1000, club.wageBudget));
+
+  return {
+    id: nextId(),
+    clubId: club.id,
+    retired: false,
+    firstName: name.firstName,
+    lastName: name.lastName,
+    displayName: name.displayName,
+    fullName: name.fullName,
+    birthDate: birthDateFor(seasonYear, age),
+    nationalityId: club.countryId,
+    birthCountryId: club.countryId,
+    naturalized: false,
+    position,
+    secondaryPositions: secondaryPositionsFor(position, group, rng),
+    foot: pickFoot(position, rng),
+    heightCm: rng.int(physique.height[0], physique.height[1]),
+    weightKg: rng.int(physique.weight[0], physique.weight[1]),
+    attributes,
+    value: calculateValue(overall, age, club),
+    salary: youthSalary,
+    contractUntilSeason: seasonYear + rng.int(2, 5),
+    form: Math.round((5 + rng.next() * 2.5) * 10) / 10,
+    morale: rng.int(60, 90),
+    fitness: rng.int(85, 100),
+    injuryProneness: rng.int(20, 80),
+    discipline: rng.int(40, 85),
+    injury: null,
+    injuryHistory: [],
+    suspensionMatches: 0,
+    seasonStats: {
+      appearances: 0,
+      goals: 0,
+      assists: 0,
+      yellowCards: 0,
+      redCards: 0,
+      minutes: 0,
+      ratingSum: 0,
+    },
+    clubHistory: [],
+    transferHistory: [],
+  };
+}
+
+function requireCountry(countries: Record<CountryId, Country>, countryId: CountryId): Country {
+  const country = countries[countryId];
+  if (!country) {
+    throw new Error(`Unknown country: ${countryId}`);
+  }
+  return country;
+}
+
+function requirePool(namePools: Record<CountryId, NamePool>, countryId: CountryId): NamePool {
+  const pool = namePools[countryId];
+  if (!pool) {
+    throw new Error(`Missing name pool for country: ${countryId}`);
+  }
+  return pool;
+}
+
+function clubSlug(club: Club): string {
+  return club.id.startsWith('club:') ? club.id.slice('club:'.length) : club.id;
+}
+
+function collectExistingIds(input: PlayerGenerationInput): Set<string> {
+  // Reuse the caller's set rather than copying it: off-season youth intake
+  // passes one shared set across calls, and generated IDs must be visible to
+  // the next call so two youth players cannot receive the same ID.
+  const usedIds = input.existingIds ?? new Set<string>();
+  for (const player of input.existingPlayers ?? []) {
+    usedIds.add(player.id);
+  }
+  return usedIds;
+}
+
+function createIdSequence(prefix: string, usedIds: Set<string>): () => string {
+  let counter = 1;
+  return () => {
+    let id: string;
+    do {
+      id = `${prefix}-${String(counter).padStart(3, '0')}`;
+      counter += 1;
+    } while (usedIds.has(id));
+    usedIds.add(id);
+    return id;
+  };
+}
+
+function takeUniqueName(
+  country: Country,
+  pool: NamePool,
+  rng: Rng,
+  naturalized: boolean,
+  usedNames: Set<string>,
+): GeneratedName {
+  let candidate = generatePersonName(country, pool, rng, naturalized ? { naturalized } : undefined);
+  for (let attempt = 0; attempt < NAME_ATTEMPTS; attempt += 1) {
+    if (!usedNames.has(candidate.displayName)) {
+      usedNames.add(candidate.displayName);
+      return candidate;
+    }
+    candidate = generatePersonName(country, pool, rng, naturalized ? { naturalized } : undefined);
+  }
+
+  // Deterministic fallback for name-pool exhaustion. The suffix keeps the
+  // display name within the 20-character limit.
+  const base = candidate.displayName.replace(/\s+\d+$/, '');
+  let suffixNumber = 2;
+  let displayName: string;
+  do {
+    const suffix = ` ${suffixNumber}`;
+    displayName = `${base.slice(0, MAX_DISPLAY_NAME_LENGTH - suffix.length).trimEnd()}${suffix}`;
+    suffixNumber += 1;
+  } while (usedNames.has(displayName));
+  usedNames.add(displayName);
+
+  return { ...candidate, displayName };
+}
+
+function targetAbility(club: Club, rng: Rng): number {
+  const reputationBase = 44 + club.reputation * 0.34;
+  const tierPenalty = club.tier === 2 ? 6 : 0;
+  return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 35, 90);
+}
+
+function buildAttributes(target: number, group: Group, rng: Rng): AttributeValues {
+  const profile = ATTRIBUTE_PROFILES[group];
+  const attributes = {} as AttributeValues;
+  for (const key of attributeKeys()) {
+    if (key === 'goalkeeping' && group !== 'GK') {
+      // Outfield players keep a low, non-specialist goalkeeping rating.
+      attributes[key] = rng.int(30, 45);
+      continue;
+    }
+    attributes[key] = clamp(target + profile[key] + rng.int(-4, 4), 30, 95);
+  }
+  return attributes;
+}
+
+function buildYouthAttributes(group: Group, rng: Rng): AttributeValues {
+  const profile = ATTRIBUTE_PROFILES[group];
+  const base = rng.int(40, 50);
+  const attributes = {} as AttributeValues;
+  for (const key of attributeKeys()) {
+    if (key === 'goalkeeping' && group !== 'GK') {
+      attributes[key] = rng.int(35, 42);
+      continue;
+    }
+    attributes[key] = clamp(base + profile[key] + rng.int(-4, 4), 35, 60);
+  }
+  return attributes;
+}
+
+function attributeKeys(): readonly AttributeKey[] {
+  return ['pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical', 'goalkeeping'];
+}
+
+function calculateOverall(attributes: AttributeValues, group: Group): number {
+  const weights = OVERALL_WEIGHTS[group];
+  let total = 0;
+  for (const key of attributeKeys()) {
+    total += attributes[key] * (weights[key] ?? 0);
+  }
+  return Math.round(total);
+}
+
+function potentialFor(overall: number, age: number, rng: Rng): number {
+  const maxGrowth = age <= 20 ? 17 : age <= 23 ? 12 : age <= 26 ? 6 : age <= 29 ? 3 : 1;
+  return clamp(overall + rng.int(1, maxGrowth), overall, 95);
+}
+
+function calculateValue(overall: number, age: number, club: Club): number {
+  const ability = Math.max(overall - 45, 5) ** 2 * 14_000;
+  const ageFactor = age <= 20 ? 1.05 : age <= 23 ? 1.2 : age <= 28 ? 1.3 : age <= 30 ? 0.9 : age <= 32 ? 0.65 : age <= 34 ? 0.45 : 0.3;
+  const reputationFactor = 0.45 + club.reputation / 100;
+  const tierFactor = club.tier === 1 ? 1 : 0.35;
+  const raw = ability * ageFactor * reputationFactor * tierFactor;
+  return Math.max(MIN_VALUE, Math.round(raw / 1000) * 1000);
+}
+
+function allocateSalaries(drafts: readonly DraftPlayer[], club: Club): number[] {
+  const pool = Math.floor(club.wageBudget * SQUAD_WAGE_SHARE);
+  const weights = drafts.map(({ overall, age }) => salaryWeight(overall, age));
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const salaries = weights.map((weight) => {
+    const raw = pool * (weight / totalWeight);
+    return Math.max(1000, Math.floor(raw / 1000) * 1000);
+  });
+
+  const total = salaries.reduce((sum, salary) => sum + salary, 0);
+  if (total <= club.wageBudget) {
+    return salaries;
+  }
+
+  const scale = club.wageBudget / total;
+  return salaries.map((salary) => Math.max(1, Math.floor(salary * scale)));
+}
+
+function salaryWeight(overall: number, age: number): number {
+  const ability = Math.max(overall - 35, 5) ** 2;
+  const ageFactor = age <= 23 ? 0.8 : age <= 29 ? 1 : age <= 32 ? 0.9 : 0.75;
+  return ability * ageFactor;
+}
+
+function secondaryPositionsFor(position: Position, group: Group, rng: Rng): Position[] {
+  if (group === 'GK') {
+    return [];
+  }
+  const count = rng.int(0, 2);
+  if (count === 0) {
+    return [];
+  }
+  return rng.shuffle(SECONDARY_POSITIONS[position]).slice(0, count);
+}
+
+function pickFoot(position: Position, rng: Rng): Foot {
+  // Goalkeepers also have a dominant foot; "both" is rare everywhere.
+  const leftWeight = position === 'LB' || position === 'LW' ? 45 : 22;
+  const rightWeight = position === 'LB' || position === 'LW' ? 50 : 73;
+  return rng.weighted<Foot>([
+    { value: 'right', weight: rightWeight },
+    { value: 'left', weight: leftWeight },
+    { value: 'both', weight: 5 },
+  ]);
+}
+
+function birthDateFor(seasonYear: number, age: number): string {
+  // A mid-year date keeps the calendar-year age stable in every timezone.
+  return `${seasonYear - age}-06-15`;
+}
+
+function chooseYouthGroup(existingPlayers: readonly Player[] | undefined, rng: Rng): OutfieldGroup {
+  if (!existingPlayers || existingPlayers.length === 0) {
+    return rng.pick(OUTFIELD_GROUPS);
+  }
+
+  const active = existingPlayers.filter((player) => !player.retired);
+  const counts: Record<OutfieldGroup, number> = { DEF: 0, MID: 0, FWD: 0 };
+  for (const player of active) {
+    const group = POSITION_GROUP[player.position];
+    if (group !== 'GK') {
+      counts[group] += 1;
+    }
+  }
+
+  let best: OutfieldGroup = OUTFIELD_GROUPS[0];
+  let bestShortfall = Number.NEGATIVE_INFINITY;
+  for (const group of OUTFIELD_GROUPS) {
+    const expected = (SQUAD_POSITION_QUOTA[group] / SQUAD_SIZE) * active.length;
+    const shortfall = expected - counts[group];
+    // Strict comparison keeps the OUTFIELD_GROUPS order as the deterministic
+    // tie-breaker.
+    if (shortfall > bestShortfall) {
+      best = group;
+      bestShortfall = shortfall;
+    }
+  }
+  return best;
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
