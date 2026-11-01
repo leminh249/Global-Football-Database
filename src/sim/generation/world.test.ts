@@ -77,7 +77,7 @@ describe('createNewGame', () => {
     expect(naturalized.every((player) => Boolean(player.secondNationalityId) && player.birthCountryId !== player.nationalityId)).toBe(true);
   }, 60_000);
 
-  it('creates the initial season shell with domestic tables and empty continental draws', () => {
+  it('creates the initial season with domestic tables and both UEFA league phases', () => {
     const game = createNewGame('shell-seed');
     const season = game.seasons[0];
     expect(season.id).toBe('season:2025-26');
@@ -85,7 +85,7 @@ describe('createNewGame', () => {
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
-    expect(season.fixtures).toEqual([]);
+    expect(season.fixtures).toHaveLength(4046);
     expect(season.matches).toEqual({});
     expect(season.transfers).toEqual([]);
     expect(season.freeAgentPlayerIds).toEqual([]);
@@ -112,8 +112,9 @@ describe('createNewGame', () => {
       'competition:uefa-europa-league': 'league_phase',
     });
     for (const competition of Object.values(game.competitions).filter((entry) => entry.type === 'continental')) {
-      expect(season.competitionClubs[competition.id]).toEqual([]);
-      expect(season.standings[competition.id]).toBeUndefined();
+      expect(season.competitionClubs[competition.id]).toHaveLength(36);
+      expect(season.standings[competition.id]).toHaveLength(36);
+      expect(season.fixtures.filter((fixture) => fixture.competitionId === competition.id)).toHaveLength(144);
     }
   });
 
@@ -132,4 +133,18 @@ describe('createNewGame', () => {
     }
     expect(olderPlayers).toBeGreaterThan(0);
   }, 60_000);
+
+  it('adds both 36-team UEFA league phases and 4,046 total fixtures', () => {
+    const game = createNewGame('world-seed');
+    const season = game.seasons[0];
+    expect(season.competitionClubs['competition:uefa-champions-league']).toHaveLength(36);
+    expect(season.competitionClubs['competition:uefa-europa-league']).toHaveLength(36);
+    expect(new Set([
+      ...season.competitionClubs['competition:uefa-champions-league'],
+      ...season.competitionClubs['competition:uefa-europa-league'],
+    ]).size).toBe(72);
+    expect(season.fixtures).toHaveLength(4046);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-champions-league')).toHaveLength(144);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-europa-league')).toHaveLength(144);
+  });
 });

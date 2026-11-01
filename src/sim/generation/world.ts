@@ -13,6 +13,8 @@ import type {
   Standing,
 } from '../../domain/types';
 import { createRng } from '../rng';
+import { initializeContinentalCompetitions } from '../schedule/continental';
+import { generateDomesticFixtures } from '../schedule/domestic';
 import { seedPreCareerHistory } from './history';
 import { generateSquad } from './players';
 import { generateReferees } from './referees';
@@ -120,7 +122,7 @@ export function createNewGame(seed: string): GameState {
     freeAgentStaffIds: [],
   };
 
-  return {
+  const game: GameState = {
     schemaVersion: 1,
     seed,
     createdAt: now,
@@ -134,6 +136,18 @@ export function createNewGame(seed: string): GameState {
     seasons: [season],
     currentSeasonId: season.id,
   };
+  for (const competition of competitionList) {
+    if (!isDomesticLeague(competition)) continue;
+    season.fixtures.push(...generateDomesticFixtures({
+      competition,
+      clubIds: competitionClubs[competition.id],
+      seasonId: season.id,
+      seasonYear: season.year,
+      rng: createRng(`${seed}:domestic:${competition.id}`),
+    }));
+  }
+  initializeContinentalCompetitions(game, createRng(`${seed}:continental`));
+  return game;
 }
 
 function isDomesticLeague(competition: Competition): boolean {
