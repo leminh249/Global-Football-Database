@@ -24,10 +24,11 @@ export function seedPreCareerHistory(
   const history: PlayerClubHistory[] = [];
   let remainingEntries = MAX_HISTORY_ENTRIES;
 
-  // Walk from the oldest prior season to the most recent one so the history
-  // reads chronologically. A season may contain two clubs (a mid-season move),
-  // but the total stays within the three-entry contract.
-  for (let offset = seasonCount; offset >= 1 && remainingEntries > 0; offset -= 1) {
+  // Allocate from the most recent prior season backwards so the newest season
+  // is never dropped. A season may contain two clubs (a mid-season move), but
+  // the total stays within the three-entry contract. The result is reversed
+  // before returning so the history reads chronologically.
+  for (let offset = 1; offset <= seasonCount && remainingEntries > 0; offset += 1) {
     const seasonYear = currentSeasonYear - offset;
     const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
     const clubCount = Math.min(remainingEntries, rng.int(1, 2));
@@ -42,6 +43,7 @@ export function seedPreCareerHistory(
     remainingEntries -= clubCount;
   }
 
+  history.reverse();
   return { ...player, clubHistory: history };
 }
 
