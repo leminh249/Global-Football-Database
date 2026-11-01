@@ -1,0 +1,37 @@
+export type DomesticSlot = 'weekend' | 'midweek';
+
+const DAY_MS = 86_400_000;
+
+function iso(utcMs: number): string {
+  return new Date(utcMs).toISOString().slice(0, 10);
+}
+
+function seasonSaturday(seasonYear: number, week: number): number {
+  if (!Number.isInteger(week) || week < 1 || week > 40) throw new Error(`Invalid week: ${week}`);
+  return Date.UTC(seasonYear, 7, 9) + (week - 1) * 7 * DAY_MS;
+}
+
+export function getWeekDate(seasonYear: number, week: number, slot: DomesticSlot): string {
+  return iso(seasonSaturday(seasonYear, week) + (slot === 'midweek' ? -3 : 0) * DAY_MS);
+}
+
+export function getEuropeanDate(seasonYear: number, week: number, day: 'tue' | 'wed'): string {
+  return iso(seasonSaturday(seasonYear, week) + (day === 'tue' ? -4 : -3) * DAY_MS);
+}
+
+const MIDWEEK_WEEKS: Record<string, number[]> = {
+  'competition:eng-premier-league': [4, 8, 12, 16],
+  'competition:esp-la-liga': [4, 8, 12, 16],
+  'competition:ita-serie-a': [4, 8, 12, 16],
+  'competition:ger-bundesliga': [],
+  'competition:fra-ligue-1': [],
+  'competition:eng-championship': [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25],
+  'competition:esp-laliga-hypermotion': [4, 7, 10, 13, 16, 19, 22, 25],
+  'competition:ita-serie-b': [5, 9, 13, 17],
+  'competition:ger-2-bundesliga': [],
+  'competition:fra-ligue-2': [],
+};
+
+export function getMidweekWeeks(competitionId: string): number[] {
+  return [...(MIDWEEK_WEEKS[competitionId] ?? [])];
+}
