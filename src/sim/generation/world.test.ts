@@ -147,4 +147,26 @@ describe('createNewGame', () => {
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-champions-league')).toHaveLength(144);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-europa-league')).toHaveLength(144);
   });
+
+  it('keeps the generated combined calendar free of date clashes and short rests', () => {
+    const game = createNewGame('world-calendar');
+    const fixtures = game.seasons[0].fixtures;
+    expect(new Set(fixtures.map((fixture) => fixture.id)).size).toBe(fixtures.length);
+
+    const byClub = new Map<string, string[]>();
+    for (const fixture of fixtures) {
+      for (const clubId of [fixture.homeClubId, fixture.awayClubId]) {
+        byClub.set(clubId, [...(byClub.get(clubId) ?? []), fixture.date]);
+      }
+    }
+    expect(byClub.size).toBe(198);
+    for (const dates of byClub.values()) {
+      const unique = [...new Set(dates)].sort();
+      expect(dates).toHaveLength(unique.length);
+      for (let index = 1; index < unique.length; index += 1) {
+        const gap = (Date.parse(unique[index]) - Date.parse(unique[index - 1])) / 86_400_000;
+        expect(gap).toBeGreaterThanOrEqual(2);
+      }
+    }
+  }, 60_000);
 });

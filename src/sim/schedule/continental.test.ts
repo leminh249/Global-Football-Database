@@ -42,8 +42,30 @@ describe('selectEuropeanClubs', () => {
         })),
       },
     });
+    const { ucl, uel } = selectEuropeanClubs({ clubs, season, previousSeason });
+    const premierUcl = ucl.filter((id) => premierClubs.includes(id));
+    const premierUel = uel.filter((id) => premierClubs.includes(id));
+    expect(premierUcl).toEqual(premierClubs.slice(0, 8));
+    expect(premierUel).toEqual(premierClubs.slice(8, 16));
+  });
+
+  it('ranks every current club with previous-season points ahead of unranked clubs', () => {
+    const premierClubs = season.competitionClubs['competition:eng-premier-league'];
+    const ranked = premierClubs.slice(10);
+    const previousSeason = makeSeason({
+      id: 'season:2024-25',
+      standings: {
+        'competition:eng-premier-league': ranked.map((clubId, index) => makeStanding({
+          competitionId: 'competition:eng-premier-league',
+          clubId,
+          points: 50 - index,
+        })),
+      },
+    });
     const { ucl } = selectEuropeanClubs({ clubs, season, previousSeason });
-    expect(ucl).toContain(premierClubs[0]);
+    const premierUcl = ucl.filter((id) => premierClubs.includes(id));
+    expect(premierUcl).toEqual(ranked.slice(0, 8));
+    expect(premierUcl).not.toContain(premierClubs[0]);
   });
 });
 

@@ -36,6 +36,8 @@ export interface EuropeanSelectionInput {
 function previousRanking(competitionId: CompetitionId, season: Season, previousSeason?: Season): ClubId[] {
   const currentIds = new Set(season.competitionClubs[competitionId] ?? []);
   if (!previousSeason) return [];
+  // The stored table already encodes the full head-to-head chain; this stable
+  // sort only anchors it on points and goal difference.
   const ranked = [...(previousSeason.standings[competitionId] ?? [])]
     .sort((a, b) => b.points - a.points || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst) || b.goalsFor - a.goalsFor)
     .map((standing) => standing.clubId)
@@ -171,6 +173,8 @@ export function initializeContinentalCompetitions(
   rng: Rng,
   previousSeason?: Season,
 ): GameState {
+  // Single-call contract per season: this appends fixtures and overwrites the
+  // two UEFA fields. Task 21 must build a fresh empty season before calling.
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) throw new Error('Current season not found');
   const { ucl, uel } = selectEuropeanClubs({ clubs: Object.values(state.clubs), season, previousSeason });
