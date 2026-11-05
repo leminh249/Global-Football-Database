@@ -28,6 +28,11 @@ export interface PlayerGenerationInput {
   existingPlayers?: readonly Player[];
 }
 
+export interface YouthPlayerGenerationInput extends PlayerGenerationInput {
+  /** Forces the youth player's position; used to guarantee goalkeeper cover. */
+  position?: Position;
+}
+
 type OutfieldGroup = 'DEF' | 'MID' | 'FWD';
 type Group = 'GK' | OutfieldGroup;
 type AttributeValues = Omit<PlayerAttributes, 'potential'>;
@@ -218,7 +223,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   return drafts.map(({ player }, index) => ({ ...player, salary: salaries[index] }));
 }
 
-export function generateYouthPlayer(input: PlayerGenerationInput): Player {
+export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
   const { club, countries, namePools, rng, seasonYear } = input;
   const clubCountry = requireCountry(countries, club.countryId);
   const clubPool = requirePool(namePools, club.countryId);
@@ -226,8 +231,10 @@ export function generateYouthPlayer(input: PlayerGenerationInput): Player {
   const usedIds = collectExistingIds(input);
   const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
 
-  const group = chooseYouthGroup(input.existingPlayers, rng);
-  const position = rng.pick(GROUP_SLOTS[group]);
+  const group: Group = input.position
+    ? POSITION_GROUP[input.position]
+    : chooseYouthGroup(input.existingPlayers, rng);
+  const position = input.position ?? rng.pick(GROUP_SLOTS[group]);
   const age = rng.int(16, 18);
   const current = buildYouthAttributes(group, rng);
   const overall = calculateOverall(current, group);
@@ -408,7 +415,7 @@ function potentialFor(overall: number, age: number, rng: Rng): number {
   return clamp(overall + rng.int(1, maxGrowth), overall, 95);
 }
 
-function calculateValue(overall: number, age: number, club: Club): number {
+export function calculateValue(overall: number, age: number, club: Club): number {
   const ability = Math.max(overall - 45, 5) ** 2 * 14_000;
   const ageFactor = age <= 20 ? 1.05 : age <= 23 ? 1.2 : age <= 28 ? 1.3 : age <= 30 ? 0.9 : age <= 32 ? 0.65 : age <= 34 ? 0.45 : 0.3;
   const reputationFactor = 0.45 + club.reputation / 100;

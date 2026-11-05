@@ -1,0 +1,163 @@
+import { describe, expect, it } from 'vitest';
+import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { createRng, type Rng } from '../rng';
+import {
+  developPlayers,
+  ensureClubStaff,
+  finalizeSeasonHistory,
+  processContracts,
+  processRetirements,
+  processYouthIntake,
+} from './lifecycle';
+
+function constantRng(value: number): Rng {
+  return {
+    next: () => value,
+    int: (min, max) => Math.floor(value * (max - min + 1)) + min,
+    chance: (probability) => value < probability,
+    pick: (items) => items[0],
+    shuffle: (items) => [...items],
+    weighted: (items) => items[0].value,
+  };
+}
+
+const competition = makeCompetition({ id: 'competition:mini', teamCount: 2, tier: 1 });
+const club = makeClub({ id: 'club:a', name: 'A', competitionId: competition.id, reputation: 60 });
+
+function gameWith(players: ReturnType<typeof makePlayer>[], staff: ReturnType<typeof makeStaff>[] = []) {
+  const season = makeSeason({ id: 'season:2025-26', year: 2025, competitionClubs: { [competition.id]: [club.id] } });
+  return makeGameState({
+    competitions: { [competition.id]: competition },
+    clubs: { [club.id]: structuredClone(club) },
+    players: Object.fromEntries(players.map((player) => [player.id, player])),
+    staff: Object.fromEntries(staff.map((member) => [member.id, member])),
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
+
+describe('lifecycle', () => {
+  it('develops young players and declines old ones', () => {
+    const young = makePlayer({ id: 'player:young', clubId: club.id, birthDate: '2007-01-01', attributes: { pace: 50, shooting: 50, passing: 50, dribbling: 50, defending: 50, physical: 50, goalkeeping: 5, potential: 92 } });
+    const old = makePlayer({ id: 'player:old', clubId: club.id, birthDate: '1990-01-01', attributes: { pace: 80, shooting: 70, passing: 70, dribbling: 70, defending: 60, physical: 80, goalkeeping: 5, potential: 80 } });
+    const game = gameWith([young, old]);
+    developPlayers(game, createRng('develop'));
+    const youngAfter = game.players['player:young'];
+    const oldAfter = game.players['player:old'];
+    const sum = (player: typeof young) => Object.entries(player.attributes).filter(([key]) => key !== 'potential').reduce((total, [, value]) => total + value, 0);
+    expect(sum(youngAfter)).toBeGreaterThanOrEqual(sum(young));
+    expect(oldAfter.attributes.pace).toBeLessThanOrEqual(old.attributes.pace);
+    expect(youngAfter.value).toBeGreaterThan(0);
+  });
+
+  it('renews or releases expiring contracts and moves releases to free agency', () => {
+    const expiring = makePlayer({ id: 'player:expiring', clubId: club.id, birthDate: '2000-01-01', contractUntilSeason: 2026, salary: 100_000 });
+    const game = gameWith([expiring]);
+    processContracts(game, constantRng(0.999));
+    expect(game.players['player:expiring'].clubId).toBeNull();
+    expect(game.seasons[0].freeAgentPlayerIds).toContain('player:expiring');
+    expect(Object.values(game.players).every((player) => player.clubId === null || player.contractUntilSeason > 2026)).toBe(true);
+  });
+
+  it('renews an expiring contract instead of releasing the player', () => {
+    const expiring = makePlayer({ id: 'player:renew', clubId: club.id, birthDate: '2002-01-01', contractUntilSeason: 2026, salary: 100_000 });
+    const game = gameWith([expiring]);
+    processContracts(game, constantRng(0));
+    const renewed = game.players['player:renew'];
+    expect(renewed.clubId).toBe(club.id);
+    expect(renewed.contractUntilSeason).toBeGreaterThanOrEqual(2027);
+    expect(renewed.salary).toBe(110_000);
+    expect(game.seasons[0].freeAgentPlayerIds).not.toContain(renewed.id);
+  });
+
+  it('retires old players and removes them from clubs', () => {
+    const veteran = makePlayer({ id: 'player:veteran', clubId: club.id, birthDate: '1985-01-01' });
+    const game = gameWith([veteran]);
+    processRetirements(game, constantRng(0));
+    expect(game.players['player:veteran'].retired).toBe(true);
+    expect(game.players['player:veteran'].clubId).toBeNull();
+  });
+
+  it('fills squads to 22–26 and creates staff when missing', () => {
+    const players = Array.from({ length: 21 }, (_, index) => makePlayer({ id: `player:${index}`, clubId: club.id, birthDate: '2002-01-01' }));
+    const game = gameWith(players);
+    processYouthIntake(game, createRng('youth'));
+    const count = Object.values(game.players).filter((player) => player.clubId === club.id).length;
+    expect(count).toBeGreaterThanOrEqual(22);
+    expect(count).toBeLessThanOrEqual(26);
+    ensureClubStaff(game, createRng('staff'));
+    expect(Object.values(game.staff).filter((member) => member.clubId === club.id)).toHaveLength(2);
+  });
+
+  it('trims an overfull squad to 26 and releases the lowest-rated players', () => {
+    const players = Array.from({ length: 28 }, (_, index) => makePlayer({
+      id: `player:extra-${index}`,
+      clubId: club.id,
+      birthDate: '2002-01-01',
+      attributes: { ...makePlayer().attributes, shooting: 40 + index },
+    }));
+    const game = gameWith(players);
+    processYouthIntake(game, createRng('youth-trim'));
+    const squad = Object.values(game.players).filter((player) => player.clubId === club.id);
+    expect(squad).toHaveLength(26);
+    // Two trims take 28 to 26; one more make room for the mandatory goalkeeper.
+    expect(game.seasons[0].freeAgentPlayerIds).toHaveLength(3);
+    expect(game.seasons[0].freeAgentPlayerIds).toContain('player:extra-0');
+    expect(game.seasons[0].freeAgentPlayerIds).toContain('player:extra-1');
+    expect(game.seasons[0].freeAgentPlayerIds).toContain('player:extra-2');
+  });
+
+  it('adds a goalkeeper when the club has none', () => {
+    const players = Array.from({ length: 22 }, (_, index) => makePlayer({
+      id: `player:outfield-${index}`,
+      clubId: club.id,
+      position: 'ST',
+      birthDate: '2002-01-01',
+    }));
+    const game = gameWith(players);
+    processYouthIntake(game, createRng('youth-gk'));
+    const squad = Object.values(game.players).filter((player) => player.clubId === club.id);
+    expect(squad.some((player) => player.position === 'GK')).toBe(true);
+    expect(squad.length).toBeGreaterThanOrEqual(22);
+    expect(squad.length).toBeLessThanOrEqual(26);
+  });
+
+  it('keeps an existing head coach and only fills the missing role', () => {
+    const head = makeStaff({ id: 'staff:head', clubId: club.id, role: 'head_coach' });
+    const game = gameWith([], [head]);
+    ensureClubStaff(game, createRng('staff-one'));
+    const staff = Object.values(game.staff).filter((member) => member.clubId === club.id);
+    expect(staff.filter((member) => member.role === 'head_coach')).toHaveLength(1);
+    expect(staff.filter((member) => member.role === 'assistant')).toHaveLength(1);
+    expect(staff.find((member) => member.role === 'head_coach')?.id).toBe('staff:head');
+  });
+
+  it('archives season stats into club history and resets the current stats', () => {
+    const player = makePlayer({
+      id: 'player:history',
+      clubId: club.id,
+      seasonStats: { appearances: 10, goals: 4, assists: 2, yellowCards: 1, redCards: 0, minutes: 900, ratingSum: 70 },
+    });
+    const game = gameWith([player]);
+    finalizeSeasonHistory(game);
+    expect(game.players['player:history'].clubHistory).toContainEqual(expect.objectContaining({ seasonId: 'season:2025-26', clubId: club.id, appearances: 10, goals: 4, assists: 2 }));
+    expect(game.players['player:history'].seasonStats.appearances).toBe(0);
+  });
+
+  it('is idempotent when season history is finalized twice', () => {
+    const player = makePlayer({
+      id: 'player:history-twice',
+      clubId: club.id,
+      seasonStats: { appearances: 10, goals: 4, assists: 2, yellowCards: 1, redCards: 0, minutes: 900, ratingSum: 70 },
+    });
+    const staff = makeStaff({ id: 'staff:history', clubId: club.id, role: 'head_coach' });
+    const game = gameWith([player], [staff]);
+    finalizeSeasonHistory(game);
+    finalizeSeasonHistory(game);
+    const history = game.players['player:history-twice'].clubHistory;
+    expect(history.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
+    expect(history[0]).toMatchObject({ appearances: 10, goals: 4, assists: 2 });
+    expect(game.players['player:history-twice'].seasonStats.appearances).toBe(0);
+    expect(game.staff['staff:history'].clubHistory.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
+  });
+});

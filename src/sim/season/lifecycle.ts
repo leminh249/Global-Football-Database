@@ -1,0 +1,357 @@
+import { loadCountries, loadNamePools } from '../../data/seedData';
+import { getAge } from '../../domain/format';
+import { getOverallRating } from '../../domain/ratings';
+import { currentSeason, getClubPlayers, getClubStaff } from '../../domain/selectors';
+import type {
+  GameState,
+  Player,
+  PlayerAttributes,
+  Season,
+  Staff,
+} from '../../domain/types';
+import { calculateValue, generateYouthPlayer } from '../generation/players';
+import { generateClubStaff } from '../generation/staff';
+import type { Rng } from '../rng';
+
+type AttributeKey = keyof Omit<PlayerAttributes, 'potential'>;
+
+const ATTRIBUTE_KEYS: readonly AttributeKey[] = [
+  'pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical', 'goalkeeping',
+];
+const DECLINING_KEYS: readonly AttributeKey[] = ['pace', 'physical'];
+const TECHNICAL_KEYS: readonly AttributeKey[] = [
+  'shooting', 'passing', 'dribbling', 'defending', 'goalkeeping',
+];
+const MIN_ATTRIBUTE = 30;
+const MAX_ATTRIBUTE = 95;
+const MAX_POTENTIAL = 99;
+const MIN_VALUE = 50_000;
+const MAX_SQUAD = 26;
+const MIN_SQUAD = 22;
+const RETIREMENT_ALWAYS_AGE = 38;
+const RETIREMENT_START_AGE = 34;
+const STAFF_RETIREMENT_AGE = 65;
+const AUTOMATIC_RENEWAL = 0.95;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+function ageDate(season: Season): string {
+  return `${season.year + 1}-07-01`;
+}
+
+function pushUnique(ids: string[], id: string): void {
+  if (!ids.includes(id)) ids.push(id);
+}
+
+function removeId(ids: string[], id: string): void {
+  const index = ids.indexOf(id);
+  if (index >= 0) ids.splice(index, 1);
+}
+
+function countryMap() {
+  return Object.fromEntries(loadCountries().map((country) => [country.id, country]));
+}
+
+function renewalProbability(age: number, overall: number): number {
+  const ageFactor = age <= 21
+    ? 0.9
+    : age <= 24
+      ? 0.8
+      : age <= 27
+        ? 0.7
+        : age <= 30
+          ? 0.55
+          : age <= 33
+            ? 0.35
+            : 0.15;
+  const qualityFactor = clamp((overall - 50) / 100, -0.1, 0.15);
+  return clamp(ageFactor + qualityFactor, 0.05, AUTOMATIC_RENEWAL);
+}
+
+function staffRenewalProbability(age: number, staff: Staff): number {
+  const ability = (
+    staff.attributes.tactics
+    + staff.attributes.motivation
+    + staff.attributes.youth
+    + staff.attributes.negotiation
+  ) / 4;
+  const ageFactor = age <= 40 ? 0.85 : age <= 50 ? 0.7 : age <= 58 ? 0.5 : 0.3;
+  const qualityFactor = clamp((ability - 60) / 200, -0.1, 0.1);
+  return clamp(ageFactor + qualityFactor, 0.05, AUTOMATIC_RENEWAL);
+}
+
+function iteratePlayers(state: GameState): Player[] {
+  return Object.keys(state.players)
+    .sort()
+    .map((id) => state.players[id])
+    .filter((player): player is Player => Boolean(player));
+}
+
+function emptySeasonStats(): Player['seasonStats'] {
+  return {
+    appearances: 0,
+    goals: 0,
+    assists: 0,
+    yellowCards: 0,
+    redCards: 0,
+    minutes: 0,
+    ratingSum: 0,
+  };
+}
+
+export function developPlayers(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const onDate = ageDate(season);
+
+  for (const player of iteratePlayers(state)) {
+    if (player.retired) continue;
+    const age = getAge(player.birthDate, onDate);
+    const attributes = player.attributes;
+    const overall = getOverallRating(player);
+
+    if (age <= 23) {
+      const potential = attributes.potential;
+      const growthFactor = clamp((potential - overall) / 40, 0, 1);
+      for (const key of ATTRIBUTE_KEYS) {
+        const gain = Math.round(rng.int(0, 3) * growthFactor);
+        attributes[key] = clamp(attributes[key] + gain, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+      }
+      attributes.potential = Math.min(MAX_POTENTIAL, potential + rng.int(0, 2));
+    } else if (age <= 29) {
+      for (const key of ATTRIBUTE_KEYS) {
+        attributes[key] = clamp(
+          attributes[key] + rng.int(-1, 1),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+    } else {
+      for (const key of DECLINING_KEYS) {
+        attributes[key] = clamp(
+          attributes[key] - rng.int(1, 3),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+      for (const key of TECHNICAL_KEYS) {
+        attributes[key] = clamp(
+          attributes[key] + rng.int(0, 1),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+    }
+
+    const club = player.clubId === null ? undefined : state.clubs[player.clubId];
+    if (club) {
+      player.value = Math.max(MIN_VALUE, calculateValue(getOverallRating(player), age, club));
+    }
+  }
+}
+
+export function processContracts(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const onDate = ageDate(season);
+  const expirySeason = season.year + 1;
+
+  for (const player of iteratePlayers(state)) {
+    if (player.retired || player.clubId === null) continue;
+    if (player.contractUntilSeason > expirySeason) continue;
+
+    if (rng.chance(renewalProbability(getAge(player.birthDate, onDate), getOverallRating(player)))) {
+      player.contractUntilSeason = season.year + 2 + rng.int(0, 2);
+      player.salary = Math.round(player.salary * 1.1);
+    } else {
+      player.clubId = null;
+      pushUnique(season.freeAgentPlayerIds, player.id);
+    }
+  }
+
+  for (const id of Object.keys(state.staff).sort()) {
+    const staff = state.staff[id];
+    if (!staff || staff.retired || staff.clubId === null) continue;
+    if (staff.contractUntilSeason > expirySeason) continue;
+
+    if (rng.chance(staffRenewalProbability(getAge(staff.birthDate, onDate), staff))) {
+      staff.contractUntilSeason = season.year + 2 + rng.int(0, 2);
+      staff.salary = Math.round(staff.salary * 1.1);
+    } else {
+      staff.clubId = null;
+      pushUnique(season.freeAgentStaffIds, staff.id);
+    }
+  }
+}
+
+export function processRetirements(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const onDate = ageDate(season);
+
+  for (const player of iteratePlayers(state)) {
+    if (player.retired) continue;
+    const age = getAge(player.birthDate, onDate);
+    const retires = age >= RETIREMENT_ALWAYS_AGE
+      || (age >= RETIREMENT_START_AGE
+        && rng.chance(Math.min(0.95, (age - (RETIREMENT_START_AGE - 1)) * 0.15)));
+    if (!retires) continue;
+
+    player.retired = true;
+    player.clubId = null;
+    removeId(season.freeAgentPlayerIds, player.id);
+  }
+
+  for (const id of Object.keys(state.staff).sort()) {
+    const staff = state.staff[id];
+    if (!staff || staff.retired) continue;
+    if (getAge(staff.birthDate, onDate) < STAFF_RETIREMENT_AGE) continue;
+
+    staff.retired = true;
+    staff.clubId = null;
+    removeId(season.freeAgentStaffIds, staff.id);
+  }
+}
+
+function lowestRated(players: readonly Player[]): Player {
+  return [...players].sort((a, b) => (
+    getOverallRating(a) - getOverallRating(b) || a.id.localeCompare(b.id)
+  ))[0];
+}
+
+function addYouthPlayer(
+  state: GameState,
+  season: Season,
+  clubId: string,
+  squad: Player[],
+  existingIds: Set<string>,
+  countries: ReturnType<typeof countryMap>,
+  namePools: ReturnType<typeof loadNamePools>,
+  rng: Rng,
+  position?: Player['position'],
+): void {
+  const club = state.clubs[clubId];
+  if (!club) return;
+  const youth = generateYouthPlayer({
+    club,
+    countries,
+    namePools,
+    rng,
+    seasonYear: season.year,
+    existingIds,
+    existingPlayers: squad,
+    position,
+  });
+  state.players[youth.id] = youth;
+  squad.push(youth);
+}
+
+export function processYouthIntake(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const countries = countryMap();
+  const namePools = loadNamePools();
+  const existingIds = new Set(Object.keys(state.players));
+
+  for (const clubId of Object.keys(state.clubs).sort()) {
+    if (!state.clubs[clubId]) continue;
+    let squad = getClubPlayers(state.players, clubId);
+
+    while (squad.length > MAX_SQUAD) {
+      const released = lowestRated(squad);
+      released.clubId = null;
+      pushUnique(season.freeAgentPlayerIds, released.id);
+      squad = squad.filter((player) => player.id !== released.id);
+    }
+
+    if (!squad.some((player) => player.position === 'GK')) {
+      if (squad.length >= MAX_SQUAD) {
+        const released = lowestRated(squad);
+        released.clubId = null;
+        pushUnique(season.freeAgentPlayerIds, released.id);
+        squad = squad.filter((player) => player.id !== released.id);
+      }
+      addYouthPlayer(state, season, clubId, squad, existingIds, countries, namePools, rng, 'GK');
+    }
+
+    if (squad.length < MAX_SQUAD) {
+      const target = Math.min(
+        MAX_SQUAD,
+        Math.max(MIN_SQUAD, squad.length + rng.int(1, 2)),
+      );
+      while (squad.length < target) {
+        addYouthPlayer(state, season, clubId, squad, existingIds, countries, namePools, rng);
+      }
+    }
+
+    while (squad.length < MIN_SQUAD) {
+      addYouthPlayer(state, season, clubId, squad, existingIds, countries, namePools, rng);
+    }
+  }
+}
+
+export function ensureClubStaff(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const countries = countryMap();
+  const namePools = loadNamePools();
+  const existingIds = new Set(Object.keys(state.staff));
+
+  for (const clubId of Object.keys(state.clubs).sort()) {
+    const club = state.clubs[clubId];
+    if (!club) continue;
+    const existing = getClubStaff(state.staff, clubId);
+    const missingRoles: Staff['role'][] = (['head_coach', 'assistant'] as const)
+      .filter((role) => !existing.some((member) => member.role === role));
+    if (missingRoles.length === 0) continue;
+
+    const generated = generateClubStaff({
+      club,
+      countries,
+      namePools,
+      rng,
+      seasonYear: season.year,
+      existingIds,
+    });
+    for (const role of missingRoles) {
+      const member = generated.find((candidate) => candidate.role === role);
+      if (!member) continue;
+      member.clubId = clubId;
+      state.staff[member.id] = member;
+    }
+  }
+}
+
+export function finalizeSeasonHistory(state: GameState): void {
+  const season = currentSeason(state);
+
+  for (const player of iteratePlayers(state)) {
+    if (player.seasonStats.appearances > 0 && player.clubId !== null) {
+      const entry = {
+        seasonId: season.id,
+        clubId: player.clubId,
+        appearances: player.seasonStats.appearances,
+        goals: player.seasonStats.goals,
+        assists: player.seasonStats.assists,
+      };
+      const existingIndex = player.clubHistory.findIndex((history) => (
+        history.seasonId === season.id && history.clubId === player.clubId
+      ));
+      if (existingIndex >= 0) player.clubHistory[existingIndex] = entry;
+      else player.clubHistory.push(entry);
+    }
+    player.seasonStats = emptySeasonStats();
+  }
+
+  for (const id of Object.keys(state.staff).sort()) {
+    const staff = state.staff[id];
+    if (!staff || staff.clubId === null) continue;
+    const exists = staff.clubHistory.some((history) => (
+      history.seasonId === season.id && history.clubId === staff.clubId
+    ));
+    if (!exists) {
+      staff.clubHistory.push({
+        seasonId: season.id,
+        clubId: staff.clubId,
+        role: staff.role,
+      });
+    }
+  }
+}
