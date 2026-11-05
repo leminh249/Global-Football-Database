@@ -16,6 +16,11 @@ import type {
 import type { Rng } from '../rng';
 import { selectLineup } from './lineup';
 import { calculateTeamStrength } from './strength';
+import {
+  shouldPlayExtraTime,
+  simulatePenaltyShootout,
+  type KnockoutContext,
+} from './knockout';
 
 export interface MatchTeamInput {
   club: Club;
@@ -29,6 +34,7 @@ export interface MatchSimulationInput {
   away: MatchTeamInput;
   referee: Referee;
   rng: Rng;
+  knockout?: KnockoutContext;
 }
 
 export interface MatchSimulationResult {
@@ -461,7 +467,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     replacePlayer(side, off.id, on.id, minute);
   };
 
-  for (let minute = 1; minute <= 90; minute += 1) {
+  const simulateMinute = (minute: number): void => {
     for (const side of sides) {
       for (const id of side.active) {
         const current = player(id);
@@ -500,7 +506,10 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
     injurePlayer(home, minute);
     injurePlayer(away, minute);
+  };
 
+  for (let minute = 1; minute <= 90; minute += 1) {
+    simulateMinute(minute);
     if (minute === 45) {
       pushEvent({ minute, type: 'half_time', scoreAfter: scoreAfter() });
     }
@@ -510,7 +519,44 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     }
   }
 
-  pushEvent({ minute: 90, type: 'full_time', scoreAfter: scoreAfter() });
+  let duration: 90 | 120 = 90;
+  let homePenaltyScore: number | null = null;
+  let awayPenaltyScore: number | null = null;
+  const knockout = input.knockout;
+
+  if (knockout?.mustProduceWinner) {
+    const aggregateAfterNinety = {
+      home: knockout.aggregateBefore.home + home.goals,
+      away: knockout.aggregateBefore.away + away.goals,
+    };
+    if (shouldPlayExtraTime(aggregateAfterNinety)) {
+      duration = 120;
+      pushEvent({ minute: 90, type: 'note', detail: 'End of 90 minutes' });
+      pushEvent({ minute: 90, type: 'extra_time_start' });
+      for (let minute = 91; minute <= 120; minute += 1) simulateMinute(minute);
+      pushEvent({ minute: 120, type: 'extra_time_end', scoreAfter: scoreAfter() });
+
+      const aggregateAfterExtraTime = {
+        home: knockout.aggregateBefore.home + home.goals,
+        away: knockout.aggregateBefore.away + away.goals,
+      };
+      if (shouldPlayExtraTime(aggregateAfterExtraTime)) {
+        const shootout = simulatePenaltyShootout({
+          homeClubId: fixture.homeClubId,
+          awayClubId: fixture.awayClubId,
+          homePlayers: activePlayers(home),
+          awayPlayers: activePlayers(away),
+          rng,
+          minute: 120,
+        });
+        events.push(...shootout.events);
+        homePenaltyScore = shootout.homeScore;
+        awayPenaltyScore = shootout.awayScore;
+      }
+    }
+  }
+
+  pushEvent({ minute: duration, type: 'full_time', scoreAfter: scoreAfter() });
 
   const totalPossession = home.possessionMinutes + away.possessionMinutes;
   const homePossession = totalPossession === 0
@@ -566,9 +612,9 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     awayClubId: fixture.awayClubId,
     homeScore: home.goals,
     awayScore: away.goals,
-    homePenaltyScore: null,
-    awayPenaltyScore: null,
-    duration: 90,
+    homePenaltyScore,
+    awayPenaltyScore,
+    duration,
     status: 'completed',
     homeLineup,
     awayLineup,

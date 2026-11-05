@@ -6,6 +6,7 @@ import { generateClubStaff } from '../generation/staff';
 import { generateSquad } from '../generation/players';
 import { generateReferees } from '../generation/referees';
 import { simulateMatch } from './engine';
+import { getMatchWinner } from './knockout';
 
 const clubs = loadClubs();
 const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
@@ -90,5 +91,20 @@ describe('simulateMatch', () => {
       if (result.match.awayScore > result.match.homeScore) awayWins += 1;
     }
     expect(homeWins).toBeGreaterThan(awayWins * 2);
+  });
+
+  it('always produces a winner in knockout matches', () => {
+    for (let i = 0; i < 40; i += 1) {
+      const base = input(`knockout-${i}`);
+      const result = simulateMatch({
+        ...base,
+        knockout: { aggregateBefore: { home: 0, away: 0 }, mustProduceWinner: true },
+      });
+      expect(getMatchWinner(result.match)).toMatch(/^club:/);
+      expect(result.match.duration === 90 || result.match.duration === 120).toBe(true);
+      if (result.match.homePenaltyScore !== null) {
+        expect(result.match.homePenaltyScore).not.toBe(result.match.awayPenaltyScore);
+      }
+    }
   });
 });
