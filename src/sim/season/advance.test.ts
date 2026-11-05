@@ -1,0 +1,129 @@
+import { describe, expect, it } from 'vitest';
+import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
+import { generateClubStaff } from '../generation/staff';
+import { generateSquad } from '../generation/players';
+import { generateReferees } from '../generation/referees';
+import { createRng } from '../rng';
+import { generateRoundRobin } from '../schedule/roundRobin';
+import { getWeekDate } from '../schedule/calendar';
+import { makeCompetition, makeFixture, makeGameState, makeSeason } from '../../test/fixtures';
+import { createStandings } from './standings';
+import { advanceWeek } from './advance';
+
+const clubs = loadClubs().slice(0, 4);
+const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+const namePools = loadNamePools();
+
+function makeMiniGame() {
+  const players = Object.fromEntries(clubs.flatMap((club) => generateSquad({
+    club,
+    countries,
+    namePools,
+    rng: createRng(`mini:${club.id}`),
+    seasonYear: 2025,
+  }).map((player) => [player.id, player])));
+  const staff = Object.fromEntries(clubs.flatMap((club) => generateClubStaff({
+    club,
+    countries,
+    namePools,
+    rng: createRng(`mini-staff:${club.id}`),
+    seasonYear: 2025,
+  }).map((member) => [member.id, member])));
+  const referees = Object.fromEntries(generateReferees(60, { countries, namePools, rng: createRng('mini-refs') }).map((referee) => [referee.id, referee]));
+  const competition = makeCompetition({ id: 'competition:mini', name: 'Mini League', shortName: 'Mini', teamCount: 4, tier: 1, type: 'league' });
+  const clubIds = clubs.map((club) => club.id);
+  const clubMap = Object.fromEntries(clubs.map((club) => [club.id, { ...club, competitionId: competition.id }]));
+  const rounds = generateRoundRobin(clubIds, createRng('mini-fixtures'));
+  const fixtures = rounds.map((pairs, index) => makeFixture({
+    id: `fixture:mini:${index + 1}`,
+    seasonId: 'season:2025-26',
+    competitionId: competition.id,
+    week: index + 1,
+    round: index + 1,
+    date: getWeekDate(2025, index + 1, 'weekend'),
+    homeClubId: pairs[0].homeClubId,
+    awayClubId: pairs[0].awayClubId,
+  }));
+  // One fixture per round is enough for the loop test; the other pair is ignored.
+  const season = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    currentWeek: 1,
+    competitionClubs: { [competition.id]: clubIds },
+    fixtures,
+    standings: { [competition.id]: createStandings(competition.id, clubIds) },
+  });
+  return makeGameState({
+    competitions: { [competition.id]: competition },
+    clubs: clubMap,
+    players,
+    staff,
+    referees,
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
+
+describe('advanceWeek', () => {
+  it('simulates every scheduled fixture, updates the table, and increments the week', () => {
+    const game = makeMiniGame();
+    advanceWeek(game);
+    const season = game.seasons[0];
+    expect(season.fixtures.filter((f) => f.week === 1).every((f) => f.status === 'completed')).toBe(true);
+    expect(Object.keys(season.matches)).toHaveLength(1);
+    expect(season.currentWeek).toBe(2);
+    expect(season.standings['competition:mini'].reduce((sum, row) => sum + row.played, 0)).toBe(2);
+  });
+
+  it('moves to the off-season after week 34', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0];
+    season.currentWeek = 34;
+    season.fixtures = [makeFixture({
+      id: 'fixture:final-week',
+      seasonId: season.id,
+      competitionId: 'competition:mini',
+      week: 34,
+      round: 1,
+      date: getWeekDate(2025, 34, 'weekend'),
+      homeClubId: clubs[0].id,
+      awayClubId: clubs[1].id,
+    })];
+    advanceWeek(game);
+    expect(season.phase).toBe('offseason');
+    expect(season.offseasonWeek).toBe(0);
+  });
+
+  it('recovers fitness, injuries, and suspensions after the week', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0];
+    const fixture = season.fixtures.find((candidate) => candidate.week === 1)!;
+    const playingClubIds = new Set([fixture.homeClubId, fixture.awayClubId]);
+    const idle = Object.values(game.players).find((player) => (
+      player.clubId !== null && !playingClubIds.has(player.clubId)
+    ))!;
+    idle.fitness = 50;
+    idle.form = 7;
+    idle.morale = 70;
+    const suspended = Object.values(game.players).find((player) => player.clubId === fixture.homeClubId)!;
+    suspended.suspensionMatches = 1;
+    const injured = Object.values(game.players).find((player) => (
+      player.clubId === fixture.awayClubId && player.id !== suspended.id
+    ))!;
+    injured.injury = { type: 'Hamstring', weeksOut: 2, occurredWeek: 0 };
+
+    advanceWeek(game);
+
+    expect(game.players[idle.id]).toMatchObject({ fitness: 58, form: 6.8, morale: 68 });
+    expect(game.players[suspended.id].suspensionMatches).toBe(0);
+    expect(game.players[injured.id].injury?.weeksOut).toBe(1);
+  });
+
+  it('is deterministic', () => {
+    const a = makeMiniGame();
+    const b = structuredClone(a);
+    advanceWeek(a);
+    advanceWeek(b);
+    expect(a.seasons[0].matches).toEqual(b.seasons[0].matches);
+  });
+});

@@ -39,7 +39,10 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
   ));
   if (available.length < 11) throw new Error(`Not enough available players for ${input.club.id}`);
   if (!available.some((player) => player.position === 'GK')) {
-    throw new Error(`No available goalkeeper for ${input.club.id}`);
+    const squadHasGoalkeeper = input.players.some((player) => (
+      player.clubId === input.club.id && !player.retired && player.position === 'GK'
+    ));
+    if (!squadHasGoalkeeper) throw new Error(`No available goalkeeper for ${input.club.id}`);
   }
 
   const pool = [...available];
@@ -68,7 +71,6 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
     bench.push(candidate);
     pool.splice(pool.indexOf(candidate), 1);
   }
-  if (bench.length !== 7) throw new Error(`Could not fill bench for ${input.club.id}`);
 
   const captain = [...starters].sort((a, b) => (
     getOverallRating(b) + (2025 - Number(b.birthDate.slice(0, 4))) * 0.1

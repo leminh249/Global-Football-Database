@@ -35,4 +35,31 @@ describe('selectLineup', () => {
     expect(lineup.bench).not.toContain(squad[0].id);
     expect(lineup.starters).toContain(squad[2].id);
   });
+
+  it('names a short bench when the squad is depleted', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('lineup-squad-3'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('lineup-staff-3'), seasonYear: 2025 });
+    let removed = 0;
+    const depleted = squad.map((player) => {
+      if (player.position === 'GK' || removed >= 9) return player;
+      removed += 1;
+      return { ...player, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 } };
+    });
+    const lineup = selectLineup({ club, players: depleted, staff, rng: createRng('lineup-3') });
+    expect(lineup.starters).toHaveLength(11);
+    expect(lineup.bench).toHaveLength(6);
+  });
+
+  it('uses an outfield emergency goalkeeper when every goalkeeper is unavailable', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('lineup-squad-4'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('lineup-staff-4'), seasonYear: 2025 });
+    const depleted = squad.map((player) => (
+      player.position === 'GK'
+        ? { ...player, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 } }
+        : player
+    ));
+    const lineup = selectLineup({ club, players: depleted, staff, rng: createRng('lineup-4') });
+    expect(lineup.starters).toHaveLength(11);
+    expect(lineup.starters.some((id) => squad.find((player) => player.id === id)?.position === 'GK')).toBe(false);
+  });
 });
