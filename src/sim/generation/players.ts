@@ -4,6 +4,7 @@ import {
   SQUAD_POSITION_QUOTA,
   SQUAD_SIZE,
 } from '../../domain/constants';
+import { OVERALL_WEIGHTS } from '../../domain/ratings';
 import type {
   Club,
   Country,
@@ -78,13 +79,6 @@ const PHYSIQUE: Record<Position, { height: readonly [number, number]; weight: re
   LW: { height: [168, 184], weight: [60, 78] },
   RW: { height: [168, 184], weight: [60, 78] },
   ST: { height: [175, 194], weight: [70, 90] },
-};
-
-const OVERALL_WEIGHTS: Record<Group, Partial<Record<AttributeKey, number>>> = {
-  GK: { goalkeeping: 0.75, physical: 0.15, passing: 0.10 },
-  DEF: { defending: 0.45, physical: 0.25, pace: 0.15, passing: 0.15 },
-  MID: { passing: 0.30, dribbling: 0.25, defending: 0.15, physical: 0.15, shooting: 0.10, pace: 0.05 },
-  FWD: { shooting: 0.35, pace: 0.25, dribbling: 0.25, physical: 0.10, passing: 0.05 },
 };
 
 const ATTRIBUTE_PROFILES: Record<Group, Record<AttributeKey, number>> = {
