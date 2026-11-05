@@ -1,9 +1,11 @@
+import { MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
 import { currentSeason, getClubPlayers, getClubStaff } from '../../domain/selectors';
 import type { ClubId, Fixture, GameState, PlayerId } from '../../domain/types';
 import { simulateMatch, type MatchSimulationResult } from '../match/engine';
 import { aggregateBeforeSecondLeg, type KnockoutContext } from '../match/knockout';
 import { selectReferee } from '../match/referee';
 import { createRng, type Rng } from '../rng';
+import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
 import { advanceContinentalStages } from './continentalProgression';
 
@@ -127,6 +129,16 @@ export function advanceWeek(state: GameState): void {
     clubsWithFixture.add(fixture.awayClubId);
   }
   recoverPlayers(state, week, playedPlayerIds, clubsWithFixture);
+
+  if (MIDSEASON_WINDOW_WEEKS.some((windowWeek) => windowWeek === week)) {
+    runTransferWeek({
+      state,
+      window: 'midseason',
+      week,
+      rng: createRng(`${state.seed}:transfers:${week}`),
+    });
+    runStaffMarket(state, createRng(`${state.seed}:staff-market:${week}`), 'midseason');
+  }
 
   advanceContinentalStages(state, createRng(`${state.seed}:continental:${week}`));
 

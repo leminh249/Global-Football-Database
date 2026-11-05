@@ -119,6 +119,30 @@ describe('advanceWeek', () => {
     expect(game.players[injured.id].injury?.weeksOut).toBe(1);
   });
 
+  it('opens the midseason transfer window in weeks 18–21', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0];
+    season.currentWeek = 18;
+    season.fixtures = [];
+
+    const shortClubId = clubs[0].id;
+    const released = Object.values(game.players)
+      .filter((player) => player.clubId === shortClubId)
+      .slice(0, 5);
+    for (const player of released) {
+      player.clubId = null;
+      season.freeAgentPlayerIds.push(player.id);
+    }
+
+    advanceWeek(game);
+
+    expect(season.currentWeek).toBe(19);
+    expect(season.phase).toBe('regular');
+    expect(season.transfers.some((transfer) => (
+      transfer.window === 'midseason' && transfer.week === 18
+    ))).toBe(true);
+  });
+
   it('is deterministic', () => {
     const a = makeMiniGame();
     const b = structuredClone(a);
