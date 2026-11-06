@@ -1,0 +1,96 @@
+import type { SimulationCommand, SimulationResponse } from '../sim/workerProtocol';
+
+export interface WorkerLike {
+  postMessage(message: unknown): void;
+  terminate(): void;
+  addEventListener(
+    type: 'message' | 'error',
+    listener: (event: MessageEvent | ErrorEvent) => void,
+  ): void;
+  removeEventListener?(
+    type: 'message' | 'error',
+    listener: (event: MessageEvent | ErrorEvent) => void,
+  ): void;
+}
+
+export interface SimulationClient {
+  request(command: SimulationCommand): Promise<SimulationResponse>;
+  dispose(): void;
+}
+
+interface PendingRequest {
+  resolve: (response: SimulationResponse) => void;
+  reject: (error: Error) => void;
+  timeout: ReturnType<typeof setTimeout>;
+}
+
+const REQUEST_TIMEOUT_MS = 60_000;
+
+function defaultWorkerFactory(): WorkerLike {
+  return new Worker(new URL('../sim/worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerLike;
+}
+
+export function createSimulationClient(
+  factory: () => WorkerLike = defaultWorkerFactory,
+): SimulationClient {
+  const worker = factory();
+  const pending = new Map<number, PendingRequest>();
+  let nextId = 1;
+  let disposed = false;
+
+  const rejectAll = (message: string): void => {
+    for (const [id, entry] of pending) {
+      clearTimeout(entry.timeout);
+      pending.delete(id);
+      entry.reject(new Error(message));
+    }
+  };
+
+  const onMessage = (event: MessageEvent | ErrorEvent): void => {
+    const response = (event as MessageEvent).data as SimulationResponse | undefined;
+    if (!response || typeof response.id !== 'number') return;
+
+    const entry = pending.get(response.id);
+    if (!entry) return;
+
+    clearTimeout(entry.timeout);
+    pending.delete(response.id);
+    entry.resolve(response);
+  };
+
+  const onError = (event: MessageEvent | ErrorEvent): void => {
+    const detail = 'message' in event ? event.message : String(event);
+    rejectAll(`Simulation worker failed: ${detail || 'unknown error'}`);
+  };
+
+  worker.addEventListener('message', onMessage);
+  worker.addEventListener('error', onError);
+
+  return {
+    request(command) {
+      if (disposed) return Promise.reject(new Error('Simulation client disposed'));
+
+      const id = nextId;
+      nextId += 1;
+
+      return new Promise<SimulationResponse>((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          pending.delete(id);
+          reject(new Error(`Simulation request ${id} timed out after 60 seconds`));
+        }, REQUEST_TIMEOUT_MS);
+
+        pending.set(id, { resolve, reject, timeout });
+        worker.postMessage({ ...command, id });
+      });
+    },
+
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      rejectAll('Simulation client disposed');
+      worker.removeEventListener?.('message', onMessage);
+      worker.removeEventListener?.('error', onError);
+      worker.terminate();
+    },
+  };
+}
