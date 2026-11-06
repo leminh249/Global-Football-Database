@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
-import { createRng } from '../rng';
+import { createRng, type Rng } from '../rng';
 import { releasePlayer, runStaffMarket, runTransferWeek } from './ai';
+
+function deterministicRng(): Rng {
+  return {
+    next: () => 0,
+    int: (min) => min,
+    chance: () => true,
+    pick: (items) => items[0],
+    shuffle: (items) => [...items],
+    weighted: (items) => items[0].value,
+  };
+}
 
 const competition = makeCompetition({ id: 'competition:mini', teamCount: 2, tier: 1 });
 const clubA = makeClub({ id: 'club:a', name: 'A', competitionId: competition.id, transferBudget: 10_000_000, wageBudget: 10_000_000 });
@@ -72,6 +83,58 @@ describe('runTransferWeek', () => {
     runTransferWeek({ state: b, window: 'midseason', week: 18, rng: createRng('transfer-3') });
     expect(a.clubs[clubA.id].transferBudget).toBeGreaterThanOrEqual(0);
     expect(a.seasons[0].transfers).toEqual(b.seasons[0].transfers);
+  });
+
+  it('does not sell a club’s only goalkeeper', () => {
+    const game = gameWith(23, 22, 0);
+    game.players['player:a-1'].position = 'CB';
+    game.players['player:b-0'].position = 'CB';
+    game.players['player:b-1'].position = 'CB';
+
+    runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    expect(game.players['player:a-0'].clubId).toBe(clubA.id);
+    expect(Object.values(game.players).filter((player) => (
+      player.clubId === clubA.id && player.position === 'GK'
+    ))).toHaveLength(1);
+  });
+
+  it('does not release a club’s only goalkeeper when trimming an overfull squad', () => {
+    const game = gameWith(27, 22, 0);
+    game.players['player:a-1'].position = 'CB';
+    const keeper = game.players['player:a-0'];
+    keeper.attributes = {
+      pace: 30,
+      shooting: 30,
+      passing: 30,
+      dribbling: 30,
+      defending: 30,
+      physical: 30,
+      goalkeeping: 30,
+      potential: 80,
+    };
+
+    runTransferWeek({
+      state: game,
+      window: 'offseason',
+      week: 1,
+      rng: deterministicRng(),
+    });
+
+    const squadA = Object.values(game.players).filter((player) => player.clubId === clubA.id);
+    const releases = game.seasons[0].transfers.filter((transfer) => (
+      transfer.fromClubId === clubA.id && transfer.toClubId === null
+    ));
+    expect(releases).toHaveLength(1);
+    expect(releases[0].playerId).not.toBe(keeper.id);
+    expect(squadA.length).toBeGreaterThanOrEqual(22);
+    expect(squadA.filter((player) => player.position === 'GK')).toHaveLength(1);
+    expect(keeper.clubId).toBe(clubA.id);
   });
 });
 

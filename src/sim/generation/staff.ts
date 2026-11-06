@@ -1,4 +1,5 @@
 import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import { seasonIdFor } from '../../domain/format';
 import type {
   Club,
   Country,
@@ -48,7 +49,7 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
   );
   const usedNames = new Set<string>();
   const usedIds = collectExistingIds(input);
-  const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
+  const seasonId = seasonIdFor(seasonYear);
 
   return ROLES.map((role) => {
     const foreign = foreignCountryIds.length > 0 && rng.chance(FOREIGN_CHANCE);

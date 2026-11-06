@@ -10,6 +10,11 @@ describe('calendar', () => {
     expect(getEuropeanDate(2025, 3, 'wed')).toBe('2025-08-20');
   });
 
+  it('snaps later seasons to the Saturday of the week containing 9 August', () => {
+    expect(getWeekDate(2026, 1, 'weekend')).toBe('2026-08-08');
+    expect(getWeekDate(2027, 1, 'weekend')).toBe('2027-08-07');
+  });
+
   it('uses the required midweek rounds per competition', () => {
     expect(getMidweekWeeks('competition:eng-premier-league')).toEqual([4, 8, 12, 16]);
     expect(getMidweekWeeks('competition:eng-championship')).toHaveLength(12);

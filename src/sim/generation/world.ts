@@ -1,4 +1,5 @@
 import { loadClubs, loadCompetitions, loadCountries, loadNamePools } from '../../data/seedData';
+import { seasonIdFor } from '../../domain/format';
 import type {
   ClubId,
   Competition,
@@ -21,7 +22,7 @@ import { generateReferees } from './referees';
 import { generateClubStaff } from './staff';
 
 const INITIAL_SEASON_YEAR = 2025;
-const INITIAL_SEASON_ID = 'season:2025-26';
+const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
 const REFEREE_COUNT = 60;
 const CONTINENTAL_COMPETITION_IDS: readonly CompetitionId[] = [
   'competition:uefa-champions-league',

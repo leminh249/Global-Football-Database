@@ -1,0 +1,298 @@
+import { OFFSEASON_WEEKS, POSITION_GROUP, SQUAD_POSITION_QUOTA } from '../../domain/constants';
+import { seasonIdFor } from '../../domain/format';
+import { getOverallRating } from '../../domain/ratings';
+import { currentSeason, getClubPayroll, getClubPlayers } from '../../domain/selectors';
+import type {
+  ClubId,
+  CompetitionId,
+  GameState,
+  Player,
+  PlayerId,
+  Season,
+  Standing,
+  Transfer,
+} from '../../domain/types';
+import { createRng } from '../rng';
+import { initializeContinentalCompetitions } from '../schedule/continental';
+import { generateDomesticFixtures } from '../schedule/domestic';
+import { runStaffMarket, runTransferWeek } from '../transfers/ai';
+import { createStandings } from './standings';
+import {
+  developPlayers,
+  ensureClubStaff,
+  finalizeSeasonHistory,
+  processContracts,
+  processRetirements,
+  processYouthIntake,
+} from './lifecycle';
+import { applyPromotionRelegation, DOMESTIC_PAIRS, simulatePromotionPlayoffs } from './promotion';
+
+type PositionGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
+
+const POSITION_GROUPS: readonly PositionGroup[] = ['GK', 'DEF', 'MID', 'FWD'];
+const MIN_SQUAD = 22;
+const MIN_FREE_AGENT_SALARY = 50_000;
+const FREE_AGENT_WEEK = 8;
+const ROLLOVER_WEEK = 8;
+
+function isDomesticLeague(competition: { type: string }): boolean {
+  return competition.type === 'league';
+}
+
+function deficitGroup(squad: readonly Player[]): PositionGroup {
+  const counts: Record<PositionGroup, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const player of squad) counts[POSITION_GROUP[player.position]] += 1;
+
+  let target = POSITION_GROUPS[0];
+  let deficit = SQUAD_POSITION_QUOTA[target] - counts[target];
+  for (const group of POSITION_GROUPS.slice(1)) {
+    const groupDeficit = SQUAD_POSITION_QUOTA[group] - counts[group];
+    if (groupDeficit > deficit) {
+      target = group;
+      deficit = groupDeficit;
+    }
+  }
+  return target;
+}
+
+function removeId(ids: string[], id: string): void {
+  const index = ids.indexOf(id);
+  if (index >= 0) ids.splice(index, 1);
+}
+
+function healInjuries(state: GameState): void {
+  for (const player of Object.values(state.players)) {
+    if (player.injury === null) continue;
+    const weeksOut = player.injury.weeksOut - 1;
+    player.injury = weeksOut > 0 ? { ...player.injury, weeksOut } : null;
+  }
+}
+
+function uniqueTransferId(season: Season, playerId: PlayerId, clubId: ClubId): string {
+  const base = `transfer:${season.id}:${FREE_AGENT_WEEK}:${playerId}:${clubId}`;
+  if (!season.transfers.some((transfer) => transfer.id === base)) return base;
+  let suffix = 2;
+  while (season.transfers.some((transfer) => transfer.id === `${base}:${suffix}`)) suffix += 1;
+  return `${base}:${suffix}`;
+}
+
+export function advanceOffseasonWeek(state: GameState): Transfer[] {
+  const season = currentSeason(state);
+  if (season.phase !== 'offseason') {
+    throw new Error('Cannot advance the off-season during the regular season');
+  }
+  if (season.offseasonWeek >= OFFSEASON_WEEKS) {
+    throw new Error('Off-season complete; start next season');
+  }
+
+  if (season.offseasonWeek === 0) {
+    // Idempotent: completed play-off matches are never replayed and existing
+    // fixtures are not duplicated, so a resumed career can safely re-enter here.
+    simulatePromotionPlayoffs(state, createRng(`${state.seed}:${season.id}:playoffs`));
+    finalizeSeasonHistory(state);
+  }
+
+  const week = season.offseasonWeek + 1;
+  // Weeks pass in the off-season too. With injuries capped at 8 weeks, this
+  // clears every injury before rollover instead of letting a stale
+  // occurredWeek stall recovery until late in the following season.
+  healInjuries(state);
+  const rng = createRng(`${state.seed}:${season.id}:offseason:${week}`);
+  const transfers = [
+    ...runTransferWeek({ state, window: 'offseason', week, rng }),
+    ...runStaffMarket(state, rng, 'offseason'),
+  ];
+  season.offseasonWeek = week;
+  state.updatedAt = new Date().toISOString();
+  return transfers;
+}
+
+export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
+  const season = currentSeason(state);
+  const transfers: Transfer[] = [];
+  const freeAgents = Object.values(state.players)
+    .filter((player) => player.clubId === null && !player.retired)
+    .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
+  const signed = new Set<PlayerId>();
+
+  for (const clubId of Object.keys(state.clubs).sort()) {
+    const club = state.clubs[clubId];
+    if (!club) continue;
+    const squad = getClubPlayers(state.players, clubId);
+
+    while (squad.length < MIN_SQUAD) {
+      const group = deficitGroup(squad);
+      const player = freeAgents.find((candidate) => (
+        !signed.has(candidate.id) && POSITION_GROUP[candidate.position] === group
+      )) ?? freeAgents.find((candidate) => !signed.has(candidate.id));
+      if (!player) break;
+
+      signed.add(player.id);
+      player.clubId = club.id;
+      player.salary = Math.max(player.salary, MIN_FREE_AGENT_SALARY);
+      player.contractUntilSeason = season.year + 2;
+      removeId(season.freeAgentPlayerIds, player.id);
+
+      const transfer: Transfer = {
+        id: uniqueTransferId(season, player.id, club.id),
+        seasonId: season.id,
+        type: 'player',
+        window: 'offseason',
+        week: FREE_AGENT_WEEK,
+        playerId: player.id,
+        fromClubId: null,
+        toClubId: club.id,
+        fee: 0,
+        salary: player.salary,
+      };
+      season.transfers.push(transfer);
+      player.transferHistory.push({
+        transferId: transfer.id,
+        seasonId: season.id,
+        fromClubId: null,
+        toClubId: club.id,
+        fee: 0,
+      });
+      transfers.push(transfer);
+      squad.push(player);
+    }
+  }
+
+  return transfers;
+}
+
+export function rebuildClubBudgets(state: GameState): void {
+  for (const club of Object.values(state.clubs)) {
+    const payroll = getClubPayroll(state.players, club.id);
+    const tierFloor = club.tier === 1 ? 2_000_000 : 500_000;
+    const tierBase = club.tier === 1 ? 18_000_000 : 4_000_000;
+    club.transferBudget = Math.max(
+      tierFloor,
+      Math.round(club.reputation ** 2 * 2_500 + tierBase),
+    );
+    club.wageBudget = Math.max(
+      Math.round(payroll * 1.3),
+      club.reputation * 80_000,
+    );
+  }
+}
+
+export function collectFreeAgents(state: GameState, season: Season): void {
+  season.freeAgentPlayerIds = [...new Set(Object.values(state.players)
+    .filter((player) => player.clubId === null && !player.retired)
+    .map((player) => player.id))].sort();
+  season.freeAgentStaffIds = [...new Set(Object.values(state.staff)
+    .filter((member) => member.clubId === null && !member.retired)
+    .map((member) => member.id))].sort();
+}
+
+function requireCompletePlayoffs(season: Season): void {
+  for (const [, secondId] of DOMESTIC_PAIRS) {
+    const final = season.fixtures.find((fixture) => (
+      fixture.competitionId === secondId
+      && fixture.stage === 'playoff'
+      && fixture.round === 3
+    ));
+    if (!final || final.status !== 'completed' || !final.matchId || !season.matches[final.matchId]) {
+      throw new Error('Off-season play-offs are not complete');
+    }
+  }
+}
+
+function buildDomesticCompetitionClubs(state: GameState): Record<CompetitionId, ClubId[]> {
+  const competitionClubs: Record<CompetitionId, ClubId[]> = {};
+  const seen = new Set<ClubId>();
+  let domesticClubCount = 0;
+
+  for (const competition of Object.values(state.competitions).filter(isDomesticLeague)) {
+    const clubIds = Object.values(state.clubs)
+      .filter((club) => club.competitionId === competition.id)
+      .sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id))
+      .map((club) => club.id);
+    if (clubIds.length !== competition.teamCount) {
+      throw new Error(
+        `${competition.id} expects ${competition.teamCount} clubs, got ${clubIds.length}`,
+      );
+    }
+    if (new Set(clubIds).size !== clubIds.length) {
+      throw new Error(`${competition.id} contains a duplicate club`);
+    }
+    for (const clubId of clubIds) {
+      if (seen.has(clubId)) throw new Error(`Club ${clubId} appears in more than one domestic league`);
+      seen.add(clubId);
+    }
+    domesticClubCount += clubIds.length;
+    competitionClubs[competition.id] = clubIds;
+  }
+
+  if (domesticClubCount !== Object.keys(state.clubs).length) {
+    throw new Error(
+      `Rollover assigned ${domesticClubCount} clubs across domestic leagues, expected ${Object.keys(state.clubs).length}`,
+    );
+  }
+  return competitionClubs;
+}
+
+export function startNextSeason(state: GameState): Season {
+  const oldSeason = currentSeason(state);
+  if (oldSeason.phase !== 'offseason' || oldSeason.offseasonWeek !== ROLLOVER_WEEK) {
+    throw new Error('Start next season is only available after all 8 off-season weeks');
+  }
+  requireCompletePlayoffs(oldSeason);
+
+  const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
+  developPlayers(state, createRng(`${rolloverSeed}:develop`));
+  processContracts(state, createRng(`${rolloverSeed}:contracts`));
+  processRetirements(state, createRng(`${rolloverSeed}:retirements`));
+  fillSquadsFromFreeAgents(state);
+  processYouthIntake(state, createRng(`${rolloverSeed}:youth`));
+  ensureClubStaff(state, createRng(`${rolloverSeed}:staff`));
+  applyPromotionRelegation(state);
+  rebuildClubBudgets(state);
+
+  const nextYear = oldSeason.year + 1;
+  const nextSeasonId = seasonIdFor(nextYear);
+  const competitionClubs = buildDomesticCompetitionClubs(state);
+  const domesticCompetitions = Object.values(state.competitions).filter(isDomesticLeague);
+
+  const nextSeason: Season = {
+    id: nextSeasonId,
+    year: nextYear,
+    currentWeek: 1,
+    phase: 'regular',
+    offseasonWeek: 0,
+    competitionClubs,
+    continentalStages: {},
+    fixtures: [],
+    standings: {},
+    matches: {},
+    transfers: [],
+    freeAgentPlayerIds: [],
+    freeAgentStaffIds: [],
+  };
+
+  const standings: Record<CompetitionId, Standing[]> = {};
+  for (const competition of domesticCompetitions) {
+    const clubIds = competitionClubs[competition.id];
+    standings[competition.id] = createStandings(competition.id, clubIds);
+    nextSeason.fixtures.push(...generateDomesticFixtures({
+      competition,
+      clubIds,
+      seasonId: nextSeason.id,
+      seasonYear: nextYear,
+      rng: createRng(`${state.seed}:${nextSeasonId}:${competition.id}`),
+    }));
+  }
+  nextSeason.standings = standings;
+  collectFreeAgents(state, nextSeason);
+
+  state.seasons.push(nextSeason);
+  state.currentSeasonId = nextSeason.id;
+  initializeContinentalCompetitions(
+    state,
+    createRng(`${state.seed}:${nextSeasonId}:continental`),
+    oldSeason,
+  );
+  state.updatedAt = new Date().toISOString();
+  return nextSeason;
+}

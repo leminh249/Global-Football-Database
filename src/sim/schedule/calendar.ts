@@ -8,7 +8,12 @@ function iso(utcMs: number): string {
 
 function seasonSaturday(seasonYear: number, week: number): number {
   if (!Number.isInteger(week) || week < 1 || week > 40) throw new Error(`Invalid week: ${week}`);
-  return Date.UTC(seasonYear, 7, 9) + (week - 1) * 7 * DAY_MS;
+  // Anchor on the Saturday of the week containing 9 August. In 2025 that is
+  // 9 August itself; in later years 9 August can fall on another weekday.
+  const augustNinth = Date.UTC(seasonYear, 7, 9);
+  const weekday = new Date(augustNinth).getUTCDay();
+  const daysSinceSaturday = (weekday + 1) % 7;
+  return augustNinth - daysSinceSaturday * DAY_MS + (week - 1) * 7 * DAY_MS;
 }
 
 export function getWeekDate(seasonYear: number, week: number, slot: DomesticSlot): string {

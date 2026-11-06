@@ -22,6 +22,10 @@ export function getAge(birthDate: string, onDate: string): number {
   return age;
 }
 
+export function seasonIdFor(year: number): string {
+  return `season:${year}-${String(year + 1).slice(-2)}`;
+}
+
 export function getInitials(name: string): string {
   const words = name.split(/[\s-]+/).filter(Boolean);
   if (words.length === 1) return words[0].slice(0, 3).toUpperCase();

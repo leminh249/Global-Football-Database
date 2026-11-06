@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cn, formatDate, formatMoney, formatRating, getAge, getInitials, makeId } from './format';
+import { cn, formatDate, formatMoney, formatRating, getAge, getInitials, makeId, seasonIdFor } from './format';
 
 describe('format', () => {
   it('formats money compactly in euros', () => {
@@ -22,5 +22,10 @@ describe('format', () => {
   it('builds stable slugs and joins classes', () => {
     expect(makeId('club', 'Premier League', 'Arsenal')).toBe('club:premier-league-arsenal');
     expect(cn('a', false, 'b', undefined)).toBe('a b');
+  });
+
+  it('formats season IDs from the starting year', () => {
+    expect(seasonIdFor(2025)).toBe('season:2025-26');
+    expect(seasonIdFor(2029)).toBe('season:2029-30');
   });
 });

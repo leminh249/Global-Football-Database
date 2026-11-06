@@ -1,4 +1,5 @@
 import { POSITION_GROUP } from '../../domain/constants';
+import { seasonIdFor } from '../../domain/format';
 import type { Club, Player, PlayerClubHistory, Position } from '../../domain/types';
 import type { Rng } from '../rng';
 
@@ -30,7 +31,7 @@ export function seedPreCareerHistory(
   // before returning so the history reads chronologically.
   for (let offset = 1; offset <= seasonCount && remainingEntries > 0; offset += 1) {
     const seasonYear = currentSeasonYear - offset;
-    const seasonId = `season:${seasonYear}-${String(seasonYear + 1).slice(-2)}`;
+    const seasonId = seasonIdFor(seasonYear);
     const clubCount = Math.min(remainingEntries, rng.int(1, 2));
     const seasonClubs = rng.shuffle(clubs).slice(0, clubCount);
 
