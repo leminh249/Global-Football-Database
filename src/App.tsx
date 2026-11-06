@@ -1,3 +1,8 @@
+import { RouterProvider } from 'react-router-dom';
+import { createAppRouter } from './app/router';
+
+const router = createAppRouter();
+
 export default function App() {
-  return <main style={{ padding: 24 }}><h1>Global Football Database</h1></main>;
+  return <RouterProvider router={router} />;
 }

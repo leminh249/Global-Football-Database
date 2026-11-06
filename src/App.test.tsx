@@ -1,10 +1,24 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import App from './App';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { appRoutes } from './app/router';
+import { useCareerStore } from './store/careerStore';
+import { makeGameState } from './test/fixtures';
+
+beforeEach(() => {
+  useCareerStore.setState({
+    career: makeGameState(),
+    status: 'ready',
+    error: null,
+    restoredFromBackup: false,
+    init: async () => undefined,
+  });
+});
 
 describe('App', () => {
-  it('renders the product name', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /global football database/i })).toBeInTheDocument();
+  it('renders the dashboard route inside the app shell', () => {
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
   });
 });
