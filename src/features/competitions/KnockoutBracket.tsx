@@ -1,0 +1,292 @@
+import { Link } from 'react-router-dom';
+import { ClubLogo } from '../../components/domain';
+import { Badge } from '../../components/ui';
+import { cn, formatDate } from '../../domain/format';
+import type { ClubId, CompetitionId, Fixture, FixtureStage, GameState, Season } from '../../domain/types';
+import { getMatchWinner } from '../../sim/match/knockout';
+import { getClubDisplay } from '../display';
+
+type KnockoutStage = Exclude<FixtureStage, 'league_phase'>;
+
+const STAGES: Array<{ stage: KnockoutStage; label: string }> = [
+  { stage: 'playoff', label: 'Play-off round' },
+  { stage: 'round_of_16', label: 'Round of 16' },
+  { stage: 'quarter_final', label: 'Quarter-finals' },
+  { stage: 'semi_final', label: 'Semi-finals' },
+  { stage: 'final', label: 'Final' },
+];
+
+interface Tie {
+  round: number;
+  legs: Fixture[];
+  homeClubId: ClubId | null;
+  awayClubId: ClubId | null;
+  scores: [number, number] | null;
+  winner: ClubId | null;
+  singleLeg: boolean;
+}
+
+function matchFor(season: Season, fixture: Fixture) {
+  return fixture.matchId ? season.matches[fixture.matchId] ?? null : null;
+}
+
+function buildTie(season: Season, fixtures: Fixture[]): Tie {
+  const legs = [...fixtures].sort((a, b) => (a.leg ?? 0) - (b.leg ?? 0) || a.id.localeCompare(b.id));
+  const single = fixtures.find((fixture) => fixture.leg === null);
+
+  if (single) {
+    const match = matchFor(season, single);
+    return {
+      round: single.round,
+      legs,
+      homeClubId: single.homeClubId,
+      awayClubId: single.awayClubId,
+      scores: match ? [match.homeScore, match.awayScore] : null,
+      winner: match ? getMatchWinner(match) : null,
+      singleLeg: true,
+    };
+  }
+
+  const first = fixtures.find((fixture) => fixture.leg === 1);
+  const second = fixtures.find((fixture) => fixture.leg === 2);
+  const lead = first ?? second ?? fixtures[0];
+  if (!lead) {
+    return {
+      round: 0,
+      legs,
+      homeClubId: null,
+      awayClubId: null,
+      scores: null,
+      winner: null,
+      singleLeg: false,
+    };
+  }
+
+  const firstMatch = first ? matchFor(season, first) : null;
+  const secondMatch = second ? matchFor(season, second) : null;
+  const firstHome = first?.homeClubId ?? lead.homeClubId;
+  const firstAway = first?.awayClubId ?? lead.awayClubId;
+
+  if (!firstMatch || !secondMatch) {
+    return {
+      round: lead.round,
+      legs,
+      homeClubId: firstHome,
+      awayClubId: firstAway,
+      scores: null,
+      winner: null,
+      singleLeg: false,
+    };
+  }
+
+  const homeAggregate = firstMatch.homeScore + secondMatch.awayScore;
+  const awayAggregate = firstMatch.awayScore + secondMatch.homeScore;
+  const winner = homeAggregate === awayAggregate
+    ? getMatchWinner(secondMatch)
+    : homeAggregate > awayAggregate
+      ? firstHome
+      : firstAway;
+
+  return {
+    round: lead.round,
+    legs,
+    homeClubId: firstHome,
+    awayClubId: firstAway,
+    scores: [homeAggregate, awayAggregate],
+    winner,
+    singleLeg: false,
+  };
+}
+
+function tieLabel(tie: Tie): string {
+  return tie.singleLeg ? 'Final' : `Tie ${tie.round}`;
+}
+
+function ClubRow({
+  game,
+  clubId,
+  score,
+  winner,
+  singleLeg,
+}: {
+  game: GameState;
+  clubId: ClubId;
+  score: number | null;
+  winner: boolean;
+  singleLeg: boolean;
+}) {
+  const club = getClubDisplay(game, clubId);
+
+  return (
+    <div
+      className={cn(
+        'flex items-center justify-between gap-3 rounded-md px-2 py-1.5',
+        winner && 'bg-emerald-500/10',
+      )}
+    >
+      <div className="flex min-w-0 items-center gap-2">
+        <ClubLogo club={club} size={18} />
+        <span
+          className={cn(
+            'truncate text-sm',
+            winner ? 'font-semibold text-[var(--text)]' : 'text-[var(--muted)]',
+          )}
+        >
+          {club.name}
+        </span>
+      </div>
+      <span
+        className={cn(
+          'shrink-0 text-sm tabular-nums',
+          winner ? 'font-semibold text-[var(--text)]' : 'text-[var(--muted)]',
+        )}
+        title={singleLeg ? 'Score' : 'Aggregate'}
+      >
+        {score ?? '—'}
+      </span>
+    </div>
+  );
+}
+
+function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
+  const match = matchFor(season, fixture);
+  const penalty = match
+    && match.homePenaltyScore !== null
+    && match.awayPenaltyScore !== null
+    ? ` (${match.homePenaltyScore}–${match.awayPenaltyScore} pens)`
+    : '';
+
+  return (
+    <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+      <span>
+        {fixture.leg === null ? 'Final' : `Leg ${fixture.leg}`}
+        {' · '}
+        {formatDate(fixture.date)}
+      </span>
+      {match ? (
+        <span className="flex items-center gap-2">
+          <span className="tabular-nums">
+            {match.homeScore}–{match.awayScore}{penalty}
+          </span>
+          <Link
+            to={`/matches/${match.id}`}
+            className="font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+          >
+            Match
+          </Link>
+        </span>
+      ) : (
+        <span>Scheduled</span>
+      )}
+    </div>
+  );
+}
+
+function TieCard({
+  game,
+  season,
+  tie,
+}: {
+  game: GameState;
+  season: Season;
+  tie: Tie;
+}) {
+  const homeScore = tie.scores?.[0] ?? null;
+  const awayScore = tie.scores?.[1] ?? null;
+
+  return (
+    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+      <header className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+          {tieLabel(tie)}
+        </span>
+        {tie.winner ? <Badge tone="success">Winner</Badge> : <Badge>Pending</Badge>}
+      </header>
+
+      <div className="space-y-0.5">
+        {tie.homeClubId ? (
+          <ClubRow
+            game={game}
+            clubId={tie.homeClubId}
+            score={homeScore}
+            winner={tie.winner === tie.homeClubId}
+            singleLeg={tie.singleLeg}
+          />
+        ) : null}
+        {tie.awayClubId ? (
+          <ClubRow
+            game={game}
+            clubId={tie.awayClubId}
+            score={awayScore}
+            winner={tie.winner === tie.awayClubId}
+            singleLeg={tie.singleLeg}
+          />
+        ) : null}
+      </div>
+
+      <div className="mt-2 space-y-1 border-t border-[var(--border)]/60 pt-2">
+        {tie.legs.map((fixture) => (
+          <LegRow key={fixture.id} season={season} fixture={fixture} />
+        ))}
+      </div>
+    </article>
+  );
+}
+
+export interface KnockoutBracketProps {
+  game: GameState;
+  season: Season;
+  competitionId: CompetitionId;
+}
+
+export function KnockoutBracket({ game, season, competitionId }: KnockoutBracketProps) {
+  const knockoutFixtures = season.fixtures.filter((fixture) => (
+    fixture.competitionId === competitionId
+    && fixture.stage !== null
+    && fixture.stage !== 'league_phase'
+  ));
+
+  const stages = STAGES.map(({ stage, label }) => {
+    const stageFixtures = knockoutFixtures.filter((fixture) => fixture.stage === stage);
+    const rounds = [...new Set(stageFixtures.map((fixture) => fixture.round))]
+      .sort((a, b) => a - b)
+      .map((round) => buildTie(
+        season,
+        stageFixtures.filter((fixture) => fixture.round === round),
+      ));
+
+    return { stage, label, rounds };
+  }).filter((group) => group.rounds.length > 0);
+
+  return (
+    <div className="space-y-5">
+      <p className="text-xs leading-5 text-[var(--muted)]">
+        Aggregate level after 180 minutes: extra time, then penalties.
+      </p>
+
+      {stages.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted)]">
+          Knockout fixtures appear after the league phase.
+        </p>
+      ) : (
+        stages.map((group) => (
+          <section key={group.stage} className="space-y-3">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+              {group.label}
+            </h3>
+            <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+              {group.rounds.map((tie) => (
+                <TieCard
+                  key={`${group.stage}-${tie.round}`}
+                  game={game}
+                  season={season}
+                  tie={tie}
+                />
+              ))}
+            </div>
+          </section>
+        ))
+      )}
+    </div>
+  );
+}

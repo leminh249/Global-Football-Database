@@ -1,5 +1,8 @@
 import { createBrowserRouter } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
+import { CompetitionPage } from '../features/competitions/CompetitionPage';
+import { CompetitionsPage } from '../features/competitions/CompetitionsPage';
+import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { PlaceholderPage } from '../features/PlaceholderPage';
 import { AppLayout } from './layout/AppLayout';
 
@@ -8,9 +11,9 @@ export const appRoutes: RouteObject[] = [
     path: '/',
     element: <AppLayout />,
     children: [
-      { index: true, element: <PlaceholderPage title="Dashboard" /> },
-      { path: 'competitions', element: <PlaceholderPage title="Competitions" /> },
-      { path: 'competitions/:competitionId', element: <PlaceholderPage title="Competition" /> },
+      { index: true, element: <DashboardPage /> },
+      { path: 'competitions', element: <CompetitionsPage /> },
+      { path: 'competitions/:competitionId', element: <CompetitionPage /> },
       { path: 'clubs', element: <PlaceholderPage title="Clubs" /> },
       { path: 'clubs/:clubId', element: <PlaceholderPage title="Club" /> },
       { path: 'players', element: <PlaceholderPage title="Players" /> },

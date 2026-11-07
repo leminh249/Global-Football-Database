@@ -1,6 +1,7 @@
 import { CalendarClock, CalendarPlus, Play, Plus, Search } from 'lucide-react';
 import { Badge, Button, buttonClasses } from '../../components/ui';
 import type { Season } from '../../domain/types';
+import { formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import { useCareerStore } from '../../store/careerStore';
 import { Link, useNavigate } from 'react-router-dom';
@@ -10,10 +11,6 @@ import type { FormEvent } from 'react';
 const OFFSEASON_WEEKS = 8;
 const TRANSFER_WINDOW_START = 18;
 const TRANSFER_WINDOW_END = 21;
-
-function seasonLabel(season: Season): string {
-  return `${season.year}/${String(season.year + 1).slice(-2)}`;
-}
 
 function phaseLabel(season: Season): string {
   if (season.phase === 'offseason') {
@@ -85,13 +82,16 @@ export function TopBar() {
   }
 
   return (
-    <header className="z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8">
+    <header
+      aria-label="Career status"
+      className="z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8"
+    >
       <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)_auto] lg:items-center lg:gap-6">
         <div aria-live="polite" className="col-start-1 row-start-1 min-w-0">
           {season ? (
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-base font-semibold tracking-tight text-[var(--text)]">
-                {seasonLabel(season)}
+                {formatSeasonLabel(season.year)}
               </span>
               <span className="text-sm text-[var(--muted)]">{phaseLabel(season)}</span>
               {transferWindowOpen ? <Badge tone="info">Transfer window</Badge> : null}

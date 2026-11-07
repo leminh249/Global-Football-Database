@@ -1,4 +1,18 @@
-import type { ClubId, GameState, Player, PlayerId, Season, Staff, StaffId } from './types';
+import type {
+  Club,
+  ClubId,
+  Competition,
+  CompetitionId,
+  GameState,
+  Player,
+  PlayerId,
+  Referee,
+  RefereeId,
+  Season,
+  SeasonId,
+  Staff,
+  StaffId,
+} from './types';
 
 export function getClubPlayers(players: Record<PlayerId, Player>, clubId: ClubId): Player[] {
   return Object.values(players).filter((player) => player.clubId === clubId && !player.retired);
@@ -30,4 +44,31 @@ export function currentSeason(state: GameState): Season {
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) throw new Error(`Current season ${state.currentSeasonId} not found`);
   return season;
+}
+
+export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
+  return state.seasons.find((season) => season.id === seasonId) ?? null;
+}
+
+export function getCompetition(
+  state: GameState,
+  competitionId: CompetitionId,
+): Competition | null {
+  return state.competitions[competitionId] ?? null;
+}
+
+export function getClub(state: GameState, clubId: ClubId): Club | null {
+  return state.clubs[clubId] ?? null;
+}
+
+export function getPlayer(state: GameState, playerId: PlayerId): Player | null {
+  return state.players[playerId] ?? null;
+}
+
+export function getStaffMember(state: GameState, staffId: StaffId): Staff | null {
+  return state.staff[staffId] ?? null;
+}
+
+export function getReferee(state: GameState, refereeId: RefereeId): Referee | null {
+  return state.referees[refereeId] ?? null;
 }

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { makeGameState, makeSeason } from '../../test/fixtures';
@@ -30,8 +30,9 @@ describe('AppLayout', () => {
     useCareerStore.setState({ career: makeGameState({ seasons: [season], currentSeasonId: season.id }), status: 'ready' });
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByText(/2025\/26/i)).toBeInTheDocument();
-    expect(screen.getByText(/week 12/i)).toBeInTheDocument();
+    const topBar = screen.getByRole('banner', { name: 'Career status' });
+    expect(within(topBar).getByText(/2025\/26/i)).toBeInTheDocument();
+    expect(within(topBar).getByText(/week 12/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /simulate week/i })).toBeEnabled();
   });
 });

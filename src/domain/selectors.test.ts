@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { makeGameState, makePlayer, makeStaff } from '../test/fixtures';
-import { getAssistantCoach, getClubPlayers, getClubPayroll, getFreeAgentPlayers, getHeadCoach } from './selectors';
+import {
+  getAssistantCoach,
+  getClub,
+  getClubPlayers,
+  getClubPayroll,
+  getCompetition,
+  getFreeAgentPlayers,
+  getHeadCoach,
+  getPlayer,
+  getReferee,
+  getSeason,
+  getStaffMember,
+} from './selectors';
 
 describe('selectors', () => {
   it('reads club players, staff, payroll, and free agents', () => {
@@ -22,5 +34,22 @@ describe('selectors', () => {
     expect(getFreeAgentPlayers(game)).toHaveLength(1);
     expect(getHeadCoach(game.staff, 'club:eng-arsenal')?.id).toBe('staff:1');
     expect(getAssistantCoach(game.staff, 'club:eng-arsenal')?.id).toBe('staff:2');
+  });
+
+  it('reads entities by id and returns null for unknown ids', () => {
+    const game = makeGameState();
+    expect(getSeason(game, game.currentSeasonId)?.id).toBe(game.currentSeasonId);
+    expect(getCompetition(game, 'competition:eng-premier-league')?.name).toBe('Premier League');
+    expect(getClub(game, 'club:eng-arsenal')?.name).toBe('Arsenal');
+    expect(getPlayer(game, 'player:eng-001')?.displayName).toBe('S. Green');
+    expect(getStaffMember(game, 'staff:eng-001')?.displayName).toBe('A. Morgan');
+    expect(getReferee(game, 'referee:eng-001')?.displayName).toBe('M. Cole');
+
+    expect(getSeason(game, 'season:missing')).toBeNull();
+    expect(getCompetition(game, 'competition:missing')).toBeNull();
+    expect(getClub(game, 'club:missing')).toBeNull();
+    expect(getPlayer(game, 'player:missing')).toBeNull();
+    expect(getStaffMember(game, 'staff:missing')).toBeNull();
+    expect(getReferee(game, 'referee:missing')).toBeNull();
   });
 });

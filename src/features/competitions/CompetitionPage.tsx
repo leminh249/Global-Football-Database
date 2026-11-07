@@ -1,0 +1,561 @@
+import { CalendarDays } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { ClubLogo, CompetitionLogo, FormBadge, SeasonSelector } from '../../components/domain';
+import {
+  Badge,
+  Card,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  Select,
+  Tabs,
+  buttonClasses,
+} from '../../components/ui';
+import type { DataTableColumn } from '../../components/ui';
+import { formatDate, formatSeasonLabel } from '../../domain/format';
+import { currentSeason } from '../../domain/selectors';
+import type {
+  Competition,
+  ContinentalStage,
+  Fixture,
+  GameState,
+  Season,
+  Standing,
+} from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import { getClubDisplay } from '../display';
+import {
+  getCompetitionFixtures,
+  getCompetitionProgress,
+  getCompetitionTable,
+  getTopAssists,
+  getTopScorers,
+} from '../queries';
+import type { ScorerRow } from '../queries';
+import { KnockoutBracket } from './KnockoutBracket';
+import { PlayoffBracket } from './PlayoffBracket';
+
+type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
+
+interface Zone {
+  label: string;
+  tone: ZoneTone;
+}
+
+const STAGE_LABELS: Record<ContinentalStage, string> = {
+  league_phase: 'League phase',
+  playoff: 'Play-off round',
+  round_of_16: 'Round of 16',
+  quarter_final: 'Quarter-finals',
+  semi_final: 'Semi-finals',
+  final: 'Final',
+  complete: 'Complete',
+};
+
+function zoneFor(
+  competition: Competition,
+  index: number,
+  total: number,
+): Zone | null {
+  if (competition.tier === 1) {
+    if (total < 12) return null;
+    if (index < 8) return { label: 'European places', tone: 'info' };
+    if (index >= total - 3) return { label: 'Relegation', tone: 'danger' };
+    return null;
+  }
+
+  if (competition.tier === 2) {
+    if (total < 8) return null;
+    if (index < 2) return { label: 'Promotion', tone: 'success' };
+    if (index < 6) return { label: 'Play-offs', tone: 'warning' };
+    return null;
+  }
+
+  return null;
+}
+
+function TablePanel({
+  game,
+  season,
+  competition,
+}: {
+  game: GameState;
+  season: Season;
+  competition: Competition;
+}) {
+  const rows = getCompetitionTable(season, competition.id);
+  const playoffFixtureCount = season.fixtures.filter((fixture) => (
+    fixture.competitionId === competition.id && fixture.stage === 'playoff'
+  )).length;
+  const showPlayoffs = competition.tier === 2
+    && (playoffFixtureCount > 0 || season.currentWeek >= 34 || season.phase === 'offseason');
+
+  if (rows.length === 0) {
+    return (
+      <EmptyState
+        title="No table data for this season."
+        description="The table appears once this competition has started."
+      />
+    );
+  }
+
+  const columns: Array<DataTableColumn<Standing>> = [
+    {
+      key: 'position',
+      header: 'Pos',
+      align: 'right',
+      width: '3rem',
+      render: (_row, index) => (
+        <span className="text-xs tabular-nums text-[var(--muted)]">{index + 1}</span>
+      ),
+    },
+    {
+      key: 'club',
+      header: 'Club',
+      render: (row) => {
+        const club = getClubDisplay(game, row.clubId);
+        return (
+          <Link
+            to={`/clubs/${row.clubId}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={club} size={22} />
+            <span className="whitespace-nowrap">{club.name}</span>
+          </Link>
+        );
+      },
+    },
+    { key: 'played', header: 'P', align: 'right', render: (row) => row.played },
+    { key: 'won', header: 'W', align: 'right', render: (row) => row.won },
+    { key: 'drawn', header: 'D', align: 'right', render: (row) => row.drawn },
+    { key: 'lost', header: 'L', align: 'right', render: (row) => row.lost },
+    { key: 'goalsFor', header: 'GF', align: 'right', render: (row) => row.goalsFor },
+    { key: 'goalsAgainst', header: 'GA', align: 'right', render: (row) => row.goalsAgainst },
+    {
+      key: 'goalDifference',
+      header: 'GD',
+      align: 'right',
+      render: (row) => {
+        const difference = row.goalsFor - row.goalsAgainst;
+        return difference > 0 ? `+${difference}` : difference;
+      },
+    },
+    {
+      key: 'points',
+      header: 'Pts',
+      align: 'right',
+      render: (row) => <span className="font-semibold text-[var(--text)]">{row.points}</span>,
+    },
+    {
+      key: 'form',
+      header: 'Form',
+      render: (row) => (
+        <div className="flex gap-1">
+          {row.form.length === 0 ? (
+            <span className="text-xs text-[var(--muted)]">—</span>
+          ) : (
+            row.form.slice(-5).map((result, index) => (
+              <FormBadge key={`${row.clubId}-${index}`} result={result} />
+            ))
+          )}
+        </div>
+      ),
+    },
+    {
+      key: 'zone',
+      header: 'Zone',
+      render: (_row, index) => {
+        const zone = zoneFor(competition, index, rows.length);
+        return zone ? (
+          <Badge tone={zone.tone}>{zone.label}</Badge>
+        ) : (
+          <span className="text-xs text-[var(--muted)]">—</span>
+        );
+      },
+    },
+  ];
+
+  return (
+    <div className="space-y-4">
+      {competition.type === 'continental' ? (
+        <p className="text-xs leading-5 text-[var(--muted)]">
+          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'league_phase']}.
+          {' '}Top eight advance directly; ninth to 24th enter the play-off round.
+        </p>
+      ) : null}
+
+      <DataTable
+        caption={`${competition.name} table`}
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.clubId}
+        emptyMessage="No table data for this season."
+      />
+
+      {competition.tier === 2 ? (
+        <p className="text-xs leading-5 text-[var(--muted)]">
+          No relegation from the second tier. The top two are promoted and positions 3–6 enter the play-offs.
+        </p>
+      ) : null}
+
+      {competition.type === 'continental' ? (
+        <Card title="Knockout bracket">
+          <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+        </Card>
+      ) : null}
+
+      {showPlayoffs ? (
+        <Card title="Promotion play-offs">
+          <PlayoffBracket game={game} season={season} competitionId={competition.id} />
+        </Card>
+      ) : null}
+    </div>
+  );
+}
+
+function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
+  const home = getClubDisplay(game, fixture.homeClubId);
+  const away = getClubDisplay(game, fixture.awayClubId);
+  const completed = fixture.status === 'completed';
+
+  const content = (
+    <>
+      <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+        <span>{formatDate(fixture.date)}</span>
+        <Badge tone={completed ? 'success' : 'neutral'}>{completed ? 'FT' : 'Scheduled'}</Badge>
+      </div>
+      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <ClubLogo club={home} size={20} />
+          <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
+        </div>
+        <span className="min-w-12 text-center text-sm font-semibold tabular-nums text-[var(--text)]">
+          {completed ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}` : 'vs'}
+        </span>
+        <div className="flex min-w-0 items-center justify-end gap-2 text-right">
+          <span className="truncate text-sm font-medium text-[var(--text)]">{away.name}</span>
+          <ClubLogo club={away} size={20} />
+        </div>
+      </div>
+    </>
+  );
+
+  if (completed && fixture.matchId) {
+    return (
+      <Link
+        to={`/matches/${fixture.matchId}`}
+        className="block rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 transition-colors hover:border-[var(--accent)]/50"
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5">
+      {content}
+    </div>
+  );
+}
+
+function FixturesPanel({
+  game,
+  season,
+  competition,
+}: {
+  game: GameState;
+  season: Season;
+  competition: Competition;
+}) {
+  const [week, setWeek] = useState('all');
+  const allFixtures = getCompetitionFixtures(season, competition.id);
+  const weekOptions = [...new Set([
+    ...Array.from({ length: 34 }, (_, index) => index + 1),
+    ...allFixtures.map((fixture) => fixture.week),
+  ])].sort((a, b) => a - b);
+  const fixtures = week === 'all'
+    ? allFixtures
+    : allFixtures.filter((fixture) => fixture.week === Number(week));
+  const grouped = new Map<number, Fixture[]>();
+
+  for (const fixture of fixtures) {
+    const list = grouped.get(fixture.week) ?? [];
+    list.push(fixture);
+    grouped.set(fixture.week, list);
+  }
+
+  const weeks = [...grouped.keys()].sort((a, b) => a - b);
+
+  return (
+    <div className="space-y-5">
+      <div className="max-w-56">
+        <Select label="Week" value={week} onChange={(event) => setWeek(event.target.value)}>
+          <option value="all">All weeks</option>
+          {weekOptions.map((weekNumber) => (
+            <option key={weekNumber} value={weekNumber}>
+              Week {weekNumber}
+            </option>
+          ))}
+        </Select>
+      </div>
+
+      {weeks.length === 0 ? (
+        <EmptyState
+          title="No fixtures for this week."
+          description="Choose another week or return to all fixtures."
+        />
+      ) : (
+        weeks.map((weekNumber) => (
+          <section key={weekNumber} className="space-y-2">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+              Week {weekNumber}
+            </h2>
+            <div className="space-y-2">
+              {grouped.get(weekNumber)?.map((fixture) => (
+                <FixtureRow key={fixture.id} game={game} fixture={fixture} />
+              ))}
+            </div>
+          </section>
+        ))
+      )}
+    </div>
+  );
+}
+
+function ScorerTable({
+  game,
+  caption,
+  rows,
+}: {
+  game: GameState;
+  caption: string;
+  rows: ScorerRow[];
+}) {
+  const columns: Array<DataTableColumn<ScorerRow>> = [
+    {
+      key: 'player',
+      header: 'Player',
+      render: (row) => (
+        <Link
+          to={`/players/${row.playerId}`}
+          className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+        >
+          {row.name}
+        </Link>
+      ),
+    },
+    {
+      key: 'club',
+      header: 'Club',
+      render: (row) => (
+        <span className="whitespace-nowrap text-[var(--muted)]">
+          {row.clubId ? getClubDisplay(game, row.clubId).shortName : 'Free agent'}
+        </span>
+      ),
+    },
+    { key: 'appearances', header: 'Apps', align: 'right', render: (row) => row.appearances },
+    { key: 'goals', header: 'Goals', align: 'right', render: (row) => row.goals },
+    { key: 'assists', header: 'Assists', align: 'right', render: (row) => row.assists },
+  ];
+
+  return (
+    <DataTable
+      caption={caption}
+      columns={columns}
+      rows={rows}
+      getRowKey={(row) => row.playerId}
+      emptyMessage="No player statistics for this season."
+    />
+  );
+}
+
+function StatsPanel({
+  game,
+  season,
+  competition,
+}: {
+  game: GameState;
+  season: Season;
+  competition: Competition;
+}) {
+  const scorers = getTopScorers(game, season.id, competition.id, 10);
+  const assists = getTopAssists(game, season.id, competition.id, 10);
+
+  if (scorers.length === 0) {
+    return (
+      <EmptyState
+        title="No player statistics for this season."
+        description="Goals and assists appear after matches are played."
+      />
+    );
+  }
+
+  return (
+    <div className="grid gap-6 xl:grid-cols-2">
+      <Card title="Top scorers">
+        <ScorerTable
+          game={game}
+          caption={`${competition.name} top scorers`}
+          rows={scorers}
+        />
+      </Card>
+      <Card title="Top assists">
+        <ScorerTable
+          game={game}
+          caption={`${competition.name} top assists`}
+          rows={assists}
+        />
+      </Card>
+    </div>
+  );
+}
+
+function ClubsPanel({
+  game,
+  season,
+  competition,
+}: {
+  game: GameState;
+  season: Season;
+  competition: Competition;
+}) {
+  const clubIds = season.competitionClubs[competition.id] ?? [];
+
+  if (clubIds.length === 0) {
+    return (
+      <EmptyState
+        title="No clubs for this season."
+        description="The competition line-up appears when the season begins."
+      />
+    );
+  }
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      {clubIds.map((clubId) => {
+        const club = getClubDisplay(game, clubId);
+
+        return (
+          <Link
+            key={clubId}
+            to={`/clubs/${clubId}`}
+            className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+          >
+            <ClubLogo club={club} size={38} />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-[var(--text)]">{club.name}</p>
+              <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
+                {game.clubs[clubId]?.stadium ?? 'Stadium unknown'}
+              </p>
+              <span className="mt-1 text-[11px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                Reputation {game.clubs[clubId]?.reputation ?? '—'}
+              </span>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+export function CompetitionPage() {
+  const { competitionId } = useParams<{ competitionId: string }>();
+  const game = useCareerStore((state) => state.career);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  if (!game) return null;
+
+  const competition = competitionId ? game.competitions[competitionId] ?? null : null;
+  if (!competition) {
+    return (
+      <EmptyState
+        title="Competition not found."
+        description="This competition is not part of the loaded career."
+        action={
+          <Link to="/competitions" className={buttonClasses()}>
+            Back to competitions
+          </Link>
+        }
+      />
+    );
+  }
+
+  const current = currentSeason(game);
+  const seasons = [...game.seasons].sort((a, b) => b.year - a.year);
+  const requestedSeasonId = searchParams.get('season');
+  const season = seasons.find((candidate) => candidate.id === requestedSeasonId)
+    ?? seasons.find((candidate) => candidate.id === current.id)
+    ?? current;
+  const progress = getCompetitionProgress(season, competition.id);
+  const countryName = competition.countryId
+    ? game.countries[competition.countryId]?.name ?? 'Europe'
+    : 'Europe';
+  const competitionKind = competition.type === 'continental'
+    ? 'Continental'
+    : `Tier ${competition.tier ?? '—'}`;
+
+  const changeSeason = (seasonId: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('season', seasonId);
+    setSearchParams(next, { replace: true });
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-start gap-4">
+        <CompetitionLogo competition={competition} size={52} className="mt-1" />
+        <PageHeader
+          className="min-w-0 flex-1"
+          title={competition.name}
+          eyebrow={formatSeasonLabel(season.year)}
+          description={`${countryName} · ${competitionKind} · ${competition.teamCount} clubs · ${progress.played}/${progress.total} fixtures played`}
+          actions={
+            <>
+              <SeasonSelector
+                seasons={game.seasons}
+                value={season.id}
+                onChange={changeSeason}
+                className="w-36"
+              />
+              <Link
+                to="/fixtures"
+                className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+              >
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                Fixtures
+              </Link>
+            </>
+          }
+        />
+      </div>
+
+      <Tabs
+        defaultValue="table"
+        ariaLabel="Competition sections"
+        items={[
+          {
+            value: 'table',
+            label: 'Table',
+            panel: <TablePanel game={game} season={season} competition={competition} />,
+          },
+          {
+            value: 'fixtures',
+            label: 'Fixtures',
+            panel: <FixturesPanel game={game} season={season} competition={competition} />,
+          },
+          {
+            value: 'stats',
+            label: 'Stats',
+            panel: <StatsPanel game={game} season={season} competition={competition} />,
+          },
+          {
+            value: 'clubs',
+            label: 'Clubs',
+            panel: <ClubsPanel game={game} season={season} competition={competition} />,
+          },
+        ]}
+      />
+    </div>
+  );
+}
