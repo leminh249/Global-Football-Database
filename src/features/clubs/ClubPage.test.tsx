@@ -1,0 +1,111 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { PlayerAttributes } from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import {
+  makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer,
+  makeSeason, makeStaff, makeStanding,
+} from '../../test/fixtures';
+import { ClubPage } from './ClubPage';
+
+const competition = makeCompetition({
+  id: 'competition:mini', name: 'Mini League', shortName: 'Mini',
+  teamCount: 2, tier: 1, type: 'league',
+});
+const club = makeClub({
+  id: 'club:a', name: 'Honor Alpha', shortName: 'Alpha',
+  competitionId: competition.id, city: 'Alpha City', stadium: 'Alpha Arena',
+  capacity: 50_000, founded: 1900, reputation: 70,
+  transferBudget: 10_000_000, wageBudget: 1_000_000,
+});
+const opponent = makeClub({
+  id: 'club:b', name: 'Honor Beta', shortName: 'Beta',
+  competitionId: competition.id,
+});
+const keeperAttributes: PlayerAttributes = {
+  pace: 50, shooting: 20, passing: 75, dribbling: 40,
+  defending: 30, physical: 74, goalkeeping: 90, potential: 88,
+};
+const keeper = makePlayer({
+  id: 'player:gk', clubId: club.id, displayName: 'G. Keeper',
+  fullName: 'Gareth Keeper', position: 'GK', salary: 100_000,
+  attributes: keeperAttributes,
+});
+const striker = makePlayer({
+  id: 'player:st', clubId: club.id, displayName: 'S. Triker',
+  fullName: 'Sam Triker', position: 'ST', salary: 200_000,
+});
+const headCoach = makeStaff({
+  id: 'staff:head', clubId: club.id, displayName: 'H. Coach', role: 'head_coach',
+});
+const assistant = makeStaff({
+  id: 'staff:assistant', clubId: club.id, displayName: 'A. Coach', role: 'assistant',
+});
+const match = makeMatch({
+  id: 'match:a', fixtureId: 'fixture:a', competitionId: competition.id,
+  homeClubId: club.id, awayClubId: opponent.id, homeScore: 2, awayScore: 0,
+});
+const fixture = makeFixture({
+  id: 'fixture:a', competitionId: competition.id, week: 1,
+  homeClubId: club.id, awayClubId: opponent.id, status: 'completed',
+  homeScore: 2, awayScore: 0, matchId: match.id,
+});
+const season = makeSeason({
+  id: 'season:2025-26',
+  year: 2025,
+  competitionClubs: { [competition.id]: [club.id, opponent.id] },
+  fixtures: [fixture],
+  standings: {
+    [competition.id]: [
+      makeStanding({ competitionId: competition.id, clubId: club.id, points: 3, played: 1 }),
+      makeStanding({ competitionId: competition.id, clubId: opponent.id, points: 0, played: 1 }),
+    ],
+  },
+  matches: { [match.id]: match },
+});
+
+beforeEach(() => {
+  useCareerStore.setState({
+    career: makeGameState({
+      competitions: { [competition.id]: competition },
+      clubs: { [club.id]: club, [opponent.id]: opponent },
+      players: { [keeper.id]: keeper, [striker.id]: striker },
+      staff: { [headCoach.id]: headCoach, [assistant.id]: assistant },
+      seasons: [season],
+      currentSeasonId: season.id,
+    }),
+    status: 'ready',
+    error: null,
+    restoredFromBackup: false,
+    init: async () => undefined,
+  });
+});
+
+describe('ClubPage', () => {
+  it('shows the squad, staff, payroll, and season history', () => {
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Honor Alpha' })).toBeInTheDocument();
+    expect(screen.getByText('Goalkeepers')).toBeInTheDocument();
+    expect(screen.getByText('Forwards')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /G\. Keeper/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /S\. Triker/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /H\. Coach/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /A\. Coach/ })).toBeInTheDocument();
+    expect(screen.getByText(/300k/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'History' }));
+    const history = screen.getByRole('table', { name: 'Honor Alpha season history' });
+    expect(within(history).getByText('2025/26')).toBeInTheDocument();
+    expect(within(history).getByText('Mini League')).toBeInTheDocument();
+    const cells = within(history).getAllByRole('cell');
+    expect(cells[2]).toHaveTextContent('1');
+    expect(cells[3]).toHaveTextContent('3');
+    expect(screen.getByText('2025/26 · Mini League')).toBeInTheDocument();
+  });
+});

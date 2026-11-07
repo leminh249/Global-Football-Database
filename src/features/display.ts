@@ -1,4 +1,4 @@
-import type { Club, ClubId, GameState } from '../domain/types';
+import type { Club, ClubId, Country, GameState } from '../domain/types';
 
 export type ClubDisplay = Pick<Club, 'name' | 'shortName' | 'logo' | 'colors'>;
 
@@ -11,4 +11,16 @@ const UNKNOWN_CLUB: ClubDisplay = {
 
 export function getClubDisplay(state: GameState, clubId: ClubId): ClubDisplay {
   return state.clubs[clubId] ?? UNKNOWN_CLUB;
+}
+
+const UNKNOWN_COUNTRY: Omit<Country, 'id'> = {
+  name: 'Unknown country',
+  code: 'UNK',
+  flagCode: '',
+  confederation: 'UEFA',
+  strength: 1,
+};
+
+export function getCountryDisplay(state: GameState, countryId: string): Country {
+  return state.countries[countryId] ?? { ...UNKNOWN_COUNTRY, id: countryId };
 }

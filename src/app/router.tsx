@@ -2,7 +2,15 @@ import { createBrowserRouter } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { CompetitionPage } from '../features/competitions/CompetitionPage';
 import { CompetitionsPage } from '../features/competitions/CompetitionsPage';
+import { ClubPage } from '../features/clubs/ClubPage';
+import { ClubsPage } from '../features/clubs/ClubsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { PlayerPage } from '../features/players/PlayerPage';
+import { PlayersPage } from '../features/players/PlayersPage';
+import { RefereePage } from '../features/referees/RefereePage';
+import { RefereesPage } from '../features/referees/RefereesPage';
+import { StaffMemberPage } from '../features/staff/StaffMemberPage';
+import { StaffPage } from '../features/staff/StaffPage';
 import { PlaceholderPage } from '../features/PlaceholderPage';
 import { AppLayout } from './layout/AppLayout';
 
@@ -14,14 +22,14 @@ export const appRoutes: RouteObject[] = [
       { index: true, element: <DashboardPage /> },
       { path: 'competitions', element: <CompetitionsPage /> },
       { path: 'competitions/:competitionId', element: <CompetitionPage /> },
-      { path: 'clubs', element: <PlaceholderPage title="Clubs" /> },
-      { path: 'clubs/:clubId', element: <PlaceholderPage title="Club" /> },
-      { path: 'players', element: <PlaceholderPage title="Players" /> },
-      { path: 'players/:playerId', element: <PlaceholderPage title="Player" /> },
-      { path: 'staff', element: <PlaceholderPage title="Staff" /> },
-      { path: 'staff/:staffId', element: <PlaceholderPage title="Staff member" /> },
-      { path: 'referees', element: <PlaceholderPage title="Referees" /> },
-      { path: 'referees/:refereeId', element: <PlaceholderPage title="Referee" /> },
+      { path: 'clubs', element: <ClubsPage /> },
+      { path: 'clubs/:clubId', element: <ClubPage /> },
+      { path: 'players', element: <PlayersPage /> },
+      { path: 'players/:playerId', element: <PlayerPage /> },
+      { path: 'staff', element: <StaffPage /> },
+      { path: 'staff/:staffId', element: <StaffMemberPage /> },
+      { path: 'referees', element: <RefereesPage /> },
+      { path: 'referees/:refereeId', element: <RefereePage /> },
       { path: 'fixtures', element: <PlaceholderPage title="Fixtures" /> },
       { path: 'matches/:matchId', element: <PlaceholderPage title="Match" /> },
       { path: 'transfers', element: <PlaceholderPage title="Transfers" /> },

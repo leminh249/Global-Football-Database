@@ -7,6 +7,8 @@ export * from './EmptyState';
 export * from './Input';
 export * from './Modal';
 export * from './PageHeader';
+export * from './Pagination';
 export * from './ProgressBar';
 export * from './Select';
+export * from './StatCard';
 export * from './Tabs';

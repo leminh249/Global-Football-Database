@@ -1,0 +1,375 @@
+import { ArrowLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  Badge,
+  Card,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  ProgressBar,
+  StatCard,
+  buttonClasses,
+} from '../../components/ui';
+import type { DataTableColumn } from '../../components/ui';
+import { Flag, PositionBadge, RatingBadge } from '../../components/domain';
+import {
+  formatDate,
+  formatMoney,
+  formatSeasonLabel,
+} from '../../domain/format';
+import {
+  getAverageRating,
+  getOverallRating,
+  getPositionRating,
+} from '../../domain/ratings';
+import { currentSeason } from '../../domain/selectors';
+import type {
+  GameState,
+  Player,
+  PlayerAttributes,
+  PlayerClubHistory,
+  PlayerTransferHistory,
+} from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import { getClubDisplay, getCountryDisplay } from '../display';
+import { getPlayerRecentRatings } from '../queries';
+import { getAgeInSeason } from '../season';
+
+const ATTRIBUTE_ROWS: Array<{ key: keyof PlayerAttributes; label: string }> = [
+  { key: 'pace', label: 'Pace' },
+  { key: 'shooting', label: 'Shooting' },
+  { key: 'passing', label: 'Passing' },
+  { key: 'dribbling', label: 'Dribbling' },
+  { key: 'defending', label: 'Defending' },
+  { key: 'physical', label: 'Physical' },
+  { key: 'goalkeeping', label: 'Goalkeeping' },
+  { key: 'potential', label: 'Potential' },
+];
+
+function seasonYear(game: GameState, seasonId: string): number | null {
+  const season = game.seasons.find((candidate) => candidate.id === seasonId);
+  if (season) return season.year;
+  const match = /^season:(\d{4})-\d{2,4}$/.exec(seasonId);
+  return match ? Number(match[1]) : null;
+}
+
+function seasonLabel(game: GameState, seasonId: string): string {
+  const year = seasonYear(game, seasonId);
+  return year === null ? seasonId : formatSeasonLabel(year);
+}
+
+function PlayerAttributesCard({ player }: { player: Player }) {
+  return (
+    <Card title="Attributes">
+      <div className="grid gap-4 sm:grid-cols-2">
+        {ATTRIBUTE_ROWS.map(({ key, label }) => (
+          <div key={key}>
+            <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
+              <span className="font-medium text-[var(--text)]">{label}</span>
+              <span className="tabular-nums text-[var(--muted)]">{player.attributes[key]}</span>
+            </div>
+            <ProgressBar
+              label={`${label}: ${player.attributes[key]}`}
+              value={player.attributes[key]}
+              max={100}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
+        <Badge tone="info">Overall {getOverallRating(player)}</Badge>
+        <Badge tone="info">Position rating {getPositionRating(player, player.position)}</Badge>
+        <span>Preferred foot: {player.foot}</span>
+        <span aria-hidden="true" className="hidden sm:inline">·</span>
+        <span>{player.heightCm} cm</span>
+        <span aria-hidden="true" className="hidden sm:inline">·</span>
+        <span>{player.weightKg} kg</span>
+      </div>
+    </Card>
+  );
+}
+
+function PlayerSeasonStatsCard({ player }: { player: Player }) {
+  const stats = player.seasonStats;
+  const items: Array<{ label: string; value: string | number }> = [
+    { label: 'Appearances', value: stats.appearances },
+    { label: 'Goals', value: stats.goals },
+    { label: 'Assists', value: stats.assists },
+    { label: 'Yellow cards', value: stats.yellowCards },
+    { label: 'Red cards', value: stats.redCards },
+    { label: 'Minutes', value: stats.minutes.toLocaleString('en-GB') },
+    { label: 'Average rating', value: stats.appearances === 0 ? '—' : getAverageRating(stats).toFixed(1) },
+  ];
+
+  return (
+    <Card title="Season stats">
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        {items.map((item) => (
+          <div key={item.label}>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+              {item.label}
+            </dt>
+            <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  );
+}
+
+function RecentForm({ game, player }: { game: GameState; player: Player }) {
+  const ratings = getPlayerRecentRatings(game, player.id);
+
+  return (
+    <Card title="Recent form">
+      {ratings.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No match ratings yet.</p>
+      ) : (
+        <ul className="divide-y divide-[var(--border)]/60">
+          {ratings.map((rating) => {
+            const opponent = getClubDisplay(game, rating.opponentClubId);
+            const competition = game.competitions[rating.competitionId];
+            return (
+              <li key={rating.matchId} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                <div className="min-w-0">
+                  <Link
+                    to={`/matches/${rating.matchId}`}
+                    className="block truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    vs {opponent.name}
+                  </Link>
+                  <p className="truncate text-[11px] text-[var(--muted)]">
+                    {formatDate(rating.date)} · {competition?.shortName ?? competition?.name ?? 'Match'}
+                  </p>
+                </div>
+                <RatingBadge rating={rating.rating} />
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) {
+  const rows = [...player.clubHistory].sort((a, b) => {
+    const aYear = seasonYear(game, a.seasonId) ?? 0;
+    const bYear = seasonYear(game, b.seasonId) ?? 0;
+    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+  });
+  const columns: Array<DataTableColumn<PlayerClubHistory>> = [
+    { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+    {
+      key: 'club',
+      header: 'Club',
+      render: (row) => {
+        const club = getClubDisplay(game, row.clubId);
+        return (
+          <Link
+            to={`/clubs/${row.clubId}`}
+            className="text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            {club.name}
+          </Link>
+        );
+      },
+    },
+    { key: 'apps', header: 'Apps', align: 'right', render: (row) => row.appearances },
+    { key: 'goals', header: 'Goals', align: 'right', render: (row) => row.goals },
+    { key: 'assists', header: 'Assists', align: 'right', render: (row) => row.assists },
+  ];
+
+  return (
+    <Card title="Club history">
+      <DataTable
+        caption={`${player.displayName} club history`}
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => `${row.seasonId}-${row.clubId}`}
+        emptyMessage="No club history recorded."
+      />
+    </Card>
+  );
+}
+
+function TransferHistoryCard({ game, player }: { game: GameState; player: Player }) {
+  const rows = [...player.transferHistory].sort((a, b) => {
+    const aYear = seasonYear(game, a.seasonId) ?? 0;
+    const bYear = seasonYear(game, b.seasonId) ?? 0;
+    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+  });
+  const columns: Array<DataTableColumn<PlayerTransferHistory>> = [
+    { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+    {
+      key: 'from',
+      header: 'From',
+      render: (row) => (row.fromClubId ? getClubDisplay(game, row.fromClubId).name : 'Free agent'),
+    },
+    {
+      key: 'to',
+      header: 'To',
+      render: (row) => (row.toClubId ? getClubDisplay(game, row.toClubId).name : 'Free agent'),
+    },
+    { key: 'fee', header: 'Fee', align: 'right', render: (row) => formatMoney(row.fee) },
+  ];
+
+  return (
+    <Card title="Transfer history">
+      <DataTable
+        caption={`${player.displayName} transfer history`}
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.transferId}
+        emptyMessage="No transfers recorded."
+      />
+    </Card>
+  );
+}
+
+function InjuryHistoryCard({ player }: { player: Player }) {
+  return (
+    <Card title="Injury history">
+      {player.injury ? (
+        <div className="mb-4 rounded-lg border border-[var(--warning)]/40 bg-[var(--warning)]/10 px-4 py-3 text-sm text-[var(--text)]">
+          <span className="font-semibold">Current injury:</span> {player.injury.type} ·{' '}
+          {player.injury.weeksOut} {player.injury.weeksOut === 1 ? 'week' : 'weeks'} out
+        </div>
+      ) : null}
+      {player.injuryHistory.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No injuries recorded.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <caption className="sr-only">{player.displayName} injury history</caption>
+            <thead>
+              <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]">
+                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)]">Type</th>
+                <th scope="col" className="px-4 py-3 text-right text-xs font-semibold text-[var(--muted)]">Weeks out</th>
+                <th scope="col" className="px-4 py-3 text-right text-xs font-semibold text-[var(--muted)]">Occurred week</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...player.injuryHistory].reverse().map((injury, index) => (
+                <tr key={`${injury.type}-${injury.occurredWeek}-${index}`} className="border-b border-[var(--border)]/60 last:border-0">
+                  <td className="px-4 py-3">{injury.type}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{injury.weeksOut}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{injury.occurredWeek}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export function PlayerPage() {
+  const { playerId } = useParams<{ playerId: string }>();
+  const game = useCareerStore((state) => state.career);
+  const player = game && playerId ? game.players[playerId] ?? null : null;
+
+  if (!game) return null;
+
+  if (!player) {
+    return (
+      <EmptyState
+        title="Player not found."
+        description="This player is not part of the loaded career."
+        action={<Link to="/players" className={buttonClasses()}>Back to players</Link>}
+      />
+    );
+  }
+
+  const season = currentSeason(game);
+  const country = getCountryDisplay(game, player.nationalityId);
+  const secondCountry = player.secondNationalityId
+    ? getCountryDisplay(game, player.secondNationalityId)
+    : null;
+  const club = player.clubId ? getClubDisplay(game, player.clubId) : null;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-start gap-4">
+        <div className="mt-1 flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+          <Flag country={country} width={40} />
+        </div>
+        <PageHeader
+          className="min-w-0 flex-1"
+          eyebrow="Player profile"
+          title={player.fullName}
+          description={
+            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+              {player.displayName !== player.fullName ? (
+                <>
+                  <span>Known as {player.displayName}</span>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                </>
+              ) : null}
+              <span>age {getAgeInSeason(player.birthDate, season)}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span>{country.name}</span>
+              {secondCountry ? (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <span>{secondCountry.name}</span>
+                </>
+              ) : null}
+              {player.naturalized ? <Badge tone="info">Naturalized</Badge> : null}
+              {player.retired ? <Badge tone="neutral">Retired</Badge> : null}
+              {!player.retired && !player.clubId ? <Badge tone="warning">Free agent</Badge> : null}
+              {club && player.clubId ? (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <Link
+                    to={`/clubs/${player.clubId}`}
+                    className="font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                  >
+                    {club.name}
+                  </Link>
+                </>
+              ) : null}
+            </span>
+          }
+          actions={
+            <Link to="/players" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to players
+            </Link>
+          }
+        />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <PositionBadge position={player.position} />
+        {player.secondaryPositions.map((position) => (
+          <PositionBadge key={position} position={position} />
+        ))}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Value" value={formatMoney(player.value)} detail="Current market value" />
+        <StatCard label="Salary" value={formatMoney(player.salary)} detail="Weekly wage" />
+        <StatCard label="Contract" value={player.contractUntilSeason} detail="Until end of season" />
+        <StatCard
+          label="Overall"
+          value={getOverallRating(player)}
+          detail={`Potential ${player.attributes.potential}`}
+        />
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-2">
+        <PlayerAttributesCard player={player} />
+        <div className="space-y-5">
+          <PlayerSeasonStatsCard player={player} />
+          <RecentForm game={game} player={player} />
+        </div>
+      </div>
+
+      <ClubHistoryCard game={game} player={player} />
+      <TransferHistoryCard game={game} player={player} />
+      <InjuryHistoryCard player={player} />
+    </div>
+  );
+}

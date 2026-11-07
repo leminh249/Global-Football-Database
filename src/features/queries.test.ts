@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeFixture, makeGameState, makePlayer,
-  makeSeason, makeStanding,
+  makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer,
+  makeReferee, makeSeason, makeStanding,
 } from '../test/fixtures';
 import {
-  getCompetitionProgress, getCompetitionTable, getFeaturedFixtures,
-  getTopAssists, getTopScorers, getTransferWindowStatus, getUpcomingFixtures,
+  getClubHonors, getClubSeasonHistory, getCompetitionProgress, getCompetitionTable,
+  getFeaturedFixtures, getPlayerRecentRatings, getRefereeStats, getTopAssists, getTopScorers,
+  getTransferWindowStatus, getUpcomingFixtures,
 } from './queries';
 
 const competition = makeCompetition({ id: 'competition:mini', name: 'Mini League', teamCount: 4, tier: 1, type: 'league' });
@@ -69,5 +70,130 @@ describe('read models', () => {
     expect(getTransferWindowStatus(season)).toEqual({ open: false, label: 'Window closed' });
     expect(getTransferWindowStatus({ ...season, currentWeek: 18 })).toEqual({ open: true, label: 'Mid-season window open' });
     expect(getTransferWindowStatus({ ...season, phase: 'offseason', offseasonWeek: 3 })).toEqual({ open: true, label: 'Off-season window open' });
+  });
+});
+
+describe('club, player, and referee read models', () => {
+  const domestic = makeCompetition({
+    id: 'competition:honor', name: 'Honor League', shortName: 'HL',
+    teamCount: 2, tier: 1, type: 'league',
+  });
+  const continental = makeCompetition({
+    id: 'competition:honor-cup', name: 'Honor Cup', shortName: 'HC',
+    teamCount: 2, tier: null, type: 'continental', countryId: null,
+    format: 'continental_league_phase',
+  });
+  const a = makeClub({ id: 'club:honor-a', name: 'Honor Alpha', competitionId: domestic.id });
+  const b = makeClub({ id: 'club:honor-b', name: 'Honor Beta', competitionId: domestic.id });
+  const player = makePlayer({ id: 'player:honor', clubId: a.id, displayName: 'H. Player' });
+  const referee = makeReferee({
+    id: 'referee:honor', matches: 10, yellowCards: 40, redCards: 4, penalties: 5,
+  });
+  const match = makeMatch({
+    id: 'match:honor',
+    fixtureId: 'fixture:honor',
+    competitionId: domestic.id,
+    homeClubId: a.id,
+    awayClubId: b.id,
+    homeScore: 2,
+    awayScore: 0,
+    homeLineup: { formation: '4-3-3', starters: [player.id], bench: [], captainId: player.id },
+    awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: player.id },
+    playerRatings: { [player.id]: 8.2 },
+    refereeId: referee.id,
+  });
+  const finalMatch = makeMatch({
+    id: 'match:honor-final',
+    fixtureId: 'fixture:honor-final',
+    competitionId: continental.id,
+    homeClubId: a.id,
+    awayClubId: b.id,
+    homeScore: 1,
+    awayScore: 0,
+    playerRatings: {},
+    refereeId: referee.id,
+  });
+  const domesticFixture = makeFixture({
+    id: 'fixture:honor', competitionId: domestic.id, week: 1,
+    homeClubId: a.id, awayClubId: b.id, status: 'completed',
+    homeScore: 2, awayScore: 0, matchId: match.id,
+  });
+  const finalFixture = makeFixture({
+    id: 'fixture:honor-final', competitionId: continental.id, week: 34,
+    stage: 'final', homeClubId: a.id, awayClubId: b.id, status: 'completed',
+    homeScore: 1, awayScore: 0, matchId: finalMatch.id,
+  });
+  const honorSeason = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    competitionClubs: { [domestic.id]: [a.id, b.id], [continental.id]: [a.id, b.id] },
+    continentalStages: { [continental.id]: 'complete' },
+    fixtures: [domesticFixture, finalFixture],
+    standings: {
+      [domestic.id]: [
+        makeStanding({ competitionId: domestic.id, clubId: a.id, points: 3, played: 1 }),
+        makeStanding({ competitionId: domestic.id, clubId: b.id, points: 0, played: 1 }),
+      ],
+    },
+    matches: { [match.id]: match, [finalMatch.id]: finalMatch },
+  });
+  const state = makeGameState({
+    competitions: { [domestic.id]: domestic, [continental.id]: continental },
+    clubs: { [a.id]: a, [b.id]: b },
+    players: { [player.id]: player },
+    referees: { [referee.id]: referee },
+    seasons: [honorSeason],
+    currentSeasonId: honorSeason.id,
+  });
+
+  it('reports club honors, season history, player ratings, and referee stats', () => {
+    const honors = getClubHonors(state, a.id);
+    expect(honors).toHaveLength(2);
+    expect(honors.map((honor) => honor.competitionId).sort()).toEqual([domestic.id, continental.id]);
+    expect(getClubHonors(state, b.id)).toEqual([]);
+
+    expect(getClubSeasonHistory(state, a.id)).toEqual([{
+      seasonId: honorSeason.id,
+      seasonYear: 2025,
+      competitionId: domestic.id,
+      position: 1,
+      points: 3,
+      played: 1,
+    }]);
+
+    expect(getPlayerRecentRatings(state, player.id)).toEqual([{
+      matchId: match.id,
+      date: match.date,
+      competitionId: domestic.id,
+      rating: 8.2,
+      opponentClubId: b.id,
+    }]);
+
+    expect(getRefereeStats(state, referee.id)).toEqual({
+      matches: 10,
+      yellowCards: 40,
+      redCards: 4,
+      penalties: 5,
+      cardsPerMatch: 4.4,
+    });
+    expect(getRefereeStats(state, 'referee:missing')).toBeNull();
+  });
+
+  it('requires a completed domestic season before awarding a league honor', () => {
+    const incompleteSeason = {
+      ...honorSeason,
+      fixtures: [{ ...domesticFixture, status: 'scheduled' as const, matchId: null }],
+      matches: {},
+    };
+    const incomplete = makeGameState({
+      competitions: state.competitions,
+      clubs: state.clubs,
+      players: state.players,
+      referees: state.referees,
+      seasons: [incompleteSeason],
+      currentSeasonId: incompleteSeason.id,
+    });
+
+    expect(getClubHonors(incomplete, a.id)).toEqual([]);
   });
 });

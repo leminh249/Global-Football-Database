@@ -1,0 +1,493 @@
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  Badge,
+  Card,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  Select,
+  StatCard,
+  Tabs,
+  buttonClasses,
+} from '../../components/ui';
+import type { DataTableColumn } from '../../components/ui';
+import { ClubLogo, Flag, PositionBadge } from '../../components/domain';
+import { POSITION_GROUP } from '../../domain/constants';
+import {
+  formatDate,
+  formatMoney,
+  formatSeasonLabel,
+} from '../../domain/format';
+import { getOverallRating } from '../../domain/ratings';
+import {
+  currentSeason,
+  getClubPayroll,
+  getClubPlayers,
+  getClubStaff,
+} from '../../domain/selectors';
+import type {
+  Club,
+  Fixture,
+  GameState,
+  Player,
+  Season,
+} from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import { getClubDisplay, getCountryDisplay } from '../display';
+import {
+  getClubHonors,
+  getClubSeasonHistory,
+} from '../queries';
+import { getAgeInSeason } from '../season';
+
+const POSITION_GROUPS: Array<{ key: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
+  { key: 'GK', label: 'Goalkeepers' },
+  { key: 'DEF', label: 'Defenders' },
+  { key: 'MID', label: 'Midfielders' },
+  { key: 'FWD', label: 'Forwards' },
+];
+
+function roleLabel(role: 'head_coach' | 'assistant'): string {
+  return role === 'head_coach' ? 'Head coach' : 'Assistant';
+}
+
+function SquadPanel({
+  game,
+  club,
+  players,
+  season,
+}: {
+  game: GameState;
+  club: Club;
+  players: Player[];
+  season: Season;
+}) {
+  return (
+    <div className="space-y-5">
+      {POSITION_GROUPS.map((group) => {
+        const groupPlayers = players
+          .filter((player) => POSITION_GROUP[player.position] === group.key)
+          .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.displayName.localeCompare(b.displayName));
+
+        const columns: Array<DataTableColumn<Player>> = [
+          {
+            key: 'player',
+            header: 'Player',
+            render: (player) => {
+              const country = getCountryDisplay(game, player.nationalityId);
+              return (
+                <Link
+                  to={`/players/${player.id}`}
+                  className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                >
+                  <Flag country={country} width={20} />
+                  <span className="whitespace-nowrap">{player.displayName}</span>
+                </Link>
+              );
+            },
+          },
+          {
+            key: 'position',
+            header: 'Pos',
+            render: (player) => <PositionBadge position={player.position} />,
+          },
+          {
+            key: 'age',
+            header: 'Age',
+            align: 'right',
+            render: (player) => getAgeInSeason(player.birthDate, season),
+          },
+          {
+            key: 'overall',
+            header: 'Overall',
+            align: 'right',
+            render: (player) => (
+              <span className="font-semibold text-[var(--text)]">{getOverallRating(player)}</span>
+            ),
+          },
+          {
+            key: 'value',
+            header: 'Value',
+            align: 'right',
+            render: (player) => formatMoney(player.value),
+          },
+          {
+            key: 'contract',
+            header: 'Contract',
+            align: 'right',
+            render: (player) => player.contractUntilSeason,
+          },
+        ];
+
+        return (
+          <Card key={group.key} title={group.label}>
+            <DataTable
+              caption={`${club.name} ${group.label} squad`}
+              columns={columns}
+              rows={groupPlayers}
+              getRowKey={(player) => player.id}
+              emptyMessage={`No ${group.label.toLowerCase()} in the squad.`}
+            />
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
+function ClubFixtures({
+  game,
+  club,
+  season,
+}: {
+  game: GameState;
+  club: Club;
+  season: Season;
+}) {
+  const [competitionId, setCompetitionId] = useState('all');
+  const fixtures = season.fixtures
+    .filter((fixture) => fixture.homeClubId === club.id || fixture.awayClubId === club.id)
+    .sort((a, b) => a.week - b.week || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const competitionIds = [...new Set(fixtures.map((fixture) => fixture.competitionId))].sort();
+  const filtered = competitionId === 'all'
+    ? fixtures
+    : fixtures.filter((fixture) => fixture.competitionId === competitionId);
+
+  const columns: Array<DataTableColumn<Fixture>> = [
+    { key: 'week', header: 'Week', align: 'right', render: (fixture) => fixture.week },
+    { key: 'date', header: 'Date', render: (fixture) => formatDate(fixture.date) },
+    {
+      key: 'competition',
+      header: 'Competition',
+      render: (fixture) => game.competitions[fixture.competitionId]?.shortName ?? fixture.competitionId,
+    },
+    {
+      key: 'opponent',
+      header: 'Opponent',
+      render: (fixture) => {
+        const home = fixture.homeClubId === club.id;
+        const opponent = getClubDisplay(game, home ? fixture.awayClubId : fixture.homeClubId);
+        return (
+          <div className="flex items-center gap-2">
+            <ClubLogo club={opponent} size={20} />
+            <span className="whitespace-nowrap">{opponent.name}</span>
+            <Badge tone={home ? 'success' : 'neutral'}>{home ? 'H' : 'A'}</Badge>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'score',
+      header: 'Score',
+      align: 'center',
+      render: (fixture) => (
+        fixture.status === 'completed'
+          ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}`
+          : 'Scheduled'
+      ),
+    },
+    {
+      key: 'match',
+      header: 'Match',
+      align: 'right',
+      render: (fixture) => (
+        fixture.matchId ? (
+          <Link
+            to={`/matches/${fixture.matchId}`}
+            className="font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+          >
+            View
+          </Link>
+        ) : (
+          <span className="text-[var(--muted)]">—</span>
+        )
+      ),
+    },
+  ];
+
+  if (fixtures.length === 0) {
+    return (
+      <EmptyState
+        title="No fixtures for this club this season."
+        description="Competition fixtures appear when the season calendar is generated."
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="max-w-64">
+        <Select
+          label="Competition"
+          value={competitionId}
+          onChange={(event) => setCompetitionId(event.target.value)}
+        >
+          <option value="all">All competitions</option>
+          {competitionIds.map((id) => (
+            <option key={id} value={id}>
+              {game.competitions[id]?.name ?? id}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <DataTable
+        caption={`${club.name} fixtures`}
+        columns={columns}
+        rows={filtered}
+        getRowKey={(fixture) => fixture.id}
+        emptyMessage="No fixtures for this competition."
+      />
+    </div>
+  );
+}
+
+function ClubHistory({
+  game,
+  club,
+}: {
+  game: GameState;
+  club: Club;
+}) {
+  const history = getClubSeasonHistory(game, club.id);
+  const honors = getClubHonors(game, club.id);
+  const promotions = [...club.promotionHistory].sort((a, b) => {
+    const aYear = game.seasons.find((season) => season.id === a.seasonId)?.year ?? 0;
+    const bYear = game.seasons.find((season) => season.id === b.seasonId)?.year ?? 0;
+    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+  });
+
+  return (
+    <div className="space-y-5">
+      <Card title="Honors">
+        {honors.length === 0 ? (
+          <p className="text-sm text-[var(--muted)]">No honors recorded yet.</p>
+        ) : (
+          <ul className="flex flex-wrap gap-2">
+            {honors.map((honor) => {
+              const season = game.seasons.find((candidate) => candidate.id === honor.seasonId);
+              return (
+                <li key={`${honor.seasonId}-${honor.competitionId}`}>
+                  <Badge tone="success">
+                    {season ? formatSeasonLabel(season.year) : honor.seasonId} · {honor.label}
+                  </Badge>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      <Card
+        title="Season history"
+        actions={
+          history.length <= 1 ? (
+            <span className="text-xs text-[var(--muted)]">Only the current season is recorded so far.</span>
+          ) : undefined
+        }
+      >
+        <DataTable
+          caption={`${club.name} season history`}
+          columns={[
+            {
+              key: 'season',
+              header: 'Season',
+              render: (row) => formatSeasonLabel(row.seasonYear),
+            },
+            {
+              key: 'competition',
+              header: 'Competition',
+              render: (row) => game.competitions[row.competitionId]?.name ?? row.competitionId,
+            },
+            { key: 'position', header: 'Pos', align: 'right', render: (row) => row.position },
+            { key: 'points', header: 'Points', align: 'right', render: (row) => row.points },
+            { key: 'played', header: 'Played', align: 'right', render: (row) => row.played },
+          ]}
+          rows={history}
+          getRowKey={(row) => row.seasonId}
+          emptyMessage="No completed seasons recorded."
+        />
+      </Card>
+
+      <Card title="Promotion and relegation">
+        {promotions.length === 0 ? (
+          <p className="text-sm text-[var(--muted)]">No promotions or relegations recorded.</p>
+        ) : (
+          <ul className="divide-y divide-[var(--border)]/60">
+            {promotions.map((record) => {
+              const season = game.seasons.find((candidate) => candidate.id === record.seasonId);
+              const from = game.competitions[record.fromCompetitionId]?.name ?? record.fromCompetitionId;
+              const to = game.competitions[record.toCompetitionId]?.name ?? record.toCompetitionId;
+              return (
+                <li key={`${record.seasonId}-${record.type}`} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+                  <span className="text-xs text-[var(--muted)]">
+                    {season ? formatSeasonLabel(season.year) : record.seasonId}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-[var(--text)]">
+                    {from} → {to}
+                  </span>
+                  <Badge tone={record.type === 'promoted' ? 'success' : 'danger'}>
+                    {record.type === 'promoted' ? 'Promoted' : 'Relegated'}
+                  </Badge>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}
+
+function StaffCard({
+  game,
+  club,
+  season,
+}: {
+  game: GameState;
+  club: Club;
+  season: Season;
+}) {
+  const staff = getClubStaff(game.staff, club.id)
+    .sort((a, b) => (a.role === b.role ? a.displayName.localeCompare(b.displayName) : a.role === 'head_coach' ? -1 : 1));
+
+  return (
+    <Card title="Staff">
+      {staff.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No staff assigned.</p>
+      ) : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {staff.map((member) => {
+            const country = getCountryDisplay(game, member.nationalityId);
+            return (
+              <Link
+                key={member.id}
+                to={`/staff/${member.id}`}
+                className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/50 px-3 py-2.5 transition-colors hover:border-[var(--accent)]/50"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Flag country={country} width={20} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-[var(--text)]">
+                      {member.displayName}
+                    </span>
+                    <span className="block text-[11px] text-[var(--muted)]">
+                      {roleLabel(member.role)} · age {getAgeInSeason(member.birthDate, season)}
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+export function ClubPage() {
+  const { clubId } = useParams<{ clubId: string }>();
+  const game = useCareerStore((state) => state.career);
+  const club = game && clubId ? game.clubs[clubId] ?? null : null;
+
+  if (!game) return null;
+
+  if (!club) {
+    return (
+      <EmptyState
+        title="Club not found."
+        description="This club is not part of the loaded career."
+        action={
+          <Link to="/clubs" className={buttonClasses()}>
+            Back to clubs
+          </Link>
+        }
+      />
+    );
+  }
+
+  const season = currentSeason(game);
+  const country = getCountryDisplay(game, club.countryId);
+  const competition = game.competitions[club.competitionId] ?? null;
+  const players = getClubPlayers(game.players, club.id);
+  const averageOverall = players.length === 0
+    ? 0
+    : Math.round(players.reduce((total, player) => total + getOverallRating(player), 0) / players.length);
+  const payroll = getClubPayroll(game.players, club.id);
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-start gap-4">
+        <ClubLogo club={club} size={64} className="mt-1" />
+        <PageHeader
+          className="min-w-0 flex-1"
+          title={club.name}
+          eyebrow={`${country.name} · ${competition?.name ?? 'League'}`}
+          description={
+            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+              <Flag country={country} width={20} />
+              <span>{club.city}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span>{club.stadium}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span>{club.capacity.toLocaleString('en-GB')} capacity</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span>Founded {club.founded}</span>
+            </span>
+          }
+          actions={
+            <>
+              <Link to="/clubs" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                Back to clubs
+              </Link>
+              {competition ? (
+                <Link
+                  to={`/competitions/${competition.id}`}
+                  className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+                >
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  League
+                </Link>
+              ) : null}
+            </>
+          }
+        />
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <StatCard label="Squad" value={players.length} detail="Active players" />
+        <StatCard label="Average overall" value={averageOverall || '—'} detail="Senior squad" />
+        <StatCard label="Payroll" value={formatMoney(payroll)} detail="Weekly wages" />
+        <StatCard label="Transfer budget" value={formatMoney(club.transferBudget)} detail="Available funds" />
+        <StatCard label="Wage budget" value={formatMoney(club.wageBudget)} detail="Weekly ceiling" />
+        <StatCard label="Reputation" value={club.reputation} detail={`Tier ${club.tier}`} />
+      </div>
+
+      <StaffCard game={game} club={club} season={season} />
+
+      <Tabs
+        defaultValue="squad"
+        ariaLabel={`${club.name} sections`}
+        items={[
+          {
+            value: 'squad',
+            label: 'Squad',
+            panel: <SquadPanel game={game} club={club} players={players} season={season} />,
+          },
+          {
+            value: 'fixtures',
+            label: 'Fixtures',
+            panel: <ClubFixtures game={game} club={club} season={season} />,
+          },
+          {
+            value: 'history',
+            label: 'History',
+            panel: <ClubHistory game={game} club={club} />,
+          },
+        ]}
+      />
+    </div>
+  );
+}

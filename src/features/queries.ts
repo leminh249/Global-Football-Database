@@ -4,7 +4,9 @@ import type {
   Fixture,
   GameState,
   Match,
+  MatchId,
   PlayerId,
+  RefereeId,
   Season,
   SeasonId,
   Standing,
@@ -19,6 +21,37 @@ export interface ScorerRow {
   goals: number;
   assists: number;
   appearances: number;
+}
+
+export interface ClubHonor {
+  seasonId: SeasonId;
+  competitionId: CompetitionId;
+  label: string;
+}
+
+export interface RecentRating {
+  matchId: MatchId;
+  date: string;
+  competitionId: CompetitionId;
+  rating: number;
+  opponentClubId: ClubId;
+}
+
+export interface ClubSeasonRow {
+  seasonId: SeasonId;
+  seasonYear: number;
+  competitionId: CompetitionId;
+  position: number;
+  points: number;
+  played: number;
+}
+
+export interface RefereeStats {
+  matches: number;
+  yellowCards: number;
+  redCards: number;
+  penalties: number;
+  cardsPerMatch: number;
 }
 
 export function getCompetitionTable(
@@ -251,4 +284,124 @@ export function getChampion(
     return null;
   }
   return getCompetitionTable(season, competitionId)[0]?.clubId ?? null;
+}
+
+function seasonsNewestFirst(state: GameState): Season[] {
+  return [...state.seasons].sort((a, b) => b.year - a.year || a.id.localeCompare(b.id));
+}
+
+export function getClubHonors(state: GameState, clubId: ClubId): ClubHonor[] {
+  const honors: ClubHonor[] = [];
+
+  for (const season of seasonsNewestFirst(state)) {
+    const competitionIds = Object.keys(season.competitionClubs).sort();
+    for (const competitionId of competitionIds) {
+      const competition = state.competitions[competitionId];
+      if (!competition) continue;
+      if (!(season.competitionClubs[competitionId] ?? []).includes(clubId)) continue;
+
+      if (competition.type === 'league') {
+        const fixtures = season.fixtures.filter((fixture) => fixture.competitionId === competitionId);
+        if (fixtures.length === 0 || fixtures.some((fixture) => fixture.status !== 'completed')) {
+          continue;
+        }
+        const champion = getCompetitionTable(season, competitionId)[0]?.clubId ?? null;
+        if (champion === clubId) {
+          honors.push({ seasonId: season.id, competitionId, label: competition.name });
+        }
+        continue;
+      }
+
+      const final = season.fixtures.find((fixture) => (
+        fixture.competitionId === competitionId
+        && fixture.stage === 'final'
+        && fixture.status === 'completed'
+        && fixture.matchId !== null
+      ));
+      const match = final?.matchId ? season.matches[final.matchId] : null;
+      if (match && getMatchWinner(match) === clubId) {
+        honors.push({ seasonId: season.id, competitionId, label: competition.name });
+      }
+    }
+  }
+
+  return honors;
+}
+
+export function getPlayerRecentRatings(
+  state: GameState,
+  playerId: PlayerId,
+  limit = 5,
+): RecentRating[] {
+  const ratings: RecentRating[] = [];
+
+  for (const season of seasonsNewestFirst(state)) {
+    const matches = Object.values(season.matches)
+      .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+
+    for (const match of matches) {
+      if (ratings.length >= limit) return ratings;
+      const rating = match.playerRatings[playerId];
+      if (typeof rating !== 'number') continue;
+
+      const home = match.homeLineup.starters.includes(playerId)
+        || match.homeLineup.bench.includes(playerId);
+      const away = match.awayLineup.starters.includes(playerId)
+        || match.awayLineup.bench.includes(playerId);
+      if (!home && !away) continue;
+
+      ratings.push({
+        matchId: match.id,
+        date: match.date,
+        competitionId: match.competitionId,
+        rating,
+        opponentClubId: home ? match.awayClubId : match.homeClubId,
+      });
+    }
+  }
+
+  return ratings;
+}
+
+export function getClubSeasonHistory(state: GameState, clubId: ClubId): ClubSeasonRow[] {
+  const rows: ClubSeasonRow[] = [];
+
+  for (const season of seasonsNewestFirst(state)) {
+    const competitionIds = Object.keys(season.competitionClubs).sort();
+    for (const competitionId of competitionIds) {
+      const competition = state.competitions[competitionId];
+      if (competition?.type !== 'league') continue;
+      if (!(season.competitionClubs[competitionId] ?? []).includes(clubId)) continue;
+
+      const standings = getCompetitionTable(season, competitionId);
+      const index = standings.findIndex((row) => row.clubId === clubId);
+      if (index === -1) continue;
+
+      const row = standings[index];
+      rows.push({
+        seasonId: season.id,
+        seasonYear: season.year,
+        competitionId,
+        position: index + 1,
+        points: row.points,
+        played: row.played,
+      });
+    }
+  }
+
+  return rows;
+}
+
+export function getRefereeStats(state: GameState, refereeId: RefereeId): RefereeStats | null {
+  const referee = state.referees[refereeId];
+  if (!referee) return null;
+
+  const cards = referee.yellowCards + referee.redCards;
+  return {
+    matches: referee.matches,
+    yellowCards: referee.yellowCards,
+    redCards: referee.redCards,
+    penalties: referee.penalties,
+    cardsPerMatch: referee.matches === 0 ? 0 : Math.round((cards / referee.matches) * 100) / 100,
+  };
 }

@@ -1,0 +1,162 @@
+import { ArrowLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  Badge,
+  Card,
+  DataTable,
+  EmptyState,
+  PageHeader,
+  ProgressBar,
+  StatCard,
+  buttonClasses,
+} from '../../components/ui';
+import type { DataTableColumn } from '../../components/ui';
+import { Flag } from '../../components/domain';
+import { formatMoney, formatSeasonLabel } from '../../domain/format';
+import { currentSeason } from '../../domain/selectors';
+import type { GameState, StaffAttributes, StaffClubHistory } from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import { getClubDisplay, getCountryDisplay } from '../display';
+import { getAgeInSeason } from '../season';
+
+const ATTRIBUTE_ROWS: Array<{ key: keyof StaffAttributes; label: string }> = [
+  { key: 'tactics', label: 'Tactics' },
+  { key: 'motivation', label: 'Motivation' },
+  { key: 'youth', label: 'Youth' },
+  { key: 'negotiation', label: 'Negotiation' },
+];
+
+function roleLabel(role: 'head_coach' | 'assistant'): string {
+  return role === 'head_coach' ? 'Head coach' : 'Assistant';
+}
+
+function seasonLabel(game: GameState, seasonId: string): string {
+  const season = game.seasons.find((candidate) => candidate.id === seasonId);
+  return season ? formatSeasonLabel(season.year) : seasonId;
+}
+
+export function StaffMemberPage() {
+  const { staffId } = useParams<{ staffId: string }>();
+  const game = useCareerStore((state) => state.career);
+  const member = game && staffId ? game.staff[staffId] ?? null : null;
+
+  if (!game) return null;
+
+  if (!member) {
+    return (
+      <EmptyState
+        title="Staff member not found."
+        description="This staff member is not part of the loaded career."
+        action={<Link to="/staff" className={buttonClasses()}>Back to staff</Link>}
+      />
+    );
+  }
+
+  const season = currentSeason(game);
+  const country = getCountryDisplay(game, member.nationalityId);
+  const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
+  const history = [...member.clubHistory].sort((a, b) => {
+    const aYear = game.seasons.find((candidate) => candidate.id === a.seasonId)?.year ?? 0;
+    const bYear = game.seasons.find((candidate) => candidate.id === b.seasonId)?.year ?? 0;
+    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+  });
+
+  const historyColumns: Array<DataTableColumn<StaffClubHistory>> = [
+    { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+    {
+      key: 'club',
+      header: 'Club',
+      render: (row) => (
+        <Link
+          to={`/clubs/${row.clubId}`}
+          className="text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+        >
+          {getClubDisplay(game, row.clubId).name}
+        </Link>
+      ),
+    },
+    { key: 'role', header: 'Role', render: (row) => roleLabel(row.role) },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-start gap-4">
+        <div className="mt-1 flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+          <Flag country={country} width={40} />
+        </div>
+        <PageHeader
+          className="min-w-0 flex-1"
+          eyebrow={roleLabel(member.role)}
+          title={member.fullName}
+          description={
+            <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+              {member.displayName !== member.fullName ? (
+                <>
+                  <span>Known as {member.displayName}</span>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                </>
+              ) : null}
+              <span>age {getAgeInSeason(member.birthDate, season)}</span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <span>{country.name}</span>
+              {member.retired ? <Badge tone="neutral">Retired</Badge> : null}
+              {!member.retired && !member.clubId ? <Badge tone="warning">Free agent</Badge> : null}
+              {club && member.clubId ? (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <Link
+                    to={`/clubs/${member.clubId}`}
+                    className="font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                  >
+                    {club.name}
+                  </Link>
+                </>
+              ) : null}
+            </span>
+          }
+          actions={
+            <Link to="/staff" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to staff
+            </Link>
+          }
+        />
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="Role" value={roleLabel(member.role)} detail="Current position" />
+        <StatCard label="Salary" value={formatMoney(member.salary)} detail="Weekly wage" />
+        <StatCard label="Contract" value={member.contractUntilSeason} detail="Until end of season" />
+        <StatCard label="Preferred formation" value={member.preferredFormation} detail={`${member.style} style`} />
+      </div>
+
+      <Card title="Attributes">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {ATTRIBUTE_ROWS.map(({ key, label }) => (
+            <div key={key}>
+              <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
+                <span className="font-medium text-[var(--text)]">{label}</span>
+                <span className="tabular-nums text-[var(--muted)]">{member.attributes[key]}</span>
+              </div>
+              <ProgressBar
+                label={`${label}: ${member.attributes[key]}`}
+                value={member.attributes[key]}
+                max={100}
+              />
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <Card title="History">
+        <DataTable
+          caption={`${member.displayName} staff history`}
+          columns={historyColumns}
+          rows={history}
+          getRowKey={(row) => `${row.seasonId}-${row.clubId}-${row.role}`}
+          emptyMessage="No staff history recorded."
+        />
+      </Card>
+    </div>
+  );
+}
