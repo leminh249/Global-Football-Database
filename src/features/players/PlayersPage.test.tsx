@@ -1,13 +1,16 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
-  makeClub, makeCompetition, makeGameState, makePlayer, makeSeason,
+  makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason,
 } from '../../test/fixtures';
+import { PlayerPage } from './PlayerPage';
 import { PlayersPage } from './PlayersPage';
 
+const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
+const brazil = makeCountry({ id: 'country:bra', name: 'Brazil', code: 'BRA', flagCode: 'br' });
 const competition = makeCompetition({
   id: 'competition:mini', name: 'Mini League', shortName: 'Mini',
   teamCount: 1, tier: 1, type: 'league',
@@ -15,7 +18,9 @@ const competition = makeCompetition({
 const club = makeClub({ id: 'club:a', name: 'Alpha FC', competitionId: competition.id });
 const alice = makePlayer({
   id: 'player:alice', clubId: club.id, displayName: 'A. Smith',
-  fullName: 'Alice Smith', position: 'ST',
+  fullName: 'Alice Smith', position: 'ST', birthDate: '2001-04-18',
+  nationalityId: england.id, birthCountryId: brazil.id, naturalized: true,
+  suspensionMatches: 2,
 });
 const bob = makePlayer({
   id: 'player:bob', clubId: club.id, displayName: 'B. Jones',
@@ -30,6 +35,7 @@ const season = makeSeason({
 beforeEach(() => {
   useCareerStore.setState({
     career: makeGameState({
+      countries: { [england.id]: england, [brazil.id]: brazil },
       competitions: { [competition.id]: competition },
       clubs: { [club.id]: club },
       players: { [alice.id]: alice, [bob.id]: bob },
@@ -59,5 +65,19 @@ describe('PlayersPage', () => {
     });
     expect(screen.getByText('A. Smith')).toBeInTheDocument();
     expect(screen.getByText(/showing 1 of 1 matching players/i)).toBeInTheDocument();
+  });
+
+  it('shows birth date, birth country for naturalized players, and active suspension badge on PlayerPage', () => {
+    render(
+      <MemoryRouter initialEntries={['/players/player:alice']}>
+        <Routes>
+          <Route path="/players/:playerId" element={<PlayerPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/18 Apr 2001/i)).toBeInTheDocument();
+    expect(screen.getByText(/Born in Brazil/i)).toBeInTheDocument();
+    expect(screen.getByText(/Suspended \(2m\)/i)).toBeInTheDocument();
   });
 });

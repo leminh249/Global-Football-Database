@@ -287,6 +287,9 @@ export function PlayerPage() {
   const secondCountry = player.secondNationalityId
     ? getCountryDisplay(game, player.secondNationalityId)
     : null;
+  const birthCountry = player.birthCountryId !== player.nationalityId
+    ? getCountryDisplay(game, player.birthCountryId)
+    : null;
   const club = player.clubId ? getClubDisplay(game, player.clubId) : null;
 
   return (
@@ -307,7 +310,7 @@ export function PlayerPage() {
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
                 </>
               ) : null}
-              <span>age {getAgeInSeason(player.birthDate, season)}</span>
+              <span>age {getAgeInSeason(player.birthDate, season)} ({formatDate(player.birthDate)})</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span>{country.name}</span>
               {secondCountry ? (
@@ -316,7 +319,16 @@ export function PlayerPage() {
                   <span>{secondCountry.name}</span>
                 </>
               ) : null}
+              {birthCountry ? (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <span>Born in {birthCountry.name}</span>
+                </>
+              ) : null}
               {player.naturalized ? <Badge tone="info">Naturalized</Badge> : null}
+              {player.suspensionMatches > 0 ? (
+                <Badge tone="warning">Suspended ({player.suspensionMatches}m)</Badge>
+              ) : null}
               {player.retired ? <Badge tone="neutral">Retired</Badge> : null}
               {!player.retired && !player.clubId ? <Badge tone="warning">Free agent</Badge> : null}
               {club && player.clubId ? (

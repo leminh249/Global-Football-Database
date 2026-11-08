@@ -107,4 +107,38 @@ describe('simulateMatch', () => {
       }
     }
   });
+
+  it('suspends a player for one match when reaching five season yellow cards', () => {
+    let bookedFiveYellows: { yellowCards: number; suspensionMatches: number } | null = null;
+    for (let i = 0; i < 30 && !bookedFiveYellows; i += 1) {
+      const base = input(`five-yellows-${i}`);
+      const result = simulateMatch({
+        ...base,
+        home: {
+          ...base.home,
+          players: base.home.players.map((player) => ({
+            ...player,
+            seasonStats: { ...player.seasonStats, yellowCards: 4 },
+          })),
+        },
+      });
+      const singleYellowPlayerIds = new Set(
+        result.match.events
+          .filter((event) => event.clubId === arsenal.id && event.type === 'yellow_card' && event.playerId)
+          .map((event) => event.playerId!),
+      );
+      for (const sentOff of result.match.events.filter((event) => event.type === 'second_yellow' || event.type === 'red_card')) {
+        if (sentOff.playerId) singleYellowPlayerIds.delete(sentOff.playerId);
+      }
+      const targetId = [...singleYellowPlayerIds][0];
+      if (targetId) {
+        const updated = result.playerUpdates[targetId]!;
+        bookedFiveYellows = {
+          yellowCards: updated.seasonStats.yellowCards,
+          suspensionMatches: updated.suspensionMatches,
+        };
+      }
+    }
+    expect(bookedFiveYellows).toEqual({ yellowCards: 5, suspensionMatches: 1 });
+  });
 });

@@ -49,4 +49,31 @@ describe('FixturesPage', () => {
     expect(screen.getByRole('link', { name: /2\s*[–-]\s*1|view match/i }))
       .toHaveAttribute('href', '/matches/match:1');
   });
+
+  it('includes off-season play-off weeks in the week selector and defaults off-season to all weeks', () => {
+    const playoffFixture = makeFixture({
+      id: 'fixture:playoff', seasonId: 'season:2025-26', competitionId: competition.id,
+      week: 35, stage: 'playoff', date: '2026-04-04', homeClubId: b.id, awayClubId: a.id,
+      status: 'completed', homeScore: 1, awayScore: 0, matchId: 'match:2',
+    });
+    const offseason = makeSeason({
+      ...season,
+      phase: 'offseason',
+      currentWeek: 34,
+      offseasonWeek: 2,
+      fixtures: [fixture, playoffFixture],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [a.id]: a, [b.id]: b },
+        seasons: [offseason], currentSeasonId: offseason.id,
+      }),
+    });
+
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+    expect(screen.getByRole('option', { name: 'Week 35' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Fixtures for 04 Apr 2026' })).toBeInTheDocument();
+  });
 });

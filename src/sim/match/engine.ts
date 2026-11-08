@@ -352,6 +352,10 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       return;
     }
 
+    if (offender.seasonStats.yellowCards % 5 === 0) {
+      offender.suspensionMatches = Math.max(offender.suspensionMatches, 1);
+    }
+
     pushEvent({
       minute,
       type: 'yellow_card',

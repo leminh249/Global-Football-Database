@@ -48,6 +48,7 @@ export function StaffPage() {
 
     return Object.values(game.staff)
       .filter((member) => {
+        if (member.retired) return false;
         if (clubId !== 'all' && member.clubId !== clubId) return false;
         if (role !== 'all' && member.role !== role) return false;
         if (nationalityId !== 'all' && member.nationalityId !== nationalityId) return false;

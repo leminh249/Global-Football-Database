@@ -114,8 +114,12 @@ export function FixturesPage() {
   if (!game) return null;
 
   const season = seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game);
+  const weeks = [...new Set([...WEEKS, ...season.fixtures.map((fixture) => fixture.week)])]
+    .sort((a, b) => a - b);
   const effectiveWeek = week === null
-    ? (season.currentWeek >= 1 && season.currentWeek <= 34 ? season.currentWeek : 'all')
+    ? (season.phase === 'regular' && season.currentWeek >= 1 && season.currentWeek <= 34
+      ? season.currentWeek
+      : 'all')
     : week;
   const fixtures = getFilteredFixtures(game, {
     seasonId: season.id,
@@ -178,7 +182,7 @@ export function FixturesPage() {
             }}
           >
             <option value="all">All weeks</option>
-            {WEEKS.map((value) => (
+            {weeks.map((value) => (
               <option key={value} value={value}>Week {value}</option>
             ))}
           </Select>
