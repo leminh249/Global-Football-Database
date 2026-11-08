@@ -4,6 +4,7 @@ import type {
   Fixture,
   GameState,
   Match,
+  MatchEvent,
   MatchId,
   PlayerId,
   RefereeId,
@@ -52,6 +53,18 @@ export interface RefereeStats {
   redCards: number;
   penalties: number;
   cardsPerMatch: number;
+}
+
+export interface MatchWithSeason {
+  season: Season;
+  match: Match;
+}
+
+export interface FixtureFilter {
+  seasonId: SeasonId;
+  competitionId?: CompetitionId;
+  week?: number;
+  clubId?: ClubId;
 }
 
 export function getCompetitionTable(
@@ -404,4 +417,84 @@ export function getRefereeStats(state: GameState, refereeId: RefereeId): Referee
     penalties: referee.penalties,
     cardsPerMatch: referee.matches === 0 ? 0 : Math.round((cards / referee.matches) * 100) / 100,
   };
+}
+
+export function findMatch(state: GameState, matchId: MatchId): MatchWithSeason | null {
+  for (const season of seasonsNewestFirst(state)) {
+    const match = season.matches[matchId];
+    if (match) return { season, match };
+  }
+  return null;
+}
+
+export function getFilteredFixtures(state: GameState, filter: FixtureFilter): Fixture[] {
+  const season = state.seasons.find((candidate) => candidate.id === filter.seasonId);
+  if (!season) return [];
+
+  return season.fixtures
+    .filter((fixture) => (
+      (filter.competitionId === undefined || fixture.competitionId === filter.competitionId)
+      && (filter.week === undefined || fixture.week === filter.week)
+      && (filter.clubId === undefined
+        || fixture.homeClubId === filter.clubId
+        || fixture.awayClubId === filter.clubId)
+    ))
+    .sort((a, b) => a.week - b.week || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+function eventPlayerName(state: GameState, playerId: PlayerId | undefined): string {
+  if (!playerId) return 'Unknown player';
+  return state.players[playerId]?.displayName ?? 'Unknown player';
+}
+
+function eventScore(event: MatchEvent): string {
+  if (!event.scoreAfter) return '';
+  return ` — ${event.scoreAfter.home}–${event.scoreAfter.away}`;
+}
+
+export function getMatchEventLabel(event: MatchEvent, state: GameState): string {
+  const player = eventPlayerName(state, event.playerId);
+
+  switch (event.type) {
+    case 'goal': {
+      const assist = event.relatedPlayerId
+        ? ` (assist: ${eventPlayerName(state, event.relatedPlayerId)})`
+        : '';
+      return `${player} scores${assist}${eventScore(event)}`;
+    }
+    case 'penalty_goal':
+      return `${player} scores from the penalty spot${eventScore(event)}`;
+    case 'own_goal':
+      return `${player} scores an own goal${eventScore(event)}`;
+    case 'penalty_miss':
+      return `${player} misses a penalty`;
+    case 'yellow_card':
+      return `${player} is booked`;
+    case 'second_yellow':
+      return `${player} is sent off for a second yellow card`;
+    case 'red_card':
+      return `${player} is sent off`;
+    case 'substitution': {
+      const replacement = eventPlayerName(state, event.relatedPlayerId);
+      return `${replacement} replaces ${player}`;
+    }
+    case 'injury':
+      return event.detail ? `${player} is injured (${event.detail})` : `${player} is injured`;
+    case 'note':
+      return event.detail ?? 'Note';
+    case 'half_time':
+      return 'Half time';
+    case 'full_time':
+      return 'Full time';
+    case 'extra_time_start':
+      return 'Extra time starts';
+    case 'extra_time_end':
+      return 'Extra time ends';
+    case 'penalty_shootout_goal':
+      return `${player} scores in the shootout`;
+    case 'penalty_shootout_miss':
+      return `${player} misses in the shootout`;
+    case 'penalty_shootout_end':
+      return event.detail ?? 'Penalty shootout ends';
+  }
 }

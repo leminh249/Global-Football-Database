@@ -1,0 +1,52 @@
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makeSeason,
+} from '../../test/fixtures';
+import { useCareerStore } from '../../store/careerStore';
+import { FixturesPage } from './FixturesPage';
+
+const competition = makeCompetition({
+  id: 'competition:mini', name: 'Mini League', shortName: 'Mini',
+  teamCount: 2, tier: 1, type: 'league',
+});
+const a = makeClub({ id: 'club:a', name: 'Alpha', competitionId: competition.id });
+const b = makeClub({ id: 'club:b', name: 'Beta', competitionId: competition.id });
+const fixture = makeFixture({
+  id: 'fixture:1', seasonId: 'season:2025-26', competitionId: competition.id,
+  week: 1, date: '2025-08-09', homeClubId: a.id, awayClubId: b.id,
+  status: 'completed', homeScore: 2, awayScore: 1, matchId: 'match:1',
+});
+const match = makeMatch({
+  id: 'match:1', fixtureId: fixture.id, competitionId: competition.id, week: 1,
+  date: fixture.date, homeClubId: a.id, awayClubId: b.id, homeScore: 2, awayScore: 1,
+});
+const season = makeSeason({
+  id: 'season:2025-26', year: 2025, currentWeek: 1,
+  competitionClubs: { [competition.id]: [a.id, b.id] },
+  fixtures: [fixture], matches: { [match.id]: match },
+});
+
+beforeEach(() => {
+  useCareerStore.setState({
+    career: makeGameState({
+      competitions: { [competition.id]: competition },
+      clubs: { [a.id]: a, [b.id]: b },
+      seasons: [season], currentSeasonId: season.id,
+    }),
+    status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+  });
+});
+
+describe('FixturesPage', () => {
+  it('lists fixtures and links completed matches', () => {
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Fixtures' })).toBeInTheDocument();
+    const list = screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' });
+    expect(within(list).getByText('Alpha')).toBeInTheDocument();
+    expect(within(list).getByText('Beta')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /2\s*[–-]\s*1|view match/i }))
+      .toHaveAttribute('href', '/matches/match:1');
+  });
+});

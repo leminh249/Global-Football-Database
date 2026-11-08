@@ -4,9 +4,10 @@ import {
   makeReferee, makeSeason, makeStanding,
 } from '../test/fixtures';
 import {
-  getClubHonors, getClubSeasonHistory, getCompetitionProgress, getCompetitionTable,
-  getFeaturedFixtures, getPlayerRecentRatings, getRefereeStats, getTopAssists, getTopScorers,
-  getTransferWindowStatus, getUpcomingFixtures,
+  findMatch, getClubHonors, getClubSeasonHistory, getCompetitionProgress,
+  getCompetitionTable, getFeaturedFixtures, getFilteredFixtures,
+  getMatchEventLabel, getPlayerRecentRatings, getRefereeStats, getTopAssists,
+  getTopScorers, getTransferWindowStatus, getUpcomingFixtures,
 } from './queries';
 
 const competition = makeCompetition({ id: 'competition:mini', name: 'Mini League', teamCount: 4, tier: 1, type: 'league' });
@@ -195,5 +196,77 @@ describe('club, player, and referee read models', () => {
     });
 
     expect(getClubHonors(incomplete, a.id)).toEqual([]);
+  });
+});
+
+describe('match and fixture read models', () => {
+  const competition = makeCompetition({
+    id: 'competition:match', name: 'Match League', shortName: 'ML',
+    teamCount: 2, tier: 1, type: 'league',
+  });
+  const home = makeClub({ id: 'club:match-home', name: 'Home Town', competitionId: competition.id });
+  const away = makeClub({ id: 'club:match-away', name: 'Away Town', competitionId: competition.id });
+  const neutral = makeClub({ id: 'club:match-neutral', name: 'Neutral Town', competitionId: competition.id });
+  const scorer = makePlayer({
+    id: 'player:scorer', clubId: home.id, displayName: 'Sam Scorer',
+  });
+  const match = makeMatch({
+    id: 'match:read-model',
+    competitionId: competition.id,
+    homeClubId: home.id,
+    awayClubId: away.id,
+    playerRatings: {},
+  });
+  const firstFixture = makeFixture({
+    id: 'fixture:read-1', seasonId: 'season:2025-26', competitionId: competition.id,
+    week: 1, date: '2025-08-09', homeClubId: home.id, awayClubId: away.id,
+    status: 'completed', homeScore: 2, awayScore: 1, matchId: match.id,
+  });
+  const secondFixture = makeFixture({
+    id: 'fixture:read-2', seasonId: 'season:2025-26', competitionId: competition.id,
+    week: 2, date: '2025-08-16', homeClubId: away.id, awayClubId: home.id,
+  });
+  const thirdFixture = makeFixture({
+    id: 'fixture:read-3', seasonId: 'season:2025-26', competitionId: competition.id,
+    week: 3, date: '2025-08-23', homeClubId: away.id, awayClubId: neutral.id,
+  });
+  const matchSeason = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    competitionClubs: { [competition.id]: [home.id, away.id, neutral.id] },
+    fixtures: [secondFixture, thirdFixture, firstFixture],
+    matches: { [match.id]: match },
+  });
+  const state = makeGameState({
+    competitions: { [competition.id]: competition },
+    clubs: { [home.id]: home, [away.id]: away, [neutral.id]: neutral },
+    players: { [scorer.id]: scorer },
+    seasons: [matchSeason],
+    currentSeasonId: matchSeason.id,
+  });
+
+  it('finds matches by id and reports missing ones', () => {
+    expect(findMatch(state, match.id)).toEqual({ season: matchSeason, match });
+    expect(findMatch(state, 'match:missing')).toBeNull();
+  });
+
+  it('filters fixtures by season, club, competition, and week', () => {
+    expect(getFilteredFixtures(state, { seasonId: matchSeason.id }).map((fixture) => fixture.id))
+      .toEqual(['fixture:read-1', 'fixture:read-2', 'fixture:read-3']);
+    expect(getFilteredFixtures(state, { seasonId: matchSeason.id, clubId: home.id }).map((fixture) => fixture.id))
+      .toEqual(['fixture:read-1', 'fixture:read-2']);
+    expect(getFilteredFixtures(state, { seasonId: matchSeason.id, week: 2 }).map((fixture) => fixture.id))
+      .toEqual(['fixture:read-2']);
+    expect(getFilteredFixtures(state, { seasonId: 'season:missing' })).toEqual([]);
+  });
+
+  it('labels goals with the scorer and the score after', () => {
+    const label = getMatchEventLabel({
+      id: 'event:goal', minute: 12, type: 'goal', clubId: home.id,
+      playerId: scorer.id, scoreAfter: { home: 1, away: 0 },
+    }, state);
+
+    expect(label).toContain('Sam Scorer');
+    expect(label).toMatch(/1[–-]0/);
   });
 });

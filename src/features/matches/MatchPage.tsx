@@ -1,0 +1,194 @@
+import { ArrowLeft } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { ClubLogo, CompetitionLogo } from '../../components/domain';
+import {
+  Card,
+  EmptyState,
+  PageHeader,
+  Tabs,
+  buttonClasses,
+} from '../../components/ui';
+import { formatDate } from '../../domain/format';
+import type { FixtureStage } from '../../domain/types';
+import { useCareerStore } from '../../store/careerStore';
+import { getClubDisplay } from '../display';
+import { findMatch } from '../queries';
+import { MatchLineups } from './MatchLineups';
+import { MatchStats } from './MatchStats';
+import { MatchTimeline } from './MatchTimeline';
+
+const STAGE_LABELS: Record<FixtureStage, string> = {
+  league_phase: 'League phase',
+  playoff: 'Play-off',
+  round_of_16: 'Round of 16',
+  quarter_final: 'Quarter-final',
+  semi_final: 'Semi-final',
+  final: 'Final',
+};
+
+export function MatchPage() {
+  const { matchId } = useParams<{ matchId: string }>();
+  const game = useCareerStore((state) => state.career);
+
+  if (!game) return null;
+
+  const result = matchId ? findMatch(game, matchId) : null;
+  if (!result) {
+    return (
+      <EmptyState
+        title="Match not found."
+        description="This match is not part of the loaded career."
+        action={<Link to="/fixtures" className={buttonClasses()}>Back to fixtures</Link>}
+      />
+    );
+  }
+
+  const { season, match } = result;
+  const fixture = season.fixtures.find((candidate) => candidate.id === match.fixtureId);
+  const competition = game.competitions[match.competitionId];
+  const home = getClubDisplay(game, match.homeClubId);
+  const away = getClubDisplay(game, match.awayClubId);
+  const referee = game.referees[match.refereeId];
+  const homeCoach = game.staff[match.homeCoachId];
+  const awayCoach = game.staff[match.awayCoachId];
+  const stage = fixture?.stage ? STAGE_LABELS[fixture.stage] : null;
+  const hasPenalties = match.homePenaltyScore !== null && match.awayPenaltyScore !== null;
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Match centre"
+        title={`${home.name} vs ${away.name}`}
+        description={
+          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+            {competition ? (
+              <Link
+                to={`/competitions/${competition.id}`}
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+              >
+                <CompetitionLogo competition={competition} size={18} />
+                {competition.name}
+              </Link>
+            ) : null}
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>{formatDate(match.date)}</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>Week {match.week}</span>
+            {stage ? (
+              <>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
+                <span>{stage}</span>
+              </>
+            ) : null}
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span>
+              Referee:{' '}
+              {referee ? (
+                <Link
+                  to={`/referees/${referee.id}`}
+                  className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                >
+                  {referee.displayName}
+                </Link>
+              ) : (
+                'Unknown referee'
+              )}
+            </span>
+          </span>
+        }
+        actions={
+          <Link to="/fixtures" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to fixtures
+          </Link>
+        }
+      />
+
+      <Card>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-8">
+          <Link
+            to={`/clubs/${match.homeClubId}`}
+            className="flex min-w-0 flex-col items-center gap-2 text-center transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={home} size={56} />
+            <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
+              {home.name}
+            </span>
+          </Link>
+          <div role="group" aria-label="Match score" className="text-center">
+            <p className="text-3xl font-semibold tabular-nums tracking-tight text-[var(--text)] sm:text-4xl">
+              {match.homeScore}–{match.awayScore}
+            </p>
+            {hasPenalties ? (
+              <p className="mt-1 text-xs font-medium text-[var(--muted)]">
+                ({match.homePenaltyScore}–{match.awayPenaltyScore} pens)
+              </p>
+            ) : null}
+            {match.duration === 120 ? (
+              <p className="mt-1 text-xs font-medium text-[var(--muted)]">After extra time</p>
+            ) : null}
+          </div>
+          <Link
+            to={`/clubs/${match.awayClubId}`}
+            className="flex min-w-0 flex-col items-center gap-2 text-center transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={away} size={56} />
+            <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
+              {away.name}
+            </span>
+          </Link>
+        </div>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
+          <span>
+            Home coach:{' '}
+            {homeCoach ? (
+              <Link
+                to={`/staff/${homeCoach.id}`}
+                className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+              >
+                {homeCoach.displayName}
+              </Link>
+            ) : (
+              'Unknown coach'
+            )}
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
+          <span>
+            Away coach:{' '}
+            {awayCoach ? (
+              <Link
+                to={`/staff/${awayCoach.id}`}
+                className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+              >
+                {awayCoach.displayName}
+              </Link>
+            ) : (
+              'Unknown coach'
+            )}
+          </span>
+        </div>
+      </Card>
+
+      <Tabs
+        ariaLabel="Match details"
+        items={[
+          {
+            value: 'timeline',
+            label: 'Timeline',
+            panel: <MatchTimeline match={match} state={game} />,
+          },
+          {
+            value: 'lineups',
+            label: 'Lineups',
+            panel: <MatchLineups match={match} state={game} />,
+          },
+          {
+            value: 'statistics',
+            label: 'Statistics',
+            panel: <MatchStats match={match} state={game} />,
+          },
+        ]}
+      />
+    </div>
+  );
+}

@@ -5,6 +5,8 @@ import { CompetitionsPage } from '../features/competitions/CompetitionsPage';
 import { ClubPage } from '../features/clubs/ClubPage';
 import { ClubsPage } from '../features/clubs/ClubsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { FixturesPage } from '../features/matches/FixturesPage';
+import { MatchPage } from '../features/matches/MatchPage';
 import { PlayerPage } from '../features/players/PlayerPage';
 import { PlayersPage } from '../features/players/PlayersPage';
 import { RefereePage } from '../features/referees/RefereePage';
@@ -30,8 +32,8 @@ export const appRoutes: RouteObject[] = [
       { path: 'staff/:staffId', element: <StaffMemberPage /> },
       { path: 'referees', element: <RefereesPage /> },
       { path: 'referees/:refereeId', element: <RefereePage /> },
-      { path: 'fixtures', element: <PlaceholderPage title="Fixtures" /> },
-      { path: 'matches/:matchId', element: <PlaceholderPage title="Match" /> },
+      { path: 'fixtures', element: <FixturesPage /> },
+      { path: 'matches/:matchId', element: <MatchPage /> },
       { path: 'transfers', element: <PlaceholderPage title="Transfers" /> },
       { path: 'search', element: <PlaceholderPage title="Search" /> },
       { path: 'data', element: <PlaceholderPage title="Data" /> },
