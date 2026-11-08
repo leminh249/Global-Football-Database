@@ -25,6 +25,12 @@ describe('AppLayout', () => {
     expect(screen.getByText(/create or import a career/i)).toBeInTheDocument();
   });
 
+  it('renders the data page without a loaded career', () => {
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/data'] });
+    render(<RouterProvider router={router} />);
+    expect(screen.getByRole('heading', { name: 'Data' })).toBeInTheDocument();
+  });
+
   it('shows the current season and week when a career is loaded', () => {
     const season = makeSeason({ currentWeek: 12, phase: 'regular' });
     useCareerStore.setState({ career: makeGameState({ seasons: [season], currentSeasonId: season.id }), status: 'ready' });

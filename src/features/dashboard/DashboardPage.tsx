@@ -7,6 +7,7 @@ import { currentSeason } from '../../domain/selectors';
 import type { GameState, Season, Transfer } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay } from '../display';
+import { getTransferClubName, getTransferPerson } from '../transfers/transferDisplay';
 import {
   getChampion,
   getCompetitionTable,
@@ -36,30 +37,6 @@ function StatCard({
   );
 }
 
-function transferName(game: GameState, transfer: Transfer): string {
-  if (transfer.playerId) {
-    return game.players[transfer.playerId]?.displayName ?? 'Unknown player';
-  }
-  if (transfer.staffId) {
-    return game.staff[transfer.staffId]?.displayName ?? 'Unknown staff member';
-  }
-  return 'Unknown';
-}
-
-function transferProfile(game: GameState, transfer: Transfer): string | null {
-  if (transfer.playerId && game.players[transfer.playerId]) {
-    return `/players/${transfer.playerId}`;
-  }
-  if (transfer.staffId && game.staff[transfer.staffId]) {
-    return `/staff/${transfer.staffId}`;
-  }
-  return null;
-}
-
-function transferClubName(game: GameState, clubId: string | null): string {
-  return clubId ? getClubDisplay(game, clubId).name : 'Free agent';
-}
-
 function TransferRows({
   game,
   transfers,
@@ -78,22 +55,21 @@ function TransferRows({
   return (
     <ul className="divide-y divide-[var(--border)]/60">
       {transfers.map((transfer) => {
-        const name = transferName(game, transfer);
-        const profile = transferProfile(game, transfer);
-        const move = `${transferClubName(game, transfer.fromClubId)} → ${transferClubName(game, transfer.toClubId)}`;
+        const person = getTransferPerson(game, transfer);
+        const move = `${getTransferClubName(game, transfer.fromClubId)} → ${getTransferClubName(game, transfer.toClubId)}`;
 
         return (
           <li key={transfer.id} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
             <div className="min-w-0">
-              {profile ? (
+              {person.profile ? (
                 <Link
-                  to={profile}
+                  to={person.profile}
                   className="truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                 >
-                  {name}
+                  {person.name}
                 </Link>
               ) : (
-                <p className="truncate text-sm font-medium text-[var(--text)]">{name}</p>
+                <p className="truncate text-sm font-medium text-[var(--text)]">{person.name}</p>
               )}
               <p className={cn('mt-0.5 truncate text-xs text-[var(--muted)]', compact && 'max-w-56')}>
                 {move}

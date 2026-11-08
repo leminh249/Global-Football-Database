@@ -5,14 +5,17 @@ import { CompetitionsPage } from '../features/competitions/CompetitionsPage';
 import { ClubPage } from '../features/clubs/ClubPage';
 import { ClubsPage } from '../features/clubs/ClubsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { DataPage } from '../features/data/DataPage';
 import { FixturesPage } from '../features/matches/FixturesPage';
 import { MatchPage } from '../features/matches/MatchPage';
 import { PlayerPage } from '../features/players/PlayerPage';
 import { PlayersPage } from '../features/players/PlayersPage';
 import { RefereePage } from '../features/referees/RefereePage';
 import { RefereesPage } from '../features/referees/RefereesPage';
+import { SearchPage } from '../features/search/SearchPage';
 import { StaffMemberPage } from '../features/staff/StaffMemberPage';
 import { StaffPage } from '../features/staff/StaffPage';
+import { TransfersPage } from '../features/transfers/TransfersPage';
 import { PlaceholderPage } from '../features/PlaceholderPage';
 import { AppLayout } from './layout/AppLayout';
 
@@ -34,9 +37,9 @@ export const appRoutes: RouteObject[] = [
       { path: 'referees/:refereeId', element: <RefereePage /> },
       { path: 'fixtures', element: <FixturesPage /> },
       { path: 'matches/:matchId', element: <MatchPage /> },
-      { path: 'transfers', element: <PlaceholderPage title="Transfers" /> },
-      { path: 'search', element: <PlaceholderPage title="Search" /> },
-      { path: 'data', element: <PlaceholderPage title="Data" /> },
+      { path: 'transfers', element: <TransfersPage /> },
+      { path: 'search', element: <SearchPage /> },
+      { path: 'data', element: <DataPage /> },
       { path: '*', element: <PlaceholderPage title="Page not found" /> },
     ],
   },

@@ -1,6 +1,6 @@
 import { Database } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { EmptyState, buttonClasses } from '../../components/ui';
 import { useCareerStore } from '../../store/careerStore';
 import { ErrorBanner } from './ErrorBanner';
@@ -23,6 +23,8 @@ export function AppLayout() {
   const status = useCareerStore((state) => state.status);
   const init = useCareerStore((state) => state.init);
   const initialized = useRef(false);
+  const location = useLocation();
+  const dataRoute = location.pathname === '/data';
 
   useEffect(() => {
     if (initialized.current) return;
@@ -54,7 +56,7 @@ export function AppLayout() {
               <LoadingCareer />
             ) : (
               <div className={status === 'error' || career === null ? 'mt-6' : undefined}>
-                {career ? (
+                {career || dataRoute ? (
                   <Outlet />
                 ) : (
                   <EmptyState

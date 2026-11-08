@@ -1,0 +1,59 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  makeClub, makeCompetition, makeGameState, makePlayer, makeSeason,
+} from '../../test/fixtures';
+import { useCareerStore } from '../../store/careerStore';
+import { TransfersPage } from './TransfersPage';
+
+const competition = makeCompetition({
+  id: 'competition:mini', name: 'Mini League', shortName: 'Mini',
+  teamCount: 2, tier: 1, type: 'league',
+});
+const from = makeClub({ id: 'club:a', name: 'Alpha', competitionId: competition.id });
+const to = makeClub({ id: 'club:b', name: 'Beta', competitionId: competition.id });
+const player = makePlayer({ id: 'player:a', clubId: to.id, displayName: 'Moved Player' });
+const transfer = {
+  id: 'transfer:1', seasonId: 'season:2025-26', type: 'player' as const,
+  window: 'midseason' as const, week: 18, playerId: player.id,
+  fromClubId: from.id, toClubId: to.id, fee: 5_000_000, salary: 100_000,
+};
+const season = makeSeason({
+  id: 'season:2025-26', year: 2025, currentWeek: 18,
+  competitionClubs: { [competition.id]: [from.id, to.id] }, transfers: [transfer],
+});
+
+beforeEach(() => {
+  useCareerStore.setState({
+    career: makeGameState({
+      competitions: { [competition.id]: competition },
+      clubs: { [from.id]: from, [to.id]: to },
+      players: { [player.id]: player }, seasons: [season], currentSeasonId: season.id,
+    }),
+    status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+  });
+});
+
+describe('TransfersPage', () => {
+  it('lists transfers with club names and the window status', () => {
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Transfers' })).toBeInTheDocument();
+    expect(screen.getByText(/mid-season window open/i)).toBeInTheDocument();
+    expect(screen.getByText('Moved Player')).toBeInTheDocument();
+    expect(screen.getAllByText('Alpha').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Beta').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('€5.0m').length).toBeGreaterThan(0);
+  });
+
+  it('filters transfers by window and club', () => {
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+
+    fireEvent.change(screen.getByLabelText('Window'), { target: { value: 'offseason' } });
+    expect(screen.getByText('No transfers match these filters.')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Window'), { target: { value: 'all' } });
+    fireEvent.change(screen.getByLabelText('Club'), { target: { value: from.id } });
+    expect(screen.getByText('Moved Player')).toBeInTheDocument();
+  });
+});

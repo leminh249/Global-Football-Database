@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { cn, formatDate, formatMoney, formatRating, getAge, getInitials, makeId, seasonIdFor } from './format';
+import {
+  cn, formatBytes, formatDate, formatMoney, formatRating, getAge, getInitials, makeId, seasonIdFor,
+} from './format';
 
 describe('format', () => {
   it('formats money compactly in euros', () => {
     expect(formatMoney(42_000_000)).toBe('€42.0m');
     expect(formatMoney(90_000)).toBe('€90k');
     expect(formatMoney(0)).toBe('€0');
+  });
+
+  it('formats byte sizes', () => {
+    expect(formatBytes(0)).toBe('0 B');
+    expect(formatBytes(1024)).toBe('1.0 KB');
+    expect(formatBytes(5 * 1024 * 1024)).toBe('5.0 MB');
   });
 
   it('formats dates and ages in English', () => {

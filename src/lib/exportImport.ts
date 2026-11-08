@@ -14,6 +14,11 @@ export function serializeExport(envelope: ExportEnvelope): string {
   return JSON.stringify(envelope);
 }
 
+export function estimateExportBytes(state: GameState, appVersion = APP_VERSION): number {
+  const envelope = createExportEnvelope(state, appVersion, '1970-01-01T00:00:00.000Z');
+  return new TextEncoder().encode(serializeExport(envelope)).byteLength;
+}
+
 export function downloadCareerExport(state: GameState): { filename: string; bytes: number } {
   const exportedAt = new Date();
   const envelope = createExportEnvelope(state, APP_VERSION, exportedAt.toISOString());

@@ -1,0 +1,55 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createExportEnvelope } from '../../domain/schema';
+import { makeCompetition, makeGameState, makeSeason } from '../../test/fixtures';
+import { useCareerStore } from '../../store/careerStore';
+import { DataPage } from './DataPage';
+
+const replaceCareer = vi.fn();
+const competition = makeCompetition({ teamCount: 1 });
+const season = makeSeason({ id: 'season:2025-26', fixtures: [] });
+const career = makeGameState({
+  seed: 'seed-123',
+  competitions: { [competition.id]: competition },
+  seasons: [season], currentSeasonId: season.id,
+});
+
+beforeEach(() => {
+  useCareerStore.setState({
+    career,
+    status: 'ready', error: null, restoredFromBackup: false,
+    init: async () => undefined,
+    replaceCareer,
+  });
+  replaceCareer.mockReset();
+});
+
+describe('DataPage', () => {
+  it('shows the career summary and rejects an invalid import without replacing it', async () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+    expect(screen.getByDisplayValue('seed-123')).toBeInTheDocument();
+    expect(screen.getByText(/1 club/i)).toBeInTheDocument();
+
+    const input = screen.getByLabelText(/import career file/i);
+    const file = new File(['{not json'], 'broken.json', { type: 'application/json' });
+    fireEvent.change(input, { target: { files: [file] } });
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/not valid json/i));
+    expect(replaceCareer).not.toHaveBeenCalled();
+  });
+
+  it('previews a valid import and confirms the replacement', async () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+    const envelope = createExportEnvelope(career, '0.1.0', '2026-10-29T12:00:00.000Z');
+    const file = new File([JSON.stringify(envelope)], 'career.json', { type: 'application/json' });
+
+    fireEvent.change(screen.getByLabelText(/import career file/i), {
+      target: { files: [file] },
+    });
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeInTheDocument());
+    expect(screen.getByText('seed-123')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /replace current career/i }));
+    await waitFor(() => expect(replaceCareer).toHaveBeenCalledWith(career));
+  });
+});
