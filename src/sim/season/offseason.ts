@@ -1,7 +1,7 @@
 import { OFFSEASON_WEEKS, POSITION_GROUP, SQUAD_POSITION_QUOTA } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import { currentSeason, getClubPayroll, getClubPlayers } from '../../domain/selectors';
+import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
   CompetitionId,
@@ -14,6 +14,9 @@ import type {
 } from '../../domain/types';
 import { createRng } from '../rng';
 import { initializeContinentalCompetitions } from '../schedule/continental';
+import { initializeDomesticCups } from '../schedule/cup';
+import { initializeSuperCups } from '../schedule/supercup';
+import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
 import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { createStandings } from './standings';
@@ -114,11 +117,18 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     .filter((player) => player.clubId === null && !player.retired)
     .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
   const signed = new Set<PlayerId>();
+  const seniorByClub = new Map<ClubId, Player[]>();
+  for (const player of Object.values(state.players)) {
+    if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
+    const list = seniorByClub.get(player.clubId);
+    if (list) list.push(player);
+    else seniorByClub.set(player.clubId, [player]);
+  }
 
   for (const clubId of Object.keys(state.clubs).sort()) {
     const club = state.clubs[clubId];
     if (!club) continue;
-    const squad = getClubPlayers(state.players, clubId);
+    const squad = seniorByClub.get(clubId) ?? [];
 
     while (squad.length < MIN_SQUAD) {
       const group = deficitGroup(squad);
@@ -162,8 +172,13 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
 }
 
 export function rebuildClubBudgets(state: GameState): void {
+  const payrollByClub = new Map<ClubId, number>();
+  for (const player of Object.values(state.players)) {
+    if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
+    payrollByClub.set(player.clubId, (payrollByClub.get(player.clubId) ?? 0) + player.salary);
+  }
   for (const club of Object.values(state.clubs)) {
-    const payroll = getClubPayroll(state.players, club.id);
+    const payroll = payrollByClub.get(club.id) ?? 0;
     const tierFloor = club.tier === 1 ? 2_000_000 : 500_000;
     const tierBase = club.tier === 1 ? 18_000_000 : 4_000_000;
     club.transferBudget = Math.max(
@@ -292,6 +307,16 @@ export function startNextSeason(state: GameState): Season {
     state,
     createRng(`${state.seed}:${nextSeasonId}:continental`),
     oldSeason,
+  );
+  initializeDomesticCups(state, createRng(`${state.seed}:${nextSeasonId}:cups`));
+  initializeSuperCups(
+    state,
+    createRng(`${state.seed}:${nextSeasonId}:supercups`),
+    oldSeason,
+  );
+  initializeYouthLeague(
+    state,
+    createRng(`${state.seed}:${nextSeasonId}:youth-league`),
   );
   state.updatedAt = new Date().toISOString();
   return nextSeason;

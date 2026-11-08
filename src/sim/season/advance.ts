@@ -1,10 +1,13 @@
 import { MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
-import { currentSeason, getClubPlayers, getClubStaff } from '../../domain/selectors';
+import { currentSeason, getClubPlayers, getClubYouthPlayers, getClubStaff } from '../../domain/selectors';
 import type { ClubId, Fixture, GameState, PlayerId } from '../../domain/types';
 import { simulateMatch, type MatchSimulationResult } from '../match/engine';
 import { aggregateBeforeSecondLeg, type KnockoutContext } from '../match/knockout';
 import { selectReferee } from '../match/referee';
 import { createRng, type Rng } from '../rng';
+import { advanceDomesticCups } from '../schedule/cup';
+import { advanceSuperCups } from '../schedule/supercup';
+import { ALL_YOUTH_LEAGUES, advanceYouthLeague } from '../schedule/youth';
 import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
 import { advanceContinentalStages } from './continentalProgression';
@@ -36,29 +39,84 @@ function knockoutContext(state: GameState, fixture: Fixture): KnockoutContext | 
   };
 }
 
+interface ClubRosterBuckets {
+  senior: Map<ClubId, ReturnType<typeof getClubPlayers>>;
+  youth: Map<ClubId, ReturnType<typeof getClubYouthPlayers>>;
+  staff: Map<ClubId, ReturnType<typeof getClubStaff>>;
+  referees: ReturnType<typeof Object.values<GameState['referees'][string]>>;
+}
+
+function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
+  const senior = new Map<ClubId, ReturnType<typeof getClubPlayers>>();
+  const youth = new Map<ClubId, ReturnType<typeof getClubYouthPlayers>>();
+  const staff = new Map<ClubId, ReturnType<typeof getClubStaff>>();
+
+  for (const player of Object.values(state.players)) {
+    if (!player.clubId || player.retired) continue;
+    if (player.squad === 'u19') {
+      const list = youth.get(player.clubId);
+      if (list) list.push(player);
+      else youth.set(player.clubId, [player]);
+    } else {
+      const list = senior.get(player.clubId);
+      if (list) list.push(player);
+      else senior.set(player.clubId, [player]);
+    }
+  }
+
+  for (const member of Object.values(state.staff)) {
+    if (!member.clubId || member.retired) continue;
+    const list = staff.get(member.clubId);
+    if (list) list.push(member);
+    else staff.set(member.clubId, [member]);
+  }
+
+  return {
+    senior,
+    youth,
+    staff,
+    referees: Object.values(state.referees),
+  };
+}
+
 export function simulateFixture(
   state: GameState,
   fixture: Fixture,
   rng: Rng,
+  buckets?: ClubRosterBuckets,
 ): MatchSimulationResult {
   const homeClub = state.clubs[fixture.homeClubId];
   const awayClub = state.clubs[fixture.awayClubId];
   if (!homeClub) throw new Error(`Unknown home club ${fixture.homeClubId}`);
   if (!awayClub) throw new Error(`Unknown away club ${fixture.awayClubId}`);
 
-  const referee = selectReferee(Object.values(state.referees), rng);
+  const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
   const knockout = knockoutContext(state, fixture);
+  const isYouth =
+    state.competitions[fixture.competitionId]?.type === 'youth'
+    || ALL_YOUTH_LEAGUES.includes(fixture.competitionId);
+
+  const homeSenior = buckets ? (buckets.senior.get(homeClub.id) ?? []) : getClubPlayers(state.players, homeClub.id);
+  const homeYouth = buckets ? (buckets.youth.get(homeClub.id) ?? []) : getClubYouthPlayers(state.players, homeClub.id);
+  const homeStaff = buckets ? (buckets.staff.get(homeClub.id) ?? []) : getClubStaff(state.staff, homeClub.id);
+
+  const awaySenior = buckets ? (buckets.senior.get(awayClub.id) ?? []) : getClubPlayers(state.players, awayClub.id);
+  const awayYouth = buckets ? (buckets.youth.get(awayClub.id) ?? []) : getClubYouthPlayers(state.players, awayClub.id);
+  const awayStaff = buckets ? (buckets.staff.get(awayClub.id) ?? []) : getClubStaff(state.staff, awayClub.id);
+
   return simulateMatch({
     fixture,
     home: {
       club: homeClub,
-      players: getClubPlayers(state.players, homeClub.id),
-      staff: getClubStaff(state.staff, homeClub.id),
+      players: isYouth ? homeYouth : homeSenior,
+      youthPlayers: isYouth ? [] : homeYouth,
+      staff: homeStaff,
     },
     away: {
       club: awayClub,
-      players: getClubPlayers(state.players, awayClub.id),
-      staff: getClubStaff(state.staff, awayClub.id),
+      players: isYouth ? awayYouth : awaySenior,
+      youthPlayers: isYouth ? [] : awayYouth,
+      staff: awayStaff,
     },
     referee,
     rng,
@@ -114,8 +172,9 @@ export function advanceWeek(state: GameState): void {
     .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
   const playedPlayerIds = new Set<PlayerId>();
+  const buckets = buildClubRosterBuckets(state);
   for (const fixture of fixtures) {
-    const result = simulateFixture(state, fixture, createRng(`${state.seed}:${fixture.id}`));
+    const result = simulateFixture(state, fixture, createRng(`${state.seed}:${fixture.id}`), buckets);
     applyMatchResult(state, fixture, result);
     for (const playerId of Object.keys(result.match.playerRatings)) {
       playedPlayerIds.add(playerId);
@@ -141,6 +200,9 @@ export function advanceWeek(state: GameState): void {
   }
 
   advanceContinentalStages(state, createRng(`${state.seed}:continental:${week}`));
+  advanceDomesticCups(state, createRng(`${state.seed}:cups:${week}`));
+  advanceSuperCups(state);
+  advanceYouthLeague(state, createRng(`${state.seed}:youth-league:${week}`));
 
   if (week === 34) {
     season.phase = 'offseason';

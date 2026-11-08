@@ -1,5 +1,6 @@
 import { POSITION_GROUP } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
+import { getOverallRating } from '../../domain/ratings';
 import type { Club, Player, PlayerClubHistory, Position } from '../../domain/types';
 import type { Rng } from '../rng';
 
@@ -38,7 +39,19 @@ export function seedPreCareerHistory(
     for (const club of seasonClubs) {
       const appearances = rng.int(0, 34);
       const { goals, assists } = statLine(player.position, appearances, rng);
-      history.push({ seasonId, clubId: club.id, appearances, goals, assists });
+      const avgRating = appearances === 0
+        ? 0
+        : Math.min(
+          8.8,
+          Math.max(
+            6.1,
+            6.6
+              + (getOverallRating(player) - 65) * 0.015
+              + (goals * 0.35 + assists * 0.25) / appearances,
+          ),
+        );
+      const ratingSum = Math.round(appearances * avgRating * 10) / 10;
+      history.push({ seasonId, clubId: club.id, appearances, goals, assists, ratingSum });
     }
 
     remainingEntries -= clubCount;

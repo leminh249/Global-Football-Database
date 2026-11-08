@@ -136,11 +136,18 @@ describe('lifecycle', () => {
     const player = makePlayer({
       id: 'player:history',
       clubId: club.id,
-      seasonStats: { appearances: 10, goals: 4, assists: 2, yellowCards: 1, redCards: 0, minutes: 900, ratingSum: 70 },
+      seasonStats: { appearances: 10, goals: 4, assists: 2, yellowCards: 1, redCards: 0, minutes: 900, ratingSum: 73 },
     });
     const game = gameWith([player]);
     finalizeSeasonHistory(game);
-    expect(game.players['player:history'].clubHistory).toContainEqual(expect.objectContaining({ seasonId: 'season:2025-26', clubId: club.id, appearances: 10, goals: 4, assists: 2 }));
+    expect(game.players['player:history'].clubHistory).toContainEqual(expect.objectContaining({
+      seasonId: 'season:2025-26',
+      clubId: club.id,
+      appearances: 10,
+      goals: 4,
+      assists: 2,
+      ratingSum: 73,
+    }));
     expect(game.players['player:history'].seasonStats.appearances).toBe(0);
   });
 

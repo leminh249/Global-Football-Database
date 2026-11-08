@@ -4,6 +4,7 @@ import {
   getAssistantCoach,
   getClub,
   getClubPlayers,
+  getClubYouthPlayers,
   getClubPayroll,
   getCompetition,
   getFreeAgentPlayers,
@@ -17,9 +18,10 @@ import {
 describe('selectors', () => {
   it('reads club players, staff, payroll, and free agents', () => {
     const squad = [
-      makePlayer({ id: 'player:1', clubId: 'club:eng-arsenal', salary: 100 }),
-      makePlayer({ id: 'player:2', clubId: 'club:eng-arsenal', salary: 200 }),
+      makePlayer({ id: 'player:1', clubId: 'club:eng-arsenal', salary: 100, squad: 'senior' as const }),
+      makePlayer({ id: 'player:2', clubId: 'club:eng-arsenal', salary: 200, squad: 'senior' as const }),
       makePlayer({ id: 'player:3', clubId: null, salary: 0 }),
+      makePlayer({ id: 'player:u1', clubId: 'club:eng-arsenal', salary: 20, squad: 'u19' as const }),
     ];
     const staff = [
       makeStaff({ id: 'staff:1', clubId: 'club:eng-arsenal', role: 'head_coach' }),
@@ -30,6 +32,9 @@ describe('selectors', () => {
       staff: Object.fromEntries(staff.map((member) => [member.id, member])),
     });
     expect(getClubPlayers(game.players, 'club:eng-arsenal')).toHaveLength(2);
+    expect(getClubPlayers(game.players, 'club:eng-arsenal', 'u19')).toHaveLength(1);
+    expect(getClubYouthPlayers(game.players, 'club:eng-arsenal')).toHaveLength(1);
+    expect(getClubYouthPlayers(game.players, 'club:eng-arsenal')[0].id).toBe('player:u1');
     expect(getClubPayroll(game.players, 'club:eng-arsenal')).toBe(300);
     expect(getFreeAgentPlayers(game)).toHaveLength(1);
     expect(getHeadCoach(game.staff, 'club:eng-arsenal')?.id).toBe('staff:1');

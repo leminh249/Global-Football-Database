@@ -38,4 +38,6 @@ export const FOOTBALL_POWERS: CountryId[] = [
   'country:col', 'country:chi', 'country:mex', 'country:usa', 'country:jpn',
   'country:kor', 'country:sen', 'country:civ', 'country:mar', 'country:nga',
   'country:gha', 'country:cmr', 'country:egy', 'country:alg', 'country:sui',
+  'country:sco', 'country:tur', 'country:crc', 'country:ksa', 'country:aus',
+  'country:vie', 'country:rsa', 'country:nzl', 'country:fij',
 ];

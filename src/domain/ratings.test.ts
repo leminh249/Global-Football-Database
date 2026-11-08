@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { makePlayer } from '../test/fixtures';
-import { getAverageRating, getOverallRating, getPositionRating } from './ratings';
+import {
+  calculateMatchPlayerRating,
+  getAverageRating,
+  getOverallRating,
+  getPositionRating,
+} from './ratings';
 
 describe('ratings', () => {
   it('weights attributes by position', () => {
@@ -14,5 +19,101 @@ describe('ratings', () => {
   it('computes average match ratings', () => {
     expect(getAverageRating({ appearances: 0, goals: 0, assists: 0, yellowCards: 0, redCards: 0, minutes: 0, ratingSum: 0 })).toBe(0);
     expect(getAverageRating({ appearances: 2, goals: 1, assists: 0, yellowCards: 0, redCards: 0, minutes: 180, ratingSum: 14.4 })).toBe(7.2);
+  });
+
+  it('computes Sofascore-inspired match ratings with 6.5 baseline and position-aware adjustments', () => {
+    const striker = makePlayer({ position: 'ST' });
+    const defender = makePlayer({ position: 'CB' });
+    const keeper = makePlayer({ position: 'GK' });
+
+    const baseline = calculateMatchPlayerRating({
+      player: striker,
+      minutesPlayed: 90,
+      duration: 90,
+      goals: 0,
+      assists: 0,
+      penaltyMisses: 0,
+      yellowCards: 0,
+      redCards: 0,
+      teamGoals: 1,
+      opponentGoals: 1,
+      teamPossession: 50,
+      teamXg: 1.0,
+      opponentShotsOnTarget: 3,
+      rngRoll: 0.5,
+    });
+    expect(baseline).toBeGreaterThanOrEqual(6.3);
+    expect(baseline).toBeLessThanOrEqual(6.8);
+
+    const strikerGoal = calculateMatchPlayerRating({
+      player: striker,
+      minutesPlayed: 90,
+      duration: 90,
+      goals: 1,
+      assists: 0,
+      penaltyMisses: 0,
+      yellowCards: 0,
+      redCards: 0,
+      teamGoals: 1,
+      opponentGoals: 1,
+      teamPossession: 50,
+      teamXg: 1.0,
+      opponentShotsOnTarget: 3,
+      rngRoll: 0.5,
+    });
+    const defenderGoal = calculateMatchPlayerRating({
+      player: defender,
+      minutesPlayed: 90,
+      duration: 90,
+      goals: 1,
+      assists: 0,
+      penaltyMisses: 0,
+      yellowCards: 0,
+      redCards: 0,
+      teamGoals: 1,
+      opponentGoals: 1,
+      teamPossession: 50,
+      teamXg: 1.0,
+      opponentShotsOnTarget: 3,
+      rngRoll: 0.5,
+    });
+    expect(strikerGoal).toBeGreaterThan(baseline);
+    expect(defenderGoal).toBeGreaterThan(strikerGoal);
+
+    const keeperCleanSheetAndSaves = calculateMatchPlayerRating({
+      player: keeper,
+      minutesPlayed: 90,
+      duration: 90,
+      goals: 0,
+      assists: 0,
+      penaltyMisses: 0,
+      yellowCards: 0,
+      redCards: 0,
+      teamGoals: 2,
+      opponentGoals: 0,
+      teamPossession: 50,
+      teamXg: 1.5,
+      opponentShotsOnTarget: 6,
+      rngRoll: 0.5,
+    });
+    expect(keeperCleanSheetAndSaves).toBeGreaterThanOrEqual(7.5);
+
+    const redCardAndMissedPen = calculateMatchPlayerRating({
+      player: striker,
+      minutesPlayed: 60,
+      duration: 90,
+      goals: 0,
+      assists: 0,
+      penaltyMisses: 1,
+      yellowCards: 0,
+      redCards: 1,
+      teamGoals: 0,
+      opponentGoals: 3,
+      teamPossession: 40,
+      teamXg: 0.4,
+      opponentShotsOnTarget: 7,
+      rngRoll: 0.5,
+    });
+    expect(redCardAndMissedPen).toBeLessThan(5.5);
   });
 });

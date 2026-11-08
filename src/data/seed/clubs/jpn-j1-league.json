@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:jpn-vissel-kobe",
+    "name": "Vissel Kobe",
+    "shortName": "Vissel Kobe",
+    "countryId": "country:jpn",
+    "city": "Kobe",
+    "stadium": "Noevir Stadium Kobe",
+    "capacity": 30132,
+    "founded": 1966,
+    "colors": {
+      "primary": "#8B001D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jpn-vissel-kobe.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-sanfrecce-hiroshima",
+    "name": "Sanfrecce Hiroshima",
+    "shortName": "Sanfrecce",
+    "countryId": "country:jpn",
+    "city": "Hiroshima",
+    "stadium": "Edion Peace Wing Hiroshima",
+    "capacity": 28520,
+    "founded": 1938,
+    "colors": {
+      "primary": "#542989",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jpn-sanfrecce-hiroshima.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-machida-zelvia",
+    "name": "FC Machida Zelvia",
+    "shortName": "Machida Zelvia",
+    "countryId": "country:jpn",
+    "city": "Machida",
+    "stadium": "Machida GION Stadium",
+    "capacity": 15489,
+    "founded": 1989,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#C5B358"
+    },
+    "logo": "/assets/clubs/jpn-machida-zelvia.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-gamba-osaka",
+    "name": "Gamba Osaka",
+    "shortName": "Gamba Osaka",
+    "countryId": "country:jpn",
+    "city": "Suita",
+    "stadium": "Panasonic Stadium Suita",
+    "capacity": 39694,
+    "founded": 1980,
+    "colors": {
+      "primary": "#0033A0",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jpn-gamba-osaka.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-kashima-antlers",
+    "name": "Kashima Antlers",
+    "shortName": "Kashima",
+    "countryId": "country:jpn",
+    "city": "Kashima",
+    "stadium": "Kashima Soccer Stadium",
+    "capacity": 40728,
+    "founded": 1947,
+    "colors": {
+      "primary": "#B50938",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/jpn-kashima-antlers.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-tokyo-verdy",
+    "name": "Tokyo Verdy",
+    "shortName": "Tokyo Verdy",
+    "countryId": "country:jpn",
+    "city": "Tokyo",
+    "stadium": "Ajinomoto Stadium",
+    "capacity": 49970,
+    "founded": 1969,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jpn-tokyo-verdy.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-fc-tokyo",
+    "name": "FC Tokyo",
+    "shortName": "FC Tokyo",
+    "countryId": "country:jpn",
+    "city": "Tokyo",
+    "stadium": "Ajinomoto Stadium",
+    "capacity": 49970,
+    "founded": 1935,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/jpn-fc-tokyo.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-kawasaki-frontale",
+    "name": "Kawasaki Frontale",
+    "shortName": "Kawasaki",
+    "countryId": "country:jpn",
+    "city": "Kawasaki",
+    "stadium": "Uvance Todoroki Stadium",
+    "capacity": 26232,
+    "founded": 1955,
+    "colors": {
+      "primary": "#00A0E9",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jpn-kawasaki-frontale.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-yokohama-f-marinos",
+    "name": "Yokohama F. Marinos",
+    "shortName": "Yokohama FM",
+    "countryId": "country:jpn",
+    "city": "Yokohama",
+    "stadium": "Nissan Stadium",
+    "capacity": 72327,
+    "founded": 1972,
+    "colors": {
+      "primary": "#0033A0",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/jpn-yokohama-f-marinos.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-cerezo-osaka",
+    "name": "Cerezo Osaka",
+    "shortName": "Cerezo Osaka",
+    "countryId": "country:jpn",
+    "city": "Osaka",
+    "stadium": "Yodoko Sakura Stadium",
+    "capacity": 24481,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E6007E",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/jpn-cerezo-osaka.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-nagoya-grampus",
+    "name": "Nagoya Grampus",
+    "shortName": "Nagoya",
+    "countryId": "country:jpn",
+    "city": "Nagoya",
+    "stadium": "Toyota Stadium",
+    "capacity": 44380,
+    "founded": 1939,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/jpn-nagoya-grampus.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-avispa-fukuoka",
+    "name": "Avispa Fukuoka",
+    "shortName": "Avispa Fukuoka",
+    "countryId": "country:jpn",
+    "city": "Fukuoka",
+    "stadium": "Best Denki Stadium",
+    "capacity": 21562,
+    "founded": 1982,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#C0C0C0"
+    },
+    "logo": "/assets/clubs/jpn-avispa-fukuoka.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-urawa-red-diamonds",
+    "name": "Urawa Red Diamonds",
+    "shortName": "Urawa Reds",
+    "countryId": "country:jpn",
+    "city": "Saitama",
+    "stadium": "Saitama Stadium 2002",
+    "capacity": 63700,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E60012",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jpn-urawa-red-diamonds.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-kyoto-sanga",
+    "name": "Kyoto Sanga FC",
+    "shortName": "Kyoto Sanga",
+    "countryId": "country:jpn",
+    "city": "Kyoto",
+    "stadium": "Sanga Stadium by Kyocera",
+    "capacity": 21600,
+    "founded": 1922,
+    "colors": {
+      "primary": "#6C1D45",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jpn-kyoto-sanga.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-shonan-bellmare",
+    "name": "Shonan Bellmare",
+    "shortName": "Shonan",
+    "countryId": "country:jpn",
+    "city": "Hiratsuka",
+    "stadium": "Lemon Gas Stadium Hiratsuka",
+    "capacity": 15380,
+    "founded": 1968,
+    "colors": {
+      "primary": "#69BE28",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/jpn-shonan-bellmare.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-albirex-niigata",
+    "name": "Albirex Niigata",
+    "shortName": "Albirex",
+    "countryId": "country:jpn",
+    "city": "Niigata",
+    "stadium": "Denka Big Swan Stadium",
+    "capacity": 42300,
+    "founded": 1955,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/jpn-albirex-niigata.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-kashiwa-reysol",
+    "name": "Kashiwa Reysol",
+    "shortName": "Kashiwa Reysol",
+    "countryId": "country:jpn",
+    "city": "Kashiwa",
+    "stadium": "Sankyo Frontier Kashiwa Stadium",
+    "capacity": 15900,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jpn-kashiwa-reysol.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jpn-jubilo-iwata",
+    "name": "Júbilo Iwata",
+    "shortName": "Júbilo Iwata",
+    "countryId": "country:jpn",
+    "city": "Iwata",
+    "stadium": "Yamaha Stadium",
+    "capacity": 15165,
+    "founded": 1972,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jpn-jubilo-iwata.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:jpn-j1-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

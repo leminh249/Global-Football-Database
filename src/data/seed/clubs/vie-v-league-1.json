@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:vie-nam-dinh",
+    "name": "Thép Xanh Nam Định",
+    "shortName": "Nam Định",
+    "countryId": "country:vie",
+    "city": "Nam Định",
+    "stadium": "Thiên Trường Stadium",
+    "capacity": 30000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/vie-nam-dinh.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-ha-noi-fc",
+    "name": "Hà Nội FC",
+    "shortName": "Hà Nội FC",
+    "countryId": "country:vie",
+    "city": "Hanoi",
+    "stadium": "Hàng Đẫy Stadium",
+    "capacity": 22500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/vie-ha-noi-fc.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-cong-an-ha-noi",
+    "name": "Công An Hà Nội FC",
+    "shortName": "CAHN",
+    "countryId": "country:vie",
+    "city": "Hanoi",
+    "stadium": "Hàng Đẫy Stadium",
+    "capacity": 22500,
+    "founded": 1956,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/vie-cong-an-ha-noi.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-the-cong-viettel",
+    "name": "Thể Công - Viettel",
+    "shortName": "Thể Công",
+    "countryId": "country:vie",
+    "city": "Hanoi",
+    "stadium": "Mỹ Đình National Stadium",
+    "capacity": 40192,
+    "founded": 1954,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-the-cong-viettel.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-binh-duong",
+    "name": "Becamex Bình Dương",
+    "shortName": "Bình Dương",
+    "countryId": "country:vie",
+    "city": "Thủ Dầu Một",
+    "stadium": "Gò Đậu Stadium",
+    "capacity": 18250,
+    "founded": 1976,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/vie-binh-duong.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-hai-phong",
+    "name": "Hải Phòng FC",
+    "shortName": "Hải Phòng",
+    "countryId": "country:vie",
+    "city": "Haiphong",
+    "stadium": "Lạch Tray Stadium",
+    "capacity": 30000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-hai-phong.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-thanh-hoa",
+    "name": "Đông Á Thanh Hóa",
+    "shortName": "Thanh Hóa",
+    "countryId": "country:vie",
+    "city": "Thanh Hóa",
+    "stadium": "Thanh Hóa Stadium",
+    "capacity": 14000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/vie-thanh-hoa.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-binh-dinh",
+    "name": "Quy Nhơn Bình Định",
+    "shortName": "Bình Định",
+    "countryId": "country:vie",
+    "city": "Quy Nhơn",
+    "stadium": "Quy Nhơn Stadium",
+    "capacity": 20000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/vie-binh-dinh.png",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-hoang-anh-gia-lai",
+    "name": "Hoàng Anh Gia Lai",
+    "shortName": "HAGL",
+    "countryId": "country:vie",
+    "city": "Pleiku",
+    "stadium": "Pleiku Stadium",
+    "capacity": 12000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/vie-hoang-anh-gia-lai.png",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-song-lam-nghe-an",
+    "name": "Sông Lam Nghệ An",
+    "shortName": "SLNA",
+    "countryId": "country:vie",
+    "city": "Vinh",
+    "stadium": "Vinh Stadium",
+    "capacity": 18000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/vie-song-lam-nghe-an.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-tp-hcm",
+    "name": "TP. Hồ Chí Minh FC",
+    "shortName": "TP.HCM",
+    "countryId": "country:vie",
+    "city": "Ho Chi Minh City",
+    "stadium": "Thống Nhất Stadium",
+    "capacity": 15000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-tp-hcm.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-shb-da-nang",
+    "name": "SHB Đà Nẵng",
+    "shortName": "Đà Nẵng",
+    "countryId": "country:vie",
+    "city": "Da Nang",
+    "stadium": "Hòa Xuân Stadium",
+    "capacity": 20500,
+    "founded": 1976,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/vie-shb-da-nang.svg",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:vie-v-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

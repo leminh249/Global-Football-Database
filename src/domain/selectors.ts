@@ -10,12 +10,28 @@ import type {
   RefereeId,
   Season,
   SeasonId,
+  SquadType,
   Staff,
   StaffId,
 } from './types';
 
-export function getClubPlayers(players: Record<PlayerId, Player>, clubId: ClubId): Player[] {
-  return Object.values(players).filter((player) => player.clubId === clubId && !player.retired);
+export function getClubPlayers(
+  players: Record<PlayerId, Player>,
+  clubId: ClubId,
+  squad?: SquadType,
+): Player[] {
+  return Object.values(players).filter((player) => {
+    if (player.clubId !== clubId || player.retired) return false;
+    if (squad === 'u19') return player.squad === 'u19';
+    return (player.squad ?? 'senior') === 'senior';
+  });
+}
+
+export function getClubYouthPlayers(
+  players: Record<PlayerId, Player>,
+  clubId: ClubId,
+): Player[] {
+  return getClubPlayers(players, clubId, 'u19');
 }
 
 export function getClubStaff(staff: Record<StaffId, Staff>, clubId: ClubId): Staff[] {

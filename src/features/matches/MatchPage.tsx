@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { ClubLogo, CompetitionLogo } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag } from '../../components/domain';
 import {
   Card,
   EmptyState,
@@ -11,13 +11,15 @@ import {
 import { formatDate } from '../../domain/format';
 import type { FixtureStage } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay } from '../display';
 import { findMatch } from '../queries';
 import { MatchLineups } from './MatchLineups';
 import { MatchStats } from './MatchStats';
 import { MatchTimeline } from './MatchTimeline';
 
 const STAGE_LABELS: Record<FixtureStage, string> = {
+  preliminary: 'Preliminary round',
+  round_of_32: 'Round of 32',
   league_phase: 'League phase',
   playoff: 'Play-off',
   round_of_16: 'Round of 16',
@@ -81,13 +83,14 @@ export function MatchPage() {
               </>
             ) : null}
             <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span>
+            <span className="inline-flex items-center gap-1.5">
               Referee:{' '}
               {referee ? (
                 <Link
                   to={`/referees/${referee.id}`}
-                  className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  className="inline-flex items-center gap-1.5 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                 >
+                  <Flag country={getCountryDisplay(game, referee.nationalityId)} width={20} />
                   {referee.displayName}
                 </Link>
               ) : (
@@ -139,13 +142,14 @@ export function MatchPage() {
           </Link>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
-          <span>
+          <span className="inline-flex items-center gap-1.5">
             Home coach:{' '}
             {homeCoach ? (
               <Link
                 to={`/staff/${homeCoach.id}`}
-                className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
               >
+                <Flag country={getCountryDisplay(game, homeCoach.nationalityId)} width={20} />
                 {homeCoach.displayName}
               </Link>
             ) : (
@@ -153,13 +157,14 @@ export function MatchPage() {
             )}
           </span>
           <span aria-hidden="true" className="hidden sm:inline">·</span>
-          <span>
+          <span className="inline-flex items-center gap-1.5">
             Away coach:{' '}
             {awayCoach ? (
               <Link
                 to={`/staff/${awayCoach.id}`}
-                className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
               >
+                <Flag country={getCountryDisplay(game, awayCoach.nationalityId)} width={20} />
                 {awayCoach.displayName}
               </Link>
             ) : (

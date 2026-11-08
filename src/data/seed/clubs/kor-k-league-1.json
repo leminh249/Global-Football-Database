@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:kor-ulsan-hd",
+    "name": "Ulsan HD FC",
+    "shortName": "Ulsan HD",
+    "countryId": "country:kor",
+    "city": "Ulsan",
+    "stadium": "Ulsan Munsu Football Stadium",
+    "capacity": 44102,
+    "founded": 1983,
+    "colors": {
+      "primary": "#004B9B",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/kor-ulsan-hd.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-gangwon-fc",
+    "name": "Gangwon FC",
+    "shortName": "Gangwon",
+    "countryId": "country:kor",
+    "city": "Chuncheon",
+    "stadium": "Chuncheon Songam Sports Town",
+    "capacity": 20000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#004812"
+    },
+    "logo": "/assets/clubs/kor-gangwon-fc.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-gimcheon-sangmu",
+    "name": "Gimcheon Sangmu FC",
+    "shortName": "Gimcheon",
+    "countryId": "country:kor",
+    "city": "Gimcheon",
+    "stadium": "Gimcheon Stadium",
+    "capacity": 25000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/kor-gimcheon-sangmu.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-fc-seoul",
+    "name": "FC Seoul",
+    "shortName": "FC Seoul",
+    "countryId": "country:kor",
+    "city": "Seoul",
+    "stadium": "Seoul World Cup Stadium",
+    "capacity": 66704,
+    "founded": 1983,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-fc-seoul.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-suwon-fc",
+    "name": "Suwon FC",
+    "shortName": "Suwon FC",
+    "countryId": "country:kor",
+    "city": "Suwon",
+    "stadium": "Suwon Sports Complex",
+    "capacity": 11808,
+    "founded": 2003,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/kor-suwon-fc.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-pohang-steelers",
+    "name": "Pohang Steelers",
+    "shortName": "Pohang",
+    "countryId": "country:kor",
+    "city": "Pohang",
+    "stadium": "Pohang Steel Yard",
+    "capacity": 17443,
+    "founded": 1973,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-pohang-steelers.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-jeju-sk",
+    "name": "Jeju SK FC",
+    "shortName": "Jeju",
+    "countryId": "country:kor",
+    "city": "Seogwipo",
+    "stadium": "Jeju World Cup Stadium",
+    "capacity": 29791,
+    "founded": 1982,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kor-jeju-sk.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-daejeon-hana-citizen",
+    "name": "Daejeon Hana Citizen",
+    "shortName": "Daejeon",
+    "countryId": "country:kor",
+    "city": "Daejeon",
+    "stadium": "Daejeon World Cup Stadium",
+    "capacity": 40903,
+    "founded": 1997,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#800020"
+    },
+    "logo": "/assets/clubs/kor-daejeon-hana-citizen.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-gwangju-fc",
+    "name": "Gwangju FC",
+    "shortName": "Gwangju",
+    "countryId": "country:kor",
+    "city": "Gwangju",
+    "stadium": "Gwangju Football Stadium",
+    "capacity": 10007,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/kor-gwangju-fc.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-jeonbuk-hyundai-motors",
+    "name": "Jeonbuk Hyundai Motors",
+    "shortName": "Jeonbuk",
+    "countryId": "country:kor",
+    "city": "Jeonju",
+    "stadium": "Jeonju World Cup Stadium",
+    "capacity": 42477,
+    "founded": 1994,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/kor-jeonbuk-hyundai-motors.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-daegu-fc",
+    "name": "Daegu FC",
+    "shortName": "Daegu",
+    "countryId": "country:kor",
+    "city": "Daegu",
+    "stadium": "DGB Daegu Bank Park",
+    "capacity": 12415,
+    "founded": 2002,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kor-daegu-fc.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-incheon-united",
+    "name": "Incheon United FC",
+    "shortName": "Incheon",
+    "countryId": "country:kor",
+    "city": "Incheon",
+    "stadium": "Incheon Football Stadium",
+    "capacity": 20891,
+    "founded": 2003,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-incheon-united.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:kor-k-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,4 +1,4 @@
-import { CalendarClock, CalendarPlus, Play, Plus, Search } from 'lucide-react';
+import { CalendarClock, CalendarPlus, Globe, Play, Plus, Search } from 'lucide-react';
 import { Badge, Button, buttonClasses } from '../../components/ui';
 import type { Season } from '../../domain/types';
 import { formatSeasonLabel } from '../../domain/format';
@@ -27,6 +27,8 @@ export function TopBar() {
   const advanceWeek = useCareerStore((state) => state.advanceWeek);
   const advanceOffseasonWeek = useCareerStore((state) => state.advanceOffseasonWeek);
   const startNextSeason = useCareerStore((state) => state.startNextSeason);
+  const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
+  const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -126,7 +128,23 @@ export function TopBar() {
           />
         </form>
 
-        <div className="col-start-2 row-start-1 flex items-center justify-end lg:col-start-3">
+        <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 lg:col-start-3">
+          {career ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                exitToCareerHub();
+                navigate('/welcome');
+              }}
+              title={currentWorldName ? `Thế giới: ${currentWorldName} (Bấm để đổi)` : 'Đổi World'}
+              className="inline-flex items-center gap-1.5 text-xs"
+            >
+              <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <span>Đổi World</span>
+            </Button>
+          ) : null}
           {action}
         </div>
       </div>

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "club:bel-club-brugge",
+    "name": "Club Brugge KV",
+    "shortName": "Club Brugge",
+    "countryId": "country:bel",
+    "city": "Bruges",
+    "stadium": "Jan Breydel Stadium",
+    "capacity": 29062,
+    "founded": 1891,
+    "colors": {
+      "primary": "#0072CE",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-club-brugge.svg",
+    "reputation": 83,
+    "transferBudget": 122034000,
+    "wageBudget": 292881600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-union-sg",
+    "name": "Union Saint-Gilloise",
+    "shortName": "Union SG",
+    "countryId": "country:bel",
+    "city": "Brussels",
+    "stadium": "Joseph Marien Stadium",
+    "capacity": 9400,
+    "founded": 1897,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0033A0"
+    },
+    "logo": "/assets/clubs/bel-union-sg.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-anderlecht",
+    "name": "RSC Anderlecht",
+    "shortName": "Anderlecht",
+    "countryId": "country:bel",
+    "city": "Brussels",
+    "stadium": "Lotto Park",
+    "capacity": 21500,
+    "founded": 1908,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-anderlecht.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-genk",
+    "name": "KRC Genk",
+    "shortName": "Genk",
+    "countryId": "country:bel",
+    "city": "Genk",
+    "stadium": "Cegeka Arena",
+    "capacity": 23718,
+    "founded": 1988,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-genk.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-royal-antwerp",
+    "name": "Royal Antwerp FC",
+    "shortName": "Antwerp",
+    "countryId": "country:bel",
+    "city": "Antwerp",
+    "stadium": "Bosuilstadion",
+    "capacity": 16144,
+    "founded": 1880,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-royal-antwerp.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-gent",
+    "name": "KAA Gent",
+    "shortName": "Gent",
+    "countryId": "country:bel",
+    "city": "Ghent",
+    "stadium": "Planet Group Arena",
+    "capacity": 20000,
+    "founded": 1900,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-gent.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-cercle-brugge",
+    "name": "Cercle Brugge KSV",
+    "shortName": "Cercle Brugge",
+    "countryId": "country:bel",
+    "city": "Bruges",
+    "stadium": "Jan Breydel Stadium",
+    "capacity": 29062,
+    "founded": 1899,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-cercle-brugge.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-mechelen",
+    "name": "KV Mechelen",
+    "shortName": "Mechelen",
+    "countryId": "country:bel",
+    "city": "Mechelen",
+    "stadium": "AFAS Stadion",
+    "capacity": 16672,
+    "founded": 1904,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/bel-mechelen.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-sint-truiden",
+    "name": "Sint-Truidense VV",
+    "shortName": "Sint-Truiden",
+    "countryId": "country:bel",
+    "city": "Sint-Truiden",
+    "stadium": "Stayen",
+    "capacity": 14600,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/bel-sint-truiden.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-standard-liege",
+    "name": "Standard Liège",
+    "shortName": "Standard Liège",
+    "countryId": "country:bel",
+    "city": "Liège",
+    "stadium": "Stade Maurice Dufrasne",
+    "capacity": 27670,
+    "founded": 1898,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-standard-liege.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-westerlo",
+    "name": "KVC Westerlo",
+    "shortName": "Westerlo",
+    "countryId": "country:bel",
+    "city": "Westerlo",
+    "stadium": "Het Kuipje",
+    "capacity": 8035,
+    "founded": 1933,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/bel-westerlo.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-charleroi",
+    "name": "Sporting Charleroi",
+    "shortName": "Charleroi",
+    "countryId": "country:bel",
+    "city": "Charleroi",
+    "stadium": "Stade du Pays de Charleroi",
+    "capacity": 15000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-charleroi.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-oh-leuven",
+    "name": "Oud-Heverlee Leuven",
+    "shortName": "OH Leuven",
+    "countryId": "country:bel",
+    "city": "Leuven",
+    "stadium": "Den Dreef",
+    "capacity": 10020,
+    "founded": 2002,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-oh-leuven.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-kortrijk",
+    "name": "KV Kortrijk",
+    "shortName": "Kortrijk",
+    "countryId": "country:bel",
+    "city": "Kortrijk",
+    "stadium": "Guldensporen Stadion",
+    "capacity": 9399,
+    "founded": 1901,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-kortrijk.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-beerschot",
+    "name": "K Beerschot VA",
+    "shortName": "Beerschot",
+    "countryId": "country:bel",
+    "city": "Antwerp",
+    "stadium": "Olympisch Stadion",
+    "capacity": 12771,
+    "founded": 1899,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-beerschot.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-dender",
+    "name": "FCV Dender EH",
+    "shortName": "Dender",
+    "countryId": "country:bel",
+    "city": "Denderleeuw",
+    "stadium": "Van Roystadion",
+    "capacity": 6429,
+    "founded": 1935,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-dender.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:bel-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

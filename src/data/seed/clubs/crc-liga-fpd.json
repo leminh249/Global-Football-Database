@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:crc-saprissa",
+    "name": "Deportivo Saprissa",
+    "shortName": "Saprissa",
+    "countryId": "country:crc",
+    "city": "San José",
+    "stadium": "Estadio Ricardo Saprissa Aymá",
+    "capacity": 23112,
+    "founded": 1935,
+    "colors": {
+      "primary": "#6C1D45",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-saprissa.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-alajuelense",
+    "name": "LD Alajuelense",
+    "shortName": "Alajuelense",
+    "countryId": "country:crc",
+    "city": "Alajuela",
+    "stadium": "Estadio Alejandro Morera Soto",
+    "capacity": 17895,
+    "founded": 1919,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/crc-alajuelense.png",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-herediano",
+    "name": "CS Herediano",
+    "shortName": "Herediano",
+    "countryId": "country:crc",
+    "city": "Heredia",
+    "stadium": "Estadio Eladio Rosabal Cordero",
+    "capacity": 8700,
+    "founded": 1921,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/crc-herediano.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-cartagines",
+    "name": "CS Cartaginés",
+    "shortName": "Cartaginés",
+    "countryId": "country:crc",
+    "city": "Cartago",
+    "stadium": "Estadio José Rafael Fello Meza",
+    "capacity": 13500,
+    "founded": 1906,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-cartagines.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-san-carlos",
+    "name": "AD San Carlos",
+    "shortName": "San Carlos",
+    "countryId": "country:crc",
+    "city": "Ciudad Quesada",
+    "stadium": "Estadio Carlos Ugalde Álvarez",
+    "capacity": 5600,
+    "founded": 1965,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/crc-san-carlos.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-sporting-fc",
+    "name": "Sporting FC",
+    "shortName": "Sporting FC",
+    "countryId": "country:crc",
+    "city": "San José",
+    "stadium": "Estadio Ernesto Rohrmoser",
+    "capacity": 3000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-sporting-fc.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-guanacasteca",
+    "name": "AD Guanacasteca",
+    "shortName": "Guanacasteca",
+    "countryId": "country:crc",
+    "city": "Nicoya",
+    "stadium": "Estadio Chorotega",
+    "capacity": 4000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/crc-guanacasteca.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-perez-zeledon",
+    "name": "Municipal Pérez Zeledón",
+    "shortName": "Pérez Zeledón",
+    "countryId": "country:crc",
+    "city": "San Isidro de El General",
+    "stadium": "Estadio Municipal Pérez Zeledón",
+    "capacity": 6100,
+    "founded": 1991,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-perez-zeledon.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-puntarenas",
+    "name": "Puntarenas FC",
+    "shortName": "Puntarenas",
+    "countryId": "country:crc",
+    "city": "Puntarenas",
+    "stadium": "Estadio Lito Pérez",
+    "capacity": 4105,
+    "founded": 2004,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-puntarenas.svg",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-santos-guapiles",
+    "name": "Santos de Guápiles",
+    "shortName": "Santos",
+    "countryId": "country:crc",
+    "city": "Guápiles",
+    "stadium": "Estadio Ebal Rodríguez",
+    "capacity": 4500,
+    "founded": 1961,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-santos-guapiles.svg",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-liberia",
+    "name": "Municipal Liberia",
+    "shortName": "Liberia",
+    "countryId": "country:crc",
+    "city": "Liberia",
+    "stadium": "Estadio Edgardo Baltodano Briceño",
+    "capacity": 5797,
+    "founded": 1977,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/crc-liberia.svg",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-santa-ana",
+    "name": "Municipal Santa Ana",
+    "shortName": "Santa Ana",
+    "countryId": "country:crc",
+    "city": "Santa Ana",
+    "stadium": "Estadio Piedades de Santa Ana",
+    "capacity": 2000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/crc-santa-ana.svg",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:crc-liga-fpd",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

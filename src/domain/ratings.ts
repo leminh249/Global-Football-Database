@@ -42,3 +42,114 @@ export function getAverageRating(stats: PlayerSeasonStats): number {
   if (stats.appearances === 0) return 0;
   return Math.round((stats.ratingSum / stats.appearances) * 10) / 10;
 }
+
+export interface MatchPlayerRatingInput {
+  player: Player;
+  minutesPlayed: number;
+  duration: number;
+  goals: number;
+  assists: number;
+  penaltyMisses: number;
+  yellowCards: number;
+  redCards: number;
+  teamGoals: number;
+  opponentGoals: number;
+  teamPossession: number;
+  teamXg: number;
+  opponentShotsOnTarget: number;
+  rngRoll: number;
+  isKeeperInMatch?: boolean;
+}
+
+const GOAL_WEIGHT_BY_GROUP: Record<PositionGroup, number> = {
+  GK: 1.2,
+  DEF: 1.15,
+  MID: 1.0,
+  FWD: 0.85,
+};
+
+function clampRating(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}
+
+/**
+ * Computes a Sofascore-inspired match rating on a [3.0, 10.0] scale.
+ * Baseline rating is 6.5 when stepping onto the pitch, adjusted by position-weighted
+ * attacking, creative, defensive/goalkeeping, and disciplinary contributions.
+ */
+export function calculateMatchPlayerRating(input: MatchPlayerRatingInput): number {
+  const {
+    player,
+    minutesPlayed,
+    duration,
+    goals,
+    assists,
+    penaltyMisses,
+    yellowCards,
+    redCards,
+    teamGoals,
+    opponentGoals,
+    teamPossession,
+    teamXg,
+    opponentShotsOnTarget,
+    rngRoll,
+    isKeeperInMatch,
+  } = input;
+
+  const group: PositionGroup = isKeeperInMatch ? 'GK' : POSITION_GROUP[player.position];
+  const fullShare = clampRating(minutesPlayed / Math.max(90, duration), 0.1, 1);
+  const involvementScale = clampRating(minutesPlayed / 45, 0.25, 1);
+
+  const goalContribution = goals * GOAL_WEIGHT_BY_GROUP[group];
+  const assistContribution = assists * 0.55;
+  const penaltyMissDeduction = penaltyMisses * 0.6;
+
+  let defensiveContribution = 0;
+  if (group === 'GK' || group === 'DEF') {
+    if (minutesPlayed >= 60 && opponentGoals === 0) {
+      defensiveContribution += 0.45;
+    }
+    if (opponentGoals >= 2) {
+      defensiveContribution -= (opponentGoals - 1) * 0.18 * fullShare;
+    }
+  } else if (group === 'MID' && minutesPlayed >= 60 && opponentGoals === 0) {
+    defensiveContribution += 0.15;
+  }
+
+  let keeperSavesBonus = 0;
+  if (group === 'GK') {
+    const saves = Math.max(0, opponentShotsOnTarget - opponentGoals);
+    keeperSavesBonus = saves * 0.12 * fullShare;
+  }
+
+  let playmakingContribution = 0;
+  if (group === 'MID' || group === 'FWD') {
+    const possessionDelta = (teamPossession - 50) * 0.003;
+    const xgBonus = Math.min(teamXg, 3.5) * 0.06;
+    playmakingContribution = (possessionDelta + xgBonus) * fullShare;
+  }
+
+  const resultBonus = (
+    teamGoals > opponentGoals ? 0.25 : teamGoals === opponentGoals ? 0.05 : -0.15
+  ) * involvementScale;
+
+  const attributeEdge = (getOverallRating(player) - 68) * 0.006 * involvementScale;
+  const formVariance = (rngRoll - 0.5) * 0.65 * clampRating(minutesPlayed / 30, 0.35, 1);
+
+  const effectiveYellows = redCards > 0 ? Math.max(0, yellowCards - 1) : yellowCards;
+  const cardDeduction = effectiveYellows * 0.25 + redCards * 1.2;
+
+  const raw = 6.5
+    + goalContribution
+    + assistContribution
+    + defensiveContribution
+    + keeperSavesBonus
+    + playmakingContribution
+    + resultBonus
+    + attributeEdge
+    + formVariance
+    - penaltyMissDeduction
+    - cardDeduction;
+
+  return Math.round(clampRating(raw, 3.0, 10.0) * 10) / 10;
+}

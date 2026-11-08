@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:fij-rewa",
+    "name": "Rewa FC",
+    "shortName": "Rewa",
+    "countryId": "country:fij",
+    "city": "Nausori",
+    "stadium": "Ratu Cakobau Park",
+    "capacity": 8000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-rewa.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-lautoka",
+    "name": "Lautoka FC",
+    "shortName": "Lautoka",
+    "countryId": "country:fij",
+    "city": "Lautoka",
+    "stadium": "Churchill Park",
+    "capacity": 18000,
+    "founded": 1934,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-lautoka.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-ba",
+    "name": "Ba FC",
+    "shortName": "Ba",
+    "countryId": "country:fij",
+    "city": "Ba",
+    "stadium": "Govind Park",
+    "capacity": 13500,
+    "founded": 1935,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-ba.png",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-suva",
+    "name": "Suva FC",
+    "shortName": "Suva",
+    "countryId": "country:fij",
+    "city": "Suva",
+    "stadium": "HFC Bank Stadium",
+    "capacity": 15000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-suva.png",
+    "reputation": 64,
+    "transferBudget": 38016000,
+    "wageBudget": 91238400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-labasa",
+    "name": "Labasa FC",
+    "shortName": "Labasa",
+    "countryId": "country:fij",
+    "city": "Labasa",
+    "stadium": "Subrail Park",
+    "capacity": 10000,
+    "founded": 1942,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-labasa.svg",
+    "reputation": 64,
+    "transferBudget": 38016000,
+    "wageBudget": 91238400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-nadi",
+    "name": "Nadi FC",
+    "shortName": "Nadi",
+    "countryId": "country:fij",
+    "city": "Nadi",
+    "stadium": "Prince Charles Park",
+    "capacity": 18000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-nadi.png",
+    "reputation": 64,
+    "transferBudget": 38016000,
+    "wageBudget": 91238400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-navua",
+    "name": "Navua FC",
+    "shortName": "Navua",
+    "countryId": "country:fij",
+    "city": "Navua",
+    "stadium": "Uprising Sports Centre",
+    "capacity": 3000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/fij-navua.png",
+    "reputation": 62,
+    "transferBudget": 31944000,
+    "wageBudget": 76665600,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-nadroga",
+    "name": "Nadroga FC",
+    "shortName": "Nadroga",
+    "countryId": "country:fij",
+    "city": "Sigatoka",
+    "stadium": "Lawaqa Park",
+    "capacity": 12000,
+    "founded": 1938,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-nadroga.png",
+    "reputation": 62,
+    "transferBudget": 31944000,
+    "wageBudget": 76665600,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-tailevu-naitasiri",
+    "name": "Tailevu Naitasiri FC",
+    "shortName": "Tailevu Naitasiri",
+    "countryId": "country:fij",
+    "city": "Nausori",
+    "stadium": "Ratu Cakobau Park",
+    "capacity": 8000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-tailevu-naitasiri.svg",
+    "reputation": 61,
+    "transferBudget": 29106000,
+    "wageBudget": 69854400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-nasinu",
+    "name": "Nasinu FC",
+    "shortName": "Nasinu",
+    "countryId": "country:fij",
+    "city": "Nasinu",
+    "stadium": "HFC Bank Stadium",
+    "capacity": 15000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/fij-nasinu.png",
+    "reputation": 61,
+    "transferBudget": 29106000,
+    "wageBudget": 69854400,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-tavua",
+    "name": "Tavua FC",
+    "shortName": "Tavua",
+    "countryId": "country:fij",
+    "city": "Tavua",
+    "stadium": "Garvey Park",
+    "capacity": 4500,
+    "founded": 1942,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/fij-tavua.png",
+    "reputation": 60,
+    "transferBudget": 26400000,
+    "wageBudget": 63360000,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-rakiraki",
+    "name": "Rakiraki FC",
+    "shortName": "Rakiraki",
+    "countryId": "country:fij",
+    "city": "Rakiraki",
+    "stadium": "Penang Mill Park",
+    "capacity": 3000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/fij-rakiraki.svg",
+    "reputation": 60,
+    "transferBudget": 26400000,
+    "wageBudget": 63360000,
+    "competitionId": "competition:fij-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

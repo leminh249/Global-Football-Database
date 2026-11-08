@@ -15,13 +15,29 @@ const confederationSchema = z.enum(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC'
 const positionSchema = z.enum(['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST']);
 const formationSchema = z.enum(['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '4-1-4-1']);
 const footSchema = z.enum(['left', 'right', 'both']);
-const competitionTypeSchema = z.enum(['league', 'continental']);
+const competitionTypeSchema = z.enum([
+  'league',
+  'cup',
+  'domestic_cup',
+  'domestic_super_cup',
+  'continental',
+  'continental_super_cup',
+  'youth',
+]);
 const competitionTierSchema = z.union([z.literal(1), z.literal(2)]);
-const competitionFormatSchema = z.enum(['double_round_robin', 'continental_league_phase']);
+const competitionFormatSchema = z.enum([
+  'double_round_robin',
+  'single_elimination',
+  'continental_league_phase',
+  'round_robin',
+  'domestic_knockout',
+  'single_match_final',
+  'youth_knockout',
+]);
 const seasonPhaseSchema = z.enum(['regular', 'offseason']);
 const fixtureStatusSchema = z.enum(['scheduled', 'completed']);
 const fixtureStageSchema = z.enum([
-  'league_phase', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'final',
+  'preliminary', 'round_of_32', 'league_phase', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'final',
 ]);
 const continentalStageSchema = z.union([fixtureStageSchema, z.literal('complete')]);
 const transferTypeSchema = z.enum(['player', 'staff']);
@@ -128,6 +144,7 @@ const playerClubHistorySchema = z.object({
   appearances: countSchema,
   goals: countSchema,
   assists: countSchema,
+  ratingSum: amountSchema.optional(),
 });
 
 const playerTransferHistorySchema = z.object({
@@ -141,6 +158,7 @@ const playerTransferHistorySchema = z.object({
 const playerSchema = z.object({
   id: idSchema,
   clubId: idSchema.nullable(),
+  squad: z.enum(['senior', 'u19']).optional(),
   retired: z.boolean(),
   firstName: z.string().min(1),
   lastName: z.string().min(1),
@@ -610,6 +628,7 @@ export function assertReferentialIntegrity(state: GameState): void {
 
   for (const season of state.seasons) {
     const domesticAppearances = new Map<string, string[]>();
+    const cupAppearances = new Map<string, string[]>();
     const continentalAppearances = new Map<string, string[]>();
 
     for (const [competitionId, clubIdsInCompetition] of Object.entries(season.competitionClubs)) {
@@ -618,7 +637,7 @@ export function assertReferentialIntegrity(state: GameState): void {
         add(`seasons.${season.id}.competitionClubs.${competitionId}: competition does not exist`);
         continue;
       }
-      if (competition.type === 'league' && clubIdsInCompetition.length !== competition.teamCount) {
+      if ((competition.type === 'league' || competition.type === 'cup') && clubIdsInCompetition.length !== competition.teamCount) {
         add(
           `seasons.${season.id}.competitionClubs.${competitionId}: expected ${competition.teamCount} clubs, got ${clubIdsInCompetition.length}`,
         );
@@ -634,12 +653,19 @@ export function assertReferentialIntegrity(state: GameState): void {
           add(`seasons.${season.id}.competitionClubs.${competitionId}: club ${clubId} does not exist`);
           continue;
         }
-        const appearances = competition.type === 'league'
-          ? (domesticAppearances.get(clubId) ?? [])
-          : (continentalAppearances.get(clubId) ?? []);
-        appearances.push(competitionId);
-        if (competition.type === 'league') domesticAppearances.set(clubId, appearances);
-        else continentalAppearances.set(clubId, appearances);
+        if (competition.type === 'league') {
+          const appearances = domesticAppearances.get(clubId) ?? [];
+          appearances.push(competitionId);
+          domesticAppearances.set(clubId, appearances);
+        } else if (competition.type === 'domestic_cup' || competition.type === 'cup') {
+          const appearances = cupAppearances.get(clubId) ?? [];
+          appearances.push(competitionId);
+          cupAppearances.set(clubId, appearances);
+        } else if (competition.type === 'continental') {
+          const appearances = continentalAppearances.get(clubId) ?? [];
+          appearances.push(competitionId);
+          continentalAppearances.set(clubId, appearances);
+        }
       }
     }
 
@@ -651,6 +677,11 @@ export function assertReferentialIntegrity(state: GameState): void {
     for (const [clubId, competitionIdsForClub] of domesticAppearances) {
       if (competitionIdsForClub.length > 1) {
         add(`seasons.${season.id}: club ${clubId} appears in multiple domestic competitions`);
+      }
+    }
+    for (const [clubId, competitionIdsForClub] of cupAppearances) {
+      if (competitionIdsForClub.length > 1) {
+        add(`seasons.${season.id}: club ${clubId} appears in multiple domestic cups`);
       }
     }
     for (const [clubId, competitionIdsForClub] of continentalAppearances) {

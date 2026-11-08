@@ -1,7 +1,7 @@
 import { CalendarDays } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ClubLogo, CompetitionLogo, FormBadge, SeasonSelector } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag, FormBadge, SeasonSelector } from '../../components/domain';
 import {
   Badge,
   Card,
@@ -24,7 +24,7 @@ import type {
   Standing,
 } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay } from '../display';
 import {
   getCompetitionFixtures,
   getCompetitionProgress,
@@ -35,6 +35,7 @@ import {
 import type { ScorerRow } from '../queries';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
+import { DOMESTIC_PAIRS } from '../../sim/season/promotion';
 
 type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
 
@@ -44,6 +45,8 @@ interface Zone {
 }
 
 const STAGE_LABELS: Record<ContinentalStage, string> = {
+  preliminary: 'Preliminary round',
+  round_of_32: 'Round of 32',
   league_phase: 'League phase',
   playoff: 'Play-off round',
   round_of_16: 'Round of 16',
@@ -53,6 +56,16 @@ const STAGE_LABELS: Record<ContinentalStage, string> = {
   complete: 'Complete',
 };
 
+function confederationLabel(competitionId: string): string {
+  const slug = competitionId.replace(/^competition:/, '');
+  if (slug.startsWith('conmebol-')) return 'CONMEBOL';
+  if (slug.startsWith('concacaf-')) return 'CONCACAF';
+  if (slug.startsWith('afc-')) return 'AFC';
+  if (slug.startsWith('caf-')) return 'CAF';
+  if (slug.startsWith('ofc-')) return 'OFC';
+  return 'UEFA';
+}
+
 function zoneFor(
   competition: Competition,
   index: number,
@@ -60,8 +73,10 @@ function zoneFor(
 ): Zone | null {
   if (competition.tier === 1) {
     if (total < 12) return null;
-    if (index < 8) return { label: 'European places', tone: 'info' };
-    if (index >= total - 3) return { label: 'Relegation', tone: 'danger' };
+    const continentalCutoff = total >= 20 ? 8 : total >= 18 ? 7 : total >= 16 ? 5 : 4;
+    if (index < continentalCutoff) return { label: 'Continental places', tone: 'info' };
+    const hasSecondTier = DOMESTIC_PAIRS.some(([topId]) => topId === competition.id);
+    if (hasSecondTier && index >= total - 3) return { label: 'Relegation', tone: 'danger' };
     return null;
   }
 
@@ -84,6 +99,20 @@ function TablePanel({
   season: Season;
   competition: Competition;
 }) {
+  if (competition.type === 'cup') {
+    return (
+      <div className="space-y-4">
+        <p className="text-xs leading-5 text-[var(--muted)]">
+          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'preliminary']}.
+          {' '}Single-leg knockout across all Tier 1 and Tier 2 clubs in the country.
+        </p>
+        <Card title="Knockout bracket">
+          <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+        </Card>
+      </div>
+    );
+  }
+
   const rows = getCompetitionTable(season, competition.id);
   const playoffFixtureCount = season.fixtures.filter((fixture) => (
     fixture.competitionId === competition.id && fixture.stage === 'playoff'
@@ -336,23 +365,36 @@ function ScorerTable({
     {
       key: 'player',
       header: 'Player',
-      render: (row) => (
-        <Link
-          to={`/players/${row.playerId}`}
-          className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-        >
-          {row.name}
-        </Link>
-      ),
+      render: (row) => {
+        const player = game.players[row.playerId];
+        const country = player ? getCountryDisplay(game, player.nationalityId) : null;
+        return (
+          <Link
+            to={`/players/${row.playerId}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            {country ? <Flag country={country} width={20} /> : null}
+            <span className="whitespace-nowrap">{row.name}</span>
+          </Link>
+        );
+      },
     },
     {
       key: 'club',
       header: 'Club',
-      render: (row) => (
-        <span className="whitespace-nowrap text-[var(--muted)]">
-          {row.clubId ? getClubDisplay(game, row.clubId).shortName : 'Free agent'}
-        </span>
-      ),
+      render: (row) => {
+        if (!row.clubId) return <span className="whitespace-nowrap text-[var(--muted)]">Free agent</span>;
+        const club = getClubDisplay(game, row.clubId);
+        return (
+          <Link
+            to={`/clubs/${row.clubId}`}
+            className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={club} size={20} />
+            <span>{club.shortName}</span>
+          </Link>
+        );
+      },
     },
     { key: 'appearances', header: 'Apps', align: 'right', render: (row) => row.appearances },
     { key: 'goals', header: 'Goals', align: 'right', render: (row) => row.goals },
@@ -489,11 +531,19 @@ export function CompetitionPage() {
     ?? current;
   const progress = getCompetitionProgress(season, competition.id);
   const countryName = competition.countryId
-    ? game.countries[competition.countryId]?.name ?? 'Europe'
-    : 'Europe';
+    ? game.countries[competition.countryId]?.name ?? confederationLabel(competition.id)
+    : confederationLabel(competition.id);
   const competitionKind = competition.type === 'continental'
     ? 'Continental'
-    : `Tier ${competition.tier ?? '—'}`;
+    : competition.type === 'continental_super_cup'
+      ? 'Continental Super Cup'
+      : competition.type === 'domestic_super_cup'
+        ? 'Domestic Super Cup'
+        : competition.type === 'youth'
+          ? 'Youth League'
+          : competition.type === 'cup' || competition.type === 'domestic_cup'
+            ? 'Domestic cup'
+            : `Tier ${competition.tier ?? '—'}`;
 
   const changeSeason = (seasonId: string) => {
     const next = new URLSearchParams(searchParams);

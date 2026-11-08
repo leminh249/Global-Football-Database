@@ -9,6 +9,8 @@ import { getClubDisplay } from '../display';
 type KnockoutStage = Exclude<FixtureStage, 'league_phase'>;
 
 const STAGES: Array<{ stage: KnockoutStage; label: string }> = [
+  { stage: 'preliminary', label: 'Preliminary round' },
+  { stage: 'round_of_32', label: 'Round of 32' },
   { stage: 'playoff', label: 'Play-off round' },
   { stage: 'round_of_16', label: 'Round of 16' },
   { stage: 'quarter_final', label: 'Quarter-finals' },
@@ -99,7 +101,7 @@ function buildTie(season: Season, fixtures: Fixture[]): Tie {
 }
 
 function tieLabel(tie: Tie): string {
-  return tie.singleLeg ? 'Final' : `Tie ${tie.round}`;
+  return tie.singleLeg && tie.legs[0]?.stage === 'final' ? 'Final' : `Tie ${tie.round}`;
 }
 
 function ClubRow({
@@ -159,7 +161,7 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
   return (
     <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
       <span>
-        {fixture.leg === null ? 'Final' : `Leg ${fixture.leg}`}
+        {fixture.leg === null ? (fixture.stage === 'final' ? 'Final' : 'Single leg') : `Leg ${fixture.leg}`}
         {' · '}
         {formatDate(fixture.date)}
       </span>

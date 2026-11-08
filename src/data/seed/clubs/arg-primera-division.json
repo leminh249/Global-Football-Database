@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:arg-river-plate",
+    "name": "CA River Plate",
+    "shortName": "River Plate",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio Monumental",
+    "capacity": 84567,
+    "founded": 1901,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/arg-river-plate.svg",
+    "reputation": 84,
+    "transferBudget": 127776000,
+    "wageBudget": 306662400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-boca-juniors",
+    "name": "CA Boca Juniors",
+    "shortName": "Boca Juniors",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "La Bombonera",
+    "capacity": 54000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/arg-boca-juniors.svg",
+    "reputation": 83,
+    "transferBudget": 122034000,
+    "wageBudget": 292881600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-racing-club",
+    "name": "Racing Club",
+    "shortName": "Racing",
+    "countryId": "country:arg",
+    "city": "Avellaneda",
+    "stadium": "El Cilindro",
+    "capacity": 55880,
+    "founded": 1903,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-racing-club.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-independiente",
+    "name": "CA Independiente",
+    "shortName": "Independiente",
+    "countryId": "country:arg",
+    "city": "Avellaneda",
+    "stadium": "Estadio Libertadores de América",
+    "capacity": 42069,
+    "founded": 1905,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-independiente.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-san-lorenzo",
+    "name": "CA San Lorenzo",
+    "shortName": "San Lorenzo",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "El Nuevo Gasómetro",
+    "capacity": 47964,
+    "founded": 1908,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/arg-san-lorenzo.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-estudiantes",
+    "name": "Estudiantes de La Plata",
+    "shortName": "Estudiantes",
+    "countryId": "country:arg",
+    "city": "La Plata",
+    "stadium": "Estadio Jorge Luis Hirschi",
+    "capacity": 32530,
+    "founded": 1905,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-estudiantes.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-velez-sarsfield",
+    "name": "CA Vélez Sarsfield",
+    "shortName": "Vélez",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio José Amalfitani",
+    "capacity": 49540,
+    "founded": 1910,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/arg-velez-sarsfield.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-talleres",
+    "name": "CA Talleres",
+    "shortName": "Talleres",
+    "countryId": "country:arg",
+    "city": "Córdoba",
+    "stadium": "Estadio Mario Alberto Kempes",
+    "capacity": 57000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-talleres.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-lanus",
+    "name": "CA Lanús",
+    "shortName": "Lanús",
+    "countryId": "country:arg",
+    "city": "Lanús",
+    "stadium": "Estadio Ciudad de Lanús",
+    "capacity": 47027,
+    "founded": 1915,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-lanus.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-argentinos-juniors",
+    "name": "Argentinos Juniors",
+    "shortName": "Argentinos",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio Diego Armando Maradona",
+    "capacity": 26000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-argentinos-juniors.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-defensa-y-justicia",
+    "name": "Defensa y Justicia",
+    "shortName": "Defensa",
+    "countryId": "country:arg",
+    "city": "Florencio Varela",
+    "stadium": "Estadio Norberto Tomaghello",
+    "capacity": 20000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/arg-defensa-y-justicia.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-rosario-central",
+    "name": "CA Rosario Central",
+    "shortName": "Rosario Central",
+    "countryId": "country:arg",
+    "city": "Rosario",
+    "stadium": "Gigante de Arroyito",
+    "capacity": 46955,
+    "founded": 1889,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/arg-rosario-central.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-newells-old-boys",
+    "name": "Newell's Old Boys",
+    "shortName": "Newell's",
+    "countryId": "country:arg",
+    "city": "Rosario",
+    "stadium": "Estadio Marcelo Bielsa",
+    "capacity": 42000,
+    "founded": 1903,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-newells-old-boys.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-huracan",
+    "name": "CA Huracán",
+    "shortName": "Huracán",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio Tomás Adolfo Ducó",
+    "capacity": 48314,
+    "founded": 1908,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/arg-huracan.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-godoy-cruz",
+    "name": "CD Godoy Cruz",
+    "shortName": "Godoy Cruz",
+    "countryId": "country:arg",
+    "city": "Godoy Cruz",
+    "stadium": "Estadio Feliciano Gambarte",
+    "capacity": 21000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-godoy-cruz.png",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-belgrano",
+    "name": "CA Belgrano",
+    "shortName": "Belgrano",
+    "countryId": "country:arg",
+    "city": "Córdoba",
+    "stadium": "Estadio Julio César Villagra",
+    "capacity": 34830,
+    "founded": 1905,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-belgrano.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-union-santa-fe",
+    "name": "CA Unión",
+    "shortName": "Unión",
+    "countryId": "country:arg",
+    "city": "Santa Fe",
+    "stadium": "Estadio 15 de Abril",
+    "capacity": 30000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-union-santa-fe.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-banfield",
+    "name": "CA Banfield",
+    "shortName": "Banfield",
+    "countryId": "country:arg",
+    "city": "Banfield",
+    "stadium": "Estadio Florencio Sola",
+    "capacity": 34901,
+    "founded": 1896,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-banfield.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-gimnasia-la-plata",
+    "name": "Gimnasia y Esgrima LP",
+    "shortName": "Gimnasia",
+    "countryId": "country:arg",
+    "city": "La Plata",
+    "stadium": "Estadio Juan Carmelo Zerillo",
+    "capacity": 30973,
+    "founded": 1887,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/arg-gimnasia-la-plata.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-platense",
+    "name": "CA Platense",
+    "shortName": "Platense",
+    "countryId": "country:arg",
+    "city": "Vicente López",
+    "stadium": "Estadio Ciudad de Vicente López",
+    "capacity": 34530,
+    "founded": 1905,
+    "colors": {
+      "primary": "#653818",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-platense.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:arg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

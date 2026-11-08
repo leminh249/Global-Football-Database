@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:col-atletico-nacional",
+    "name": "Atlético Nacional",
+    "shortName": "Atl. Nacional",
+    "countryId": "country:col",
+    "city": "Medellín",
+    "stadium": "Estadio Atanasio Girardot",
+    "capacity": 44826,
+    "founded": 1947,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-atletico-nacional.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-millonarios",
+    "name": "Millonarios FC",
+    "shortName": "Millonarios",
+    "countryId": "country:col",
+    "city": "Bogotá",
+    "stadium": "Estadio El Campín",
+    "capacity": 39512,
+    "founded": 1946,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-millonarios.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-america-de-cali",
+    "name": "América de Cali",
+    "shortName": "América",
+    "countryId": "country:col",
+    "city": "Cali",
+    "stadium": "Estadio Pascual Guerrero",
+    "capacity": 37899,
+    "founded": 1927,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-america-de-cali.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-junior",
+    "name": "Junior de Barranquilla",
+    "shortName": "Junior",
+    "countryId": "country:col",
+    "city": "Barranquilla",
+    "stadium": "Estadio Metropolitano Roberto Meléndez",
+    "capacity": 46692,
+    "founded": 1924,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/col-junior.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-santa-fe",
+    "name": "Independiente Santa Fe",
+    "shortName": "Santa Fe",
+    "countryId": "country:col",
+    "city": "Bogotá",
+    "stadium": "Estadio El Campín",
+    "capacity": 39512,
+    "founded": 1941,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-santa-fe.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-deportivo-cali",
+    "name": "Deportivo Cali",
+    "shortName": "Dep. Cali",
+    "countryId": "country:col",
+    "city": "Cali",
+    "stadium": "Estadio Deportivo Cali",
+    "capacity": 44000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-deportivo-cali.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-independiente-medellin",
+    "name": "Independiente Medellín",
+    "shortName": "DIM",
+    "countryId": "country:col",
+    "city": "Medellín",
+    "stadium": "Estadio Atanasio Girardot",
+    "capacity": 44826,
+    "founded": 1913,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/col-independiente-medellin.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-deportes-tolima",
+    "name": "Deportes Tolima",
+    "shortName": "Tolima",
+    "countryId": "country:col",
+    "city": "Ibagué",
+    "stadium": "Estadio Manuel Murillo Toro",
+    "capacity": 28100,
+    "founded": 1954,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/col-deportes-tolima.png",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-once-caldas",
+    "name": "Once Caldas",
+    "shortName": "Once Caldas",
+    "countryId": "country:col",
+    "city": "Manizales",
+    "stadium": "Estadio Palogrande",
+    "capacity": 31611,
+    "founded": 1961,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/col-once-caldas.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-deportivo-pereira",
+    "name": "Deportivo Pereira",
+    "shortName": "Pereira",
+    "countryId": "country:col",
+    "city": "Pereira",
+    "stadium": "Estadio Hernán Ramírez Villegas",
+    "capacity": 30297,
+    "founded": 1944,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/col-deportivo-pereira.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-bucaramanga",
+    "name": "Atlético Bucaramanga",
+    "shortName": "Bucaramanga",
+    "countryId": "country:col",
+    "city": "Bucaramanga",
+    "stadium": "Estadio Américo Montanini",
+    "capacity": 28000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/col-bucaramanga.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-la-equidad",
+    "name": "CD La Equidad",
+    "shortName": "La Equidad",
+    "countryId": "country:col",
+    "city": "Bogotá",
+    "stadium": "Estadio Metropolitano de Techo",
+    "capacity": 10000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/col-la-equidad.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:col-primera-a",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

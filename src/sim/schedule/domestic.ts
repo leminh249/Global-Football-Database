@@ -23,10 +23,13 @@ export function buildDomesticSlots(competitionId: CompetitionId, seasonYear: num
   for (let week = 1; week <= SEASON_WEEKS; week += 1) slots.push({ week, slot: 'weekend' });
   for (const week of getMidweekWeeks(competitionId)) slots.push({ week, slot: 'midweek' });
   slots.sort((a, b) => a.week - b.week || (a.slot === 'midweek' ? -1 : 1));
-  if (slots.length !== roundCount) {
-    throw new Error(`${competitionId} has ${slots.length} slots for ${roundCount} rounds`);
+  const selected = roundCount <= SEASON_WEEKS && getMidweekWeeks(competitionId).length === 0
+    ? slots.slice(0, roundCount)
+    : slots;
+  if (selected.length !== roundCount) {
+    throw new Error(`${competitionId} has ${selected.length} slots for ${roundCount} rounds`);
   }
-  return slots.map((slot) => ({ ...slot, date: getWeekDate(seasonYear, slot.week, slot.slot) }));
+  return selected.map((slot) => ({ ...slot, date: getWeekDate(seasonYear, slot.week, slot.slot) }));
 }
 
 export function generateDomesticFixtures(input: DomesticScheduleInput): Fixture[] {

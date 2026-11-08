@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCompetitions } from '../../data/seedData';
 import { createRng } from '../rng';
-import { generateDomesticFixtures } from './domestic';
+import { buildDomesticSlots, generateDomesticFixtures } from './domestic';
 
 const competitions = loadCompetitions();
 const clubs = loadClubs();
@@ -58,7 +58,7 @@ describe('generateDomesticFixtures', () => {
     const all = competitions
       .filter((competition) => competition.type === 'league')
       .flatMap((competition) => makeFixtures(competition.id));
-    expect(all).toHaveLength(3758);
+    expect(all).toHaveLength(8964);
     expect(new Set(all.map((fixture) => fixture.id)).size).toBe(all.length);
 
     for (const fixture of all) {
@@ -87,5 +87,18 @@ describe('generateDomesticFixtures', () => {
       seasonYear: 2025,
       rng: createRng('short'),
     })).toThrow(/expects/);
+  });
+
+  it('supports 22-round (12-team) and 30-round (16-team) domestic schedules within 34 weeks', () => {
+    const slots22 = buildDomesticSlots('competition:sco-premiership', 2025, 22);
+    expect(slots22).toHaveLength(22);
+    expect(slots22.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 22)).toBe(true);
+
+    const slots30 = buildDomesticSlots('competition:bel-pro-league', 2025, 30);
+    expect(slots30).toHaveLength(30);
+    expect(slots30.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 30)).toBe(true);
+
+    const slots38 = buildDomesticSlots('competition:bra-serie-a', 2025, 38);
+    expect(slots38).toHaveLength(38);
   });
 });

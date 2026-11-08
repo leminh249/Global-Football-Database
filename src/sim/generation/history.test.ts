@@ -31,6 +31,13 @@ describe('seedPreCareerHistory', () => {
       expect(entry.goals).toBeLessThanOrEqual(entry.appearances);
       expect(entry.assists).toBeGreaterThanOrEqual(0);
       expect(entry.assists).toBeLessThanOrEqual(entry.appearances);
+      expect(entry.ratingSum).toBeDefined();
+      if (entry.appearances > 0) {
+        expect(entry.ratingSum!).toBeGreaterThanOrEqual(entry.appearances * 5.5);
+        expect(entry.ratingSum!).toBeLessThanOrEqual(entry.appearances * 9.5);
+      } else {
+        expect(entry.ratingSum).toBe(0);
+      }
       expect(clubs.some((club) => club.id === entry.clubId)).toBe(true);
     }
 
@@ -52,6 +59,13 @@ describe('seedPreCareerHistory', () => {
         const clubIds = bySeason.get(entry.seasonId) ?? [];
         clubIds.push(entry.clubId);
         bySeason.set(entry.seasonId, clubIds);
+        expect(entry.ratingSum).toBeDefined();
+        if (entry.appearances > 0) {
+          expect(entry.ratingSum!).toBeGreaterThanOrEqual(entry.appearances * 5.5);
+          expect(entry.ratingSum!).toBeLessThanOrEqual(entry.appearances * 9.5);
+        } else {
+          expect(entry.ratingSum).toBe(0);
+        }
       }
       for (const clubIds of bySeason.values()) {
         expect(new Set(clubIds).size).toBe(clubIds.length);

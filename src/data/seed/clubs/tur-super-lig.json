@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:tur-galatasaray",
+    "name": "Galatasaray SK",
+    "shortName": "Galatasaray",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "RAMS Park",
+    "capacity": 52600,
+    "founded": 1905,
+    "colors": {
+      "primary": "#A90432",
+      "secondary": "#FDB912"
+    },
+    "logo": "/assets/clubs/tur-galatasaray.svg",
+    "reputation": 85,
+    "transferBudget": 133650000,
+    "wageBudget": 320760000,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-fenerbahce",
+    "name": "Fenerbahçe SK",
+    "shortName": "Fenerbahçe",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Şükrü Saracoğlu Stadium",
+    "capacity": 50530,
+    "founded": 1907,
+    "colors": {
+      "primary": "#FFED00",
+      "secondary": "#00205B"
+    },
+    "logo": "/assets/clubs/tur-fenerbahce.svg",
+    "reputation": 84,
+    "transferBudget": 127776000,
+    "wageBudget": 306662400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-besiktas",
+    "name": "Beşiktaş JK",
+    "shortName": "Beşiktaş",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Tüpraş Stadyumu",
+    "capacity": 42590,
+    "founded": 1903,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-besiktas.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-trabzonspor",
+    "name": "Trabzonspor",
+    "shortName": "Trabzonspor",
+    "countryId": "country:tur",
+    "city": "Trabzon",
+    "stadium": "Papara Park",
+    "capacity": 40782,
+    "founded": 1967,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#0099CC"
+    },
+    "logo": "/assets/clubs/tur-trabzonspor.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-istanbul-basaksehir",
+    "name": "İstanbul Başakşehir",
+    "shortName": "Başakşehir",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Başakşehir Fatih Terim Stadium",
+    "capacity": 17156,
+    "founded": 1990,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/tur-istanbul-basaksehir.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-kasimpasa",
+    "name": "Kasımpaşa SK",
+    "shortName": "Kasımpaşa",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Recep Tayyip Erdoğan Stadium",
+    "capacity": 14234,
+    "founded": 1921,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-kasimpasa.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-sivasspor",
+    "name": "Sivasspor",
+    "shortName": "Sivasspor",
+    "countryId": "country:tur",
+    "city": "Sivas",
+    "stadium": "BG Grup 4 Eylül Stadium",
+    "capacity": 27532,
+    "founded": 1967,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-sivasspor.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-alanyaspor",
+    "name": "Alanyaspor",
+    "shortName": "Alanyaspor",
+    "countryId": "country:tur",
+    "city": "Alanya",
+    "stadium": "GAİN Park Stadium",
+    "capacity": 10130,
+    "founded": 1948,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/tur-alanyaspor.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-rizespor",
+    "name": "Çaykur Rizespor",
+    "shortName": "Rizespor",
+    "countryId": "country:tur",
+    "city": "Rize",
+    "stadium": "Çaykur Didi Stadium",
+    "capacity": 15332,
+    "founded": 1953,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/tur-rizespor.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-antalyaspor",
+    "name": "Antalyaspor",
+    "shortName": "Antalyaspor",
+    "countryId": "country:tur",
+    "city": "Antalya",
+    "stadium": "Corendon Airlines Park",
+    "capacity": 32537,
+    "founded": 1966,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-antalyaspor.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-gaziantep",
+    "name": "Gaziantep FK",
+    "shortName": "Gaziantep",
+    "countryId": "country:tur",
+    "city": "Gaziantep",
+    "stadium": "Gaziantep Stadium",
+    "capacity": 33502,
+    "founded": 1988,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-gaziantep.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-adana-demirspor",
+    "name": "Adana Demirspor",
+    "shortName": "Adana Demirspor",
+    "countryId": "country:tur",
+    "city": "Adana",
+    "stadium": "New Adana Stadium",
+    "capacity": 33543,
+    "founded": 1940,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/tur-adana-demirspor.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-samsunspor",
+    "name": "Samsunspor",
+    "shortName": "Samsunspor",
+    "countryId": "country:tur",
+    "city": "Samsun",
+    "stadium": "Samsun 19 Mayıs Stadium",
+    "capacity": 33919,
+    "founded": 1965,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-samsunspor.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-kayserispor",
+    "name": "Kayserispor",
+    "shortName": "Kayserispor",
+    "countryId": "country:tur",
+    "city": "Kayseri",
+    "stadium": "RHG Enertürk Enerji Stadium",
+    "capacity": 32864,
+    "founded": 1966,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/tur-kayserispor.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-hatayspor",
+    "name": "Hatayspor",
+    "shortName": "Hatayspor",
+    "countryId": "country:tur",
+    "city": "Antakya",
+    "stadium": "Mersin Stadium",
+    "capacity": 25000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-hatayspor.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-konyaspor",
+    "name": "Konyaspor",
+    "shortName": "Konyaspor",
+    "countryId": "country:tur",
+    "city": "Konya",
+    "stadium": "Medaş Konya Büyükşehir Stadium",
+    "capacity": 42000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-konyaspor.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-eyupspor",
+    "name": "Eyüpspor",
+    "shortName": "Eyüpspor",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Recep Tayyip Erdoğan Stadium",
+    "capacity": 14234,
+    "founded": 1919,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/tur-eyupspor.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-goztepe",
+    "name": "Göztepe SK",
+    "shortName": "Göztepe",
+    "countryId": "country:tur",
+    "city": "İzmir",
+    "stadium": "Gürsel Aksel Stadium",
+    "capacity": 20040,
+    "founded": 1925,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/tur-goztepe.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:tur-super-lig",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

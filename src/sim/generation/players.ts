@@ -176,6 +176,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
     const player: Player = {
       id: nextId(),
       clubId: club.id,
+      squad: 'senior',
       retired: false,
       firstName: name.firstName,
       lastName: name.lastName,
@@ -221,6 +222,120 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
 
   const salaries = allocateSalaries(drafts, club);
   return drafts.map(({ player }, index) => ({ ...player, salary: salaries[index] }));
+}
+
+const U19_SQUAD_SLOTS: readonly Position[] = [
+  'GK', 'GK', 'GK',
+  'LB', 'LB', 'CB', 'CB', 'CB', 'RB', 'RB',
+  'DM', 'DM', 'CM', 'CM', 'CM', 'AM', 'AM',
+  'LW', 'LW', 'ST', 'ST', 'RW', 'RW',
+];
+
+export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
+  const { club, countries, namePools, rng, seasonYear } = input;
+  const clubCountry = requireCountry(countries, club.countryId);
+  const clubPool = requirePool(namePools, club.countryId);
+
+  const usedIds = collectExistingIds(input);
+  const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
+  const nextId = createIdSequence(`player:${clubSlug(club)}-u19`, usedIds);
+
+  const naturalizedCount = 1;
+  const foreignCount = rng.int(2, 5);
+  const shuffledSlots = rng.shuffle(U19_SQUAD_SLOTS.map((_, index) => index));
+  const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
+  const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
+
+  const foreignCountryIds = FOOTBALL_POWERS.filter(
+    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
+  );
+
+  return U19_SQUAD_SLOTS.map((position, index) => {
+    const naturalized = naturalizedSlots.has(index);
+    const foreign = foreignSlots.has(index);
+
+    let nationalityId: CountryId;
+    let birthCountryId: CountryId;
+    let secondNationalityId: CountryId | undefined;
+    let nameCountry: Country;
+    let namePool: NamePool;
+
+    if (naturalized && foreignCountryIds.length > 0) {
+      birthCountryId = rng.pick(foreignCountryIds);
+      secondNationalityId = birthCountryId;
+      nationalityId = club.countryId;
+      nameCountry = requireCountry(countries, birthCountryId);
+      namePool = requirePool(namePools, birthCountryId);
+    } else if (foreign && foreignCountryIds.length > 0) {
+      birthCountryId = rng.pick(foreignCountryIds);
+      nationalityId = birthCountryId;
+      nameCountry = requireCountry(countries, birthCountryId);
+      namePool = requirePool(namePools, birthCountryId);
+    } else {
+      nationalityId = club.countryId;
+      birthCountryId = club.countryId;
+      nameCountry = clubCountry;
+      namePool = clubPool;
+    }
+
+    const name = takeUniqueName(nameCountry, namePool, rng, naturalized, usedNames);
+    const group = POSITION_GROUP[position];
+    const age = rng.int(15, 19);
+    const target = Math.max(35, targetAbility(club, rng) - rng.int(10, 16));
+    const current = buildAttributes(target, group, rng);
+    const overall = calculateOverall(current, group);
+    const attributes: PlayerAttributes = {
+      ...current,
+      potential: clamp(overall + rng.int(10, 24), Math.max(overall, 65), 94),
+    };
+    const physique = PHYSIQUE[position];
+
+    const player: Player = {
+      id: nextId(),
+      clubId: club.id,
+      squad: 'u19',
+      retired: false,
+      firstName: name.firstName,
+      lastName: name.lastName,
+      displayName: name.displayName,
+      fullName: name.fullName,
+      birthDate: birthDateFor(seasonYear, age),
+      nationalityId,
+      ...(secondNationalityId ? { secondNationalityId } : {}),
+      birthCountryId,
+      naturalized,
+      position,
+      secondaryPositions: secondaryPositionsFor(position, group, rng),
+      foot: pickFoot(position, rng),
+      heightCm: rng.int(physique.height[0] - 2, physique.height[1] - 1),
+      weightKg: rng.int(physique.weight[0] - 4, physique.weight[1] - 2),
+      attributes,
+      value: Math.max(25_000, Math.round((calculateValue(overall, age, club) * 0.4) / 1000) * 1000),
+      salary: rng.int(5_000, 25_000),
+      contractUntilSeason: seasonYear + rng.int(2, 4),
+      form: Math.round((5 + rng.next() * 2.5) * 10) / 10,
+      morale: rng.int(65, 90),
+      fitness: rng.int(90, 100),
+      injuryProneness: rng.int(20, 70),
+      discipline: rng.int(50, 85),
+      injury: null,
+      injuryHistory: [],
+      suspensionMatches: 0,
+      seasonStats: {
+        appearances: 0,
+        goals: 0,
+        assists: 0,
+        yellowCards: 0,
+        redCards: 0,
+        minutes: 0,
+        ratingSum: 0,
+      },
+      clubHistory: [],
+      transferHistory: [],
+    };
+
+    return player;
+  });
 }
 
 export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {

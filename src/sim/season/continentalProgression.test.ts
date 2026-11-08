@@ -4,6 +4,7 @@ import { createRng } from '../rng';
 import { advanceContinentalStages, generatePlayoffRound, generateRoundOf16, getLeaguePhaseRanking, getTieWinner } from './continentalProgression';
 
 const UCL = 'competition:uefa-champions-league';
+const UECL = 'competition:uefa-conference-league';
 const clubIds = Array.from({ length: 36 }, (_, i) => `club:ucl-${i}`);
 
 function baseSeason() {
@@ -91,6 +92,71 @@ describe('continental progression', () => {
     const game = makeGameState({ seasons: [season], currentSeasonId: season.id });
     advanceContinentalStages(game);
     expect(season.continentalStages[UCL]).toBe('playoff');
+  });
+
+  it('advances the Conference League at the scheduled week', () => {
+    const season = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 17,
+      continentalStages: { [UECL]: 'league_phase' },
+      standings: {
+        [UECL]: clubIds.map((clubId, index) => makeStanding({
+          competitionId: UECL,
+          clubId,
+          points: 100 - index,
+          goalsFor: 100 - index,
+        })),
+      },
+    });
+    const game = makeGameState({ seasons: [season], currentSeasonId: season.id });
+    advanceContinentalStages(game);
+    expect(season.continentalStages[UECL]).toBe('playoff');
+    expect(season.fixtures.filter((fixture) => (
+      fixture.competitionId === UECL && fixture.stage === 'playoff'
+    ))).toHaveLength(16);
+  });
+
+  it('progresses 24-club, 16-club, and 8-club continental tournaments through knockout rounds', () => {
+    // 16-club tournament: top 4 to quarter_final, 5..12 play 4 playoff ties
+    const clubs16 = Array.from({ length: 16 }, (_, i) => `club:caf-${i}`);
+    const season16 = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 17,
+      continentalStages: { 'competition:caf-champions-league': 'league_phase' },
+      standings: {
+        'competition:caf-champions-league': clubs16.map((clubId, index) => makeStanding({
+          competitionId: 'competition:caf-champions-league',
+          clubId,
+          points: 50 - index,
+        })),
+      },
+    });
+    const game16 = makeGameState({ seasons: [season16], currentSeasonId: season16.id });
+    advanceContinentalStages(game16);
+    expect(season16.continentalStages['competition:caf-champions-league']).toBe('playoff');
+    expect(season16.fixtures.filter((f) => f.competitionId === 'competition:caf-champions-league' && f.stage === 'playoff')).toHaveLength(8);
+
+    // 8-club tournament (OFC): top 4 advance to semi_final (weeks 29/30)
+    const clubs8 = Array.from({ length: 8 }, (_, i) => `club:ofc-${i}`);
+    const season8 = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 17,
+      continentalStages: { 'competition:ofc-champions-league': 'league_phase' },
+      standings: {
+        'competition:ofc-champions-league': clubs8.map((clubId, index) => makeStanding({
+          competitionId: 'competition:ofc-champions-league',
+          clubId,
+          points: 30 - index,
+        })),
+      },
+    });
+    const game8 = makeGameState({ seasons: [season8], currentSeasonId: season8.id });
+    advanceContinentalStages(game8);
+    expect(season8.continentalStages['competition:ofc-champions-league']).toBe('semi_final');
+    expect(season8.fixtures.filter((f) => f.competitionId === 'competition:ofc-champions-league' && f.stage === 'semi_final')).toHaveLength(4);
   });
 });
 

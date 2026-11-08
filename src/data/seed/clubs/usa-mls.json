@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:usa-inter-miami",
+    "name": "Inter Miami CF",
+    "shortName": "Inter Miami",
+    "countryId": "country:usa",
+    "city": "Fort Lauderdale",
+    "stadium": "Chase Stadium",
+    "capacity": 21550,
+    "founded": 2018,
+    "colors": {
+      "primary": "#F7B5CD",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-inter-miami.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-la-galaxy",
+    "name": "LA Galaxy",
+    "shortName": "LA Galaxy",
+    "countryId": "country:usa",
+    "city": "Carson",
+    "stadium": "Dignity Health Sports Park",
+    "capacity": 27000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#00245D",
+      "secondary": "#FFD200"
+    },
+    "logo": "/assets/clubs/usa-la-galaxy.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-lafc",
+    "name": "Los Angeles FC",
+    "shortName": "LAFC",
+    "countryId": "country:usa",
+    "city": "Los Angeles",
+    "stadium": "BMO Stadium",
+    "capacity": 22000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#C39E6D"
+    },
+    "logo": "/assets/clubs/usa-lafc.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-columbus-crew",
+    "name": "Columbus Crew",
+    "shortName": "Columbus Crew",
+    "countryId": "country:usa",
+    "city": "Columbus",
+    "stadium": "Lower.com Field",
+    "capacity": 20371,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FEDD00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-columbus-crew.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-fc-cincinnati",
+    "name": "FC Cincinnati",
+    "shortName": "FC Cincinnati",
+    "countryId": "country:usa",
+    "city": "Cincinnati",
+    "stadium": "TQL Stadium",
+    "capacity": 26000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#263B80",
+      "secondary": "#F05323"
+    },
+    "logo": "/assets/clubs/usa-fc-cincinnati.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-seattle-sounders",
+    "name": "Seattle Sounders FC",
+    "shortName": "Sounders",
+    "countryId": "country:usa",
+    "city": "Seattle",
+    "stadium": "Lumen Field",
+    "capacity": 37722,
+    "founded": 2007,
+    "colors": {
+      "primary": "#5D9741",
+      "secondary": "#005595"
+    },
+    "logo": "/assets/clubs/usa-seattle-sounders.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-real-salt-lake",
+    "name": "Real Salt Lake",
+    "shortName": "Real Salt Lake",
+    "countryId": "country:usa",
+    "city": "Sandy",
+    "stadium": "America First Field",
+    "capacity": 20213,
+    "founded": 2004,
+    "colors": {
+      "primary": "#B30838",
+      "secondary": "#013A81"
+    },
+    "logo": "/assets/clubs/usa-real-salt-lake.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-houston-dynamo",
+    "name": "Houston Dynamo FC",
+    "shortName": "Houston Dynamo",
+    "countryId": "country:usa",
+    "city": "Houston",
+    "stadium": "Shell Energy Stadium",
+    "capacity": 22039,
+    "founded": 2005,
+    "colors": {
+      "primary": "#FF6B00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-houston-dynamo.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-new-york-red-bulls",
+    "name": "New York Red Bulls",
+    "shortName": "NY Red Bulls",
+    "countryId": "country:usa",
+    "city": "Harrison",
+    "stadium": "Sports Illustrated Stadium",
+    "capacity": 25000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#ED1E36",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/usa-new-york-red-bulls.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-nycfc",
+    "name": "New York City FC",
+    "shortName": "NYCFC",
+    "countryId": "country:usa",
+    "city": "New York",
+    "stadium": "Yankee Stadium",
+    "capacity": 30321,
+    "founded": 2013,
+    "colors": {
+      "primary": "#6CACE4",
+      "secondary": "#041E42"
+    },
+    "logo": "/assets/clubs/usa-nycfc.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-atlanta-united",
+    "name": "Atlanta United FC",
+    "shortName": "Atlanta United",
+    "countryId": "country:usa",
+    "city": "Atlanta",
+    "stadium": "Mercedes-Benz Stadium",
+    "capacity": 42500,
+    "founded": 2014,
+    "colors": {
+      "primary": "#80000A",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-atlanta-united.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-orlando-city",
+    "name": "Orlando City SC",
+    "shortName": "Orlando City",
+    "countryId": "country:usa",
+    "city": "Orlando",
+    "stadium": "Inter&Co Stadium",
+    "capacity": 25500,
+    "founded": 2013,
+    "colors": {
+      "primary": "#633492",
+      "secondary": "#FDE192"
+    },
+    "logo": "/assets/clubs/usa-orlando-city.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-charlotte-fc",
+    "name": "Charlotte FC",
+    "shortName": "Charlotte FC",
+    "countryId": "country:usa",
+    "city": "Charlotte",
+    "stadium": "Bank of America Stadium",
+    "capacity": 38000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#0085CA",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-charlotte-fc.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-minnesota-united",
+    "name": "Minnesota United FC",
+    "shortName": "Minnesota Utd",
+    "countryId": "country:usa",
+    "city": "Saint Paul",
+    "stadium": "Allianz Field",
+    "capacity": 19400,
+    "founded": 2015,
+    "colors": {
+      "primary": "#8CD2F4",
+      "secondary": "#231F20"
+    },
+    "logo": "/assets/clubs/usa-minnesota-united.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-colorado-rapids",
+    "name": "Colorado Rapids",
+    "shortName": "Colorado Rapids",
+    "countryId": "country:usa",
+    "city": "Commerce City",
+    "stadium": "Dick's Sporting Goods Park",
+    "capacity": 18061,
+    "founded": 1995,
+    "colors": {
+      "primary": "#862633",
+      "secondary": "#8BB8E8"
+    },
+    "logo": "/assets/clubs/usa-colorado-rapids.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-portland-timbers",
+    "name": "Portland Timbers",
+    "shortName": "Timbers",
+    "countryId": "country:usa",
+    "city": "Portland",
+    "stadium": "Providence Park",
+    "capacity": 25218,
+    "founded": 2009,
+    "colors": {
+      "primary": "#004812",
+      "secondary": "#EBE72B"
+    },
+    "logo": "/assets/clubs/usa-portland-timbers.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-philadelphia-union",
+    "name": "Philadelphia Union",
+    "shortName": "Phila Union",
+    "countryId": "country:usa",
+    "city": "Chester",
+    "stadium": "Subaru Park",
+    "capacity": 18500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#071B2C",
+      "secondary": "#B1975B"
+    },
+    "logo": "/assets/clubs/usa-philadelphia-union.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-fc-dallas",
+    "name": "FC Dallas",
+    "shortName": "FC Dallas",
+    "countryId": "country:usa",
+    "city": "Frisco",
+    "stadium": "Toyota Stadium",
+    "capacity": 20500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E81F3E",
+      "secondary": "#2A4076"
+    },
+    "logo": "/assets/clubs/usa-fc-dallas.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:usa-mls",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

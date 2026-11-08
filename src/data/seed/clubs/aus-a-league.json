@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:aus-central-coast-mariners",
+    "name": "Central Coast Mariners",
+    "shortName": "CC Mariners",
+    "countryId": "country:aus",
+    "city": "Gosford",
+    "stadium": "Industree Group Stadium",
+    "capacity": 20059,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/aus-central-coast-mariners.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-melbourne-victory",
+    "name": "Melbourne Victory",
+    "shortName": "Melb Victory",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "AAMI Park",
+    "capacity": 30050,
+    "founded": 2004,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-melbourne-victory.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-sydney-fc",
+    "name": "Sydney FC",
+    "shortName": "Sydney FC",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Allianz Stadium",
+    "capacity": 42500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/aus-sydney-fc.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-melbourne-city",
+    "name": "Melbourne City FC",
+    "shortName": "Melbourne City",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "AAMI Park",
+    "capacity": 30050,
+    "founded": 2009,
+    "colors": {
+      "primary": "#6CABDD",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-melbourne-city.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-wellington-phoenix",
+    "name": "Wellington Phoenix",
+    "shortName": "Wellington",
+    "countryId": "country:aus",
+    "city": "Wellington",
+    "stadium": "Sky Stadium",
+    "capacity": 34500,
+    "founded": 2007,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aus-wellington-phoenix.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-macarthur-fc",
+    "name": "Macarthur FC",
+    "shortName": "Macarthur",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Campbelltown Sports Stadium",
+    "capacity": 17500,
+    "founded": 2017,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-macarthur-fc.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-western-sydney-wanderers",
+    "name": "Western Sydney Wanderers",
+    "shortName": "WS Wanderers",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "CommBank Stadium",
+    "capacity": 30000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aus-western-sydney-wanderers.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-adelaide-united",
+    "name": "Adelaide United",
+    "shortName": "Adelaide Utd",
+    "countryId": "country:aus",
+    "city": "Adelaide",
+    "stadium": "Coopers Stadium",
+    "capacity": 16500,
+    "founded": 2003,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/aus-adelaide-united.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-brisbane-roar",
+    "name": "Brisbane Roar",
+    "shortName": "Brisbane Roar",
+    "countryId": "country:aus",
+    "city": "Brisbane",
+    "stadium": "Suncorp Stadium",
+    "capacity": 52500,
+    "founded": 1957,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aus-brisbane-roar.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-newcastle-jets",
+    "name": "Newcastle Jets",
+    "shortName": "Newcastle Jets",
+    "countryId": "country:aus",
+    "city": "Newcastle",
+    "stadium": "McDonald Jones Stadium",
+    "capacity": 33000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/aus-newcastle-jets.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-western-united",
+    "name": "Western United FC",
+    "shortName": "Western Utd",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "Ironbark Fields",
+    "capacity": 5000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aus-western-united.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-perth-glory",
+    "name": "Perth Glory",
+    "shortName": "Perth Glory",
+    "countryId": "country:aus",
+    "city": "Perth",
+    "stadium": "HBF Park",
+    "capacity": 20500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#F37021"
+    },
+    "logo": "/assets/clubs/aus-perth-glory.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:aus-a-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

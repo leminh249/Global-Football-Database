@@ -56,14 +56,18 @@ export function RefereesPage() {
     {
       key: 'name',
       header: 'Referee',
-      render: (referee) => (
-        <Link
-          to={`/referees/${referee.id}`}
-          className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-        >
-          {referee.displayName}
-        </Link>
-      ),
+      render: (referee) => {
+        const country = getCountryDisplay(game, referee.nationalityId);
+        return (
+          <Link
+            to={`/referees/${referee.id}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Flag country={country} width={20} />
+            <span className="whitespace-nowrap">{referee.displayName}</span>
+          </Link>
+        );
+      },
     },
     {
       key: 'nationality',

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:uru-penarol",
+    "name": "CA Peñarol",
+    "shortName": "Peñarol",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Campeón del Siglo",
+    "capacity": 40700,
+    "founded": 1891,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uru-penarol.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-nacional-uru",
+    "name": "Club Nacional de Football",
+    "shortName": "Nacional",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Gran Parque Central",
+    "capacity": 34000,
+    "founded": 1899,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/uru-nacional-uru.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-defensor-sporting",
+    "name": "Defensor Sporting",
+    "shortName": "Defensor",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Luis Franzini",
+    "capacity": 16000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-defensor-sporting.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-danubio",
+    "name": "Danubio FC",
+    "shortName": "Danubio",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Jardines del Hipódromo",
+    "capacity": 18000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uru-danubio.png",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-liverpool-uru",
+    "name": "Liverpool FC Montevideo",
+    "shortName": "Liverpool (URU)",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Belvedere",
+    "capacity": 8500,
+    "founded": 1915,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/uru-liverpool-uru.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-boston-river",
+    "name": "CA Boston River",
+    "shortName": "Boston River",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Campeones Olímpicos",
+    "capacity": 7000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/uru-boston-river.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-wanderers",
+    "name": "Montevideo Wanderers",
+    "shortName": "Wanderers",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Parque Alfredo Víctor Viera",
+    "capacity": 10000,
+    "founded": 1902,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uru-wanderers.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-cerro-largo",
+    "name": "Cerro Largo FC",
+    "shortName": "Cerro Largo",
+    "countryId": "country:uru",
+    "city": "Melo",
+    "stadium": "Estadio Arquitecto Antonio Eleuterio Ubilla",
+    "capacity": 9000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-cerro-largo.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-racing-montevideo",
+    "name": "Racing Club de Montevideo",
+    "shortName": "Racing (URU)",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Parque Osvaldo Roberto",
+    "capacity": 8500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-racing-montevideo.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-river-plate-uru",
+    "name": "CA River Plate Montevideo",
+    "shortName": "River Plate (URU)",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Parque Federico Omar Saroldi",
+    "capacity": 6000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-river-plate-uru.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-progreso",
+    "name": "CA Progreso",
+    "shortName": "Progreso",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Abraham Paladino",
+    "capacity": 5400,
+    "founded": 1917,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/uru-progreso.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-fenix",
+    "name": "CA Fénix",
+    "shortName": "Fénix",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Parque Capurro",
+    "capacity": 5500,
+    "founded": 1916,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-fenix.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:uru-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

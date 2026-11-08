@@ -11,10 +11,9 @@ import type {
 import { getMatchWinner } from '../match/knockout';
 import { createRng, type Rng } from '../rng';
 import { getEuropeanDate } from '../schedule/calendar';
-import { UEFA_COMPETITIONS } from '../schedule/continental';
+import { THIRD_TIER_CONTINENTAL_COMPETITIONS } from '../schedule/continental';
 import { sortStandings } from './standings';
 
-const PLAYOFF_CLUBS = 36;
 const TWO_LEGGED_WEEKS = {
   playoff: [19, 20],
   round_of_16: [22, 23],
@@ -23,6 +22,11 @@ const TWO_LEGGED_WEEKS = {
 } as const;
 
 type TwoLeggedStage = keyof typeof TWO_LEGGED_WEEKS;
+type EuropeanDay = 'mon' | 'tue' | 'wed';
+
+function europeanDay(competitionId: CompetitionId, fallback: 'tue' | 'wed'): EuropeanDay {
+  return THIRD_TIER_CONTINENTAL_COMPETITIONS.has(competitionId) ? 'mon' : fallback;
+}
 
 export function getLeaguePhaseRanking(
   season: Season,
@@ -38,7 +42,7 @@ function makeTieFixture(
   round: number,
   leg: 1 | 2 | null,
   week: number,
-  day: 'tue' | 'wed',
+  day: EuropeanDay,
   homeClubId: ClubId,
   awayClubId: ClubId,
 ): Fixture {
@@ -69,7 +73,7 @@ function generateTwoLeggedTie(
   worseClubId: ClubId,
 ): Fixture[] {
   const [firstWeek, secondWeek] = TWO_LEGGED_WEEKS[stage];
-  const day = round % 2 === 1 ? 'tue' : 'wed';
+  const day = europeanDay(competitionId, round % 2 === 1 ? 'tue' : 'wed');
   return [
     makeTieFixture(season, competitionId, stage, round, 1, firstWeek, day, worseClubId, betterClubId),
     makeTieFixture(season, competitionId, stage, round, 2, secondWeek, day, betterClubId, worseClubId),
@@ -160,8 +164,16 @@ export function generatePlayoffRound(
 ): Fixture[] {
   const season = currentSeason(state);
   const ranking = getLeaguePhaseRanking(season, competitionId);
-  if (ranking.length !== PLAYOFF_CLUBS) {
-    throw new Error(`UEFA league phase requires ${PLAYOFF_CLUBS} ranked clubs, got ${ranking.length}`);
+  if (ranking.length === 16) {
+    // 16-club league phase (CONCACAF / CAF): ranks 5..12 enter 4 playoff ties (5v12, 6v11, 7v10, 8v9)
+    const pairings = Array.from({ length: 4 }, (_, index) => ({
+      betterClubId: ranking[4 + index].clubId,
+      worseClubId: ranking[11 - index].clubId,
+    }));
+    return addTwoLeggedRound(season, competitionId, 'playoff', pairings);
+  }
+  if (ranking.length !== 36 && ranking.length !== 24) {
+    throw new Error(`Continental playoff round requires 36, 24, or 16 ranked clubs, got ${ranking.length}`);
   }
 
   const pairings = Array.from({ length: 8 }, (_, index) => ({
@@ -178,8 +190,8 @@ export function generateRoundOf16(
 ): Fixture[] {
   const season = currentSeason(state);
   const ranking = getLeaguePhaseRanking(season, competitionId);
-  if (ranking.length !== PLAYOFF_CLUBS) {
-    throw new Error(`UEFA league phase requires ${PLAYOFF_CLUBS} ranked clubs, got ${ranking.length}`);
+  if (ranking.length !== 36 && ranking.length !== 24) {
+    throw new Error(`Continental round of 16 requires 36 or 24 ranked clubs, got ${ranking.length}`);
   }
   const ranks = rankMap(season, competitionId);
   const topEight = ranking.slice(0, 8).map((row) => row.clubId);
@@ -199,7 +211,21 @@ export function generateQuarterFinals(
   _rng: Rng,
 ): Fixture[] {
   const season = currentSeason(state);
+  const ranking = getLeaguePhaseRanking(season, competitionId);
   const ranks = rankMap(season, competitionId);
+
+  if (ranking.length === 16) {
+    // 16-club tournament: top 4 from league phase vs 4 playoff winners
+    const topFour = ranking.slice(0, 4).map((row) => row.clubId);
+    const winners = roundWinners(season, competitionId, 'playoff', 4)
+      .sort((a, b) => rankOf(ranks, b) - rankOf(ranks, a) || a.localeCompare(b));
+    const pairings = topFour.map((betterClubId, index) => ({
+      betterClubId,
+      worseClubId: winners[index],
+    }));
+    return addTwoLeggedRound(season, competitionId, 'quarter_final', pairings);
+  }
+
   const winners = roundWinners(season, competitionId, 'round_of_16', 8)
     .sort((a, b) => rankOf(ranks, a) - rankOf(ranks, b) || a.localeCompare(b));
 
@@ -216,7 +242,19 @@ export function generateSemiFinals(
   _rng: Rng,
 ): Fixture[] {
   const season = currentSeason(state);
+  const ranking = getLeaguePhaseRanking(season, competitionId);
   const ranks = rankMap(season, competitionId);
+
+  if (ranking.length === 8) {
+    // 8-club tournament (OFC): top 4 from league phase advance directly to semi-finals (1v4, 2v3)
+    const topFour = ranking.slice(0, 4).map((row) => row.clubId);
+    const pairings = Array.from({ length: 2 }, (_, index) => ({
+      betterClubId: topFour[index],
+      worseClubId: topFour[topFour.length - 1 - index],
+    }));
+    return addTwoLeggedRound(season, competitionId, 'semi_final', pairings);
+  }
+
   const winners = roundWinners(season, competitionId, 'quarter_final', 4)
     .sort((a, b) => rankOf(ranks, a) - rankOf(ranks, b) || a.localeCompare(b));
 
@@ -244,7 +282,7 @@ export function generateFinal(
     1,
     null,
     33,
-    'wed',
+    europeanDay(competitionId, 'wed'),
     winners[0],
     winners[1],
   );
@@ -258,13 +296,24 @@ export function advanceContinentalStages(
   rng: Rng = createRng(`${state.seed}:continental`),
 ): void {
   const season = currentSeason(state);
-  for (const competitionId of [UEFA_COMPETITIONS.ucl, UEFA_COMPETITIONS.uel] as const) {
-    const stage = season.continentalStages[competitionId];
-    if (!stage) continue;
+  for (const [competitionId, stage] of Object.entries(season.continentalStages)) {
+    if (!stage || stage === 'complete') continue;
+    const ranking = season.standings[competitionId];
+    if (!ranking || ranking.length === 0) continue;
+
+    const clubCount = ranking.length;
     if (season.currentWeek === 17 && stage === 'league_phase') {
-      generatePlayoffRound(state, competitionId, rng);
+      if (clubCount === 8) {
+        generateSemiFinals(state, competitionId, rng);
+      } else {
+        generatePlayoffRound(state, competitionId, rng);
+      }
     } else if (season.currentWeek === 20 && stage === 'playoff') {
-      generateRoundOf16(state, competitionId, rng);
+      if (clubCount === 16) {
+        generateQuarterFinals(state, competitionId, rng);
+      } else {
+        generateRoundOf16(state, competitionId, rng);
+      }
     } else if (season.currentWeek === 23 && stage === 'round_of_16') {
       generateQuarterFinals(state, competitionId, rng);
     } else if (season.currentWeek === 26 && stage === 'quarter_final') {

@@ -1,9 +1,35 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg
-   width="223.845939"
-   height="300"
+   width="522.30719"
+   height="700"
    viewBox="0 0 522.30719 700"
-   xmlns="http://www.w3.org/2000/svg">
+   fill="none"
+   version="1.1"
+   id="svg843"
+   sodipodi:docname="Logo Genoa CFC - 2022.svg"
+   inkscape:version="1.1.1 (c3084ef, 2021-09-22)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview845"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     showgrid="false"
+     inkscape:zoom="0.87369792"
+     inkscape:cx="35.481371"
+     inkscape:cy="329.63338"
+     inkscape:window-width="1920"
+     inkscape:window-height="1080"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg843" />
   <path
      d="m 0,0 v 520.98521 c 0,29.23375 4.9112073e-6,65.61698 18.110021,94.73042 21.28576,34.22854 61.797167,50.86229 123.774879,50.86229 36.36573,0 61.48843,4.15406 78.32781,8.90896 16.35083,4.61781 30.27208,10.7975 40.0225,24.53864 h 1.83677 c 9.75844,-13.73239 23.67167,-19.92083 40.0225,-24.53864 16.84813,-4.7549 41.9701,-8.90896 78.33656,-8.90896 61.99448,0 102.48875,-16.63375 123.77459,-50.86229 18.11031,-29.11344 18.11031,-65.49667 18.10156,-94.73042 V 0 Z"
      fill="#ffd508"
@@ -13,12 +39,14 @@
      d="m 261.06719,679.22094 c 0,0 21.20854,-27.27667 116.1526,-27.27667 129.28563,0 130.28969,-74.74031 130.28969,-132.30656 V 124.61229 H 261.17875 Z"
      fill="#00263e"
      id="path826"
-     style="stroke-width:7.29167" />
+     style="stroke-width:7.29167"
+     sodipodi:nodetypes="cssccc" />
   <path
      d="M 261.15396,124.61229 H 14.617385 v 395.02542 c 0,57.56625 -1.012812,132.30656 127.268245,132.30656 94.93604,0 119.18302,27.27667 119.18302,27.27667 z"
      fill="#ae1919"
      id="path828"
-     style="stroke-width:7.29167" />
+     style="stroke-width:7.29167"
+     sodipodi:nodetypes="ccsscc" />
   <path
      d="M 507.51021,14.616729 H 14.617167 V 164.56927 H 507.51021 Z"
      fill="#ffffff"
@@ -34,4 +62,6 @@
      fill="#ffd508"
      id="path834"
      style="stroke-width:7.29167" />
+  <defs
+     id="defs841" />
 </svg>

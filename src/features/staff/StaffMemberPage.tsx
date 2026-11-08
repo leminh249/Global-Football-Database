@@ -11,7 +11,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { Flag } from '../../components/domain';
+import { ClubLogo, Flag } from '../../components/domain';
 import { formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, StaffAttributes, StaffClubHistory } from '../../domain/types';
@@ -66,14 +66,18 @@ export function StaffMemberPage() {
     {
       key: 'club',
       header: 'Club',
-      render: (row) => (
-        <Link
-          to={`/clubs/${row.clubId}`}
-          className="text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-        >
-          {getClubDisplay(game, row.clubId).name}
-        </Link>
-      ),
+      render: (row) => {
+        const rowClub = getClubDisplay(game, row.clubId);
+        return (
+          <Link
+            to={`/clubs/${row.clubId}`}
+            className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={rowClub} size={20} />
+            <span className="whitespace-nowrap">{rowClub.name}</span>
+          </Link>
+        );
+      },
     },
     { key: 'role', header: 'Role', render: (row) => roleLabel(row.role) },
   ];
@@ -98,7 +102,10 @@ export function StaffMemberPage() {
               ) : null}
               <span>age {getAgeInSeason(member.birthDate, season)}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span>{country.name}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Flag country={country} width={20} />
+                {country.name}
+              </span>
               {member.retired ? <Badge tone="neutral">Retired</Badge> : null}
               {!member.retired && !member.clubId ? <Badge tone="warning">Free agent</Badge> : null}
               {club && member.clubId ? (
@@ -106,8 +113,9 @@ export function StaffMemberPage() {
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
                   <Link
                     to={`/clubs/${member.clubId}`}
-                    className="font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
                   >
+                    <ClubLogo club={club} size={18} />
                     {club.name}
                   </Link>
                 </>

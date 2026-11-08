@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:ksa-al-hilal",
+    "name": "Al-Hilal SFC",
+    "shortName": "Al-Hilal",
+    "countryId": "country:ksa",
+    "city": "Riyadh",
+    "stadium": "Kingdom Arena",
+    "capacity": 30000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-hilal.svg",
+    "reputation": 84,
+    "transferBudget": 127776000,
+    "wageBudget": 306662400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-nassr",
+    "name": "Al-Nassr FC",
+    "shortName": "Al-Nassr",
+    "countryId": "country:ksa",
+    "city": "Riyadh",
+    "stadium": "Al-Awwal Park",
+    "capacity": 25000,
+    "founded": 1955,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/ksa-al-nassr.svg",
+    "reputation": 83,
+    "transferBudget": 122034000,
+    "wageBudget": 292881600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-ahli",
+    "name": "Al-Ahli Saudi FC",
+    "shortName": "Al-Ahli",
+    "countryId": "country:ksa",
+    "city": "Jeddah",
+    "stadium": "King Abdullah Sports City",
+    "capacity": 62345,
+    "founded": 1937,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-ahli.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-ittihad",
+    "name": "Al-Ittihad Club",
+    "shortName": "Al-Ittihad",
+    "countryId": "country:ksa",
+    "city": "Jeddah",
+    "stadium": "King Abdullah Sports City",
+    "capacity": 62345,
+    "founded": 1927,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ksa-al-ittihad.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-taawoun",
+    "name": "Al-Taawoun FC",
+    "shortName": "Al-Taawoun",
+    "countryId": "country:ksa",
+    "city": "Buraidah",
+    "stadium": "Al-Taawoun Club Stadium",
+    "capacity": 5961,
+    "founded": 1956,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/ksa-al-taawoun.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-ittifaq",
+    "name": "Al-Ettifaq FC",
+    "shortName": "Al-Ettifaq",
+    "countryId": "country:ksa",
+    "city": "Dammam",
+    "stadium": "Al-Ettifaq Club Stadium",
+    "capacity": 15000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/ksa-al-ittifaq.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-fateh",
+    "name": "Al-Fateh SC",
+    "shortName": "Al-Fateh",
+    "countryId": "country:ksa",
+    "city": "Al-Mubarraz",
+    "stadium": "Al-Fateh Club Stadium",
+    "capacity": 11000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/ksa-al-fateh.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-shabab",
+    "name": "Al-Shabab FC",
+    "shortName": "Al-Shabab",
+    "countryId": "country:ksa",
+    "city": "Riyadh",
+    "stadium": "Al-Shabab Club Stadium",
+    "capacity": 15000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-shabab.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-fayha",
+    "name": "Al-Fayha FC",
+    "shortName": "Al-Fayha",
+    "countryId": "country:ksa",
+    "city": "Al Majma'ah",
+    "stadium": "Al Majma'ah Sports City",
+    "capacity": 7000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/ksa-al-fayha.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-damac",
+    "name": "Damac FC",
+    "shortName": "Damac",
+    "countryId": "country:ksa",
+    "city": "Khamis Mushait",
+    "stadium": "Damac Club Stadium",
+    "capacity": 5000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/ksa-damac.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-khaleej",
+    "name": "Al-Khaleej FC",
+    "shortName": "Al-Khaleej",
+    "countryId": "country:ksa",
+    "city": "Saihat",
+    "stadium": "Prince Mohamed bin Fahd Stadium",
+    "capacity": 26000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/ksa-al-khaleej.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-raed",
+    "name": "Al-Raed FC",
+    "shortName": "Al-Raed",
+    "countryId": "country:ksa",
+    "city": "Buraidah",
+    "stadium": "King Abdullah Sport City Stadium",
+    "capacity": 25000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ksa-al-raed.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-wahda",
+    "name": "Al-Wehda FC",
+    "shortName": "Al-Wehda",
+    "countryId": "country:ksa",
+    "city": "Mecca",
+    "stadium": "King Abdul Aziz Stadium",
+    "capacity": 38000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-wahda.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-riyadh",
+    "name": "Al-Riyadh SC",
+    "shortName": "Al-Riyadh",
+    "countryId": "country:ksa",
+    "city": "Riyadh",
+    "stadium": "Prince Turki bin Abdul Aziz Stadium",
+    "capacity": 15000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ksa-al-riyadh.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-okhdood",
+    "name": "Al-Okhdood Club",
+    "shortName": "Al-Okhdood",
+    "countryId": "country:ksa",
+    "city": "Najran",
+    "stadium": "Prince Hathloul bin Abdul Aziz Sport City",
+    "capacity": 12000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-okhdood.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-qadsiah",
+    "name": "Al-Qadsiah FC",
+    "shortName": "Al-Qadsiah",
+    "countryId": "country:ksa",
+    "city": "Khobar",
+    "stadium": "Prince Saud bin Jalawi Stadium",
+    "capacity": 15000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/ksa-al-qadsiah.png",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-kholood",
+    "name": "Al-Kholood Club",
+    "shortName": "Al-Kholood",
+    "countryId": "country:ksa",
+    "city": "Ar Rass",
+    "stadium": "Al-Hazem Club Stadium",
+    "capacity": 8000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/ksa-al-kholood.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-orobah",
+    "name": "Al-Orobah FC",
+    "shortName": "Al-Orobah",
+    "countryId": "country:ksa",
+    "city": "Sakakah",
+    "stadium": "Al-Orobah Club Stadium",
+    "capacity": 6000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/ksa-al-orobah.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:ksa-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

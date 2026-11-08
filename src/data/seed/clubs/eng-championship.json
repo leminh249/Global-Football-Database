@@ -12,7 +12,7 @@
       "primary": "#0000FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-birmingham-city.png",
+    "logo": "/assets/clubs/eng-birmingham-city.svg",
     "reputation": 63,
     "transferBudget": 12000000,
     "wageBudget": 10500000,
@@ -33,7 +33,7 @@
       "primary": "#0067B1",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-blackburn-rovers.png",
+    "logo": "/assets/clubs/eng-blackburn-rovers.svg",
     "reputation": 58,
     "transferBudget": 5000000,
     "wageBudget": 8000000,
@@ -54,7 +54,7 @@
       "primary": "#DA291C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-bristol-city.png",
+    "logo": "/assets/clubs/eng-bristol-city.svg",
     "reputation": 61,
     "transferBudget": 8000000,
     "wageBudget": 9000000,
@@ -75,7 +75,7 @@
       "primary": "#E21C21",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-charlton-athletic.png",
+    "logo": "/assets/clubs/eng-charlton-athletic.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 7000000,
@@ -96,7 +96,7 @@
       "primary": "#6EC1E4",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-coventry-city.png",
+    "logo": "/assets/clubs/eng-coventry-city.svg",
     "reputation": 66,
     "transferBudget": 14000000,
     "wageBudget": 11000000,
@@ -117,7 +117,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/eng-derby-county.png",
+    "logo": "/assets/clubs/eng-derby-county.svg",
     "reputation": 59,
     "transferBudget": 6000000,
     "wageBudget": 8500000,
@@ -138,7 +138,7 @@
       "primary": "#F58220",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/eng-hull-city.png",
+    "logo": "/assets/clubs/eng-hull-city.svg",
     "reputation": 59,
     "transferBudget": 7000000,
     "wageBudget": 8500000,
@@ -159,7 +159,7 @@
       "primary": "#003B7C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-ipswich-town.png",
+    "logo": "/assets/clubs/eng-ipswich-town.svg",
     "reputation": 68,
     "transferBudget": 15000000,
     "wageBudget": 13000000,
@@ -180,7 +180,7 @@
       "primary": "#003090",
       "secondary": "#FDC614"
     },
-    "logo": "/assets/clubs/eng-leicester-city.png",
+    "logo": "/assets/clubs/eng-leicester-city.svg",
     "reputation": 68,
     "transferBudget": 25000000,
     "wageBudget": 15000000,
@@ -201,7 +201,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-middlesbrough.png",
+    "logo": "/assets/clubs/eng-middlesbrough.svg",
     "reputation": 64,
     "transferBudget": 10000000,
     "wageBudget": 10000000,
@@ -222,7 +222,7 @@
       "primary": "#00256C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-millwall.png",
+    "logo": "/assets/clubs/eng-millwall.svg",
     "reputation": 61,
     "transferBudget": 8000000,
     "wageBudget": 9000000,
@@ -243,7 +243,7 @@
       "primary": "#FFF200",
       "secondary": "#00A650"
     },
-    "logo": "/assets/clubs/eng-norwich-city.png",
+    "logo": "/assets/clubs/eng-norwich-city.svg",
     "reputation": 62,
     "transferBudget": 9000000,
     "wageBudget": 9500000,
@@ -264,7 +264,7 @@
       "primary": "#FFDE00",
       "secondary": "#123C7C"
     },
-    "logo": "/assets/clubs/eng-oxford-united.png",
+    "logo": "/assets/clubs/eng-oxford-united.svg",
     "reputation": 52,
     "transferBudget": 3000000,
     "wageBudget": 6000000,
@@ -285,7 +285,7 @@
       "primary": "#001489",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-portsmouth.png",
+    "logo": "/assets/clubs/eng-portsmouth.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 7500000,
@@ -306,7 +306,7 @@
       "primary": "#FFFFFF",
       "secondary": "#142A5E"
     },
-    "logo": "/assets/clubs/eng-preston-north-end.png",
+    "logo": "/assets/clubs/eng-preston-north-end.svg",
     "reputation": 57,
     "transferBudget": 4000000,
     "wageBudget": 7500000,
@@ -327,7 +327,7 @@
       "primary": "#1B2A6B",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-queens-park-rangers.png",
+    "logo": "/assets/clubs/eng-queens-park-rangers.svg",
     "reputation": 58,
     "transferBudget": 5000000,
     "wageBudget": 8000000,
@@ -348,7 +348,7 @@
       "primary": "#DA0007",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-sheffield-united.png",
+    "logo": "/assets/clubs/eng-sheffield-united.svg",
     "reputation": 64,
     "transferBudget": 10000000,
     "wageBudget": 10000000,
@@ -369,7 +369,7 @@
       "primary": "#175196",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-sheffield-wednesday.png",
+    "logo": "/assets/clubs/eng-sheffield-wednesday.svg",
     "reputation": 55,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
@@ -390,7 +390,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-southampton.png",
+    "logo": "/assets/clubs/eng-southampton.svg",
     "reputation": 68,
     "transferBudget": 20000000,
     "wageBudget": 14000000,
@@ -411,7 +411,7 @@
       "primary": "#E03A3E",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-stoke-city.png",
+    "logo": "/assets/clubs/eng-stoke-city.svg",
     "reputation": 62,
     "transferBudget": 9000000,
     "wageBudget": 9500000,
@@ -432,7 +432,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/eng-swansea-city.png",
+    "logo": "/assets/clubs/eng-swansea-city.svg",
     "reputation": 60,
     "transferBudget": 6000000,
     "wageBudget": 8500000,
@@ -453,7 +453,7 @@
       "primary": "#FCEE22",
       "secondary": "#231F20"
     },
-    "logo": "/assets/clubs/eng-watford.png",
+    "logo": "/assets/clubs/eng-watford.svg",
     "reputation": 59,
     "transferBudget": 7000000,
     "wageBudget": 8500000,
@@ -474,7 +474,7 @@
       "primary": "#122F67",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-west-bromwich-albion.png",
+    "logo": "/assets/clubs/eng-west-bromwich-albion.svg",
     "reputation": 62,
     "transferBudget": 10000000,
     "wageBudget": 10000000,
@@ -495,7 +495,7 @@
       "primary": "#C8102E",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/eng-wrexham.png",
+    "logo": "/assets/clubs/eng-wrexham.svg",
     "reputation": 60,
     "transferBudget": 12000000,
     "wageBudget": 9000000,

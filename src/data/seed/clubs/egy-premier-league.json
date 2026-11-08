@@ -1,0 +1,338 @@
+[
+  {
+    "id": "club:egy-al-ahly",
+    "name": "Al Ahly SC",
+    "shortName": "Al Ahly",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Cairo International Stadium",
+    "capacity": 75000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-al-ahly.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-zamalek",
+    "name": "Zamalek SC",
+    "shortName": "Zamalek",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Cairo International Stadium",
+    "capacity": 75000,
+    "founded": 1911,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/egy-zamalek.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-pyramids",
+    "name": "Pyramids FC",
+    "shortName": "Pyramids",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "30 June Stadium",
+    "capacity": 30000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#75AADB"
+    },
+    "logo": "/assets/clubs/egy-pyramids.png",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-al-masry",
+    "name": "Al Masry SC",
+    "shortName": "Al Masry",
+    "countryId": "country:egy",
+    "city": "Port Said",
+    "stadium": "Borg El Arab Stadium",
+    "capacity": 86000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-al-masry.png",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-modern-sport",
+    "name": "Modern Sport FC",
+    "shortName": "Modern Sport",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Cairo International Stadium",
+    "capacity": 75000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-modern-sport.png",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-smouha",
+    "name": "Smouha SC",
+    "shortName": "Smouha",
+    "countryId": "country:egy",
+    "city": "Alexandria",
+    "stadium": "Alexandria Stadium",
+    "capacity": 19676,
+    "founded": 1949,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-smouha.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-zed-fc",
+    "name": "ZED FC",
+    "shortName": "ZED FC",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Cairo International Stadium",
+    "capacity": 75000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-zed-fc.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-ceramica-cleopatra",
+    "name": "Ceramica Cleopatra FC",
+    "shortName": "Ceramica",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Osman Ahmed Osman Stadium",
+    "capacity": 35000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#C5B358"
+    },
+    "logo": "/assets/clubs/egy-ceramica-cleopatra.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-enppi",
+    "name": "ENPPI SC",
+    "shortName": "ENPPI",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Petrosport Stadium",
+    "capacity": 16000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-enppi.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-talaea-el-gaish",
+    "name": "Tala'ea El Gaish SC",
+    "shortName": "El Gaish",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Gehaz El Reyada Stadium",
+    "capacity": 20000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-talaea-el-gaish.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-al-ittihad-alexandria",
+    "name": "Al Ittihad Alexandria",
+    "shortName": "Al Ittihad (EGY)",
+    "countryId": "country:egy",
+    "city": "Alexandria",
+    "stadium": "Alexandria Stadium",
+    "capacity": 19676,
+    "founded": 1914,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-al-ittihad-alexandria.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-el-gouna",
+    "name": "El Gouna FC",
+    "shortName": "El Gouna",
+    "countryId": "country:egy",
+    "city": "El Gouna",
+    "stadium": "Khaled Bichara Stadium",
+    "capacity": 12000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-el-gouna.png",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-bank-el-ahly",
+    "name": "National Bank of Egypt SC",
+    "shortName": "Bank El Ahly",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Cairo International Stadium",
+    "capacity": 75000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#F37021"
+    },
+    "logo": "/assets/clubs/egy-bank-el-ahly.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-ismaily",
+    "name": "Ismaily SC",
+    "shortName": "Ismaily",
+    "countryId": "country:egy",
+    "city": "Ismailia",
+    "stadium": "Ismailia Stadium",
+    "capacity": 18525,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/egy-ismaily.png",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-pharco",
+    "name": "Pharco FC",
+    "shortName": "Pharco",
+    "countryId": "country:egy",
+    "city": "Alexandria",
+    "stadium": "Borg El Arab Stadium",
+    "capacity": 86000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-pharco.png",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-ghazl-el-mahalla",
+    "name": "Ghazl El Mahalla SC",
+    "shortName": "El Mahalla",
+    "countryId": "country:egy",
+    "city": "El Mahalla El Kubra",
+    "stadium": "Ghazl El Mahalla Stadium",
+    "capacity": 20000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-ghazl-el-mahalla.png",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:egy-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

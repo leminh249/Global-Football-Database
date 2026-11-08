@@ -104,7 +104,11 @@ describe('MatchPage', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
     expect(screen.getByText('Home 0')).toBeInTheDocument();
-    expect(screen.getByText('4-3-3')).toBeInTheDocument();
+    expect(screen.getByText('Formation: 4-3-3')).toBeInTheDocument();
+    expect(screen.getAllByText('7.1').length).toBeGreaterThanOrEqual(6);
+    expect(screen.getByLabelText('1 goal')).toBeInTheDocument();
+    expect(screen.getByLabelText('1 assist')).toBeInTheDocument();
+    expect(screen.getByLabelText('Yellow card')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Statistics' }));
     expect(screen.getByText('Possession')).toBeInTheDocument();

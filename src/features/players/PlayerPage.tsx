@@ -11,7 +11,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { Flag, PositionBadge, RatingBadge } from '../../components/domain';
+import { ClubLogo, Flag, PositionBadge, RatingBadge } from '../../components/domain';
 import {
   formatDate,
   formatMoney,
@@ -134,9 +134,10 @@ function RecentForm({ game, player }: { game: GameState; player: Player }) {
                 <div className="min-w-0">
                   <Link
                     to={`/matches/${rating.matchId}`}
-                    className="block truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                    className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                   >
-                    vs {opponent.name}
+                    <ClubLogo club={opponent} size={18} />
+                    <span className="truncate">vs {opponent.name}</span>
                   </Link>
                   <p className="truncate text-[11px] text-[var(--muted)]">
                     {formatDate(rating.date)} · {competition?.shortName ?? competition?.name ?? 'Match'}
@@ -168,9 +169,10 @@ function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) 
         return (
           <Link
             to={`/clubs/${row.clubId}`}
-            className="text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
-            {club.name}
+            <ClubLogo club={club} size={20} />
+            <span className="whitespace-nowrap">{club.name}</span>
           </Link>
         );
       },
@@ -178,6 +180,18 @@ function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) 
     { key: 'apps', header: 'Apps', align: 'right', render: (row) => row.appearances },
     { key: 'goals', header: 'Goals', align: 'right', render: (row) => row.goals },
     { key: 'assists', header: 'Assists', align: 'right', render: (row) => row.assists },
+    {
+      key: 'rating',
+      header: 'Avg rating',
+      align: 'right',
+      render: (row) => {
+        if (row.appearances <= 0 || !row.ratingSum || row.ratingSum <= 0) {
+          return <span className="text-[var(--muted)]">—</span>;
+        }
+        const avg = Math.round((row.ratingSum / row.appearances) * 10) / 10;
+        return <RatingBadge rating={avg} />;
+      },
+    },
   ];
 
   return (
@@ -204,12 +218,36 @@ function TransferHistoryCard({ game, player }: { game: GameState; player: Player
     {
       key: 'from',
       header: 'From',
-      render: (row) => (row.fromClubId ? getClubDisplay(game, row.fromClubId).name : 'Free agent'),
+      render: (row) => {
+        if (!row.fromClubId) return <span className="text-[var(--muted)]">Free agent</span>;
+        const fromClub = getClubDisplay(game, row.fromClubId);
+        return (
+          <Link
+            to={`/clubs/${row.fromClubId}`}
+            className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={fromClub} size={20} />
+            <span className="whitespace-nowrap">{fromClub.name}</span>
+          </Link>
+        );
+      },
     },
     {
       key: 'to',
       header: 'To',
-      render: (row) => (row.toClubId ? getClubDisplay(game, row.toClubId).name : 'Free agent'),
+      render: (row) => {
+        if (!row.toClubId) return <span className="text-[var(--muted)]">Free agent</span>;
+        const toClub = getClubDisplay(game, row.toClubId);
+        return (
+          <Link
+            to={`/clubs/${row.toClubId}`}
+            className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={toClub} size={20} />
+            <span className="whitespace-nowrap">{toClub.name}</span>
+          </Link>
+        );
+      },
     },
     { key: 'fee', header: 'Fee', align: 'right', render: (row) => formatMoney(row.fee) },
   ];
@@ -312,17 +350,26 @@ export function PlayerPage() {
               ) : null}
               <span>age {getAgeInSeason(player.birthDate, season)} ({formatDate(player.birthDate)})</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span>{country.name}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Flag country={country} width={20} />
+                {country.name}
+              </span>
               {secondCountry ? (
                 <>
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
-                  <span>{secondCountry.name}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Flag country={secondCountry} width={20} />
+                    {secondCountry.name}
+                  </span>
                 </>
               ) : null}
               {birthCountry ? (
                 <>
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
-                  <span>Born in {birthCountry.name}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Flag country={birthCountry} width={20} />
+                    Born in {birthCountry.name}
+                  </span>
                 </>
               ) : null}
               {player.naturalized ? <Badge tone="info">Naturalized</Badge> : null}
@@ -336,8 +383,9 @@ export function PlayerPage() {
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
                   <Link
                     to={`/clubs/${player.clubId}`}
-                    className="font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
                   >
+                    <ClubLogo club={club} size={18} />
                     {club.name}
                   </Link>
                 </>

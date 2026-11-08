@@ -13,12 +13,34 @@ export type Confederation = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'CAF' | 'AFC' | '
 export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'DM' | 'CM' | 'AM' | 'LW' | 'RW' | 'ST';
 export type Formation = '4-3-3' | '4-2-3-1' | '4-4-2' | '3-5-2' | '5-3-2' | '4-1-4-1';
 export type Foot = 'left' | 'right' | 'both';
-export type CompetitionType = 'league' | 'continental';
+export type CompetitionType =
+  | 'league'
+  | 'cup'
+  | 'domestic_cup'
+  | 'domestic_super_cup'
+  | 'continental'
+  | 'continental_super_cup'
+  | 'youth';
 export type CompetitionTier = 1 | 2;
-export type CompetitionFormat = 'double_round_robin' | 'continental_league_phase';
+export type CompetitionFormat =
+  | 'double_round_robin'
+  | 'single_elimination'
+  | 'continental_league_phase'
+  | 'round_robin'
+  | 'domestic_knockout'
+  | 'single_match_final'
+  | 'youth_knockout';
 export type SeasonPhase = 'regular' | 'offseason';
 export type FixtureStatus = 'scheduled' | 'completed';
-export type FixtureStage = 'league_phase' | 'playoff' | 'round_of_16' | 'quarter_final' | 'semi_final' | 'final';
+export type FixtureStage =
+  | 'preliminary'
+  | 'round_of_32'
+  | 'league_phase'
+  | 'playoff'
+  | 'round_of_16'
+  | 'quarter_final'
+  | 'semi_final'
+  | 'final';
 export type ContinentalStage = FixtureStage | 'complete';
 export type TransferType = 'player' | 'staff';
 export type TransferWindow = 'midseason' | 'offseason';
@@ -117,6 +139,7 @@ export interface PlayerClubHistory {
   appearances: number;
   goals: number;
   assists: number;
+  ratingSum?: number;
 }
 
 export interface PlayerTransferHistory {
@@ -127,9 +150,12 @@ export interface PlayerTransferHistory {
   fee: number;
 }
 
+export type SquadType = 'senior' | 'u19';
+
 export interface Player {
   id: PlayerId;
   clubId: ClubId | null;
+  squad?: SquadType;
   retired: boolean;
   firstName: string;
   lastName: string;

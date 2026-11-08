@@ -1,5 +1,5 @@
 import { POSITION_GROUP } from '../../domain/constants';
-import { getOverallRating } from '../../domain/ratings';
+import { calculateMatchPlayerRating, getOverallRating } from '../../domain/ratings';
 import type {
   Club,
   Fixture,
@@ -25,6 +25,7 @@ import {
 export interface MatchTeamInput {
   club: Club;
   players: Player[];
+  youthPlayers?: Player[];
   staff: Staff[];
 }
 
@@ -125,12 +126,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const homeLineup = selectLineup({
     club: input.home.club,
     players: input.home.players,
+    youthPlayers: input.home.youthPlayers,
     staff: input.home.staff,
     rng,
   });
   const awayLineup = selectLineup({
     club: input.away.club,
     players: input.away.players,
+    youthPlayers: input.away.youthPlayers,
     staff: input.away.staff,
     rng,
   });
@@ -143,6 +146,9 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const playerUpdates: Record<PlayerId, Player> = {};
   for (const team of [input.home, input.away]) {
     for (const player of team.players) {
+      if (!playerUpdates[player.id]) playerUpdates[player.id] = clonePlayer(player);
+    }
+    for (const player of team.youthPlayers ?? []) {
       if (!playerUpdates[player.id]) playerUpdates[player.id] = clonePlayer(player);
     }
   }
@@ -177,6 +183,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const minutesByPlayer = new Map<PlayerId, number>();
   const matchGoals = new Map<PlayerId, number>();
   const matchAssists = new Map<PlayerId, number>();
+  const matchPenaltyMisses = new Map<PlayerId, number>();
   const matchYellowCards = new Map<PlayerId, number>();
   const matchRedCards = new Map<PlayerId, number>();
   let penaltiesAwarded = 0;
@@ -285,6 +292,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       recordGoal(attacking, taker, null, true, minute);
       return;
     }
+    matchPenaltyMisses.set(taker.id, (matchPenaltyMisses.get(taker.id) ?? 0) + 1);
     pushEvent({
       minute,
       type: 'penalty_miss',
@@ -574,23 +582,32 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const playerRatings: Record<PlayerId, number> = {};
   for (const side of sides) {
     const opponent = side === home ? away : home;
-    const resultBonus = side.goals > opponent.goals ? 0.4 : side.goals === opponent.goals ? 0.1 : -0.2;
     for (const id of [...side.lineup.starters, ...side.lineup.bench]) {
       const minutesPlayed = minutesByPlayer.get(id) ?? 0;
       const current = player(id);
       if (!current || minutesPlayed <= 0) continue;
       const goals = matchGoals.get(id) ?? 0;
       const assists = matchAssists.get(id) ?? 0;
+      const penaltyMisses = matchPenaltyMisses.get(id) ?? 0;
       const yellows = matchYellowCards.get(id) ?? 0;
       const reds = matchRedCards.get(id) ?? 0;
-      const raw = 6
-        + goals * 0.7
-        + assists * 0.4
-        + resultBonus
-        - yellows * 0.2
-        - reds * 0.8
-        + (rng.next() - 0.5);
-      const rating = Math.round(clamp(raw, 3, 10) * 10) / 10;
+      const rating = calculateMatchPlayerRating({
+        player: current,
+        minutesPlayed,
+        duration,
+        goals,
+        assists,
+        penaltyMisses,
+        yellowCards: yellows,
+        redCards: reds,
+        teamGoals: side.goals,
+        opponentGoals: opponent.goals,
+        teamPossession: side.stats.possession,
+        teamXg: side.stats.xg,
+        opponentShotsOnTarget: opponent.stats.shotsOnTarget,
+        rngRoll: rng.next(),
+        isKeeperInMatch: current.position === 'GK' || side.emergencyKeeperId === id,
+      });
       playerRatings[id] = rating;
       current.seasonStats.appearances += 1;
       current.seasonStats.minutes += minutesPlayed;

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:ned-psv-eindhoven",
+    "name": "PSV Eindhoven",
+    "shortName": "PSV",
+    "countryId": "country:ned",
+    "city": "Eindhoven",
+    "stadium": "Philips Stadion",
+    "capacity": 35000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#ED1C24",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-psv-eindhoven.svg",
+    "reputation": 87,
+    "transferBudget": 145794000,
+    "wageBudget": 349905600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-feyenoord",
+    "name": "Feyenoord",
+    "shortName": "Feyenoord",
+    "countryId": "country:ned",
+    "city": "Rotterdam",
+    "stadium": "De Kuip",
+    "capacity": 47500,
+    "founded": 1908,
+    "colors": {
+      "primary": "#EE1C25",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-feyenoord.svg",
+    "reputation": 85,
+    "transferBudget": 133650000,
+    "wageBudget": 320760000,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-ajax",
+    "name": "AFC Ajax",
+    "shortName": "Ajax",
+    "countryId": "country:ned",
+    "city": "Amsterdam",
+    "stadium": "Johan Cruyff Arena",
+    "capacity": 55865,
+    "founded": 1900,
+    "colors": {
+      "primary": "#D2122E",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-ajax.png",
+    "reputation": 86,
+    "transferBudget": 139656000,
+    "wageBudget": 335174400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-az-alkmaar",
+    "name": "AZ Alkmaar",
+    "shortName": "AZ",
+    "countryId": "country:ned",
+    "city": "Alkmaar",
+    "stadium": "AFAS Stadion",
+    "capacity": 19478,
+    "founded": 1967,
+    "colors": {
+      "primary": "#DB0029",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-az-alkmaar.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-twente",
+    "name": "FC Twente",
+    "shortName": "FC Twente",
+    "countryId": "country:ned",
+    "city": "Enschede",
+    "stadium": "De Grolsch Veste",
+    "capacity": 30205,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-twente.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-utrecht",
+    "name": "FC Utrecht",
+    "shortName": "FC Utrecht",
+    "countryId": "country:ned",
+    "city": "Utrecht",
+    "stadium": "Stadion Galgenwaard",
+    "capacity": 23750,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-utrecht.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-go-ahead-eagles",
+    "name": "Go Ahead Eagles",
+    "shortName": "Go Ahead Eagles",
+    "countryId": "country:ned",
+    "city": "Deventer",
+    "stadium": "De Adelaarshorst",
+    "capacity": 10000,
+    "founded": 1902,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/ned-go-ahead-eagles.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-nec-nijmegen",
+    "name": "NEC Nijmegen",
+    "shortName": "NEC",
+    "countryId": "country:ned",
+    "city": "Nijmegen",
+    "stadium": "Goffertstadion",
+    "capacity": 12500,
+    "founded": 1900,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/ned-nec-nijmegen.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-sparta-rotterdam",
+    "name": "Sparta Rotterdam",
+    "shortName": "Sparta",
+    "countryId": "country:ned",
+    "city": "Rotterdam",
+    "stadium": "Spartastadion Het Kasteel",
+    "capacity": 11000,
+    "founded": 1888,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-sparta-rotterdam.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-heerenveen",
+    "name": "SC Heerenveen",
+    "shortName": "Heerenveen",
+    "countryId": "country:ned",
+    "city": "Heerenveen",
+    "stadium": "Abe Lenstra Stadion",
+    "capacity": 27224,
+    "founded": 1920,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-heerenveen.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-fortuna-sittard",
+    "name": "Fortuna Sittard",
+    "shortName": "Fortuna Sittard",
+    "countryId": "country:ned",
+    "city": "Sittard",
+    "stadium": "Fortuna Sittard Stadion",
+    "capacity": 12500,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/ned-fortuna-sittard.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-pec-zwolle",
+    "name": "PEC Zwolle",
+    "shortName": "PEC Zwolle",
+    "countryId": "country:ned",
+    "city": "Zwolle",
+    "stadium": "MAC³PARK stadion",
+    "capacity": 14000,
+    "founded": 1910,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-pec-zwolle.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-almere-city",
+    "name": "Almere City FC",
+    "shortName": "Almere City",
+    "countryId": "country:ned",
+    "city": "Almere",
+    "stadium": "Yanmar Stadion",
+    "capacity": 4501,
+    "founded": 2001,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-almere-city.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-heracles-almelo",
+    "name": "Heracles Almelo",
+    "shortName": "Heracles",
+    "countryId": "country:ned",
+    "city": "Almelo",
+    "stadium": "Asito Stadion",
+    "capacity": 12080,
+    "founded": 1903,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-heracles-almelo.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-rkc-waalwijk",
+    "name": "RKC Waalwijk",
+    "shortName": "RKC Waalwijk",
+    "countryId": "country:ned",
+    "city": "Waalwijk",
+    "stadium": "Mandemakers Stadion",
+    "capacity": 7500,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/ned-rkc-waalwijk.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-willem-ii",
+    "name": "Willem II",
+    "shortName": "Willem II",
+    "countryId": "country:ned",
+    "city": "Tilburg",
+    "stadium": "Koning Willem II Stadion",
+    "capacity": 14700,
+    "founded": 1896,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#0033A0"
+    },
+    "logo": "/assets/clubs/ned-willem-ii.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-groningen",
+    "name": "FC Groningen",
+    "shortName": "Groningen",
+    "countryId": "country:ned",
+    "city": "Groningen",
+    "stadium": "Euroborg",
+    "capacity": 22550,
+    "founded": 1971,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-groningen.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-nac-breda",
+    "name": "NAC Breda",
+    "shortName": "NAC Breda",
+    "countryId": "country:ned",
+    "city": "Breda",
+    "stadium": "Rat Verlegh Stadion",
+    "capacity": 19000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ned-nac-breda.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:ned-eredivisie",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:por-benfica",
+    "name": "SL Benfica",
+    "shortName": "Benfica",
+    "countryId": "country:por",
+    "city": "Lisbon",
+    "stadium": "Estádio da Luz",
+    "capacity": 64642,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E83030",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-benfica.svg",
+    "reputation": 88,
+    "transferBudget": 152064000,
+    "wageBudget": 364953600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-porto",
+    "name": "FC Porto",
+    "shortName": "FC Porto",
+    "countryId": "country:por",
+    "city": "Porto",
+    "stadium": "Estádio do Dragão",
+    "capacity": 50033,
+    "founded": 1893,
+    "colors": {
+      "primary": "#00428C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-porto.svg",
+    "reputation": 87,
+    "transferBudget": 145794000,
+    "wageBudget": 349905600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-sporting-cp",
+    "name": "Sporting CP",
+    "shortName": "Sporting CP",
+    "countryId": "country:por",
+    "city": "Lisbon",
+    "stadium": "Estádio José Alvalade",
+    "capacity": 50095,
+    "founded": 1906,
+    "colors": {
+      "primary": "#008057",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-sporting-cp.svg",
+    "reputation": 88,
+    "transferBudget": 152064000,
+    "wageBudget": 364953600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-braga",
+    "name": "SC Braga",
+    "shortName": "SC Braga",
+    "countryId": "country:por",
+    "city": "Braga",
+    "stadium": "Estádio Municipal de Braga",
+    "capacity": 30286,
+    "founded": 1921,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-braga.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-vitoria-guimaraes",
+    "name": "Vitória SC",
+    "shortName": "Vitória SC",
+    "countryId": "country:por",
+    "city": "Guimarães",
+    "stadium": "Estádio D. Afonso Henriques",
+    "capacity": 30029,
+    "founded": 1922,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/por-vitoria-guimaraes.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-famalicao",
+    "name": "FC Famalicão",
+    "shortName": "Famalicão",
+    "countryId": "country:por",
+    "city": "Vila Nova de Famalicão",
+    "stadium": "Estádio Municipal 22 de Junho",
+    "capacity": 5186,
+    "founded": 1931,
+    "colors": {
+      "primary": "#002D72",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-famalicao.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-rio-ave",
+    "name": "Rio Ave FC",
+    "shortName": "Rio Ave",
+    "countryId": "country:por",
+    "city": "Vila do Conde",
+    "stadium": "Estádio dos Arcos",
+    "capacity": 5300,
+    "founded": 1939,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-rio-ave.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-moreirense",
+    "name": "Moreirense FC",
+    "shortName": "Moreirense",
+    "countryId": "country:por",
+    "city": "Moreira de Cónegos",
+    "stadium": "Parque de Jogos Comendador Joaquim de Almeida Freitas",
+    "capacity": 6150,
+    "founded": 1938,
+    "colors": {
+      "primary": "#008542",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-moreirense.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-arouca",
+    "name": "FC Arouca",
+    "shortName": "Arouca",
+    "countryId": "country:por",
+    "city": "Arouca",
+    "stadium": "Estádio Municipal de Arouca",
+    "capacity": 5600,
+    "founded": 1951,
+    "colors": {
+      "primary": "#FED100",
+      "secondary": "#0033A0"
+    },
+    "logo": "/assets/clubs/por-arouca.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-gil-vicente",
+    "name": "Gil Vicente FC",
+    "shortName": "Gil Vicente",
+    "countryId": "country:por",
+    "city": "Barcelos",
+    "stadium": "Estádio Cidade de Barcelos",
+    "capacity": 12046,
+    "founded": 1924,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#0033A0"
+    },
+    "logo": "/assets/clubs/por-gil-vicente.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-estoril",
+    "name": "GD Estoril Praia",
+    "shortName": "Estoril",
+    "countryId": "country:por",
+    "city": "Estoril",
+    "stadium": "Estádio António Coimbra da Mota",
+    "capacity": 8000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0033A0"
+    },
+    "logo": "/assets/clubs/por-estoril.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-casa-pia",
+    "name": "Casa Pia AC",
+    "shortName": "Casa Pia",
+    "countryId": "country:por",
+    "city": "Lisbon",
+    "stadium": "Estádio Pina Manique",
+    "capacity": 5000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-casa-pia.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-boavista",
+    "name": "Boavista FC",
+    "shortName": "Boavista",
+    "countryId": "country:por",
+    "city": "Porto",
+    "stadium": "Estádio do Bessa",
+    "capacity": 28263,
+    "founded": 1903,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-boavista.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-farense",
+    "name": "SC Farense",
+    "shortName": "Farense",
+    "countryId": "country:por",
+    "city": "Faro",
+    "stadium": "Estádio de São Luís",
+    "capacity": 7000,
+    "founded": 1910,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-farense.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-estrela-amadora",
+    "name": "Estrela da Amadora",
+    "shortName": "Estrela",
+    "countryId": "country:por",
+    "city": "Amadora",
+    "stadium": "Estádio José Gomes",
+    "capacity": 9288,
+    "founded": 1932,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/por-estrela-amadora.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-santa-clara",
+    "name": "CD Santa Clara",
+    "shortName": "Santa Clara",
+    "countryId": "country:por",
+    "city": "Ponta Delgada",
+    "stadium": "Estádio de São Miguel",
+    "capacity": 12500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-santa-clara.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-nacional",
+    "name": "CD Nacional",
+    "shortName": "Nacional",
+    "countryId": "country:por",
+    "city": "Funchal",
+    "stadium": "Estádio da Madeira",
+    "capacity": 5200,
+    "founded": 1910,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-nacional.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-avs",
+    "name": "AVS Futebol SAD",
+    "shortName": "AVS",
+    "countryId": "country:por",
+    "city": "Vila das Aves",
+    "stadium": "Estádio do CD Aves",
+    "capacity": 6230,
+    "founded": 2023,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-avs.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:por-primeira-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

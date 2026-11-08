@@ -6,7 +6,7 @@ import {
 } from '../../domain/constants';
 import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import { currentSeason, getClubPayroll, getClubStaff } from '../../domain/selectors';
+import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
   GameState,
@@ -186,6 +186,14 @@ function isOnlyGoalkeeper(squad: readonly Player[], player: Player): boolean {
   return player.position === 'GK' && goalkeeperCount(squad) <= 1;
 }
 
+function squadPayroll(squad: readonly Player[]): number {
+  let total = 0;
+  for (const player of squad) {
+    if ((player.squad ?? 'senior') === 'senior') total += player.salary;
+  }
+  return total;
+}
+
 export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   const { state, window, week, rng } = input;
   const season = currentSeason(state);
@@ -253,7 +261,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
     const counts = groupCounts(squad);
     const targetGroup = largestDeficit(counts);
-    const payroll = getClubPayroll(state.players, clubId);
+    const payroll = squadPayroll(squad);
     const wageRoom = club.wageBudget - payroll;
     const smallSquad = squad.length < MIN_SQUAD;
     const eligible: Array<{ candidate: Candidate; score: number }> = [];
@@ -311,7 +319,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
       const newSalary = Math.round(player.salary * (1.05 + rng.next() * 0.2));
       if (newSalary < player.salary) continue;
-      if (getClubPayroll(state.players, clubId) + newSalary > club.wageBudget) continue;
+      if (payroll + newSalary > club.wageBudget) continue;
 
       const fee = fromClubId === null ? 0 : Math.round(player.value * (0.9 + rng.next() * 0.35));
       if (fee > club.transferBudget) continue;
@@ -422,10 +430,17 @@ export function runStaffMarket(state: GameState, rng: Rng, window: TransferWindo
   const season = currentSeason(state);
   const week = windowWeek(season, window);
   const transfers: Transfer[] = [];
+  const staffByClub = new Map<ClubId, Staff[]>();
+  for (const member of Object.values(state.staff)) {
+    if (!member.clubId || member.retired) continue;
+    const list = staffByClub.get(member.clubId);
+    if (list) list.push(member);
+    else staffByClub.set(member.clubId, [member]);
+  }
 
   for (const clubId of Object.keys(state.clubs).sort()) {
     if (!state.clubs[clubId]) continue;
-    const staff = getClubStaff(state.staff, clubId);
+    const staff = staffByClub.get(clubId) ?? [];
     let filledHeadCoach = false;
 
     for (const role of ['head_coach', 'assistant'] as const) {

@@ -122,15 +122,24 @@ export function CompetitionsPage() {
   const secondDivisions = competitions
     .filter((competition) => competition.type === 'league' && competition.tier === 2)
     .sort((a, b) => a.name.localeCompare(b.name));
+  const domesticCups = competitions
+    .filter((competition) => competition.type === 'domestic_cup' || competition.type === 'cup')
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const superCups = competitions
+    .filter((competition) => competition.type === 'domestic_super_cup' || competition.type === 'continental_super_cup')
+    .sort((a, b) => a.name.localeCompare(b.name));
   const european = competitions
     .filter((competition) => competition.type === 'continental')
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const youthCompetitions = competitions
+    .filter((competition) => competition.type === 'youth')
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="space-y-8">
       <PageHeader
         title="Competitions"
-        description="Domestic leagues and UEFA competitions in the current career."
+        description="Domestic leagues, national cups, super cups, continental pyramids, and youth leagues across all 6 confederations."
         actions={
           <Link to="/fixtures" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
@@ -141,7 +150,7 @@ export function CompetitionsPage() {
 
       <CompetitionGroup
         title="Top divisions"
-        description="First divisions from England, Spain, Italy, Germany, and France."
+        description="First divisions across Europe, South America, North America, Asia, Africa, and Oceania."
         competitions={topDivisions}
         game={game}
         season={season}
@@ -149,16 +158,40 @@ export function CompetitionsPage() {
 
       <CompetitionGroup
         title="Second divisions"
-        description="The second tier feeds three promoted clubs into each top division."
+        description="The second tier feeds three promoted clubs into each paired top division."
         competitions={secondDivisions}
         game={game}
         season={season}
       />
 
       <CompetitionGroup
-        title="European"
-        description="UEFA Champions League and Europa League league phases and knockout rounds."
+        title="Domestic cups"
+        description="Single-elimination national cups across all 29 active football nations."
+        competitions={domesticCups}
+        game={game}
+        season={season}
+      />
+
+      <CompetitionGroup
+        title="Super cups"
+        description="Single-match season curtain-raisers contested by domestic and continental winners."
+        competitions={superCups}
+        game={game}
+        season={season}
+      />
+
+      <CompetitionGroup
+        title="Continental"
+        description="UEFA, CONMEBOL, CONCACAF, AFC, CAF, and OFC club tournaments (Tier 1, Tier 2, and Tier 3)."
         competitions={european}
+        game={game}
+        season={season}
+      />
+
+      <CompetitionGroup
+        title="Youth competitions"
+        description="Continental Under-19 youth knockout leagues across all 6 confederations."
+        competitions={youthCompetitions}
         game={game}
         season={season}
       />

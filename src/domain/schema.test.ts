@@ -89,4 +89,34 @@ describe('schema and referential integrity', () => {
     broken.career.clubs['club:a'].competitionId = 'competition:missing';
     expect(() => parseExportJson(JSON.stringify(broken))).toThrow(/competition:missing/);
   });
+
+  it('validates new competition types and formats: super cups, conference league, and youth league', () => {
+    const state = validState();
+    const superCup = makeCompetition({
+      id: 'competition:eng-community-shield',
+      name: 'FA Community Shield',
+      shortName: 'Community Shield',
+      countryId: 'country:eng',
+      teamCount: 2,
+      tier: null,
+      type: 'domestic_super_cup',
+      format: 'single_match_final',
+    });
+    const youthLeague = makeCompetition({
+      id: 'competition:uefa-youth-league',
+      name: 'UEFA Youth League',
+      shortName: 'UYL',
+      countryId: null,
+      teamCount: 32,
+      tier: null,
+      type: 'youth',
+      format: 'youth_knockout',
+    });
+    state.competitions[superCup.id] = superCup;
+    state.competitions[youthLeague.id] = youthLeague;
+    state.seasons[0].competitionClubs[superCup.id] = ['club:a'];
+    state.seasons[0].competitionClubs[youthLeague.id] = ['club:a'];
+
+    expect(gameStateSchema.safeParse(state).success).toBe(true);
+  });
 });

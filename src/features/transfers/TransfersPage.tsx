@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ClubLogo, Flag } from '../../components/domain';
 import {
   Card, DataTable, EmptyState, Input, PageHeader, Pagination, Select, StatCard,
 } from '../../components/ui';
@@ -9,7 +10,7 @@ import { currentSeason } from '../../domain/selectors';
 import type { GameState, Season, Transfer, TransferType, TransferWindow } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferWindowStatus } from '../queries';
 import { getTransferClubName, getTransferPerson } from './transferDisplay';
 
@@ -34,9 +35,10 @@ function ClubCell({ game, clubId }: { game: GameState; clubId: Transfer['fromClu
   return (
     <Link
       to={`/clubs/${clubId}`}
-      className="whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+      className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
     >
-      {club.name}
+      <ClubLogo club={club} size={20} />
+      <span>{club.name}</span>
     </Link>
   );
 }
@@ -138,15 +140,20 @@ export function TransfersPage() {
       header: 'Person',
       render: (transfer) => {
         const person = getTransferPerson(game, transfer);
+        const country = person.nationalityId ? getCountryDisplay(game, person.nationalityId) : null;
         return person.profile ? (
           <Link
             to={person.profile}
-            className="whitespace-nowrap font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-2 whitespace-nowrap font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
-            {person.name}
+            {country ? <Flag country={country} width={20} /> : null}
+            <span>{person.name}</span>
           </Link>
         ) : (
-          <span className="whitespace-nowrap text-[var(--muted)]">{person.name}</span>
+          <span className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)]">
+            {country ? <Flag country={country} width={20} /> : null}
+            <span>{person.name}</span>
+          </span>
         );
       },
     },

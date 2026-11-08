@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:chi-colo-colo",
+    "name": "Colo-Colo",
+    "shortName": "Colo-Colo",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio Monumental David Arellano",
+    "capacity": 47347,
+    "founded": 1925,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chi-colo-colo.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-universidad-de-chile",
+    "name": "Universidad de Chile",
+    "shortName": "U. de Chile",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio Nacional Julio Martínez Prádanos",
+    "capacity": 48665,
+    "founded": 1927,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/chi-universidad-de-chile.png",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-universidad-catolica",
+    "name": "Universidad Católica",
+    "shortName": "U. Católica",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio San Carlos de Apoquindo",
+    "capacity": 20000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/chi-universidad-catolica.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-palestino",
+    "name": "CD Palestino",
+    "shortName": "Palestino",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio Municipal de La Cisterna",
+    "capacity": 12000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/chi-palestino.png",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-union-espanola",
+    "name": "Unión Española",
+    "shortName": "Unión Española",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio Santa Laura",
+    "capacity": 19887,
+    "founded": 1897,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/chi-union-espanola.png",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-everton-vina",
+    "name": "Everton de Viña del Mar",
+    "shortName": "Everton",
+    "countryId": "country:chi",
+    "city": "Viña del Mar",
+    "stadium": "Estadio Sausalito",
+    "capacity": 23423,
+    "founded": 1909,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/chi-everton-vina.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-coquimbo-unido",
+    "name": "Coquimbo Unido",
+    "shortName": "Coquimbo",
+    "countryId": "country:chi",
+    "city": "Coquimbo",
+    "stadium": "Estadio Francisco Sánchez Rumoroso",
+    "capacity": 18750,
+    "founded": 1958,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chi-coquimbo-unido.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-huachipato",
+    "name": "CD Huachipato",
+    "shortName": "Huachipato",
+    "countryId": "country:chi",
+    "city": "Talcahuano",
+    "stadium": "Estadio Huachipato-CAP Acero",
+    "capacity": 10500,
+    "founded": 1947,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chi-huachipato.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-cobresal",
+    "name": "CD Cobresal",
+    "shortName": "Cobresal",
+    "countryId": "country:chi",
+    "city": "El Salvador",
+    "stadium": "Estadio El Cobre",
+    "capacity": 12000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-cobresal.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-ohiggins",
+    "name": "CD O'Higgins",
+    "shortName": "O'Higgins",
+    "countryId": "country:chi",
+    "city": "Rancagua",
+    "stadium": "Estadio El Teniente",
+    "capacity": 14087,
+    "founded": 1955,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-ohiggins.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-audax-italiano",
+    "name": "Audax Italiano",
+    "shortName": "Audax",
+    "countryId": "country:chi",
+    "city": "Santiago",
+    "stadium": "Estadio Bicentenario de La Florida",
+    "capacity": 12000,
+    "founded": 1910,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-audax-italiano.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-iquique",
+    "name": "Deportes Iquique",
+    "shortName": "Iquique",
+    "countryId": "country:chi",
+    "city": "Iquique",
+    "stadium": "Estadio Tierra de Campeones",
+    "capacity": 13171,
+    "founded": 1978,
+    "colors": {
+      "primary": "#75AADB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-iquique.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:chi-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

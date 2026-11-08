@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getClubPlayers, currentSeason } from '../domain/selectors';
+import { currentSeason } from '../domain/selectors';
 import { createExportEnvelope, parseExportJson } from '../domain/schema';
 import { findMatch, getChampion } from '../features/queries';
 import { createNewGame } from '../sim/generation/world';
@@ -13,8 +13,6 @@ const DOMESTIC_IDS = [
   'competition:ger-bundesliga', 'competition:ger-2-bundesliga',
   'competition:fra-ligue-1', 'competition:fra-ligue-2',
 ];
-const UCL = 'competition:uefa-champions-league';
-const UEL = 'competition:uefa-europa-league';
 const SECOND_IDS = [
   'competition:eng-championship', 'competition:esp-laliga-hypermotion',
   'competition:ita-serie-b', 'competition:ger-2-bundesliga', 'competition:fra-ligue-2',
@@ -37,10 +35,10 @@ describe('full career', () => {
       expect(oldSeason.standings[competitionId].reduce((sum, row) => sum + row.played, 0)).toBe(expectedMatches);
       expect(getChampion(game, oldSeason.id, competitionId)).toMatch(/^club:/);
     }
-    expect(oldSeason.continentalStages[UCL]).toBe('complete');
-    expect(oldSeason.continentalStages[UEL]).toBe('complete');
-    expect(getChampion(game, oldSeason.id, UCL)).toMatch(/^club:/);
-    expect(getChampion(game, oldSeason.id, UEL)).toMatch(/^club:/);
+    for (const comp of Object.values(game.competitions).filter((c) => c.type === 'continental' || c.type === 'youth')) {
+      expect(oldSeason.continentalStages[comp.id], comp.id).toBe('complete');
+      expect(getChampion(game, oldSeason.id, comp.id), comp.id).toMatch(/^club:/);
+    }
     expect(oldSeason.transfers.some((transfer) => transfer.window === 'midseason')).toBe(true);
 
     const oldMatchId = Object.keys(oldSeason.matches)[0];
@@ -56,15 +54,20 @@ describe('full career', () => {
 
     const nextSeason = startNextSeason(game);
     expect(game.seasons.map((season) => season.id)).toEqual([oldSeason.id, nextSeason.id]);
-    expect(nextSeason.fixtures).toHaveLength(4046);
+    expect(nextSeason.fixtures).toHaveLength(10671);
     expect(findMatch(game, oldMatchId)?.season.id).toBe(oldSeason.id);
     expect(findMatch(game, oldMatchId)?.match.events).toEqual(oldEvents);
     expect(Object.values(game.clubs).filter((club) => club.promotionHistory.length > 0)).toHaveLength(30);
 
+    const seniorCountByClub = new Map<string, number>();
+    for (const player of Object.values(game.players)) {
+      if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
+      seniorCountByClub.set(player.clubId, (seniorCountByClub.get(player.clubId) ?? 0) + 1);
+    }
     for (const club of Object.values(game.clubs)) {
-      const squad = getClubPlayers(game.players, club.id);
-      expect(squad.length).toBeGreaterThanOrEqual(22);
-      expect(squad.length).toBeLessThanOrEqual(26);
+      const count = seniorCountByClub.get(club.id) ?? 0;
+      expect(count, club.id).toBeGreaterThanOrEqual(22);
+      expect(count, club.id).toBeLessThanOrEqual(26);
     }
 
     const envelope = createExportEnvelope(game, '0.1.0', '2026-10-29T12:00:00.000Z');

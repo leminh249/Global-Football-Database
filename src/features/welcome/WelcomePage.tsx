@@ -1,0 +1,324 @@
+import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Trophy, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button, Input } from '../../components/ui';
+import { formatDate, formatSeasonLabel } from '../../domain/format';
+import { useCareerStore } from '../../store/careerStore';
+
+function generateRandomSeed(): string {
+  const adjectives = ['golden', 'premier', 'stellar', 'tactical', 'apex', 'legendary', 'classic', 'elite'];
+  const nouns = ['cup', 'league', 'dynasty', 'arena', 'glory', 'champion', 'kickoff', 'season'];
+  const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+  const noun = nouns[Math.floor(Math.random() * nouns.length)];
+  const num = Math.floor(Math.random() * 900) + 100;
+  return `${adj}-${noun}-${num}`;
+}
+
+export function WelcomePage() {
+  const navigate = useNavigate();
+  const career = useCareerStore((state) => state.career);
+  const status = useCareerStore((state) => state.status);
+  const currentWorldName = useCareerStore((state) => state.currentWorldName);
+  const currentWorldId = useCareerStore((state) => state.currentWorldId);
+  const savedWorlds = useCareerStore((state) => state.savedWorlds);
+  const createNamedCareer = useCareerStore((state) => state.createNamedCareer);
+  const loadNamedCareer = useCareerStore((state) => state.loadNamedCareer);
+  const deleteSavedCareer = useCareerStore((state) => state.deleteSavedCareer);
+  const refreshSavedWorlds = useCareerStore((state) => state.refreshSavedWorlds);
+
+  const [showNewGameModal, setShowNewGameModal] = useState(false);
+  const [showLoadModal, setShowLoadModal] = useState(false);
+  const [worldName, setWorldName] = useState('Thế giới mới 1');
+  const [seed, setSeed] = useState(() => generateRandomSeed());
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    void refreshSavedWorlds();
+  }, [refreshSavedWorlds]);
+
+  const hasActiveCareer = Boolean(career || currentWorldId);
+
+  const handleOpenNewGame = () => {
+    setWorldName(`Thế giới mới ${savedWorlds.length + 1}`);
+    setSeed(generateRandomSeed());
+    setShowNewGameModal(true);
+  };
+
+  const handleCreateCareer = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!seed.trim()) return;
+    setIsSubmitting(true);
+    try {
+      await createNamedCareer(worldName.trim() || 'Thế giới mới', seed.trim());
+      setShowNewGameModal(false);
+      navigate('/');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleContinue = () => {
+    navigate('/');
+  };
+
+  const handleLoadWorld = async (id: string) => {
+    setIsSubmitting(true);
+    try {
+      await loadNamedCareer(id);
+      setShowLoadModal(false);
+      navigate('/');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeleteWorld = async (id: string) => {
+    if (window.confirm('Bạn có chắc chắn muốn xóa thế giới này không?')) {
+      await deleteSavedCareer(id);
+    }
+  };
+
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#031309] via-[#062413] to-[#0a3a1e] text-white select-none flex flex-col items-center justify-between p-6">
+      {/* Soccer pitch markings background overlay */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-15" aria-hidden="true">
+        {/* Center circle */}
+        <div className="h-[28rem] w-[28rem] rounded-full border-2 border-white/60" />
+        {/* Halfway line */}
+        <div className="absolute top-1/2 w-full border-t-2 border-white/60" />
+        {/* Center spot */}
+        <div className="absolute h-4 w-4 rounded-full bg-white/80" />
+      </div>
+
+      {/* Header section with branded Icon & Title */}
+      <header className="relative z-10 mt-8 flex flex-col items-center text-center">
+        <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 shadow-2xl shadow-emerald-950/80 ring-4 ring-emerald-500/20">
+          <Trophy className="h-12 w-12 text-[#031309]" />
+          <div className="absolute -bottom-2 rounded-full bg-emerald-900/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/40">
+            Manager
+          </div>
+        </div>
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl text-emerald-50 drop-shadow-md">
+          Global Football Database
+        </h1>
+        <p className="mt-1 text-sm font-medium text-emerald-200/80">
+          Mô phỏng bóng đá & Quản lý thế giới
+        </p>
+      </header>
+
+      {/* Main Action Menu Buttons */}
+      <main className="relative z-10 my-auto flex w-full max-w-sm flex-col gap-3.5">
+        <button
+          type="button"
+          onClick={handleOpenNewGame}
+          disabled={status === 'simulating' || isSubmitting}
+          className="group flex items-center justify-between rounded-xl border border-emerald-400/30 bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-4 text-left shadow-lg shadow-emerald-950/60 transition-all hover:scale-[1.02] hover:border-emerald-300 hover:from-emerald-500 hover:to-emerald-600 active:scale-[0.98] disabled:opacity-50"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-800/60 text-emerald-200 group-hover:bg-emerald-700/60">
+              <Plus className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">+ Game mới</p>
+              <p className="text-xs text-emerald-200/80">Tạo thế giới sự nghiệp mới</p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
+
+        <button
+          type="button"
+          onClick={handleContinue}
+          disabled={!hasActiveCareer || status === 'simulating' || isSubmitting}
+          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-700/80 to-emerald-800/80 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-600/90 hover:to-emerald-700/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/60 text-emerald-200">
+              <Clock className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">Tiếp tục</p>
+              <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
+                {hasActiveCareer ? (currentWorldName || 'Thế giới hiện tại') : 'Chưa có dữ liệu'}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowLoadModal(true)}
+          disabled={status === 'simulating' || isSubmitting}
+          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-800/90 to-emerald-900/90 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-700/90 hover:to-emerald-800/90 active:scale-[0.98] disabled:opacity-50"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
+              <FolderDown className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">Tải trò chơi</p>
+              <p className="text-xs text-emerald-200/80">
+                {savedWorlds.length > 0 ? `${savedWorlds.length} thế giới đã lưu` : 'Chọn hoặc quản lý thế giới'}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
+      </main>
+
+      {/* Footer info */}
+      <footer className="relative z-10 mb-4 flex flex-col items-center gap-1.5 text-center text-xs text-emerald-300/60">
+        <p>Global Football Database &bull; Single-player offline career</p>
+        <p className="text-[11px] text-emerald-400/40">Phiên bản 2.0</p>
+      </footer>
+
+      {/* Modal: New Game */}
+      {showNewGameModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
+              <h2 className="text-lg font-bold text-emerald-100">Tạo thế giới mới</h2>
+              <button
+                type="button"
+                onClick={() => setShowNewGameModal(false)}
+                className="rounded-lg p-1 text-emerald-300 hover:bg-emerald-800/40"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateCareer} className="mt-4 space-y-4">
+              <div>
+                <Input
+                  label="Tên thế giới"
+                  value={worldName}
+                  placeholder="Ví dụ: Premier League Glory, World 1..."
+                  onChange={(e) => setWorldName(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="seed-input" className="block text-sm font-medium text-emerald-200">
+                    Seed thế giới
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setSeed(generateRandomSeed())}
+                    className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300"
+                  >
+                    <Dices className="h-3.5 w-3.5" />
+                    Đổi ngẫu nhiên
+                  </button>
+                </div>
+                <input
+                  id="seed-input"
+                  type="text"
+                  value={seed}
+                  onChange={(e) => setSeed(e.target.value)}
+                  className="mt-1 h-10 w-full rounded-lg border border-emerald-500/30 bg-emerald-950/70 px-3 text-sm text-emerald-100 placeholder-emerald-600 focus:border-emerald-400 focus:outline-none"
+                  required
+                />
+                <p className="mt-1 text-[11px] text-emerald-300/60">
+                  Seed quyết định cấu trúc cầu thủ, huấn luyện viên và tài chính của thế giới.
+                </p>
+              </div>
+
+              <div className="mt-6 flex justify-end gap-3 pt-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => setShowNewGameModal(false)}
+                >
+                  Hủy
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting || status === 'simulating'}
+                >
+                  {isSubmitting ? 'Đang tạo thế giới...' : 'Bắt đầu sự nghiệp'}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Modal: Load Game */}
+      {showLoadModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
+              <h2 className="text-lg font-bold text-emerald-100">Danh sách thế giới</h2>
+              <button
+                type="button"
+                onClick={() => setShowLoadModal(false)}
+                className="rounded-lg p-1 text-emerald-300 hover:bg-emerald-800/40"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-4 flex-1 overflow-y-auto pr-1">
+              {savedWorlds.length === 0 ? (
+                <div className="py-12 text-center text-sm text-emerald-300/60">
+                  Chưa có thế giới nào được lưu. Hãy chọn &quot;+ Game mới&quot; để bắt đầu!
+                </div>
+              ) : (
+                <ul className="space-y-3">
+                  {savedWorlds.map((world) => (
+                    <li
+                      key={world.id}
+                      className="flex flex-col gap-2 rounded-xl border border-emerald-500/20 bg-emerald-950/40 p-4 transition-colors hover:border-emerald-400/40 sm:flex-row sm:items-center sm:justify-between"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-base font-bold text-emerald-100">{world.name}</p>
+                        <p className="mt-0.5 text-xs text-emerald-300/80">
+                          Tuần {world.currentWeek} &bull; Mùa {formatSeasonLabel(world.seasonYear)} &bull; {world.clubCount} CLB
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-emerald-400/50">
+                          Lưu lúc: {formatDate(world.updatedAt.slice(0, 10))} &bull; Seed: {world.seed}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2 pt-2 sm:pt-0">
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => handleLoadWorld(world.id)}
+                          disabled={isSubmitting}
+                        >
+                          Chơi tiếp
+                        </Button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteWorld(world.id)}
+                          title="Xóa thế giới"
+                          aria-label={`Xóa ${world.name}`}
+                          className="rounded-lg p-2 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="mt-5 flex justify-end border-t border-emerald-500/20 pt-3">
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setShowLoadModal(false)}
+              >
+                Đóng
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

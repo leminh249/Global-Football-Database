@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:nzl-auckland-city",
+    "name": "Auckland City FC",
+    "shortName": "Auckland City",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Kiwitea Street",
+    "capacity": 3500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-auckland-city.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-wellington-olympic",
+    "name": "Wellington Olympic AFC",
+    "shortName": "Wellington Olympic",
+    "countryId": "country:nzl",
+    "city": "Wellington",
+    "stadium": "Wakefield Park",
+    "capacity": 2500,
+    "founded": 1953,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-wellington-olympic.png",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-eastern-suburbs",
+    "name": "Eastern Suburbs AFC",
+    "shortName": "Eastern Suburbs",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Madills Farm",
+    "capacity": 2000,
+    "founded": 1934,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nzl-eastern-suburbs.png",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-christchurch-united",
+    "name": "Christchurch United",
+    "shortName": "Christchurch Utd",
+    "countryId": "country:nzl",
+    "city": "Christchurch",
+    "stadium": "Christchurch Football Centre",
+    "capacity": 2000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-christchurch-united.png",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-birkenhead-united",
+    "name": "Birkenhead United",
+    "shortName": "Birkenhead Utd",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Shepherds Park",
+    "capacity": 3000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-birkenhead-united.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-western-suburbs",
+    "name": "Western Suburbs FC",
+    "shortName": "Western Suburbs",
+    "countryId": "country:nzl",
+    "city": "Porirua",
+    "stadium": "Endeavour Park",
+    "capacity": 2000,
+    "founded": 1906,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nzl-western-suburbs.svg",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-cashmere-technical",
+    "name": "Cashmere Technical",
+    "shortName": "Cashmere Tech",
+    "countryId": "country:nzl",
+    "city": "Christchurch",
+    "stadium": "Garrick Memorial Park",
+    "capacity": 2000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/nzl-cashmere-technical.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-napier-city-rovers",
+    "name": "Napier City Rovers",
+    "shortName": "Napier City",
+    "countryId": "country:nzl",
+    "city": "Napier",
+    "stadium": "Bluewater Stadium",
+    "capacity": 5000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-napier-city-rovers.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-coastal-spirit",
+    "name": "Coastal Spirit FC",
+    "shortName": "Coastal Spirit",
+    "countryId": "country:nzl",
+    "city": "Christchurch",
+    "stadium": "Linfield Park",
+    "capacity": 2000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nzl-coastal-spirit.png",
+    "reputation": 64,
+    "transferBudget": 38016000,
+    "wageBudget": 91238400,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-western-springs",
+    "name": "Western Springs AFC",
+    "shortName": "Western Springs",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Seddon Fields",
+    "capacity": 2500,
+    "founded": 1989,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-western-springs.png",
+    "reputation": 64,
+    "transferBudget": 38016000,
+    "wageBudget": 91238400,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-miramar-rangers",
+    "name": "Miramar Rangers",
+    "shortName": "Miramar Rangers",
+    "countryId": "country:nzl",
+    "city": "Wellington",
+    "stadium": "David Farrington Park",
+    "capacity": 2500,
+    "founded": 1907,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/nzl-miramar-rangers.png",
+    "reputation": 65,
+    "transferBudget": 41250000,
+    "wageBudget": 99000000,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-dunedin-city-royals",
+    "name": "Dunedin City Royals",
+    "shortName": "Dunedin Royals",
+    "countryId": "country:nzl",
+    "city": "Dunedin",
+    "stadium": "Tahuna Park",
+    "capacity": 3000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#C5B358"
+    },
+    "logo": "/assets/clubs/nzl-dunedin-city-royals.png",
+    "reputation": 63,
+    "transferBudget": 34914000,
+    "wageBudget": 83793600,
+    "competitionId": "competition:nzl-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -12,7 +12,7 @@
       "primary": "#FFFFFF",
       "secondary": "#009A40"
     },
-    "logo": "/assets/clubs/ita-avellino.png",
+    "logo": "/assets/clubs/ita-avellino.svg",
     "reputation": 55,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -33,7 +33,7 @@
       "primary": "#DA291C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-bari.png",
+    "logo": "/assets/clubs/ita-bari.svg",
     "reputation": 60,
     "transferBudget": 6000000,
     "wageBudget": 5000000,
@@ -54,7 +54,7 @@
       "primary": "#FFDE00",
       "secondary": "#003D7C"
     },
-    "logo": "/assets/clubs/ita-carrarese.png",
+    "logo": "/assets/clubs/ita-carrarese.svg",
     "reputation": 51,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
@@ -75,7 +75,7 @@
       "primary": "#D71920",
       "secondary": "#FFDD00"
     },
-    "logo": "/assets/clubs/ita-catanzaro.png",
+    "logo": "/assets/clubs/ita-catanzaro.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
@@ -96,7 +96,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ita-cesena.png",
+    "logo": "/assets/clubs/ita-cesena.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
@@ -117,7 +117,7 @@
       "primary": "#003DA5",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-empoli.png",
+    "logo": "/assets/clubs/ita-empoli.svg",
     "reputation": 62,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -138,7 +138,7 @@
       "primary": "#FFD500",
       "secondary": "#0A3D91"
     },
-    "logo": "/assets/clubs/ita-frosinone.png",
+    "logo": "/assets/clubs/ita-frosinone.svg",
     "reputation": 62,
     "transferBudget": 6000000,
     "wageBudget": 6000000,
@@ -159,7 +159,7 @@
       "primary": "#FFD700",
       "secondary": "#003DA5"
     },
-    "logo": "/assets/clubs/ita-juve-stabia.png",
+    "logo": "/assets/clubs/ita-juve-stabia.svg",
     "reputation": 52,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
@@ -180,7 +180,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-mantova.png",
+    "logo": "/assets/clubs/ita-mantova.svg",
     "reputation": 54,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -201,7 +201,7 @@
       "primary": "#FFF200",
       "secondary": "#123190"
     },
-    "logo": "/assets/clubs/ita-modena.png",
+    "logo": "/assets/clubs/ita-modena.svg",
     "reputation": 58,
     "transferBudget": 5000000,
     "wageBudget": 4500000,
@@ -222,7 +222,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-monza.png",
+    "logo": "/assets/clubs/ita-monza.svg",
     "reputation": 66,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
@@ -243,7 +243,7 @@
       "primary": "#FFFFFF",
       "secondary": "#D71920"
     },
-    "logo": "/assets/clubs/ita-padova.png",
+    "logo": "/assets/clubs/ita-padova.svg",
     "reputation": 55,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -264,7 +264,7 @@
       "primary": "#F4A2C0",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ita-palermo.png",
+    "logo": "/assets/clubs/ita-palermo.svg",
     "reputation": 65,
     "transferBudget": 9000000,
     "wageBudget": 6500000,
@@ -285,7 +285,7 @@
       "primary": "#FFFFFF",
       "secondary": "#1478AF"
     },
-    "logo": "/assets/clubs/ita-pescara.png",
+    "logo": "/assets/clubs/ita-pescara.svg",
     "reputation": 53,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -306,7 +306,7 @@
       "primary": "#921E2B",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-reggiana.png",
+    "logo": "/assets/clubs/ita-reggiana.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
@@ -327,7 +327,7 @@
       "primary": "#005CBF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-sampdoria.png",
+    "logo": "/assets/clubs/ita-sampdoria.svg",
     "reputation": 64,
     "transferBudget": 10000000,
     "wageBudget": 8000000,
@@ -348,7 +348,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ita-spezia.png",
+    "logo": "/assets/clubs/ita-spezia.svg",
     "reputation": 57,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
@@ -369,7 +369,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ita-sudtirol.png",
+    "logo": "/assets/clubs/ita-sudtirol.svg",
     "reputation": 53,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -390,7 +390,7 @@
       "primary": "#046A38",
       "secondary": "#F47B20"
     },
-    "logo": "/assets/clubs/ita-venezia.png",
+    "logo": "/assets/clubs/ita-venezia.svg",
     "reputation": 66,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
@@ -411,7 +411,7 @@
       "primary": "#FFFFFF",
       "secondary": "#5BA3D0"
     },
-    "logo": "/assets/clubs/ita-virtus-entella.png",
+    "logo": "/assets/clubs/ita-virtus-entella.svg",
     "reputation": 49,
     "transferBudget": 2000000,
     "wageBudget": 3000000,

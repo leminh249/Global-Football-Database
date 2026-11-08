@@ -9,10 +9,23 @@ vi.mock('../lib/simulationClient', () => ({
 const saveCareer = vi.fn();
 const loadCareer = vi.fn();
 const clearCareer = vi.fn();
+const saveWorld = vi.fn();
+const listSavedWorlds = vi.fn();
+const loadWorld = vi.fn();
+const deleteWorld = vi.fn();
+const getActiveWorldId = vi.fn();
+const setActiveWorldId = vi.fn();
+
 vi.mock('../lib/storage', () => ({
   saveCareer: (...args: unknown[]) => saveCareer(...args),
   loadCareer: (...args: unknown[]) => loadCareer(...args),
   clearCareer: (...args: unknown[]) => clearCareer(...args),
+  saveWorld: (...args: unknown[]) => saveWorld(...args),
+  listSavedWorlds: (...args: unknown[]) => listSavedWorlds(...args),
+  loadWorld: (...args: unknown[]) => loadWorld(...args),
+  deleteWorld: (...args: unknown[]) => deleteWorld(...args),
+  getActiveWorldId: (...args: unknown[]) => getActiveWorldId(...args),
+  setActiveWorldId: (...args: unknown[]) => setActiveWorldId(...args),
 }));
 
 beforeEach(() => {
@@ -70,5 +83,62 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career).toEqual(state);
     expect(useCareerStore.getState().error).toMatch(/simulation failed/i);
     expect(useCareerStore.getState().status).toBe('ready');
+  });
+
+  it('creates a named career with custom world name, loads and deletes named careers', async () => {
+    const state = makeGameState({ seed: 'custom-seed' });
+    request.mockResolvedValue({ id: 1, ok: true, state });
+    saveWorld.mockResolvedValue({
+      id: 'world-custom',
+      name: 'V-League Glory',
+      seed: 'custom-seed',
+      updatedAt: '2026-11-08T12:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 20,
+    });
+    listSavedWorlds.mockResolvedValue([{
+      id: 'world-custom',
+      name: 'V-League Glory',
+      seed: 'custom-seed',
+      updatedAt: '2026-11-08T12:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 20,
+    }]);
+
+    await useCareerStore.getState().createNamedCareer('V-League Glory', 'custom-seed');
+    expect(request).toHaveBeenCalledWith({ type: 'new-game', seed: 'custom-seed' });
+    expect(saveWorld).toHaveBeenCalledWith(expect.any(String), 'V-League Glory', state);
+    expect(useCareerStore.getState().currentWorldName).toBe('V-League Glory');
+    expect(useCareerStore.getState().currentWorldId).toBeTruthy();
+
+    loadWorld.mockResolvedValue({
+      record: {
+        id: 'world-2',
+        name: 'Europe Legends',
+        seed: 'euro-seed',
+        updatedAt: '2026-11-08T12:00:00.000Z',
+        seasonYear: 2025,
+        currentWeek: 1,
+        clubCount: 20,
+        state: makeGameState({ seed: 'euro-seed' }),
+      },
+      restoredFromBackup: false,
+    });
+    await useCareerStore.getState().loadNamedCareer('world-2');
+    expect(useCareerStore.getState().currentWorldName).toBe('Europe Legends');
+    expect(useCareerStore.getState().career?.seed).toBe('euro-seed');
+
+    deleteWorld.mockResolvedValue(undefined);
+    listSavedWorlds.mockResolvedValue([]);
+    await useCareerStore.getState().deleteSavedCareer('world-2');
+    expect(deleteWorld).toHaveBeenCalledWith('world-2');
+    expect(useCareerStore.getState().career).toBeNull();
+    expect(useCareerStore.getState().currentWorldId).toBeNull();
+
+    useCareerStore.getState().exitToCareerHub();
+    expect(useCareerStore.getState().currentWorldId).toBeNull();
+    expect(useCareerStore.getState().career).toBeNull();
   });
 });

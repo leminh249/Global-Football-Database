@@ -39,4 +39,16 @@ describe('generateReferees', () => {
     expect(() => generateReferees(-1, input)).toThrow(RangeError);
     expect(() => generateReferees(1.5, input)).toThrow(RangeError);
   });
+
+  it('generates 150 referees covering all 39 football powers and all 6 confederations', () => {
+    const countries = loadCountries();
+    const namePools = loadNamePools();
+    const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
+    const refs = generateReferees(150, { countries: countryMap, namePools, rng: createRng('global-refs') });
+    expect(refs).toHaveLength(150);
+    const refCountries = new Set(refs.map((r) => r.nationalityId));
+    expect(refCountries.size).toBe(39);
+    const confederations = new Set(refs.map((r) => countryMap[r.nationalityId]?.confederation));
+    expect(confederations).toEqual(new Set(['UEFA', 'CONMEBOL', 'CONCACAF', 'AFC', 'CAF', 'OFC']));
+  });
 });

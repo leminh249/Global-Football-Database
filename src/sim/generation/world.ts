@@ -14,20 +14,19 @@ import type {
   Standing,
 } from '../../domain/types';
 import { createRng } from '../rng';
-import { initializeContinentalCompetitions } from '../schedule/continental';
+import { initializeContinentalCompetitions, UEFA_COMPETITIONS } from '../schedule/continental';
+import { initializeDomesticCups } from '../schedule/cup';
+import { initializeSuperCups } from '../schedule/supercup';
+import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
 import { seedPreCareerHistory } from './history';
-import { generateSquad } from './players';
+import { generateSquad, generateYouthSquad } from './players';
 import { generateReferees } from './referees';
 import { generateClubStaff } from './staff';
 
 const INITIAL_SEASON_YEAR = 2025;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
-const REFEREE_COUNT = 60;
-const CONTINENTAL_COMPETITION_IDS: readonly CompetitionId[] = [
-  'competition:uefa-champions-league',
-  'competition:uefa-europa-league',
-];
+const REFEREE_COUNT = 150;
 
 export function createNewGame(seed: string): GameState {
   const countryList = loadCountries();
@@ -60,6 +59,17 @@ export function createNewGame(seed: string): GameState {
         INITIAL_SEASON_YEAR,
       );
       players[withHistory.id] = withHistory;
+    }
+
+    const youthSquad = generateYouthSquad({
+      club,
+      countries,
+      namePools,
+      rng: createRng(`${seed}:youth-squad:${club.id}`),
+      seasonYear: INITIAL_SEASON_YEAR,
+    });
+    for (const player of youthSquad) {
+      players[player.id] = player;
     }
 
     for (const member of generateClubStaff({
@@ -100,7 +110,7 @@ export function createNewGame(seed: string): GameState {
   }
 
   const continentalStages: Season['continentalStages'] = {};
-  for (const competitionId of CONTINENTAL_COMPETITION_IDS) {
+  for (const competitionId of Object.values(UEFA_COMPETITIONS)) {
     if (competitions[competitionId]) {
       continentalStages[competitionId] = 'league_phase';
     }
@@ -148,6 +158,9 @@ export function createNewGame(seed: string): GameState {
     }));
   }
   initializeContinentalCompetitions(game, createRng(`${seed}:continental`));
+  initializeDomesticCups(game, createRng(`${seed}:cups`));
+  initializeSuperCups(game, createRng(`${seed}:supercups`));
+  initializeYouthLeague(game, createRng(`${seed}:youth-league`));
   return game;
 }
 

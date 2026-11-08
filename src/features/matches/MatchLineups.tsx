@@ -1,23 +1,77 @@
+import { ArrowDownLeft, ArrowUpRight, CircleDot, HeartPulse } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ClubLogo } from '../../components/domain';
+import { ClubLogo, Flag, RatingBadge } from '../../components/domain';
 import { Badge, Card } from '../../components/ui';
-import type { GameState, Lineup, Match } from '../../domain/types';
-import { getClubDisplay } from '../display';
+import type { GameState, Lineup, Match, MatchEvent } from '../../domain/types';
+import { getClubDisplay, getCountryDisplay } from '../display';
+
+interface PlayerMatchEventsSummary {
+  goals: number;
+  assists: number;
+  yellowCards: number;
+  redCard: boolean;
+  subInMinute: number | null;
+  subOutMinute: number | null;
+  injured: boolean;
+}
+
+function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMatchEventsSummary {
+  let goals = 0;
+  let assists = 0;
+  let yellowCards = 0;
+  let redCard = false;
+  let subInMinute: number | null = null;
+  let subOutMinute: number | null = null;
+  let injured = false;
+
+  for (const event of events) {
+    if ((event.type === 'goal' || event.type === 'penalty_goal') && event.playerId === playerId) {
+      goals += 1;
+    }
+    if ((event.type === 'goal' || event.type === 'penalty_goal') && event.relatedPlayerId === playerId) {
+      assists += 1;
+    }
+    if (event.type === 'yellow_card' && event.playerId === playerId) {
+      yellowCards += 1;
+    }
+    if (event.type === 'second_yellow' && event.playerId === playerId) {
+      yellowCards += 1;
+      redCard = true;
+    }
+    if (event.type === 'red_card' && event.playerId === playerId) {
+      redCard = true;
+    }
+    if (event.type === 'substitution') {
+      if (event.playerId === playerId) subOutMinute = event.minute;
+      if (event.relatedPlayerId === playerId) subInMinute = event.minute;
+    }
+    if (event.type === 'injury' && event.playerId === playerId) {
+      injured = true;
+    }
+  }
+
+  return { goals, assists, yellowCards, redCard, subInMinute, subOutMinute, injured };
+}
 
 interface PlayerRowProps {
   state: GameState;
+  match: Match;
   playerId: string;
   captainId: string;
 }
 
-function PlayerRow({ state, playerId, captainId }: PlayerRowProps) {
+function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
   const player = state.players[playerId];
+  const country = player ? getCountryDisplay(state, player.nationalityId) : null;
+  const rating = match.playerRatings[playerId];
+  const summary = summarizePlayerEvents(match.events, playerId);
 
   return (
-    <li className="flex items-center gap-2 py-1.5 text-sm">
-      <span className="w-9 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+    <li className="flex items-center gap-2 py-2 text-sm">
+      <span className="w-8 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
         {player ? player.position : '—'}
       </span>
+      {country ? <Flag country={country} width={20} /> : null}
       {player ? (
         <Link
           to={`/players/${player.id}`}
@@ -31,18 +85,92 @@ function PlayerRow({ state, playerId, captainId }: PlayerRowProps) {
       {playerId === captainId ? (
         <span className="text-[11px] font-semibold text-[var(--muted)]">(C)</span>
       ) : null}
+
+      <div className="flex shrink-0 items-center gap-1.5">
+        {summary.subInMinute !== null ? (
+          <span
+            aria-label={`Substituted on ${summary.subInMinute}'`}
+            title={`Substituted on ${summary.subInMinute}'`}
+            className="inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-sky-400"
+          >
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            {summary.subInMinute}&apos;
+          </span>
+        ) : null}
+        {summary.subOutMinute !== null ? (
+          <span
+            aria-label={`Substituted off ${summary.subOutMinute}'`}
+            title={`Substituted off ${summary.subOutMinute}'`}
+            className="inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-rose-400"
+          >
+            <ArrowDownLeft className="h-3 w-3" aria-hidden="true" />
+            {summary.subOutMinute}&apos;
+          </span>
+        ) : null}
+        {summary.injured ? (
+          <span
+            aria-label="Injured"
+            title="Injured"
+            className="inline-flex items-center text-rose-400"
+          >
+            <HeartPulse className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        ) : null}
+        {summary.goals > 0 ? (
+          <span
+            aria-label={summary.goals === 1 ? '1 goal' : `${summary.goals} goals`}
+            title={summary.goals === 1 ? '1 goal' : `${summary.goals} goals`}
+            className="inline-flex items-center gap-0.5 rounded bg-emerald-500/15 px-1 py-0.5 text-[11px] font-semibold tabular-nums text-emerald-300"
+          >
+            <CircleDot className="h-3 w-3" aria-hidden="true" />
+            {summary.goals > 1 ? summary.goals : null}
+          </span>
+        ) : null}
+        {summary.assists > 0 ? (
+          <span
+            aria-label={summary.assists === 1 ? '1 assist' : `${summary.assists} assists`}
+            title={summary.assists === 1 ? '1 assist' : `${summary.assists} assists`}
+            className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-amber-300 underline decoration-amber-400/70 underline-offset-2"
+          >
+            A{summary.assists > 1 ? summary.assists : null}
+          </span>
+        ) : null}
+        {summary.yellowCards > 0 ? (
+          <span
+            aria-label="Yellow card"
+            title="Yellow card"
+            className="inline-block h-3.5 w-2.5 rounded-[2px] bg-amber-400"
+          />
+        ) : null}
+        {summary.redCard ? (
+          <span
+            aria-label="Red card"
+            title="Red card"
+            className="inline-block h-3.5 w-2.5 rounded-[2px] bg-rose-500"
+          />
+        ) : null}
+        {rating !== undefined ? (
+          <RatingBadge rating={rating} />
+        ) : (
+          <span className="inline-flex min-w-10 items-center justify-center text-xs text-[var(--muted)]">
+            —
+          </span>
+        )}
+      </div>
     </li>
   );
 }
 
 function TeamLineup({
   state,
+  match,
   clubId,
   lineup,
   coachId,
   side,
 }: {
   state: GameState;
+  match: Match;
   clubId: string;
   lineup: Lineup;
   coachId: string;
@@ -50,6 +178,7 @@ function TeamLineup({
 }) {
   const club = getClubDisplay(state, clubId);
   const coach = state.staff[coachId];
+  const coachCountry = coach ? getCountryDisplay(state, coach.nationalityId) : null;
 
   return (
     <Card>
@@ -62,31 +191,25 @@ function TeamLineup({
           >
             {club.name}
           </Link>
-          <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
-            <span className="sr-only">{side} coach: </span>
-            {coach ? (
-              <Link
-                to={`/staff/${coach.id}`}
-                className="transition-colors hover:text-[var(--accent)]"
-              >
-                {coach.displayName}
-              </Link>
-            ) : (
-              'Unknown coach'
-            )}
-          </p>
+          <p className="mt-0.5 truncate text-xs text-[var(--muted)]">{side} lineup</p>
         </div>
         <Badge tone="info">{lineup.formation}</Badge>
       </div>
 
-      <h3 className="mb-2 mt-5 border-t border-[var(--border)] pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-        Starting XI
-      </h3>
+      <div className="mb-2 mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+          Starting XI
+        </h3>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+          Rating
+        </span>
+      </div>
       <ul className="divide-y divide-[var(--border)]/50">
         {lineup.starters.map((playerId) => (
           <PlayerRow
             key={playerId}
             state={state}
+            match={match}
             playerId={playerId}
             captainId={lineup.captainId}
           />
@@ -104,12 +227,38 @@ function TeamLineup({
             <PlayerRow
               key={playerId}
               state={state}
+              match={match}
               playerId={playerId}
               captainId={lineup.captainId}
             />
           ))}
         </ul>
       )}
+
+      <div className="mt-5 space-y-2 border-t border-[var(--border)] pt-4 text-xs">
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/70 px-3 py-2">
+          <span className="font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+            Coach
+          </span>
+          <span className="inline-flex min-w-0 items-center gap-2 font-medium text-[var(--text)]">
+            <span className="sr-only">{side} coach: </span>
+            {coachCountry ? <Flag country={coachCountry} width={20} /> : null}
+            {coach ? (
+              <Link
+                to={`/staff/${coach.id}`}
+                className="truncate transition-colors hover:text-[var(--accent)]"
+              >
+                {coach.displayName}
+              </Link>
+            ) : (
+              'Unknown coach'
+            )}
+          </span>
+        </div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/40 px-3 py-2 text-center font-medium text-[var(--muted)]">
+          Formation: {lineup.formation}
+        </div>
+      </div>
     </Card>
   );
 }
@@ -124,6 +273,7 @@ export function MatchLineups({ match, state }: MatchLineupsProps) {
     <div className="grid gap-5 lg:grid-cols-2">
       <TeamLineup
         state={state}
+        match={match}
         clubId={match.homeClubId}
         lineup={match.homeLineup}
         coachId={match.homeCoachId}
@@ -131,6 +281,7 @@ export function MatchLineups({ match, state }: MatchLineupsProps) {
       />
       <TeamLineup
         state={state}
+        match={match}
         clubId={match.awayClubId}
         lineup={match.awayLineup}
         coachId={match.awayCoachId}

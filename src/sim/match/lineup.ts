@@ -6,6 +6,7 @@ import type { Rng } from '../rng';
 export interface LineupSelectionInput {
   club: Club;
   players: Player[];
+  youthPlayers?: Player[];
   staff: Staff[];
   formation?: Formation;
   rng: Rng;
@@ -45,7 +46,45 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
     if (!squadHasGoalkeeper) throw new Error(`No available goalkeeper for ${input.club.id}`);
   }
 
-  const pool = [...available];
+  const seniorUnavailable = input.players.filter((player) => (
+    player.clubId === input.club.id
+    && !player.retired
+    && (player.injury !== null || player.suspensionMatches > 0 || player.fitness < 25)
+  ));
+
+  const eligibleYouth = (input.youthPlayers ?? []).filter((yp) => (
+    !yp.retired
+    && yp.clubId === input.club.id
+    && yp.injury === null
+    && yp.suspensionMatches === 0
+    && yp.fitness >= 50
+  ));
+
+  const calledUpYouth: Player[] = [];
+  if (seniorUnavailable.length > 0 && eligibleYouth.length > 0) {
+    for (const unavailable of seniorUnavailable) {
+      if (input.rng.chance(0.65)) {
+        const group = POSITION_GROUP[unavailable.position];
+        const candidate = eligibleYouth
+          .filter((yp) => POSITION_GROUP[yp.position] === group && !calledUpYouth.some((c) => c.id === yp.id))
+          .sort((a, b) => getOverallRating(b) - getOverallRating(a))[0];
+        if (candidate) {
+          calledUpYouth.push(candidate);
+        }
+      }
+    }
+    if (available.length + calledUpYouth.length < 18) {
+      const remainingYouth = eligibleYouth
+        .filter((yp) => !calledUpYouth.some((c) => c.id === yp.id))
+        .sort((a, b) => getOverallRating(b) - getOverallRating(a));
+      for (const y of remainingYouth) {
+        if (available.length + calledUpYouth.length >= 18) break;
+        calledUpYouth.push(y);
+      }
+    }
+  }
+
+  const pool = [...available, ...calledUpYouth];
   const starters: Player[] = [];
   for (const slot of slots) {
     const candidates = pool

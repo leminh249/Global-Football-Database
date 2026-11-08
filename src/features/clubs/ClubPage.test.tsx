@@ -36,6 +36,11 @@ const striker = makePlayer({
   id: 'player:st', clubId: club.id, displayName: 'S. Triker',
   fullName: 'Sam Triker', position: 'ST', salary: 200_000,
 });
+const youthMidfielder = makePlayer({
+  id: 'player:youth-mid', clubId: club.id, displayName: 'Y. Midfield',
+  fullName: 'Yuki Midfield', position: 'CM', squad: 'u19',
+  attributes: { ...keeperAttributes, potential: 92 },
+});
 const headCoach = makeStaff({
   id: 'staff:head', clubId: club.id, displayName: 'H. Coach', role: 'head_coach',
 });
@@ -70,7 +75,7 @@ beforeEach(() => {
     career: makeGameState({
       competitions: { [competition.id]: competition },
       clubs: { [club.id]: club, [opponent.id]: opponent },
-      players: { [keeper.id]: keeper, [striker.id]: striker },
+      players: { [keeper.id]: keeper, [striker.id]: striker, [youthMidfielder.id]: youthMidfielder },
       staff: { [headCoach.id]: headCoach, [assistant.id]: assistant },
       seasons: [season],
       currentSeasonId: season.id,
@@ -107,5 +112,24 @@ describe('ClubPage', () => {
     expect(cells[2]).toHaveTextContent('1');
     expect(cells[3]).toHaveTextContent('3');
     expect(screen.getByText('2025/26 · Mini League')).toBeInTheDocument();
+  });
+
+  it('allows switching between senior squad and U19 academy tabs', () => {
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // Initial state shows senior squad
+    expect(screen.getByRole('tab', { name: /Đội một/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Học viện U19/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /G\. Keeper/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Y\. Midfield/ })).not.toBeInTheDocument();
+
+    // Click U19 academy tab
+    fireEvent.click(screen.getByRole('tab', { name: /Học viện U19/i }));
+    expect(screen.getByRole('link', { name: /Y\. Midfield/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /G\. Keeper/ })).not.toBeInTheDocument();
   });
 });

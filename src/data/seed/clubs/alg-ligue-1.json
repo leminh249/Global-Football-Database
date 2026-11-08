@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:alg-mc-alger",
+    "name": "MC Alger",
+    "shortName": "MC Alger",
+    "countryId": "country:alg",
+    "city": "Algiers",
+    "stadium": "Stade Ali La Pointe",
+    "capacity": 40000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/alg-mc-alger.png",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-cr-belouizdad",
+    "name": "CR Belouizdad",
+    "shortName": "CR Belouizdad",
+    "countryId": "country:alg",
+    "city": "Algiers",
+    "stadium": "Stade du 5 Juillet",
+    "capacity": 64000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-cr-belouizdad.png",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-cs-constantine",
+    "name": "CS Constantine",
+    "shortName": "CS Constantine",
+    "countryId": "country:alg",
+    "city": "Constantine",
+    "stadium": "Stade Chahid Hamlaoui",
+    "capacity": 22986,
+    "founded": 1898,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/alg-cs-constantine.png",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-usm-alger",
+    "name": "USM Alger",
+    "shortName": "USM Alger",
+    "countryId": "country:alg",
+    "city": "Algiers",
+    "stadium": "Stade Omar Hamadi",
+    "capacity": 17500,
+    "founded": 1937,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/alg-usm-alger.png",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-es-setif",
+    "name": "ES Sétif",
+    "shortName": "ES Sétif",
+    "countryId": "country:alg",
+    "city": "Sétif",
+    "stadium": "Stade 8 Mai 1945",
+    "capacity": 25000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-es-setif.png",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-js-kabylie",
+    "name": "JS Kabylie",
+    "shortName": "JS Kabylie",
+    "countryId": "country:alg",
+    "city": "Tizi Ouzou",
+    "stadium": "Stade Hocine Aït Ahmed",
+    "capacity": 50766,
+    "founded": 1946,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/alg-js-kabylie.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-paradou-ac",
+    "name": "Paradou AC",
+    "shortName": "Paradou AC",
+    "countryId": "country:alg",
+    "city": "Algiers",
+    "stadium": "Stade Omar Benrabah",
+    "capacity": 16000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#0055A4"
+    },
+    "logo": "/assets/clubs/alg-paradou-ac.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-aso-chlef",
+    "name": "ASO Chlef",
+    "shortName": "ASO Chlef",
+    "countryId": "country:alg",
+    "city": "Chlef",
+    "stadium": "Stade Mohamed Boumezrag",
+    "capacity": 18000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-aso-chlef.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-js-saoura",
+    "name": "JS Saoura",
+    "shortName": "JS Saoura",
+    "countryId": "country:alg",
+    "city": "Béchar",
+    "stadium": "Stade 20 Août 1955",
+    "capacity": 20000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/alg-js-saoura.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-usm-khenchela",
+    "name": "USM Khenchela",
+    "shortName": "USM Khenchela",
+    "countryId": "country:alg",
+    "city": "Khenchela",
+    "stadium": "Stade Hamam Ammar",
+    "capacity": 8000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-usm-khenchela.png",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-mc-oran",
+    "name": "MC Oran",
+    "shortName": "MC Oran",
+    "countryId": "country:alg",
+    "city": "Oran",
+    "stadium": "Miloud Hadefi Stadium",
+    "capacity": 40143,
+    "founded": 1946,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-mc-oran.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-nc-magra",
+    "name": "NC Magra",
+    "shortName": "NC Magra",
+    "countryId": "country:alg",
+    "city": "Magra",
+    "stadium": "Boucheligue Brothers Stadium",
+    "capacity": 8000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-nc-magra.png",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:alg-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

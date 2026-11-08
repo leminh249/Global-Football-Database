@@ -21,6 +21,10 @@ const alice = makePlayer({
   fullName: 'Alice Smith', position: 'ST', birthDate: '2001-04-18',
   nationalityId: england.id, birthCountryId: brazil.id, naturalized: true,
   suspensionMatches: 2,
+  clubHistory: [
+    { seasonId: 'season:2024-25', clubId: club.id, appearances: 10, goals: 5, assists: 2, ratingSum: 73 },
+    { seasonId: 'season:2023-24', clubId: club.id, appearances: 0, goals: 0, assists: 0, ratingSum: 0 },
+  ],
 });
 const bob = makePlayer({
   id: 'player:bob', clubId: club.id, displayName: 'B. Jones',
@@ -79,5 +83,7 @@ describe('PlayersPage', () => {
     expect(screen.getByText(/18 Apr 2001/i)).toBeInTheDocument();
     expect(screen.getByText(/Born in Brazil/i)).toBeInTheDocument();
     expect(screen.getByText(/Suspended \(2m\)/i)).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Alpha FC badge').length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText('7.3')).toBeInTheDocument();
   });
 });

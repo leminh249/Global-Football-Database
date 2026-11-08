@@ -28,9 +28,10 @@ export function generateReferees(count: number, input: RefereeGenerationInput): 
 
   const counters = new Map<string, number>();
   const referees: Referee[] = [];
+  const seededCountries = count >= countryIds.length ? rng.shuffle(countryIds) : [];
 
   for (let index = 0; index < count; index += 1) {
-    const countryId = rng.pick(countryIds);
+    const countryId = index < seededCountries.length ? seededCountries[index] : rng.pick(countryIds);
     const country = countries[countryId];
     const pool = namePools[countryId];
     const name = generatePersonName(country, pool, rng);

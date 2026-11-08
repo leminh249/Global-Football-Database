@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:rsa-mamelodi-sundowns",
+    "name": "Mamelodi Sundowns",
+    "shortName": "Sundowns",
+    "countryId": "country:rsa",
+    "city": "Pretoria",
+    "stadium": "Loftus Versfeld Stadium",
+    "capacity": 51762,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#00843D"
+    },
+    "logo": "/assets/clubs/rsa-mamelodi-sundowns.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-orlando-pirates",
+    "name": "Orlando Pirates",
+    "shortName": "Orlando Pirates",
+    "countryId": "country:rsa",
+    "city": "Johannesburg",
+    "stadium": "Orlando Stadium",
+    "capacity": 37313,
+    "founded": 1937,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-orlando-pirates.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-kaizer-chiefs",
+    "name": "Kaizer Chiefs",
+    "shortName": "Kaizer Chiefs",
+    "countryId": "country:rsa",
+    "city": "Johannesburg",
+    "stadium": "FNB Stadium",
+    "capacity": 94736,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rsa-kaizer-chiefs.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-stellenbosch",
+    "name": "Stellenbosch FC",
+    "shortName": "Stellenbosch",
+    "countryId": "country:rsa",
+    "city": "Stellenbosch",
+    "stadium": "Danie Craven Stadium",
+    "capacity": 16000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#C5B358"
+    },
+    "logo": "/assets/clubs/rsa-stellenbosch.png",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-sekhukhune-united",
+    "name": "Sekhukhune United",
+    "shortName": "Sekhukhune",
+    "countryId": "country:rsa",
+    "city": "Polokwane",
+    "stadium": "Peter Mokaba Stadium",
+    "capacity": 45500,
+    "founded": 2019,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rsa-sekhukhune-united.png",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-supersport-united",
+    "name": "SuperSport United",
+    "shortName": "SuperSport Utd",
+    "countryId": "country:rsa",
+    "city": "Pretoria",
+    "stadium": "Lucas Moripe Stadium",
+    "capacity": 28900,
+    "founded": 1994,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-supersport-united.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-cape-town-city",
+    "name": "Cape Town City FC",
+    "shortName": "Cape Town City",
+    "countryId": "country:rsa",
+    "city": "Cape Town",
+    "stadium": "DHL Stadium",
+    "capacity": 55000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/rsa-cape-town-city.png",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-ts-galaxy",
+    "name": "TS Galaxy FC",
+    "shortName": "TS Galaxy",
+    "countryId": "country:rsa",
+    "city": "Mbombela",
+    "stadium": "Mbombela Stadium",
+    "capacity": 40929,
+    "founded": 2015,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-ts-galaxy.png",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-lamontville-golden-arrows",
+    "name": "Golden Arrows",
+    "shortName": "Golden Arrows",
+    "countryId": "country:rsa",
+    "city": "Durban",
+    "stadium": "Mpumalanga Stadium",
+    "capacity": 12000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/rsa-lamontville-golden-arrows.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-amazulu",
+    "name": "AmaZulu FC",
+    "shortName": "AmaZulu",
+    "countryId": "country:rsa",
+    "city": "Durban",
+    "stadium": "Moses Mabhida Stadium",
+    "capacity": 55500,
+    "founded": 1932,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-amazulu.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-polokwane-city",
+    "name": "Polokwane City FC",
+    "shortName": "Polokwane City",
+    "countryId": "country:rsa",
+    "city": "Polokwane",
+    "stadium": "Old Peter Mokaba Stadium",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rsa-polokwane-city.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-chippa-united",
+    "name": "Chippa United",
+    "shortName": "Chippa United",
+    "countryId": "country:rsa",
+    "city": "Gqeberha",
+    "stadium": "Nelson Mandela Bay Stadium",
+    "capacity": 46000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/rsa-chippa-united.png",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:rsa-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

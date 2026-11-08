@@ -17,6 +17,8 @@ describe('calendar', () => {
 
   it('uses the required midweek rounds per competition', () => {
     expect(getMidweekWeeks('competition:eng-premier-league')).toEqual([4, 8, 12, 16]);
+    expect(getMidweekWeeks('competition:bra-serie-a')).toEqual([4, 8, 12, 16]);
+    expect(getMidweekWeeks('competition:arg-primera-division')).toEqual([4, 8, 12, 16]);
     expect(getMidweekWeeks('competition:eng-championship')).toHaveLength(12);
     expect(getMidweekWeeks('competition:esp-laliga-hypermotion')).toHaveLength(8);
     expect(getMidweekWeeks('competition:ita-serie-b')).toEqual([5, 9, 13, 17]);

@@ -9,7 +9,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { Flag } from '../../components/domain';
+import { ClubLogo, Flag } from '../../components/domain';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, Match, Referee } from '../../domain/types';
@@ -82,12 +82,21 @@ export function RefereePage() {
     {
       key: 'fixture',
       header: 'Match',
-      render: ({ match }) => (
-        <span className="whitespace-nowrap">
-          {getClubDisplay(game, match.homeClubId).name} {match.homeScore}–{match.awayScore}{' '}
-          {getClubDisplay(game, match.awayClubId).name}
-        </span>
-      ),
+      render: ({ match }) => {
+        const home = getClubDisplay(game, match.homeClubId);
+        const away = getClubDisplay(game, match.awayClubId);
+        return (
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <ClubLogo club={home} size={18} />
+            <span>{home.name}</span>
+            <span className="font-semibold tabular-nums">
+              {match.homeScore}–{match.awayScore}
+            </span>
+            <ClubLogo club={away} size={18} />
+            <span>{away.name}</span>
+          </span>
+        );
+      },
     },
     {
       key: 'season',
@@ -127,7 +136,10 @@ export function RefereePage() {
               ) : null}
               <span>age {getAgeInSeason(referee.birthDate, season)}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <span>{country.name}</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Flag country={country} width={20} />
+                {country.name}
+              </span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span>Strictness {referee.strictness}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>

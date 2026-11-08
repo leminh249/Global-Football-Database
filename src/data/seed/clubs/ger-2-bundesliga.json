@@ -12,7 +12,7 @@
       "primary": "#005CA9",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-hertha-bsc.png",
+    "logo": "/assets/clubs/ger-hertha-bsc.svg",
     "reputation": 68,
     "transferBudget": 16000000,
     "wageBudget": 13000000,
@@ -33,7 +33,7 @@
       "primary": "#0A4A8C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-arminia-bielefeld.png",
+    "logo": "/assets/clubs/ger-arminia-bielefeld.svg",
     "reputation": 58,
     "transferBudget": 6000000,
     "wageBudget": 6500000,
@@ -54,7 +54,7 @@
       "primary": "#005CA9",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-bochum.png",
+    "logo": "/assets/clubs/ger-bochum.svg",
     "reputation": 63,
     "transferBudget": 9000000,
     "wageBudget": 8000000,
@@ -75,7 +75,7 @@
       "primary": "#FFE600",
       "secondary": "#004C93"
     },
-    "logo": "/assets/clubs/ger-eintracht-braunschweig.png",
+    "logo": "/assets/clubs/ger-eintracht-braunschweig.svg",
     "reputation": 57,
     "transferBudget": 5000000,
     "wageBudget": 6000000,
@@ -96,7 +96,7 @@
       "primary": "#0A4A93",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-darmstadt-98.png",
+    "logo": "/assets/clubs/ger-darmstadt-98.svg",
     "reputation": 60,
     "transferBudget": 7000000,
     "wageBudget": 7000000,
@@ -117,7 +117,7 @@
       "primary": "#FFE500",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ger-dynamo-dresden.png",
+    "logo": "/assets/clubs/ger-dynamo-dresden.svg",
     "reputation": 61,
     "transferBudget": 7000000,
     "wageBudget": 7000000,
@@ -138,7 +138,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-fortuna-duesseldorf.png",
+    "logo": "/assets/clubs/ger-fortuna-duesseldorf.svg",
     "reputation": 64,
     "transferBudget": 10000000,
     "wageBudget": 9000000,
@@ -159,7 +159,7 @@
       "primary": "#000000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-elversberg.png",
+    "logo": "/assets/clubs/ger-elversberg.svg",
     "reputation": 62,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
@@ -180,7 +180,7 @@
       "primary": "#00713F",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-greuther-fuerth.png",
+    "logo": "/assets/clubs/ger-greuther-fuerth.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 5500000,
@@ -201,7 +201,7 @@
       "primary": "#D71920",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ger-hannover-96.png",
+    "logo": "/assets/clubs/ger-hannover-96.svg",
     "reputation": 66,
     "transferBudget": 10000000,
     "wageBudget": 9000000,
@@ -222,7 +222,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-kaiserslautern.png",
+    "logo": "/assets/clubs/ger-kaiserslautern.svg",
     "reputation": 68,
     "transferBudget": 12000000,
     "wageBudget": 10000000,
@@ -243,7 +243,7 @@
       "primary": "#1C4E9E",
       "secondary": "#FFE500"
     },
-    "logo": "/assets/clubs/ger-karlsruher-sc.png",
+    "logo": "/assets/clubs/ger-karlsruher-sc.svg",
     "reputation": 59,
     "transferBudget": 7000000,
     "wageBudget": 7000000,
@@ -264,7 +264,7 @@
       "primary": "#FFFFFF",
       "secondary": "#005CA9"
     },
-    "logo": "/assets/clubs/ger-holstein-kiel.png",
+    "logo": "/assets/clubs/ger-holstein-kiel.svg",
     "reputation": 62,
     "transferBudget": 7000000,
     "wageBudget": 7000000,
@@ -285,7 +285,7 @@
       "primary": "#00529B",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-magdeburg.png",
+    "logo": "/assets/clubs/ger-magdeburg.svg",
     "reputation": 60,
     "transferBudget": 7000000,
     "wageBudget": 6500000,
@@ -306,7 +306,7 @@
       "primary": "#FFFFFF",
       "secondary": "#008C45"
     },
-    "logo": "/assets/clubs/ger-preussen-muenster.png",
+    "logo": "/assets/clubs/ger-preussen-muenster.svg",
     "reputation": 52,
     "transferBudget": 3000000,
     "wageBudget": 5000000,
@@ -327,7 +327,7 @@
       "primary": "#CF081F",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ger-nuernberg.png",
+    "logo": "/assets/clubs/ger-nuernberg.svg",
     "reputation": 64,
     "transferBudget": 10000000,
     "wageBudget": 9000000,
@@ -348,7 +348,7 @@
       "primary": "#123B8E",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ger-paderborn.png",
+    "logo": "/assets/clubs/ger-paderborn.svg",
     "reputation": 59,
     "transferBudget": 7000000,
     "wageBudget": 6500000,
@@ -369,7 +369,7 @@
       "primary": "#005CA9",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ger-schalke-04.png",
+    "logo": "/assets/clubs/ger-schalke-04.svg",
     "reputation": 68,
     "transferBudget": 20000000,
     "wageBudget": 15000000,

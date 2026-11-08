@@ -1,0 +1,380 @@
+[
+  {
+    "id": "club:mex-club-america",
+    "name": "Club América",
+    "shortName": "América",
+    "countryId": "country:mex",
+    "city": "Mexico City",
+    "stadium": "Estadio Azteca",
+    "capacity": 83264,
+    "founded": 1916,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/mex-club-america.svg",
+    "reputation": 83,
+    "transferBudget": 122034000,
+    "wageBudget": 292881600,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-cruz-azul",
+    "name": "Cruz Azul",
+    "shortName": "Cruz Azul",
+    "countryId": "country:mex",
+    "city": "Mexico City",
+    "stadium": "Estadio Ciudad de los Deportes",
+    "capacity": 36681,
+    "founded": 1927,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-cruz-azul.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-monterrey",
+    "name": "CF Monterrey",
+    "shortName": "Monterrey",
+    "countryId": "country:mex",
+    "city": "Monterrey",
+    "stadium": "Estadio BBVA",
+    "capacity": 53500,
+    "founded": 1945,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-monterrey.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-tigres-uanl",
+    "name": "Tigres UANL",
+    "shortName": "Tigres",
+    "countryId": "country:mex",
+    "city": "San Nicolás de los Garza",
+    "stadium": "Estadio Universitario",
+    "capacity": 41886,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#002B5C"
+    },
+    "logo": "/assets/clubs/mex-tigres-uanl.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-guadalajara",
+    "name": "CD Guadalajara",
+    "shortName": "Chivas",
+    "countryId": "country:mex",
+    "city": "Guadalajara",
+    "stadium": "Estadio Akron",
+    "capacity": 46232,
+    "founded": 1906,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-guadalajara.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-toluca",
+    "name": "Deportivo Toluca",
+    "shortName": "Toluca",
+    "countryId": "country:mex",
+    "city": "Toluca",
+    "stadium": "Estadio Nemesio Díez",
+    "capacity": 30000,
+    "founded": 1917,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-toluca.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-pumas-unam",
+    "name": "Pumas UNAM",
+    "shortName": "Pumas",
+    "countryId": "country:mex",
+    "city": "Mexico City",
+    "stadium": "Estadio Olímpico Universitario",
+    "capacity": 58445,
+    "founded": 1954,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#C5B358"
+    },
+    "logo": "/assets/clubs/mex-pumas-unam.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-pachuca",
+    "name": "CF Pachuca",
+    "shortName": "Pachuca",
+    "countryId": "country:mex",
+    "city": "Pachuca",
+    "stadium": "Estadio Hidalgo",
+    "capacity": 30000,
+    "founded": 1892,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-pachuca.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-leon",
+    "name": "Club León",
+    "shortName": "León",
+    "countryId": "country:mex",
+    "city": "León",
+    "stadium": "Estadio León",
+    "capacity": 31297,
+    "founded": 1944,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-leon.svg",
+    "reputation": 76,
+    "transferBudget": 85536000,
+    "wageBudget": 205286400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-atlas",
+    "name": "Atlas FC",
+    "shortName": "Atlas",
+    "countryId": "country:mex",
+    "city": "Guadalajara",
+    "stadium": "Estadio Jalisco",
+    "capacity": 55020,
+    "founded": 1916,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mex-atlas.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-santos-laguna",
+    "name": "Santos Laguna",
+    "shortName": "Santos Laguna",
+    "countryId": "country:mex",
+    "city": "Torreón",
+    "stadium": "Estadio Corona",
+    "capacity": 30000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-santos-laguna.svg",
+    "reputation": 75,
+    "transferBudget": 80850000,
+    "wageBudget": 194040000,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-tijuana",
+    "name": "Club Tijuana",
+    "shortName": "Xolos",
+    "countryId": "country:mex",
+    "city": "Tijuana",
+    "stadium": "Estadio Caliente",
+    "capacity": 27333,
+    "founded": 2007,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mex-tijuana.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-atletico-san-luis",
+    "name": "Atlético San Luis",
+    "shortName": "Atl. San Luis",
+    "countryId": "country:mex",
+    "city": "San Luis Potosí",
+    "stadium": "Estadio Alfonso Lastras",
+    "capacity": 25709,
+    "founded": 2013,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-atletico-san-luis.svg",
+    "reputation": 74,
+    "transferBudget": 76296000,
+    "wageBudget": 183110400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-necaxa",
+    "name": "Club Necaxa",
+    "shortName": "Necaxa",
+    "countryId": "country:mex",
+    "city": "Aguascalientes",
+    "stadium": "Estadio Victoria",
+    "capacity": 23851,
+    "founded": 1923,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-necaxa.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-juarez",
+    "name": "FC Juárez",
+    "shortName": "Juárez",
+    "countryId": "country:mex",
+    "city": "Ciudad Juárez",
+    "stadium": "Estadio Olímpico Benito Juárez",
+    "capacity": 19703,
+    "founded": 2015,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/mex-juarez.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-queretaro",
+    "name": "Querétaro FC",
+    "shortName": "Querétaro",
+    "countryId": "country:mex",
+    "city": "Querétaro",
+    "stadium": "Estadio Corregidora",
+    "capacity": 34130,
+    "founded": 1950,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mex-queretaro.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-puebla",
+    "name": "Club Puebla",
+    "shortName": "Puebla",
+    "countryId": "country:mex",
+    "city": "Puebla",
+    "stadium": "Estadio Cuauhtémoc",
+    "capacity": 51726,
+    "founded": 1944,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-puebla.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-mazatlan",
+    "name": "Mazatlán FC",
+    "shortName": "Mazatlán",
+    "countryId": "country:mex",
+    "city": "Mazatlán",
+    "stadium": "Estadio El Encanto",
+    "capacity": 25000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#4F2D7F",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mex-mazatlan.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:mex-liga-mx",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

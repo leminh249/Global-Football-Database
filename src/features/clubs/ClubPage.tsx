@@ -25,6 +25,7 @@ import {
   currentSeason,
   getClubPayroll,
   getClubPlayers,
+  getClubYouthPlayers,
   getClubStaff,
 } from '../../domain/selectors';
 import type {
@@ -56,16 +57,50 @@ function roleLabel(role: 'head_coach' | 'assistant'): string {
 function SquadPanel({
   game,
   club,
-  players,
+  seniorPlayers,
+  youthPlayers,
   season,
 }: {
   game: GameState;
   club: Club;
-  players: Player[];
+  seniorPlayers: Player[];
+  youthPlayers: Player[];
   season: Season;
 }) {
+  const [activeSquad, setActiveSquad] = useState<'senior' | 'u19'>('senior');
+  const players = activeSquad === 'senior' ? seniorPlayers : youthPlayers;
+
   return (
     <div className="space-y-5">
+      <div className="flex items-center gap-2 border-b border-[var(--border)] pb-3">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSquad === 'senior'}
+          onClick={() => setActiveSquad('senior')}
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            activeSquad === 'senior'
+              ? 'bg-[var(--accent)] text-black font-semibold shadow-sm'
+              : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
+          }`}
+        >
+          Đội một ({seniorPlayers.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSquad === 'u19'}
+          onClick={() => setActiveSquad('u19')}
+          className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+            activeSquad === 'u19'
+              ? 'bg-[var(--accent)] text-black font-semibold shadow-sm'
+              : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
+          }`}
+        >
+          Học viện U19 ({youthPlayers.length})
+        </button>
+      </div>
+
       {POSITION_GROUPS.map((group) => {
         const groupPlayers = players
           .filter((player) => POSITION_GROUP[player.position] === group.key)
@@ -105,6 +140,16 @@ function SquadPanel({
             align: 'right',
             render: (player) => (
               <span className="font-semibold text-[var(--text)]">{getOverallRating(player)}</span>
+            ),
+          },
+          {
+            key: 'potential',
+            header: 'Potential',
+            align: 'right',
+            render: (player) => (
+              <span className="font-medium text-emerald-400">
+                {player.attributes.potential ?? '—'}
+              </span>
             ),
           },
           {
@@ -411,6 +456,7 @@ export function ClubPage() {
   const country = getCountryDisplay(game, club.countryId);
   const competition = game.competitions[club.competitionId] ?? null;
   const players = getClubPlayers(game.players, club.id);
+  const youthPlayers = getClubYouthPlayers(game.players, club.id);
   const averageOverall = players.length === 0
     ? 0
     : Math.round(players.reduce((total, player) => total + getOverallRating(player), 0) / players.length);
@@ -474,7 +520,15 @@ export function ClubPage() {
           {
             value: 'squad',
             label: 'Squad',
-            panel: <SquadPanel game={game} club={club} players={players} season={season} />,
+            panel: (
+              <SquadPanel
+                game={game}
+                club={club}
+                seniorPlayers={players}
+                youthPlayers={youthPlayers}
+                season={season}
+              />
+            ),
           },
           {
             value: 'fixtures',

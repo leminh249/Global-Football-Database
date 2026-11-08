@@ -8,6 +8,7 @@ import { advanceOffseasonWeek, fillSquadsFromFreeAgents, startNextSeason } from 
 
 const UCL = 'competition:uefa-champions-league';
 const UEL = 'competition:uefa-europa-league';
+const UECL = 'competition:uefa-conference-league';
 
 const TOP_SIZES: Record<string, number> = {
   'competition:eng-premier-league': 20,
@@ -63,10 +64,16 @@ describe('off-season and season rollover', () => {
     expect(oldSeason.offseasonWeek).toBe(8);
     expect(() => startNextSeason(game)).toThrow(/Start next season is only available/);
 
-    expect(nextSeason.fixtures).toHaveLength(4046);
+    expect(nextSeason.fixtures).toHaveLength(10671);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UCL)).toHaveLength(144);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UEL)).toHaveLength(144);
-    expect(nextSeason.fixtures.filter((fixture) => fixture.week === 1).map((fixture) => fixture.date).every((date) => date === getWeekDate(2026, 1, 'weekend'))).toBe(true);
+    expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UECL)).toHaveLength(144);
+    expect(
+      nextSeason.fixtures
+        .filter((fixture) => fixture.week === 1)
+        .map((fixture) => fixture.date)
+        .every((date) => date === getWeekDate(2026, 1, 'weekend') || date === getWeekDate(2026, 1, 'midweek')),
+    ).toBe(true);
 
     for (const [competitionId, size] of Object.entries(TOP_SIZES)) {
       expect(nextSeason.competitionClubs[competitionId]).toHaveLength(size);
@@ -74,10 +81,16 @@ describe('off-season and season rollover', () => {
     for (const [competitionId, size] of Object.entries(SECOND_SIZES)) {
       expect(nextSeason.competitionClubs[competitionId]).toHaveLength(size);
     }
-    expect(new Set([
+    const topEuropeanClubs = new Set([
       ...nextSeason.competitionClubs[UCL],
       ...nextSeason.competitionClubs[UEL],
-    ]).size).toBe(72);
+    ]);
+    const allEuropeanClubs = new Set([
+      ...topEuropeanClubs,
+      ...nextSeason.competitionClubs[UECL],
+    ]);
+    expect(topEuropeanClubs.size).toBe(72);
+    expect(allEuropeanClubs.size).toBe(108);
 
     const relegated = new Set(Object.values(game.clubs)
       .filter((club) => club.promotionHistory.some((record) => (
@@ -85,23 +98,25 @@ describe('off-season and season rollover', () => {
       )))
       .map((club) => club.id));
     expect(relegated.size).toBe(15);
-    const europeanClubs = new Set([
-      ...nextSeason.competitionClubs[UCL],
-      ...nextSeason.competitionClubs[UEL],
-    ]);
     for (const clubId of relegated) {
-      expect(europeanClubs.has(clubId)).toBe(false);
+      expect(allEuropeanClubs.has(clubId)).toBe(false);
     }
-    for (const clubId of europeanClubs) {
+    for (const clubId of topEuropeanClubs) {
       expect(game.clubs[clubId].tier).toBe(1);
     }
 
     const activePlayers = Object.values(game.players).filter((player) => !player.retired);
     const activeStaff = Object.values(game.staff).filter((member) => !member.retired);
     for (const club of Object.values(game.clubs)) {
-      const squad = activePlayers.filter((player) => player.clubId === club.id);
+      const squad = activePlayers.filter(
+        (player) => player.clubId === club.id && (player.squad ?? 'senior') === 'senior',
+      );
       expect(squad.length).toBeGreaterThanOrEqual(22);
       expect(squad.length).toBeLessThanOrEqual(26);
+      const youthSquad = activePlayers.filter(
+        (player) => player.clubId === club.id && player.squad === 'u19',
+      );
+      expect(youthSquad.length).toBeGreaterThanOrEqual(15);
       expect(activeStaff.filter((member) => member.clubId === club.id)).toHaveLength(2);
       expect(club.transferBudget).toBeGreaterThanOrEqual(0);
       expect(club.wageBudget).toBeGreaterThanOrEqual(getClubPayroll(game.players, club.id));

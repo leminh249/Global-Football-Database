@@ -65,9 +65,14 @@ export function AppLayout() {
                     title="Create or import a career"
                     description="Start a seeded world or bring back an exported save to unlock competitions, squads, transfers, and match history."
                     action={
-                      <Link to="/data" className={buttonClasses()}>
-                        Open data
-                      </Link>
+                      <div className="flex flex-wrap items-center justify-center gap-3">
+                        <Link to="/welcome" className={buttonClasses()}>
+                          Career Hub
+                        </Link>
+                        <Link to="/data" className={buttonClasses({ variant: 'secondary' })}>
+                          Open data
+                        </Link>
+                      </div>
                     }
                   />
                 )}

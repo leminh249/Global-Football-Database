@@ -16,10 +16,15 @@ import { SearchPage } from '../features/search/SearchPage';
 import { StaffMemberPage } from '../features/staff/StaffMemberPage';
 import { StaffPage } from '../features/staff/StaffPage';
 import { TransfersPage } from '../features/transfers/TransfersPage';
+import { WelcomePage } from '../features/welcome/WelcomePage';
 import { PlaceholderPage } from '../features/PlaceholderPage';
 import { AppLayout } from './layout/AppLayout';
 
 export const appRoutes: RouteObject[] = [
+  {
+    path: '/welcome',
+    element: <WelcomePage />,
+  },
   {
     path: '/',
     element: <AppLayout />,

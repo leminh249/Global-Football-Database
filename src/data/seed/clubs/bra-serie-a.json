@@ -1,0 +1,422 @@
+[
+  {
+    "id": "club:bra-flamengo",
+    "name": "CR Flamengo",
+    "shortName": "Flamengo",
+    "countryId": "country:bra",
+    "city": "Rio de Janeiro",
+    "stadium": "Maracanã",
+    "capacity": 78838,
+    "founded": 1895,
+    "colors": {
+      "primary": "#C52613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-flamengo.svg",
+    "reputation": 85,
+    "transferBudget": 133650000,
+    "wageBudget": 320760000,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-palmeiras",
+    "name": "SE Palmeiras",
+    "shortName": "Palmeiras",
+    "countryId": "country:bra",
+    "city": "São Paulo",
+    "stadium": "Allianz Parque",
+    "capacity": 43713,
+    "founded": 1914,
+    "colors": {
+      "primary": "#006437",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-palmeiras.svg",
+    "reputation": 85,
+    "transferBudget": 133650000,
+    "wageBudget": 320760000,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-botafogo",
+    "name": "Botafogo FR",
+    "shortName": "Botafogo",
+    "countryId": "country:bra",
+    "city": "Rio de Janeiro",
+    "stadium": "Estádio Nilton Santos",
+    "capacity": 44661,
+    "founded": 1904,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-botafogo.svg",
+    "reputation": 83,
+    "transferBudget": 122034000,
+    "wageBudget": 292881600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-atletico-mineiro",
+    "name": "Atlético Mineiro",
+    "shortName": "Atlético-MG",
+    "countryId": "country:bra",
+    "city": "Belo Horizonte",
+    "stadium": "Arena MRV",
+    "capacity": 46000,
+    "founded": 1908,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-atletico-mineiro.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-sao-paulo",
+    "name": "São Paulo FC",
+    "shortName": "São Paulo",
+    "countryId": "country:bra",
+    "city": "São Paulo",
+    "stadium": "MorumBIS",
+    "capacity": 66795,
+    "founded": 1930,
+    "colors": {
+      "primary": "#FE0000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-sao-paulo.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-fluminense",
+    "name": "Fluminense FC",
+    "shortName": "Fluminense",
+    "countryId": "country:bra",
+    "city": "Rio de Janeiro",
+    "stadium": "Maracanã",
+    "capacity": 78838,
+    "founded": 1902,
+    "colors": {
+      "primary": "#870A28",
+      "secondary": "#00613C"
+    },
+    "logo": "/assets/clubs/bra-fluminense.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-internacional",
+    "name": "SC Internacional",
+    "shortName": "Internacional",
+    "countryId": "country:bra",
+    "city": "Porto Alegre",
+    "stadium": "Estádio Beira-Rio",
+    "capacity": 50842,
+    "founded": 1909,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-internacional.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-gremio",
+    "name": "Grêmio FBPA",
+    "shortName": "Grêmio",
+    "countryId": "country:bra",
+    "city": "Porto Alegre",
+    "stadium": "Arena do Grêmio",
+    "capacity": 55662,
+    "founded": 1903,
+    "colors": {
+      "primary": "#0D80BF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-gremio.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-corinthians",
+    "name": "SC Corinthians Paulista",
+    "shortName": "Corinthians",
+    "countryId": "country:bra",
+    "city": "São Paulo",
+    "stadium": "Neo Química Arena",
+    "capacity": 49205,
+    "founded": 1910,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-corinthians.svg",
+    "reputation": 81,
+    "transferBudget": 110946000,
+    "wageBudget": 266270400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-cruzeiro",
+    "name": "Cruzeiro EC",
+    "shortName": "Cruzeiro",
+    "countryId": "country:bra",
+    "city": "Belo Horizonte",
+    "stadium": "Mineirão",
+    "capacity": 61927,
+    "founded": 1921,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-cruzeiro.svg",
+    "reputation": 80,
+    "transferBudget": 105600000,
+    "wageBudget": 253440000,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-fortaleza",
+    "name": "Fortaleza EC",
+    "shortName": "Fortaleza",
+    "countryId": "country:bra",
+    "city": "Fortaleza",
+    "stadium": "Castelão",
+    "capacity": 63903,
+    "founded": 1918,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/bra-fortaleza.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-bahia",
+    "name": "EC Bahia",
+    "shortName": "Bahia",
+    "countryId": "country:bra",
+    "city": "Salvador",
+    "stadium": "Arena Fonte Nova",
+    "capacity": 47907,
+    "founded": 1931,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/bra-bahia.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-athletico-paranaense",
+    "name": "Athletico Paranaense",
+    "shortName": "Athletico-PR",
+    "countryId": "country:bra",
+    "city": "Curitiba",
+    "stadium": "Ligga Arena",
+    "capacity": 42372,
+    "founded": 1924,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-athletico-paranaense.svg",
+    "reputation": 79,
+    "transferBudget": 100386000,
+    "wageBudget": 240926400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-vasco-da-gama",
+    "name": "CR Vasco da Gama",
+    "shortName": "Vasco",
+    "countryId": "country:bra",
+    "city": "Rio de Janeiro",
+    "stadium": "São Januário",
+    "capacity": 21880,
+    "founded": 1898,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-vasco-da-gama.svg",
+    "reputation": 78,
+    "transferBudget": 95304000,
+    "wageBudget": 228729600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-red-bull-bragantino",
+    "name": "Red Bull Bragantino",
+    "shortName": "Bragantino",
+    "countryId": "country:bra",
+    "city": "Bragança Paulista",
+    "stadium": "Estádio Nabi Abi Chedid",
+    "capacity": 17022,
+    "founded": 1928,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/bra-red-bull-bragantino.svg",
+    "reputation": 77,
+    "transferBudget": 90354000,
+    "wageBudget": 216849600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-cuiaba",
+    "name": "Cuiabá EC",
+    "shortName": "Cuiabá",
+    "countryId": "country:bra",
+    "city": "Cuiabá",
+    "stadium": "Arena Pantanal",
+    "capacity": 44097,
+    "founded": 2001,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFD100"
+    },
+    "logo": "/assets/clubs/bra-cuiaba.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-juventude",
+    "name": "EC Juventude",
+    "shortName": "Juventude",
+    "countryId": "country:bra",
+    "city": "Caxias do Sul",
+    "stadium": "Estádio Alfredo Jaconi",
+    "capacity": 19924,
+    "founded": 1913,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-juventude.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-vitoria",
+    "name": "EC Vitória",
+    "shortName": "Vitória",
+    "countryId": "country:bra",
+    "city": "Salvador",
+    "stadium": "Barradão",
+    "capacity": 30618,
+    "founded": 1899,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-vitoria.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-criciuma",
+    "name": "Criciúma EC",
+    "shortName": "Criciúma",
+    "countryId": "country:bra",
+    "city": "Criciúma",
+    "stadium": "Estádio Heriberto Hülse",
+    "capacity": 19300,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FFD100",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-criciuma.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-atletico-goianiense",
+    "name": "Atlético Goianiense",
+    "shortName": "Atlético-GO",
+    "countryId": "country:bra",
+    "city": "Goiânia",
+    "stadium": "Estádio Antônio Accioly",
+    "capacity": 12500,
+    "founded": 1937,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-atletico-goianiense.svg",
+    "reputation": 71,
+    "transferBudget": 63426000,
+    "wageBudget": 152222400,
+    "competitionId": "competition:bra-serie-a",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

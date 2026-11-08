@@ -62,6 +62,99 @@ describe('read models', () => {
     expect(getTopAssists(game, season.id, competition.id)[0]).toMatchObject({ goals: 0, assists: 6 });
   });
 
+  it('separates top scorers and assists per competition including Champions League and Europa League', () => {
+    const ucl = makeCompetition({
+      id: 'competition:uefa-champions-league',
+      name: 'UEFA Champions League',
+      type: 'continental',
+      countryId: null,
+      tier: null,
+      teamCount: 36,
+      format: 'continental_league_phase',
+    });
+    const uel = makeCompetition({
+      id: 'competition:uefa-europa-league',
+      name: 'UEFA Europa League',
+      type: 'continental',
+      countryId: null,
+      tier: null,
+      teamCount: 36,
+      format: 'continental_league_phase',
+    });
+    const leagueMatch = makeMatch({
+      id: 'match:league-1',
+      fixtureId: 'fixture:1',
+      competitionId: competition.id,
+      homeClubId: clubs[0].id,
+      awayClubId: clubs[1].id,
+      homeScore: 3,
+      awayScore: 1,
+      homeLineup: { formation: '4-3-3', starters: ['player:a'], bench: [], captainId: 'player:a' },
+      awayLineup: { formation: '4-3-3', starters: ['player:b'], bench: [], captainId: 'player:b' },
+      playerRatings: { 'player:a': 8.8, 'player:b': 7.1 },
+      events: [
+        { id: 'e1', minute: 10, type: 'goal', clubId: clubs[0].id, playerId: 'player:a', scoreAfter: { home: 1, away: 0 } },
+        { id: 'e2', minute: 25, type: 'goal', clubId: clubs[0].id, playerId: 'player:a', scoreAfter: { home: 2, away: 0 } },
+        { id: 'e3', minute: 50, type: 'penalty_goal', clubId: clubs[0].id, playerId: 'player:a', scoreAfter: { home: 3, away: 0 } },
+        { id: 'e4', minute: 70, type: 'goal', clubId: clubs[1].id, playerId: 'player:b', scoreAfter: { home: 3, away: 1 } },
+      ],
+    });
+    const uclMatch = makeMatch({
+      id: 'match:ucl-1',
+      fixtureId: 'fixture:ucl-1',
+      competitionId: ucl.id,
+      homeClubId: clubs[1].id,
+      awayClubId: clubs[0].id,
+      homeScore: 2,
+      awayScore: 0,
+      homeLineup: { formation: '4-3-3', starters: ['player:b'], bench: [], captainId: 'player:b' },
+      awayLineup: { formation: '4-3-3', starters: ['player:a'], bench: [], captainId: 'player:a' },
+      playerRatings: { 'player:b': 8.6, 'player:a': 6.4 },
+      events: [
+        { id: 'e5', minute: 15, type: 'goal', clubId: clubs[1].id, playerId: 'player:b', relatedPlayerId: 'player:b', scoreAfter: { home: 1, away: 0 } },
+        { id: 'e6', minute: 80, type: 'goal', clubId: clubs[1].id, playerId: 'player:b', scoreAfter: { home: 2, away: 0 } },
+      ],
+    });
+
+    const multiCompSeason = makeSeason({
+      ...season,
+      competitionClubs: {
+        [competition.id]: [clubs[0].id, clubs[1].id],
+        [ucl.id]: [clubs[0].id, clubs[1].id],
+        [uel.id]: [clubs[2].id, clubs[3].id],
+      },
+      matches: {
+        [leagueMatch.id]: leagueMatch,
+        [uclMatch.id]: uclMatch,
+      },
+    });
+    const multiCompGame = makeGameState({
+      ...game,
+      competitions: {
+        [competition.id]: competition,
+        [ucl.id]: ucl,
+        [uel.id]: uel,
+      },
+      seasons: [multiCompSeason],
+      currentSeasonId: multiCompSeason.id,
+    });
+
+    const leagueScorers = getTopScorers(multiCompGame, multiCompSeason.id, competition.id);
+    expect(leagueScorers.map((r) => ({ id: r.playerId, goals: r.goals, apps: r.appearances }))).toEqual([
+      { id: 'player:a', goals: 3, apps: 1 },
+      { id: 'player:b', goals: 1, apps: 1 },
+    ]);
+
+    const uclScorers = getTopScorers(multiCompGame, multiCompSeason.id, ucl.id);
+    expect(uclScorers.map((r) => ({ id: r.playerId, goals: r.goals, apps: r.appearances }))).toEqual([
+      { id: 'player:b', goals: 2, apps: 1 },
+      { id: 'player:a', goals: 0, apps: 1 },
+    ]);
+
+    const uelScorers = getTopScorers(multiCompGame, multiCompSeason.id, uel.id);
+    expect(uelScorers).toEqual([]);
+  });
+
   it('keeps the finished season scoring charts during the off-season', () => {
     const finishedSeason = makeSeason({
       ...season,

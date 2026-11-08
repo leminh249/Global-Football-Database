@@ -1,7 +1,7 @@
 import { loadCountries, loadNamePools } from '../../data/seedData';
 import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import { currentSeason, getClubPlayers, getClubStaff } from '../../domain/selectors';
+import { currentSeason } from '../../domain/selectors';
 import type {
   GameState,
   Player,
@@ -250,10 +250,17 @@ export function processYouthIntake(state: GameState, rng: Rng): void {
   const countries = countryMap();
   const namePools = loadNamePools();
   const existingIds = new Set(Object.keys(state.players));
+  const seniorByClub = new Map<string, Player[]>();
+  for (const player of Object.values(state.players)) {
+    if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
+    const list = seniorByClub.get(player.clubId);
+    if (list) list.push(player);
+    else seniorByClub.set(player.clubId, [player]);
+  }
 
   for (const clubId of Object.keys(state.clubs).sort()) {
     if (!state.clubs[clubId]) continue;
-    let squad = getClubPlayers(state.players, clubId);
+    let squad = seniorByClub.get(clubId) ?? [];
 
     while (squad.length > MAX_SQUAD) {
       const released = lowestRated(squad);
@@ -293,11 +300,18 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
   const countries = countryMap();
   const namePools = loadNamePools();
   const existingIds = new Set(Object.keys(state.staff));
+  const staffByClub = new Map<string, Staff[]>();
+  for (const member of Object.values(state.staff)) {
+    if (!member.clubId || member.retired) continue;
+    const list = staffByClub.get(member.clubId);
+    if (list) list.push(member);
+    else staffByClub.set(member.clubId, [member]);
+  }
 
   for (const clubId of Object.keys(state.clubs).sort()) {
     const club = state.clubs[clubId];
     if (!club) continue;
-    const existing = getClubStaff(state.staff, clubId);
+    const existing = staffByClub.get(clubId) ?? [];
     const missingRoles: Staff['role'][] = (['head_coach', 'assistant'] as const)
       .filter((role) => !existing.some((member) => member.role === role));
     if (missingRoles.length === 0) continue;
@@ -330,6 +344,7 @@ export function finalizeSeasonHistory(state: GameState): void {
         appearances: player.seasonStats.appearances,
         goals: player.seasonStats.goals,
         assists: player.seasonStats.assists,
+        ratingSum: Math.round(player.seasonStats.ratingSum * 10) / 10,
       };
       const existingIndex = player.clubHistory.findIndex((history) => (
         history.seasonId === season.id && history.clubId === player.clubId

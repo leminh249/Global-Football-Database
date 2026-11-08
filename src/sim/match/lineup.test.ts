@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { createRng } from '../rng';
 import { generateClubStaff } from '../generation/staff';
-import { generateSquad } from '../generation/players';
+import { generateSquad, generateYouthSquad } from '../generation/players';
 import { selectLineup } from './lineup';
 
 const club = loadClubs().find((c) => c.id === 'club:eng-arsenal')!;
@@ -61,5 +61,33 @@ describe('selectLineup', () => {
     const lineup = selectLineup({ club, players: depleted, staff, rng: createRng('lineup-4') });
     expect(lineup.starters).toHaveLength(11);
     expect(lineup.starters.some((id) => squad.find((player) => player.id === id)?.position === 'GK')).toBe(false);
+  });
+
+  it('calls up an available U19 youth player when senior squad is depleted by injury', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('callup-senior'), seasonYear: 2025 });
+    const youthSquad = generateYouthSquad({ club, countries, namePools, rng: createRng('callup-youth'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('callup-staff'), seasonYear: 2025 });
+
+    let injuredCount = 0;
+    const depletedSenior = squad.map((p) => {
+      if (p.position !== 'GK' && injuredCount < 10) {
+        injuredCount += 1;
+        return { ...p, injury: { type: 'Torn Hamstring', weeksOut: 6, occurredWeek: 1 } };
+      }
+      return p;
+    });
+
+    const lineup = selectLineup({
+      club,
+      players: depletedSenior,
+      youthPlayers: youthSquad,
+      staff,
+      rng: createRng('callup-test-rng'),
+    });
+
+    const matchdaySquadIds = new Set([...lineup.starters, ...lineup.bench]);
+    const youthCalledUp = youthSquad.filter((yp) => matchdaySquadIds.has(yp.id));
+    expect(youthCalledUp.length).toBeGreaterThanOrEqual(1);
+    expect(lineup.bench.length + lineup.starters.length).toBe(18);
   });
 });

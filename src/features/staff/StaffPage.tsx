@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Flag } from '../../components/domain';
+import { ClubLogo, Flag } from '../../components/domain';
 import {
   Card,
   DataTable,
@@ -72,14 +72,18 @@ export function StaffPage() {
     {
       key: 'name',
       header: 'Name',
-      render: (member) => (
-        <Link
-          to={`/staff/${member.id}`}
-          className="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-        >
-          {member.displayName}
-        </Link>
-      ),
+      render: (member) => {
+        const country = getCountryDisplay(game, member.nationalityId);
+        return (
+          <Link
+            to={`/staff/${member.id}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Flag country={country} width={20} />
+            <span className="whitespace-nowrap">{member.displayName}</span>
+          </Link>
+        );
+      },
     },
     {
       key: 'role',
@@ -97,9 +101,10 @@ export function StaffPage() {
         return (
           <Link
             to={`/clubs/${member.clubId}`}
-            className="whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
-            {club.name}
+            <ClubLogo club={club} size={20} />
+            <span>{club.name}</span>
           </Link>
         );
       },

@@ -12,7 +12,7 @@
       "primary": "#FFFFFF",
       "secondary": "#164A7B"
     },
-    "logo": "/assets/clubs/esp-albacete.png",
+    "logo": "/assets/clubs/esp-albacete.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
@@ -33,7 +33,7 @@
       "primary": "#DA291C",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-almeria.png",
+    "logo": "/assets/clubs/esp-almeria.svg",
     "reputation": 65,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -54,7 +54,7 @@
       "primary": "#003DA5",
       "secondary": "#D22030"
     },
-    "logo": "/assets/clubs/esp-andorra.png",
+    "logo": "/assets/clubs/esp-andorra.svg",
     "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
@@ -75,7 +75,7 @@
       "primary": "#000000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-burgos.png",
+    "logo": "/assets/clubs/esp-burgos.svg",
     "reputation": 60,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
@@ -96,7 +96,7 @@
       "primary": "#FFD500",
       "secondary": "#0059A8"
     },
-    "logo": "/assets/clubs/esp-cadiz.png",
+    "logo": "/assets/clubs/esp-cadiz.svg",
     "reputation": 62,
     "transferBudget": 6000000,
     "wageBudget": 5500000,
@@ -117,7 +117,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/esp-castellon.png",
+    "logo": "/assets/clubs/esp-castellon.svg",
     "reputation": 59,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-ceuta.png",
+    "logo": "/assets/clubs/esp-ceuta.svg",
     "reputation": 47,
     "transferBudget": 1500000,
     "wageBudget": 3000000,
@@ -159,7 +159,7 @@
       "primary": "#FFFFFF",
       "secondary": "#009639"
     },
-    "logo": "/assets/clubs/esp-cordoba.png",
+    "logo": "/assets/clubs/esp-cordoba.svg",
     "reputation": 58,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
@@ -180,7 +180,7 @@
       "primary": "#1B417D",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-cultural-leonesa.png",
+    "logo": "/assets/clubs/esp-cultural-leonesa.svg",
     "reputation": 52,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
@@ -201,7 +201,7 @@
       "primary": "#004B84",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-deportivo-la-coruna.png",
+    "logo": "/assets/clubs/esp-deportivo-la-coruna.svg",
     "reputation": 68,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
@@ -222,7 +222,7 @@
       "primary": "#003DA5",
       "secondary": "#D71920"
     },
-    "logo": "/assets/clubs/esp-eibar.png",
+    "logo": "/assets/clubs/esp-eibar.svg",
     "reputation": 61,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
@@ -243,7 +243,7 @@
       "primary": "#FFFFFF",
       "secondary": "#DA291C"
     },
-    "logo": "/assets/clubs/esp-granada.png",
+    "logo": "/assets/clubs/esp-granada.svg",
     "reputation": 66,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -264,7 +264,7 @@
       "primary": "#19398A",
       "secondary": "#DA291C"
     },
-    "logo": "/assets/clubs/esp-huesca.png",
+    "logo": "/assets/clubs/esp-huesca.svg",
     "reputation": 57,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
@@ -285,7 +285,7 @@
       "primary": "#FFE500",
       "secondary": "#0E4A9E"
     },
-    "logo": "/assets/clubs/esp-las-palmas.png",
+    "logo": "/assets/clubs/esp-las-palmas.svg",
     "reputation": 68,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
@@ -306,7 +306,7 @@
       "primary": "#0055A5",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-leganes.png",
+    "logo": "/assets/clubs/esp-leganes.svg",
     "reputation": 63,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -327,7 +327,7 @@
       "primary": "#36A9E1",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-malaga.png",
+    "logo": "/assets/clubs/esp-malaga.svg",
     "reputation": 65,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
@@ -348,7 +348,7 @@
       "primary": "#D71920",
       "secondary": "#231F20"
     },
-    "logo": "/assets/clubs/esp-mirandes.png",
+    "logo": "/assets/clubs/esp-mirandes.svg",
     "reputation": 54,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
@@ -369,7 +369,7 @@
       "primary": "#FFFFFF",
       "secondary": "#009B48"
     },
-    "logo": "/assets/clubs/esp-racing-santander.png",
+    "logo": "/assets/clubs/esp-racing-santander.svg",
     "reputation": 65,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -390,7 +390,7 @@
       "primary": "#1A5DA2",
       "secondary": "#FFFFFF"
     },
-    "logo": null,
+    "logo": "/assets/clubs/esp-real-sociedad-b.svg",
     "reputation": 50,
     "transferBudget": 1000000,
     "wageBudget": 3000000,
@@ -411,7 +411,7 @@
       "primary": "#D71920",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/esp-sporting-gijon.png",
+    "logo": "/assets/clubs/esp-sporting-gijon.svg",
     "reputation": 66,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
@@ -432,7 +432,7 @@
       "primary": "#FFFFFF",
       "secondary": "#5A2F81"
     },
-    "logo": "/assets/clubs/esp-valladolid.png",
+    "logo": "/assets/clubs/esp-valladolid.svg",
     "reputation": 64,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
@@ -453,7 +453,7 @@
       "primary": "#FFFFFF",
       "secondary": "#0A46A0"
     },
-    "logo": "/assets/clubs/esp-zaragoza.png",
+    "logo": "/assets/clubs/esp-zaragoza.svg",
     "reputation": 60,
     "transferBudget": 5000000,
     "wageBudget": 5000000,

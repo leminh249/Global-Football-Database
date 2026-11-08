@@ -1,12 +1,13 @@
-import { ArrowRight, Trophy } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { ClubLogo } from '../../components/domain';
-import { Badge, Card, PageHeader, ProgressBar } from '../../components/ui';
+import { ArrowRight, Globe, Trophy } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ClubLogo, Flag } from '../../components/domain';
+import { Badge, Button, Card, PageHeader, ProgressBar, Select } from '../../components/ui';
 import { cn, formatDate, formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, Season, Transfer } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferClubName, getTransferPerson } from '../transfers/transferDisplay';
 import {
   getChampion,
@@ -56,7 +57,9 @@ function TransferRows({
     <ul className="divide-y divide-[var(--border)]/60">
       {transfers.map((transfer) => {
         const person = getTransferPerson(game, transfer);
-        const move = `${getTransferClubName(game, transfer.fromClubId)} → ${getTransferClubName(game, transfer.toClubId)}`;
+        const country = person.nationalityId ? getCountryDisplay(game, person.nationalityId) : null;
+        const fromClub = transfer.fromClubId ? getClubDisplay(game, transfer.fromClubId) : null;
+        const toClub = transfer.toClubId ? getClubDisplay(game, transfer.toClubId) : null;
 
         return (
           <li key={transfer.id} className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0">
@@ -64,15 +67,23 @@ function TransferRows({
               {person.profile ? (
                 <Link
                   to={person.profile}
-                  className="truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                 >
-                  {person.name}
+                  {country ? <Flag country={country} width={20} /> : null}
+                  <span className="truncate">{person.name}</span>
                 </Link>
               ) : (
-                <p className="truncate text-sm font-medium text-[var(--text)]">{person.name}</p>
+                <p className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)]">
+                  {country ? <Flag country={country} width={20} /> : null}
+                  <span className="truncate">{person.name}</span>
+                </p>
               )}
-              <p className={cn('mt-0.5 truncate text-xs text-[var(--muted)]', compact && 'max-w-56')}>
-                {move}
+              <p className={cn('mt-1 flex items-center gap-1.5 truncate text-xs text-[var(--muted)]', compact && 'max-w-56')}>
+                {fromClub ? <ClubLogo club={fromClub} size={14} /> : null}
+                <span className="truncate">{getTransferClubName(game, transfer.fromClubId)}</span>
+                <span aria-hidden="true">→</span>
+                {toClub ? <ClubLogo club={toClub} size={14} /> : null}
+                <span className="truncate">{getTransferClubName(game, transfer.toClubId)}</span>
               </p>
             </div>
             <span className="shrink-0 text-xs font-medium tabular-nums text-[var(--muted)]">
@@ -223,13 +234,22 @@ function FeaturedFixture({
 
 export function DashboardPage() {
   const game = useCareerStore((state) => state.career);
+  const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
+  const currentWorldName = useCareerStore((state) => state.currentWorldName);
+  const navigate = useNavigate();
+  const [scorerCompetitionId, setScorerCompetitionId] = useState('all');
   if (!game) return null;
 
   const season = currentSeason(game);
   const transferStatus = getTransferWindowStatus(season);
   const fixturesPlayed = season.fixtures.filter((fixture) => fixture.status === 'completed').length;
   const featured = getFeaturedFixtures(game, season, season.currentWeek, 6);
-  const scorers = getTopScorers(game, season.id, undefined, 8);
+  const scorers = getTopScorers(
+    game,
+    season.id,
+    scorerCompetitionId === 'all' ? undefined : scorerCompetitionId,
+    8,
+  );
   const transfers = [...season.transfers]
     .sort((a, b) => b.week - a.week || b.id.localeCompare(a.id))
     .slice(0, 8);
@@ -250,6 +270,26 @@ export function DashboardPage() {
         title="Dashboard"
         eyebrow={formatSeasonLabel(season.year)}
         description={phaseDescription}
+        actions={
+          <div className="flex items-center gap-2">
+            {currentWorldName ? (
+              <Badge tone="neutral" className="hidden sm:inline-flex text-xs">
+                {currentWorldName}
+              </Badge>
+            ) : null}
+            <Button
+              variant="secondary"
+              onClick={() => {
+                exitToCareerHub();
+                navigate('/welcome');
+              }}
+              className="inline-flex items-center gap-1.5"
+            >
+              <Globe className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+              Đổi World
+            </Button>
+          </div>
+        }
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -378,12 +418,28 @@ export function DashboardPage() {
             title="Top scorers"
             actions={<Trophy className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />}
           >
+            <div className="mb-3">
+              <Select
+                label="Top scorers competition"
+                value={scorerCompetitionId}
+                onChange={(event) => setScorerCompetitionId(event.target.value)}
+              >
+                <option value="all">All competitions</option>
+                {allCompetitions.map((competition) => (
+                  <option key={competition.id} value={competition.id}>
+                    {competition.name}
+                  </option>
+                ))}
+              </Select>
+            </div>
             {scorers.length === 0 ? (
               <p className="text-sm text-[var(--muted)]">No goals scored yet.</p>
             ) : (
               <ol className="divide-y divide-[var(--border)]/60">
                 {scorers.map((scorer, index) => {
                   const club = scorer.clubId ? getClubDisplay(game, scorer.clubId) : null;
+                  const player = game.players[scorer.playerId];
+                  const country = player ? getCountryDisplay(game, player.nationalityId) : null;
 
                   return (
                     <li key={scorer.playerId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
@@ -393,13 +449,15 @@ export function DashboardPage() {
                       <div className="min-w-0 flex-1">
                         <Link
                           to={`/players/${scorer.playerId}`}
-                          className="block truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                          className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                         >
-                          {scorer.name}
+                          {country ? <Flag country={country} width={20} /> : null}
+                          <span className="truncate">{scorer.name}</span>
                         </Link>
-                        <p className="truncate text-xs text-[var(--muted)]">
-                          {club?.shortName ?? 'Free agent'}
-                        </p>
+                        <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[var(--muted)]">
+                          {club ? <ClubLogo club={club} size={14} /> : null}
+                          <span className="truncate">{club?.shortName ?? 'Free agent'}</span>
+                        </div>
                       </div>
                       <div className="shrink-0 text-right">
                         <p className="text-sm font-semibold tabular-nums text-[var(--text)]">{scorer.goals}G</p>

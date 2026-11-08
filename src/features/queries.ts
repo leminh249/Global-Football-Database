@@ -211,6 +211,86 @@ function pastSeasonScorers(
   return [...rows.values()];
 }
 
+function competitionMatchScorers(
+  state: GameState,
+  season: Season,
+  competitionId: CompetitionId,
+): ScorerRow[] {
+  const matches = Object.values(season.matches)
+    .filter((match) => match.competitionId === competitionId);
+  if (matches.length === 0) return [];
+
+  const rows = new Map<PlayerId, ScorerRow>();
+  const appearancesByClub = new Map<PlayerId, Map<ClubId, number>>();
+
+  const ensureRow = (playerId: PlayerId, fallbackClubId: ClubId | null): ScorerRow | null => {
+    const existing = rows.get(playerId);
+    if (existing) return existing;
+    const player = state.players[playerId];
+    if (!player) return null;
+    const created: ScorerRow = {
+      playerId,
+      name: player.displayName,
+      clubId: fallbackClubId ?? player.clubId,
+      goals: 0,
+      assists: 0,
+      appearances: 0,
+    };
+    rows.set(playerId, created);
+    return created;
+  };
+
+  for (const match of matches) {
+    const homeSet = new Set([...match.homeLineup.starters, ...match.homeLineup.bench]);
+    const awaySet = new Set([...match.awayLineup.starters, ...match.awayLineup.bench]);
+    const clubForPlayer = (playerId: PlayerId): ClubId | null => {
+      if (homeSet.has(playerId)) return match.homeClubId;
+      if (awaySet.has(playerId)) return match.awayClubId;
+      return state.players[playerId]?.clubId ?? null;
+    };
+
+    for (const playerId of Object.keys(match.playerRatings)) {
+      const clubId = clubForPlayer(playerId);
+      const row = ensureRow(playerId, clubId);
+      if (!row) continue;
+      row.appearances += 1;
+      if (clubId) {
+        const clubMap = appearancesByClub.get(playerId) ?? new Map<ClubId, number>();
+        clubMap.set(clubId, (clubMap.get(clubId) ?? 0) + 1);
+        appearancesByClub.set(playerId, clubMap);
+      }
+    }
+
+    for (const event of match.events) {
+      if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
+      if (event.playerId) {
+        const row = ensureRow(event.playerId, event.clubId ?? clubForPlayer(event.playerId));
+        if (row) row.goals += 1;
+      }
+      if (event.relatedPlayerId) {
+        const row = ensureRow(event.relatedPlayerId, event.clubId ?? clubForPlayer(event.relatedPlayerId));
+        if (row) row.assists += 1;
+      }
+    }
+  }
+
+  for (const row of rows.values()) {
+    const clubAppearances = appearancesByClub.get(row.playerId);
+    if (!clubAppearances) continue;
+    let bestClub: ClubId | null = row.clubId;
+    let bestAppearances = -1;
+    for (const [clubId, appearances] of clubAppearances) {
+      if (appearances > bestAppearances || (appearances === bestAppearances && clubId.localeCompare(bestClub ?? '') < 0)) {
+        bestClub = clubId;
+        bestAppearances = appearances;
+      }
+    }
+    row.clubId = bestClub;
+  }
+
+  return [...rows.values()];
+}
+
 function seasonPlayerRows(
   state: GameState,
   seasonId: SeasonId,
@@ -218,6 +298,9 @@ function seasonPlayerRows(
 ): ScorerRow[] {
   const season = state.seasons.find((candidate) => candidate.id === seasonId);
   if (!season) return [];
+  if (competitionId !== undefined && Object.keys(season.matches).length > 0) {
+    return competitionMatchScorers(state, season, competitionId);
+  }
   if (season.id !== state.currentSeasonId) return pastSeasonScorers(state, season, competitionId);
 
   // finalizeSeasonHistory clears live season stats at the first off-season
@@ -288,7 +371,7 @@ export function getChampion(
 
   const fixtures = season.fixtures.filter((fixture) => fixture.competitionId === competitionId);
 
-  if (competition.type === 'continental') {
+  if (competition.type !== 'league') {
     if (season.continentalStages[competitionId] !== 'complete') return null;
     const final = fixtures.find((fixture) => fixture.stage === 'final' && fixture.matchId !== null);
     if (!final?.matchId) return null;

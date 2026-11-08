@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:sco-celtic",
+    "name": "Celtic FC",
+    "shortName": "Celtic",
+    "countryId": "country:sco",
+    "city": "Glasgow",
+    "stadium": "Celtic Park",
+    "capacity": 60411,
+    "founded": 1887,
+    "colors": {
+      "primary": "#018749",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-celtic.svg",
+    "reputation": 84,
+    "transferBudget": 127776000,
+    "wageBudget": 306662400,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-rangers",
+    "name": "Rangers FC",
+    "shortName": "Rangers",
+    "countryId": "country:sco",
+    "city": "Glasgow",
+    "stadium": "Ibrox Stadium",
+    "capacity": 51587,
+    "founded": 1872,
+    "colors": {
+      "primary": "#1B458F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-rangers.svg",
+    "reputation": 82,
+    "transferBudget": 116424000,
+    "wageBudget": 279417600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-hearts",
+    "name": "Heart of Midlothian",
+    "shortName": "Hearts",
+    "countryId": "country:sco",
+    "city": "Edinburgh",
+    "stadium": "Tynecastle Park",
+    "capacity": 19852,
+    "founded": 1874,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-hearts.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-aberdeen",
+    "name": "Aberdeen FC",
+    "shortName": "Aberdeen",
+    "countryId": "country:sco",
+    "city": "Aberdeen",
+    "stadium": "Pittodrie Stadium",
+    "capacity": 20866,
+    "founded": 1903,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-aberdeen.svg",
+    "reputation": 73,
+    "transferBudget": 71874000,
+    "wageBudget": 172497600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-kilmarnock",
+    "name": "Kilmarnock FC",
+    "shortName": "Kilmarnock",
+    "countryId": "country:sco",
+    "city": "Kilmarnock",
+    "stadium": "Rugby Park",
+    "capacity": 15003,
+    "founded": 1869,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-kilmarnock.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-st-mirren",
+    "name": "St Mirren FC",
+    "shortName": "St Mirren",
+    "countryId": "country:sco",
+    "city": "Paisley",
+    "stadium": "St Mirren Park",
+    "capacity": 7937,
+    "founded": 1877,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-st-mirren.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-dundee",
+    "name": "Dundee FC",
+    "shortName": "Dundee",
+    "countryId": "country:sco",
+    "city": "Dundee",
+    "stadium": "Dens Park",
+    "capacity": 11775,
+    "founded": 1893,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-dundee.svg",
+    "reputation": 68,
+    "transferBudget": 51744000,
+    "wageBudget": 124185600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-hibernian",
+    "name": "Hibernian FC",
+    "shortName": "Hibernian",
+    "countryId": "country:sco",
+    "city": "Edinburgh",
+    "stadium": "Easter Road",
+    "capacity": 20421,
+    "founded": 1875,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-hibernian.svg",
+    "reputation": 72,
+    "transferBudget": 67584000,
+    "wageBudget": 162201600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-motherwell",
+    "name": "Motherwell FC",
+    "shortName": "Motherwell",
+    "countryId": "country:sco",
+    "city": "Motherwell",
+    "stadium": "Fir Park",
+    "capacity": 13677,
+    "founded": 1886,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#800020"
+    },
+    "logo": "/assets/clubs/sco-motherwell.svg",
+    "reputation": 69,
+    "transferBudget": 55506000,
+    "wageBudget": 133214400,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-st-johnstone",
+    "name": "St Johnstone FC",
+    "shortName": "St Johnstone",
+    "countryId": "country:sco",
+    "city": "Perth",
+    "stadium": "McDiarmid Park",
+    "capacity": 10696,
+    "founded": 1884,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-st-johnstone.svg",
+    "reputation": 67,
+    "transferBudget": 48114000,
+    "wageBudget": 115473600,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-ross-county",
+    "name": "Ross County FC",
+    "shortName": "Ross County",
+    "countryId": "country:sco",
+    "city": "Dingwall",
+    "stadium": "Victoria Park",
+    "capacity": 6541,
+    "founded": 1929,
+    "colors": {
+      "primary": "#002B5C",
+      "secondary": "#DA291C"
+    },
+    "logo": "/assets/clubs/sco-ross-county.svg",
+    "reputation": 66,
+    "transferBudget": 44616000,
+    "wageBudget": 107078400,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-dundee-united",
+    "name": "Dundee United FC",
+    "shortName": "Dundee United",
+    "countryId": "country:sco",
+    "city": "Dundee",
+    "stadium": "Tannadice Park",
+    "capacity": 14223,
+    "founded": 1909,
+    "colors": {
+      "primary": "#F36F21",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sco-dundee-united.svg",
+    "reputation": 70,
+    "transferBudget": 59400000,
+    "wageBudget": 142560000,
+    "competitionId": "competition:sco-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

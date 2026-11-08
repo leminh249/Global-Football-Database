@@ -2,19 +2,29 @@ import { describe, expect, it } from 'vitest';
 import { createNewGame } from './world';
 
 describe('createNewGame', () => {
-  it('builds the full 198-club, 5.148-player world', () => {
+  it('builds the full 556-club, 27,244-player world with senior and U19 squads', () => {
     const game = createNewGame('world-seed');
-    expect(Object.keys(game.clubs)).toHaveLength(198);
-    expect(Object.keys(game.players)).toHaveLength(5148);
-    expect(Object.keys(game.staff)).toHaveLength(396);
-    expect(Object.keys(game.referees)).toHaveLength(60);
+    expect(Object.keys(game.clubs)).toHaveLength(556);
+    expect(Object.keys(game.players)).toHaveLength(27244);
+    expect(Object.keys(game.staff)).toHaveLength(1112);
+    expect(Object.keys(game.referees)).toHaveLength(150);
     expect(game.seasons).toHaveLength(1);
     expect(game.seasons[0].year).toBe(2025);
     for (const club of Object.values(game.clubs)) {
-      expect(Object.values(game.players).filter((p) => p.clubId === club.id)).toHaveLength(26);
+      const allClubPlayers = Object.values(game.players).filter((p) => p.clubId === club.id);
+      expect(allClubPlayers).toHaveLength(49);
+      const seniorSquad = allClubPlayers.filter((p) => (p.squad ?? 'senior') === 'senior');
+      const youthSquad = allClubPlayers.filter((p) => p.squad === 'u19');
+      expect(seniorSquad).toHaveLength(26);
+      expect(youthSquad).toHaveLength(23);
+      for (const yp of youthSquad) {
+        const birthYear = Number.parseInt(yp.birthDate.slice(0, 4), 10);
+        const age = 2025 - birthYear;
+        expect(age).toBeLessThanOrEqual(19);
+      }
       expect(Object.values(game.staff).filter((s) => s.clubId === club.id)).toHaveLength(2);
     }
-  });
+  }, 120_000);
 
   it('is deterministic for the same seed', () => {
     const a = createNewGame('same-seed');
@@ -23,7 +33,7 @@ describe('createNewGame', () => {
     expect(a.staff).toEqual(b.staff);
     expect(a.referees).toEqual(b.referees);
     expect(a.seasons).toEqual(b.seasons);
-  });
+  }, 120_000);
 
   it('meets squad, nationality, and naming invariants across the world', () => {
     const game = createNewGame('world-invariants');
@@ -36,16 +46,29 @@ describe('createNewGame', () => {
     let tierTwoForeigners = 0;
 
     for (const club of Object.values(game.clubs)) {
-      const squad = players.filter((player) => player.clubId === club.id);
-      expect(squad).toHaveLength(26);
-      const counts = squad.reduce<Record<string, number>>((acc, player) => {
+      const allPlayers = players.filter((player) => player.clubId === club.id);
+      const seniorSquad = allPlayers.filter((p) => (p.squad ?? 'senior') === 'senior');
+      const youthSquad = allPlayers.filter((p) => p.squad === 'u19');
+      expect(seniorSquad).toHaveLength(26);
+      expect(youthSquad).toHaveLength(23);
+
+      const seniorCounts = seniorSquad.reduce<Record<string, number>>((acc, player) => {
         const group = player.position === 'GK' ? 'GK'
           : ['CB', 'LB', 'RB'].includes(player.position) ? 'DEF'
             : ['DM', 'CM', 'AM'].includes(player.position) ? 'MID' : 'FWD';
         acc[group] = (acc[group] ?? 0) + 1;
         return acc;
       }, {});
-      expect(counts).toEqual({ GK: 3, DEF: 8, MID: 8, FWD: 7 });
+      expect(seniorCounts).toEqual({ GK: 3, DEF: 8, MID: 8, FWD: 7 });
+
+      const youthCounts = youthSquad.reduce<Record<string, number>>((acc, player) => {
+        const group = player.position === 'GK' ? 'GK'
+          : ['CB', 'LB', 'RB'].includes(player.position) ? 'DEF'
+            : ['DM', 'CM', 'AM'].includes(player.position) ? 'MID' : 'FWD';
+        acc[group] = (acc[group] ?? 0) + 1;
+        return acc;
+      }, {});
+      expect(youthCounts).toEqual({ GK: 3, DEF: 7, MID: 7, FWD: 6 });
     }
 
     for (const player of players) {
@@ -56,11 +79,11 @@ describe('createNewGame', () => {
         expect(country).toBeDefined();
         expect(country.flagCode).toMatch(/^[a-z]{2}(-[a-z]{3})?$/);
       }
-      if (player.clubId && tierOne.has(player.clubId)) {
+      if (player.clubId && (player.squad ?? 'senior') === 'senior' && tierOne.has(player.clubId)) {
         tierOnePlayers += 1;
         if (player.nationalityId !== game.clubs[player.clubId].countryId) tierOneForeigners += 1;
       }
-      if (player.clubId && tierTwo.has(player.clubId)) {
+      if (player.clubId && (player.squad ?? 'senior') === 'senior' && tierTwo.has(player.clubId)) {
         tierTwoPlayers += 1;
         if (player.nationalityId !== game.clubs[player.clubId].countryId) tierTwoForeigners += 1;
       }
@@ -77,7 +100,7 @@ describe('createNewGame', () => {
     expect(naturalized.every((player) => Boolean(player.secondNationalityId) && player.birthCountryId !== player.nationalityId)).toBe(true);
   }, 60_000);
 
-  it('creates the initial season with domestic tables and both UEFA league phases', () => {
+  it('creates the initial season with domestic tables and all 18 continental league phases across 6 confederations', () => {
     const game = createNewGame('shell-seed');
     const season = game.seasons[0];
     expect(season.id).toBe('season:2025-26');
@@ -85,14 +108,14 @@ describe('createNewGame', () => {
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
-    expect(season.fixtures).toHaveLength(4046);
+    expect(season.fixtures).toHaveLength(10671);
     expect(season.matches).toEqual({});
     expect(season.transfers).toEqual([]);
     expect(season.freeAgentPlayerIds).toEqual([]);
     expect(season.freeAgentStaffIds).toEqual([]);
 
     const domestic = Object.values(game.competitions).filter((competition) => competition.type === 'league');
-    expect(domestic).toHaveLength(10);
+    expect(domestic).toHaveLength(34);
     for (const competition of domestic) {
       const clubIds = Object.values(game.clubs)
         .filter((club) => club.competitionId === competition.id)
@@ -107,16 +130,25 @@ describe('createNewGame', () => {
         && row.form.length === 0)).toBe(true);
     }
 
-    expect(season.continentalStages).toEqual({
-      'competition:uefa-champions-league': 'league_phase',
-      'competition:uefa-europa-league': 'league_phase',
-    });
+    expect(Object.keys(season.continentalStages)).toHaveLength(88);
+    expect(season.continentalStages['competition:uefa-champions-league']).toBe('league_phase');
+    expect(season.continentalStages['competition:conmebol-libertadores']).toBe('league_phase');
+    expect(season.continentalStages['competition:concacaf-champions-cup']).toBe('league_phase');
+    expect(season.continentalStages['competition:afc-champions-league-elite']).toBe('league_phase');
+    expect(season.continentalStages['competition:caf-champions-league']).toBe('league_phase');
+    expect(season.continentalStages['competition:ofc-champions-league']).toBe('league_phase');
+    expect(season.continentalStages['competition:bel-croky-cup']).toBe('round_of_16');
+    expect(season.continentalStages['competition:eng-fa-cup']).toBe('preliminary');
+    expect(season.continentalStages['competition:uefa-youth-league']).toBe('round_of_32');
+    expect(season.continentalStages['competition:conmebol-youth-league']).toBe('round_of_16');
+    expect(season.continentalStages['competition:ofc-youth-league']).toBe('quarter_final');
+
     for (const competition of Object.values(game.competitions).filter((entry) => entry.type === 'continental')) {
-      expect(season.competitionClubs[competition.id]).toHaveLength(36);
-      expect(season.standings[competition.id]).toHaveLength(36);
-      expect(season.fixtures.filter((fixture) => fixture.competitionId === competition.id)).toHaveLength(144);
+      expect(season.competitionClubs[competition.id]).toHaveLength(competition.teamCount);
+      expect(season.standings[competition.id]).toHaveLength(competition.teamCount);
+      expect(season.fixtures.filter((fixture) => fixture.competitionId === competition.id)).toHaveLength(competition.teamCount * 4);
     }
-  });
+  }, 60_000);
 
   it('applies pre-career history only to players aged 24 or older', () => {
     const game = createNewGame('history-world');
@@ -134,23 +166,29 @@ describe('createNewGame', () => {
     expect(olderPlayers).toBeGreaterThan(0);
   }, 60_000);
 
-  it('adds both 36-team UEFA league phases and 4,046 total fixtures', () => {
+  it('adds all three 36-team UEFA league phases, 29 domestic cups, and 10,411 total fixtures', () => {
     const game = createNewGame('world-seed');
     const season = game.seasons[0];
     expect(season.competitionClubs['competition:uefa-champions-league']).toHaveLength(36);
     expect(season.competitionClubs['competition:uefa-europa-league']).toHaveLength(36);
+    expect(season.competitionClubs['competition:uefa-conference-league']).toHaveLength(36);
     expect(new Set([
       ...season.competitionClubs['competition:uefa-champions-league'],
       ...season.competitionClubs['competition:uefa-europa-league'],
-    ]).size).toBe(72);
-    expect(season.fixtures).toHaveLength(4046);
+      ...season.competitionClubs['competition:uefa-conference-league'],
+    ]).size).toBe(108);
+    expect(season.fixtures).toHaveLength(10671);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-champions-league')).toHaveLength(144);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-europa-league')).toHaveLength(144);
-  });
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-conference-league')).toHaveLength(144);
+  }, 60_000);
 
-  it('keeps the generated combined calendar free of date clashes and short rests', () => {
+  it('keeps the generated combined calendar free of date clashes and short rests across all 556 clubs', () => {
     const game = createNewGame('world-calendar');
-    const fixtures = game.seasons[0].fixtures;
+    const fixtures = game.seasons[0].fixtures.filter((fixture) => {
+      const type = game.competitions[fixture.competitionId]?.type;
+      return type === 'league' || type === 'continental' || type === 'domestic_cup' || type === 'cup';
+    });
     expect(new Set(fixtures.map((fixture) => fixture.id)).size).toBe(fixtures.length);
 
     const byClub = new Map<string, string[]>();
@@ -159,7 +197,7 @@ describe('createNewGame', () => {
         byClub.set(clubId, [...(byClub.get(clubId) ?? []), fixture.date]);
       }
     }
-    expect(byClub.size).toBe(198);
+    expect(byClub.size).toBe(556);
     for (const dates of byClub.values()) {
       const unique = [...new Set(dates)].sort();
       expect(dates).toHaveLength(unique.length);

@@ -20,14 +20,17 @@ export function getWeekDate(seasonYear: number, week: number, slot: DomesticSlot
   return iso(seasonSaturday(seasonYear, week) + (slot === 'midweek' ? -3 : 0) * DAY_MS);
 }
 
-export function getEuropeanDate(seasonYear: number, week: number, day: 'tue' | 'wed'): string {
-  return iso(seasonSaturday(seasonYear, week) + (day === 'tue' ? -4 : -3) * DAY_MS);
+export function getEuropeanDate(seasonYear: number, week: number, day: 'mon' | 'tue' | 'wed'): string {
+  const offsetDays = day === 'mon' ? -5 : day === 'tue' ? -4 : -3;
+  return iso(seasonSaturday(seasonYear, week) + offsetDays * DAY_MS);
 }
 
 const MIDWEEK_WEEKS: Record<string, number[]> = {
   'competition:eng-premier-league': [4, 8, 12, 16],
   'competition:esp-la-liga': [4, 8, 12, 16],
   'competition:ita-serie-a': [4, 8, 12, 16],
+  'competition:bra-serie-a': [4, 8, 12, 16],
+  'competition:arg-primera-division': [4, 8, 12, 16],
   'competition:ger-bundesliga': [],
   'competition:fra-ligue-1': [],
   'competition:eng-championship': [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25],

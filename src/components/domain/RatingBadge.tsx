@@ -1,9 +1,10 @@
 import { cn, formatRating } from '../../domain/format';
 
 function toneFor(rating: number): string {
-  if (rating >= 7.5) return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300';
-  if (rating >= 6.5) return 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]';
-  return 'border-red-500/30 bg-red-500/10 text-red-300';
+  if (rating >= 8.0) return 'border-sky-500/40 bg-sky-500/15 text-sky-300';
+  if (rating >= 7.0) return 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+  if (rating >= 6.5) return 'border-amber-500/40 bg-amber-500/15 text-amber-300';
+  return 'border-rose-500/40 bg-rose-500/15 text-rose-300';
 }
 
 export interface RatingBadgeProps {
