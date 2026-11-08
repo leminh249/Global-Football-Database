@@ -218,10 +218,13 @@ function seasonPlayerRows(
 ): ScorerRow[] {
   const season = state.seasons.find((candidate) => candidate.id === seasonId);
   if (!season) return [];
+  if (season.id !== state.currentSeasonId) return pastSeasonScorers(state, season, competitionId);
 
-  return season.id === state.currentSeasonId
-    ? currentSeasonScorers(state, season, competitionId)
-    : pastSeasonScorers(state, season, competitionId);
+  // finalizeSeasonHistory clears live season stats at the first off-season
+  // step. Until rollover the completed season is still current, so fall back
+  // to the recorded club history to keep its scoring charts visible.
+  const live = currentSeasonScorers(state, season, competitionId);
+  return live.length > 0 ? live : pastSeasonScorers(state, season, competitionId);
 }
 
 export function getTopScorers(

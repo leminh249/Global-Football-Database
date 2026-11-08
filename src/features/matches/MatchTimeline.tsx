@@ -55,13 +55,13 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
   }
 
   return (
-    <ol role="list" aria-label="Match timeline" className="space-y-1">
+    <ol aria-label="Match timeline" className="space-y-1">
       {events.map((event) => {
         const label = getMatchEventLabel(event, state);
 
         if (NEUTRAL_EVENTS.has(event.type)) {
           return (
-            <li key={event.id} role="listitem" className="py-3">
+            <li key={event.id} className="py-3">
               <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                 <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
                 <span>{label}</span>
@@ -78,7 +78,7 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
 
         const { Icon, className } = getEventIcon(event.type);
         return (
-          <li key={event.id} role="listitem" className="flex items-start gap-3 py-2.5">
+          <li key={event.id} className="flex items-start gap-3 py-2.5">
             <span className="mt-0.5 inline-flex w-9 shrink-0 justify-center rounded bg-[var(--surface-2)] px-1 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--muted)]">
               {event.minute}&apos;
             </span>

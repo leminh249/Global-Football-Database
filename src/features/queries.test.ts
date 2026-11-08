@@ -62,6 +62,42 @@ describe('read models', () => {
     expect(getTopAssists(game, season.id, competition.id)[0]).toMatchObject({ goals: 0, assists: 6 });
   });
 
+  it('keeps the finished season scoring charts during the off-season', () => {
+    const finishedSeason = makeSeason({
+      ...season,
+      phase: 'offseason',
+      currentWeek: 34,
+      offseasonWeek: 1,
+    });
+    const archivedPlayers = players.map((player) => makePlayer({
+      id: player.id,
+      clubId: player.clubId,
+      displayName: player.displayName,
+      seasonStats: {
+        appearances: 0, goals: 0, assists: 0, yellowCards: 0, redCards: 0,
+        minutes: 0, ratingSum: 0,
+      },
+      clubHistory: [{
+        seasonId: finishedSeason.id,
+        clubId: player.clubId!,
+        appearances: player.seasonStats.appearances,
+        goals: player.seasonStats.goals,
+        assists: player.seasonStats.assists,
+      }],
+    }));
+    const finishedGame = makeGameState({
+      ...game,
+      seasons: [finishedSeason],
+      currentSeasonId: finishedSeason.id,
+      players: Object.fromEntries(archivedPlayers.map((player) => [player.id, player])),
+    });
+
+    expect(getTopScorers(finishedGame, finishedSeason.id, competition.id).map((row) => row.playerId))
+      .toEqual(['player:a', 'player:b', 'player:c']);
+    expect(getTopAssists(finishedGame, finishedSeason.id, competition.id)[0])
+      .toMatchObject({ playerId: 'player:c', assists: 6 });
+  });
+
   it('orders upcoming and featured fixtures by date and reputation', () => {
     expect(getUpcomingFixtures(season, 2).map((fixture) => fixture.id)).toEqual(['fixture:2', 'fixture:3']);
     expect(getFeaturedFixtures(game, season, 2, 1)[0].id).toBe('fixture:2');
