@@ -20,7 +20,7 @@ describe('domestic cups', () => {
       'competition:fra-coupe-de-france': { teams: 36, prelimMatches: 4 },
     };
 
-    expect(DOMESTIC_CUPS).toHaveLength(29);
+    expect(DOMESTIC_CUPS).toHaveLength(63);
 
     for (const [cupId, expected] of Object.entries(expectedCounts)) {
       const cup = game.competitions[cupId];
@@ -48,6 +48,7 @@ describe('domestic cups', () => {
 
     for (const cupId of DOMESTIC_CUPS) {
       if (!game.competitions[cupId]) continue;
+      if (!season.competitionClubs[cupId]?.length) continue;
       const cupFixtures = season.fixtures.filter((fixture) => fixture.competitionId === cupId);
       const teamCount = game.competitions[cupId].teamCount;
       const expectedTotalMatches = teamCount - 1;
@@ -133,5 +134,100 @@ describe('domestic cups', () => {
     const scoQf = season.fixtures.filter((f) => f.competitionId === 'competition:sco-scottish-cup' && f.stage === 'quarter_final');
     expect(scoQf).toHaveLength(4);
     expect(scoQf.every((f) => f.week === 24)).toBe(true);
+  });
+
+  it('handles 8-team (quarter_final direct), 10-team (prelim 2 ties), and 12-team (prelim 4 ties) brackets correctly', () => {
+    const clubs8 = Object.fromEntries(
+      Array.from({ length: 8 }, (_, i) => {
+        const id = `club:can-${i + 1}`;
+        return [id, makeClub({ id, countryId: 'country:can', competitionId: 'competition:can-canadian-premier-league', tier: 1, reputation: 60 - i })];
+      }),
+    );
+    const clubs10 = Object.fromEntries(
+      Array.from({ length: 10 }, (_, i) => {
+        const id = `club:cro-${i + 1}`;
+        return [id, makeClub({ id, countryId: 'country:cro', competitionId: 'competition:cro-hnl', tier: 1, reputation: 75 - i })];
+      }),
+    );
+    const clubs12 = Object.fromEntries(
+      Array.from({ length: 12 }, (_, i) => {
+        const id = `club:sui-${i + 1}`;
+        return [id, makeClub({ id, countryId: 'country:sui', competitionId: 'competition:sui-super-league', tier: 1, reputation: 75 - i })];
+      }),
+    );
+    const season = makeSeason({ id: 'season:2025-26', year: 2025, currentWeek: 2 });
+    const state = makeGameState({
+      clubs: { ...clubs8, ...clubs10, ...clubs12 },
+      competitions: {
+        'competition:can-canadian-championship': makeCompetition({
+          id: 'competition:can-canadian-championship',
+          type: 'cup',
+          countryId: 'country:can',
+          tier: null,
+          teamCount: 8,
+          format: 'single_elimination',
+        }),
+        'competition:cro-croatian-cup': makeCompetition({
+          id: 'competition:cro-croatian-cup',
+          type: 'cup',
+          countryId: 'country:cro',
+          tier: null,
+          teamCount: 10,
+          format: 'single_elimination',
+        }),
+        'competition:sui-swiss-cup': makeCompetition({
+          id: 'competition:sui-swiss-cup',
+          type: 'cup',
+          countryId: 'country:sui',
+          tier: null,
+          teamCount: 12,
+          format: 'single_elimination',
+        }),
+      },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    initializeDomesticCups(state, createRng('test-small-brackets'));
+
+    // 8-team cup starts directly at quarter_final in week 24
+    expect(season.continentalStages['competition:can-canadian-championship']).toBe('quarter_final');
+    const canFixtures = season.fixtures.filter((f) => f.competitionId === 'competition:can-canadian-championship');
+    expect(canFixtures).toHaveLength(4);
+    expect(canFixtures.every((f) => f.stage === 'quarter_final' && f.week === 24)).toBe(true);
+
+    // 10-team cup has 2 prelim matches (4 teams) in week 2, 6 byes
+    expect(season.continentalStages['competition:cro-croatian-cup']).toBe('preliminary');
+    const croPrelims = season.fixtures.filter((f) => f.competitionId === 'competition:cro-croatian-cup' && f.stage === 'preliminary');
+    expect(croPrelims).toHaveLength(2);
+    for (const f of croPrelims) {
+      const m = makeMatch({ id: `match:${f.id}`, fixtureId: f.id, competitionId: f.competitionId, homeClubId: f.homeClubId, awayClubId: f.awayClubId, homeScore: 1, awayScore: 0 });
+      f.status = 'completed';
+      f.matchId = m.id;
+      season.matches[m.id] = m;
+    }
+
+    // 12-team cup has 4 prelim matches (8 teams) in week 2, 4 byes
+    expect(season.continentalStages['competition:sui-swiss-cup']).toBe('preliminary');
+    const suiPrelims = season.fixtures.filter((f) => f.competitionId === 'competition:sui-swiss-cup' && f.stage === 'preliminary');
+    expect(suiPrelims).toHaveLength(4);
+    for (const f of suiPrelims) {
+      const m = makeMatch({ id: `match:${f.id}`, fixtureId: f.id, competitionId: f.competitionId, homeClubId: f.homeClubId, awayClubId: f.awayClubId, homeScore: 2, awayScore: 1 });
+      f.status = 'completed';
+      f.matchId = m.id;
+      season.matches[m.id] = m;
+    }
+
+    advanceDomesticCups(state, createRng('test-small-adv'));
+
+    expect(season.continentalStages['competition:cro-croatian-cup']).toBe('quarter_final');
+    const croQf = season.fixtures.filter((f) => f.competitionId === 'competition:cro-croatian-cup' && f.stage === 'quarter_final');
+    expect(croQf).toHaveLength(4);
+    expect(croQf.every((f) => f.week === 24)).toBe(true);
+
+    expect(season.continentalStages['competition:sui-swiss-cup']).toBe('quarter_final');
+    const suiQf = season.fixtures.filter((f) => f.competitionId === 'competition:sui-swiss-cup' && f.stage === 'quarter_final');
+    expect(suiQf).toHaveLength(4);
+    expect(suiQf.every((f) => f.week === 24)).toBe(true);
   });
 });

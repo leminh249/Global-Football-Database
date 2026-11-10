@@ -1,17 +1,71 @@
 import { describe, expect, it } from 'vitest';
+import { loadCompetitions } from '../../data/seedData';
 import { currentSeason } from '../../domain/selectors';
 import { createNewGame } from '../generation/world';
 import { advanceWeek } from '../season/advance';
 import { getChampion } from '../../features/queries';
-import { ALL_SUPER_CUPS } from './supercup';
+import {
+  ALL_SUPER_CUPS,
+  DOMESTIC_SUPER_CUPS,
+  SUPER_CUP_CUPS,
+  SUPER_CUP_LEAGUES,
+} from './supercup';
 
 describe('Super Cups Scheduling and Simulation', () => {
+  it('loads all 224 competitions with correct type and tier distributions', () => {
+    const competitions = loadCompetitions();
+    expect(competitions).toHaveLength(224);
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(224);
+
+    const leagues = competitions.filter((c) => c.type === 'league');
+    expect(leagues).toHaveLength(68);
+    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(63);
+    expect(leagues.filter((c) => c.tier === 2)).toHaveLength(5);
+
+    const cups = competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup');
+    expect(cups).toHaveLength(63);
+
+    const superCups = competitions.filter((c) => c.type === 'domestic_super_cup');
+    expect(superCups).toHaveLength(63);
+
+    const continental = competitions.filter((c) => c.type === 'continental');
+    expect(continental).toHaveLength(18);
+
+    const continentalSuperCups = competitions.filter((c) => c.type === 'continental_super_cup');
+    expect(continentalSuperCups).toHaveLength(6);
+
+    const youth = competitions.filter((c) => c.type === 'youth');
+    expect(youth).toHaveLength(6);
+  });
+
+  it('contains all 63 domestic super cups with valid league and cup mappings', () => {
+    expect(DOMESTIC_SUPER_CUPS).toHaveLength(63);
+    expect(new Set(DOMESTIC_SUPER_CUPS).size).toBe(63);
+    expect(Object.keys(SUPER_CUP_LEAGUES)).toHaveLength(63);
+    expect(Object.keys(SUPER_CUP_CUPS)).toHaveLength(63);
+
+    const competitions = new Map(loadCompetitions().map((c) => [c.id, c]));
+
+    for (const cupId of DOMESTIC_SUPER_CUPS) {
+      const leagueId = SUPER_CUP_LEAGUES[cupId];
+      const cupCompId = SUPER_CUP_CUPS[cupId];
+
+      expect(leagueId, `League ID for ${cupId}`).toBeDefined();
+      expect(leagueId, `League format for ${cupId}`).toMatch(/^competition:[a-z0-9-]+$/);
+      expect(competitions.get(leagueId)?.type, `League type for ${leagueId}`).toBe('league');
+
+      expect(cupCompId, `Cup ID for ${cupId}`).toBeDefined();
+      expect(cupCompId, `Cup format for ${cupId}`).toMatch(/^competition:[a-z0-9-]+$/);
+      expect(['cup', 'domestic_cup']).toContain(competitions.get(cupCompId)?.type);
+    }
+  });
   it('schedules exactly 6 super cup finals in Week 1 for Season 1', () => {
     const game = createNewGame('supercup-test-seed');
     const season = currentSeason(game);
 
     for (const cupId of ALL_SUPER_CUPS) {
       if (!game.competitions[cupId]) continue;
+      if (!season.competitionClubs[cupId]?.length) continue;
       const fixtures = season.fixtures.filter((f) => f.competitionId === cupId);
       expect(fixtures).toHaveLength(1);
       const final = fixtures[0];
@@ -72,6 +126,7 @@ describe('Super Cups Scheduling and Simulation', () => {
 
     for (const cupId of ALL_SUPER_CUPS) {
       if (!game.competitions[cupId]) continue;
+      if (!season.competitionClubs[cupId]?.length) continue;
       expect(season.continentalStages[cupId]).toBe('complete');
       const champion = getChampion(game, season.id, cupId);
       expect(champion).not.toBeNull();

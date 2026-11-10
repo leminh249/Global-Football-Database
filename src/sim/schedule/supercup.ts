@@ -40,6 +40,46 @@ export const DOMESTIC_SUPER_CUPS: readonly CompetitionId[] = [
   'competition:alg-super-cup',
   'competition:nzl-charity-cup',
   'competition:fij-super-cup',
+  // UEFA expansion (8)
+  'competition:sui-super-cup',
+  'competition:cro-super-cup',
+  'competition:den-super-cup',
+  'competition:aut-super-cup',
+  'competition:nor-super-cup',
+  'competition:swe-super-cup',
+  'competition:pol-super-cup',
+  'competition:ukr-super-cup',
+  // CONMEBOL expansion (5)
+  'competition:ecu-super-cup',
+  'competition:par-super-cup',
+  'competition:ven-super-cup',
+  'competition:per-super-cup',
+  'competition:bol-super-cup',
+  // CONCACAF expansion (6)
+  'competition:can-super-cup',
+  'competition:pan-super-cup',
+  'competition:hon-super-cup',
+  'competition:jam-super-cup',
+  'competition:cuw-super-cup',
+  'competition:hai-super-cup',
+  // AFC expansion (7)
+  'competition:irn-super-cup',
+  'competition:uzb-super-cup',
+  'competition:qat-super-cup',
+  'competition:irq-super-cup',
+  'competition:uae-super-cup',
+  'competition:jor-super-cup',
+  'competition:oma-super-cup',
+  // CAF expansion (6)
+  'competition:sen-super-cup',
+  'competition:civ-super-cup',
+  'competition:nga-super-cup',
+  'competition:cod-super-cup',
+  'competition:cmr-super-cup',
+  'competition:mli-super-cup',
+  // OFC expansion (2)
+  'competition:sol-super-cup',
+  'competition:ncl-super-cup',
 ] as const;
 
 export const UEFA_SUPER_CUP: CompetitionId = 'competition:uefa-super-cup';
@@ -83,6 +123,46 @@ export const SUPER_CUP_LEAGUES: Record<CompetitionId, CompetitionId> = {
   'competition:alg-super-cup': 'competition:alg-ligue-1',
   'competition:nzl-charity-cup': 'competition:nzl-national-league',
   'competition:fij-super-cup': 'competition:fij-premier-league',
+  // UEFA expansion (8)
+  'competition:sui-super-cup': 'competition:sui-super-league',
+  'competition:cro-super-cup': 'competition:cro-hnl',
+  'competition:den-super-cup': 'competition:den-superliga',
+  'competition:aut-super-cup': 'competition:aut-bundesliga',
+  'competition:nor-super-cup': 'competition:nor-eliteserien',
+  'competition:swe-super-cup': 'competition:swe-allsvenskan',
+  'competition:pol-super-cup': 'competition:pol-ekstraklasa',
+  'competition:ukr-super-cup': 'competition:ukr-premier-league',
+  // CONMEBOL expansion (5)
+  'competition:ecu-super-cup': 'competition:ecu-ligapro',
+  'competition:par-super-cup': 'competition:par-primera-division',
+  'competition:ven-super-cup': 'competition:ven-liga-futve',
+  'competition:per-super-cup': 'competition:per-liga-1',
+  'competition:bol-super-cup': 'competition:bol-division-profesional',
+  // CONCACAF expansion (6)
+  'competition:can-super-cup': 'competition:can-canadian-premier-league',
+  'competition:pan-super-cup': 'competition:pan-lpf',
+  'competition:hon-super-cup': 'competition:hon-liga-nacional',
+  'competition:jam-super-cup': 'competition:jam-premier-league',
+  'competition:cuw-super-cup': 'competition:cuw-prome-divishon',
+  'competition:hai-super-cup': 'competition:hai-ligue-haitienne',
+  // AFC expansion (7)
+  'competition:irn-super-cup': 'competition:irn-persian-gulf-pro-league',
+  'competition:uzb-super-cup': 'competition:uzb-super-league',
+  'competition:qat-super-cup': 'competition:qat-stars-league',
+  'competition:irq-super-cup': 'competition:irq-stars-league',
+  'competition:uae-super-cup': 'competition:uae-pro-league',
+  'competition:jor-super-cup': 'competition:jor-pro-league',
+  'competition:oma-super-cup': 'competition:oma-professional-league',
+  // CAF expansion (6)
+  'competition:sen-super-cup': 'competition:sen-ligue-1',
+  'competition:civ-super-cup': 'competition:civ-ligue-1',
+  'competition:nga-super-cup': 'competition:nga-npfl',
+  'competition:cod-super-cup': 'competition:cod-linafoot',
+  'competition:cmr-super-cup': 'competition:cmr-elite-one',
+  'competition:mli-super-cup': 'competition:mli-ligue-1',
+  // OFC expansion (2)
+  'competition:sol-super-cup': 'competition:sol-telekom-s-league',
+  'competition:ncl-super-cup': 'competition:ncl-super-ligue',
 };
 
 export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
@@ -115,6 +195,46 @@ export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
   'competition:alg-super-cup': 'competition:alg-algerian-cup',
   'competition:nzl-charity-cup': 'competition:nzl-chatham-cup',
   'competition:fij-super-cup': 'competition:fij-fiji-fact',
+  // UEFA expansion (8)
+  'competition:sui-super-cup': 'competition:sui-swiss-cup',
+  'competition:cro-super-cup': 'competition:cro-croatian-cup',
+  'competition:den-super-cup': 'competition:den-danish-cup',
+  'competition:aut-super-cup': 'competition:aut-austrian-cup',
+  'competition:nor-super-cup': 'competition:nor-norwegian-cup',
+  'competition:swe-super-cup': 'competition:swe-svenska-cupen',
+  'competition:pol-super-cup': 'competition:pol-polish-cup',
+  'competition:ukr-super-cup': 'competition:ukr-ukrainian-cup',
+  // CONMEBOL expansion (5)
+  'competition:ecu-super-cup': 'competition:ecu-copa-ecuador',
+  'competition:par-super-cup': 'competition:par-copa-paraguay',
+  'competition:ven-super-cup': 'competition:ven-copa-venezuela',
+  'competition:per-super-cup': 'competition:per-copa-bicentenario',
+  'competition:bol-super-cup': 'competition:bol-copa-bolivia',
+  // CONCACAF expansion (6)
+  'competition:can-super-cup': 'competition:can-canadian-championship',
+  'competition:pan-super-cup': 'competition:pan-copa-panama',
+  'competition:hon-super-cup': 'competition:hon-copa-presidente',
+  'competition:jam-super-cup': 'competition:jam-champions-cup',
+  'competition:cuw-super-cup': 'competition:cuw-kopa-antiano',
+  'competition:hai-super-cup': 'competition:hai-coupe-dhaiti',
+  // AFC expansion (7)
+  'competition:irn-super-cup': 'competition:irn-hazfi-cup',
+  'competition:uzb-super-cup': 'competition:uzb-uzbekistan-cup',
+  'competition:qat-super-cup': 'competition:qat-emir-of-qatar-cup',
+  'competition:irq-super-cup': 'competition:irq-iraq-fa-cup',
+  'competition:uae-super-cup': 'competition:uae-presidents-cup',
+  'competition:jor-super-cup': 'competition:jor-jordan-fa-cup',
+  'competition:oma-super-cup': 'competition:oma-sultan-qaboos-cup',
+  // CAF expansion (6)
+  'competition:sen-super-cup': 'competition:sen-senegal-fa-cup',
+  'competition:civ-super-cup': 'competition:civ-coupe-de-cote-divoire',
+  'competition:nga-super-cup': 'competition:nga-federation-cup',
+  'competition:cod-super-cup': 'competition:cod-coupe-du-congo',
+  'competition:cmr-super-cup': 'competition:cmr-cameroon-cup',
+  'competition:mli-super-cup': 'competition:mli-malian-cup',
+  // OFC expansion (2)
+  'competition:sol-super-cup': 'competition:sol-solomon-cup',
+  'competition:ncl-super-cup': 'competition:ncl-coupe-de-caledonie',
 };
 
 export const SEASON_1_SUPER_CUP_PAIRS: Record<CompetitionId, { home: ClubId; away: ClubId }> = {

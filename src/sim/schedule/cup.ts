@@ -41,6 +41,46 @@ export const DOMESTIC_CUPS: readonly CompetitionId[] = [
   'competition:alg-algerian-cup',
   'competition:nzl-chatham-cup',
   'competition:fij-fiji-fact',
+  // UEFA expansion (8)
+  'competition:sui-swiss-cup',
+  'competition:cro-croatian-cup',
+  'competition:den-danish-cup',
+  'competition:aut-austrian-cup',
+  'competition:nor-norwegian-cup',
+  'competition:swe-svenska-cupen',
+  'competition:pol-polish-cup',
+  'competition:ukr-ukrainian-cup',
+  // CONMEBOL expansion (5)
+  'competition:ecu-copa-ecuador',
+  'competition:par-copa-paraguay',
+  'competition:ven-copa-venezuela',
+  'competition:per-copa-bicentenario',
+  'competition:bol-copa-bolivia',
+  // CONCACAF expansion (6)
+  'competition:can-canadian-championship',
+  'competition:pan-copa-panama',
+  'competition:hon-copa-presidente',
+  'competition:jam-champions-cup',
+  'competition:cuw-kopa-antiano',
+  'competition:hai-coupe-dhaiti',
+  // AFC expansion (7)
+  'competition:irn-hazfi-cup',
+  'competition:uzb-uzbekistan-cup',
+  'competition:qat-emir-of-qatar-cup',
+  'competition:irq-iraq-fa-cup',
+  'competition:uae-presidents-cup',
+  'competition:jor-jordan-fa-cup',
+  'competition:oma-sultan-qaboos-cup',
+  // CAF expansion (6)
+  'competition:sen-senegal-fa-cup',
+  'competition:civ-coupe-de-cote-divoire',
+  'competition:nga-federation-cup',
+  'competition:cod-coupe-du-congo',
+  'competition:cmr-cameroon-cup',
+  'competition:mli-malian-cup',
+  // OFC expansion (2)
+  'competition:sol-solomon-cup',
+  'competition:ncl-coupe-de-caledonie',
 ] as const;
 
 export const CUP_STAGE_WEEKS = {

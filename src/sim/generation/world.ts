@@ -155,6 +155,7 @@ export function createNewGame(seed: string): GameState {
   };
   for (const competition of competitionList) {
     if (!isDomesticLeague(competition)) continue;
+    if ((competitionClubs[competition.id] ?? []).length === 0) continue;
     season.fixtures.push(...generateDomesticFixtures({
       competition,
       clubIds: competitionClubs[competition.id],
