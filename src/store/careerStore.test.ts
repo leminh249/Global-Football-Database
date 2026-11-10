@@ -3,8 +3,9 @@ import { makeGameState, makeSeason } from '../test/fixtures';
 import { mergeWorkerState, toWorkerState, useCareerStore } from './careerStore';
 
 const request = vi.fn();
+const syncState = vi.fn();
 vi.mock('../lib/simulationClient', () => ({
-  createSimulationClient: () => ({ request, dispose: vi.fn() }),
+  createSimulationClient: () => ({ request, syncState, dispose: vi.fn() }),
 }));
 const saveCareer = vi.fn();
 const loadCareer = vi.fn();
@@ -30,6 +31,7 @@ vi.mock('../lib/storage', () => ({
 
 beforeEach(() => {
   request.mockReset();
+  syncState.mockReset();
   saveCareer.mockReset();
   loadCareer.mockReset();
   clearCareer.mockReset();
@@ -80,6 +82,7 @@ describe('career store actions', () => {
     useCareerStore.setState({ career: state });
     request.mockResolvedValue({ id: 1, ok: false, error: 'simulation failed' });
     await useCareerStore.getState().advanceWeek();
+    expect(request).toHaveBeenCalledWith({ type: 'advance-week' });
     expect(useCareerStore.getState().career).toEqual(state);
     expect(useCareerStore.getState().error).toMatch(/simulation failed/i);
     expect(useCareerStore.getState().status).toBe('ready');
@@ -127,6 +130,7 @@ describe('career store actions', () => {
       restoredFromBackup: false,
     });
     await useCareerStore.getState().loadNamedCareer('world-2');
+    expect(syncState).toHaveBeenCalled();
     expect(useCareerStore.getState().currentWorldName).toBe('Europe Legends');
     expect(useCareerStore.getState().career?.seed).toBe('euro-seed');
 

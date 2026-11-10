@@ -156,7 +156,7 @@ export async function saveWorld(
   state: GameState,
 ): Promise<SavedWorldSummary> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'active', 'career', 'backup', 'meta'], 'readwrite');
+  const tx = db.transaction(['worlds', 'active', 'meta'], 'readwrite');
   const season = currentSeason(state);
   const now = new Date().toISOString();
   const trimmedName = name.trim() || 'Thế giới mới';
@@ -178,14 +178,6 @@ export async function saveWorld(
 
   await tx.objectStore('worlds').put(record, id);
   await tx.objectStore('active').put(id, 'currentId');
-
-  // Maintain backward compatibility with single-career stores
-  const current = await tx.objectStore('career').get('current');
-  const currentCareer = validateCareer(current);
-  if (currentCareer) {
-    await tx.objectStore('backup').put(currentCareer, 'previous');
-  }
-  await tx.objectStore('career').put(record.state, 'current');
 
   const storageMeta: StorageMeta = {
     appVersion: APP_VERSION,
@@ -311,18 +303,28 @@ export async function setActiveWorldId(id: string | null): Promise<void> {
   await tx.done;
 }
 
+// The in-memory copy is the previous save for this session. Re-reading and
+// re-validating the 30 MB legacy record on every week made the legacy career
+// path slower than the simulation itself. Records loaded from disk are still
+// validated before they enter this reference.
+let lastSavedCareer: GameState | null = null;
+
 export async function saveCareer(
   state: GameState,
   meta?: Partial<StorageMeta>,
 ): Promise<StorageMeta> {
   const db = await openStorage();
   const tx = db.transaction(['career', 'backup', 'meta'], 'readwrite');
-  const current = await tx.objectStore('career').get('current');
-  const currentCareer = validateCareer(current);
 
   // Preserve the last readable save, never a corrupt one.
-  if (currentCareer) {
-    await tx.objectStore('backup').put(currentCareer, 'previous');
+  if (lastSavedCareer) {
+    await tx.objectStore('backup').put(lastSavedCareer, 'previous');
+  } else {
+    const current = await tx.objectStore('career').get('current');
+    const currentCareer = validateCareer(current);
+    if (currentCareer) {
+      await tx.objectStore('backup').put(currentCareer, 'previous');
+    }
   }
   await tx.objectStore('career').put(state, 'current');
 
@@ -334,10 +336,12 @@ export async function saveCareer(
   };
   await tx.objectStore('meta').put(storageMeta, 'app');
   await tx.done;
+  lastSavedCareer = state;
   return storageMeta;
 }
 
 export async function loadCareer(): Promise<LoadedCareer | null> {
+  lastSavedCareer = null;
   const db = await openStorage();
   const tx = db.transaction(['career', 'backup', 'meta'], 'readonly');
   const [current, backup, storedMeta] = await Promise.all([
@@ -349,6 +353,7 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 
   const currentCareer = validateCareer(current);
   if (currentCareer) {
+    lastSavedCareer = currentCareer;
     const careerMeta = isStorageMeta(storedMeta) && storedMeta.seed === currentCareer.seed
       ? storedMeta
       : metaFor(currentCareer);
@@ -357,6 +362,7 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 
   const backupCareer = validateCareer(backup);
   if (backupCareer) {
+    lastSavedCareer = backupCareer;
     return { career: backupCareer, meta: metaFor(backupCareer), restoredFromBackup: true };
   }
 
@@ -367,6 +373,7 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 }
 
 export async function clearCareer(): Promise<void> {
+  lastSavedCareer = null;
   const db = await openStorage();
   const tx = db.transaction(['career', 'backup', 'meta', 'worlds', 'active'], 'readwrite');
   await Promise.all([
@@ -380,6 +387,7 @@ export async function clearCareer(): Promise<void> {
 }
 
 export async function deleteCareerDatabase(): Promise<void> {
+  lastSavedCareer = null;
   const pending = dbPromise;
   dbPromise = null;
   if (pending) {

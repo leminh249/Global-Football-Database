@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { minimumForeignOriginStrength } from './foreignOrigins';
 import { createNewGame } from './world';
 
 describe('createNewGame', () => {
@@ -86,6 +87,16 @@ describe('createNewGame', () => {
       if (player.clubId && (player.squad ?? 'senior') === 'senior' && tierTwo.has(player.clubId)) {
         tierTwoPlayers += 1;
         if (player.nationalityId !== game.clubs[player.clubId].countryId) tierTwoForeigners += 1;
+      }
+      if (player.clubId) {
+        const club = game.clubs[player.clubId];
+        const imported = player.nationalityId !== club.countryId || player.naturalized;
+        if (imported) {
+          expect(
+            game.countries[player.birthCountryId]!.strength,
+            `${player.displayName} (${player.birthCountryId}) at ${club.name}`,
+          ).toBeGreaterThanOrEqual(minimumForeignOriginStrength(club));
+        }
       }
     }
 

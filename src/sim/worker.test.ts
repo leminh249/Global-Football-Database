@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { handleSimulationRequest } from './worker';
+import { createSimulationHandler, handleSimulationRequest } from './worker';
 
 describe('simulation worker protocol', () => {
   it('creates a complete new game', () => {
@@ -22,8 +22,33 @@ describe('simulation worker protocol', () => {
     expect(Object.keys(season.matches).length).toBeGreaterThan(0);
   }, 60_000);
 
+  it('reuses the state it already holds instead of receiving it again', () => {
+    const handle = createSimulationHandler();
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-held-state' });
+    if (!created.ok) throw new Error(created.error);
+
+    const response = handle({ id: 2, type: 'advance-week' });
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    expect(response.state.seasons[0].currentWeek).toBe(2);
+    expect(response.state).toBe(created.state);
+  }, 60_000);
+
+  it('accepts an explicit state to recover after a failed command', () => {
+    const handle = createSimulationHandler();
+    expect(handle({ id: 1, type: 'advance-week' }).ok).toBe(false);
+
+    const created = handle({ id: 2, type: 'new-game', seed: 'worker-recover' });
+    if (!created.ok) throw new Error(created.error);
+    const response = handle({ id: 3, type: 'advance-week', state: created.state });
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    expect(response.state.seasons[0].currentWeek).toBe(2);
+  }, 60_000);
+
   it('returns a readable error instead of throwing', () => {
-    const response = handleSimulationRequest({
+    const handle = createSimulationHandler();
+    const response = handle({
       id: 3,
       type: 'advance-week',
       state: {} as never,

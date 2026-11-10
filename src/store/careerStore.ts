@@ -129,6 +129,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         if (activeId) {
           const activeRecord = await loadWorld(activeId);
           if (activeRecord) {
+            getSimulationClient().syncState(toWorkerState(activeRecord.record.state));
             set({
               career: activeRecord.record.state,
               currentWorldId: activeRecord.record.id,
@@ -155,6 +156,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         }
 
         const worldSummary = worlds[0];
+        getSimulationClient().syncState(toWorkerState(loaded.career));
         set({
           career: loaded.career,
           currentWorldId: worldSummary?.id ?? 'legacy-world',
@@ -251,6 +253,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
           return;
         }
         const worlds = await listSavedWorlds();
+        getSimulationClient().syncState(toWorkerState(result.record.state));
         set({
           career: result.record.state,
           currentWorldId: result.record.id,
@@ -299,15 +302,15 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     },
 
     async advanceWeek() {
-      await runCommand((career) => ({ type: 'advance-week', state: toWorkerState(career) }));
+      await runCommand(() => ({ type: 'advance-week' }));
     },
 
     async advanceOffseasonWeek() {
-      await runCommand((career) => ({ type: 'advance-offseason', state: toWorkerState(career) }));
+      await runCommand(() => ({ type: 'advance-offseason' }));
     },
 
     async startNextSeason() {
-      await runCommand((career) => ({ type: 'start-season', state: toWorkerState(career) }));
+      await runCommand(() => ({ type: 'start-season' }));
     },
 
     async replaceCareer(career) {
@@ -316,6 +319,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const worldId = get().currentWorldId ?? 'legacy-world';
         const worldName = get().currentWorldName || 'Thế giới của tôi';
         await saveWorld(worldId, worldName, career);
+        getSimulationClient().syncState(toWorkerState(career));
         set({ career, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });

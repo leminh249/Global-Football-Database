@@ -1,3 +1,4 @@
+import type { GameState } from '../domain/types';
 import type { SimulationCommand, SimulationResponse } from '../sim/workerProtocol';
 
 export interface WorkerLike {
@@ -15,6 +16,9 @@ export interface WorkerLike {
 
 export interface SimulationClient {
   request(command: SimulationCommand): Promise<SimulationResponse>;
+  // The worker keeps the authoritative simulation state. Syncing is only
+  // needed after loading/importing a career or after a failed command.
+  syncState(state: GameState): void;
   dispose(): void;
 }
 
@@ -37,6 +41,13 @@ export function createSimulationClient(
   const pending = new Map<number, PendingRequest>();
   let nextId = 1;
   let disposed = false;
+  let lastGoodState: GameState | null = null;
+  let sendState = false;
+
+  const commandPayload = (command: SimulationCommand): SimulationCommand => {
+    if (command.type === 'new-game' || !sendState || !lastGoodState) return command;
+    return { ...command, state: lastGoodState };
+  };
 
   const rejectAll = (message: string): void => {
     for (const [id, entry] of pending) {
@@ -55,6 +66,14 @@ export function createSimulationClient(
 
     clearTimeout(entry.timeout);
     pending.delete(response.id);
+    if (response.ok) {
+      lastGoodState = response.state;
+      sendState = false;
+    } else {
+      // The worker may have mutated its copy before throwing. Re-send the last
+      // known-good state with the next command.
+      sendState = true;
+    }
     entry.resolve(response);
   };
 
@@ -80,8 +99,13 @@ export function createSimulationClient(
         }, REQUEST_TIMEOUT_MS);
 
         pending.set(id, { resolve, reject, timeout });
-        worker.postMessage({ ...command, id });
+        worker.postMessage({ ...commandPayload(command), id });
       });
+    },
+
+    syncState(state) {
+      lastGoodState = state;
+      sendState = true;
     },
 
     dispose() {

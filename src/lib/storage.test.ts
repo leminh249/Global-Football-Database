@@ -88,6 +88,15 @@ describe('career storage', () => {
     expect(listAfter[0].id).toBe('world-1');
   });
 
+  it('saves worlds without rewriting the legacy single-career stores', async () => {
+    await saveWorld('world-fast', 'Fast World', career('fast-seed'));
+
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    expect(await db.get('career', 'current')).toBeUndefined();
+    expect(await db.get('backup', 'previous')).toBeUndefined();
+    db.close();
+  });
+
   it('migrates legacy single career into saved worlds store', async () => {
     await saveCareer(career('legacy-seed'));
     const list = await listSavedWorlds();

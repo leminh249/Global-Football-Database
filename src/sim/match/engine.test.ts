@@ -48,6 +48,17 @@ describe('simulateMatch', () => {
     expect(Object.values(match.playerRatings).every((rating) => rating >= 3 && rating <= 10)).toBe(true);
   });
 
+  it('only clones players who are in either matchday lineup', () => {
+    const result = simulateMatch(input('engine-lineup-only'));
+    const lineupIds = new Set([
+      ...result.match.homeLineup.starters,
+      ...result.match.homeLineup.bench,
+      ...result.match.awayLineup.starters,
+      ...result.match.awayLineup.bench,
+    ]);
+    expect(new Set(Object.keys(result.playerUpdates))).toEqual(lineupIds);
+  });
+
   it('keeps goal events consistent with the final score', () => {
     const { match } = simulateMatch(input('engine-2'));
     const homeGoals = match.events.filter((event) => event.clubId === match.homeClubId && ['goal', 'penalty_goal'].includes(event.type)).length;

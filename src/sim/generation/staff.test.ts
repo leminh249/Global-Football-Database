@@ -8,6 +8,7 @@ const countries = loadCountries();
 const namePools = loadNamePools();
 const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
 const club = loadClubs()[0];
+const eliteClub = loadClubs().find((candidate) => candidate.id === 'club:ger-bayern-munich')!;
 
 describe('generateClubStaff', () => {
   it('creates one head coach and one assistant', () => {
@@ -47,6 +48,24 @@ describe('generateClubStaff', () => {
       }
     }
     expect(new Set(a.map((member) => member.displayName)).size).toBe(2);
+  });
+
+  it('keeps elite club staff from top-ranked football nations', () => {
+    for (let seed = 0; seed < 50; seed += 1) {
+      const staff = generateClubStaff({
+        club: eliteClub,
+        countries: countryMap,
+        namePools,
+        rng: createRng(`elite-staff-imports-${seed}`),
+        seasonYear: 2025,
+      });
+      for (const member of staff.filter((candidate) => candidate.nationalityId !== eliteClub.countryId)) {
+        expect(
+          countryMap[member.nationalityId]!.strength,
+          `${member.displayName} (${member.nationalityId}) at Bayern`,
+        ).toBeGreaterThanOrEqual(4);
+      }
+    }
   });
 
   it('reuses a caller ID set so replacements cannot overwrite released staff', () => {

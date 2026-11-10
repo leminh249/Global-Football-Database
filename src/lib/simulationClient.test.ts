@@ -25,6 +25,54 @@ describe('simulation client', () => {
     expect(worker.terminate).toHaveBeenCalled();
   });
 
+  it('keeps state in the worker and syncs it again only when the career changes', async () => {
+    const worker = fakeWorker();
+    const client = createSimulationClient(() => worker);
+
+    const created = client.request({ type: 'new-game', seed: 'abc' });
+    worker.emit({ id: 1, ok: true, state: { seed: 'abc' } });
+    await created;
+
+    const advance = client.request({ type: 'advance-week' });
+    expect(worker.postMessage).toHaveBeenLastCalledWith({ id: 2, type: 'advance-week' });
+    worker.emit({ id: 2, ok: true, state: { seed: 'abc' } });
+    await advance;
+
+    client.syncState({ seed: 'loaded' } as never);
+    const afterLoad = client.request({ type: 'advance-week' });
+    expect(worker.postMessage).toHaveBeenLastCalledWith({
+      id: 3,
+      type: 'advance-week',
+      state: { seed: 'loaded' },
+    });
+    worker.emit({ id: 3, ok: true, state: { seed: 'loaded' } });
+    await afterLoad;
+    client.dispose();
+  });
+
+  it('resends the last good state after a failed command', async () => {
+    const worker = fakeWorker();
+    const client = createSimulationClient(() => worker);
+
+    const created = client.request({ type: 'new-game', seed: 'abc' });
+    worker.emit({ id: 1, ok: true, state: { seed: 'abc' } });
+    await created;
+
+    const failed = client.request({ type: 'advance-week' });
+    worker.emit({ id: 2, ok: false, error: 'boom' });
+    await failed;
+
+    const retry = client.request({ type: 'advance-week' });
+    expect(worker.postMessage).toHaveBeenLastCalledWith({
+      id: 3,
+      type: 'advance-week',
+      state: { seed: 'abc' },
+    });
+    worker.emit({ id: 3, ok: true, state: { seed: 'abc' } });
+    await retry;
+    client.dispose();
+  });
+
   it('returns engine failures without throwing', async () => {
     const worker = fakeWorker();
     const client = createSimulationClient(() => worker);

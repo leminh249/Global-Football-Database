@@ -64,8 +64,10 @@ export interface Country {
 export interface NamePool {
   countryId: CountryId;
   firstNames: string[];
+  middleNames?: string[];
   lastNames: string[];
   longNamePatterns?: string[];
+  nameOrder?: 'given-first' | 'family-first';
 }
 
 export interface Competition {

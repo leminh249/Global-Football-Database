@@ -143,13 +143,26 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   if (!homeCoach) throw new Error(`No head coach for ${input.home.club.id}`);
   if (!awayCoach) throw new Error(`No head coach for ${input.away.club.id}`);
 
+  // Only matchday players can accumulate events or fatigue. Deep-cloning the
+  // whole senior and youth squad for every match was a large share of the
+  // weekly simulation cost once the world grew to hundreds of clubs.
+  const lineupPlayerIds = new Set<PlayerId>([
+    ...homeLineup.starters,
+    ...homeLineup.bench,
+    ...awayLineup.starters,
+    ...awayLineup.bench,
+  ]);
   const playerUpdates: Record<PlayerId, Player> = {};
   for (const team of [input.home, input.away]) {
     for (const player of team.players) {
-      if (!playerUpdates[player.id]) playerUpdates[player.id] = clonePlayer(player);
+      if (lineupPlayerIds.has(player.id) && !playerUpdates[player.id]) {
+        playerUpdates[player.id] = clonePlayer(player);
+      }
     }
     for (const player of team.youthPlayers ?? []) {
-      if (!playerUpdates[player.id]) playerUpdates[player.id] = clonePlayer(player);
+      if (lineupPlayerIds.has(player.id) && !playerUpdates[player.id]) {
+        playerUpdates[player.id] = clonePlayer(player);
+      }
     }
   }
 
