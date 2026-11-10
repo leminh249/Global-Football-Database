@@ -100,12 +100,12 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
   // clears every injury before rollover instead of letting a stale
   // occurredWeek stall recovery until late in the following season.
   healInjuries(state);
+  season.offseasonWeek = week;
   const rng = createRng(`${state.seed}:${season.id}:offseason:${week}`);
   const transfers = [
     ...runTransferWeek({ state, window: 'offseason', week, rng }),
-    ...runStaffMarket(state, rng, 'offseason'),
+    ...runStaffMarket(state, rng, 'offseason', week),
   ];
-  season.offseasonWeek = week;
   state.updatedAt = new Date().toISOString();
   return transfers;
 }

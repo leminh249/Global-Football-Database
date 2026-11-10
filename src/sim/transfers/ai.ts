@@ -61,7 +61,7 @@ function ageDate(season: Season): string {
 }
 
 function windowWeek(season: Season, window: TransferWindow): number {
-  return window === 'offseason' ? season.offseasonWeek : season.currentWeek;
+  return window === 'offseason' ? Math.max(1, season.offseasonWeek) : Math.max(1, season.currentWeek);
 }
 
 function nextTransferId(
@@ -490,9 +490,14 @@ function isBottomThree(state: GameState, season: Season, clubId: ClubId): boolea
   return index >= 0 && index >= sorted.length - 3;
 }
 
-export function runStaffMarket(state: GameState, rng: Rng, window: TransferWindow): Transfer[] {
+export function runStaffMarket(
+  state: GameState,
+  rng: Rng,
+  window: TransferWindow,
+  weekInput?: number,
+): Transfer[] {
   const season = currentSeason(state);
-  const week = windowWeek(season, window);
+  const week = weekInput ?? windowWeek(season, window);
   const transfers: Transfer[] = [];
   const staffByClub = new Map<ClubId, Staff[]>();
   for (const member of Object.values(state.staff)) {

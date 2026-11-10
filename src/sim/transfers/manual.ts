@@ -50,7 +50,7 @@ export function executePlayerTransfer(
 
   const season = currentSeason(state);
   const window: TransferWindow = season.phase === 'offseason' ? 'offseason' : 'midseason';
-  const week = season.phase === 'offseason' ? season.offseasonWeek : season.currentWeek;
+  const week = Math.max(1, season.phase === 'offseason' ? season.offseasonWeek : season.currentWeek);
   const fromClubId = player.clubId;
 
   // Adjust budgets
@@ -134,7 +134,7 @@ export function executeStaffTransfer(
 
   const season = currentSeason(state);
   const window: TransferWindow = season.phase === 'offseason' ? 'offseason' : 'midseason';
-  const week = season.phase === 'offseason' ? season.offseasonWeek : season.currentWeek;
+  const week = Math.max(1, season.phase === 'offseason' ? season.offseasonWeek : season.currentWeek);
   const fromClubId = staff.clubId;
 
   // Adjust budgets
