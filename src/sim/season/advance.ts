@@ -13,7 +13,7 @@ import { applyMatchResult } from './apply';
 import { advanceContinentalStages } from './continentalProgression';
 
 function knockoutContext(state: GameState, fixture: Fixture): KnockoutContext | undefined {
-  if (fixture.stage === null || fixture.stage === 'league_phase') return undefined;
+  if (fixture.stage === null || fixture.stage === 'league_phase' || fixture.stage === 'group_stage') return undefined;
   if (fixture.leg === null) {
     return { aggregateBefore: { home: 0, away: 0 }, mustProduceWinner: true };
   }

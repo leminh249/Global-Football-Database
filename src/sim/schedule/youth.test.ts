@@ -4,6 +4,7 @@ import { createNewGame } from '../generation/world';
 import { createRng } from '../rng';
 import { simulateFixture } from '../season/advance';
 import {
+  advanceYouthLeague,
   selectConfederationYouthClubs,
   YOUTH_LEAGUE_ID,
   YOUTH_STAGE_WEEKS,
@@ -117,5 +118,120 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     const ofcConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'OFC')!;
     const ofcClubs = selectConfederationYouthClubs(ofcConfig, game, season);
     expect(ofcClubs).toHaveLength(16);
+  });
+
+  it('progresses from group stage to 2-legged knockouts and single-leg final', () => {
+    const game = createNewGame('youth-progression-seed');
+    const season = currentSeason(game);
+    const rng = createRng('test-progression');
+
+    // Simulate group stage matches up to week 13
+    for (let week = 1; week <= 13; week++) {
+      season.currentWeek = week;
+      const fixtures = season.fixtures.filter(
+        (f) => f.competitionId === YOUTH_LEAGUE_ID && f.week === week && f.status === 'scheduled',
+      );
+      for (const fix of fixtures) {
+        const res = simulateFixture(game, fix, rng);
+        season.matches[res.match.id] = res.match;
+        fix.status = 'completed';
+        fix.homeScore = res.match.homeScore;
+        fix.awayScore = res.match.awayScore;
+        fix.matchId = res.match.id;
+      }
+    }
+
+    // Now advance at week 13
+    advanceYouthLeague(game, rng);
+
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('round_of_16');
+    const r16Fixtures = season.fixtures.filter(
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'round_of_16',
+    );
+    // 8 ties * 2 legs = 16 fixtures
+    expect(r16Fixtures).toHaveLength(16);
+    expect(r16Fixtures.filter((f) => f.leg === 1)).toHaveLength(8);
+    expect(r16Fixtures.filter((f) => f.leg === 2)).toHaveLength(8);
+
+    // Simulate R16 up to week 18 and advance to QF
+    for (let week = 14; week <= 18; week++) {
+      season.currentWeek = week;
+      const fixtures = season.fixtures.filter(
+        (f) => f.competitionId === YOUTH_LEAGUE_ID && f.week === week && f.status === 'scheduled',
+      );
+      for (const fix of fixtures) {
+        const res = simulateFixture(game, fix, rng);
+        season.matches[res.match.id] = res.match;
+        fix.status = 'completed';
+        fix.homeScore = res.match.homeScore;
+        fix.awayScore = res.match.awayScore;
+        fix.matchId = res.match.id;
+      }
+    }
+    advanceYouthLeague(game, rng);
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('quarter_final');
+    const qfFixtures = season.fixtures.filter(
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'quarter_final',
+    );
+    expect(qfFixtures).toHaveLength(8);
+
+    // Simulate QF up to week 23 and advance to SF
+    for (let week = 19; week <= 23; week++) {
+      season.currentWeek = week;
+      const fixtures = season.fixtures.filter(
+        (f) => f.competitionId === YOUTH_LEAGUE_ID && f.week === week && f.status === 'scheduled',
+      );
+      for (const fix of fixtures) {
+        const res = simulateFixture(game, fix, rng);
+        season.matches[res.match.id] = res.match;
+        fix.status = 'completed';
+        fix.homeScore = res.match.homeScore;
+        fix.awayScore = res.match.awayScore;
+        fix.matchId = res.match.id;
+      }
+    }
+    advanceYouthLeague(game, rng);
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('semi_final');
+    const sfFixtures = season.fixtures.filter(
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'semi_final',
+    );
+    expect(sfFixtures).toHaveLength(4);
+
+    // Simulate SF up to week 28 and advance to Final
+    for (let week = 24; week <= 28; week++) {
+      season.currentWeek = week;
+      const fixtures = season.fixtures.filter(
+        (f) => f.competitionId === YOUTH_LEAGUE_ID && f.week === week && f.status === 'scheduled',
+      );
+      for (const fix of fixtures) {
+        const res = simulateFixture(game, fix, rng);
+        season.matches[res.match.id] = res.match;
+        fix.status = 'completed';
+        fix.homeScore = res.match.homeScore;
+        fix.awayScore = res.match.awayScore;
+        fix.matchId = res.match.id;
+      }
+    }
+    advanceYouthLeague(game, rng);
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('final');
+    const finalFixtures = season.fixtures.filter(
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'final',
+    );
+    expect(finalFixtures).toHaveLength(1);
+    expect(finalFixtures[0].leg).toBeNull();
+    expect(finalFixtures[0].week).toBe(32);
+
+    // Simulate Final at week 32 and advance to Complete
+    season.currentWeek = 32;
+    for (const fix of finalFixtures) {
+      const res = simulateFixture(game, fix, rng);
+      season.matches[res.match.id] = res.match;
+      fix.status = 'completed';
+      fix.homeScore = res.match.homeScore;
+      fix.awayScore = res.match.awayScore;
+      fix.matchId = res.match.id;
+    }
+    advanceYouthLeague(game, rng);
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('complete');
   });
 });

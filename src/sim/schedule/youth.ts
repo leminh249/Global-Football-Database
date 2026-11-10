@@ -291,52 +291,154 @@ function makeYouthFixture(
   };
 }
 
-function addYouthSingleLegRound(
+export const YOUTH_TWO_LEGGED_WEEKS = {
+  round_of_16: [16, 18],
+  quarter_final: [21, 23],
+  semi_final: [26, 28],
+} as const;
+
+export const YOUTH_FINAL_WEEK = 32;
+
+export function getYouthTieWinner(
   season: Season,
   competitionId: CompetitionId,
   stage: FixtureStage,
-  week: number,
-  clubIds: ClubId[],
-  rng: Rng,
-): Fixture[] {
-  const shuffled = rng.shuffle(clubIds);
-  const fixtures: Fixture[] = [];
-  for (let index = 0; index < shuffled.length; index += 2) {
-    const round = index / 2 + 1;
-    fixtures.push(
-      makeYouthFixture(
-        season,
-        competitionId,
-        stage,
-        round,
-        week,
-        shuffled[index],
-        shuffled[index + 1],
-      ),
-    );
+  round: number,
+): ClubId | null {
+  const fixtures = season.fixtures.filter(
+    (f) => f.competitionId === competitionId && f.stage === stage && f.round === round,
+  );
+  const single = fixtures.find((f) => f.leg === null);
+  if (single) {
+    const match = single.matchId ? season.matches[single.matchId] : null;
+    return match ? getMatchWinner(match) : null;
   }
+  const first = fixtures.find((f) => f.leg === 1);
+  const second = fixtures.find((f) => f.leg === 2);
+  if (!first?.matchId || !second?.matchId) return null;
+  const firstMatch = season.matches[first.matchId];
+  const secondMatch = season.matches[second.matchId];
+  if (!firstMatch || !secondMatch) return null;
+
+  const firstLegHomeAggregate = firstMatch.homeScore + secondMatch.awayScore;
+  const firstLegAwayAggregate = firstMatch.awayScore + secondMatch.homeScore;
+  if (firstLegHomeAggregate === firstLegAwayAggregate) {
+    return getMatchWinner(secondMatch);
+  }
+  return firstLegHomeAggregate > firstLegAwayAggregate ? firstMatch.homeClubId : firstMatch.awayClubId;
+}
+
+function addYouthTwoLeggedRound(
+  season: Season,
+  competitionId: CompetitionId,
+  stage: 'round_of_16' | 'quarter_final' | 'semi_final',
+  pairings: Array<{ betterClubId: ClubId; worseClubId: ClubId }>,
+): Fixture[] {
+  const [week1, week2] = YOUTH_TWO_LEGGED_WEEKS[stage];
+  const fixtures: Fixture[] = [];
+
+  pairings.forEach((pairing, index) => {
+    const round = index + 1;
+    // Leg 1: worseClubId at home
+    fixtures.push({
+      id: `fixture:${season.id}:${competitionId}:${stage}:${round}:1:${pairing.worseClubId}:${pairing.betterClubId}`,
+      seasonId: season.id,
+      competitionId,
+      week: week1,
+      round,
+      date: getWeekDate(season.year, week1, 'midweek'),
+      homeClubId: pairing.worseClubId,
+      awayClubId: pairing.betterClubId,
+      status: 'scheduled',
+      homeScore: null,
+      awayScore: null,
+      matchId: null,
+      stage,
+      leg: 1,
+    });
+    // Leg 2: betterClubId at home
+    fixtures.push({
+      id: `fixture:${season.id}:${competitionId}:${stage}:${round}:2:${pairing.betterClubId}:${pairing.worseClubId}`,
+      seasonId: season.id,
+      competitionId,
+      week: week2,
+      round,
+      date: getWeekDate(season.year, week2, 'midweek'),
+      homeClubId: pairing.betterClubId,
+      awayClubId: pairing.worseClubId,
+      status: 'scheduled',
+      homeScore: null,
+      awayScore: null,
+      matchId: null,
+      stage,
+      leg: 2,
+    });
+  });
+
   season.fixtures.push(...fixtures);
   season.continentalStages[competitionId] = stage;
   return fixtures;
 }
 
-function stageWinners(
+function addYouthFinal(
   season: Season,
   competitionId: CompetitionId,
-  stage: FixtureStage,
-): ClubId[] {
-  const fixtures = season.fixtures
-    .filter((fixture) => fixture.competitionId === competitionId && fixture.stage === stage)
-    .sort((a, b) => a.round - b.round || a.id.localeCompare(b.id));
+  club1: ClubId,
+  club2: ClubId,
+): Fixture {
+  const fixture: Fixture = {
+    id: `fixture:${season.id}:${competitionId}:final:1:${club1}:${club2}`,
+    seasonId: season.id,
+    competitionId,
+    week: YOUTH_FINAL_WEEK,
+    round: 1,
+    date: getWeekDate(season.year, YOUTH_FINAL_WEEK, 'midweek'),
+    homeClubId: club1,
+    awayClubId: club2,
+    status: 'scheduled',
+    homeScore: null,
+    awayScore: null,
+    matchId: null,
+    stage: 'final',
+    leg: null,
+  };
+  season.fixtures.push(fixture);
+  season.continentalStages[competitionId] = 'final';
+  return fixture;
+}
 
-  return fixtures.map((fixture) => {
-    const match = fixture.matchId ? season.matches[fixture.matchId] ?? null : null;
-    const winner = match ? getMatchWinner(match) : null;
-    if (!winner) {
-      throw new Error(`Missing ${stage} winner for round ${fixture.round} in ${competitionId}`);
-    }
-    return winner;
-  });
+export function getTop2PerGroup(
+  season: Season,
+  competitionId: CompetitionId,
+): Array<{ group: string; winner: ClubId; runnerUp: ClubId }> {
+  const standings = season.standings[competitionId] ?? [];
+  const byGroup = new Map<string, Standing[]>();
+  for (const row of standings) {
+    const g = row.group ?? 'A';
+    const list = byGroup.get(g) ?? [];
+    list.push(row);
+    byGroup.set(g, list);
+  }
+
+  const results: Array<{ group: string; winner: ClubId; runnerUp: ClubId }> = [];
+  const sortedGroupKeys = [...byGroup.keys()].sort();
+
+  for (const group of sortedGroupKeys) {
+    const list = byGroup.get(group)!;
+    const sorted = [...list].sort((a, b) => (
+      b.points - a.points
+      || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst)
+      || b.goalsFor - a.goalsFor
+      || a.clubId.localeCompare(b.clubId)
+    ));
+    results.push({
+      group,
+      winner: sorted[0].clubId,
+      runnerUp: sorted[1].clubId,
+    });
+  }
+
+  return results;
 }
 
 export function initializeYouthLeague(state: GameState, rng: Rng, previousSeason?: Season): GameState {
@@ -366,27 +468,69 @@ export function initializeYouthLeague(state: GameState, rng: Rng, previousSeason
   return state;
 }
 
-export function advanceYouthLeague(state: GameState, rng: Rng): void {
+export function advanceYouthLeague(state: GameState, _rng: Rng): void {
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) return;
 
-  for (const competitionId of ALL_YOUTH_LEAGUES) {
+  for (const config of CONFEDERATION_PYRAMIDS) {
+    const competitionId = config.youthLeague;
     const stage = season.continentalStages[competitionId];
     if (!stage || stage === 'complete') continue;
 
-    if (season.currentWeek === YOUTH_STAGE_WEEKS.round_of_32 && stage === 'round_of_32') {
-      const winners = stageWinners(season, competitionId, 'round_of_32');
-      addYouthSingleLegRound(season, competitionId, 'round_of_16', YOUTH_STAGE_WEEKS.round_of_16, winners, rng);
-    } else if (season.currentWeek === YOUTH_STAGE_WEEKS.round_of_16 && stage === 'round_of_16') {
-      const winners = stageWinners(season, competitionId, 'round_of_16');
-      addYouthSingleLegRound(season, competitionId, 'quarter_final', YOUTH_STAGE_WEEKS.quarter_final, winners, rng);
-    } else if (season.currentWeek === YOUTH_STAGE_WEEKS.quarter_final && stage === 'quarter_final') {
-      const winners = stageWinners(season, competitionId, 'quarter_final');
-      addYouthSingleLegRound(season, competitionId, 'semi_final', YOUTH_STAGE_WEEKS.semi_final, winners, rng);
-    } else if (season.currentWeek === YOUTH_STAGE_WEEKS.semi_final && stage === 'semi_final') {
-      const winners = stageWinners(season, competitionId, 'semi_final');
-      addYouthSingleLegRound(season, competitionId, 'final', YOUTH_STAGE_WEEKS.final, winners, rng);
-    } else if (season.currentWeek === YOUTH_STAGE_WEEKS.final && stage === 'final') {
+    const is8Groups = config.youthClubCount === 32;
+
+    // After week 13: Group stage finishes
+    if (season.currentWeek === 13 && stage === 'group_stage') {
+      const top2 = getTop2PerGroup(season, competitionId);
+
+      if (is8Groups) {
+        // 8 groups -> 8 winners and 8 runners-up -> Round of 16
+        // Avoid same-group pairings: pair group i with group (i + 4) % 8
+        const pairings = top2.map((g, i) => {
+          const runnerUpGroup = top2[(i + 4) % 8];
+          return {
+            betterClubId: g.winner,
+            worseClubId: runnerUpGroup.runnerUp,
+          };
+        });
+        addYouthTwoLeggedRound(season, competitionId, 'round_of_16', pairings);
+      } else {
+        // 4 groups (OFC) -> 4 winners and 4 runners-up -> Quarter-finals
+        const pairings = [
+          { betterClubId: top2[0].winner, worseClubId: top2[1].runnerUp },
+          { betterClubId: top2[1].winner, worseClubId: top2[0].runnerUp },
+          { betterClubId: top2[2].winner, worseClubId: top2[3].runnerUp },
+          { betterClubId: top2[3].winner, worseClubId: top2[2].runnerUp },
+        ];
+        addYouthTwoLeggedRound(season, competitionId, 'quarter_final', pairings);
+      }
+    } else if (season.currentWeek === YOUTH_TWO_LEGGED_WEEKS.round_of_16[1] && stage === 'round_of_16') {
+      // 8 ties -> 8 winners -> 4 QF ties
+      const winners = Array.from({ length: 8 }, (_, idx) => (
+        getYouthTieWinner(season, competitionId, 'round_of_16', idx + 1)!
+      ));
+      const pairings = Array.from({ length: 4 }, (_, idx) => ({
+        betterClubId: winners[idx],
+        worseClubId: winners[7 - idx],
+      }));
+      addYouthTwoLeggedRound(season, competitionId, 'quarter_final', pairings);
+    } else if (season.currentWeek === YOUTH_TWO_LEGGED_WEEKS.quarter_final[1] && stage === 'quarter_final') {
+      // 4 ties -> 4 winners -> 2 SF ties
+      const winners = Array.from({ length: 4 }, (_, idx) => (
+        getYouthTieWinner(season, competitionId, 'quarter_final', idx + 1)!
+      ));
+      const pairings = [
+        { betterClubId: winners[0], worseClubId: winners[3] },
+        { betterClubId: winners[1], worseClubId: winners[2] },
+      ];
+      addYouthTwoLeggedRound(season, competitionId, 'semi_final', pairings);
+    } else if (season.currentWeek === YOUTH_TWO_LEGGED_WEEKS.semi_final[1] && stage === 'semi_final') {
+      // 2 ties -> 2 winners -> Final
+      const winners = Array.from({ length: 2 }, (_, idx) => (
+        getYouthTieWinner(season, competitionId, 'semi_final', idx + 1)!
+      ));
+      addYouthFinal(season, competitionId, winners[0], winners[1]);
+    } else if (season.currentWeek === YOUTH_FINAL_WEEK && stage === 'final') {
       season.continentalStages[competitionId] = 'complete';
     }
   }
