@@ -6,6 +6,7 @@ import { simulateFixture } from '../season/advance';
 import {
   advanceYouthLeague,
   selectConfederationYouthClubs,
+  CONFEDERATION_YOUTH_SLOTS,
   YOUTH_LEAGUE_ID,
 } from './youth';
 import { CONFEDERATION_PYRAMIDS } from './continental';
@@ -99,9 +100,9 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
 
     const nextClubs = selectConfederationYouthClubs(uefaConfig, game, season, previousSeason);
     expect(nextClubs).toHaveLength(32);
-    // The top 4 from inverted EPL standings must be in nextClubs
-    const top4Inverted = [...eplClubs].reverse().slice(0, 4);
-    for (const clubId of top4Inverted) {
+    // Top clubs from inverted EPL standings based on slot allocation must be in nextClubs
+    const topInverted = [...eplClubs].reverse().slice(0, CONFEDERATION_YOUTH_SLOTS[eplId]);
+    for (const clubId of topInverted) {
       expect(nextClubs).toContain(clubId);
     }
     // And clubs that finished at the bottom of the inverted table should NOT be in nextClubs
@@ -234,3 +235,28 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('complete');
   }, 120_000);
 });
+
+describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
+  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 63 leagues', () => {
+    for (const pyramid of CONFEDERATION_PYRAMIDS) {
+      const leagueIds = Object.keys(pyramid.slots);
+      const totalYouthSlots = leagueIds.reduce(
+        (sum, id) => sum + (CONFEDERATION_YOUTH_SLOTS[id] ?? 0),
+        0,
+      );
+      expect(totalYouthSlots).toBe(pyramid.youthClubCount);
+    }
+  });
+
+  it('allocates expected youth slots for new domestic leagues', () => {
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sui-super-league']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:cro-hnl']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:ecu-ligapro']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:can-canadian-premier-league']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:irn-persian-gulf-pro-league']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sen-ligue-1']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sol-telekom-s-league']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:ncl-super-ligue']).toBe(4);
+  });
+});
+

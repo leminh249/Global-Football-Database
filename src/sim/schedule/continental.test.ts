@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import type { Club } from '../../domain/types';
 import { loadClubs, loadCompetitions } from '../../data/seedData';
-import { makeGameState, makeSeason, makeStanding } from '../../test/fixtures';
+import { makeGameState, makeSeason, makeStanding, makeClub } from '../../test/fixtures';
 import { createRng } from '../rng';
-import { generateContinentalLeaguePhase, initializeContinentalCompetitions, selectEuropeanClubs, UEFA_SLOTS, CONFEDERATION_PYRAMIDS } from './continental';
+import {
+  generateContinentalLeaguePhase,
+  initializeContinentalCompetitions,
+  selectEuropeanClubs,
+  selectConfederationClubs,
+  UEFA_SLOTS,
+  CONFEDERATION_PYRAMIDS,
+} from './continental';
 import { generateDomesticFixtures } from './domestic';
 
 const UCL = 'competition:uefa-champions-league';
@@ -196,7 +204,7 @@ describe('initializeContinentalCompetitions', () => {
 describe('combined calendar', () => {
   it('never gives a club two matches on one date or fewer than two rest days', () => {
     const domestic = competitions
-      .filter((competition) => competition.type === 'league')
+      .filter((competition) => competition.type === 'league' && clubs.some((club) => club.competitionId === competition.id))
       .flatMap((competition) => generateDomesticFixtures({
         competition,
         clubIds: clubs.filter((club) => club.competitionId === competition.id).map((club) => club.id),
@@ -246,6 +254,81 @@ describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
     expect(nonOfc).toHaveLength(5);
     for (const pyramid of nonOfc) {
       expect(pyramid.youthClubCount).toBe(32);
+    }
+  });
+});
+
+describe('CONFEDERATION_PYRAMIDS 34-nation expansion and slot redistribution', () => {
+  it('contains all 63 countries across the 6 confederation pyramids', () => {
+    const expectedCounts: Record<string, number> = {
+      UEFA: 18,
+      CONMEBOL: 10,
+      CONCACAF: 9,
+      AFC: 12,
+      CAF: 10,
+      OFC: 4,
+    };
+    for (const pyramid of CONFEDERATION_PYRAMIDS) {
+      expect(pyramid.countries).toHaveLength(expectedCounts[pyramid.confederation]);
+    }
+    const totalCountries = CONFEDERATION_PYRAMIDS.reduce((acc, p) => acc + p.countries.length, 0);
+    expect(totalCountries).toBe(63);
+  });
+
+  it('balances C1 and C2 slot sums to exact clubCount for all 6 confederations', () => {
+    for (const pyramid of CONFEDERATION_PYRAMIDS) {
+      const c1Sum = Object.values(pyramid.slots).reduce((sum, s) => sum + s.c1, 0);
+      const c2Sum = Object.values(pyramid.slots).reduce((sum, s) => sum + s.c2, 0);
+      expect(c1Sum).toBe(pyramid.clubCount);
+      expect(c2Sum).toBe(pyramid.clubCount);
+    }
+  });
+
+  it('guarantees at least one club per country in C3 when candidates exist', () => {
+    const uefaConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'UEFA')!;
+    const mockClubs: Club[] = [];
+    const compClubs: Record<string, string[]> = {};
+    for (const [leagueId, slots] of Object.entries(uefaConfig.slots)) {
+      const comp = competitions.find((c) => c.id === leagueId)!;
+      const countryId = comp.countryId!;
+      const cIds: string[] = [];
+      const count = slots.c1 + slots.c2 + 3;
+      for (let i = 0; i < count; i++) {
+        const id = `club:mock-${countryId.replace('country:', '')}-${i + 1}`;
+        mockClubs.push(
+          makeClub({
+            id,
+            name: `Mock Club ${countryId} ${i + 1}`,
+            countryId,
+            competitionId: leagueId,
+            tier: 1,
+            reputation: 50 + (countryId === 'country:eng' ? 40 : 0) - i,
+          }),
+        );
+        cIds.push(id);
+      }
+      compClubs[leagueId] = cIds;
+    }
+
+    const testSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: compClubs,
+    });
+
+    const { c1, c2, c3 } = selectConfederationClubs(uefaConfig, {
+      clubs: mockClubs,
+      season: testSeason,
+    });
+
+    expect(c1).toHaveLength(36);
+    expect(c2).toHaveLength(36);
+    expect(c3).toHaveLength(36);
+    expect(new Set([...c1, ...c2, ...c3]).size).toBe(108);
+
+    const c3ClubCountryIds = new Set(c3.map((id) => mockClubs.find((c) => c.id === id)!.countryId));
+    for (const countryId of uefaConfig.countries) {
+      expect(c3ClubCountryIds.has(countryId)).toBe(true);
     }
   });
 });

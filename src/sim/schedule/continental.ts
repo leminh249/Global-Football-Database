@@ -67,18 +67,28 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     countries: [
       'country:eng', 'country:esp', 'country:ita', 'country:ger', 'country:fra',
       'country:por', 'country:ned', 'country:bel', 'country:sco', 'country:tur',
+      'country:sui', 'country:cro', 'country:den', 'country:aut', 'country:nor',
+      'country:swe', 'country:pol', 'country:ukr',
     ],
     slots: {
-      'competition:eng-premier-league': { c1: 5, c2: 5 },
-      'competition:esp-la-liga': { c1: 5, c2: 5 },
-      'competition:ita-serie-a': { c1: 5, c2: 5 },
-      'competition:ger-bundesliga': { c1: 4, c2: 4 },
-      'competition:fra-ligue-1': { c1: 4, c2: 4 },
-      'competition:por-primeira-liga': { c1: 3, c2: 3 },
-      'competition:ned-eredivisie': { c1: 3, c2: 3 },
-      'competition:bel-pro-league': { c1: 3, c2: 3 },
-      'competition:tur-super-lig': { c1: 3, c2: 3 },
+      'competition:eng-premier-league': { c1: 4, c2: 4 },
+      'competition:esp-la-liga': { c1: 4, c2: 4 },
+      'competition:ita-serie-a': { c1: 4, c2: 4 },
+      'competition:ger-bundesliga': { c1: 3, c2: 3 },
+      'competition:fra-ligue-1': { c1: 3, c2: 3 },
+      'competition:por-primeira-liga': { c1: 2, c2: 2 },
+      'competition:ned-eredivisie': { c1: 2, c2: 2 },
+      'competition:bel-pro-league': { c1: 2, c2: 2 },
+      'competition:tur-super-lig': { c1: 2, c2: 2 },
       'competition:sco-premiership': { c1: 1, c2: 1 },
+      'competition:sui-super-league': { c1: 2, c2: 2 },
+      'competition:cro-hnl': { c1: 1, c2: 1 },
+      'competition:den-superliga': { c1: 1, c2: 1 },
+      'competition:aut-bundesliga': { c1: 1, c2: 1 },
+      'competition:nor-eliteserien': { c1: 1, c2: 1 },
+      'competition:swe-allsvenskan': { c1: 1, c2: 1 },
+      'competition:pol-ekstraklasa': { c1: 1, c2: 1 },
+      'competition:ukr-premier-league': { c1: 1, c2: 1 },
     },
   },
   {
@@ -90,13 +100,21 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     youthLeague: 'competition:conmebol-youth-league',
     clubCount: 24,
     youthClubCount: 32,
-    countries: ['country:bra', 'country:arg', 'country:col', 'country:chi', 'country:uru'],
+    countries: [
+      'country:bra', 'country:arg', 'country:col', 'country:chi', 'country:uru',
+      'country:ecu', 'country:par', 'country:ven', 'country:per', 'country:bol',
+    ],
     slots: {
-      'competition:bra-serie-a': { c1: 6, c2: 6 },
-      'competition:arg-primera-division': { c1: 6, c2: 6 },
-      'competition:col-primera-a': { c1: 4, c2: 4 },
-      'competition:chi-primera-division': { c1: 4, c2: 4 },
-      'competition:uru-primera-division': { c1: 4, c2: 4 },
+      'competition:bra-serie-a': { c1: 5, c2: 5 },
+      'competition:arg-primera-division': { c1: 5, c2: 5 },
+      'competition:col-primera-a': { c1: 3, c2: 3 },
+      'competition:chi-primera-division': { c1: 3, c2: 3 },
+      'competition:uru-primera-division': { c1: 2, c2: 2 },
+      'competition:ecu-ligapro': { c1: 2, c2: 2 },
+      'competition:par-primera-division': { c1: 1, c2: 1 },
+      'competition:ven-liga-futve': { c1: 1, c2: 1 },
+      'competition:per-liga-1': { c1: 1, c2: 1 },
+      'competition:bol-division-profesional': { c1: 1, c2: 1 },
     },
   },
   {
@@ -108,11 +126,20 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     youthLeague: 'competition:concacaf-youth-league',
     clubCount: 16,
     youthClubCount: 32,
-    countries: ['country:usa', 'country:mex', 'country:crc'],
+    countries: [
+      'country:usa', 'country:mex', 'country:crc',
+      'country:can', 'country:pan', 'country:hon', 'country:jam', 'country:cuw', 'country:hai',
+    ],
     slots: {
-      'competition:usa-mls': { c1: 6, c2: 6 },
-      'competition:mex-liga-mx': { c1: 6, c2: 6 },
-      'competition:crc-liga-fpd': { c1: 4, c2: 4 },
+      'competition:usa-mls': { c1: 5, c2: 5 },
+      'competition:mex-liga-mx': { c1: 5, c2: 5 },
+      'competition:crc-liga-fpd': { c1: 1, c2: 1 },
+      'competition:can-canadian-premier-league': { c1: 2, c2: 2 },
+      'competition:pan-lpf': { c1: 1, c2: 1 },
+      'competition:hon-liga-nacional': { c1: 1, c2: 1 },
+      'competition:jam-premier-league': { c1: 1, c2: 1 },
+      'competition:cuw-prome-divishon': { c1: 0, c2: 0 },
+      'competition:hai-ligue-haitienne': { c1: 0, c2: 0 },
     },
   },
   {
@@ -124,13 +151,23 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     youthLeague: 'competition:afc-youth-league',
     clubCount: 24,
     youthClubCount: 32,
-    countries: ['country:jpn', 'country:kor', 'country:ksa', 'country:aus', 'country:vie'],
+    countries: [
+      'country:jpn', 'country:kor', 'country:ksa', 'country:aus', 'country:vie',
+      'country:irn', 'country:uzb', 'country:qat', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
+    ],
     slots: {
-      'competition:jpn-j1-league': { c1: 6, c2: 6 },
-      'competition:ksa-pro-league': { c1: 6, c2: 6 },
-      'competition:kor-k-league-1': { c1: 4, c2: 4 },
-      'competition:aus-a-league': { c1: 4, c2: 4 },
-      'competition:vie-v-league-1': { c1: 4, c2: 4 },
+      'competition:jpn-j1-league': { c1: 5, c2: 5 },
+      'competition:ksa-pro-league': { c1: 5, c2: 5 },
+      'competition:kor-k-league-1': { c1: 3, c2: 3 },
+      'competition:aus-a-league': { c1: 3, c2: 3 },
+      'competition:vie-v-league-1': { c1: 2, c2: 2 },
+      'competition:irn-persian-gulf-pro-league': { c1: 2, c2: 2 },
+      'competition:uzb-super-league': { c1: 1, c2: 1 },
+      'competition:qat-stars-league': { c1: 1, c2: 1 },
+      'competition:irq-stars-league': { c1: 1, c2: 1 },
+      'competition:uae-pro-league': { c1: 1, c2: 1 },
+      'competition:jor-pro-league': { c1: 0, c2: 0 },
+      'competition:oma-professional-league': { c1: 0, c2: 0 },
     },
   },
   {
@@ -142,12 +179,21 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     youthLeague: 'competition:caf-youth-league',
     clubCount: 16,
     youthClubCount: 32,
-    countries: ['country:egy', 'country:mar', 'country:rsa', 'country:alg'],
+    countries: [
+      'country:egy', 'country:mar', 'country:rsa', 'country:alg',
+      'country:sen', 'country:civ', 'country:nga', 'country:cod', 'country:cmr', 'country:mli',
+    ],
     slots: {
-      'competition:egy-premier-league': { c1: 5, c2: 5 },
-      'competition:mar-botola-pro': { c1: 5, c2: 5 },
-      'competition:rsa-premiership': { c1: 3, c2: 3 },
-      'competition:alg-ligue-1': { c1: 3, c2: 3 },
+      'competition:egy-premier-league': { c1: 3, c2: 3 },
+      'competition:mar-botola-pro': { c1: 3, c2: 3 },
+      'competition:rsa-premiership': { c1: 2, c2: 2 },
+      'competition:alg-ligue-1': { c1: 2, c2: 2 },
+      'competition:sen-ligue-1': { c1: 1, c2: 1 },
+      'competition:civ-ligue-1': { c1: 1, c2: 1 },
+      'competition:nga-npfl': { c1: 1, c2: 1 },
+      'competition:cod-linafoot': { c1: 1, c2: 1 },
+      'competition:cmr-elite-one': { c1: 1, c2: 1 },
+      'competition:mli-ligue-1': { c1: 1, c2: 1 },
     },
   },
   {
@@ -159,10 +205,12 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     youthLeague: 'competition:ofc-youth-league',
     clubCount: 8,
     youthClubCount: 16,
-    countries: ['country:nzl', 'country:fij'],
+    countries: ['country:nzl', 'country:fij', 'country:sol', 'country:ncl'],
     slots: {
-      'competition:nzl-national-league': { c1: 4, c2: 4 },
-      'competition:fij-premier-league': { c1: 4, c2: 4 },
+      'competition:nzl-national-league': { c1: 3, c2: 3 },
+      'competition:fij-premier-league': { c1: 3, c2: 3 },
+      'competition:sol-telekom-s-league': { c1: 1, c2: 1 },
+      'competition:ncl-super-ligue': { c1: 1, c2: 1 },
     },
   },
 ] as const;
@@ -191,6 +239,50 @@ function previousRanking(competitionId: CompetitionId, season: Season, previousS
   return ranked;
 }
 
+export const EXISTING_LEAGUE_SLOTS: Record<string, Record<CompetitionId, { c1: number; c2: number }>> = {
+  UEFA: {
+    'competition:eng-premier-league': { c1: 5, c2: 5 },
+    'competition:esp-la-liga': { c1: 5, c2: 5 },
+    'competition:ita-serie-a': { c1: 5, c2: 5 },
+    'competition:ger-bundesliga': { c1: 4, c2: 4 },
+    'competition:fra-ligue-1': { c1: 4, c2: 4 },
+    'competition:por-primeira-liga': { c1: 3, c2: 3 },
+    'competition:ned-eredivisie': { c1: 3, c2: 3 },
+    'competition:bel-pro-league': { c1: 3, c2: 3 },
+    'competition:tur-super-lig': { c1: 3, c2: 3 },
+    'competition:sco-premiership': { c1: 1, c2: 1 },
+  },
+  CONMEBOL: {
+    'competition:bra-serie-a': { c1: 6, c2: 6 },
+    'competition:arg-primera-division': { c1: 6, c2: 6 },
+    'competition:col-primera-a': { c1: 4, c2: 4 },
+    'competition:chi-primera-division': { c1: 4, c2: 4 },
+    'competition:uru-primera-division': { c1: 4, c2: 4 },
+  },
+  CONCACAF: {
+    'competition:usa-mls': { c1: 6, c2: 6 },
+    'competition:mex-liga-mx': { c1: 6, c2: 6 },
+    'competition:crc-liga-fpd': { c1: 4, c2: 4 },
+  },
+  AFC: {
+    'competition:jpn-j1-league': { c1: 6, c2: 6 },
+    'competition:ksa-pro-league': { c1: 6, c2: 6 },
+    'competition:kor-k-league-1': { c1: 4, c2: 4 },
+    'competition:aus-a-league': { c1: 4, c2: 4 },
+    'competition:vie-v-league-1': { c1: 4, c2: 4 },
+  },
+  CAF: {
+    'competition:egy-premier-league': { c1: 5, c2: 5 },
+    'competition:mar-botola-pro': { c1: 5, c2: 5 },
+    'competition:rsa-premiership': { c1: 3, c2: 3 },
+    'competition:alg-ligue-1': { c1: 3, c2: 3 },
+  },
+  OFC: {
+    'competition:nzl-national-league': { c1: 4, c2: 4 },
+    'competition:fij-premier-league': { c1: 4, c2: 4 },
+  },
+};
+
 export function selectConfederationClubs(
   config: ConfederationPyramidConfig,
   input: EuropeanSelectionInput,
@@ -203,16 +295,29 @@ export function selectConfederationClubs(
     config.confederation === 'UEFA'
     && !(input.season.competitionClubs['competition:por-primeira-liga']?.length);
 
-  const slotTable: Record<CompetitionId, { c1: number; c2: number }> = isLegacyUefa
-    ? Object.fromEntries(
-        Object.entries(UEFA_SLOTS_LEGACY).map(([k, v]) => [k, { c1: v.ucl, c2: v.uel }]),
-      )
-    : config.slots;
+  const existingSlots = EXISTING_LEAGUE_SLOTS[config.confederation];
+  const hasExpandedLeagues = Object.keys(config.slots).some(
+    (leagueId) => existingSlots && !(leagueId in existingSlots)
+      ? Boolean(input.season.competitionClubs[leagueId]?.length)
+      : false,
+  );
+
+  let slotTable: Record<CompetitionId, { c1: number; c2: number }>;
+  if (isLegacyUefa) {
+    slotTable = Object.fromEntries(
+      Object.entries(UEFA_SLOTS_LEGACY).map(([k, v]) => [k, { c1: v.ucl, c2: v.uel }]),
+    );
+  } else if (!hasExpandedLeagues && existingSlots) {
+    slotTable = existingSlots;
+  } else {
+    slotTable = config.slots;
+  }
 
   for (const [competitionId, slots] of Object.entries(slotTable)) {
     const current = (input.season.competitionClubs[competitionId] ?? [])
       .map((id) => byId.get(id))
       .filter((club): club is Club => Boolean(club));
+    if (current.length === 0) continue;
     const rankedIds = previousRanking(competitionId, input.season, input.previousSeason);
     const byRank = new Map(rankedIds.map((id, index) => [id, index]));
     const ranked = [...current].sort((a, b) => {
@@ -225,18 +330,12 @@ export function selectConfederationClubs(
       }
       return b.reputation - a.reputation || a.name.localeCompare(b.name);
     });
-    c1.push(...ranked.slice(0, slots.c1).map((club) => club.id));
-    c2.push(...ranked.slice(slots.c1, slots.c1 + slots.c2).map((club) => club.id));
+    c1.push(...ranked.slice(0, Math.min(slots.c1, ranked.length)).map((club) => club.id));
+    c2.push(...ranked.slice(slots.c1, Math.min(slots.c1 + slots.c2, ranked.length)).map((club) => club.id));
   }
 
   const expected = config.clubCount;
-  if (c1.length !== expected || c2.length !== expected) {
-    throw new Error(`${config.confederation} allocation must produce ${expected}+${expected} clubs, got ${c1.length}+${c2.length}`);
-  }
-  if (new Set([...c1, ...c2]).size !== expected * 2) {
-    throw new Error(`A club cannot enter both ${config.confederation} competitions`);
-  }
-
+  const countrySet = new Set(config.countries);
   const previousSeason = input.previousSeason;
   const relegated = new Set<ClubId>(
     previousSeason
@@ -247,18 +346,69 @@ export function selectConfederationClubs(
         .map((club) => club.id)
       : [],
   );
-  const countrySet = new Set(config.countries);
+
+  if (c1.length < expected) {
+    const selectedC1 = new Set(c1);
+    const pool = input.clubs
+      .filter((club) => countrySet.has(club.countryId) && !selectedC1.has(club.id) && !relegated.has(club.id))
+      .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    for (const club of pool) {
+      if (c1.length >= expected) break;
+      c1.push(club.id);
+      selectedC1.add(club.id);
+    }
+  }
+
+  if (c2.length < expected) {
+    const selectedC1C2 = new Set([...c1, ...c2]);
+    const pool = input.clubs
+      .filter((club) => countrySet.has(club.countryId) && !selectedC1C2.has(club.id) && !relegated.has(club.id))
+      .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+    for (const club of pool) {
+      if (c2.length >= expected) break;
+      c2.push(club.id);
+      selectedC1C2.add(club.id);
+    }
+  }
+
+  if (c1.length !== expected || c2.length !== expected) {
+    throw new Error(`${config.confederation} allocation must produce ${expected}+${expected} clubs, got ${c1.length}+${c2.length}`);
+  }
+  if (new Set([...c1, ...c2]).size !== expected * 2) {
+    throw new Error(`A club cannot enter both ${config.confederation} competitions`);
+  }
+
   const selected = new Set<ClubId>([...c1, ...c2]);
-  const c3 = input.clubs
+  const candidates = input.clubs
     .filter((club) => countrySet.has(club.countryId) && !selected.has(club.id) && !relegated.has(club.id))
     .sort((a, b) => (
       a.tier - b.tier
       || b.reputation - a.reputation
       || a.name.localeCompare(b.name)
       || a.id.localeCompare(b.id)
-    ))
-    .slice(0, expected)
-    .map((club) => club.id);
+    ));
+
+  const c3: ClubId[] = [];
+  const c3Set = new Set<ClubId>();
+
+  for (const countryId of config.countries) {
+    if (c3.length >= expected) break;
+    const bestForCountry = candidates.find(
+      (club) => club.countryId === countryId && !c3Set.has(club.id),
+    );
+    if (bestForCountry) {
+      c3.push(bestForCountry.id);
+      c3Set.add(bestForCountry.id);
+    }
+  }
+
+  for (const club of candidates) {
+    if (c3.length >= expected) break;
+    if (!c3Set.has(club.id)) {
+      c3.push(club.id);
+      c3Set.add(club.id);
+    }
+  }
 
   if (c3.length !== expected) {
     throw new Error(`${config.confederation} C3 allocation must produce ${expected} clubs, got ${c3.length}`);

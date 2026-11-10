@@ -126,6 +126,83 @@ export function createYouthGroupStandings(
 
 export const CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
   // UEFA (32 slots)
+  'competition:eng-premier-league': 3,
+  'competition:esp-la-liga': 3,
+  'competition:ita-serie-a': 3,
+  'competition:ger-bundesliga': 3,
+  'competition:fra-ligue-1': 3,
+  'competition:por-primeira-liga': 1,
+  'competition:ned-eredivisie': 1,
+  'competition:bel-pro-league': 1,
+  'competition:tur-super-lig': 1,
+  'competition:sco-premiership': 1,
+  'competition:sui-super-league': 2,
+  'competition:cro-hnl': 2,
+  'competition:den-superliga': 2,
+  'competition:aut-bundesliga': 2,
+  'competition:nor-eliteserien': 1,
+  'competition:swe-allsvenskan': 1,
+  'competition:pol-ekstraklasa': 1,
+  'competition:ukr-premier-league': 1,
+
+  // CONMEBOL (32 slots)
+  'competition:bra-serie-a': 6,
+  'competition:arg-primera-division': 6,
+  'competition:col-primera-a': 4,
+  'competition:chi-primera-division': 3,
+  'competition:uru-primera-division': 3,
+  'competition:ecu-ligapro': 3,
+  'competition:par-primera-division': 2,
+  'competition:ven-liga-futve': 2,
+  'competition:per-liga-1': 2,
+  'competition:bol-division-profesional': 1,
+
+  // CONCACAF (32 slots)
+  'competition:usa-mls': 8,
+  'competition:mex-liga-mx': 8,
+  'competition:crc-liga-fpd': 4,
+  'competition:can-canadian-premier-league': 3,
+  'competition:pan-lpf': 2,
+  'competition:hon-liga-nacional': 2,
+  'competition:jam-premier-league': 2,
+  'competition:cuw-prome-divishon': 1,
+  'competition:hai-ligue-haitienne': 2,
+
+  // AFC (32 slots)
+  'competition:jpn-j1-league': 6,
+  'competition:ksa-pro-league': 6,
+  'competition:kor-k-league-1': 4,
+  'competition:aus-a-league': 3,
+  'competition:vie-v-league-1': 2,
+  'competition:irn-persian-gulf-pro-league': 3,
+  'competition:uzb-super-league': 2,
+  'competition:qat-stars-league': 2,
+  'competition:irq-stars-league': 1,
+  'competition:uae-pro-league': 1,
+  'competition:jor-pro-league': 1,
+  'competition:oma-professional-league': 1,
+
+  // CAF (32 slots)
+  'competition:egy-premier-league': 6,
+  'competition:mar-botola-pro': 6,
+  'competition:rsa-premiership': 4,
+  'competition:alg-ligue-1': 4,
+  'competition:sen-ligue-1': 3,
+  'competition:civ-ligue-1': 3,
+  'competition:nga-npfl': 3,
+  'competition:cod-linafoot': 1,
+  'competition:cmr-elite-one': 1,
+  'competition:mli-ligue-1': 1,
+
+  // OFC (16 slots)
+  'competition:nzl-national-league': 5,
+  'competition:fij-premier-league': 5,
+  'competition:sol-telekom-s-league': 2,
+  'competition:ncl-super-ligue': 4,
+};
+
+export const EXISTING_CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
+  // UEFA (32 slots)
   'competition:eng-premier-league': 4,
   'competition:esp-la-liga': 4,
   'competition:ita-serie-a': 4,
@@ -175,8 +252,17 @@ export function selectConfederationYouthClubs(
   // Determine domestic leagues in this confederation
   const leagueIds = Object.keys(config.slots) as CompetitionId[];
 
+  const hasExpandedLeagues = leagueIds.some(
+    (leagueId) => !(leagueId in EXISTING_CONFEDERATION_YOUTH_SLOTS)
+      && Boolean(season.competitionClubs[leagueId]?.length),
+  );
+
+  const slotsTable = hasExpandedLeagues
+    ? CONFEDERATION_YOUTH_SLOTS
+    : EXISTING_CONFEDERATION_YOUTH_SLOTS;
+
   for (const leagueId of leagueIds) {
-    const slots = CONFEDERATION_YOUTH_SLOTS[leagueId] ?? 0;
+    const slots = slotsTable[leagueId] ?? 0;
     if (slots <= 0) continue;
 
     const currentClubs = season.competitionClubs[leagueId] ?? [];
