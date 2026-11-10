@@ -24,13 +24,15 @@ function phaseLabel(season: Season): string {
 export function TopBar() {
   const career = useCareerStore((state) => state.career);
   const status = useCareerStore((state) => state.status);
-  const advanceWeek = useCareerStore((state) => state.advanceWeek);
-  const advanceOffseasonWeek = useCareerStore((state) => state.advanceOffseasonWeek);
+  const simulationProgress = useCareerStore((state) => state.simulationProgress);
+  const simulateWeeks = useCareerStore((state) => state.simulateWeeks);
   const startNextSeason = useCareerStore((state) => state.startNextSeason);
   const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [weeksInput, setWeeksInput] = useState(1);
+  const [includeOffseason, setIncludeOffseason] = useState(false);
 
   const season = career ? currentSeason(career) : null;
   const simulating = status === 'simulating';
@@ -58,28 +60,165 @@ export function TopBar() {
     );
   } else if (season.phase === 'offseason') {
     const complete = season.offseasonWeek >= OFFSEASON_WEEKS;
-    action = (
-      <Button
-        onClick={() => void (complete ? startNextSeason() : advanceOffseasonWeek())}
-        disabled={status !== 'ready'}
-        loading={simulating}
-      >
-        {!simulating ? (
-          complete ? (
-            <CalendarPlus className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <CalendarClock className="h-4 w-4" aria-hidden="true" />
-          )
-        ) : null}
-        {simulating ? 'Simulating…' : complete ? 'Start next season' : 'Next off-season week'}
-      </Button>
-    );
+    if (complete) {
+      action = (
+        <Button
+          onClick={() => void startNextSeason()}
+          disabled={status !== 'ready'}
+          loading={simulating}
+        >
+          {!simulating ? <CalendarPlus className="h-4 w-4" aria-hidden="true" /> : null}
+          {simulating ? 'Simulating…' : 'Start next season'}
+        </Button>
+      );
+    } else {
+      const remainingOffseason = Math.max(1, OFFSEASON_WEEKS - season.offseasonWeek);
+      action = (
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="simulate-weeks-input" className="text-xs font-medium text-[var(--muted)]">
+              Số tuần:
+            </label>
+            <input
+              id="simulate-weeks-input"
+              aria-label="Số tuần"
+              type="number"
+              min={1}
+              max={remainingOffseason}
+              value={weeksInput}
+              onChange={(e) => {
+                const val = parseInt(e.target.value, 10);
+                setWeeksInput(isNaN(val) ? 1 : Math.max(1, Math.min(remainingOffseason, val)));
+              }}
+              disabled={simulating}
+              className="w-14 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-center text-xs text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            />
+          </div>
+          <div className="hidden items-center gap-1 sm:flex">
+            <button
+              type="button"
+              onClick={() => setWeeksInput(1)}
+              disabled={simulating}
+              className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+            >
+              +1
+            </button>
+            <button
+              type="button"
+              onClick={() => setWeeksInput(remainingOffseason)}
+              disabled={simulating}
+              className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+            >
+              Hết off-season
+            </button>
+          </div>
+          <Button
+            onClick={() => void simulateWeeks(weeksInput, true)}
+            disabled={status !== 'ready'}
+            loading={simulating}
+          >
+            {!simulating ? <CalendarClock className="h-4 w-4" aria-hidden="true" /> : null}
+            {simulating
+              ? (simulationProgress?.label ?? 'Simulating…')
+              : weeksInput === 1
+                ? 'Simulate week'
+                : `Simulate ${weeksInput} weeks`}
+          </Button>
+        </div>
+      );
+    }
   } else {
+    const remainingRegular = Math.max(1, 34 - season.currentWeek + 1);
+    const fullSeason = remainingRegular + OFFSEASON_WEEKS;
+
     action = (
-      <Button onClick={() => void advanceWeek()} disabled={status !== 'ready'} loading={simulating}>
-        {!simulating ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
-        {simulating ? 'Simulating…' : 'Simulate week'}
-      </Button>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <label htmlFor="simulate-weeks-input" className="text-xs font-medium text-[var(--muted)]">
+            Số tuần:
+          </label>
+          <input
+            id="simulate-weeks-input"
+            aria-label="Số tuần"
+            type="number"
+            min={1}
+            max={42}
+            value={weeksInput}
+            onChange={(e) => {
+              const val = parseInt(e.target.value, 10);
+              const nextVal = isNaN(val) ? 1 : Math.max(1, Math.min(42, val));
+              setWeeksInput(nextVal);
+              if (nextVal > remainingRegular) {
+                setIncludeOffseason(true);
+              }
+            }}
+            disabled={simulating}
+            className="w-14 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-center text-xs text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          />
+        </div>
+
+        <div className="hidden items-center gap-1 sm:flex">
+          <button
+            type="button"
+            onClick={() => {
+              setWeeksInput(1);
+              setIncludeOffseason(false);
+            }}
+            disabled={simulating}
+            className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+          >
+            +1
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setWeeksInput(remainingRegular);
+              setIncludeOffseason(false);
+            }}
+            disabled={simulating}
+            className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+          >
+            Hết vòng 34
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setWeeksInput(fullSeason);
+              setIncludeOffseason(true);
+            }}
+            disabled={simulating}
+            className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
+          >
+            Hết cả mùa
+          </button>
+        </div>
+
+        <label className="hidden cursor-pointer select-none items-center gap-1 text-[11px] text-[var(--muted)] md:flex">
+          <input
+            id="include-offseason-checkbox"
+            aria-label="Kèm Off-season"
+            type="checkbox"
+            checked={includeOffseason}
+            onChange={(e) => setIncludeOffseason(e.target.checked)}
+            disabled={simulating}
+            className="h-3.5 w-3.5 rounded border-[var(--border)] text-[var(--accent)] focus:ring-[var(--accent)]"
+          />
+          <span>Kèm Off-season</span>
+        </label>
+
+        <Button
+          onClick={() => void simulateWeeks(weeksInput, includeOffseason)}
+          disabled={status !== 'ready'}
+          loading={simulating}
+        >
+          {!simulating ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
+          {simulating
+            ? (simulationProgress?.label ?? 'Simulating…')
+            : weeksInput === 1
+              ? 'Simulate week'
+              : `Simulate ${weeksInput} weeks`}
+        </Button>
+      </div>
     );
   }
 
@@ -148,6 +287,21 @@ export function TopBar() {
           {action}
         </div>
       </div>
+      {simulating && simulationProgress ? (
+        <div className="absolute inset-x-0 bottom-0 h-1 overflow-hidden bg-[var(--surface-2)]">
+          <div
+            role="progressbar"
+            aria-valuenow={simulationProgress.current}
+            aria-valuemin={0}
+            aria-valuemax={simulationProgress.total}
+            aria-label="Simulation progress"
+            className="h-full bg-[var(--accent)] transition-all duration-150"
+            style={{
+              width: `${Math.min(100, Math.round((simulationProgress.current / Math.max(1, simulationProgress.total)) * 100))}%`,
+            }}
+          />
+        </div>
+      ) : null}
     </header>
   );
 }

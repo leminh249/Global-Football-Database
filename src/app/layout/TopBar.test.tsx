@@ -1,0 +1,140 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { BrowserRouter } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { makeGameState, makeSeason } from '../../test/fixtures';
+import { useCareerStore } from '../../store/careerStore';
+import { TopBar } from './TopBar';
+
+describe('TopBar multi-week simulation UI', () => {
+  const simulateWeeksMock = vi.fn();
+  const startNextSeasonMock = vi.fn();
+
+  beforeEach(() => {
+    simulateWeeksMock.mockReset();
+    startNextSeasonMock.mockReset();
+    useCareerStore.setState({
+      career: null,
+      status: 'ready',
+      simulationProgress: null,
+      simulateWeeks: simulateWeeksMock,
+      startNextSeason: startNextSeasonMock,
+    });
+  });
+
+  it('renders weeks input and allows typing custom weeks (e.g. 3)', () => {
+    const season = makeSeason({ currentWeek: 10, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    const input = screen.getByLabelText(/số tuần/i);
+    expect(input).toBeInTheDocument();
+    expect(input).toHaveValue(1);
+
+    fireEvent.change(input, { target: { value: '3' } });
+    expect(input).toHaveValue(3);
+
+    const simulateBtn = screen.getByRole('button', { name: /simulate 3 weeks/i });
+    fireEvent.click(simulateBtn);
+
+    expect(simulateWeeksMock).toHaveBeenCalledWith(3, false);
+  });
+
+  it('calculates remaining regular weeks when clicking "Hết vòng 34"', () => {
+    const season = makeSeason({ currentWeek: 20, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    const preset34 = screen.getByRole('button', { name: /hết vòng 34/i });
+    fireEvent.click(preset34);
+
+    const input = screen.getByLabelText(/số tuần/i);
+    // 34 - 20 + 1 = 15
+    expect(input).toHaveValue(15);
+  });
+
+  it('calculates full season weeks and checks offseason checkbox when clicking "Hết cả mùa"', () => {
+    const season = makeSeason({ currentWeek: 20, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    const presetFull = screen.getByRole('button', { name: /hết cả mùa/i });
+    fireEvent.click(presetFull);
+
+    const input = screen.getByLabelText(/số tuần/i);
+    // (34 - 20 + 1) + 8 = 23
+    expect(input).toHaveValue(23);
+
+    const checkbox = screen.getByLabelText(/kèm off-season/i);
+    expect(checkbox).toBeChecked();
+
+    const simulateBtn = screen.getByRole('button', { name: /simulate 23 weeks/i });
+    fireEvent.click(simulateBtn);
+
+    expect(simulateWeeksMock).toHaveBeenCalledWith(23, true);
+  });
+
+  it('shows progress label and progress bar when simulation is in progress', () => {
+    const season = makeSeason({ currentWeek: 15, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'simulating',
+      simulationProgress: {
+        current: 5,
+        total: 10,
+        label: 'Vòng 16/34',
+      },
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    expect(screen.getByText(/Vòng 16\/34/i)).toBeInTheDocument();
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('shows "Start next season" button when off-season week is 8', () => {
+    const season = makeSeason({ currentWeek: 34, phase: 'offseason', offseasonWeek: 8 });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    const startBtn = screen.getByRole('button', { name: /start next season/i });
+    expect(startBtn).toBeInTheDocument();
+    fireEvent.click(startBtn);
+    expect(startNextSeasonMock).toHaveBeenCalled();
+  });
+});
