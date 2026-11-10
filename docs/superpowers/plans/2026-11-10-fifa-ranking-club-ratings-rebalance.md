@@ -46,7 +46,7 @@
 - Consumes: `Club`, `Player`, `Staff` from `src/domain/types.ts`
 - Produces: Calibrated `targetAbility`, `calculateValue`, and `generateStaff` with wider dynamic range and realistic developing nation bounds.
 
-- [ ] **Step 1: Write a test asserting that low-reputation clubs (rep 35–45) produce average player ratings in the 48–56 range**
+- [x] **Step 1: Write a test asserting that low-reputation clubs (rep 35–45) produce average player ratings in the 48–56 range**
 
 Add a test in `src/sim/generation/players.test.ts`:
 ```ts
@@ -58,7 +58,7 @@ it('produces realistic 48-56 average player ability for developing nation clubs 
 });
 ```
 
-- [ ] **Step 2: Update `targetAbility` and `calculateValue` in `src/sim/generation/players.ts`**
+- [x] **Step 2: Update `targetAbility` and `calculateValue` in `src/sim/generation/players.ts`**
 
 Update `targetAbility`:
 ```ts
@@ -91,7 +91,7 @@ Update `src/data/clubs.test.ts` line 86:
 expect(club.reputation, club.id).toBeGreaterThanOrEqual(25);
 ```
 
-- [ ] **Step 3: Run vitest on modified test files to verify passing**
+- [x] **Step 3: Run vitest on modified test files to verify passing**
 
 Run: `npx vitest run src/sim/generation/players.test.ts src/data/clubs.test.ts`
 Expected: PASS
@@ -120,9 +120,9 @@ Expected: PASS
   - Labasa, Nadi, Navua, Nadroga: reputation 30–35, transferBudget €15k–€40k, wageBudget €60k–€140k.
   - Tailevu Naitasiri, Nasinu, Tavua, Rakiraki: reputation 26–30, transferBudget €10k–€25k, wageBudget €40k–€90k.
 
-- [ ] **Step 1: Apply updated reputations, transfer budgets, and wage budgets to the 3 JSON files**
-- [ ] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
-- [ ] **Step 3: Verify TP. Hồ Chí Minh FC and Nam Định squads generate with OVR 52–60 and realistic wages via a verification script**
+- [x] **Step 1: Apply updated reputations, transfer budgets, and wage budgets to the 3 JSON files**
+- [x] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
+- [x] **Step 3: Verify TP. Hồ Chí Minh FC and Nam Định squads generate with OVR 52–60 and realistic wages via a verification script**
 
 ---
 
@@ -145,8 +145,8 @@ Expected: PASS
 - **Costa Rica (`crc-liga-fpd.json`):** Saprissa, Alajuelense, Herediano (rep 62–66, TB €1m–€2.5m, WB €2.5m–€5m); mid rep 54–60 (TB €400k–€900k, WB €1m–€2m); lower rep 46–52 (TB €150k–€400k, WB €500k–€1m).
 - **Australia (`aus-a-league.json`):** Melbourne City, Sydney FC, Central Coast (rep 64–68, TB €2m–€4m, WB €4m–€8m); mid rep 58–63 (TB €900k–€2m, WB €2.2m–€4m); lower rep 52–57 (TB €450k–€950k, WB €1.3m–€2.4m).
 
-- [ ] **Step 1: Apply updated reputations and budgets to the 6 seed files**
-- [ ] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
+- [x] **Step 1: Apply updated reputations and budgets to the 6 seed files**
+- [x] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
 
 ---
 
@@ -173,8 +173,8 @@ Expected: PASS
 - **Chile (`chi-primera-division.json`):** Colo-Colo, U. de Chile, U. Católica (rep 67–71, TB €2m–€4.5m, WB €4m–€8.5m); mid rep 59–65 (TB €800k–€1.8m, WB €2m–€3.8m); lower rep 53–58 (TB €350k–€800k, WB €1.1m–€2m).
 - **Uruguay (`uru-primera-division.json`):** Peñarol, Nacional (rep 70–74, TB €3m–€6m, WB €6m–€12m); Defensor, Danubio, Liverpool Mvd (rep 60–65, TB €800k–€2m, WB €2m–€3.8m); lower rep 52–59 (TB €300k–€750k, WB €850k–€1.9m).
 
-- [ ] **Step 1: Apply updated reputations and budgets to the 8 seed files**
-- [ ] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
+- [x] **Step 1: Apply updated reputations and budgets to the 8 seed files**
+- [x] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
 
 ---
 
@@ -199,8 +199,8 @@ Expected: PASS
 - **Brazil (`bra-serie-a.json`):** Flamengo, Palmeiras, Atlético Mineiro, Botafogo (rep 80–84, TB €22m–€42m, WB €38m–€65m); São Paulo, Corinthians, Inter, Grêmio, Fluminense, Cruzeiro, Fortaleza, Bahia (rep 73–78, TB €9m–€18m, WB €18m–€34m); mid rep 67–72 (TB €3.8m–€8.5m, WB €8.5m–€17m); lower rep 62–66 (TB €1.6m–€3.6m, WB €4.5m–€8.5m).
 - **Argentina (`arg-primera-division.json`):** River Plate, Boca Juniors (rep 79–83, TB €14m–€28m, WB €22m–€42m); Racing, Independiente, San Lorenzo, Vélez, Estudiantes, Talleres (rep 72–76, TB €4.5m–€10m, WB €9m–€18m); mid rep 65–71 (TB €1.6m–€4.5m, WB €3.8m–€8m); lower rep 58–64 (TB €700k–€1.6m, WB €2m–€3.8m).
 
-- [ ] **Step 1: Apply updated reputations and budgets to the 7 seed files**
-- [ ] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
+- [x] **Step 1: Apply updated reputations and budgets to the 7 seed files**
+- [x] **Step 2: Run `npx vitest run src/data/clubs.test.ts` to verify seed validation**
 
 ---
 
@@ -211,6 +211,6 @@ Expected: PASS
 - Run: Full career simulation test (`src/test/fullCareer.test.ts`)
 - Run: Performance test (`src/test/performance.test.ts`)
 
-- [ ] **Step 1: Run complete Vitest suite to ensure all 64 test files pass**
-- [ ] **Step 2: Verify in a node verification script that TP. Hồ Chí Minh FC, Nam Định, and other key clubs have their intended OVR, wage, and value profiles**
-- [ ] **Step 3: Run `npm run build` to confirm TypeScript compile and bundle integrity**
+- [x] **Step 1: Run complete Vitest suite to ensure all 64 test files pass**
+- [x] **Step 2: Verify in a node verification script that TP. Hồ Chí Minh FC, Nam Định, and other key clubs have their intended OVR, wage, and value profiles**
+- [x] **Step 3: Run `npm run build` to confirm TypeScript compile and bundle integrity**
