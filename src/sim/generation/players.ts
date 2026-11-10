@@ -1,5 +1,4 @@
 import {
-  FOOTBALL_POWERS,
   POSITION_GROUP,
   SQUAD_POSITION_QUOTA,
   SQUAD_SIZE,
@@ -16,6 +15,7 @@ import type {
   Position,
 } from '../../domain/types';
 import type { Rng } from '../rng';
+import { foreignOriginChoices } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
 export interface PlayerGenerationInput {
@@ -126,10 +126,8 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
 
-  const foreignCountryIds = FOOTBALL_POWERS.filter(
-    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
-  );
-  if (foreignCountryIds.length === 0) {
+  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  if (foreignOrigins.length === 0) {
     throw new Error(`No foreign name pools are available for ${club.id}`);
   }
 
@@ -144,13 +142,13 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
     let namePool: NamePool;
 
     if (naturalized) {
-      birthCountryId = rng.pick(foreignCountryIds);
+      birthCountryId = rng.weighted(foreignOrigins);
       secondNationalityId = birthCountryId;
       nationalityId = club.countryId;
       nameCountry = requireCountry(countries, birthCountryId);
       namePool = requirePool(namePools, birthCountryId);
     } else if (foreign) {
-      birthCountryId = rng.pick(foreignCountryIds);
+      birthCountryId = rng.weighted(foreignOrigins);
       nationalityId = birthCountryId;
       nameCountry = requireCountry(countries, birthCountryId);
       namePool = requirePool(namePools, birthCountryId);
@@ -246,9 +244,10 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
 
-  const foreignCountryIds = FOOTBALL_POWERS.filter(
-    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
-  );
+  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  if (foreignOrigins.length === 0) {
+    throw new Error(`No foreign name pools are available for ${club.id}`);
+  }
 
   return U19_SQUAD_SLOTS.map((position, index) => {
     const naturalized = naturalizedSlots.has(index);
@@ -260,14 +259,14 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
     let nameCountry: Country;
     let namePool: NamePool;
 
-    if (naturalized && foreignCountryIds.length > 0) {
-      birthCountryId = rng.pick(foreignCountryIds);
+    if (naturalized) {
+      birthCountryId = rng.weighted(foreignOrigins);
       secondNationalityId = birthCountryId;
       nationalityId = club.countryId;
       nameCountry = requireCountry(countries, birthCountryId);
       namePool = requirePool(namePools, birthCountryId);
-    } else if (foreign && foreignCountryIds.length > 0) {
-      birthCountryId = rng.pick(foreignCountryIds);
+    } else if (foreign) {
+      birthCountryId = rng.weighted(foreignOrigins);
       nationalityId = birthCountryId;
       nameCountry = requireCountry(countries, birthCountryId);
       namePool = requirePool(namePools, birthCountryId);
@@ -479,9 +478,9 @@ function takeUniqueName(
 }
 
 function targetAbility(club: Club, rng: Rng): number {
-  const reputationBase = 44 + club.reputation * 0.34;
+  const reputationBase = 26 + club.reputation * 0.53;
   const tierPenalty = club.tier === 2 ? 6 : 0;
-  return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 35, 90);
+  return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 30, 90);
 }
 
 function buildAttributes(target: number, group: Group, rng: Rng): AttributeValues {
@@ -493,7 +492,7 @@ function buildAttributes(target: number, group: Group, rng: Rng): AttributeValue
       attributes[key] = rng.int(30, 45);
       continue;
     }
-    attributes[key] = clamp(target + profile[key] + rng.int(-4, 4), 30, 95);
+    attributes[key] = clamp(target + profile[key] + rng.int(-4, 4), 25, 95);
   }
   return attributes;
 }
@@ -531,12 +530,12 @@ function potentialFor(overall: number, age: number, rng: Rng): number {
 }
 
 export function calculateValue(overall: number, age: number, club: Club): number {
-  const ability = Math.max(overall - 45, 5) ** 2 * 14_000;
+  const ability = Math.max(overall - 42, 3) ** 2.3 * 4_500;
   const ageFactor = age <= 20 ? 1.05 : age <= 23 ? 1.2 : age <= 28 ? 1.3 : age <= 30 ? 0.9 : age <= 32 ? 0.65 : age <= 34 ? 0.45 : 0.3;
-  const reputationFactor = 0.45 + club.reputation / 100;
+  const reputationFactor = (club.reputation / 80) ** 2.2;
   const tierFactor = club.tier === 1 ? 1 : 0.35;
   const raw = ability * ageFactor * reputationFactor * tierFactor;
-  return Math.max(MIN_VALUE, Math.round(raw / 1000) * 1000);
+  return Math.max(25_000, Math.round(raw / 1000) * 1000);
 }
 
 function allocateSalaries(drafts: readonly DraftPlayer[], club: Club): number[] {

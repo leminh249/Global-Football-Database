@@ -1,4 +1,4 @@
-import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import { FORMATION_SLOTS } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import type {
   Club,
@@ -10,6 +10,7 @@ import type {
   StaffAttributes,
 } from '../../domain/types';
 import type { Rng } from '../rng';
+import { foreignOriginChoices } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
 export interface StaffGenerationInput {
@@ -44,16 +45,14 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
   const { club, countries, namePools, rng, seasonYear } = input;
   const clubCountry = requireCountry(countries, club.countryId);
   const clubPool = requirePool(namePools, club.countryId);
-  const foreignCountryIds = FOOTBALL_POWERS.filter(
-    (countryId) => countryId !== club.countryId && countries[countryId] && namePools[countryId],
-  );
+  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
   const usedNames = new Set<string>();
   const usedIds = collectExistingIds(input);
   const seasonId = seasonIdFor(seasonYear);
 
   return ROLES.map((role) => {
-    const foreign = foreignCountryIds.length > 0 && rng.chance(FOREIGN_CHANCE);
-    const countryId = foreign ? rng.pick(foreignCountryIds) : club.countryId;
+    const foreign = foreignOrigins.length > 0 && rng.chance(FOREIGN_CHANCE);
+    const countryId = foreign ? rng.weighted(foreignOrigins) : club.countryId;
     const country = foreign ? requireCountry(countries, countryId) : clubCountry;
     const pool = foreign ? requirePool(namePools, countryId) : clubPool;
     const name = takeUniqueName(country, pool, rng, usedNames);
@@ -77,7 +76,7 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
       attributes: buildAttributes(role, club, rng),
       preferredFormation: rng.pick(FORMATIONS),
       style: rng.pick(STYLES),
-      salary: Math.max(50_000, Math.round((club.wageBudget * ROLE_SALARY_SHARE[role]) / 1000) * 1000),
+      salary: Math.max(10_000, Math.round((club.wageBudget * ROLE_SALARY_SHARE[role]) / 1000) * 1000),
       contractUntilSeason: seasonYear + rng.int(1, 4),
       clubHistory: [{ seasonId, clubId: club.id, role }],
     };

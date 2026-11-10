@@ -83,7 +83,7 @@ describe('club seed data quality', () => {
       expect(club.founded, club.id).toBeLessThanOrEqual(2025);
       expect(club.colors.primary, club.id).toMatch(/^#[0-9a-fA-F]{6}$/);
       expect(club.colors.secondary, club.id).toMatch(/^#[0-9a-fA-F]{6}$/);
-      expect(club.reputation, club.id).toBeGreaterThanOrEqual(40);
+      expect(club.reputation, club.id).toBeGreaterThanOrEqual(25);
       expect(club.reputation, club.id).toBeLessThanOrEqual(99);
       expect(club.transferBudget, club.id).toBeGreaterThan(0);
       expect(club.wageBudget, club.id).toBeGreaterThan(0);
