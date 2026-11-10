@@ -61,13 +61,15 @@ export interface Country {
   strength: 1 | 2 | 3 | 4 | 5;
 }
 
+export type NameOrder = 'given-first' | 'family-first';
+
 export interface NamePool {
   countryId: CountryId;
   firstNames: string[];
   middleNames?: string[];
   lastNames: string[];
   longNamePatterns?: string[];
-  nameOrder?: 'given-first' | 'family-first';
+  nameOrder?: NameOrder;
 }
 
 export interface Competition {
