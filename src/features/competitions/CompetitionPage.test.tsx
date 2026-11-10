@@ -72,4 +72,51 @@ describe('CompetitionPage', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Clubs' }));
     expect(screen.getByRole('link', { name: /Alpha/ })).toBeInTheDocument();
   });
+
+  it('shows group tables and knockout bracket for youth competitions', () => {
+    const youthComp = makeCompetition({
+      id: 'competition:uefa-youth-league',
+      name: 'UEFA Youth League',
+      shortName: 'Youth League',
+      type: 'youth',
+      teamCount: 32,
+    });
+    const youthSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [youthComp.id]: [a.id, b.id] },
+      continentalStages: { [youthComp.id]: 'group_stage' },
+      standings: {
+        [youthComp.id]: [
+          makeStanding({ competitionId: youthComp.id, clubId: a.id, group: 'A', points: 3, played: 1 }),
+          makeStanding({ competitionId: youthComp.id, clubId: b.id, group: 'A', points: 0, played: 1 }),
+        ],
+      },
+      fixtures: [],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [youthComp.id]: youthComp },
+        clubs: { [a.id]: a, [b.id]: b },
+        players: {},
+        seasons: [youthSeason],
+        currentSeasonId: youthSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-youth-league']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'UEFA Youth League' })).toBeInTheDocument();
+    expect(screen.getByText('Group A')).toBeInTheDocument();
+    expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+  });
 });

@@ -48,6 +48,7 @@ const STAGE_LABELS: Record<ContinentalStage, string> = {
   preliminary: 'Preliminary round',
   round_of_32: 'Round of 32',
   league_phase: 'League phase',
+  group_stage: 'Group stage',
   playoff: 'Play-off round',
   round_of_16: 'Round of 16',
   quarter_final: 'Quarter-finals',
@@ -106,6 +107,115 @@ function TablePanel({
           {STAGE_LABELS[season.continentalStages[competition.id] ?? 'preliminary']}.
           {' '}Single-leg knockout across all Tier 1 and Tier 2 clubs in the country.
         </p>
+        <Card title="Knockout bracket">
+          <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+        </Card>
+      </div>
+    );
+  }
+
+  if (competition.type === 'youth') {
+    const allStandings = season.standings[competition.id] ?? [];
+    const byGroup = new Map<string, Standing[]>();
+    for (const row of allStandings) {
+      const g = row.group ?? 'A';
+      const list = byGroup.get(g) ?? [];
+      list.push(row);
+      byGroup.set(g, list);
+    }
+    const groupKeys = [...byGroup.keys()].sort();
+
+    const youthColumns: Array<DataTableColumn<Standing>> = [
+      {
+        key: 'position',
+        header: 'Pos',
+        align: 'right',
+        width: '2.5rem',
+        render: (_row, index) => (
+          <span className="text-xs tabular-nums text-[var(--muted)]">{index + 1}</span>
+        ),
+      },
+      {
+        key: 'club',
+        header: 'Club',
+        render: (row) => {
+          const club = getClubDisplay(game, row.clubId);
+          return (
+            <Link
+              to={`/clubs/${row.clubId}`}
+              className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+            >
+              <ClubLogo club={club} size={20} />
+              <span className="whitespace-nowrap">{club.name}</span>
+            </Link>
+          );
+        },
+      },
+      { key: 'played', header: 'P', align: 'right', render: (row) => row.played },
+      { key: 'won', header: 'W', align: 'right', render: (row) => row.won },
+      { key: 'drawn', header: 'D', align: 'right', render: (row) => row.drawn },
+      { key: 'lost', header: 'L', align: 'right', render: (row) => row.lost },
+      { key: 'goalsFor', header: 'GF', align: 'right', render: (row) => row.goalsFor },
+      { key: 'goalsAgainst', header: 'GA', align: 'right', render: (row) => row.goalsAgainst },
+      {
+        key: 'goalDifference',
+        header: 'GD',
+        align: 'right',
+        render: (row) => {
+          const diff = row.goalsFor - row.goalsAgainst;
+          return diff > 0 ? `+${diff}` : diff;
+        },
+      },
+      {
+        key: 'points',
+        header: 'Pts',
+        align: 'right',
+        render: (row) => <span className="font-semibold text-[var(--text)]">{row.points}</span>,
+      },
+      {
+        key: 'zone',
+        header: 'Zone',
+        render: (_row, index) => (
+          index < 2 ? <Badge tone="success">Qualified</Badge> : <span className="text-xs text-[var(--muted)]">—</span>
+        ),
+      },
+    ];
+
+    return (
+      <div className="space-y-6">
+        <p className="text-xs leading-5 text-[var(--muted)]">
+          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}.
+          {' '}{groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.
+        </p>
+
+        {groupKeys.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {groupKeys.map((group) => {
+              const rows = [...(byGroup.get(group) ?? [])].sort((a, b) => (
+                b.points - a.points
+                || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst)
+                || b.goalsFor - a.goalsFor
+                || a.clubId.localeCompare(b.clubId)
+              ));
+              return (
+                <Card key={group} title={`Group ${group}`}>
+                  <DataTable
+                    caption={`Group ${group} table`}
+                    columns={youthColumns}
+                    rows={rows}
+                    getRowKey={(row) => row.clubId}
+                  />
+                </Card>
+              );
+            })}
+          </div>
+        ) : (
+          <EmptyState
+            title="No table data for this season."
+            description="The table appears once this competition has started."
+          />
+        )}
+
         <Card title="Knockout bracket">
           <KnockoutBracket game={game} season={season} competitionId={competition.id} />
         </Card>
