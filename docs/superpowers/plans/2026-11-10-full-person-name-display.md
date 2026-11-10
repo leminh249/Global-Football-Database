@@ -44,7 +44,7 @@
   - `export interface PersonNameParts { firstName: string; lastName: string; fullName: string; naturalized?: boolean }`
   - `export function buildDisplayName(person: PersonNameParts, nameOrder: NameOrder): string`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/domain/personName.test.ts`:
 
@@ -91,13 +91,13 @@ describe('buildDisplayName', () => {
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `npm test -- src/domain/personName.test.ts`
 
 Expected: FAIL because `./personName` does not exist.
 
-- [ ] **Step 3: Implement the type and helper**
+- [x] **Step 3: Implement the type and helper**
 
 In `src/domain/types.ts`, add `NameOrder` and use it in `NamePool`:
 
@@ -145,13 +145,13 @@ export function buildDisplayName(person: PersonNameParts, nameOrder: NameOrder):
 }
 ```
 
-- [ ] **Step 4: Run the test to verify it passes**
+- [x] **Step 4: Run the test to verify it passes**
 
 Run: `npm test -- src/domain/personName.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/domain/types.ts src/domain/personName.ts src/domain/personName.test.ts
@@ -176,7 +176,7 @@ git commit -m "feat: add two-to-three-part display name rule"
 - Consumes: `buildDisplayName(person, nameOrder)` from Task 1.
 - Produces: `GeneratedName.displayName` is now the 2–3 part name; generation fallback suffixes no longer truncate names.
 
-- [ ] **Step 1: Update the naming tests to the new behavior**
+- [x] **Step 1: Update the naming tests to the new behavior**
 
 In `src/sim/generation/names.test.ts`, replace every `displayName.length <= 20` assertion with the new expectations below (and rename the naturalized test to mention the three-part display name):
 
@@ -218,13 +218,13 @@ expect(name.displayName).toBe(`${name.firstName} ${name.lastName}`);
 expect(name.displayName).not.toMatch(/^[A-Z]\./);
 ```
 
-- [ ] **Step 2: Run the naming tests to verify they fail**
+- [x] **Step 2: Run the naming tests to verify they fail**
 
 Run: `npm test -- src/sim/generation/names.test.ts`
 
 Expected: FAIL because the generator still produces initials or truncates.
 
-- [ ] **Step 3: Implement the generator change**
+- [x] **Step 3: Implement the generator change**
 
 In `src/sim/generation/names.ts`:
 
@@ -240,13 +240,13 @@ displayName: buildDisplayName(
 
 - Delete `MAX_DISPLAY_NAME_LENGTH`, `buildFamilyFirstDisplayName`, `buildGivenFirstDisplayName`, and `truncate`.
 
-- [ ] **Step 4: Run the naming tests to verify they pass**
+- [x] **Step 4: Run the naming tests to verify they pass**
 
 Run: `npm test -- src/sim/generation/names.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 5: Update the generation invariant tests**
+- [x] **Step 5: Update the generation invariant tests**
 
 In `src/sim/generation/players.test.ts`, import `buildDisplayName` and `NamePool`, replace the `displayName.length <= 20` assertion with helper equality, and add the exhaustion test:
 
@@ -287,13 +287,13 @@ expect(player.displayName).toBe(buildDisplayName(
 ));
 ```
 
-- [ ] **Step 6: Run the generation tests to verify the fallback test fails**
+- [x] **Step 6: Run the generation tests to verify the fallback test fails**
 
 Run: `npm test -- src/sim/generation/names.test.ts src/sim/generation/players.test.ts src/sim/generation/staff.test.ts src/sim/generation/referees.test.ts src/sim/generation/world.test.ts`
 
 Expected: FAIL on the name-pool exhaustion test because the fallback still truncates to 20 characters.
 
-- [ ] **Step 7: Remove the 20-character fallback**
+- [x] **Step 7: Remove the 20-character fallback**
 
 In `src/sim/generation/players.ts` and `src/sim/generation/staff.ts`, remove `MAX_DISPLAY_NAME_LENGTH` and change the exhaustion fallback to keep the full base name:
 
@@ -307,13 +307,13 @@ do {
 } while (usedNames.has(displayName));
 ```
 
-- [ ] **Step 8: Run the generation tests to verify they pass**
+- [x] **Step 8: Run the generation tests to verify they pass**
 
 Run: `npm test -- src/sim/generation/names.test.ts src/sim/generation/players.test.ts src/sim/generation/staff.test.ts src/sim/generation/referees.test.ts src/sim/generation/world.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add src/sim/generation
@@ -332,7 +332,7 @@ git commit -m "feat: generate full two-to-three-part display names"
 - Consumes: `buildDisplayName` from Task 1, `loadNamePools` from `src/data/seedData.ts`.
 - Produces: `export function normalizeCareerDisplayNames(state: GameState): GameState` — mutates each person's `displayName` and returns `state`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `src/lib/personNames.test.ts`:
 
@@ -392,13 +392,13 @@ describe('normalizeCareerDisplayNames', () => {
 });
 ```
 
-- [ ] **Step 2: Run the tests to verify they fail**
+- [x] **Step 2: Run the tests to verify they fail**
 
 Run: `npm test -- src/lib/personNames.test.ts`
 
 Expected: FAIL because `./personNames` does not exist.
 
-- [ ] **Step 3: Implement the normalization pass**
+- [x] **Step 3: Implement the normalization pass**
 
 Create `src/lib/personNames.ts`:
 
@@ -431,13 +431,13 @@ export function normalizeCareerDisplayNames(state: GameState): GameState {
 
 Players use `birthCountryId` because that is always the country whose name pool generated the name, including naturalized players. Staff and referees use `nationalityId` because that is their name-pool country.
 
-- [ ] **Step 4: Run the tests to verify they pass**
+- [x] **Step 4: Run the tests to verify they pass**
 
 Run: `npm test -- src/lib/personNames.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add src/lib/personNames.ts src/lib/personNames.test.ts
@@ -458,7 +458,7 @@ git commit -m "feat: normalize stored person display names"
 - Consumes: `normalizeCareerDisplayNames(state)` from Task 3.
 - Produces: `validateCareer` returns normalized state; `replaceCareer` saves and exposes normalized state.
 
-- [ ] **Step 1: Write the failing load test**
+- [x] **Step 1: Write the failing load test**
 
 Add to `src/lib/storage.test.ts`:
 
@@ -475,13 +475,13 @@ it('normalizes legacy abbreviated names when loading a saved world', async () =>
 });
 ```
 
-- [ ] **Step 2: Run the test to verify it fails**
+- [x] **Step 2: Run the test to verify it fails**
 
 Run: `npm test -- src/lib/storage.test.ts`
 
 Expected: FAIL; the loaded `displayName` is still `S. Green`.
 
-- [ ] **Step 3: Normalize in `validateCareer`**
+- [x] **Step 3: Normalize in `validateCareer`**
 
 In `src/lib/storage.ts`, import `normalizeCareerDisplayNames` and call it after `assertReferentialIntegrity` succeeds, before the logo refresh loops:
 
@@ -489,13 +489,13 @@ In `src/lib/storage.ts`, import `normalizeCareerDisplayNames` and call it after 
 normalizeCareerDisplayNames(parsed.data);
 ```
 
-- [ ] **Step 4: Run the load test to verify it passes**
+- [x] **Step 4: Run the load test to verify it passes**
 
 Run: `npm test -- src/lib/storage.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 5: Write the failing import test**
+- [x] **Step 5: Write the failing import test**
 
 Add to `src/store/careerStore.test.ts` (and add `currentWorldId: null, currentWorldName: ''` to the file's existing `beforeEach` reset so this test cannot leak state):
 
@@ -513,13 +513,13 @@ it('normalizes imported career names before saving and exposing them', async () 
 });
 ```
 
-- [ ] **Step 6: Run the import test to verify it fails**
+- [x] **Step 6: Run the import test to verify it fails**
 
 Run: `npm test -- src/store/careerStore.test.ts`
 
 Expected: FAIL; `replaceCareer` saves and exposes the old `S. Green`.
 
-- [ ] **Step 7: Normalize in `replaceCareer`**
+- [x] **Step 7: Normalize in `replaceCareer`**
 
 In `src/store/careerStore.ts`, import `normalizeCareerDisplayNames` and use the returned state:
 
@@ -539,13 +539,13 @@ async replaceCareer(career) {
 },
 ```
 
-- [ ] **Step 8: Run the store test to verify it passes**
+- [x] **Step 8: Run the store test to verify it passes**
 
 Run: `npm test -- src/store/careerStore.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add src/lib/storage.ts src/lib/storage.test.ts src/store/careerStore.ts src/store/careerStore.test.ts
@@ -570,7 +570,7 @@ git commit -m "feat: normalize display names on load and import"
 - Consumes: normalized `displayName` from earlier tasks.
 - Produces: detail page titles use `displayName`; no `Known as` line is rendered.
 
-- [ ] **Step 1: Update the player test and verify it fails**
+- [x] **Step 1: Update the player test and verify it fails**
 
 In `src/features/players/PlayersPage.test.tsx`, change the fixtures and assertions:
 
@@ -596,7 +596,7 @@ Run: `npm test -- src/features/players/PlayersPage.test.tsx`
 
 Expected: FAIL because `PlayerPage` still uses `fullName` as the title and renders `Known as`.
 
-- [ ] **Step 2: Update `PlayerPage`**
+- [x] **Step 2: Update `PlayerPage`**
 
 Change the `PageHeader` title to `player.displayName` and delete the `Known as` block. Run the test again:
 
@@ -604,7 +604,7 @@ Run: `npm test -- src/features/players/PlayersPage.test.tsx`
 
 Expected: PASS.
 
-- [ ] **Step 3: Add the staff detail test and verify it fails**
+- [x] **Step 3: Add the staff detail test and verify it fails**
 
 In `src/features/staff/StaffPage.test.tsx`, change `activeCoach` to have a longer legal name:
 
@@ -633,7 +633,7 @@ Run: `npm test -- src/features/staff/StaffPage.test.tsx`
 
 Expected: FAIL because `StaffMemberPage` still uses `fullName`.
 
-- [ ] **Step 4: Update `StaffMemberPage`**
+- [x] **Step 4: Update `StaffMemberPage`**
 
 Change the title to `member.displayName` and remove the `Known as` block. Re-run the test:
 
@@ -641,7 +641,7 @@ Run: `npm test -- src/features/staff/StaffPage.test.tsx`
 
 Expected: PASS.
 
-- [ ] **Step 5: Add the referee detail test and verify it fails**
+- [x] **Step 5: Add the referee detail test and verify it fails**
 
 Create `src/features/referees/RefereePage.test.tsx`:
 
@@ -690,7 +690,7 @@ Run: `npm test -- src/features/referees/RefereePage.test.tsx`
 
 Expected: FAIL because `RefereePage` still uses `fullName`.
 
-- [ ] **Step 6: Update `RefereePage`**
+- [x] **Step 6: Update `RefereePage`**
 
 Change the title to `referee.displayName` and remove the `Known as` block. Re-run the test:
 
@@ -698,7 +698,7 @@ Run: `npm test -- src/features/referees/RefereePage.test.tsx`
 
 Expected: PASS.
 
-- [ ] **Step 7: Update shared fixtures and selector expectations**
+- [x] **Step 7: Update shared fixtures and selector expectations**
 
 In `src/test/fixtures.ts`, change the defaults to:
 
@@ -720,25 +720,25 @@ Run: `npm test -- src/domain/selectors.test.ts`
 
 Expected: PASS.
 
-- [ ] **Step 8: Run the full test suite**
+- [x] **Step 8: Run the full test suite**
 
 Run: `npm test`
 
 Expected: PASS.
 
-- [ ] **Step 9: Run TypeScript**
+- [x] **Step 9: Run TypeScript**
 
 Run: `npm run typecheck`
 
 Expected: PASS with no TypeScript errors.
 
-- [ ] **Step 10: Run ESLint**
+- [x] **Step 10: Run ESLint**
 
 Run: `npm run lint`
 
 Expected: PASS with no ESLint errors.
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add src/features/players/PlayerPage.tsx src/features/players/PlayersPage.test.tsx src/features/staff/StaffMemberPage.tsx src/features/staff/StaffPage.test.tsx src/features/referees/RefereePage.tsx src/features/referees/RefereePage.test.tsx src/test/fixtures.ts src/domain/selectors.test.ts

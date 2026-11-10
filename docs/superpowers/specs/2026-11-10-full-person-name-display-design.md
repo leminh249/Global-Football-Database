@@ -1,7 +1,7 @@
 # Thiết kế: Tên hiển thị đầy đủ 2–3 phần
 
 - **Ngày:** 2026-11-10
-- **Trạng thái:** Chờ duyệt
+- **Trạng thái:** Đã triển khai
 - **Phạm vi:** tên hiển thị của cầu thủ, HLV, trợ lý HLV và trọng tài
 
 ## 1. Mục tiêu
