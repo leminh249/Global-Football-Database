@@ -56,4 +56,72 @@ describe('simulation worker protocol', () => {
     expect(response).toMatchObject({ id: 3, ok: false });
     if (!response.ok) expect(response.error).toMatch(/season|not found|undefined/i);
   });
+
+  it('advances multiple weeks in a batch and emits progress messages', () => {
+    const progressList: unknown[] = [];
+    const handle = createSimulationHandler((msg) => progressList.push(msg));
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-batch' });
+    if (!created.ok) throw new Error(created.error);
+
+    const response = handle({
+      id: 2,
+      type: 'simulate-weeks',
+      weeks: 3,
+    });
+
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    expect(response.state.seasons[0].currentWeek).toBe(4);
+    expect(progressList.length).toBe(3);
+    expect(progressList[0]).toMatchObject({
+      id: 2,
+      type: 'progress',
+      currentStep: 1,
+      totalSteps: 3,
+    });
+  }, 120_000);
+
+  it('stops at week 34 when includeOffseason is false', () => {
+    const handle = createSimulationHandler();
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-stop-34' });
+    if (!created.ok) throw new Error(created.error);
+
+    // Fast-forward season to week 33
+    created.state.seasons[0].currentWeek = 33;
+
+    const response = handle({
+      id: 2,
+      type: 'simulate-weeks',
+      weeks: 5,
+      includeOffseason: false,
+    });
+
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    const season = response.state.seasons[0];
+    expect(season.phase).toBe('offseason');
+    expect(season.offseasonWeek).toBe(0);
+  }, 120_000);
+
+  it('simulates into off-season and stops at off-season week 8 when includeOffseason is true', () => {
+    const handle = createSimulationHandler();
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-stop-offseason-8' });
+    if (!created.ok) throw new Error(created.error);
+
+    // Fast-forward season to week 34
+    created.state.seasons[0].currentWeek = 34;
+
+    const response = handle({
+      id: 2,
+      type: 'simulate-weeks',
+      weeks: 15,
+      includeOffseason: true,
+    });
+
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    const season = response.state.seasons[0];
+    expect(season.phase).toBe('offseason');
+    expect(season.offseasonWeek).toBe(8);
+  }, 120_000);
 });
