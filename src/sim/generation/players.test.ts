@@ -121,4 +121,27 @@ describe('generateSquad', () => {
     expect(avgOvr).toBeLessThanOrEqual(56);
     expect(avgOvr).toBeGreaterThanOrEqual(48);
   });
+
+  it('generates realistic squad OVR, values, and payrolls for calibrated developing nation clubs', () => {
+    const tpHcm = clubs.find((c) => c.id === 'club:vie-tp-hcm')!;
+    const squadTpHcm = generateSquad({ club: tpHcm, countries: countryMap, namePools, rng: createRng('squad-tp-hcm'), seasonYear: 2025 });
+    const ovrTpHcm = Math.round(squadTpHcm.reduce((sum, p) => sum + getOverallRating(p), 0) / squadTpHcm.length);
+    expect(ovrTpHcm).toBeGreaterThanOrEqual(50);
+    expect(ovrTpHcm).toBeLessThanOrEqual(56);
+    expect(squadTpHcm.every((p) => p.salary < 80_000)).toBe(true);
+
+    const namDinh = clubs.find((c) => c.id === 'club:vie-nam-dinh')!;
+    const squadNamDinh = generateSquad({ club: namDinh, countries: countryMap, namePools, rng: createRng('squad-nam-dinh'), seasonYear: 2025 });
+    const ovrNamDinh = Math.round(squadNamDinh.reduce((sum, p) => sum + getOverallRating(p), 0) / squadNamDinh.length);
+    expect(ovrNamDinh).toBeGreaterThanOrEqual(57);
+    expect(ovrNamDinh).toBeLessThanOrEqual(63);
+
+    const rewa = clubs.find((c) => c.id === 'club:fij-rewa')!;
+    const squadRewa = generateSquad({ club: rewa, countries: countryMap, namePools, rng: createRng('squad-rewa'), seasonYear: 2025 });
+    const ovrRewa = Math.round(squadRewa.reduce((sum, p) => sum + getOverallRating(p), 0) / squadRewa.length);
+    expect(ovrRewa).toBeGreaterThanOrEqual(45);
+    expect(ovrRewa).toBeLessThanOrEqual(53);
+    expect(squadRewa.every((p) => p.value < 600_000)).toBe(true);
+    expect(squadRewa.some((p) => p.value <= 100_000)).toBe(true);
+  });
 });
