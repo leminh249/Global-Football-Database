@@ -13,9 +13,9 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/arg-river-plate.svg",
-    "reputation": 84,
-    "transferBudget": 127776000,
-    "wageBudget": 306662400,
+    "reputation": 83,
+    "transferBudget": 24000000,
+    "wageBudget": 40000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/arg-boca-juniors.svg",
-    "reputation": 83,
-    "transferBudget": 122034000,
-    "wageBudget": 292881600,
+    "reputation": 82,
+    "transferBudget": 20000000,
+    "wageBudget": 36000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-racing-club.svg",
-    "reputation": 80,
-    "transferBudget": 105600000,
-    "wageBudget": 253440000,
+    "reputation": 78,
+    "transferBudget": 10000000,
+    "wageBudget": 20000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-independiente.svg",
-    "reputation": 78,
-    "transferBudget": 95304000,
-    "wageBudget": 228729600,
+    "reputation": 75,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/arg-san-lorenzo.svg",
-    "reputation": 78,
-    "transferBudget": 95304000,
-    "wageBudget": 228729600,
+    "reputation": 75,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-estudiantes.svg",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 77,
+    "transferBudget": 8000000,
+    "wageBudget": 16000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/arg-velez-sarsfield.svg",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 77,
+    "transferBudget": 8000000,
+    "wageBudget": 16000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-talleres.svg",
-    "reputation": 77,
-    "transferBudget": 90354000,
-    "wageBudget": 216849600,
+    "reputation": 76,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-lanus.svg",
-    "reputation": 76,
-    "transferBudget": 85536000,
-    "wageBudget": 205286400,
+    "reputation": 73,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-argentinos-juniors.svg",
-    "reputation": 75,
-    "transferBudget": 80850000,
-    "wageBudget": 194040000,
+    "reputation": 73,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/arg-defensa-y-justicia.svg",
-    "reputation": 75,
-    "transferBudget": 80850000,
-    "wageBudget": 194040000,
+    "reputation": 72,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/arg-rosario-central.svg",
-    "reputation": 76,
-    "transferBudget": 85536000,
-    "wageBudget": 205286400,
+    "reputation": 74,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -265,9 +265,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-newells-old-boys.svg",
-    "reputation": 75,
-    "transferBudget": 80850000,
-    "wageBudget": 194040000,
+    "reputation": 72,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -286,9 +286,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/arg-huracan.svg",
-    "reputation": 75,
-    "transferBudget": 80850000,
-    "wageBudget": 194040000,
+    "reputation": 72,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -307,9 +307,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-godoy-cruz.png",
-    "reputation": 74,
-    "transferBudget": 76296000,
-    "wageBudget": 183110400,
+    "reputation": 70,
+    "transferBudget": 3000000,
+    "wageBudget": 7500000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -328,9 +328,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-belgrano.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 69,
+    "transferBudget": 2500000,
+    "wageBudget": 6500000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -349,9 +349,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-union-santa-fe.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 68,
+    "transferBudget": 2000000,
+    "wageBudget": 5500000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -370,9 +370,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-banfield.svg",
-    "reputation": 72,
-    "transferBudget": 67584000,
-    "wageBudget": 162201600,
+    "reputation": 67,
+    "transferBudget": 1800000,
+    "wageBudget": 5000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -391,9 +391,9 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/arg-gimnasia-la-plata.svg",
-    "reputation": 72,
-    "transferBudget": 67584000,
-    "wageBudget": 162201600,
+    "reputation": 66,
+    "transferBudget": 1500000,
+    "wageBudget": 4500000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -412,9 +412,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-platense.svg",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 65,
+    "transferBudget": 1200000,
+    "wageBudget": 4000000,
     "competitionId": "competition:arg-primera-division",
     "tier": 1,
     "promotionHistory": []
