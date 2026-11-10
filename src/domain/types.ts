@@ -60,6 +60,7 @@ export interface Country {
   flagCode: string;
   confederation: Confederation;
   strength: 1 | 2 | 3 | 4 | 5;
+  fifaRank?: number | null;
 }
 
 export type NameOrder = 'given-first' | 'family-first';

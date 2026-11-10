@@ -4,7 +4,7 @@ import {
   makeReferee, makeSeason, makeStaff,
 } from '../test/fixtures';
 import {
-  assertReferentialIntegrity, createExportEnvelope, exportEnvelopeSchema,
+  assertReferentialIntegrity, countrySchema, createExportEnvelope, exportEnvelopeSchema,
   gameStateSchema, parseExportJson,
 } from './schema';
 
@@ -118,5 +118,56 @@ describe('schema and referential integrity', () => {
     state.seasons[0].competitionClubs[youthLeague.id] = ['club:a'];
 
     expect(gameStateSchema.safeParse(state).success).toBe(true);
+  });
+
+  it('allows country without fifaRank for backward compatibility', () => {
+    const raw = {
+      id: 'country:eng',
+      name: 'England',
+      code: 'gb-eng',
+      flagCode: 'gb-eng',
+      confederation: 'UEFA',
+      strength: 5,
+    };
+    expect(() => countrySchema.parse(raw)).not.toThrow();
+  });
+
+  it('allows country with valid fifaRank or null', () => {
+    const rawWithRank = {
+      id: 'country:eng',
+      name: 'England',
+      code: 'gb-eng',
+      flagCode: 'gb-eng',
+      confederation: 'UEFA',
+      strength: 5,
+      fifaRank: 4,
+    };
+    expect(countrySchema.parse(rawWithRank).fifaRank).toBe(4);
+
+    const rawWithNull = {
+      id: 'country:eng',
+      name: 'England',
+      code: 'gb-eng',
+      flagCode: 'gb-eng',
+      confederation: 'UEFA',
+      strength: 5,
+      fifaRank: null,
+    };
+    expect(countrySchema.parse(rawWithNull).fifaRank).toBeNull();
+  });
+
+  it('rejects invalid fifaRank values', () => {
+    const base = {
+      id: 'country:eng',
+      name: 'England',
+      code: 'gb-eng',
+      flagCode: 'gb-eng',
+      confederation: 'UEFA',
+      strength: 5,
+    };
+    expect(countrySchema.safeParse({ ...base, fifaRank: 0 }).success).toBe(false);
+    expect(countrySchema.safeParse({ ...base, fifaRank: 301 }).success).toBe(false);
+    expect(countrySchema.safeParse({ ...base, fifaRank: 12.5 }).success).toBe(false);
+    expect(countrySchema.safeParse({ ...base, fifaRank: '12' }).success).toBe(false);
   });
 });

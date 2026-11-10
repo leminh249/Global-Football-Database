@@ -61,13 +61,14 @@ const uniqueIdArraySchema = z.array(idSchema).refine(
   { message: 'must contain unique IDs' },
 );
 
-const countrySchema = z.object({
+export const countrySchema = z.object({
   id: idSchema,
   name: z.string().min(1),
   code: z.string().min(1),
   flagCode: z.string().min(1),
   confederation: confederationSchema,
   strength: strengthSchema,
+  fifaRank: z.number().int().min(1).max(300).nullable().optional(),
 });
 
 const competitionSchema = z.object({
