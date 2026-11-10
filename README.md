@@ -1,111 +1,187 @@
 # Global Football Database
 
-A local-first men's football simulation that runs entirely in the browser. Ten European domestic competitions use real clubs, competition names, and locally stored logos; every player, coach, assistant, and referee is fictional. A 34-week season runs alongside a 36-team Champions League and Europa League, followed by an eight-week off-season, promotion and relegation, and a fully browsable history. Careers are saved to IndexedDB and move between browsers as JSON exports. There is no backend, login, or environment configuration.
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19.3-61dafb.svg?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.3-646cff.svg?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38bdf8.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Zustand](https://img.shields.io/badge/Zustand-5.0-brown.svg)](https://zustand.docs.pmnd.rs/)
+[![Vitest](https://img.shields.io/badge/Vitest-5.0-729b1b.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Features
+A high-performance, local-first world football simulation engine and interactive management universe that runs entirely in your browser.
 
-- **198 clubs in 10 domestic competitions** across England, Spain, Italy, Germany, and France, split into five tier-1 and five tier-2 leagues.
-- **5,148 fictional players, 396 staff members, and 60 referees** generated from a seed. Each club starts with 26 players and keeps a 22–26 player squad through rollover.
-- **36-team UCL and UEL fields** drawn from the five tier-1 leagues, with disjoint entrants, an eight-match league phase, and knockout rounds. Ties have no away-goals rule; level ties go to extra time and penalties.
-- **34-week calendar** with mid-season transfer windows in weeks 18–21 and an eight-step off-season.
-- **Three up and three down** per league pair: two automatic promotions, one promotion play-off winner from 3rd–6th, and three relegations. Tier 2 is the lowest simulated tier and has no relegation.
-- **AI-only transfers and staff market.** Clubs buy, sell, release, and replace players; the user does not sign players.
-- **Match centre** with a minute-by-minute timeline, goals, cards, injuries, substitutions, referee, coaches, starting XI, bench, and statistics. There is no 2D pitch.
-- **Full history.** Old seasons, tables, honours, and complete match timelines remain browsable after rollover.
-- **Transfers browser and global search** across clubs, players, staff, referees, and competitions.
-- **Export/import and storage controls** on the Data page, including import preview, validation, and a danger zone.
-- **Dark, English-only, responsive UI** with keyboard focus styles and accessibility linting.
+Featuring **556 real-world clubs** across **6 continental confederations**, **122 competitions**, over **27,000 fictional players** (senior and U19 academy squads), multi-year career histories, and **10,400+ fixtures per season** with realistic rest schedules. The simulation executes inside non-blocking Web Workers with a 100% deterministic seeded RNG, persistent IndexedDB storage, and both autonomous AI markets and user-directed transfers.
 
-## Fictional content and data sources
+There is zero backend, zero login, and zero configuration required.
 
-All players, coaches, assistants, and referees are fictional. Real club and competition identities are used to describe the simulated world and remain the property of their owners; this project is non-commercial.
+---
 
-Club and competition logos are stored locally under `public/assets/`. Their source URLs are recorded in `src/data/assets-manifest.json`. When a logo is missing or fails to load, the UI shows an initials badge instead of inventing a crest. National flags are loaded from [flagcdn.com](https://flagcdn.com/).
+## 🌟 Key Features
 
-## Quick start
+### 🌍 Global Scale (6 Confederations, 556 Clubs)
+- **UEFA (Europe):** England (Premier League & Championship), Spain (La Liga & Segunda), Germany (Bundesliga & 2. Bundesliga), Italy (Serie A & Serie B), France (Ligue 1 & Ligue 2), Portugal (Primeira Liga), Netherlands (Eredivisie), Belgium (Pro League), Scotland (Premiership), Turkey (Süper Lig). Full promotion, play-offs, and relegation systems across tier-1 and tier-2 pyramids.
+- **CONMEBOL (South America):** Brazil (Série A), Argentina (Primera División), Colombia (Primera A), Chile (Primera División), Uruguay (Primera División).
+- **CONCACAF (North/Central America):** USA (Major League Soccer), Mexico (Liga MX), Costa Rica (Liga FPD).
+- **AFC (Asia):** Saudi Arabia (Pro League), Japan (J1 League), South Korea (K League 1), Vietnam (V-League 1), Australia (A-League).
+- **CAF (Africa):** Egypt (Premier League), Morocco (Botola Pro), Algeria (Ligue 1), South Africa (Premiership).
+- **OFC (Oceania):** New Zealand (National League), Fiji (Premier League).
 
-```powershell
+### 🏆 122 Competitions & 10,400+ Fixtures
+- **Continental Club Tournaments (18 Competitions):**
+  - **UEFA:** Champions League, Europa League, and Conference League using the modern 36-team Swiss/League phase format, knockout play-offs, two-legged ties, and neutral-venue finals.
+  - **Other Confederations:** Multi-tier tournaments including Copa Libertadores, AFC Champions League, CONCACAF Champions Cup, and CAF Champions League.
+- **Continental Youth Competitions:**
+  - **UEFA Youth League:** 32-club tournament with 8 double round-robin groups followed by 2-legged knockouts and a single-leg final, fielded exclusively by U19 academy squads.
+  - **OFC Youth League:** 16-club continental youth competition.
+- **Domestic Cups (29 Cups):** Single-leg knockout tournaments bringing together Tier 1 and Tier 2 clubs.
+- **Super Cups (6 Competitions):** Season curtain-raisers scheduled in Week 1.
+- **Intelligent Calendar Engine:** 10,411 annual fixtures scheduled without date clashes, guaranteeing a minimum of 2 full rest days between matches for every club.
+
+### 👥 27,240+ Fictional Players & Staff Ecosystem
+- **Senior & U19 Squads:** Each club maintains a senior team (22–26 players) and a dedicated U19 youth academy squad.
+- **Realistic Demographics & Names:** Seed-based generation adhering to real-world nationality distributions, dual nationalities, and birthplace metadata.
+- **Pre-Career Histories:** Players aged 20+ and coaching staff feature generated multi-year career histories (appearances, goals, previous clubs).
+- **Dynamic Active Records:** Current season statistics update in real-time as matches conclude.
+- **Referees:** 60+ rated match officials with distinct strictness, foul tolerance, and card distributions.
+
+### 🔄 Dynamic Transfer Market & Interactive Signings
+- **Autonomous AI Market:** Clubs independently evaluate squad depth, financial room, wage caps, and position needs to buy, sell, loan, release players, or poach managers.
+- **Interactive Direct Transfers:** Dedicated transfer modal on player and staff profile pages allowing users to initiate club-to-club moves.
+- **Strict Compliance:** Enforces senior squad roster limits (22–26 players), wage budgets, and transfer window regulations (mid-season weeks 18–21 and off-season).
+
+### ⚡ Simulation Engine & Web Workers
+- **Non-Blocking Architecture:** Match generation and calendar progression execute in a background Web Worker, maintaining smooth 60 FPS UI performance.
+- **Deterministic Rng:** Given the same initial seed, simulation runs are 100% reproducible.
+- **Multi-Week Batch Simulation:** Fast-forward by 1 week, 3 weeks, 5 weeks, or custom durations with live progress telemetry.
+- **Structured Season Lifecycle:** 34-week league calendar followed by an 8-week off-season (retirements, contract rollovers, youth academy promotions, managerial adjustments, and league promotions/relegations).
+
+### 💾 Local-First Persistence & World Management
+- **IndexedDB Storage:** All world data is stored locally in the browser under database `gfd`.
+- **World Management:** Create multiple independent worlds, switch between active saves, or start fresh with custom seeds.
+- **JSON Backup & Import:** Full export/import system powered by strict Zod schema validation and referential-integrity verification.
+- **Autosave & Recovery:** Automated snapshotting after each simulation step with fallback restoration in case of corrupted sessions.
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| **Framework** | [React 19](https://react.dev/) + [React Router DOM v7](https://reactrouter.com/) |
+| **Language** | [TypeScript 6.0](https://www.typescriptlang.org/) |
+| **Build & Bundler** | [Vite 8.3](https://vitejs.dev/) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) + Custom Design System |
+| **State Management** | [Zustand v5](https://zustand.docs.pmnd.rs/) |
+| **Persistence** | [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) via [idb v8](https://github.com/jakearchibald/idb) |
+| **Validation** | [Zod v4](https://zod.dev/) |
+| **Icons & Typography** | [Lucide React](https://lucide.dev/) + [Inter Variable Font](https://fontsource.org/fonts/inter) |
+| **Testing** | [Vitest v5](https://vitest.dev/), [Testing Library](https://testing-library.com/), [jsdom](https://github.com/jsdom/jsdom) |
+| **Linting & A11y** | [ESLint 10](https://eslint.org/) + `eslint-plugin-jsx-a11y` |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (version 20+ recommended)
+- [npm](https://www.npmjs.com/) (or pnpm / yarn)
+
+### Installation
+```bash
+# Clone the repository
+git clone https://github.com/leminh249/Global-Football-Database.git
+
+# Navigate to project directory
+cd Global-Football-Database
+
+# Install dependencies
 npm install
+
+# Start local development server
 npm run dev
 ```
 
-Open `http://localhost:5173`. The app starts with no career; create one with a seed or import a previous export on the Data page.
+Visit `http://localhost:5173` in your browser. Click **New Game**, choose a world name and optional seed, and begin simulating!
 
-## Scripts
+---
 
-| Script | Purpose |
+## 📜 Available Scripts
+
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Start the Vite dev server. |
-| `npm run build` | Type-check with `tsc -b` and build static assets into `dist/`. |
-| `npm run preview` | Preview the production build locally. |
-| `npm run lint` | Run ESLint, including `eslint-plugin-jsx-a11y` recommended rules. |
-| `npm run test` | Run the complete Vitest suite once. |
-| `npm run test:watch` | Run Vitest in watch mode. |
-| `npm run typecheck` | Type-check the project without emitting files. |
+| `npm run dev` | Starts the Vite development server with Hot Module Replacement (HMR). |
+| `npm run build` | Runs TypeScript type checking (`tsc -b`) and produces optimized production assets in `dist/`. |
+| `npm run preview` | Serves the production build locally for testing. |
+| `npm run typecheck` | Validates TypeScript types across the entire project without emitting build files. |
+| `npm run test` | Executes the complete test suite (72 test files, 276+ unit/integration tests) with Vitest. |
+| `npm run test:watch` | Starts Vitest in interactive watch mode for rapid test-driven development. |
+| `npm run lint` | Analyzes code quality and accessibility standards via ESLint. |
 
-## How to play
+---
 
-1. Create a career from a seed (the same seed always produces the same world) or import an exported JSON career.
-2. Use **Simulate week** in the top bar. Tables, results, player statistics, and match timelines update together.
-3. During weeks 18–21 the top bar shows a transfer-window badge; completed AI moves appear on the Transfers page.
-4. After week 34, advance through the eight off-season weeks. Contracts, retirements, youth intake, development, and the AI market resolve during this period.
-5. Press **Start next season** to roll over. The previous season stays intact and its matches remain browsable.
-6. Use the Data page to export a backup, import a career, start a new world, request persistent storage, or delete the local database.
+## 📂 Project Architecture
 
-The user never buys or sells players; all transfer activity is AI-driven.
+```
+global-football-database/
+├── public/
+│   └── assets/            # Club crests, competition logos, and static graphics
+├── src/
+│   ├── app/               # Application shell, router, sidebar, and TopBar controls
+│   ├── components/        # Reusable UI primitives (Modals, Tables, Tabs, Ratings, Badges)
+│   ├── data/              # Seed JSON datasets (556 clubs, 122 competitions, countries, name pools)
+│   ├── domain/            # Core TypeScript models, Zod validation schemas, selectors, and ratings
+│   ├── features/          # Feature views:
+│   │   ├── clubs/         # Club detail, senior squad, U19 academy, staff, honors
+│   │   ├── competitions/  # League tables, continental Swiss phases, tournament brackets
+│   │   ├── dashboard/     # Season overview, league standings, top scorers
+│   │   ├── data/          # Backup export/import, storage quotas, world reset
+│   │   ├── matches/       # Match Centre, minute-by-minute timeline, statistics, fixtures
+│   │   ├── players/       # Player profiles, attributes, career history, suspensions
+│   │   ├── referees/      # Match official profiles and statistics
+│   │   ├── search/        # Global search across clubs, players, staff, and tournaments
+│   │   ├── staff/         # Coach & assistant profiles and career trajectories
+│   │   ├── transfers/     # AI transfer activity feed & interactive transfer modal
+│   │   └── welcome/       # Main menu, World Manager, new world generation
+│   ├── lib/               # Web Worker client, IndexedDB adapter, asset resolvers, export/import utilities
+│   ├── sim/               # Deterministic world generator, match engine, calendar scheduling, AI markets
+│   ├── store/             # Zustand persistent store and save states
+│   └── test/              # Integration tests, performance benchmarks, and test fixtures
+└── vite.config.ts         # Vite bundler configuration
+```
 
-## Data and save model
+---
 
-- **IndexedDB database `gfd`** stores the current career, the previous save as a backup, and app/schema metadata.
-- The store autosaves after every simulation step. If the latest record cannot be read, loading falls back to the previous save and flags the restoration.
-- **Export envelope fields:** `schemaVersion`, `appVersion`, `exportedAt`, `seed`, and the complete `career` state.
-- **Import validation:** Zod schema validation, version checks, and referential-integrity checks run before a preview is shown. Nothing replaces the current career until the preview is confirmed.
-- A freshly generated 2025/26 world exports at roughly **7 MB**. The file grows as match timelines accumulate; a full season is commonly in the **15–30 MB** range, and the Data page warns above 50 MB.
-- Careers are per-browser. Export regularly if you want a portable backup.
+## 🎮 How to Play
 
-## Architecture map
+1. **Create or Load a World:**
+   - Launch the game and click **New Game** on the Welcome screen. Enter a world name (and optional numeric seed).
+   - Alternatively, load an existing world or import a previously exported `.json` career file on the **Data** page.
+2. **Explore the Football Universe:**
+   - Browse clubs, competitions, players, and coaching staff using the sidebar or the **Global Search** (`/search`).
+   - Switch between **Senior Squad** and **U19 Academy** tabs on any club profile.
+3. **Simulate Fixtures:**
+   - Click **Simulate week** in the top navigation bar to advance 1 week.
+   - Or enter a number (e.g., 3 or 5 weeks) and click **Simulate X weeks** for high-speed multi-week progression.
+4. **Manage Transfers:**
+   - Monitor AI transfers on the **Transfers** page during mid-season transfer windows (weeks 18–21) and the off-season.
+   - Use the **Direct Transfer** modal on any player or staff profile to negotiate and move players between clubs under strict squad and wage compliance.
+5. **Continental & Off-Season Progression:**
+   - Watch clubs battle through domestic cups, continental group stages, and knockout brackets.
+   - After Week 34, navigate through the 8-week structured off-season covering contracts, retirements, academy promotions, and promotions/relegations.
+   - Click **Start Next Season** to archive the completed year into history and roll into the new campaign.
 
-| Path | Responsibility |
-| --- | --- |
-| `src/domain` | Core types, Zod schemas, integrity rules, selectors, ratings, formatting, constants. |
-| `src/data` | Seed JSON for countries, competitions, clubs, and name pools, plus the logo manifest. |
-| `src/sim` | Deterministic world generation, scheduling, match engine, continental progression, season lifecycle, AI transfers, and the Web Worker entry point. |
-| `src/store` | Zustand career store and IndexedDB persistence. |
-| `src/features` | Route-level pages and read models for the dashboard, competitions, clubs, players, staff, referees, fixtures, matches, transfers, search, and data management. |
-| `src/components` | Reusable UI primitives and domain display components such as logos, flags, ratings, and badges. |
-| `src/lib` | Worker client, storage, export/import helpers, asset URLs, and shared hooks. |
-| `src/app` | Router, app shell, sidebar, and top bar. |
-| `src/test` | Shared fixtures, the full-career integration test, and the performance guard. |
+---
 
-## Determinism and testing
+## 🔒 Data Privacy & Offline Execution
 
-- All randomness flows through the seeded `Rng`; production code does not use `Math.random`.
-- The full-career integration test generates a world, simulates all 34 weeks, runs all eight off-season weeks, starts the next season, verifies promotion history and squad bounds, and round-trips the entire career through export/import. Old match timelines are compared before and after.
-- The performance test guards one generated week at **under five seconds** (deliberately looser than the three-second product target to avoid flaky CI).
-- UI tests use Vitest, Testing Library, and jsdom. Accessibility includes skip navigation, labelled dialogs, Escape-to-close and focus restoration, visible focus rings, and `eslint-plugin-jsx-a11y` recommended rules.
+- **Zero Telemetry / No Tracking:** Global Football Database runs entirely on your device. No user data, save files, or gameplay statistics are ever transmitted to any external server.
+- **Offline First:** Once loaded, the entire application can run without an internet connection.
+- **Portability:** Export your career as a standard JSON file at any time to back it up or transfer it between devices.
 
-## Performance notes
+---
 
-- Simulation runs in a Web Worker so the main thread stays responsive. The worker receives only the current season; completed seasons stay on the main thread as history.
-- In the Node test environment, a fresh world generates in about **70 ms** and a full week simulates in about **300 ms**. The browser adds worker messaging and IndexedDB serialization; the product target is under three seconds per week.
-- The Data page estimates export size before downloading. Very large careers can take several seconds to serialize and may be too large to share easily.
-- Fixture and transfer lists paginate rather than rendering entire seasons at once.
+## ⚖️ Disclaimer & Licenses
 
-## Known limitations
-
-- No national teams and no competitions beyond the domestic ten, UCL, and UEL.
-- Tier 2 is the lowest simulated tier; there is no tier 3 and no relegation from tier 2.
-- No user-controlled transfers, tactics, or squad management; the AI runs the market.
-- Match details are timeline-based; there is no 2D or 3D pitch.
-- No login or cloud sync. Careers live in one browser unless exported.
-- Some clubs may not have a usable logo and show an initials badge.
-- Men's football only.
-- The seed dataset is the 2025/26 season; all people are fictional.
-
-## Deployment
-
-Run `npm run build` and deploy the static `dist/` directory to Vercel, Netlify, Cloudflare Pages, or any static host. There is no backend and no environment variables. Because the app uses client-side routes, configure the host to fall back to `index.html` for unknown paths.
-
-## Browser support
-
-Modern desktop Chrome, Edge, Firefox, and Safari with Web Workers, IndexedDB, and Web Crypto. The layout is responsive down to phone widths. Private-browsing modes may restrict storage or clear IndexedDB when the session ends.
+- All players, managers, staff, and referees simulated in this project are **fictional** entities generated deterministically from algorithmic seeds. Any resemblance to real persons is purely coincidental.
+- Real-world club names, competition designations, and trademarks are utilized exclusively for educational, non-commercial descriptive purposes. All intellectual property rights belong to their respective owners.
+- Code is open source and available under the [MIT License](LICENSE).
