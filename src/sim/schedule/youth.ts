@@ -24,29 +24,145 @@ export const YOUTH_STAGE_WEEKS = {
   final: 26,
 } as const;
 
+export const CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
+  // UEFA (32 slots)
+  'competition:eng-premier-league': 4,
+  'competition:esp-la-liga': 4,
+  'competition:ita-serie-a': 4,
+  'competition:ger-bundesliga': 4,
+  'competition:fra-ligue-1': 4,
+  'competition:por-primeira-liga': 3,
+  'competition:ned-eredivisie': 3,
+  'competition:bel-pro-league': 3,
+  'competition:tur-super-lig': 2,
+  'competition:sco-premiership': 1,
+  // CONMEBOL (32 slots)
+  'competition:bra-serie-a': 8,
+  'competition:arg-primera-division': 8,
+  'competition:col-primera-a': 6,
+  'competition:chi-primera-division': 5,
+  'competition:uru-primera-division': 5,
+  // CONCACAF (32 slots)
+  'competition:usa-mls': 12,
+  'competition:mex-liga-mx': 12,
+  'competition:crc-liga-fpd': 8,
+  // AFC (32 slots)
+  'competition:jpn-j1-league': 8,
+  'competition:ksa-pro-league': 8,
+  'competition:kor-k-league-1': 6,
+  'competition:aus-a-league': 5,
+  'competition:vie-v-league-1': 5,
+  // CAF (32 slots)
+  'competition:egy-premier-league': 9,
+  'competition:mar-botola-pro': 9,
+  'competition:rsa-premiership': 7,
+  'competition:alg-ligue-1': 7,
+  // OFC (16 slots)
+  'competition:nzl-national-league': 8,
+  'competition:fij-premier-league': 8,
+};
+
 export function selectConfederationYouthClubs(
   config: ConfederationPyramidConfig,
   state: GameState,
   season: Season,
+  previousSeason?: Season,
 ): ClubId[] {
-  const c1ClubIds = season.competitionClubs[config.c1] ?? [];
   const count = config.youthClubCount;
-  if (c1ClubIds.length >= count) {
-    return [...c1ClubIds]
-      .sort((a, b) => (state.clubs[b]?.reputation ?? 0) - (state.clubs[a]?.reputation ?? 0) || a.localeCompare(b))
-      .slice(0, count);
+  const selected: ClubId[] = [];
+  const selectedSet = new Set<ClubId>();
+
+  // Determine domestic leagues in this confederation
+  const leagueIds = Object.keys(config.slots) as CompetitionId[];
+
+  for (const leagueId of leagueIds) {
+    const slots = CONFEDERATION_YOUTH_SLOTS[leagueId] ?? 0;
+    if (slots <= 0) continue;
+
+    const currentClubs = season.competitionClubs[leagueId] ?? [];
+    if (currentClubs.length === 0) continue;
+
+    const prevStandings = previousSeason?.standings[leagueId];
+    let ranked: ClubId[];
+
+    if (prevStandings && prevStandings.length > 0) {
+      const byRank = new Map(
+        [...prevStandings]
+          .sort((a, b) => (
+            b.points - a.points
+            || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst)
+            || b.goalsFor - a.goalsFor
+            || a.clubId.localeCompare(b.clubId)
+          ))
+          .map((row, index) => [row.clubId, index]),
+      );
+
+      ranked = [...currentClubs].sort((a, b) => {
+        const rankA = byRank.get(a);
+        const rankB = byRank.get(b);
+        if (rankA !== undefined && rankB !== undefined) return rankA - rankB;
+        if (rankA !== undefined) return -1;
+        if (rankB !== undefined) return 1;
+        return (state.clubs[b]?.reputation ?? 0) - (state.clubs[a]?.reputation ?? 0) || a.localeCompare(b);
+      });
+    } else {
+      ranked = [...currentClubs].sort((a, b) => (
+        (state.clubs[b]?.reputation ?? 0) - (state.clubs[a]?.reputation ?? 0)
+        || a.localeCompare(b)
+      ));
+    }
+
+    const leagueQualifiers = ranked.slice(0, slots);
+    for (const clubId of leagueQualifiers) {
+      if (!selectedSet.has(clubId)) {
+        selected.push(clubId);
+        selectedSet.add(clubId);
+      }
+    }
   }
 
-  const countrySet = new Set(config.countries);
-  return Object.values(state.clubs)
-    .filter((c) => countrySet.has(c.countryId) && c.tier === 1)
-    .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id))
-    .slice(0, count)
-    .map((c) => c.id);
+  // Defending champion check
+  if (previousSeason) {
+    const youthFinal = previousSeason.fixtures.find(
+      (f) => f.competitionId === config.youthLeague && f.stage === 'final' && f.status === 'completed',
+    );
+    if (youthFinal && youthFinal.matchId) {
+      const match = previousSeason.matches[youthFinal.matchId];
+      if (match) {
+        const defendingChampion = getMatchWinner(match);
+        if (defendingChampion && !selectedSet.has(defendingChampion)) {
+          const championClub = state.clubs[defendingChampion];
+          if (championClub && config.countries.includes(championClub.countryId)) {
+            selected.sort((a, b) => (state.clubs[a]?.reputation ?? 0) - (state.clubs[b]?.reputation ?? 0));
+            const replaced = selected.shift()!;
+            selectedSet.delete(replaced);
+            selected.push(defendingChampion);
+            selectedSet.add(defendingChampion);
+          }
+        }
+      }
+    }
+  }
+
+  // Fallback if needed to reach count
+  if (selected.length < count) {
+    const countrySet = new Set(config.countries);
+    const pool = Object.values(state.clubs)
+      .filter((c) => countrySet.has(c.countryId) && c.tier === 1 && !selectedSet.has(c.id))
+      .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+
+    for (const club of pool) {
+      if (selected.length >= count) break;
+      selected.push(club.id);
+      selectedSet.add(club.id);
+    }
+  }
+
+  return selected.slice(0, count);
 }
 
-export function selectYouthLeagueClubs(state: GameState, season: Season): ClubId[] {
-  return selectConfederationYouthClubs(CONFEDERATION_PYRAMIDS[0], state, season);
+export function selectYouthLeagueClubs(state: GameState, season: Season, previousSeason?: Season): ClubId[] {
+  return selectConfederationYouthClubs(CONFEDERATION_PYRAMIDS[0], state, season, previousSeason);
 }
 
 function makeYouthFixture(
@@ -124,15 +240,17 @@ function stageWinners(
   });
 }
 
-export function initializeYouthLeague(state: GameState, rng: Rng): GameState {
+export function initializeYouthLeague(state: GameState, rng: Rng, previousSeason?: Season): GameState {
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) throw new Error('Current season not found');
+
+  const priorSeason = previousSeason ?? state.seasons.find((s) => s.year === season.year - 1);
 
   for (const config of CONFEDERATION_PYRAMIDS) {
     const competitionId = config.youthLeague;
     if (!state.competitions[competitionId]) continue;
 
-    const youthClubs = selectConfederationYouthClubs(config, state, season);
+    const youthClubs = selectConfederationYouthClubs(config, state, season, priorSeason);
     if (youthClubs.length < config.youthClubCount) continue;
 
     season.competitionClubs[competitionId] = youthClubs;
