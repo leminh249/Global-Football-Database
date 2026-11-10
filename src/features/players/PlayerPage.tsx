@@ -153,14 +153,47 @@ function RecentForm({ game, player }: { game: GameState; player: Player }) {
   );
 }
 
+interface ClubHistoryRow extends PlayerClubHistory {
+  isCurrent?: boolean;
+}
+
 function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) {
-  const rows = [...player.clubHistory].sort((a, b) => {
+  const activeSeason = currentSeason(game);
+  const rows: ClubHistoryRow[] = [];
+
+  if (player.clubId) {
+    const hasArchivedCurrent = player.clubHistory.some((h) => h.seasonId === activeSeason.id && h.clubId === player.clubId);
+    if (!hasArchivedCurrent) {
+      rows.push({
+        seasonId: activeSeason.id,
+        clubId: player.clubId,
+        appearances: player.seasonStats.appearances,
+        goals: player.seasonStats.goals,
+        assists: player.seasonStats.assists,
+        ratingSum: player.seasonStats.ratingSum,
+        isCurrent: true,
+      });
+    }
+  }
+
+  const pastRows = [...player.clubHistory].sort((a, b) => {
     const aYear = seasonYear(game, a.seasonId) ?? 0;
     const bYear = seasonYear(game, b.seasonId) ?? 0;
     return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
   });
-  const columns: Array<DataTableColumn<PlayerClubHistory>> = [
-    { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+  rows.push(...pastRows);
+
+  const columns: Array<DataTableColumn<ClubHistoryRow>> = [
+    {
+      key: 'season',
+      header: 'Season',
+      render: (row) => (
+        <span className="inline-flex items-center gap-1.5">
+          <span>{seasonLabel(game, row.seasonId)}</span>
+          {row.isCurrent ? <Badge tone="info">Current</Badge> : null}
+        </span>
+      ),
+    },
     {
       key: 'club',
       header: 'Club',
@@ -200,7 +233,7 @@ function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) 
         caption={`${player.displayName} club history`}
         columns={columns}
         rows={rows}
-        getRowKey={(row) => `${row.seasonId}-${row.clubId}`}
+        getRowKey={(row) => `${row.seasonId}-${row.clubId}-${row.isCurrent ? 'current' : 'past'}`}
         emptyMessage="No club history recorded."
       />
     </Card>

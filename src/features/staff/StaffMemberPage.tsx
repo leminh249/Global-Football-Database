@@ -55,14 +55,28 @@ export function StaffMemberPage() {
   const season = currentSeason(game);
   const country = getCountryDisplay(game, member.nationalityId);
   const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
-  const history = [...member.clubHistory].sort((a, b) => {
-    const aYear = game.seasons.find((candidate) => candidate.id === a.seasonId)?.year ?? 0;
-    const bYear = game.seasons.find((candidate) => candidate.id === b.seasonId)?.year ?? 0;
-    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
-  });
+  const history: Array<StaffClubHistory & { isCurrent?: boolean }> = [...member.clubHistory]
+    .sort((a, b) => {
+      const aYear = game.seasons.find((candidate) => candidate.id === a.seasonId)?.year ?? 0;
+      const bYear = game.seasons.find((candidate) => candidate.id === b.seasonId)?.year ?? 0;
+      return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+    })
+    .map((row) => ({
+      ...row,
+      isCurrent: row.seasonId === season.id && row.clubId === member.clubId,
+    }));
 
-  const historyColumns: Array<DataTableColumn<StaffClubHistory>> = [
-    { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+  const historyColumns: Array<DataTableColumn<StaffClubHistory & { isCurrent?: boolean }>> = [
+    {
+      key: 'season',
+      header: 'Season',
+      render: (row) => (
+        <span className="inline-flex items-center gap-1.5">
+          <span>{seasonLabel(game, row.seasonId)}</span>
+          {row.isCurrent ? <Badge tone="info">Current</Badge> : null}
+        </span>
+      ),
+    },
     {
       key: 'club',
       header: 'Club',
