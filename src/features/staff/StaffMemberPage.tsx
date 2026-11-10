@@ -91,15 +91,9 @@ export function StaffMemberPage() {
         <PageHeader
           className="min-w-0 flex-1"
           eyebrow={roleLabel(member.role)}
-          title={member.fullName}
+          title={member.displayName}
           description={
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-              {member.displayName !== member.fullName ? (
-                <>
-                  <span>Known as {member.displayName}</span>
-                  <span aria-hidden="true" className="hidden sm:inline">·</span>
-                </>
-              ) : null}
               <span>age {getAgeInSeason(member.birthDate, season)}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">

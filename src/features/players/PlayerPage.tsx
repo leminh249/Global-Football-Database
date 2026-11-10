@@ -339,15 +339,9 @@ export function PlayerPage() {
         <PageHeader
           className="min-w-0 flex-1"
           eyebrow="Player profile"
-          title={player.fullName}
+          title={player.displayName}
           description={
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-              {player.displayName !== player.fullName ? (
-                <>
-                  <span>Known as {player.displayName}</span>
-                  <span aria-hidden="true" className="hidden sm:inline">·</span>
-                </>
-              ) : null}
               <span>age {getAgeInSeason(player.birthDate, season)} ({formatDate(player.birthDate)})</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">

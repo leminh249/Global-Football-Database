@@ -125,15 +125,9 @@ export function RefereePage() {
         <PageHeader
           className="min-w-0 flex-1"
           eyebrow="Referee profile"
-          title={referee.fullName}
+          title={referee.displayName}
           description={
             <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
-              {referee.displayName !== referee.fullName ? (
-                <>
-                  <span>Known as {referee.displayName}</span>
-                  <span aria-hidden="true" className="hidden sm:inline">·</span>
-                </>
-              ) : null}
               <span>age {getAgeInSeason(referee.birthDate, season)}</span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="inline-flex items-center gap-1.5">

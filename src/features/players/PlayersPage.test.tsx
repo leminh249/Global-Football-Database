@@ -17,8 +17,8 @@ const competition = makeCompetition({
 });
 const club = makeClub({ id: 'club:a', name: 'Alpha FC', competitionId: competition.id });
 const alice = makePlayer({
-  id: 'player:alice', clubId: club.id, displayName: 'A. Smith',
-  fullName: 'Alice Smith', position: 'ST', birthDate: '2001-04-18',
+  id: 'player:alice', clubId: club.id, displayName: 'Alice Smith',
+  fullName: 'Alice Silva Smith', position: 'ST', birthDate: '2001-04-18',
   nationalityId: england.id, birthCountryId: brazil.id, naturalized: true,
   suspensionMatches: 2,
   clubHistory: [
@@ -27,7 +27,7 @@ const alice = makePlayer({
   ],
 });
 const bob = makePlayer({
-  id: 'player:bob', clubId: club.id, displayName: 'B. Jones',
+  id: 'player:bob', clubId: club.id, displayName: 'Bob Jones',
   fullName: 'Bob Jones', position: 'CB',
 });
 const season = makeSeason({
@@ -58,16 +58,16 @@ describe('PlayersPage', () => {
     const user = userEvent.setup();
     render(<MemoryRouter><PlayersPage /></MemoryRouter>);
 
-    expect(screen.getByText('A. Smith')).toBeInTheDocument();
-    expect(screen.getByText('B. Jones')).toBeInTheDocument();
+    expect(screen.getByText('Alice Smith')).toBeInTheDocument();
+    expect(screen.getByText('Bob Jones')).toBeInTheDocument();
     expect(screen.getByText(/showing 2 of 2 matching players/i)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText('Search players'), 'alice');
 
     await waitFor(() => {
-      expect(screen.queryByText('B. Jones')).not.toBeInTheDocument();
+      expect(screen.queryByText('Bob Jones')).not.toBeInTheDocument();
     });
-    expect(screen.getByText('A. Smith')).toBeInTheDocument();
+    expect(screen.getByText('Alice Smith')).toBeInTheDocument();
     expect(screen.getByText(/showing 1 of 1 matching players/i)).toBeInTheDocument();
   });
 
@@ -80,6 +80,9 @@ describe('PlayersPage', () => {
       </MemoryRouter>,
     );
 
+    expect(screen.getByRole('heading', { name: 'Alice Smith' })).toBeInTheDocument();
+    expect(screen.queryByText(/Known as/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Alice Silva Smith')).not.toBeInTheDocument();
     expect(screen.getByText(/18 Apr 2001/i)).toBeInTheDocument();
     expect(screen.getByText(/Born in Brazil/i)).toBeInTheDocument();
     expect(screen.getByText(/Suspended \(2m\)/i)).toBeInTheDocument();

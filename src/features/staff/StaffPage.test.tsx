@@ -1,10 +1,11 @@
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
   makeClub, makeCompetition, makeGameState, makeSeason, makeStaff,
 } from '../../test/fixtures';
+import { StaffMemberPage } from './StaffMemberPage';
 import { StaffPage } from './StaffPage';
 
 const competition = makeCompetition({
@@ -14,7 +15,7 @@ const competition = makeCompetition({
 const club = makeClub({ id: 'club:a', name: 'Alpha FC', competitionId: competition.id });
 const activeCoach = makeStaff({
   id: 'staff:active', clubId: club.id, role: 'head_coach',
-  displayName: 'Active Coach', fullName: 'Active Coach', retired: false,
+  displayName: 'Active Coach', fullName: 'Active Silva Coach', retired: false,
 });
 const retiredCoach = makeStaff({
   id: 'staff:retired', clubId: null, role: 'head_coach',
@@ -42,5 +43,17 @@ describe('StaffPage', () => {
     render(<MemoryRouter><StaffPage /></MemoryRouter>);
     expect(screen.getByText('Active Coach')).toBeInTheDocument();
     expect(screen.queryByText('Retired Coach')).not.toBeInTheDocument();
+  });
+
+  it('uses the display name on the staff detail page and hides the old known-as line', () => {
+    render(
+      <MemoryRouter initialEntries={['/staff/staff:active']}>
+        <Routes>
+          <Route path="/staff/:staffId" element={<StaffMemberPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('heading', { name: 'Active Coach' })).toBeInTheDocument();
+    expect(screen.queryByText(/Known as/)).not.toBeInTheDocument();
   });
 });

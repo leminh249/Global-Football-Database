@@ -46,9 +46,9 @@ describe('selectors', () => {
     expect(getSeason(game, game.currentSeasonId)?.id).toBe(game.currentSeasonId);
     expect(getCompetition(game, 'competition:eng-premier-league')?.name).toBe('Premier League');
     expect(getClub(game, 'club:eng-arsenal')?.name).toBe('Arsenal');
-    expect(getPlayer(game, 'player:eng-001')?.displayName).toBe('S. Green');
-    expect(getStaffMember(game, 'staff:eng-001')?.displayName).toBe('A. Morgan');
-    expect(getReferee(game, 'referee:eng-001')?.displayName).toBe('M. Cole');
+    expect(getPlayer(game, 'player:eng-001')?.displayName).toBe('Sam Green');
+    expect(getStaffMember(game, 'staff:eng-001')?.displayName).toBe('Alex Morgan');
+    expect(getReferee(game, 'referee:eng-001')?.displayName).toBe('Mark Cole');
 
     expect(getSeason(game, 'season:missing')).toBeNull();
     expect(getCompetition(game, 'competition:missing')).toBeNull();
