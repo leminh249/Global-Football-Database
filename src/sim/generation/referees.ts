@@ -1,7 +1,17 @@
-import { FOOTBALL_POWERS } from '../../domain/constants';
 import type { Country, CountryId, NamePool, Referee } from '../../domain/types';
 import type { Rng } from '../rng';
 import { generatePersonName } from './names';
+
+const LEGACY_REFEREE_COUNTRIES: CountryId[] = [
+  'country:fra', 'country:esp', 'country:ita', 'country:ger', 'country:eng',
+  'country:por', 'country:ned', 'country:bel', 'country:cro', 'country:nor',
+  'country:den', 'country:swe', 'country:bra', 'country:arg', 'country:uru',
+  'country:col', 'country:chi', 'country:mex', 'country:usa', 'country:jpn',
+  'country:kor', 'country:sen', 'country:civ', 'country:mar', 'country:nga',
+  'country:gha', 'country:cmr', 'country:egy', 'country:alg', 'country:sui',
+  'country:sco', 'country:tur', 'country:crc', 'country:ksa', 'country:aus',
+  'country:vie', 'country:rsa', 'country:nzl', 'country:fij',
+];
 
 export interface RefereeGenerationInput {
   countries: Record<CountryId, Country>;
@@ -19,7 +29,7 @@ export function generateReferees(count: number, input: RefereeGenerationInput): 
   }
 
   const { countries, namePools, rng } = input;
-  const countryIds = FOOTBALL_POWERS.filter(
+  const countryIds = LEGACY_REFEREE_COUNTRIES.filter(
     (countryId) => countries[countryId] && namePools[countryId],
   );
   if (countryIds.length === 0) {

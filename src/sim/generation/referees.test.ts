@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { loadCountries, loadNamePools } from '../../data/seedData';
-import { FOOTBALL_POWERS } from '../../domain/constants';
 import { buildDisplayName } from '../../domain/personName';
 import { createRng } from '../rng';
 import { generateReferees } from './referees';
@@ -27,7 +26,7 @@ describe('generateReferees', () => {
     expect(new Set(refs.map((referee) => referee.id)).size).toBe(60);
     for (const referee of refs) {
       expect(referee.id).toMatch(/^referee:[a-z]{3}-\d{3}$/);
-      expect(FOOTBALL_POWERS).toContain(referee.nationalityId);
+      expect(namePools[referee.nationalityId]).toBeDefined();
       expect(referee.displayName).toBe(buildDisplayName(
         referee, namePools[referee.nationalityId]!.nameOrder ?? 'given-first',
       ));

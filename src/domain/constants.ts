@@ -1,4 +1,4 @@
-import type { CountryId, Formation, Position } from './types';
+import type { Formation, Position } from './types';
 
 export const SQUAD_SIZE = 26;
 export const STARTING_XI = 11;
@@ -30,14 +30,3 @@ export const FORMATION_SLOTS: Record<Formation, Position[]> = {
   '5-3-2': ['GK', 'LB', 'CB', 'CB', 'CB', 'RB', 'CM', 'CM', 'CM', 'ST', 'ST'],
   '4-1-4-1': ['GK', 'LB', 'CB', 'CB', 'RB', 'DM', 'LW', 'CM', 'CM', 'RW', 'ST'],
 };
-
-export const FOOTBALL_POWERS: CountryId[] = [
-  'country:fra', 'country:esp', 'country:ita', 'country:ger', 'country:eng',
-  'country:por', 'country:ned', 'country:bel', 'country:cro', 'country:nor',
-  'country:den', 'country:swe', 'country:bra', 'country:arg', 'country:uru',
-  'country:col', 'country:chi', 'country:mex', 'country:usa', 'country:jpn',
-  'country:kor', 'country:sen', 'country:civ', 'country:mar', 'country:nga',
-  'country:gha', 'country:cmr', 'country:egy', 'country:alg', 'country:sui',
-  'country:sco', 'country:tur', 'country:crc', 'country:ksa', 'country:aus',
-  'country:vie', 'country:rsa', 'country:nzl', 'country:fij',
-];

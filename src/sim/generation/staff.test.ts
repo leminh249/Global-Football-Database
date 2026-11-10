@@ -1,15 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
-import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import { FORMATION_SLOTS } from '../../domain/constants';
 import { buildDisplayName } from '../../domain/personName';
+import type { Club } from '../../domain/types';
 import { createRng } from '../rng';
-import { generateClubStaff, seedPreCareerStaffHistory } from './staff';
+import { foreignStaffChance, generateClubStaff, seedPreCareerStaffHistory } from './staff';
 
 const countries = loadCountries();
 const namePools = loadNamePools();
 const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
-const club = loadClubs()[0];
-const eliteClub = loadClubs().find((candidate) => candidate.id === 'club:ger-bayern-munich')!;
+const clubs = loadClubs();
+const club = clubs[0];
+const eliteClub = clubs.find((candidate) => candidate.id === 'club:ger-bayern-munich')!;
+
+function findClub(predicate: (club: Club) => boolean): Club {
+  const c = clubs.find(predicate);
+  if (!c) throw new Error('Test club not found');
+  return c;
+}
 
 describe('generateClubStaff', () => {
   it('creates one head coach and one assistant', () => {
@@ -33,7 +41,7 @@ describe('generateClubStaff', () => {
       expect(member.displayName).toBe(buildDisplayName(
         member, namePools[member.nationalityId]!.nameOrder ?? 'given-first',
       ));
-      expect(member.nationalityId === club.countryId || FOOTBALL_POWERS.includes(member.nationalityId)).toBe(true);
+      expect(member.nationalityId === club.countryId || Boolean(namePools[member.nationalityId])).toBe(true);
       const age = 2025 - Number(member.birthDate.slice(0, 4));
       expect(age).toBeGreaterThanOrEqual(35);
       expect(age).toBeLessThanOrEqual(65);
@@ -53,7 +61,22 @@ describe('generateClubStaff', () => {
     expect(new Set(a.map((member) => member.displayName)).size).toBe(2);
   });
 
+  it('determines foreign staff chance based on club recruitment tier', () => {
+    const elite = findClub((c) => c.reputation >= 85);
+    const strong = findClub((c) => c.reputation >= 75 && c.reputation < 85);
+    const mid = findClub((c) => c.reputation >= 60 && c.reputation < 75);
+    const lower = findClub((c) => c.reputation < 60);
+
+    expect(foreignStaffChance(elite)).toBe(0.50);
+    expect(foreignStaffChance(strong)).toBe(0.40);
+    expect(foreignStaffChance(mid)).toBe(0.30);
+    expect(foreignStaffChance(lower)).toBe(0.15);
+  });
+
   it('keeps elite club staff from top-ranked football nations', () => {
+    let totalForeign = 0;
+    let top100Foreign = 0;
+
     for (let seed = 0; seed < 50; seed += 1) {
       const staff = generateClubStaff({
         club: eliteClub,
@@ -63,12 +86,42 @@ describe('generateClubStaff', () => {
         seasonYear: 2025,
       });
       for (const member of staff.filter((candidate) => candidate.nationalityId !== eliteClub.countryId)) {
-        expect(
-          countryMap[member.nationalityId]!.strength,
-          `${member.displayName} (${member.nationalityId}) at Bayern`,
-        ).toBeGreaterThanOrEqual(4);
+        expect(namePools[member.nationalityId]).toBeDefined();
+        totalForeign += 1;
+        if ((countryMap[member.nationalityId]?.fifaRank ?? 211) <= 100) {
+          top100Foreign += 1;
+        }
       }
     }
+    expect(totalForeign).toBeGreaterThan(0);
+    expect(top100Foreign / totalForeign).toBeGreaterThanOrEqual(0.95);
+  });
+
+  it('scales empirical foreign staff rate with recruitment tiers', () => {
+    const elite = findClub((c) => c.reputation >= 85);
+    const lower = findClub((c) => c.reputation < 60);
+
+    let eliteForeignCount = 0;
+    let lowerForeignCount = 0;
+    const totalStaffSamples = 100; // 50 runs * 2 staff members = 100 staff
+
+    for (let seed = 0; seed < 50; seed += 1) {
+      const eStaff = generateClubStaff({ club: elite, countries: countryMap, namePools, rng: createRng(`scale-e-${seed}`), seasonYear: 2025 });
+      eliteForeignCount += eStaff.filter((s) => s.nationalityId !== elite.countryId).length;
+
+      const lStaff = generateClubStaff({ club: lower, countries: countryMap, namePools, rng: createRng(`scale-l-${seed}`), seasonYear: 2025 });
+      lowerForeignCount += lStaff.filter((s) => s.nationalityId !== lower.countryId).length;
+    }
+
+    const eliteRate = eliteForeignCount / totalStaffSamples;
+    const lowerRate = lowerForeignCount / totalStaffSamples;
+
+    // Expected ~0.50 vs ~0.15: elite rate should be significantly higher than lower rate
+    expect(eliteRate).toBeGreaterThan(0.35);
+    expect(eliteRate).toBeLessThan(0.65);
+    expect(lowerRate).toBeGreaterThan(0.05);
+    expect(lowerRate).toBeLessThan(0.25);
+    expect(eliteRate).toBeGreaterThan(lowerRate * 2);
   });
 
   it('reuses a caller ID set so replacements cannot overwrite released staff', () => {

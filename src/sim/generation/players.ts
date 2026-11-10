@@ -15,7 +15,7 @@ import type {
   Position,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { foreignOriginChoices } from './foreignOrigins';
+import { foreignOriginChoices, getRecruitmentTier } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
 export interface PlayerGenerationInput {
@@ -119,8 +119,36 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
   const nextId = createIdSequence(`player:${clubSlug(club)}`, usedIds);
 
-  const naturalizedCount = 2;
-  const foreignCount = club.tier === 1 ? rng.int(8, 13) : rng.int(4, 9);
+  const tier = getRecruitmentTier(club.reputation);
+  let seniorForeignCount: number;
+  let seniorNaturalizedCount: number;
+
+  switch (tier) {
+    case 'elite':
+      seniorForeignCount = rng.int(10, 14);
+      seniorNaturalizedCount = 2;
+      break;
+    case 'strong':
+      seniorForeignCount = rng.int(7, 11);
+      seniorNaturalizedCount = 2;
+      break;
+    case 'mid':
+      seniorForeignCount = rng.int(4, 7);
+      seniorNaturalizedCount = 1;
+      break;
+    case 'lower':
+      if (club.reputation < 50) {
+        seniorForeignCount = rng.int(0, 2);
+        seniorNaturalizedCount = 0;
+      } else {
+        seniorForeignCount = rng.int(2, 4);
+        seniorNaturalizedCount = 1;
+      }
+      break;
+  }
+
+  const naturalizedCount = seniorNaturalizedCount;
+  const foreignCount = seniorForeignCount;
   const shuffledSlots = rng.shuffle(SQUAD_SLOTS.map((_, index) => index));
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
@@ -237,8 +265,36 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   const usedNames = new Set((input.existingPlayers ?? []).map((player) => player.displayName));
   const nextId = createIdSequence(`player:${clubSlug(club)}-u19`, usedIds);
 
-  const naturalizedCount = 1;
-  const foreignCount = rng.int(2, 5);
+  const tier = getRecruitmentTier(club.reputation);
+  let youthForeignCount: number;
+  let youthNaturalizedCount: number;
+
+  switch (tier) {
+    case 'elite':
+      youthForeignCount = rng.int(3, 5);
+      youthNaturalizedCount = 1;
+      break;
+    case 'strong':
+      youthForeignCount = rng.int(2, 4);
+      youthNaturalizedCount = 1;
+      break;
+    case 'mid':
+      youthForeignCount = rng.int(1, 3);
+      youthNaturalizedCount = 1;
+      break;
+    case 'lower':
+      if (club.reputation < 50) {
+        youthForeignCount = rng.int(0, 1);
+        youthNaturalizedCount = 0;
+      } else {
+        youthForeignCount = rng.int(0, 2);
+        youthNaturalizedCount = 0;
+      }
+      break;
+  }
+
+  const naturalizedCount = youthNaturalizedCount;
+  const foreignCount = youthForeignCount;
   const shuffledSlots = rng.shuffle(U19_SQUAD_SLOTS.map((_, index) => index));
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));

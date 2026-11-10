@@ -11,7 +11,7 @@ import type {
   StaffClubHistory,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { foreignOriginChoices } from './foreignOrigins';
+import { foreignOriginChoices, getRecruitmentTier } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
 export interface StaffGenerationInput {
@@ -28,8 +28,17 @@ type StaffRole = Staff['role'];
 const ROLES: readonly StaffRole[] = ['head_coach', 'assistant'];
 const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
 const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
-const FOREIGN_CHANCE = 0.4;
 const NAME_ATTEMPTS = 25;
+
+export function foreignStaffChance(club: Club): number {
+  const tier = getRecruitmentTier(club.reputation);
+  switch (tier) {
+    case 'elite': return 0.50;
+    case 'strong': return 0.40;
+    case 'mid': return 0.30;
+    case 'lower': return 0.15;
+  }
+}
 
 const ROLE_OFFSETS: Record<StaffRole, StaffAttributes> = {
   head_coach: { tactics: 7, motivation: 5, youth: -4, negotiation: 0 },
@@ -46,12 +55,13 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
   const clubCountry = requireCountry(countries, club.countryId);
   const clubPool = requirePool(namePools, club.countryId);
   const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  const foreignChance = foreignStaffChance(club);
   const usedNames = new Set<string>();
   const usedIds = collectExistingIds(input);
   const seasonId = seasonIdFor(seasonYear);
 
   return ROLES.map((role) => {
-    const foreign = foreignOrigins.length > 0 && rng.chance(FOREIGN_CHANCE);
+    const foreign = foreignOrigins.length > 0 && rng.chance(foreignChance);
     const countryId = foreign ? rng.weighted(foreignOrigins) : club.countryId;
     const country = foreign ? requireCountry(countries, countryId) : clubCountry;
     const pool = foreign ? requirePool(namePools, countryId) : clubPool;
