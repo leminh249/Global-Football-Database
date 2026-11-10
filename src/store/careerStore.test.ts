@@ -204,4 +204,39 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().simulationProgress).toBeNull();
     expect(useCareerStore.getState().status).toBe('ready');
   });
+
+  it('transferPlayer updates career state, syncs with worker, and saves world', async () => {
+    const { makeClub, makePlayer } = await import('../test/fixtures');
+    const clubA = makeClub({ id: 'club:a', transferBudget: 20_000_000 });
+    const clubB = makeClub({ id: 'club:b', transferBudget: 30_000_000 });
+    const player = makePlayer({ id: 'player:test', clubId: clubA.id, value: 5_000_000, salary: 50_000 });
+    const season = makeSeason({ id: 'season:2025-26', year: 2025 });
+    const game = makeGameState({
+      clubs: { [clubA.id]: clubA, [clubB.id]: clubB },
+      players: { [player.id]: player },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    useCareerStore.setState({
+      career: game,
+      currentWorldId: 'world-transfer',
+      currentWorldName: 'Transfer World',
+    });
+    saveWorld.mockResolvedValue(undefined);
+
+    await useCareerStore.getState().transferPlayer({
+      playerId: player.id,
+      toClubId: clubB.id,
+      fee: 5_000_000,
+      salary: 80_000,
+      contractYears: 3,
+    });
+
+    const current = useCareerStore.getState().career;
+    expect(current?.players[player.id].clubId).toBe(clubB.id);
+    expect(current?.clubs[clubB.id].transferBudget).toBe(25_000_000);
+    expect(syncState).toHaveBeenCalled();
+    expect(saveWorld).toHaveBeenCalledTimes(1);
+  });
 });

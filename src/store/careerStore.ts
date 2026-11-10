@@ -1,8 +1,14 @@
 import { create } from 'zustand';
-import type { GameState } from '../domain/types';
+import type { ClubId, GameState, PlayerId, StaffId } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
+import {
+  executePlayerTransfer,
+  executeStaffTransfer,
+  type ExecutePlayerTransferInput,
+  type ExecuteStaffTransferInput,
+} from '../sim/transfers/manual';
 import {
   clearCareer as clearStoredCareer,
   deleteWorld,
@@ -46,6 +52,8 @@ export interface CareerStore {
   startNextSeason(): Promise<void>;
   simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
+  transferPlayer(input: ExecutePlayerTransferInput): Promise<void>;
+  transferStaff(input: ExecuteStaffTransferInput): Promise<void>;
   clearCareer(): Promise<void>;
   dismissError(): void;
 }
@@ -395,6 +403,48 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
+      }
+    },
+
+    async transferPlayer(input) {
+      const career = get().career;
+      if (!career) return;
+      const next = structuredClone(career);
+      executePlayerTransfer(next, input);
+      set({ career: next });
+      getSimulationClient().syncState(toWorkerState(next));
+
+      try {
+        const worldId = get().currentWorldId;
+        const worldName = get().currentWorldName;
+        if (worldId) {
+          await saveWorld(worldId, worldName, next);
+        } else {
+          await saveCareer(next);
+        }
+      } catch (saveError) {
+        set({ error: SAVE_WARNING });
+      }
+    },
+
+    async transferStaff(input) {
+      const career = get().career;
+      if (!career) return;
+      const next = structuredClone(career);
+      executeStaffTransfer(next, input);
+      set({ career: next });
+      getSimulationClient().syncState(toWorkerState(next));
+
+      try {
+        const worldId = get().currentWorldId;
+        const worldName = get().currentWorldName;
+        if (worldId) {
+          await saveWorld(worldId, worldName, next);
+        } else {
+          await saveCareer(next);
+        }
+      } catch (saveError) {
+        set({ error: SAVE_WARNING });
       }
     },
 
