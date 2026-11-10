@@ -13,9 +13,9 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/aus-central-coast-mariners.svg",
-    "reputation": 72,
-    "transferBudget": 67584000,
-    "wageBudget": 162201600,
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5200000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-melbourne-victory.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5200000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/aus-sydney-fc.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-melbourne-city.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aus-wellington-phoenix.svg",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 4000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-macarthur-fc.svg",
-    "reputation": 70,
-    "transferBudget": 59400000,
-    "wageBudget": 142560000,
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aus-western-sydney-wanderers.svg",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 4000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/aus-adelaide-united.svg",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aus-brisbane-roar.svg",
-    "reputation": 70,
-    "transferBudget": 59400000,
-    "wageBudget": 142560000,
+    "reputation": 60,
+    "transferBudget": 900000,
+    "wageBudget": 2400000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/aus-newcastle-jets.svg",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 58,
+    "transferBudget": 700000,
+    "wageBudget": 1900000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aus-western-united.svg",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 58,
+    "transferBudget": 700000,
+    "wageBudget": 1900000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#F37021"
     },
     "logo": "/assets/clubs/aus-perth-glory.svg",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1700000,
     "competitionId": "competition:aus-a-league",
     "tier": 1,
     "promotionHistory": []

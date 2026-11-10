@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-raja-casablanca.png",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 73,
+    "transferBudget": 4500000,
+    "wageBudget": 9000000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/mar-as-far.png",
-    "reputation": 78,
-    "transferBudget": 95304000,
-    "wageBudget": 228729600,
+    "reputation": 72,
+    "transferBudget": 3500000,
+    "wageBudget": 7500000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-wydad-casablanca.svg",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 73,
+    "transferBudget": 4500000,
+    "wageBudget": 9000000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mar-rs-berkane.png",
-    "reputation": 76,
-    "transferBudget": 85536000,
-    "wageBudget": 205286400,
+    "reputation": 70,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-fus-rabat.png",
-    "reputation": 74,
-    "transferBudget": 76296000,
-    "wageBudget": 183110400,
+    "reputation": 67,
+    "transferBudget": 1800000,
+    "wageBudget": 3800000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/mar-olympique-safi.svg",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 64,
+    "transferBudget": 1200000,
+    "wageBudget": 2600000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mar-chabab-mohammedia.png",
-    "reputation": 68,
-    "transferBudget": 51744000,
-    "wageBudget": 124185600,
+    "reputation": 54,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mar-maghreb-fez.png",
-    "reputation": 72,
-    "transferBudget": 67584000,
-    "wageBudget": 162201600,
+    "reputation": 65,
+    "transferBudget": 1400000,
+    "wageBudget": 3000000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-hassania-agadir.png",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 63,
+    "transferBudget": 1000000,
+    "wageBudget": 2200000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-ittihad-tanger.png",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 62,
+    "transferBudget": 900000,
+    "wageBudget": 2000000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-moghreb-tetouan.png",
-    "reputation": 70,
-    "transferBudget": 59400000,
-    "wageBudget": 142560000,
+    "reputation": 61,
+    "transferBudget": 800000,
+    "wageBudget": 1800000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/mar-uts-rabat.png",
-    "reputation": 70,
-    "transferBudget": 59400000,
-    "wageBudget": 142560000,
+    "reputation": 60,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -265,9 +265,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-renaissance-zemamra.svg",
-    "reputation": 68,
-    "transferBudget": 51744000,
-    "wageBudget": 124185600,
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -286,9 +286,9 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/mar-jeunesse-soualem.png",
-    "reputation": 68,
-    "transferBudget": 51744000,
-    "wageBudget": 124185600,
+    "reputation": 56,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -307,9 +307,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-codm-meknes.png",
-    "reputation": 68,
-    "transferBudget": 51744000,
-    "wageBudget": 124185600,
+    "reputation": 55,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
@@ -328,9 +328,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-difaa-el-jadidi.png",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 59,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
     "competitionId": "competition:mar-botola-pro",
     "tier": 1,
     "promotionHistory": []
