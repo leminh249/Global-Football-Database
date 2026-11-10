@@ -73,6 +73,7 @@ export function TopBar() {
       );
     } else {
       const remainingOffseason = Math.max(1, OFFSEASON_WEEKS - season.offseasonWeek);
+      const activeWeeks = Math.min(weeksInput, remainingOffseason);
       action = (
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5">
@@ -85,7 +86,7 @@ export function TopBar() {
               type="number"
               min={1}
               max={remainingOffseason}
-              value={weeksInput}
+              value={activeWeeks}
               onChange={(e) => {
                 const val = parseInt(e.target.value, 10);
                 setWeeksInput(isNaN(val) ? 1 : Math.max(1, Math.min(remainingOffseason, val)));
@@ -113,16 +114,16 @@ export function TopBar() {
             </button>
           </div>
           <Button
-            onClick={() => void simulateWeeks(weeksInput, true)}
+            onClick={() => void simulateWeeks(activeWeeks, true)}
             disabled={status !== 'ready'}
             loading={simulating}
           >
             {!simulating ? <CalendarClock className="h-4 w-4" aria-hidden="true" /> : null}
             {simulating
               ? (simulationProgress?.label ?? 'Simulating…')
-              : weeksInput === 1
+              : activeWeeks === 1
                 ? 'Simulate week'
-                : `Simulate ${weeksInput} weeks`}
+                : `Simulate ${activeWeeks} weeks`}
           </Button>
         </div>
       );
@@ -130,6 +131,7 @@ export function TopBar() {
   } else {
     const remainingRegular = Math.max(1, 34 - season.currentWeek + 1);
     const fullSeason = remainingRegular + OFFSEASON_WEEKS;
+    const activeWeeks = Math.min(weeksInput, 42);
 
     action = (
       <div className="flex flex-wrap items-center gap-2">
@@ -143,7 +145,7 @@ export function TopBar() {
             type="number"
             min={1}
             max={42}
-            value={weeksInput}
+            value={activeWeeks}
             onChange={(e) => {
               const val = parseInt(e.target.value, 10);
               const nextVal = isNaN(val) ? 1 : Math.max(1, Math.min(42, val));
@@ -193,7 +195,7 @@ export function TopBar() {
           </button>
         </div>
 
-        <label className="hidden cursor-pointer select-none items-center gap-1 text-[11px] text-[var(--muted)] md:flex">
+        <label className="flex cursor-pointer select-none items-center gap-1 text-[11px] text-[var(--muted)]">
           <input
             id="include-offseason-checkbox"
             aria-label="Kèm Off-season"
@@ -207,16 +209,16 @@ export function TopBar() {
         </label>
 
         <Button
-          onClick={() => void simulateWeeks(weeksInput, includeOffseason)}
+          onClick={() => void simulateWeeks(activeWeeks, includeOffseason)}
           disabled={status !== 'ready'}
           loading={simulating}
         >
           {!simulating ? <Play className="h-4 w-4" aria-hidden="true" /> : null}
           {simulating
             ? (simulationProgress?.label ?? 'Simulating…')
-            : weeksInput === 1
+            : activeWeeks === 1
               ? 'Simulate week'
-              : `Simulate ${weeksInput} weeks`}
+              : `Simulate ${activeWeeks} weeks`}
         </Button>
       </div>
     );
@@ -225,7 +227,7 @@ export function TopBar() {
   return (
     <header
       aria-label="Career status"
-      className="z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8"
+      className="relative z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8"
     >
       <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)_auto] lg:items-center lg:gap-6">
         <div aria-live="polite" className="col-start-1 row-start-1 min-w-0">
@@ -277,6 +279,7 @@ export function TopBar() {
                 exitToCareerHub();
                 navigate('/welcome');
               }}
+              disabled={simulating}
               title={currentWorldName ? `Thế giới: ${currentWorldName} (Bấm để đổi)` : 'Đổi World'}
               className="inline-flex items-center gap-1.5 text-xs"
             >

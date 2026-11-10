@@ -26,6 +26,7 @@ export interface SimulationClient {
 }
 
 interface PendingRequest {
+  id: number;
   resolve: (response: SimulationResponse) => void;
   reject: (error: Error) => void;
   timeout: ReturnType<typeof setTimeout>;
@@ -69,6 +70,11 @@ export function createSimulationClient(
     if (!entry) return;
 
     if ('type' in message && message.type === 'progress') {
+      clearTimeout(entry.timeout);
+      entry.timeout = setTimeout(() => {
+        pending.delete(entry.id);
+        entry.reject(new Error(`Simulation request ${entry.id} timed out after 60 seconds of inactivity`));
+      }, REQUEST_TIMEOUT_MS);
       entry.onProgress?.(message);
       return;
     }
@@ -102,13 +108,18 @@ export function createSimulationClient(
       const id = nextId;
       nextId += 1;
 
+      const initialTimeoutMs = Math.max(
+        REQUEST_TIMEOUT_MS,
+        (command.type === 'simulate-weeks' ? command.weeks : 1) * 15_000,
+      );
+
       return new Promise<SimulationResponse>((resolve, reject) => {
         const timeout = setTimeout(() => {
           pending.delete(id);
           reject(new Error(`Simulation request ${id} timed out after 60 seconds`));
-        }, REQUEST_TIMEOUT_MS);
+        }, initialTimeoutMs);
 
-        pending.set(id, { resolve, reject, timeout, onProgress });
+        pending.set(id, { id, resolve, reject, timeout, onProgress });
         worker.postMessage({ ...commandPayload(command), id });
       });
     },

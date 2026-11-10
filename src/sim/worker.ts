@@ -42,8 +42,18 @@ export function createSimulationHandler(
           const state = request.state ?? heldState;
           if (!state) return { id: request.id, ok: false, error: 'No simulation state loaded' };
           heldState = state;
-          const targetWeeks = Math.max(1, Math.floor(request.weeks));
+          const requestedWeeks = Math.max(1, Math.floor(request.weeks));
           const includeOffseason = Boolean(request.includeOffseason);
+          const initialSeason = currentSeason(state);
+
+          let maxSteps = requestedWeeks;
+          if (initialSeason.phase === 'regular') {
+            const remRegular = Math.max(1, 34 - initialSeason.currentWeek + 1);
+            maxSteps = includeOffseason ? remRegular + 8 : remRegular;
+          } else if (initialSeason.phase === 'offseason') {
+            maxSteps = Math.max(1, 8 - initialSeason.offseasonWeek);
+          }
+          const targetWeeks = Math.min(requestedWeeks, maxSteps);
           let step = 0;
 
           while (step < targetWeeks) {

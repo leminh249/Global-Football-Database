@@ -110,4 +110,35 @@ describe('simulation client', () => {
     await expect(promise).resolves.toEqual({ id: 1, ok: true, state: { seed: 'done' } });
     client.dispose();
   });
+
+  it('refreshes timeout timer on progress events so long simulations do not time out prematurely', async () => {
+    vi.useFakeTimers();
+    try {
+      const worker = fakeWorker();
+      const client = createSimulationClient(() => worker);
+
+      const promise = client.request({ type: 'simulate-weeks', weeks: 10 });
+
+      // Advance 45 seconds (within 60s)
+      vi.advanceTimersByTime(45_000);
+
+      // Emit heartbeat progress
+      worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 10, currentWeek: 1, phase: 'regular', label: 'Vòng 2/34' });
+
+      // Advance another 45 seconds (total elapsed = 90s, but only 45s since last progress)
+      vi.advanceTimersByTime(45_000);
+
+      // Request should still be pending (not rejected by 60s initial timeout)
+      let isPending = true;
+      promise.catch(() => { isPending = false; });
+      expect(isPending).toBe(true);
+
+      // Emit completion
+      worker.emit({ id: 1, ok: true, state: { seed: 'long-done' } });
+      await expect(promise).resolves.toEqual({ id: 1, ok: true, state: { seed: 'long-done' } });
+      client.dispose();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
