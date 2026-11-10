@@ -6,9 +6,9 @@ describe('simulation worker protocol', () => {
     const response = handleSimulationRequest({ id: 1, type: 'new-game', seed: 'worker-world' });
     expect(response.ok).toBe(true);
     if (!response.ok) throw new Error(response.error);
-    expect(Object.keys(response.state.players)).toHaveLength(27244);
-    expect(Object.keys(response.state.staff)).toHaveLength(1112);
-    expect(response.state.seasons[0].fixtures).toHaveLength(11147);
+    expect(Object.keys(response.state.players)).toHaveLength(45178);
+    expect(Object.keys(response.state.staff)).toHaveLength(1844);
+    expect(response.state.seasons[0].fixtures).toHaveLength(14917);
   }, 60_000);
 
   it('advances one week and returns the updated career snapshot', () => {

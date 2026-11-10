@@ -21,16 +21,24 @@ export const UEFA_SLOTS_LEGACY: Record<CompetitionId, { ucl: number; uel: number
 };
 
 export const UEFA_SLOTS_EXPANDED: Record<CompetitionId, { ucl: number; uel: number }> = {
-  'competition:eng-premier-league': { ucl: 5, uel: 5 },
-  'competition:esp-la-liga': { ucl: 5, uel: 5 },
-  'competition:ita-serie-a': { ucl: 5, uel: 5 },
-  'competition:ger-bundesliga': { ucl: 4, uel: 4 },
-  'competition:fra-ligue-1': { ucl: 4, uel: 4 },
-  'competition:por-primeira-liga': { ucl: 3, uel: 3 },
-  'competition:ned-eredivisie': { ucl: 3, uel: 3 },
-  'competition:bel-pro-league': { ucl: 3, uel: 3 },
-  'competition:tur-super-lig': { ucl: 3, uel: 3 },
+  'competition:eng-premier-league': { ucl: 4, uel: 4 },
+  'competition:esp-la-liga': { ucl: 4, uel: 4 },
+  'competition:ita-serie-a': { ucl: 4, uel: 4 },
+  'competition:ger-bundesliga': { ucl: 3, uel: 3 },
+  'competition:fra-ligue-1': { ucl: 3, uel: 3 },
+  'competition:por-primeira-liga': { ucl: 2, uel: 2 },
+  'competition:ned-eredivisie': { ucl: 2, uel: 2 },
+  'competition:bel-pro-league': { ucl: 2, uel: 2 },
+  'competition:tur-super-lig': { ucl: 2, uel: 2 },
   'competition:sco-premiership': { ucl: 1, uel: 1 },
+  'competition:sui-super-league': { ucl: 2, uel: 2 },
+  'competition:cro-hnl': { ucl: 1, uel: 1 },
+  'competition:den-superliga': { ucl: 1, uel: 1 },
+  'competition:aut-bundesliga': { ucl: 1, uel: 1 },
+  'competition:nor-eliteserien': { ucl: 1, uel: 1 },
+  'competition:swe-allsvenskan': { ucl: 1, uel: 1 },
+  'competition:pol-ekstraklasa': { ucl: 1, uel: 1 },
+  'competition:ukr-premier-league': { ucl: 1, uel: 1 },
 };
 
 export const UEFA_SLOTS = UEFA_SLOTS_EXPANDED;

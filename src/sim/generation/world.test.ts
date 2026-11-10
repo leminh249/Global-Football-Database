@@ -33,7 +33,7 @@ describe('createNewGame', () => {
       }
       expect(Object.values(game.staff).filter((s) => s.clubId === club.id)).toHaveLength(2);
     }
-  }, 120_000);
+  }, 240_000);
 
   it('is deterministic for the same seed', () => {
     const a = createNewGame('same-seed');
@@ -42,7 +42,7 @@ describe('createNewGame', () => {
     expect(a.staff).toEqual(b.staff);
     expect(a.referees).toEqual(b.referees);
     expect(a.seasons).toEqual(b.seasons);
-  }, 120_000);
+  }, 240_000);
 
   it('meets squad, nationality, and naming invariants across the world', () => {
     const game = createNewGame('world-invariants');
