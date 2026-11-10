@@ -9,7 +9,7 @@ import type {
   Season,
   Staff,
 } from '../../domain/types';
-import { calculateValue, generateYouthPlayer } from '../generation/players';
+import { calculateValue, generateYouthPlayer, MIN_VALUE } from '../generation/players';
 import { generateClubStaff } from '../generation/staff';
 import type { Rng } from '../rng';
 
@@ -22,10 +22,9 @@ const DECLINING_KEYS: readonly AttributeKey[] = ['pace', 'physical'];
 const TECHNICAL_KEYS: readonly AttributeKey[] = [
   'shooting', 'passing', 'dribbling', 'defending', 'goalkeeping',
 ];
-const MIN_ATTRIBUTE = 30;
+const MIN_ATTRIBUTE = 25;
 const MAX_ATTRIBUTE = 95;
 const MAX_POTENTIAL = 99;
-const MIN_VALUE = 25_000;
 const MAX_SQUAD = 26;
 const MIN_SQUAD = 22;
 const RETIREMENT_ALWAYS_AGE = 38;

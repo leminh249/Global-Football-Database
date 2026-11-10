@@ -144,4 +144,10 @@ describe('generateSquad', () => {
     expect(squadRewa.every((p) => p.value < 600_000)).toBe(true);
     expect(squadRewa.some((p) => p.value <= 100_000)).toBe(true);
   });
+
+  it('scales youth squad player salaries with club wage budget', () => {
+    const rakiraki = clubs.find((c) => c.id === 'club:fij-rakiraki')!;
+    const youthSquad = generateYouthSquad({ club: rakiraki, countries: countryMap, namePools, rng: createRng('youth-rakiraki'), seasonYear: 2025 });
+    expect(youthSquad.every((p) => p.salary <= 2_000)).toBe(true);
+  });
 });

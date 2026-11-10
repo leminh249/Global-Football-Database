@@ -179,15 +179,13 @@ export function rebuildClubBudgets(state: GameState): void {
   }
   for (const club of Object.values(state.clubs)) {
     const payroll = payrollByClub.get(club.id) ?? 0;
-    const tierFloor = club.tier === 1 ? 2_000_000 : 500_000;
-    const tierBase = club.tier === 1 ? 18_000_000 : 4_000_000;
-    club.transferBudget = Math.max(
-      tierFloor,
-      Math.round(club.reputation ** 2 * 2_500 + tierBase),
-    );
     club.wageBudget = Math.max(
-      Math.round(payroll * 1.3),
-      club.reputation * 80_000,
+      Math.round(payroll * 1.25),
+      Math.round(club.wageBudget),
+    );
+    club.transferBudget = Math.max(
+      10_000,
+      Math.round(club.transferBudget),
     );
   }
 }
