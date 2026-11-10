@@ -114,4 +114,77 @@ describe('TransferPersonModal', () => {
     expect(screen.getByText(/transfer window is currently closed/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Complete Transfer/i })).toBeDisabled();
   });
+
+  it('rejects transfer when target club senior squad is at maximum 28 players', async () => {
+    const seniorPlayers: Record<string, ReturnType<typeof makePlayer>> = {};
+    for (let i = 0; i < 28; i += 1) {
+      seniorPlayers[`player:b:${i}`] = makePlayer({
+        id: `player:b:${i}`,
+        clubId: clubB.id,
+        squad: 'senior',
+      });
+    }
+    // And 5 youth players who should NOT affect the senior squad limit
+    for (let i = 0; i < 5; i += 1) {
+      seniorPlayers[`player:b:u19:${i}`] = makePlayer({
+        id: `player:b:u19:${i}`,
+        clubId: clubB.id,
+        squad: 'u19',
+      });
+    }
+
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [clubA.id]: clubA, [clubB.id]: clubB },
+        players: { [player.id]: player, ...seniorPlayers },
+        seasons: [seasonOpen],
+        currentSeasonId: seasonOpen.id,
+      }),
+    });
+
+    render(
+      <TransferPersonModal
+        open={true}
+        onClose={vi.fn()}
+        person={player}
+        type="player"
+      />,
+    );
+
+    expect(screen.getByText(/reached the maximum squad limit of 28 players/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Complete Transfer/i })).toBeDisabled();
+  });
+
+  it('rejects transfer when salary exceeds remaining wage room', async () => {
+    // Club B has 2,000,000 wage budget. Fill 1,980,000 with an existing player, leaving 20,000.
+    const expensivePlayer = makePlayer({
+      id: 'player:b:rich',
+      clubId: clubB.id,
+      salary: 1_980_000,
+      squad: 'senior',
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [clubA.id]: clubA, [clubB.id]: clubB },
+        players: { [player.id]: player, [expensivePlayer.id]: expensivePlayer },
+        seasons: [seasonOpen],
+        currentSeasonId: seasonOpen.id,
+      }),
+    });
+
+    render(
+      <TransferPersonModal
+        open={true}
+        onClose={vi.fn()}
+        person={player} // player.salary is 50,000 > 20,000 remaining
+        type="player"
+      />,
+    );
+
+    expect(screen.getByText(/cannot afford weekly wage/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Complete Transfer/i })).toBeDisabled();
+  });
 });

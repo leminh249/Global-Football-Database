@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { Button, Input, Modal, Select } from '../../components/ui';
 import { formatMoney } from '../../domain/format';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getClubPayroll, getClubPlayers } from '../../domain/selectors';
 import type { Player, Staff } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getTransferWindowStatus } from '../queries';
@@ -40,12 +40,27 @@ export function TransferPersonModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (open) {
+      setTargetClubId(clubs[0]?.id ?? '');
+      setFee(type === 'player' ? ((person as Player).value ?? 0) : person.salary);
+      setSalary(Math.max(10_000, person.salary));
+      setContractYears(3);
+      setIsSubmitting(false);
+      setErrorMessage(null);
+    }
+  }, [open, person.id, type]);
+
   if (!open || !game) return null;
 
   const targetClub = game.clubs[targetClubId];
   const targetSquadCount = targetClub
-    ? Object.values(game.players).filter((p) => p.clubId === targetClub.id && !p.retired).length
+    ? getClubPlayers(game.players, targetClub.id).length
     : 0;
+  const targetPayroll = targetClub
+    ? getClubPayroll(game.players, targetClub.id)
+    : 0;
+  const remainingWageRoom = targetClub ? targetClub.wageBudget - targetPayroll : 0;
 
   let validationError: string | null = null;
   if (!windowStatus.open) {
@@ -56,6 +71,8 @@ export function TransferPersonModal({
     validationError = `Target club has reached the maximum squad limit of 28 players (${targetSquadCount}/28).`;
   } else if (targetClub && fee > targetClub.transferBudget) {
     validationError = `Target club only has ${formatMoney(targetClub.transferBudget)} transfer budget (insufficient for ${formatMoney(fee)} fee).`;
+  } else if (targetClub && salary > remainingWageRoom) {
+    validationError = `Target club cannot afford weekly wage (${formatMoney(salary)} exceeds remaining wage room of ${formatMoney(remainingWageRoom)}).`;
   }
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -127,8 +144,8 @@ export function TransferPersonModal({
               <span className="font-medium text-[var(--text)]">{formatMoney(targetClub.transferBudget)}</span>
             </div>
             <div className="flex justify-between">
-              <span>Weekly wage budget:</span>
-              <span className="font-medium text-[var(--text)]">{formatMoney(targetClub.wageBudget)}</span>
+              <span>Remaining wage room:</span>
+              <span className="font-medium text-[var(--text)]">{formatMoney(remainingWageRoom)}</span>
             </div>
             {type === 'player' ? (
               <div className="flex justify-between">

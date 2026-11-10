@@ -20,6 +20,7 @@ import type {
   TransferWindow,
 } from '../../domain/types';
 import type { Rng } from '../rng';
+import { ensureClubStaff } from '../season/lifecycle';
 import { sortStandings } from '../season/standings';
 
 type PositionGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
@@ -344,6 +345,36 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       club.transferBudget = Math.max(0, club.transferBudget - fee);
       if (seller) seller.transferBudget = Math.max(0, seller.transferBudget + fee);
 
+      if (fromClubId !== null) {
+        if (player.seasonStats.appearances > 0) {
+          const existingIndex = player.clubHistory.findIndex(
+            (h) => h.seasonId === season.id && h.clubId === fromClubId,
+          );
+          const entry = {
+            seasonId: season.id,
+            clubId: fromClubId,
+            appearances: player.seasonStats.appearances,
+            goals: player.seasonStats.goals,
+            assists: player.seasonStats.assists,
+            ratingSum: Math.round(player.seasonStats.ratingSum * 10) / 10,
+          };
+          if (existingIndex >= 0) {
+            player.clubHistory[existingIndex] = entry;
+          } else {
+            player.clubHistory.push(entry);
+          }
+        }
+        player.seasonStats = {
+          appearances: 0,
+          goals: 0,
+          assists: 0,
+          yellowCards: 0,
+          redCards: 0,
+          minutes: 0,
+          ratingSum: 0,
+        };
+      }
+
       player.clubId = clubId;
       player.salary = newSalary;
       player.contractUntilSeason = season.year + 2 + rng.int(0, 2);
@@ -477,7 +508,14 @@ function refillVacatedHeadCoach(
     sellerStaff.push(freeCoach);
     staffByClub.set(vacatedClubId, sellerStaff);
     transfers.push(recordStaffTransfer(season, freeCoach, null, vacatedClubId, window, week, rng));
+    return;
   }
+  // Ensure the club is never left without a head coach
+  ensureClubStaff(state, rng);
+  const updatedStaff = Object.values(state.staff).filter(
+    (s) => s.clubId === vacatedClubId && !s.retired,
+  );
+  staffByClub.set(vacatedClubId, updatedStaff);
 }
 
 function isBottomThree(state: GameState, season: Season, clubId: ClubId): boolean {
@@ -592,9 +630,6 @@ export function runStaffMarket(
       season.freeAgentStaffIds.push(headCoach.id);
     }
     transfers.push(recordStaffTransfer(season, headCoach, clubId, null, window, week, rng));
-    const currentList = staffByClub.get(clubId) ?? [];
-    staffByClub.set(clubId, currentList.filter((s) => s.id !== headCoach.id));
-
     if (replacementFromClubId) {
       const buyer = state.clubs[clubId];
       const seller = state.clubs[replacementFromClubId];
@@ -617,6 +652,12 @@ export function runStaffMarket(
       staff.push(replacement);
       transfers.push(recordStaffTransfer(season, replacement, null, clubId, window, week, rng));
     }
+
+    const updatedClubStaff = (staffByClub.get(clubId) ?? []).filter((s) => s.id !== headCoach.id);
+    if (!updatedClubStaff.some((s) => s.id === replacement!.id)) {
+      updatedClubStaff.push(replacement);
+    }
+    staffByClub.set(clubId, updatedClubStaff);
   }
 
   return transfers;

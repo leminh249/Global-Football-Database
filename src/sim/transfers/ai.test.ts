@@ -196,6 +196,46 @@ describe('runStaffMarket', () => {
     expect(game.players[clubToClub!.playerId!].clubId).toBe(clubA.id);
   });
 
+  it('snapshots player stats into clubHistory and resets seasonStats when transferred midseason', () => {
+    const game = gameWith(21, 23, 0);
+    // Give all players at club B some stats
+    for (const player of Object.values(game.players)) {
+      if (player.clubId === clubB.id) {
+        player.seasonStats = {
+          appearances: 14,
+          goals: 9,
+          assists: 5,
+          yellowCards: 1,
+          redCards: 0,
+          minutes: 1100,
+          ratingSum: 102.5,
+        };
+      }
+    }
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 19,
+      rng: deterministicRng(),
+    });
+
+    const clubToClub = transfers.find((t) => t.fromClubId === clubB.id && t.toClubId === clubA.id);
+    expect(clubToClub).toBeDefined();
+
+    const transferredPlayer = game.players[clubToClub!.playerId!];
+    expect(transferredPlayer.clubId).toBe(clubA.id);
+    expect(transferredPlayer.seasonStats.appearances).toBe(0);
+    expect(transferredPlayer.seasonStats.goals).toBe(0);
+
+    const historyEntry = transferredPlayer.clubHistory.find(
+      (h) => h.clubId === clubB.id && h.seasonId === game.seasons[0].id,
+    );
+    expect(historyEntry).toBeDefined();
+    expect(historyEntry?.appearances).toBe(14);
+    expect(historyEntry?.goals).toBe(9);
+  });
+
   it('allows a high-reputation club to poach an employed head coach and leaves no club coachless', () => {
     const game = gameWith(22, 22, 0);
     game.clubs[clubA.id].reputation = 85;

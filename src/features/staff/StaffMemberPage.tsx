@@ -33,9 +33,16 @@ function roleLabel(role: 'head_coach' | 'assistant'): string {
   return role === 'head_coach' ? 'Head coach' : 'Assistant';
 }
 
-function seasonLabel(game: GameState, seasonId: string): string {
+function seasonYear(game: GameState, seasonId: string): number | null {
   const season = game.seasons.find((candidate) => candidate.id === seasonId);
-  return season ? formatSeasonLabel(season.year) : seasonId;
+  if (season) return season.year;
+  const match = /^season:(\d{4})-\d{2,4}$/.exec(seasonId);
+  return match ? Number(match[1]) : null;
+}
+
+function seasonLabel(game: GameState, seasonId: string): string {
+  const year = seasonYear(game, seasonId);
+  return year ? formatSeasonLabel(year) : seasonId;
 }
 
 export function StaffMemberPage() {
@@ -61,9 +68,9 @@ export function StaffMemberPage() {
   const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
   const history: Array<StaffClubHistory & { isCurrent?: boolean }> = [...member.clubHistory]
     .sort((a, b) => {
-      const aYear = game.seasons.find((candidate) => candidate.id === a.seasonId)?.year ?? 0;
-      const bYear = game.seasons.find((candidate) => candidate.id === b.seasonId)?.year ?? 0;
-      return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+      const aYear = seasonYear(game, a.seasonId) ?? 0;
+      const bYear = seasonYear(game, b.seasonId) ?? 0;
+      return bYear - aYear || b.seasonId.localeCompare(a.seasonId);
     })
     .map((row) => ({
       ...row,

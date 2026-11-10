@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ClubId, GameState, PlayerId, StaffId } from '../domain/types';
+import type { GameState } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';

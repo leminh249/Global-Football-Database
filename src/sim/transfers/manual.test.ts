@@ -125,6 +125,19 @@ describe('manual transfers', () => {
         fee: 8_000_000,
       }));
     });
+
+    it('throws error when fee exceeds buyer transfer budget', () => {
+      const game = createTestGame();
+      expect(() => {
+        executePlayerTransfer(game, {
+          playerId: 'player:star',
+          toClubId: clubB.id,
+          fee: 25_000_000, // Club B only has 10_000_000
+          salary: 100_000,
+          contractYears: 3,
+        });
+      }).toThrow(/cannot afford transfer fee/i);
+    });
   });
 
   describe('executeStaffTransfer', () => {
@@ -154,6 +167,27 @@ describe('manual transfers', () => {
       const clubACoaches = Object.values(game.staff).filter((s) => s.clubId === clubA.id && s.role === 'head_coach');
       expect(clubACoaches).toHaveLength(1);
       expect(clubACoaches[0].id).toBe('staff:asst-a');
+    });
+
+    it('generates an emergency coach when former club has neither assistant nor free coach', () => {
+      const game = createTestGame();
+      // Remove assistant coach from Club A
+      delete game.staff['staff:asst-a'];
+      game.seasons[0].freeAgentStaffIds = [];
+
+      executeStaffTransfer(game, {
+        staffId: 'staff:coach-a',
+        toClubId: clubB.id,
+        fee: 500_000,
+        salary: 250_000,
+        contractYears: 2,
+      });
+
+      // Club A must still have a head coach
+      const clubACoaches = Object.values(game.staff).filter(
+        (s) => s.clubId === clubA.id && s.role === 'head_coach' && !s.retired,
+      );
+      expect(clubACoaches.length).toBeGreaterThanOrEqual(1);
     });
   });
 });

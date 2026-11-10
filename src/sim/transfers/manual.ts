@@ -1,5 +1,7 @@
 import { currentSeason } from '../../domain/selectors';
 import type { ClubId, GameState, PlayerId, StaffId, Transfer, TransferWindow } from '../../domain/types';
+import { createRng } from '../rng';
+import { ensureClubStaff } from '../season/lifecycle';
 
 export interface ExecutePlayerTransferInput {
   playerId: PlayerId;
@@ -47,6 +49,12 @@ export function executePlayerTransfer(
   if (!player) throw new Error(`Player ${playerId} not found`);
   const buyer = state.clubs[toClubId];
   if (!buyer) throw new Error(`Target club ${toClubId} not found`);
+
+  if (fee > buyer.transferBudget) {
+    throw new Error(
+      `Target club ${buyer.name} cannot afford transfer fee of ${fee} (budget: ${buyer.transferBudget})`,
+    );
+  }
 
   const season = currentSeason(state);
   const window: TransferWindow = season.phase === 'offseason' ? 'offseason' : 'midseason';
@@ -132,6 +140,12 @@ export function executeStaffTransfer(
   const buyer = state.clubs[toClubId];
   if (!buyer) throw new Error(`Target club ${toClubId} not found`);
 
+  if (fee > buyer.transferBudget) {
+    throw new Error(
+      `Target club ${buyer.name} cannot afford transfer fee of ${fee} (budget: ${buyer.transferBudget})`,
+    );
+  }
+
   const season = currentSeason(state);
   const window: TransferWindow = season.phase === 'offseason' ? 'offseason' : 'midseason';
   const week = Math.max(1, season.phase === 'offseason' ? season.offseasonWeek : season.currentWeek);
@@ -181,6 +195,8 @@ export function executeStaffTransfer(
           freeCoach.clubId = fromClubId;
           freeCoach.clubHistory.push({ seasonId: season.id, clubId: fromClubId, role: 'head_coach' });
           removeId(season.freeAgentStaffIds, freeCoach.id);
+        } else {
+          ensureClubStaff(state, createRng(`staff-refill:${season.id}:${week}:${fromClubId}`));
         }
       }
     }
