@@ -26,13 +26,6 @@ export function fifaRankWeight(rank: number | null | undefined): number {
   return 1.0;
 }
 
-/**
- * Retained for backwards compatibility with world test assertions until Task 8.
- */
-export function minimumForeignOriginStrength(_club: Club): number {
-  return 1;
-}
-
 export function foreignOriginChoices(
   input: ForeignOriginInput,
 ): Array<{ value: CountryId; weight: number }> {

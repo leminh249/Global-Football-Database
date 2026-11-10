@@ -166,7 +166,7 @@ export function CompetitionsPage() {
 
       <CompetitionGroup
         title="Domestic cups"
-        description="Single-elimination national cups across all 29 active football nations."
+        description="Single-elimination national cups across all 63 active football nations."
         competitions={domesticCups}
         game={game}
         season={season}

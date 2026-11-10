@@ -96,6 +96,9 @@ describe('CompetitionsPage', () => {
     expect(screen.getByText('Championship')).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: 'Domestic cups' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Single-elimination national cups across all 63 active football nations.'),
+    ).toBeInTheDocument();
     expect(screen.getByText('FA Cup')).toBeInTheDocument();
 
     expect(screen.getByRole('heading', { name: 'Super cups' })).toBeInTheDocument();
