@@ -125,7 +125,7 @@ describe('createNewGame', () => {
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
-    expect(season.fixtures).toHaveLength(10671);
+    expect(season.fixtures).toHaveLength(11147);
     expect(season.matches).toEqual({});
     expect(season.transfers).toEqual([]);
     expect(season.freeAgentPlayerIds).toEqual([]);
@@ -156,9 +156,9 @@ describe('createNewGame', () => {
     expect(season.continentalStages['competition:ofc-champions-league']).toBe('league_phase');
     expect(season.continentalStages['competition:bel-croky-cup']).toBe('round_of_16');
     expect(season.continentalStages['competition:eng-fa-cup']).toBe('preliminary');
-    expect(season.continentalStages['competition:uefa-youth-league']).toBe('round_of_32');
-    expect(season.continentalStages['competition:conmebol-youth-league']).toBe('round_of_16');
-    expect(season.continentalStages['competition:ofc-youth-league']).toBe('quarter_final');
+    expect(season.continentalStages['competition:uefa-youth-league']).toBe('group_stage');
+    expect(season.continentalStages['competition:conmebol-youth-league']).toBe('group_stage');
+    expect(season.continentalStages['competition:ofc-youth-league']).toBe('group_stage');
 
     for (const competition of Object.values(game.competitions).filter((entry) => entry.type === 'continental')) {
       expect(season.competitionClubs[competition.id]).toHaveLength(competition.teamCount);
@@ -194,7 +194,7 @@ describe('createNewGame', () => {
       ...season.competitionClubs['competition:uefa-europa-league'],
       ...season.competitionClubs['competition:uefa-conference-league'],
     ]).size).toBe(108);
-    expect(season.fixtures).toHaveLength(10671);
+    expect(season.fixtures).toHaveLength(11147);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-champions-league')).toHaveLength(144);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-europa-league')).toHaveLength(144);
     expect(season.fixtures.filter((f) => f.competitionId === 'competition:uefa-conference-league')).toHaveLength(144);

@@ -11,35 +11,37 @@ import {
 import { CONFEDERATION_PYRAMIDS } from './continental';
 
 describe('UEFA Youth League Scheduling and Simulation', () => {
-  it('selects 32 U19 teams from UCL clubs and schedules Round of 32 at Week 4', () => {
+  it('selects 32 U19 teams from UCL/domestic clubs and schedules 8 groups across weeks 3, 5, 7, 9, 11, 13', () => {
     const game = createNewGame('youth-test-seed');
     const season = currentSeason(game);
 
     expect(season.competitionClubs[YOUTH_LEAGUE_ID]).toHaveLength(32);
-    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('round_of_32');
+    expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('group_stage');
 
-    const uclClubs = new Set(season.competitionClubs['competition:uefa-champions-league']);
-    for (const clubId of season.competitionClubs[YOUTH_LEAGUE_ID]) {
-      expect(uclClubs.has(clubId)).toBe(true);
-    }
-
-    const r32Fixtures = season.fixtures.filter(
-      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'round_of_32',
+    const groupFixtures = season.fixtures.filter(
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'group_stage',
     );
-    expect(r32Fixtures).toHaveLength(16);
-    for (const fixture of r32Fixtures) {
-      expect(fixture.week).toBe(YOUTH_STAGE_WEEKS.round_of_32);
-      expect(fixture.leg).toBeNull();
-      expect(fixture.status).toBe('scheduled');
+    // 8 groups * 12 fixtures per group = 96 fixtures
+    expect(groupFixtures).toHaveLength(96);
+
+    const standings = season.standings[YOUTH_LEAGUE_ID];
+    expect(standings).toHaveLength(32);
+    const groups = new Set(standings.map((s) => s.group));
+    expect([...groups].sort()).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
+
+    // Check each group has 4 clubs
+    for (const group of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']) {
+      const inGroup = standings.filter((s) => s.group === group);
+      expect(inGroup).toHaveLength(4);
     }
   });
 
-  it('exclusively fields U19 players when simulating a Youth League match', () => {
+  it('exclusively fields U19 players and updates standings when simulating a Youth League group match', () => {
     const game = createNewGame('youth-lineup-seed');
     const season = currentSeason(game);
 
     const youthFixture = season.fixtures.find(
-      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'round_of_32',
+      (f) => f.competitionId === YOUTH_LEAGUE_ID && f.stage === 'group_stage',
     )!;
 
     const result = simulateFixture(game, youthFixture, createRng('test-rng'));

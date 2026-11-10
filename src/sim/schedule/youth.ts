@@ -24,6 +24,105 @@ export const YOUTH_STAGE_WEEKS = {
   final: 26,
 } as const;
 
+export const YOUTH_GROUP_WEEKS = [3, 5, 7, 9, 11, 13] as const;
+export const GROUP_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
+
+export function drawYouthGroups(
+  clubIds: ClubId[],
+  groupCount: 8 | 4,
+  state: GameState,
+  rng: Rng,
+): Record<string, ClubId[]> {
+  const sorted = [...clubIds].sort(
+    (a, b) => (state.clubs[b]?.reputation ?? 0) - (state.clubs[a]?.reputation ?? 0) || a.localeCompare(b),
+  );
+
+  const potSize = groupCount;
+  const pots: ClubId[][] = [];
+  for (let i = 0; i < 4; i++) {
+    pots.push(rng.shuffle(sorted.slice(i * potSize, (i + 1) * potSize)));
+  }
+
+  const groups: Record<string, ClubId[]> = {};
+  for (let g = 0; g < groupCount; g++) {
+    const letter = GROUP_LETTERS[g];
+    groups[letter] = [pots[0][g], pots[1][g], pots[2][g], pots[3][g]];
+  }
+
+  return groups;
+}
+
+export function generateYouthGroupFixtures(
+  season: Season,
+  competitionId: CompetitionId,
+  groups: Record<string, ClubId[]>,
+): Fixture[] {
+  const fixtures: Fixture[] = [];
+
+  for (const [group, clubs] of Object.entries(groups)) {
+    const [c1, c2, c3, c4] = clubs;
+    const matchdays: Array<[ClubId, ClubId][]> = [
+      [[c1, c2], [c3, c4]],
+      [[c2, c3], [c4, c1]],
+      [[c1, c3], [c4, c2]],
+      [[c2, c1], [c4, c3]],
+      [[c3, c2], [c1, c4]],
+      [[c3, c1], [c2, c4]],
+    ];
+
+    matchdays.forEach((pairs, mdIndex) => {
+      const week = YOUTH_GROUP_WEEKS[mdIndex];
+      const round = mdIndex + 1;
+      for (const [home, away] of pairs) {
+        fixtures.push({
+          id: `fixture:${season.id}:${competitionId}:group_stage:${group}:${round}:${home}:${away}`,
+          seasonId: season.id,
+          competitionId,
+          week,
+          round,
+          date: getWeekDate(season.year, week, 'midweek'),
+          homeClubId: home,
+          awayClubId: away,
+          status: 'scheduled',
+          homeScore: null,
+          awayScore: null,
+          matchId: null,
+          stage: 'group_stage',
+          leg: null,
+          group,
+        });
+      }
+    });
+  }
+
+  return fixtures;
+}
+
+export function createYouthGroupStandings(
+  competitionId: CompetitionId,
+  groups: Record<string, ClubId[]>,
+): Standing[] {
+  const standings: Standing[] = [];
+  for (const [group, clubs] of Object.entries(groups)) {
+    for (const clubId of clubs) {
+      standings.push({
+        competitionId,
+        clubId,
+        group,
+        played: 0,
+        won: 0,
+        drawn: 0,
+        lost: 0,
+        goalsFor: 0,
+        goalsAgainst: 0,
+        points: 0,
+        form: [],
+      });
+    }
+  }
+  return standings;
+}
+
 export const CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
   // UEFA (32 slots)
   'competition:eng-premier-league': 4,
@@ -254,21 +353,14 @@ export function initializeYouthLeague(state: GameState, rng: Rng, previousSeason
     if (youthClubs.length < config.youthClubCount) continue;
 
     season.competitionClubs[competitionId] = youthClubs;
-    const initialStage: 'round_of_32' | 'round_of_16' | 'quarter_final' =
-      config.youthClubCount === 32
-        ? 'round_of_32'
-        : config.youthClubCount === 16
-          ? 'round_of_16'
-          : 'quarter_final';
 
-    addYouthSingleLegRound(
-      season,
-      competitionId,
-      initialStage,
-      YOUTH_STAGE_WEEKS[initialStage],
-      youthClubs,
-      rng,
-    );
+    const groupCount = config.youthClubCount === 32 ? 8 : 4;
+    const groups = drawYouthGroups(youthClubs, groupCount, state, rng);
+
+    season.standings[competitionId] = createYouthGroupStandings(competitionId, groups);
+    const groupFixtures = generateYouthGroupFixtures(season, competitionId, groups);
+    season.fixtures.push(...groupFixtures);
+    season.continentalStages[competitionId] = 'group_stage';
   }
 
   return state;

@@ -12,7 +12,7 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
   fixture.awayScore = result.match.awayScore;
   fixture.matchId = result.match.id;
 
-  if (fixture.stage === null || fixture.stage === 'league_phase') {
+  if (fixture.stage === null || fixture.stage === 'league_phase' || fixture.stage === 'group_stage') {
     const current = season.standings[fixture.competitionId];
     if (current) {
       season.standings[fixture.competitionId] = applyResultToStandings(current, fixture, result.match);
