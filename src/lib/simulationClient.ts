@@ -1,5 +1,5 @@
 import type { GameState } from '../domain/types';
-import type { SimulationCommand, SimulationResponse } from '../sim/workerProtocol';
+import type { SimulationCommand, SimulationProgressMessage, SimulationResponse } from '../sim/workerProtocol';
 
 export interface WorkerLike {
   postMessage(message: unknown): void;
@@ -15,7 +15,10 @@ export interface WorkerLike {
 }
 
 export interface SimulationClient {
-  request(command: SimulationCommand): Promise<SimulationResponse>;
+  request(
+    command: SimulationCommand,
+    onProgress?: (progress: SimulationProgressMessage) => void,
+  ): Promise<SimulationResponse>;
   // The worker keeps the authoritative simulation state. Syncing is only
   // needed after loading/importing a career or after a failed command.
   syncState(state: GameState): void;
@@ -26,6 +29,7 @@ interface PendingRequest {
   resolve: (response: SimulationResponse) => void;
   reject: (error: Error) => void;
   timeout: ReturnType<typeof setTimeout>;
+  onProgress?: (progress: SimulationProgressMessage) => void;
 }
 
 const REQUEST_TIMEOUT_MS = 60_000;
@@ -58,12 +62,18 @@ export function createSimulationClient(
   };
 
   const onMessage = (event: MessageEvent | ErrorEvent): void => {
-    const response = (event as MessageEvent).data as SimulationResponse | undefined;
-    if (!response || typeof response.id !== 'number') return;
+    const message = (event as MessageEvent).data as (SimulationResponse | SimulationProgressMessage) | undefined;
+    if (!message || typeof message.id !== 'number') return;
 
-    const entry = pending.get(response.id);
+    const entry = pending.get(message.id);
     if (!entry) return;
 
+    if ('type' in message && message.type === 'progress') {
+      entry.onProgress?.(message);
+      return;
+    }
+
+    const response = message as SimulationResponse;
     clearTimeout(entry.timeout);
     pending.delete(response.id);
     if (response.ok) {
@@ -86,7 +96,7 @@ export function createSimulationClient(
   worker.addEventListener('error', onError);
 
   return {
-    request(command) {
+    request(command, onProgress) {
       if (disposed) return Promise.reject(new Error('Simulation client disposed'));
 
       const id = nextId;
@@ -98,7 +108,7 @@ export function createSimulationClient(
           reject(new Error(`Simulation request ${id} timed out after 60 seconds`));
         }, REQUEST_TIMEOUT_MS);
 
-        pending.set(id, { resolve, reject, timeout });
+        pending.set(id, { resolve, reject, timeout, onProgress });
         worker.postMessage({ ...commandPayload(command), id });
       });
     },

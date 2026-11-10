@@ -80,4 +80,34 @@ describe('simulation client', () => {
     worker.emit({ id: 1, ok: false, error: 'boom' });
     await expect(promise).resolves.toMatchObject({ ok: false, error: 'boom' });
   });
+
+  it('streams progress messages through onProgress callback without resolving early', async () => {
+    const worker = fakeWorker();
+    const client = createSimulationClient(() => worker);
+    const progressList: unknown[] = [];
+
+    const promise = client.request(
+      { type: 'simulate-weeks', weeks: 2 },
+      (progress) => progressList.push(progress),
+    );
+
+    worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 2, currentWeek: 1, phase: 'regular', label: 'Vòng 2/34' });
+    worker.emit({ id: 1, type: 'progress', currentStep: 2, totalSteps: 2, currentWeek: 2, phase: 'regular', label: 'Vòng 3/34' });
+
+    expect(progressList).toHaveLength(2);
+    expect(progressList[0]).toEqual({
+      id: 1,
+      type: 'progress',
+      currentStep: 1,
+      totalSteps: 2,
+      currentWeek: 1,
+      phase: 'regular',
+      label: 'Vòng 2/34',
+    });
+
+    // Request should still be pending until final response
+    worker.emit({ id: 1, ok: true, state: { seed: 'done' } });
+    await expect(promise).resolves.toEqual({ id: 1, ok: true, state: { seed: 'done' } });
+    client.dispose();
+  });
 });
