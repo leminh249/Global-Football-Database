@@ -41,7 +41,7 @@ type AttributeKey = keyof AttributeValues;
 const MAX_DISPLAY_NAME_LENGTH = 20;
 const NAME_ATTEMPTS = 25;
 const SQUAD_WAGE_SHARE = 0.65;
-const MIN_VALUE = 50_000;
+export const MIN_VALUE = 25_000;
 
 // Fixed 26-slot opening distribution: the group totals are 3/8/8/7.
 const SQUAD_SLOTS: readonly Position[] = [
@@ -535,7 +535,7 @@ export function calculateValue(overall: number, age: number, club: Club): number
   const reputationFactor = (club.reputation / 80) ** 2.2;
   const tierFactor = club.tier === 1 ? 1 : 0.35;
   const raw = ability * ageFactor * reputationFactor * tierFactor;
-  return Math.max(25_000, Math.round(raw / 1000) * 1000);
+  return Math.max(MIN_VALUE, Math.round(raw / 1000) * 1000);
 }
 
 function allocateSalaries(drafts: readonly DraftPlayer[], club: Club): number[] {
