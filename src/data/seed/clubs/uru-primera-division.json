@@ -13,9 +13,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uru-penarol.svg",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 73,
+    "transferBudget": 5000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/uru-nacional-uru.svg",
-    "reputation": 79,
-    "transferBudget": 100386000,
-    "wageBudget": 240926400,
+    "reputation": 73,
+    "transferBudget": 5000000,
+    "wageBudget": 10000000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uru-defensor-sporting.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 3800000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uru-danubio.png",
-    "reputation": 72,
-    "transferBudget": 67584000,
-    "wageBudget": 162201600,
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3200000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/uru-liverpool-uru.svg",
-    "reputation": 73,
-    "transferBudget": 71874000,
-    "wageBudget": 172497600,
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3200000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/uru-boston-river.png",
-    "reputation": 70,
-    "transferBudget": 59400000,
-    "wageBudget": 142560000,
+    "reputation": 61,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uru-wanderers.png",
-    "reputation": 71,
-    "transferBudget": 63426000,
-    "wageBudget": 152222400,
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uru-cerro-largo.png",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 59,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uru-racing-montevideo.png",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 58,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uru-river-plate-uru.svg",
-    "reputation": 69,
-    "transferBudget": 55506000,
-    "wageBudget": 133214400,
+    "reputation": 58,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/uru-progreso.svg",
-    "reputation": 67,
-    "transferBudget": 48114000,
-    "wageBudget": 115473600,
+    "reputation": 56,
+    "transferBudget": 450000,
+    "wageBudget": 1200000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uru-fenix.svg",
-    "reputation": 67,
-    "transferBudget": 48114000,
-    "wageBudget": 115473600,
+    "reputation": 55,
+    "transferBudget": 400000,
+    "wageBudget": 1100000,
     "competitionId": "competition:uru-primera-division",
     "tier": 1,
     "promotionHistory": []
