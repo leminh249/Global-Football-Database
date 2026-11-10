@@ -37,7 +37,7 @@ const competitionFormatSchema = z.enum([
 const seasonPhaseSchema = z.enum(['regular', 'offseason']);
 const fixtureStatusSchema = z.enum(['scheduled', 'completed']);
 const fixtureStageSchema = z.enum([
-  'preliminary', 'round_of_32', 'league_phase', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'final',
+  'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'final',
 ]);
 const continentalStageSchema = z.union([fixtureStageSchema, z.literal('complete')]);
 const transferTypeSchema = z.enum(['player', 'staff']);
@@ -242,6 +242,7 @@ const refereeSchema = z.object({
 const standingSchema = z.object({
   competitionId: idSchema,
   clubId: idSchema,
+  group: z.string().optional(),
   played: countSchema,
   won: countSchema,
   drawn: countSchema,
@@ -267,6 +268,7 @@ const fixtureSchema = z.object({
   matchId: idSchema.nullable(),
   stage: fixtureStageSchema.nullable(),
   leg: z.union([z.literal(1), z.literal(2)]).nullable(),
+  group: z.string().optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
     ctx.addIssue({

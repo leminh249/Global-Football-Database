@@ -7,7 +7,6 @@ import {
   advanceYouthLeague,
   selectConfederationYouthClubs,
   YOUTH_LEAGUE_ID,
-  YOUTH_STAGE_WEEKS,
 } from './youth';
 import { CONFEDERATION_PYRAMIDS } from './continental';
 

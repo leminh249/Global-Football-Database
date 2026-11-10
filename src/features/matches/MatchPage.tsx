@@ -21,6 +21,7 @@ const STAGE_LABELS: Record<FixtureStage, string> = {
   preliminary: 'Preliminary round',
   round_of_32: 'Round of 32',
   league_phase: 'League phase',
+  group_stage: 'Group stage',
   playoff: 'Play-off',
   round_of_16: 'Round of 16',
   quarter_final: 'Quarter-final',

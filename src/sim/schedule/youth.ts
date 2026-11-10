@@ -5,6 +5,7 @@ import type {
   FixtureStage,
   GameState,
   Season,
+  Standing,
 } from '../../domain/types';
 import { getMatchWinner } from '../match/knockout';
 import type { Rng } from '../rng';
@@ -262,33 +263,6 @@ export function selectConfederationYouthClubs(
 
 export function selectYouthLeagueClubs(state: GameState, season: Season, previousSeason?: Season): ClubId[] {
   return selectConfederationYouthClubs(CONFEDERATION_PYRAMIDS[0], state, season, previousSeason);
-}
-
-function makeYouthFixture(
-  season: Season,
-  competitionId: CompetitionId,
-  stage: FixtureStage,
-  round: number,
-  week: number,
-  homeClubId: ClubId,
-  awayClubId: ClubId,
-): Fixture {
-  return {
-    id: `fixture:${season.id}:${competitionId}:${stage}:${round}:${homeClubId}:${awayClubId}`,
-    seasonId: season.id,
-    competitionId,
-    week,
-    round,
-    date: getWeekDate(season.year, week, 'midweek'),
-    homeClubId,
-    awayClubId,
-    status: 'scheduled',
-    homeScore: null,
-    awayScore: null,
-    matchId: null,
-    stage,
-    leg: null,
-  };
 }
 
 export const YOUTH_TWO_LEGGED_WEEKS = {

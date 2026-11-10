@@ -315,6 +315,7 @@ export function startNextSeason(state: GameState): Season {
   initializeYouthLeague(
     state,
     createRng(`${state.seed}:${nextSeasonId}:youth-league`),
+    oldSeason,
   );
   state.updatedAt = new Date().toISOString();
   return nextSeason;

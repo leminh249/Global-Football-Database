@@ -8,7 +8,7 @@ describe('simulation worker protocol', () => {
     if (!response.ok) throw new Error(response.error);
     expect(Object.keys(response.state.players)).toHaveLength(27244);
     expect(Object.keys(response.state.staff)).toHaveLength(1112);
-    expect(response.state.seasons[0].fixtures).toHaveLength(10671);
+    expect(response.state.seasons[0].fixtures).toHaveLength(11147);
   }, 60_000);
 
   it('advances one week and returns the updated career snapshot', () => {
