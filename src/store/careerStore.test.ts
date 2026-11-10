@@ -175,7 +175,7 @@ describe('career store actions', () => {
     });
 
     saveWorld.mockResolvedValue(undefined);
-    request.mockImplementation((command, onProgress) => {
+    request.mockImplementation((_command, onProgress) => {
       onProgress?.({
         id: 1,
         type: 'progress',
