@@ -176,4 +176,65 @@ describe('runStaffMarket', () => {
       && transfer.toClubId === clubA.id
     ))).toBe(true);
   });
+
+  it('allows a club to buy a player directly from another club with surplus at that position', () => {
+    // Club A has 21 players (deficit at ST), Club B has 24 players (several STs)
+    const game = gameWith(21, 24, 0);
+    game.clubs[clubA.id].transferBudget = 20_000_000;
+    game.clubs[clubB.id].transferBudget = 5_000_000;
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    const clubToClub = transfers.find((t) => t.fromClubId === clubB.id && t.toClubId === clubA.id);
+    expect(clubToClub).toBeDefined();
+    expect(clubToClub!.fee).toBeGreaterThan(0);
+    expect(game.players[clubToClub!.playerId!].clubId).toBe(clubA.id);
+  });
+
+  it('allows a high-reputation club to poach an employed head coach and leaves no club coachless', () => {
+    const game = gameWith(22, 22, 0);
+    game.clubs[clubA.id].reputation = 85;
+    game.clubs[clubB.id].reputation = 60;
+
+    const coachB = makeStaff({
+      id: 'staff:coach-b',
+      clubId: clubB.id,
+      role: 'head_coach',
+      salary: 200_000,
+    });
+    const assistantB = makeStaff({
+      id: 'staff:asst-b',
+      clubId: clubB.id,
+      role: 'assistant',
+      salary: 100_000,
+    });
+    const freeCoach = makeStaff({
+      id: 'staff:free-replacement',
+      clubId: null,
+      role: 'head_coach',
+      salary: 150_000,
+    });
+
+    game.staff[coachB.id] = coachB;
+    game.staff[assistantB.id] = assistantB;
+    game.staff[freeCoach.id] = freeCoach;
+    game.seasons[0].freeAgentStaffIds = [freeCoach.id];
+
+    // Club A has no head coach
+    const transfers = runStaffMarket(game, deterministicRng(), 'offseason');
+
+    // Head coach was poached from Club B to Club A
+    const poached = transfers.find((t) => t.staffId === coachB.id && t.fromClubId === clubB.id && t.toClubId === clubA.id);
+    expect(poached).toBeDefined();
+    expect(game.staff[coachB.id].clubId).toBe(clubA.id);
+
+    // Club B is NOT left without a head coach (either assistant promoted or free replacement hired)
+    const clubBCoaches = Object.values(game.staff).filter((s) => s.clubId === clubB.id && s.role === 'head_coach');
+    expect(clubBCoaches).toHaveLength(1);
+  });
 });
