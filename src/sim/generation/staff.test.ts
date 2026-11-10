@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
+import { buildDisplayName } from '../../domain/personName';
 import { createRng } from '../rng';
 import { generateClubStaff } from './staff';
 
@@ -29,7 +30,9 @@ describe('generateClubStaff', () => {
     for (const member of a) {
       expect(member.id).toMatch(/^staff:[a-z0-9-]+-(head|assistant)-001$/);
       expect(member.retired).toBe(false);
-      expect(member.displayName.length).toBeLessThanOrEqual(20);
+      expect(member.displayName).toBe(buildDisplayName(
+        member, namePools[member.nationalityId]!.nameOrder ?? 'given-first',
+      ));
       expect(member.nationalityId === club.countryId || FOOTBALL_POWERS.includes(member.nationalityId)).toBe(true);
       const age = 2025 - Number(member.birthDate.slice(0, 4));
       expect(age).toBeGreaterThanOrEqual(35);

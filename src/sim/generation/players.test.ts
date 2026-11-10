@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { FOOTBALL_POWERS } from '../../domain/constants';
+import { buildDisplayName } from '../../domain/personName';
 import { getOverallRating } from '../../domain/ratings';
+import type { NamePool } from '../../domain/types';
 import { createRng } from '../rng';
 import { generateSquad, generateYouthPlayer, generateYouthSquad } from './players';
 
@@ -26,11 +28,34 @@ describe('generateSquad', () => {
   it('keeps display names short and uses strong-nation foreigners', () => {
     const club = clubs.find((c) => c.id === 'club:eng-arsenal')!;
     const squad = generateSquad({ club, countries: countryMap, namePools, rng: createRng('squad-seed'), seasonYear: 2025 });
-    expect(squad.every((p) => p.displayName.length <= 20)).toBe(true);
+    expect(squad.every((p) => p.displayName === buildDisplayName(
+      p, namePools[p.birthCountryId]!.nameOrder ?? 'given-first',
+    ))).toBe(true);
+    expect(squad.every((p) => !/^[A-Z]\./.test(p.displayName))).toBe(true);
     const foreigners = squad.filter((p) => p.nationalityId !== club.countryId);
     expect(foreigners.length / squad.length).toBeGreaterThanOrEqual(0.3);
     expect(foreigners.length / squad.length).toBeLessThanOrEqual(0.5);
     expect(foreigners.every((p) => FOOTBALL_POWERS.includes(p.nationalityId))).toBe(true);
+  });
+
+  it('keeps long names intact when a name pool is exhausted', () => {
+    const club = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+    const tinyPool: NamePool = {
+      countryId: club.countryId,
+      firstNames: ['Maximiliano'],
+      lastNames: ['Van der Meulen'],
+      nameOrder: 'given-first',
+    };
+    const squad = generateSquad({
+      club,
+      countries: countryMap,
+      namePools: { ...namePools, [club.countryId]: tinyPool },
+      rng: createRng('name-exhaustion'),
+      seasonYear: 2025,
+    });
+    const localPlayers = squad.filter((p) => p.nationalityId === club.countryId && !p.naturalized);
+    expect(localPlayers.length).toBeGreaterThan(1);
+    expect(localPlayers.some((p) => p.displayName === 'Maximiliano Van der Meulen 2')).toBe(true);
   });
 
   it('keeps elite senior imports from top-ranked football nations', () => {

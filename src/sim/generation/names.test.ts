@@ -4,13 +4,14 @@ import { createRng } from '../rng';
 import { generatePersonName } from './names';
 
 describe('generatePersonName', () => {
-  it('produces a short display name and a full name', () => {
+  it('produces a full two-part display name and a full name', () => {
     const countries = loadCountries();
     const pools = loadNamePools();
     const country = countries.find((c) => c.id === 'country:fra')!;
     const name = generatePersonName(country, pools[country.id], createRng('name-seed'));
     expect(name.fullName.length).toBeGreaterThan(0);
-    expect(name.displayName.length).toBeLessThanOrEqual(20);
+    expect(name.displayName).toBe(`${name.firstName} ${name.lastName}`);
+    expect(name.displayName).not.toMatch(/^[A-Z]\./);
     expect(name.firstName.length).toBeGreaterThan(0);
     expect(name.lastName.length).toBeGreaterThan(0);
   });
@@ -29,11 +30,11 @@ describe('generatePersonName', () => {
       expect(parts[1]).not.toBe(name.firstName);
       expect(parts[2]).toBe(name.firstName);
       expect(name.displayName).toBe(name.fullName);
-      expect(name.displayName.length).toBeLessThanOrEqual(20);
+      expect(name.displayName.split(' ')).toHaveLength(3);
     }
   });
 
-  it('keeps naturalized Vietnamese names family-first with a short display name', () => {
+  it('keeps naturalized Vietnamese names family-first with a three-part display name', () => {
     const countries = loadCountries();
     const pools = loadNamePools();
     const country = countries.find((candidate) => candidate.id === 'country:vie')!;
@@ -45,7 +46,7 @@ describe('generatePersonName', () => {
     expect(parts).toHaveLength(4);
     expect(parts[0]).toBe(name.lastName);
     expect(parts[3]).toBe(name.firstName);
-    expect(name.displayName.length).toBeLessThanOrEqual(20);
+    expect(name.displayName).toBe(`${name.lastName} ${parts[2]} ${name.firstName}`);
   });
 
   it('can produce a long naturalized full name while keeping the display name short', () => {
@@ -54,6 +55,7 @@ describe('generatePersonName', () => {
     const country = countries.find((c) => c.id === 'country:bra')!;
     const name = generatePersonName(country, pools[country.id], createRng('naturalized-seed'), { naturalized: true });
     expect(name.fullName.split(' ').length).toBeGreaterThanOrEqual(2);
-    expect(name.displayName.length).toBeLessThanOrEqual(20);
+    expect(name.displayName).toBe(`${name.firstName} ${name.lastName}`);
+    expect(name.displayName).not.toMatch(/^[A-Z]\./);
   });
 });

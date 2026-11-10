@@ -1,3 +1,4 @@
+import { buildDisplayName } from '../../domain/personName';
 import type { Country, NamePool } from '../../domain/types';
 import type { Rng } from '../rng';
 
@@ -7,8 +8,6 @@ export interface GeneratedName {
   fullName: string;
   displayName: string;
 }
-
-const MAX_DISPLAY_NAME_LENGTH = 20;
 
 export function generatePersonName(
   // The country is part of the public name-building API; the pool passed in
@@ -42,9 +41,10 @@ export function generatePersonName(
     firstName,
     lastName,
     fullName,
-    displayName: familyFirst
-      ? buildFamilyFirstDisplayName(fullName, firstName, lastName)
-      : buildGivenFirstDisplayName(firstName, lastName),
+    displayName: buildDisplayName(
+      { firstName, lastName, fullName, naturalized: secondLastName !== null },
+      pool.nameOrder ?? 'given-first',
+    ),
   };
 }
 
@@ -61,28 +61,4 @@ function pickMiddleName(
   // A pool whose every middle name matches a drawn part still needs a middle
   // name, so fall back to the unfiltered pool in that edge case.
   return rng.pick(candidates.length > 0 ? candidates : pool.middleNames);
-}
-
-function buildFamilyFirstDisplayName(fullName: string, firstName: string, lastName: string): string {
-  if (fullName.length <= MAX_DISPLAY_NAME_LENGTH) {
-    return fullName;
-  }
-  // Family-first names shorten naturally to given + family, which keeps
-  // naturalized four-part names within the display limit.
-  return truncate(`${firstName} ${lastName}`);
-}
-
-function buildGivenFirstDisplayName(firstName: string, lastName: string): string {
-  const withInitial = `${firstName.slice(0, 1)}. ${lastName}`;
-  if (withInitial.length <= MAX_DISPLAY_NAME_LENGTH) {
-    return withInitial;
-  }
-  return truncate(lastName);
-}
-
-function truncate(name: string): string {
-  if (name.length <= MAX_DISPLAY_NAME_LENGTH) {
-    return name;
-  }
-  return name.slice(0, MAX_DISPLAY_NAME_LENGTH).replace(/[\s-]+$/, '');
 }

@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { loadNamePools } from '../../data/seedData';
+import { buildDisplayName } from '../../domain/personName';
 import { minimumForeignOriginStrength } from './foreignOrigins';
 import { createNewGame } from './world';
+
+const namePools = loadNamePools();
 
 describe('createNewGame', () => {
   it('builds the full 556-club, 27,244-player world with senior and U19 squads', () => {
@@ -73,7 +77,9 @@ describe('createNewGame', () => {
     }
 
     for (const player of players) {
-      expect(player.displayName.length).toBeLessThanOrEqual(20);
+      expect(player.displayName).toBe(buildDisplayName(
+        player, namePools[player.birthCountryId]!.nameOrder ?? 'given-first',
+      ));
       for (const countryId of [player.nationalityId, player.secondNationalityId, player.birthCountryId]) {
         if (!countryId) continue;
         const country = game.countries[countryId];

@@ -38,7 +38,6 @@ type Group = 'GK' | OutfieldGroup;
 type AttributeValues = Omit<PlayerAttributes, 'potential'>;
 type AttributeKey = keyof AttributeValues;
 
-const MAX_DISPLAY_NAME_LENGTH = 20;
 const NAME_ATTEMPTS = 25;
 const SQUAD_WAGE_SHARE = 0.65;
 export const MIN_VALUE = 25_000;
@@ -462,14 +461,12 @@ function takeUniqueName(
     candidate = generatePersonName(country, pool, rng, naturalized ? { naturalized } : undefined);
   }
 
-  // Deterministic fallback for name-pool exhaustion. The suffix keeps the
-  // display name within the 20-character limit.
+  // Deterministic fallback for name-pool exhaustion.
   const base = candidate.displayName.replace(/\s+\d+$/, '');
   let suffixNumber = 2;
   let displayName: string;
   do {
-    const suffix = ` ${suffixNumber}`;
-    displayName = `${base.slice(0, MAX_DISPLAY_NAME_LENGTH - suffix.length).trimEnd()}${suffix}`;
+    displayName = `${base} ${suffixNumber}`;
     suffixNumber += 1;
   } while (usedNames.has(displayName));
   usedNames.add(displayName);

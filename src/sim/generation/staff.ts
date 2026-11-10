@@ -29,7 +29,6 @@ const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
 const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
 const FOREIGN_CHANCE = 0.4;
 const NAME_ATTEMPTS = 25;
-const MAX_DISPLAY_NAME_LENGTH = 20;
 
 const ROLE_OFFSETS: Record<StaffRole, StaffAttributes> = {
   head_coach: { tactics: 7, motivation: 5, youth: -4, negotiation: 0 },
@@ -141,8 +140,7 @@ function takeUniqueName(
   let suffixNumber = 2;
   let displayName: string;
   do {
-    const suffix = ` ${suffixNumber}`;
-    displayName = `${base.slice(0, MAX_DISPLAY_NAME_LENGTH - suffix.length).trimEnd()}${suffix}`;
+    displayName = `${base} ${suffixNumber}`;
     suffixNumber += 1;
   } while (usedNames.has(displayName));
   usedNames.add(displayName);
