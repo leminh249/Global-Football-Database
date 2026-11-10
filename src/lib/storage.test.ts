@@ -154,4 +154,15 @@ describe('career storage', () => {
     const list = await listSavedWorlds();
     expect(list.some((w) => w.id === 'rescued-v4-world')).toBe(true);
   });
+
+  it('normalizes legacy abbreviated names when loading a saved world', async () => {
+    const state = career('legacy-names');
+    const player = Object.values(state.players)[0];
+    player.displayName = 'S. Green';
+
+    await saveWorld('world-legacy-names', 'Legacy Names', state);
+    const loaded = await loadWorld('world-legacy-names');
+
+    expect(loaded?.record.state.players[player.id].displayName).toBe('Sam Green');
+  });
 });

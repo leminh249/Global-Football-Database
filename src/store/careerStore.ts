@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { GameState } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
+import { normalizeCareerDisplayNames } from '../lib/personNames';
 import {
   clearCareer as clearStoredCareer,
   deleteWorld,
@@ -316,11 +317,12 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     async replaceCareer(career) {
       set({ status: 'simulating', error: null });
       try {
+        const normalized = normalizeCareerDisplayNames(career);
         const worldId = get().currentWorldId ?? 'legacy-world';
         const worldName = get().currentWorldName || 'Thế giới của tôi';
-        await saveWorld(worldId, worldName, career);
-        getSimulationClient().syncState(toWorkerState(career));
-        set({ career, status: 'ready', error: null, restoredFromBackup: false });
+        await saveWorld(worldId, worldName, normalized);
+        getSimulationClient().syncState(toWorkerState(normalized));
+        set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
       }

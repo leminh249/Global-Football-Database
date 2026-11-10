@@ -37,6 +37,7 @@ beforeEach(() => {
   clearCareer.mockReset();
   useCareerStore.setState({
     career: null, status: 'ready', error: null, restoredFromBackup: false,
+    currentWorldId: null, currentWorldName: '',
   });
 });
 
@@ -144,5 +145,17 @@ describe('career store actions', () => {
     useCareerStore.getState().exitToCareerHub();
     expect(useCareerStore.getState().currentWorldId).toBeNull();
     expect(useCareerStore.getState().career).toBeNull();
+  });
+
+  it('normalizes imported career names before saving and exposing them', async () => {
+    const state = makeGameState();
+    state.players['player:eng-001'].displayName = 'S. Green';
+    saveWorld.mockResolvedValue(undefined);
+
+    useCareerStore.setState({ currentWorldId: 'world-import', currentWorldName: 'Imported' });
+    await useCareerStore.getState().replaceCareer(state);
+
+    expect(useCareerStore.getState().career?.players['player:eng-001'].displayName).toBe('Sam Green');
+    expect(saveWorld).toHaveBeenCalledWith('world-import', 'Imported', state);
   });
 });
