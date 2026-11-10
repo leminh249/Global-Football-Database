@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:can-forge-fc",
+    "name": "Forge FC",
+    "shortName": "Forge FC",
+    "countryId": "country:can",
+    "city": "Hamilton",
+    "stadium": "Tim Hortons Field",
+    "capacity": 23218,
+    "founded": 2017,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#4A4A4A"
+    },
+    "logo": "/assets/clubs/can-forge-fc.svg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-cavalry-fc",
+    "name": "Cavalry FC",
+    "shortName": "Cavalry FC",
+    "countryId": "country:can",
+    "city": "Foothills County",
+    "stadium": "ATCO Field",
+    "capacity": 6000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/can-cavalry-fc.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-atletico-ottawa",
+    "name": "Atlético Ottawa",
+    "shortName": "Atl. Ottawa",
+    "countryId": "country:can",
+    "city": "Ottawa",
+    "stadium": "TD Place Stadium",
+    "capacity": 24000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/can-atletico-ottawa.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-pacific-fc",
+    "name": "Pacific FC",
+    "shortName": "Pacific FC",
+    "countryId": "country:can",
+    "city": "Langford",
+    "stadium": "Starlight Stadium",
+    "capacity": 6000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/can-pacific-fc.svg",
+    "reputation": 59,
+    "transferBudget": 1000000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-york-united",
+    "name": "York United FC",
+    "shortName": "York United",
+    "countryId": "country:can",
+    "city": "Toronto",
+    "stadium": "York Lions Stadium",
+    "capacity": 4000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/can-york-united.svg",
+    "reputation": 58,
+    "transferBudget": 850000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-vancouver-fc",
+    "name": "Vancouver FC",
+    "shortName": "Vancouver FC",
+    "countryId": "country:can",
+    "city": "Langley",
+    "stadium": "Willoughby Community Park",
+    "capacity": 6560,
+    "founded": 2022,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/can-vancouver-fc.svg",
+    "reputation": 56,
+    "transferBudget": 650000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-halifax-wanderers",
+    "name": "HFX Wanderers FC",
+    "shortName": "HFX Wanderers",
+    "countryId": "country:can",
+    "city": "Halifax",
+    "stadium": "Wanderers Grounds",
+    "capacity": 6500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/can-halifax-wanderers.svg",
+    "reputation": 57,
+    "transferBudget": 750000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-valour-fc",
+    "name": "Valour FC",
+    "shortName": "Valour FC",
+    "countryId": "country:can",
+    "city": "Winnipeg",
+    "stadium": "Princess Auto Stadium",
+    "capacity": 33000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/can-valour-fc.svg",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:bol-bolivar",
+    "name": "Club Bolívar",
+    "shortName": "Bolívar",
+    "countryId": "country:bol",
+    "city": "La Paz",
+    "stadium": "Estadio Hernando Siles",
+    "capacity": 41143,
+    "founded": 1925,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-bolivar.svg",
+    "reputation": 64,
+    "transferBudget": 2800000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-the-strongest",
+    "name": "Club The Strongest",
+    "shortName": "The Strongest",
+    "countryId": "country:bol",
+    "city": "La Paz",
+    "stadium": "Estadio Hernando Siles",
+    "capacity": 41143,
+    "founded": 1908,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bol-the-strongest.svg",
+    "reputation": 63,
+    "transferBudget": 2500000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-always-ready",
+    "name": "Club Always Ready",
+    "shortName": "Always Ready",
+    "countryId": "country:bol",
+    "city": "El Alto",
+    "stadium": "Estadio Municipal de El Alto",
+    "capacity": 25000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-always-ready.svg",
+    "reputation": 62,
+    "transferBudget": 2200000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-jorge-wilstermann",
+    "name": "C.D. Jorge Wilstermann",
+    "shortName": "Wilstermann",
+    "countryId": "country:bol",
+    "city": "Cochabamba",
+    "stadium": "Estadio Félix Capriles",
+    "capacity": 32000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bol-jorge-wilstermann.svg",
+    "reputation": 60,
+    "transferBudget": 1500000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-blooming",
+    "name": "Club Blooming",
+    "shortName": "Blooming",
+    "countryId": "country:bol",
+    "city": "Santa Cruz de la Sierra",
+    "stadium": "Estadio Ramón Tahuichi Aguilera",
+    "capacity": 38500,
+    "founded": 1946,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-blooming.svg",
+    "reputation": 59,
+    "transferBudget": 1300000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-oriente-petrolero",
+    "name": "C.D. Oriente Petrolero",
+    "shortName": "Oriente Petrolero",
+    "countryId": "country:bol",
+    "city": "Santa Cruz de la Sierra",
+    "stadium": "Estadio Ramón Tahuichi Aguilera",
+    "capacity": 38500,
+    "founded": 1955,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-oriente-petrolero.svg",
+    "reputation": 59,
+    "transferBudget": 1300000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-nacional-potosi",
+    "name": "C.A. Nacional Potosí",
+    "shortName": "Nacional Potosí",
+    "countryId": "country:bol",
+    "city": "Potosí",
+    "stadium": "Estadio Víctor Agustín Ugarte",
+    "capacity": 32105,
+    "founded": 1942,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-nacional-potosi.svg",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-aurora",
+    "name": "Club Aurora",
+    "shortName": "Aurora",
+    "countryId": "country:bol",
+    "city": "Cochabamba",
+    "stadium": "Estadio Félix Capriles",
+    "capacity": 32000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-aurora.svg",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-real-tomayapo",
+    "name": "C.D. Real Tomayapo",
+    "shortName": "Real Tomayapo",
+    "countryId": "country:bol",
+    "city": "Tarija",
+    "stadium": "Estadio IV Centenario",
+    "capacity": 20000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-real-tomayapo.svg",
+    "reputation": 55,
+    "transferBudget": 600000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-san-antonio-bulo-bulo",
+    "name": "Club Bulo Bulo",
+    "shortName": "San Antonio",
+    "countryId": "country:bol",
+    "city": "Entre Ríos",
+    "stadium": "Estadio Carlos Villegas",
+    "capacity": 17000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-san-antonio-bulo-bulo.svg",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:bol-division-profesional",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:cmr-victoria-united",
+    "name": "Victoria United FC",
+    "shortName": "Victoria United",
+    "countryId": "country:cmr",
+    "city": "Limbe",
+    "stadium": "Limbe Centenary Stadium",
+    "capacity": 2000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-victoria-united.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-coton-sport",
+    "name": "Coton Sport FC de Garoua",
+    "shortName": "Coton Sport",
+    "countryId": "country:cmr",
+    "city": "Garoua",
+    "stadium": "Roumdé Adjia Stadium",
+    "capacity": 30000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-coton-sport.svg",
+    "reputation": 66,
+    "transferBudget": 1800000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-stade-renard",
+    "name": "Stade Renard de Melong",
+    "shortName": "Stade Renard",
+    "countryId": "country:cmr",
+    "city": "Melong",
+    "stadium": "Stade de Melong",
+    "capacity": 1500,
+    "founded": 2011,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-stade-renard.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-colombe-sportive",
+    "name": "Colombe Sportive du Dja et Lobo",
+    "shortName": "Colombe Sportive",
+    "countryId": "country:cmr",
+    "city": "Sangmélima",
+    "stadium": "Stade Annexe de Sangmélima",
+    "capacity": 2000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-colombe-sportive.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-canon-yaounde",
+    "name": "Canon Yaoundé",
+    "shortName": "Canon",
+    "countryId": "country:cmr",
+    "city": "Yaoundé",
+    "stadium": "Stade Ahmadou Ahidjo",
+    "capacity": 42500,
+    "founded": 1930,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/cmr-canon-yaounde.svg",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-gazelle-fa",
+    "name": "Gazelle FA de Garoua",
+    "shortName": "Gazelle",
+    "countryId": "country:cmr",
+    "city": "Garoua",
+    "stadium": "Roumdé Adjia Stadium",
+    "capacity": 30000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cmr-gazelle-fa.svg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-dynamo-douala",
+    "name": "Dynamo Douala",
+    "shortName": "Dynamo Douala",
+    "countryId": "country:cmr",
+    "city": "Douala",
+    "stadium": "Stade de la Réunification",
+    "capacity": 30000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cmr-dynamo-douala.svg",
+    "reputation": 59,
+    "transferBudget": 700000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-young-sports-academy",
+    "name": "Young Sports Academy",
+    "shortName": "YOSA",
+    "countryId": "country:cmr",
+    "city": "Bamenda",
+    "stadium": "Bamenda Municipal Stadium",
+    "capacity": 5000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/cmr-young-sports-academy.svg",
+    "reputation": 56,
+    "transferBudget": 420000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-union-douala",
+    "name": "Union Douala",
+    "shortName": "Union Douala",
+    "countryId": "country:cmr",
+    "city": "Douala",
+    "stadium": "Stade de la Réunification",
+    "capacity": 30000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-union-douala.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-fovu-de-baham",
+    "name": "Fovu Club de Baham",
+    "shortName": "Fovu Baham",
+    "countryId": "country:cmr",
+    "city": "Baham",
+    "stadium": "Stade de Baham",
+    "capacity": 7000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/cmr-fovu-de-baham.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-aigle-royal",
+    "name": "Aigle Royal de la Menoua",
+    "shortName": "Aigle Royal",
+    "countryId": "country:cmr",
+    "city": "Dschang",
+    "stadium": "Stade du Cenajes",
+    "capacity": 5000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cmr-aigle-royal.svg",
+    "reputation": 54,
+    "transferBudget": 300000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-pwd-bamenda",
+    "name": "PWD Bamenda",
+    "shortName": "PWD Bamenda",
+    "countryId": "country:cmr",
+    "city": "Bamenda",
+    "stadium": "Bamenda Municipal Stadium",
+    "capacity": 5000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-pwd-bamenda.svg",
+    "reputation": 56,
+    "transferBudget": 420000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:cmr-elite-one",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

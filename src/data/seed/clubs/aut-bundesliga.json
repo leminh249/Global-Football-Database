@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:aut-red-bull-salzburg",
+    "name": "FC Red Bull Salzburg",
+    "shortName": "Salzburg",
+    "countryId": "country:aut",
+    "city": "Wals-Siezenheim",
+    "stadium": "Red Bull Arena",
+    "capacity": 30188,
+    "founded": 1933,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-red-bull-salzburg.svg",
+    "reputation": 79,
+    "transferBudget": 15000000,
+    "wageBudget": 30000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-sturm-graz",
+    "name": "SK Sturm Graz",
+    "shortName": "Sturm Graz",
+    "countryId": "country:aut",
+    "city": "Graz",
+    "stadium": "Merkur Arena",
+    "capacity": 16364,
+    "founded": 1909,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-sturm-graz.svg",
+    "reputation": 76,
+    "transferBudget": 10000000,
+    "wageBudget": 20000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-lask",
+    "name": "LASK",
+    "shortName": "LASK",
+    "countryId": "country:aut",
+    "city": "Linz",
+    "stadium": "Raiffeisen Arena",
+    "capacity": 19080,
+    "founded": 1908,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-lask.svg",
+    "reputation": 74,
+    "transferBudget": 7000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-rapid-wien",
+    "name": "SK Rapid Wien",
+    "shortName": "Rapid Wien",
+    "countryId": "country:aut",
+    "city": "Vienna",
+    "stadium": "Allianz Stadion",
+    "capacity": 28345,
+    "founded": 1899,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-rapid-wien.svg",
+    "reputation": 74,
+    "transferBudget": 7000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-austria-wien",
+    "name": "FK Austria Wien",
+    "shortName": "Austria Wien",
+    "countryId": "country:aut",
+    "city": "Vienna",
+    "stadium": "Generali Arena",
+    "capacity": 17500,
+    "founded": 1911,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-austria-wien.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-wolfsberger-ac",
+    "name": "Wolfsberger AC",
+    "shortName": "Wolfsberg",
+    "countryId": "country:aut",
+    "city": "Wolfsberg",
+    "stadium": "Lavanttal-Arena",
+    "capacity": 7300,
+    "founded": 1931,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-wolfsberger-ac.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-hartberg",
+    "name": "TSV Hartberg",
+    "shortName": "Hartberg",
+    "countryId": "country:aut",
+    "city": "Hartberg",
+    "stadium": "Profertil Arena Hartberg",
+    "capacity": 5000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-hartberg.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-austria-klagenfurt",
+    "name": "SK Austria Klagenfurt",
+    "shortName": "Austria Klagenfurt",
+    "countryId": "country:aut",
+    "city": "Klagenfurt",
+    "stadium": "28 Black Arena",
+    "capacity": 30000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-austria-klagenfurt.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-rheindorf-altach",
+    "name": "SCR Altach",
+    "shortName": "Altach",
+    "countryId": "country:aut",
+    "city": "Altach",
+    "stadium": "Cashpoint Arena",
+    "capacity": 8500,
+    "founded": 1929,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/aut-rheindorf-altach.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-wsg-tirol",
+    "name": "WSG Tirol",
+    "shortName": "WSG Tirol",
+    "countryId": "country:aut",
+    "city": "Wattens",
+    "stadium": "Tivoli Stadion Tirol",
+    "capacity": 16008,
+    "founded": 1930,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-wsg-tirol.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-blau-weiss-linz",
+    "name": "FC Blau-Weiß Linz",
+    "shortName": "Blau-Weiß Linz",
+    "countryId": "country:aut",
+    "city": "Linz",
+    "stadium": "Hofmann Personal Stadion",
+    "capacity": 5595,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-blau-weiss-linz.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-grazer-ak",
+    "name": "Grazer AK",
+    "shortName": "Grazer AK",
+    "countryId": "country:aut",
+    "city": "Graz",
+    "stadium": "Merkur Arena",
+    "capacity": 16364,
+    "founded": 1902,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-grazer-ak.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:aut-bundesliga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

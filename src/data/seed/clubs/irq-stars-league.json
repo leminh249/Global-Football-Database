@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:irq-al-shorta",
+    "name": "Al-Shorta SC",
+    "shortName": "Al-Shorta",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Shaab Stadium",
+    "capacity": 35700,
+    "founded": 1932,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-shorta.svg",
+    "reputation": 66,
+    "transferBudget": 3200000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-quwa-al-jawiya",
+    "name": "Al-Quwa Al-Jawiya",
+    "shortName": "Al-Quwa Al-Jawiya",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Shaab Stadium",
+    "capacity": 35700,
+    "founded": 1931,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-quwa-al-jawiya.svg",
+    "reputation": 65,
+    "transferBudget": 2800000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-zawraa",
+    "name": "Al-Zawraa SC",
+    "shortName": "Al-Zawraa",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Zawraa Stadium",
+    "capacity": 15443,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irq-al-zawraa.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-najaf",
+    "name": "Al-Najaf SC",
+    "shortName": "Al-Najaf",
+    "countryId": "country:irq",
+    "city": "Najaf",
+    "stadium": "Al-Najaf International Stadium",
+    "capacity": 30000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-najaf.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-zakho",
+    "name": "Zakho SC",
+    "shortName": "Zakho",
+    "countryId": "country:irq",
+    "city": "Zakho",
+    "stadium": "Zakho International Stadium",
+    "capacity": 20000,
+    "founded": 1987,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-zakho.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-duhok",
+    "name": "Duhok SC",
+    "shortName": "Duhok",
+    "countryId": "country:irq",
+    "city": "Duhok",
+    "stadium": "Duhok Stadium",
+    "capacity": 20000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/irq-duhok.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-talaba",
+    "name": "Al-Talaba SC",
+    "shortName": "Al-Talaba",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Shaab Stadium",
+    "capacity": 35700,
+    "founded": 1969,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-talaba.svg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-minaa",
+    "name": "Al-Minaa SC",
+    "shortName": "Al-Minaa",
+    "countryId": "country:irq",
+    "city": "Basra",
+    "stadium": "Al-Minaa Olympic Stadium",
+    "capacity": 30000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-minaa.svg",
+    "reputation": 59,
+    "transferBudget": 900000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-naft-maysan",
+    "name": "Naft Maysan SC",
+    "shortName": "Naft Maysan",
+    "countryId": "country:irq",
+    "city": "Amarah",
+    "stadium": "Maysan Olympic Stadium",
+    "capacity": 25000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-naft-maysan.svg",
+    "reputation": 57,
+    "transferBudget": 700000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-kahrabaa",
+    "name": "Al-Kahrabaa SC",
+    "shortName": "Al-Kahrabaa",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Zawraa Stadium",
+    "capacity": 15443,
+    "founded": 2001,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/irq-al-kahrabaa.svg",
+    "reputation": 58,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-erbil",
+    "name": "Erbil SC",
+    "shortName": "Erbil",
+    "countryId": "country:irq",
+    "city": "Erbil",
+    "stadium": "Franso Hariri Stadium",
+    "capacity": 25000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irq-erbil.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-karkh",
+    "name": "Al-Karkh SC",
+    "shortName": "Al-Karkh",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Karkh Stadium",
+    "capacity": 5150,
+    "founded": 1933,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irq-al-karkh.svg",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:irq-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

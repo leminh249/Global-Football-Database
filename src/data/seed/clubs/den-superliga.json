@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:den-copenhagen",
+    "name": "F.C. Copenhagen",
+    "shortName": "Copenhagen",
+    "countryId": "country:den",
+    "city": "Copenhagen",
+    "stadium": "Parken Stadium",
+    "capacity": 38065,
+    "founded": 1992,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/den-copenhagen.svg",
+    "reputation": 78,
+    "transferBudget": 15000000,
+    "wageBudget": 28000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-midtjylland",
+    "name": "FC Midtjylland",
+    "shortName": "Midtjylland",
+    "countryId": "country:den",
+    "city": "Herning",
+    "stadium": "MCH Arena",
+    "capacity": 11432,
+    "founded": 1999,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/den-midtjylland.svg",
+    "reputation": 77,
+    "transferBudget": 12000000,
+    "wageBudget": 24000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-brondby",
+    "name": "Brøndby IF",
+    "shortName": "Brøndby",
+    "countryId": "country:den",
+    "city": "Brøndbyvester",
+    "stadium": "Brøndby Stadium",
+    "capacity": 28000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/den-brondby.svg",
+    "reputation": 75,
+    "transferBudget": 9000000,
+    "wageBudget": 18000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-nordsjaelland",
+    "name": "FC Nordsjælland",
+    "shortName": "Nordsjælland",
+    "countryId": "country:den",
+    "city": "Farum",
+    "stadium": "Right to Dream Park",
+    "capacity": 10110,
+    "founded": 1991,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/den-nordsjaelland.svg",
+    "reputation": 73,
+    "transferBudget": 6000000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-agf",
+    "name": "AGF Aarhus",
+    "shortName": "AGF",
+    "countryId": "country:den",
+    "city": "Aarhus",
+    "stadium": "Ceres Park",
+    "capacity": 19433,
+    "founded": 1880,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/den-agf.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-silkeborg",
+    "name": "Silkeborg IF",
+    "shortName": "Silkeborg",
+    "countryId": "country:den",
+    "city": "Silkeborg",
+    "stadium": "JYSK Park",
+    "capacity": 10000,
+    "founded": 1917,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-silkeborg.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-randers",
+    "name": "Randers FC",
+    "shortName": "Randers",
+    "countryId": "country:den",
+    "city": "Randers",
+    "stadium": "Cepheus Park Randers",
+    "capacity": 10300,
+    "founded": 2003,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-randers.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-viborg",
+    "name": "Viborg FF",
+    "shortName": "Viborg",
+    "countryId": "country:den",
+    "city": "Viborg",
+    "stadium": "Energi Viborg Arena",
+    "capacity": 10000,
+    "founded": 1896,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-viborg.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-lyngby",
+    "name": "Lyngby Boldklub",
+    "shortName": "Lyngby",
+    "countryId": "country:den",
+    "city": "Kongens Lyngby",
+    "stadium": "Lyngby Stadion",
+    "capacity": 10000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-lyngby.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-vejle",
+    "name": "Vejle Boldklub",
+    "shortName": "Vejle",
+    "countryId": "country:den",
+    "city": "Vejle",
+    "stadium": "Vejle Stadion",
+    "capacity": 10400,
+    "founded": 1891,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-vejle.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-aab",
+    "name": "AaB Fodbold",
+    "shortName": "AaB",
+    "countryId": "country:den",
+    "city": "Aalborg",
+    "stadium": "Aalborg Portland Park",
+    "capacity": 13600,
+    "founded": 1885,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-aab.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-sonderjyske",
+    "name": "Sønderjyske Fodbold",
+    "shortName": "Sønderjyske",
+    "countryId": "country:den",
+    "city": "Haderslev",
+    "stadium": "Sydbank Park",
+    "capacity": 10100,
+    "founded": 1906,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-sonderjyske.svg",
+    "reputation": 62,
+    "transferBudget": 1000000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:den-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:nor-bodo-glimt",
+    "name": "FK Bodø/Glimt",
+    "shortName": "Bodø/Glimt",
+    "countryId": "country:nor",
+    "city": "Bodø",
+    "stadium": "Aspmyra Stadion",
+    "capacity": 8270,
+    "founded": 1916,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nor-bodo-glimt.svg",
+    "reputation": 77,
+    "transferBudget": 12000000,
+    "wageBudget": 22000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-molde",
+    "name": "Molde FK",
+    "shortName": "Molde",
+    "countryId": "country:nor",
+    "city": "Molde",
+    "stadium": "Aker Stadion",
+    "capacity": 11249,
+    "founded": 1911,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-molde.svg",
+    "reputation": 75,
+    "transferBudget": 9000000,
+    "wageBudget": 17000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-brann",
+    "name": "SK Brann",
+    "shortName": "Brann",
+    "countryId": "country:nor",
+    "city": "Bergen",
+    "stadium": "Brann Stadion",
+    "capacity": 16750,
+    "founded": 1908,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-brann.svg",
+    "reputation": 73,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-rosenborg",
+    "name": "Rosenborg BK",
+    "shortName": "Rosenborg",
+    "countryId": "country:nor",
+    "city": "Trondheim",
+    "stadium": "Lerkendal Stadion",
+    "capacity": 21421,
+    "founded": 1917,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-rosenborg.svg",
+    "reputation": 73,
+    "transferBudget": 6500000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-viking",
+    "name": "Viking FK",
+    "shortName": "Viking",
+    "countryId": "country:nor",
+    "city": "Stavanger",
+    "stadium": "SR-Bank Arena",
+    "capacity": 15900,
+    "founded": 1899,
+    "colors": {
+      "primary": "#002244",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-viking.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-tromso",
+    "name": "Tromsø IL",
+    "shortName": "Tromsø",
+    "countryId": "country:nor",
+    "city": "Tromsø",
+    "stadium": "Romssa Arena",
+    "capacity": 6691,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-tromso.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-sarpsborg-08",
+    "name": "Sarpsborg 08 FF",
+    "shortName": "Sarpsborg 08",
+    "countryId": "country:nor",
+    "city": "Sarpsborg",
+    "stadium": "Sarpsborg Stadion",
+    "capacity": 8022,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-sarpsborg-08.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-lillestrom",
+    "name": "Lillestrøm SK",
+    "shortName": "Lillestrøm",
+    "countryId": "country:nor",
+    "city": "Lillestrøm",
+    "stadium": "Åråsen Stadion",
+    "capacity": 10540,
+    "founded": 1917,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nor-lillestrom.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-stromsgodset",
+    "name": "Strømsgodset Toppfotball",
+    "shortName": "Strømsgodset",
+    "countryId": "country:nor",
+    "city": "Drammen",
+    "stadium": "Marienlyst Stadion",
+    "capacity": 8935,
+    "founded": 1907,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-stromsgodset.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-haugesund",
+    "name": "FK Haugesund",
+    "shortName": "Haugesund",
+    "countryId": "country:nor",
+    "city": "Haugesund",
+    "stadium": "Haugesund Sparebank Arena",
+    "capacity": 8754,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nor-haugesund.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-fredrikstad",
+    "name": "Fredrikstad FK",
+    "shortName": "Fredrikstad",
+    "countryId": "country:nor",
+    "city": "Fredrikstad",
+    "stadium": "Fredrikstad Stadion",
+    "capacity": 12500,
+    "founded": 1903,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-fredrikstad.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5800000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-kfum-oslo",
+    "name": "KFUM-Kameratene Oslo",
+    "shortName": "KFUM Oslo",
+    "countryId": "country:nor",
+    "city": "Oslo",
+    "stadium": "KFUM Arena",
+    "capacity": 3300,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nor-kfum-oslo.svg",
+    "reputation": 62,
+    "transferBudget": 1000000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:nor-eliteserien",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

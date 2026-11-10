@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:sui-young-boys",
+    "name": "BSC Young Boys",
+    "shortName": "Young Boys",
+    "countryId": "country:sui",
+    "city": "Bern",
+    "stadium": "Stadion Wankdorf",
+    "capacity": 31500,
+    "founded": 1898,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sui-young-boys.svg",
+    "reputation": 78,
+    "transferBudget": 12000000,
+    "wageBudget": 24000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-basel",
+    "name": "FC Basel 1893",
+    "shortName": "Basel",
+    "countryId": "country:sui",
+    "city": "Basel",
+    "stadium": "St. Jakob-Park",
+    "capacity": 38512,
+    "founded": 1893,
+    "colors": {
+      "primary": "#D6001C",
+      "secondary": "#002D72"
+    },
+    "logo": "/assets/clubs/sui-basel.svg",
+    "reputation": 76,
+    "transferBudget": 10000000,
+    "wageBudget": 20000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-servette",
+    "name": "Servette FC",
+    "shortName": "Servette",
+    "countryId": "country:sui",
+    "city": "Geneva",
+    "stadium": "Stade de Genève",
+    "capacity": 30083,
+    "founded": 1890,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-servette.svg",
+    "reputation": 74,
+    "transferBudget": 7000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-lugano",
+    "name": "FC Lugano",
+    "shortName": "Lugano",
+    "countryId": "country:sui",
+    "city": "Lugano",
+    "stadium": "Stadio Cornaredo",
+    "capacity": 6390,
+    "founded": 1908,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-lugano.svg",
+    "reputation": 74,
+    "transferBudget": 6500000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-zurich",
+    "name": "FC Zürich",
+    "shortName": "Zürich",
+    "countryId": "country:sui",
+    "city": "Zürich",
+    "stadium": "Letzigrund",
+    "capacity": 26104,
+    "founded": 1896,
+    "colors": {
+      "primary": "#005EA6",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-zurich.svg",
+    "reputation": 73,
+    "transferBudget": 5500000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-st-gallen",
+    "name": "FC St. Gallen 1879",
+    "shortName": "St. Gallen",
+    "countryId": "country:sui",
+    "city": "St. Gallen",
+    "stadium": "Kybunpark",
+    "capacity": 19694,
+    "founded": 1879,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-st-gallen.svg",
+    "reputation": 72,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-luzern",
+    "name": "FC Luzern",
+    "shortName": "Luzern",
+    "countryId": "country:sui",
+    "city": "Lucerne",
+    "stadium": "Swissporarena",
+    "capacity": 17000,
+    "founded": 1901,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-luzern.svg",
+    "reputation": 70,
+    "transferBudget": 3500000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-winterthur",
+    "name": "FC Winterthur",
+    "shortName": "Winterthur",
+    "countryId": "country:sui",
+    "city": "Winterthur",
+    "stadium": "Stadion Schützenwiese",
+    "capacity": 8550,
+    "founded": 1896,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-winterthur.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-lausanne-sport",
+    "name": "FC Lausanne-Sport",
+    "shortName": "Lausanne-Sport",
+    "countryId": "country:sui",
+    "city": "Lausanne",
+    "stadium": "Stade de la Tuilière",
+    "capacity": 12544,
+    "founded": 1896,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-lausanne-sport.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-grasshopper",
+    "name": "Grasshopper Club Zürich",
+    "shortName": "Grasshopper",
+    "countryId": "country:sui",
+    "city": "Zürich",
+    "stadium": "Letzigrund",
+    "capacity": 26104,
+    "founded": 1886,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-grasshopper.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-yverdon-sport",
+    "name": "Yverdon-Sport FC",
+    "shortName": "Yverdon-Sport",
+    "countryId": "country:sui",
+    "city": "Yverdon-les-Bains",
+    "stadium": "Stade Municipal",
+    "capacity": 6600,
+    "founded": 1948,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-yverdon-sport.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-sion",
+    "name": "FC Sion",
+    "shortName": "Sion",
+    "countryId": "country:sui",
+    "city": "Sion",
+    "stadium": "Stade de Tourbillon",
+    "capacity": 14283,
+    "founded": 1909,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-sion.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:sui-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

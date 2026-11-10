@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sol-central-coast-fc",
+    "name": "Central Coast F.C.",
+    "shortName": "Central Coast",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-central-coast-fc.svg",
+    "reputation": 42,
+    "transferBudget": 60000,
+    "wageBudget": 200000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-solomon-warriors",
+    "name": "Solomon Warriors F.C.",
+    "shortName": "Solomon Warriors",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-solomon-warriors.svg",
+    "reputation": 43,
+    "transferBudget": 70000,
+    "wageBudget": 220000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-marist-fc",
+    "name": "Marist F.C.",
+    "shortName": "Marist",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-marist-fc.svg",
+    "reputation": 40,
+    "transferBudget": 45000,
+    "wageBudget": 160000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-henderson-eels",
+    "name": "Henderson Eels F.C.",
+    "shortName": "Henderson Eels",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sol-henderson-eels.svg",
+    "reputation": 41,
+    "transferBudget": 50000,
+    "wageBudget": 180000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-kossa-fc",
+    "name": "Kossa F.C.",
+    "shortName": "Kossa",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sol-kossa-fc.svg",
+    "reputation": 38,
+    "transferBudget": 30000,
+    "wageBudget": 120000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-laugu-united",
+    "name": "Laugu United F.C.",
+    "shortName": "Laugu United",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-laugu-united.svg",
+    "reputation": 36,
+    "transferBudget": 20000,
+    "wageBudget": 90000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-waneagu-united",
+    "name": "Waneagu United F.C.",
+    "shortName": "Waneagu United",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sol-waneagu-united.svg",
+    "reputation": 35,
+    "transferBudget": 15000,
+    "wageBudget": 75000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-real-kakamora",
+    "name": "Real Kakamora F.C.",
+    "shortName": "Real Kakamora",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 22000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-real-kakamora.svg",
+    "reputation": 34,
+    "transferBudget": 12000,
+    "wageBudget": 60000,
+    "competitionId": "competition:sol-telekom-s-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

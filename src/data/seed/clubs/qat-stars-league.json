@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:qat-al-sadd",
+    "name": "Al Sadd SC",
+    "shortName": "Al-Sadd",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Jassim bin Hamad Stadium",
+    "capacity": 12946,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/qat-al-sadd.svg",
+    "reputation": 74,
+    "transferBudget": 7500000,
+    "wageBudget": 14500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-rayyan",
+    "name": "Al-Rayyan SC",
+    "shortName": "Al-Rayyan",
+    "countryId": "country:qat",
+    "city": "Al Rayyan",
+    "stadium": "Ahmad bin Ali Stadium",
+    "capacity": 45032,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/qat-al-rayyan.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-gharafa",
+    "name": "Al-Gharafa SC",
+    "shortName": "Al-Gharafa",
+    "countryId": "country:qat",
+    "city": "Al Rayyan",
+    "stadium": "Thani bin Jassim Stadium",
+    "capacity": 21175,
+    "founded": 1979,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/qat-al-gharafa.svg",
+    "reputation": 71,
+    "transferBudget": 4800000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-arabi",
+    "name": "Al-Arabi SC",
+    "shortName": "Al-Arabi",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Grand Hamad Stadium",
+    "capacity": 13000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-arabi.svg",
+    "reputation": 70,
+    "transferBudget": 4200000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-duhail",
+    "name": "Al-Duhail SC",
+    "shortName": "Al-Duhail",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Abdullah bin Khalifa Stadium",
+    "capacity": 9000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#4A4A4A"
+    },
+    "logo": "/assets/clubs/qat-al-duhail.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-wakrah",
+    "name": "Al-Wakrah SC",
+    "shortName": "Al-Wakrah",
+    "countryId": "country:qat",
+    "city": "Al Wakrah",
+    "stadium": "Al Janoub Stadium",
+    "capacity": 44325,
+    "founded": 1959,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-wakrah.svg",
+    "reputation": 68,
+    "transferBudget": 3200000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-umm-salal",
+    "name": "Umm Salal SC",
+    "shortName": "Umm Salal",
+    "countryId": "country:qat",
+    "city": "Umm Salal",
+    "stadium": "Thani bin Jassim Stadium",
+    "capacity": 21175,
+    "founded": 1979,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/qat-umm-salal.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-qatar-sc",
+    "name": "Qatar SC",
+    "shortName": "Qatar SC",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Suheim bin Hamad Stadium",
+    "capacity": 12000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/qat-qatar-sc.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-shamal",
+    "name": "Al-Shamal SC",
+    "shortName": "Al-Shamal",
+    "countryId": "country:qat",
+    "city": "Madinat ash Shamal",
+    "stadium": "Al-Bayt Stadium",
+    "capacity": 68895,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-shamal.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-ahli",
+    "name": "Al-Ahli SC (Doha)",
+    "shortName": "Al-Ahli Doha",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Hamad bin Khalifa Stadium",
+    "capacity": 12000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-ahli.svg",
+    "reputation": 63,
+    "transferBudget": 1400000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

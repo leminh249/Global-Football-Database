@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:irn-persepolis",
+    "name": "Persepolis F.C.",
+    "shortName": "Persepolis",
+    "countryId": "country:irn",
+    "city": "Tehran",
+    "stadium": "Azadi Stadium",
+    "capacity": 78116,
+    "founded": 1963,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-persepolis.svg",
+    "reputation": 74,
+    "transferBudget": 6500000,
+    "wageBudget": 13500000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-esteghlal",
+    "name": "Esteghlal F.C.",
+    "shortName": "Esteghlal",
+    "countryId": "country:irn",
+    "city": "Tehran",
+    "stadium": "Azadi Stadium",
+    "capacity": 78116,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-esteghlal.svg",
+    "reputation": 73,
+    "transferBudget": 6000000,
+    "wageBudget": 12500000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-sepahan",
+    "name": "Sepahan S.C.",
+    "shortName": "Sepahan",
+    "countryId": "country:irn",
+    "city": "Isfahan",
+    "stadium": "Naghsh-e Jahan Stadium",
+    "capacity": 75000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irn-sepahan.svg",
+    "reputation": 73,
+    "transferBudget": 6000000,
+    "wageBudget": 12500000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-tractor",
+    "name": "Tractor S.C.",
+    "shortName": "Tractor",
+    "countryId": "country:irn",
+    "city": "Tabriz",
+    "stadium": "Yadegar-e Emam Stadium",
+    "capacity": 66833,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-tractor.svg",
+    "reputation": 71,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-foolad",
+    "name": "Foolad Khuzestan F.C.",
+    "shortName": "Foolad",
+    "countryId": "country:irn",
+    "city": "Ahvaz",
+    "stadium": "Foolad Arena",
+    "capacity": 30655,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/irn-foolad.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-gol-gohar",
+    "name": "Gol Gohar Sirjan F.C.",
+    "shortName": "Gol Gohar",
+    "countryId": "country:irn",
+    "city": "Sirjan",
+    "stadium": "Imam Ali Stadium",
+    "capacity": 8000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-gol-gohar.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-malavan",
+    "name": "Malavan F.C.",
+    "shortName": "Malavan",
+    "countryId": "country:irn",
+    "city": "Bandar-e Anzali",
+    "stadium": "Sirous Ghayeghran Stadium",
+    "capacity": 8000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/irn-malavan.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-aluminium-arak",
+    "name": "Aluminium Arak F.C.",
+    "shortName": "Aluminium Arak",
+    "countryId": "country:irn",
+    "city": "Arak",
+    "stadium": "Imam Khomeini Stadium",
+    "capacity": 15000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-aluminium-arak.svg",
+    "reputation": 63,
+    "transferBudget": 1300000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-zob-ahan",
+    "name": "Zob Ahan Esfahan F.C.",
+    "shortName": "Zob Ahan",
+    "countryId": "country:irn",
+    "city": "Isfahan",
+    "stadium": "Fooladshahr Stadium",
+    "capacity": 15000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-zob-ahan.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-shams-azar",
+    "name": "Shams Azar F.C.",
+    "shortName": "Shams Azar",
+    "countryId": "country:irn",
+    "city": "Qazvin",
+    "stadium": "Sardar Azadegan Stadium",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-shams-azar.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-paykan",
+    "name": "Paykan F.C.",
+    "shortName": "Paykan",
+    "countryId": "country:irn",
+    "city": "Tehran",
+    "stadium": "Dastgerdi Stadium",
+    "capacity": 8250,
+    "founded": 1967,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-paykan.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-nassaji-mazandaran",
+    "name": "F.C. Nassaji Mazandaran",
+    "shortName": "Nassaji",
+    "countryId": "country:irn",
+    "city": "Qaem Shahr",
+    "stadium": "Vatani Stadium",
+    "capacity": 15000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/irn-nassaji-mazandaran.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:irn-persian-gulf-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

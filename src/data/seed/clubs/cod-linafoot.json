@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:cod-tp-mazembe",
+    "name": "TP Mazembe",
+    "shortName": "Mazembe",
+    "countryId": "country:cod",
+    "city": "Lubumbashi",
+    "stadium": "Stade TP Mazembe",
+    "capacity": 18500,
+    "founded": 1939,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-tp-mazembe.svg",
+    "reputation": 67,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-maniema-union",
+    "name": "AS Maniema Union",
+    "shortName": "Maniema Union",
+    "countryId": "country:cod",
+    "city": "Kindu",
+    "stadium": "Stade Joseph Kabila",
+    "capacity": 22000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-as-maniema-union.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-fc-saint-eloi-lupopo",
+    "name": "FC Saint-Éloi Lupopo",
+    "shortName": "Lupopo",
+    "countryId": "country:cod",
+    "city": "Lubumbashi",
+    "stadium": "Stade Frédéric Kibassa Maliba",
+    "capacity": 35000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cod-fc-saint-eloi-lupopo.svg",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-vita-club",
+    "name": "AS Vita Club",
+    "shortName": "Vita Club",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade des Martyrs",
+    "capacity": 80000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cod-as-vita-club.svg",
+    "reputation": 65,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-cs-don-bosco",
+    "name": "CS Don Bosco",
+    "shortName": "Don Bosco",
+    "countryId": "country:cod",
+    "city": "Lubumbashi",
+    "stadium": "Stade TP Mazembe",
+    "capacity": 18500,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-cs-don-bosco.svg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-dauphins-noirs",
+    "name": "AS Dauphins Noirs",
+    "shortName": "Dauphins Noirs",
+    "countryId": "country:cod",
+    "city": "Goma",
+    "stadium": "Stade de l'Unité",
+    "capacity": 10000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-dauphins-noirs.svg",
+    "reputation": 56,
+    "transferBudget": 420000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-fc-les-aigles-du-congo",
+    "name": "FC Les Aigles du Congo",
+    "shortName": "Aigles du Congo",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade des Martyrs",
+    "capacity": 80000,
+    "founded": 2023,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-fc-les-aigles-du-congo.svg",
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-dc-motema-pembe",
+    "name": "DC Motema Pembe",
+    "shortName": "Motema Pembe",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade Tata Raphaël",
+    "capacity": 50000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-dc-motema-pembe.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-lubumbashi-sport",
+    "name": "FC Lubumbashi Sport",
+    "shortName": "Lubumbashi Sport",
+    "countryId": "country:cod",
+    "city": "Lubumbashi",
+    "stadium": "Stade Frédéric Kibassa Maliba",
+    "capacity": 35000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-lubumbashi-sport.svg",
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-blessing-fc",
+    "name": "Blessing FC",
+    "shortName": "Blessing",
+    "countryId": "country:cod",
+    "city": "Kolwezi",
+    "stadium": "Stade Dominique Diur",
+    "capacity": 5000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-blessing-fc.svg",
+    "reputation": 54,
+    "transferBudget": 300000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-sm-sanga-balende",
+    "name": "SM Sanga Balende",
+    "shortName": "Sanga Balende",
+    "countryId": "country:cod",
+    "city": "Mbuji-Mayi",
+    "stadium": "Stade Kashala Bonzola",
+    "capacity": 25000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-sm-sanga-balende.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-simba",
+    "name": "AS Simba Kamikaze",
+    "shortName": "Simba Kolwezi",
+    "countryId": "country:cod",
+    "city": "Kolwezi",
+    "stadium": "Stade Manika",
+    "capacity": 3000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-as-simba.svg",
+    "reputation": 53,
+    "transferBudget": 250000,
+    "wageBudget": 850000,
+    "competitionId": "competition:cod-linafoot",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

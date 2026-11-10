@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:swe-malmo-ff",
+    "name": "Malmö FF",
+    "shortName": "Malmö FF",
+    "countryId": "country:swe",
+    "city": "Malmö",
+    "stadium": "Eleda Stadion",
+    "capacity": 22500,
+    "founded": 1910,
+    "colors": {
+      "primary": "#75B2DD",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swe-malmo-ff.svg",
+    "reputation": 77,
+    "transferBudget": 12000000,
+    "wageBudget": 24000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-djurgardens-if",
+    "name": "Djurgårdens IF Fotboll",
+    "shortName": "Djurgården",
+    "countryId": "country:swe",
+    "city": "Stockholm",
+    "stadium": "Tele2 Arena",
+    "capacity": 30000,
+    "founded": 1891,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/swe-djurgardens-if.svg",
+    "reputation": 74,
+    "transferBudget": 7000000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-hammarby-if",
+    "name": "Hammarby Fotboll",
+    "shortName": "Hammarby",
+    "countryId": "country:swe",
+    "city": "Stockholm",
+    "stadium": "Tele2 Arena",
+    "capacity": 30000,
+    "founded": 1897,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swe-hammarby-if.svg",
+    "reputation": 73,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-aik",
+    "name": "AIK Fotboll",
+    "shortName": "AIK",
+    "countryId": "country:swe",
+    "city": "Stockholm",
+    "stadium": "Strawberry Arena",
+    "capacity": 50000,
+    "founded": 1891,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/swe-aik.svg",
+    "reputation": 73,
+    "transferBudget": 6500000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-if-elfsborg",
+    "name": "IF Elfsborg",
+    "shortName": "Elfsborg",
+    "countryId": "country:swe",
+    "city": "Borås",
+    "stadium": "Borås Arena",
+    "capacity": 16200,
+    "founded": 1904,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-if-elfsborg.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-bk-hacken",
+    "name": "BK Häcken",
+    "shortName": "Häcken",
+    "countryId": "country:swe",
+    "city": "Gothenburg",
+    "stadium": "Bravida Arena",
+    "capacity": 6300,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-bk-hacken.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11500000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-ifk-goteborg",
+    "name": "IFK Göteborg",
+    "shortName": "IFK Göteborg",
+    "countryId": "country:swe",
+    "city": "Gothenburg",
+    "stadium": "Gamla Ullevi",
+    "capacity": 18600,
+    "founded": 1904,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swe-ifk-goteborg.svg",
+    "reputation": 71,
+    "transferBudget": 4500000,
+    "wageBudget": 10500000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-ifk-norrkoping",
+    "name": "IFK Norrköping",
+    "shortName": "Norrköping",
+    "countryId": "country:swe",
+    "city": "Norrköping",
+    "stadium": "PlatinumCars Arena",
+    "capacity": 16000,
+    "founded": 1897,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swe-ifk-norrkoping.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-mjallby-aif",
+    "name": "Mjällby AIF",
+    "shortName": "Mjällby",
+    "countryId": "country:swe",
+    "city": "Hällevik",
+    "stadium": "Strandvallen",
+    "capacity": 6000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-mjallby-aif.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-ik-sirius",
+    "name": "IK Sirius Fotboll",
+    "shortName": "Sirius",
+    "countryId": "country:swe",
+    "city": "Uppsala",
+    "stadium": "Studenternas IP",
+    "capacity": 10250,
+    "founded": 1907,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-ik-sirius.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-halmstads-bk",
+    "name": "Halmstads BK",
+    "shortName": "Halmstad",
+    "countryId": "country:swe",
+    "city": "Halmstad",
+    "stadium": "Örjans Vall",
+    "capacity": 10800,
+    "founded": 1914,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-halmstads-bk.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swe-gais",
+    "name": "GAIS",
+    "shortName": "GAIS",
+    "countryId": "country:swe",
+    "city": "Gothenburg",
+    "stadium": "Gamla Ullevi",
+    "capacity": 18600,
+    "founded": 1894,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/swe-gais.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:swe-allsvenskan",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:hai-violette-ac",
+    "name": "Violette Athletic Club",
+    "shortName": "Violette",
+    "countryId": "country:hai",
+    "city": "Port-au-Prince",
+    "stadium": "Stade Sylvio Cator",
+    "capacity": 10500,
+    "founded": 1918,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-violette-ac.svg",
+    "reputation": 51,
+    "transferBudget": 500000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-arcahaie-fc",
+    "name": "Arcahaie F.C.",
+    "shortName": "Arcahaie",
+    "countryId": "country:hai",
+    "city": "Arcahaie",
+    "stadium": "Parc National du Drapeau",
+    "capacity": 3000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/hai-arcahaie-fc.svg",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-as-capoise",
+    "name": "Association Sportive Capoise",
+    "shortName": "AS Capoise",
+    "countryId": "country:hai",
+    "city": "Cap-Haïtien",
+    "stadium": "Parc Saint-Victor",
+    "capacity": 9500,
+    "founded": 1930,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hai-as-capoise.svg",
+    "reputation": 47,
+    "transferBudget": 300000,
+    "wageBudget": 850000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-real-du-cap",
+    "name": "Real Hope FA",
+    "shortName": "Real du Cap",
+    "countryId": "country:hai",
+    "city": "Cap-Haïtien",
+    "stadium": "Parc Saint-Victor",
+    "capacity": 9500,
+    "founded": 2014,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-real-du-cap.svg",
+    "reputation": 46,
+    "transferBudget": 250000,
+    "wageBudget": 750000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-don-bosco",
+    "name": "Don Bosco F.C.",
+    "shortName": "Don Bosco",
+    "countryId": "country:hai",
+    "city": "Pétion-Ville",
+    "stadium": "Parc Sainte-Thérèse",
+    "capacity": 5000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hai-don-bosco.svg",
+    "reputation": 46,
+    "transferBudget": 250000,
+    "wageBudget": 750000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-fica",
+    "name": "Football Inter Club Association",
+    "shortName": "FICA",
+    "countryId": "country:hai",
+    "city": "Cap-Haïtien",
+    "stadium": "Parc Saint-Victor",
+    "capacity": 9500,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/hai-fica.svg",
+    "reputation": 45,
+    "transferBudget": 220000,
+    "wageBudget": 650000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-tempete-fc",
+    "name": "Tempête F.C.",
+    "shortName": "Tempête",
+    "countryId": "country:hai",
+    "city": "Saint-Marc",
+    "stadium": "Parc Levelt",
+    "capacity": 10000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-tempete-fc.svg",
+    "reputation": 44,
+    "transferBudget": 180000,
+    "wageBudget": 550000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-baltimore-sc",
+    "name": "Baltimore S.C.",
+    "shortName": "Baltimore",
+    "countryId": "country:hai",
+    "city": "Saint-Marc",
+    "stadium": "Parc Levelt",
+    "capacity": 10000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-baltimore-sc.svg",
+    "reputation": 44,
+    "transferBudget": 180000,
+    "wageBudget": 550000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-cavaly-as",
+    "name": "Cavaly A.S.",
+    "shortName": "Cavaly",
+    "countryId": "country:hai",
+    "city": "Léogâne",
+    "stadium": "Parc Gérard Christophe",
+    "capacity": 2000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-cavaly-as.svg",
+    "reputation": 42,
+    "transferBudget": 120000,
+    "wageBudget": 420000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-racing-fc-des-gonaives",
+    "name": "Racing F.C. des Gonaïves",
+    "shortName": "Racing Gonaïves",
+    "countryId": "country:hai",
+    "city": "Gonaïves",
+    "stadium": "Parc Stenio Vincent",
+    "capacity": 1500,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hai-racing-fc-des-gonaives.svg",
+    "reputation": 41,
+    "transferBudget": 100000,
+    "wageBudget": 350000,
+    "competitionId": "competition:hai-ligue-haitienne",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

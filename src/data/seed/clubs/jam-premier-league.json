@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:jam-cavalier-fc",
+    "name": "Cavalier F.C.",
+    "shortName": "Cavalier",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Stadium East",
+    "capacity": 3000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jam-cavalier-fc.svg",
+    "reputation": 56,
+    "transferBudget": 800000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-mount-pleasant",
+    "name": "Mount Pleasant Football Academy",
+    "shortName": "Mount Pleasant",
+    "countryId": "country:jam",
+    "city": "Runaway Bay",
+    "stadium": "Drax Hall Sports Complex",
+    "capacity": 2000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-mount-pleasant.svg",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-arnett-gardens",
+    "name": "Arnett Gardens F.C.",
+    "shortName": "Arnett Gardens",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Anthony Spaulding Sports Complex",
+    "capacity": 7000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jam-arnett-gardens.svg",
+    "reputation": 54,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-waterhouse",
+    "name": "Waterhouse F.C.",
+    "shortName": "Waterhouse",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Waterhouse Stadium",
+    "capacity": 5000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/jam-waterhouse.svg",
+    "reputation": 53,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-portmore-united",
+    "name": "Portmore United F.C.",
+    "shortName": "Portmore United",
+    "countryId": "country:jam",
+    "city": "Portmore",
+    "stadium": "Ferdie Neita Sports Complex",
+    "capacity": 3000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-portmore-united.svg",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-tivoli-gardens",
+    "name": "Tivoli Gardens F.C.",
+    "shortName": "Tivoli Gardens",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Railway Oval",
+    "capacity": 3000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jam-tivoli-gardens.svg",
+    "reputation": 51,
+    "transferBudget": 350000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-montego-bay-united",
+    "name": "Montego Bay United F.C.",
+    "shortName": "Montego Bay",
+    "countryId": "country:jam",
+    "city": "Montego Bay",
+    "stadium": "Montego Bay Sports Complex",
+    "capacity": 7000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-montego-bay-united.svg",
+    "reputation": 50,
+    "transferBudget": 300000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-harbour-view",
+    "name": "Harbour View F.C.",
+    "shortName": "Harbour View",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Harbour View Stadium",
+    "capacity": 7000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/jam-harbour-view.svg",
+    "reputation": 50,
+    "transferBudget": 300000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-dunbeholden",
+    "name": "Dunbeholden F.C.",
+    "shortName": "Dunbeholden",
+    "countryId": "country:jam",
+    "city": "Spanish Town",
+    "stadium": "Prison Oval",
+    "capacity": 2000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/jam-dunbeholden.svg",
+    "reputation": 48,
+    "transferBudget": 200000,
+    "wageBudget": 850000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-vere-united",
+    "name": "Vere United F.C.",
+    "shortName": "Vere United",
+    "countryId": "country:jam",
+    "city": "Hayes",
+    "stadium": "Wembley Centre of Excellence",
+    "capacity": 1000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/jam-vere-united.svg",
+    "reputation": 46,
+    "transferBudget": 150000,
+    "wageBudget": 700000,
+    "competitionId": "competition:jam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

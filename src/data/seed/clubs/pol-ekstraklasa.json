@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:pol-jagiellonia-bialystok",
+    "name": "Jagiellonia Białystok",
+    "shortName": "Jagiellonia",
+    "countryId": "country:pol",
+    "city": "Białystok",
+    "stadium": "Chorten Arena",
+    "capacity": 22386,
+    "founded": 1920,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pol-jagiellonia-bialystok.svg",
+    "reputation": 74,
+    "transferBudget": 7000000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-slask-wroclaw",
+    "name": "WKS Śląsk Wrocław",
+    "shortName": "Śląsk",
+    "countryId": "country:pol",
+    "city": "Wrocław",
+    "stadium": "Tarczyński Arena",
+    "capacity": 45105,
+    "founded": 1947,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pol-slask-wroclaw.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-legia-warsaw",
+    "name": "Legia Warszawa",
+    "shortName": "Legia",
+    "countryId": "country:pol",
+    "city": "Warsaw",
+    "stadium": "Stadion Wojska Polskiego",
+    "capacity": 31103,
+    "founded": 1916,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/pol-legia-warsaw.svg",
+    "reputation": 76,
+    "transferBudget": 11000000,
+    "wageBudget": 22000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-lech-poznan",
+    "name": "KKS Lech Poznań",
+    "shortName": "Lech Poznań",
+    "countryId": "country:pol",
+    "city": "Poznań",
+    "stadium": "Enea Stadion",
+    "capacity": 42837,
+    "founded": 1922,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pol-lech-poznan.svg",
+    "reputation": 75,
+    "transferBudget": 9500000,
+    "wageBudget": 19000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-rakow-czestochowa",
+    "name": "Raków Częstochowa",
+    "shortName": "Raków",
+    "countryId": "country:pol",
+    "city": "Częstochowa",
+    "stadium": "Miejski Stadion Piłkarski Raków",
+    "capacity": 5500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/pol-rakow-czestochowa.svg",
+    "reputation": 74,
+    "transferBudget": 8000000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-gornik-zabrze",
+    "name": "Górnik Zabrze",
+    "shortName": "Górnik",
+    "countryId": "country:pol",
+    "city": "Zabrze",
+    "stadium": "Arena Zabrze",
+    "capacity": 24563,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/pol-gornik-zabrze.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-pogon-szczecin",
+    "name": "Pogoń Szczecin",
+    "shortName": "Pogoń",
+    "countryId": "country:pol",
+    "city": "Szczecin",
+    "stadium": "Stadion Miejski im. Floriana Krygiera",
+    "capacity": 21163,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#800000"
+    },
+    "logo": "/assets/clubs/pol-pogon-szczecin.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11500000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-cracovia",
+    "name": "KS Cracovia",
+    "shortName": "Cracovia",
+    "countryId": "country:pol",
+    "city": "Kraków",
+    "stadium": "Stadion Cracovii",
+    "capacity": 15114,
+    "founded": 1906,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pol-cracovia.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-widzew-lodz",
+    "name": "Widzew Łódź",
+    "shortName": "Widzew",
+    "countryId": "country:pol",
+    "city": "Łódź",
+    "stadium": "Stadion Miejski Widzewa",
+    "capacity": 18018,
+    "founded": 1910,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pol-widzew-lodz.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-zaglebie-lubin",
+    "name": "Zagłębie Lubin",
+    "shortName": "Zagłębie",
+    "countryId": "country:pol",
+    "city": "Lubin",
+    "stadium": "Stadion Zagłębia Lubin",
+    "capacity": 16068,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pol-zaglebie-lubin.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-piast-gliwice",
+    "name": "GKS Piast Gliwice",
+    "shortName": "Piast",
+    "countryId": "country:pol",
+    "city": "Gliwice",
+    "stadium": "Stadion Miejski w Gliwicach",
+    "capacity": 9913,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pol-piast-gliwice.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pol-korona-kielce",
+    "name": "Korona Kielce",
+    "shortName": "Korona",
+    "countryId": "country:pol",
+    "city": "Kielce",
+    "stadium": "Suzuki Arena",
+    "capacity": 15550,
+    "founded": 1973,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pol-korona-kielce.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:pol-ekstraklasa",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

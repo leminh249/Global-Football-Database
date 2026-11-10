@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:uae-al-wasl",
+    "name": "Al-Wasl F.C.",
+    "shortName": "Al-Wasl",
+    "countryId": "country:uae",
+    "city": "Dubai",
+    "stadium": "Zabeel Stadium",
+    "capacity": 8439,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uae-al-wasl.svg",
+    "reputation": 73,
+    "transferBudget": 6500000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-shabab-al-ahli",
+    "name": "Shabab Al-Ahli Club",
+    "shortName": "Shabab Al-Ahli",
+    "countryId": "country:uae",
+    "city": "Dubai",
+    "stadium": "Rashid Stadium",
+    "capacity": 12000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/uae-shabab-al-ahli.svg",
+    "reputation": 73,
+    "transferBudget": 6500000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-ain",
+    "name": "Al-Ain FC",
+    "shortName": "Al-Ain",
+    "countryId": "country:uae",
+    "city": "Al Ain",
+    "stadium": "Hazza bin Zayed Stadium",
+    "capacity": 25053,
+    "founded": 1968,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-al-ain.svg",
+    "reputation": 74,
+    "transferBudget": 7500000,
+    "wageBudget": 14500000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-wahda",
+    "name": "Al-Wahda FC",
+    "shortName": "Al-Wahda",
+    "countryId": "country:uae",
+    "city": "Abu Dhabi",
+    "stadium": "Al Nahyan Stadium",
+    "capacity": 15000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uae-al-wahda.svg",
+    "reputation": 71,
+    "transferBudget": 4800000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-sharjah",
+    "name": "Sharjah FC",
+    "shortName": "Sharjah",
+    "countryId": "country:uae",
+    "city": "Sharjah",
+    "stadium": "Sharjah Stadium",
+    "capacity": 12000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/uae-sharjah.svg",
+    "reputation": 71,
+    "transferBudget": 4800000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-nasr",
+    "name": "Al-Nasr SC (Dubai)",
+    "shortName": "Al-Nasr Dubai",
+    "countryId": "country:uae",
+    "city": "Dubai",
+    "stadium": "Al-Maktoum Stadium",
+    "capacity": 15058,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-al-nasr.svg",
+    "reputation": 69,
+    "transferBudget": 3800000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-jazira",
+    "name": "Al-Jazira Club",
+    "shortName": "Al-Jazira",
+    "countryId": "country:uae",
+    "city": "Abu Dhabi",
+    "stadium": "Mohammed bin Zayed Stadium",
+    "capacity": 42056,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uae-al-jazira.svg",
+    "reputation": 69,
+    "transferBudget": 3800000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-ajman",
+    "name": "Ajman Club",
+    "shortName": "Ajman",
+    "countryId": "country:uae",
+    "city": "Ajman",
+    "stadium": "Rashid bin Saeed Stadium",
+    "capacity": 5537,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-ajman.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-baniyas",
+    "name": "Baniyas Club",
+    "shortName": "Baniyas",
+    "countryId": "country:uae",
+    "city": "Abu Dhabi",
+    "stadium": "Baniyas Stadium",
+    "capacity": 9047,
+    "founded": 1982,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-baniyas.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-khor-fakkan",
+    "name": "Khor Fakkan Club",
+    "shortName": "Khor Fakkan",
+    "countryId": "country:uae",
+    "city": "Khor Fakkan",
+    "stadium": "Saqr bin Mohammad al Qassimi Stadium",
+    "capacity": 7500,
+    "founded": 1981,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-khor-fakkan.svg",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

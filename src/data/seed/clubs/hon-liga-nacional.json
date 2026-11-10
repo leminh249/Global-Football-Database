@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:hon-olimpia",
+    "name": "C.D. Olimpia",
+    "shortName": "Olimpia",
+    "countryId": "country:hon",
+    "city": "Tegucigalpa",
+    "stadium": "Estadio Nacional Chelato Uclés",
+    "capacity": 35000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/hon-olimpia.svg",
+    "reputation": 63,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-motagua",
+    "name": "F.C. Motagua",
+    "shortName": "Motagua",
+    "countryId": "country:hon",
+    "city": "Tegucigalpa",
+    "stadium": "Estadio Nacional Chelato Uclés",
+    "capacity": 35000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/hon-motagua.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-marathon",
+    "name": "C.D. Marathón",
+    "shortName": "Marathón",
+    "countryId": "country:hon",
+    "city": "San Pedro Sula",
+    "stadium": "Estadio Yankel Rosenthal",
+    "capacity": 5500,
+    "founded": 1925,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/hon-marathon.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-real-espana",
+    "name": "Real C.D. España",
+    "shortName": "Real España",
+    "countryId": "country:hon",
+    "city": "San Pedro Sula",
+    "stadium": "Estadio Francisco Morazán",
+    "capacity": 18000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hon-real-espana.svg",
+    "reputation": 59,
+    "transferBudget": 1000000,
+    "wageBudget": 2900000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-olancho",
+    "name": "Olancho F.C.",
+    "shortName": "Olancho",
+    "countryId": "country:hon",
+    "city": "Juticalpa",
+    "stadium": "Estadio Juan Ramón Brevé Vargas",
+    "capacity": 20000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-olancho.svg",
+    "reputation": 55,
+    "transferBudget": 600000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-victoria",
+    "name": "C.D. Victoria",
+    "shortName": "Victoria",
+    "countryId": "country:hon",
+    "city": "La Ceiba",
+    "stadium": "Estadio Ceibeño",
+    "capacity": 18000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-victoria.svg",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-genesis",
+    "name": "C.D. Génesis",
+    "shortName": "Génesis",
+    "countryId": "country:hon",
+    "city": "Comayagua",
+    "stadium": "Estadio Carlos Miranda",
+    "capacity": 10000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hon-genesis.svg",
+    "reputation": 53,
+    "transferBudget": 420000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-real-sociedad",
+    "name": "C.D. Real Sociedad",
+    "shortName": "Real Sociedad",
+    "countryId": "country:hon",
+    "city": "Tocoa",
+    "stadium": "Estadio Francisco Martínez Durón",
+    "capacity": 6000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-real-sociedad.svg",
+    "reputation": 52,
+    "transferBudget": 350000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-lobos-upnfm",
+    "name": "Lobos UPNFM",
+    "shortName": "UPNFM",
+    "countryId": "country:hon",
+    "city": "Tegucigalpa",
+    "stadium": "Estadio Emilio Williams Agasse",
+    "capacity": 8000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hon-lobos-upnfm.svg",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-juticalpa",
+    "name": "Juticalpa F.C.",
+    "shortName": "Juticalpa",
+    "countryId": "country:hon",
+    "city": "Juticalpa",
+    "stadium": "Estadio Juan Ramón Brevé Vargas",
+    "capacity": 20000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/hon-juticalpa.svg",
+    "reputation": 50,
+    "transferBudget": 250000,
+    "wageBudget": 950000,
+    "competitionId": "competition:hon-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:oma-al-seeb",
+    "name": "Al-Seeb Club",
+    "shortName": "Al-Seeb",
+    "countryId": "country:oma",
+    "city": "Seeb",
+    "stadium": "Al-Seeb Stadium",
+    "capacity": 14000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/oma-al-seeb.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-dhofar",
+    "name": "Dhofar Club",
+    "shortName": "Dhofar",
+    "countryId": "country:oma",
+    "city": "Salalah",
+    "stadium": "Al-Saada Stadium",
+    "capacity": 12000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-dhofar.svg",
+    "reputation": 63,
+    "transferBudget": 2000000,
+    "wageBudget": 5800000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-nahda",
+    "name": "Al-Nahda Club (Oman)",
+    "shortName": "Al-Nahda",
+    "countryId": "country:oma",
+    "city": "Al-Buraimi",
+    "stadium": "Al-Buraimi Sports Complex",
+    "capacity": 17000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-nahda.svg",
+    "reputation": 62,
+    "transferBudget": 1700000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-oman-club",
+    "name": "Oman Club",
+    "shortName": "Oman Club",
+    "countryId": "country:oma",
+    "city": "Muscat",
+    "stadium": "Sultan Qaboos Sports Complex",
+    "capacity": 34000,
+    "founded": 1942,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-oman-club.svg",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-sohar",
+    "name": "Sohar SC",
+    "shortName": "Sohar",
+    "countryId": "country:oma",
+    "city": "Sohar",
+    "stadium": "Sohar Regional Sports Complex",
+    "capacity": 19000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-sohar.svg",
+    "reputation": 57,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-rustaq",
+    "name": "Al-Rustaq SC",
+    "shortName": "Al-Rustaq",
+    "countryId": "country:oma",
+    "city": "Rustaq",
+    "stadium": "Rustaq Sports Complex",
+    "capacity": 17000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-rustaq.svg",
+    "reputation": 56,
+    "transferBudget": 650000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-nasr",
+    "name": "Al-Nasr SC (Salalah)",
+    "shortName": "Al-Nasr Salalah",
+    "countryId": "country:oma",
+    "city": "Salalah",
+    "stadium": "Al-Saada Stadium",
+    "capacity": 12000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-nasr.svg",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-bahla",
+    "name": "Bahla Club",
+    "shortName": "Bahla",
+    "countryId": "country:oma",
+    "city": "Bahla",
+    "stadium": "Nizwa Sports Complex",
+    "capacity": 10000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/oma-bahla.svg",
+    "reputation": 52,
+    "transferBudget": 350000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-ibri",
+    "name": "Ibri Club",
+    "shortName": "Ibri",
+    "countryId": "country:oma",
+    "city": "Ibri",
+    "stadium": "Ibri Youth Complex",
+    "capacity": 15000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/oma-ibri.svg",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-sur",
+    "name": "Sur SC",
+    "shortName": "Sur",
+    "countryId": "country:oma",
+    "city": "Sur",
+    "stadium": "Sur Sports Complex",
+    "capacity": 8000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-sur.svg",
+    "reputation": 53,
+    "transferBudget": 420000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:oma-professional-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

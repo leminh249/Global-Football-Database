@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:nga-enugu-rangers",
+    "name": "Rangers International F.C.",
+    "shortName": "Enugu Rangers",
+    "countryId": "country:nga",
+    "city": "Enugu",
+    "stadium": "Nnamdi Azikiwe Stadium",
+    "capacity": 22000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/nga-enugu-rangers.svg",
+    "reputation": 65,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-remo-stars",
+    "name": "Remo Stars F.C.",
+    "shortName": "Remo Stars",
+    "countryId": "country:nga",
+    "city": "Ikenne",
+    "stadium": "Remo Stars Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-remo-stars.svg",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-enyimba",
+    "name": "Enyimba F.C.",
+    "shortName": "Enyimba",
+    "countryId": "country:nga",
+    "city": "Aba",
+    "stadium": "Enyimba International Stadium",
+    "capacity": 16000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-enyimba.svg",
+    "reputation": 66,
+    "transferBudget": 1800000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-shooting-stars",
+    "name": "Shooting Stars S.C.",
+    "shortName": "Shooting Stars",
+    "countryId": "country:nga",
+    "city": "Ibadan",
+    "stadium": "Lekan Salami Stadium",
+    "capacity": 15000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-shooting-stars.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-plateau-united",
+    "name": "Plateau United F.C.",
+    "shortName": "Plateau United",
+    "countryId": "country:nga",
+    "city": "Jos",
+    "stadium": "New Jos Stadium",
+    "capacity": 44000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/nga-plateau-united.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-lobi-stars",
+    "name": "Lobi Stars F.C.",
+    "shortName": "Lobi Stars",
+    "countryId": "country:nga",
+    "city": "Makurdi",
+    "stadium": "Aper Aku Stadium",
+    "capacity": 15000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-lobi-stars.svg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-rivers-united",
+    "name": "Rivers United F.C.",
+    "shortName": "Rivers United",
+    "countryId": "country:nga",
+    "city": "Port Harcourt",
+    "stadium": "Adokiye Amiesimaka Stadium",
+    "capacity": 38000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-rivers-united.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-bendel-insurance",
+    "name": "Bendel Insurance F.C.",
+    "shortName": "Bendel Insurance",
+    "countryId": "country:nga",
+    "city": "Benin City",
+    "stadium": "Samuel Ogbemudia Stadium",
+    "capacity": 12000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/nga-bendel-insurance.svg",
+    "reputation": 59,
+    "transferBudget": 700000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-kano-pillars",
+    "name": "Kano Pillars F.C.",
+    "shortName": "Kano Pillars",
+    "countryId": "country:nga",
+    "city": "Kano",
+    "stadium": "Sani Abacha Stadium",
+    "capacity": 16000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/nga-kano-pillars.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-katsina-united",
+    "name": "Katsina United F.C.",
+    "shortName": "Katsina United",
+    "countryId": "country:nga",
+    "city": "Katsina",
+    "stadium": "Muhammadu Dikko Stadium",
+    "capacity": 35000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/nga-katsina-united.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-abia-warriors",
+    "name": "Abia Warriors F.C.",
+    "shortName": "Abia Warriors",
+    "countryId": "country:nga",
+    "city": "Umuahia",
+    "stadium": "Umuahia Township Stadium",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-abia-warriors.svg",
+    "reputation": 56,
+    "transferBudget": 420000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-sunshine-stars",
+    "name": "Sunshine Stars F.C.",
+    "shortName": "Sunshine Stars",
+    "countryId": "country:nga",
+    "city": "Akure",
+    "stadium": "Akure Township Stadium",
+    "capacity": 10000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nga-sunshine-stars.svg",
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:nga-npfl",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

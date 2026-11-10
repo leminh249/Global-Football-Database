@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:par-olimpia",
+    "name": "Club Olimpia",
+    "shortName": "Olimpia",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Osvaldo Domínguez Dibb",
+    "capacity": 22000,
+    "founded": 1902,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/par-olimpia.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-cerro-porteno",
+    "name": "Club Cerro Porteño",
+    "shortName": "Cerro Porteño",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio General Pablo Rojas",
+    "capacity": 45000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/par-cerro-porteno.svg",
+    "reputation": 71,
+    "transferBudget": 5000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-libertad",
+    "name": "Club Libertad",
+    "shortName": "Libertad",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio La Huerta",
+    "capacity": 10100,
+    "founded": 1905,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-libertad.svg",
+    "reputation": 71,
+    "transferBudget": 5000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-guarani",
+    "name": "Club Guaraní",
+    "shortName": "Guaraní",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Rogelio Livieres",
+    "capacity": 5380,
+    "founded": 1903,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/par-guarani.svg",
+    "reputation": 66,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-nacional",
+    "name": "Club Nacional",
+    "shortName": "Nacional Asunción",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Arsenio Erico",
+    "capacity": 7500,
+    "founded": 1904,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/par-nacional.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-sportivo-luqueno",
+    "name": "Club Sportivo Luqueño",
+    "shortName": "Sportivo Luqueño",
+    "countryId": "country:par",
+    "city": "Luque",
+    "stadium": "Estadio Feliciano Cáceres",
+    "capacity": 26974,
+    "founded": 1921,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/par-sportivo-luqueno.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-2-de-mayo",
+    "name": "Club Sportivo 2 de Mayo",
+    "shortName": "2 de Mayo",
+    "countryId": "country:par",
+    "city": "Pedro Juan Caballero",
+    "stadium": "Estadio Río Parapití",
+    "capacity": 25000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-2-de-mayo.svg",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-tacuary",
+    "name": "Tacuary FBC",
+    "shortName": "Tacuary",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Toribio Vargas",
+    "capacity": 3000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/par-tacuary.svg",
+    "reputation": 61,
+    "transferBudget": 900000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-sol-de-america",
+    "name": "Club Sol de América",
+    "shortName": "Sol de América",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Luis Alfonso Giagni",
+    "capacity": 11000,
+    "founded": 1909,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-sol-de-america.svg",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-general-caballero",
+    "name": "Club General Caballero JLM",
+    "shortName": "General Caballero",
+    "countryId": "country:par",
+    "city": "Juan León Mallorquín",
+    "stadium": "Estadio Ka'arendy",
+    "capacity": 10120,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/par-general-caballero.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:par-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

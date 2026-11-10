@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:uzb-pakhtakor-tashkent",
+    "name": "Pakhtakor FC",
+    "shortName": "Pakhtakor",
+    "countryId": "country:uzb",
+    "city": "Tashkent",
+    "stadium": "Pakhtakor Central Stadium",
+    "capacity": 35000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/uzb-pakhtakor-tashkent.svg",
+    "reputation": 66,
+    "transferBudget": 3200000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-nasaf",
+    "name": "FC Nasaf",
+    "shortName": "Nasaf",
+    "countryId": "country:uzb",
+    "city": "Qarshi",
+    "stadium": "Markaziy Stadium",
+    "capacity": 16000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-nasaf.svg",
+    "reputation": 65,
+    "transferBudget": 2800000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-navbahor",
+    "name": "FC Navbahor Namangan",
+    "shortName": "Navbahor",
+    "countryId": "country:uzb",
+    "city": "Namangan",
+    "stadium": "Markaziy Stadium",
+    "capacity": 22000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/uzb-navbahor.svg",
+    "reputation": 64,
+    "transferBudget": 2200000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-sogdiana",
+    "name": "FC Sogdiana Jizzakh",
+    "shortName": "Sogdiana",
+    "countryId": "country:uzb",
+    "city": "Jizzakh",
+    "stadium": "Sogdiana Stadium",
+    "capacity": 11650,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/uzb-sogdiana.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-agmk",
+    "name": "FC AGMK",
+    "shortName": "AGMK",
+    "countryId": "country:uzb",
+    "city": "Olmaliq",
+    "stadium": "OKMK Sport Majmuasi",
+    "capacity": 12000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uzb-agmk.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-neftchi-fergana",
+    "name": "FC Neftchi Fergana",
+    "shortName": "Neftchi Fergana",
+    "countryId": "country:uzb",
+    "city": "Fergana",
+    "stadium": "Istiqlol Stadium",
+    "capacity": 20000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-neftchi-fergana.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-bunyodkor",
+    "name": "FC Bunyodkor",
+    "shortName": "Bunyodkor",
+    "countryId": "country:uzb",
+    "city": "Tashkent",
+    "stadium": "Milliy Stadium",
+    "capacity": 34000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-bunyodkor.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-qizilqum",
+    "name": "FC Qizilqum Zarafshon",
+    "shortName": "Qizilqum",
+    "countryId": "country:uzb",
+    "city": "Zarafshan",
+    "stadium": "Yoshlar Stadium",
+    "capacity": 12500,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/uzb-qizilqum.svg",
+    "reputation": 58,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-olympic-tashkent",
+    "name": "FC Olympic Tashkent",
+    "shortName": "Olympic Tashkent",
+    "countryId": "country:uzb",
+    "city": "Tashkent",
+    "stadium": "JAR Stadium",
+    "capacity": 8460,
+    "founded": 2021,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-olympic-tashkent.svg",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-metallurg-bekabad",
+    "name": "FC Metallurg Bekabad",
+    "shortName": "Metallurg",
+    "countryId": "country:uzb",
+    "city": "Bekabad",
+    "stadium": "Metallurg Stadium",
+    "capacity": 15000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FF8000"
+    },
+    "logo": "/assets/clubs/uzb-metallurg-bekabad.svg",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

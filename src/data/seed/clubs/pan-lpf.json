@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:pan-independiente-de-la-chorrera",
+    "name": "C.A. Independiente de La Chorrera",
+    "shortName": "CAI",
+    "countryId": "country:pan",
+    "city": "La Chorrera",
+    "stadium": "Estadio Agustín Sánchez",
+    "capacity": 3000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pan-independiente-de-la-chorrera.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-tauro-fc",
+    "name": "Tauro F.C.",
+    "shortName": "Tauro FC",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Rommel Fernández",
+    "capacity": 32000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-tauro-fc.svg",
+    "reputation": 59,
+    "transferBudget": 1100000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-san-francisco",
+    "name": "San Francisco F.C.",
+    "shortName": "San Francisco",
+    "countryId": "country:pan",
+    "city": "La Chorrera",
+    "stadium": "Estadio Agustín Sánchez",
+    "capacity": 3000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-san-francisco.svg",
+    "reputation": 57,
+    "transferBudget": 850000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-plaza-amador",
+    "name": "C.D. Plaza Amador",
+    "shortName": "Plaza Amador",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Maracaná",
+    "capacity": 5500,
+    "founded": 1955,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pan-plaza-amador.svg",
+    "reputation": 57,
+    "transferBudget": 850000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-sporting-san-miguelito",
+    "name": "Sporting San Miguelito",
+    "shortName": "Sporting SM",
+    "countryId": "country:pan",
+    "city": "San Miguelito",
+    "stadium": "Estadio Los Andes",
+    "capacity": 1450,
+    "founded": 1989,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pan-sporting-san-miguelito.svg",
+    "reputation": 56,
+    "transferBudget": 750000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-alianza-fc",
+    "name": "Alianza F.C.",
+    "shortName": "Alianza Panama",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Javier Cruz",
+    "capacity": 2500,
+    "founded": 1963,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-alianza-fc.svg",
+    "reputation": 54,
+    "transferBudget": 550000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-herrera-fc",
+    "name": "Herrera F.C.",
+    "shortName": "Herrera",
+    "countryId": "country:pan",
+    "city": "Chitré",
+    "stadium": "Estadio Los Milagros",
+    "capacity": 1000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/pan-herrera-fc.svg",
+    "reputation": 52,
+    "transferBudget": 400000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-deportivo-arabe-unido",
+    "name": "C.D. Árabe Unido",
+    "shortName": "Árabe Unido",
+    "countryId": "country:pan",
+    "city": "Colón",
+    "stadium": "Estadio Armando Dely Valdés",
+    "capacity": 1221,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-deportivo-arabe-unido.svg",
+    "reputation": 55,
+    "transferBudget": 650000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-universitario",
+    "name": "C.D. Universitario",
+    "shortName": "Universitario",
+    "countryId": "country:pan",
+    "city": "Penonomé",
+    "stadium": "Estadio Universidad Latina",
+    "capacity": 3500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/pan-universitario.svg",
+    "reputation": 53,
+    "transferBudget": 480000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-umecit",
+    "name": "UMECIT F.C.",
+    "shortName": "Umecit",
+    "countryId": "country:pan",
+    "city": "San Miguelito",
+    "stadium": "Estadio Javier Cruz",
+    "capacity": 2500,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-umecit.svg",
+    "reputation": 50,
+    "transferBudget": 300000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:pan-lpf",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

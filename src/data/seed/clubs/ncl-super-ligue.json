@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:ncl-as-magenta",
+    "name": "AS Magenta",
+    "shortName": "Magenta",
+    "countryId": "country:ncl",
+    "city": "Nouméa",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ncl-as-magenta.svg",
+    "reputation": 43,
+    "transferBudget": 70000,
+    "wageBudget": 220000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-asc-gaica",
+    "name": "ASC Gaïca",
+    "shortName": "Gaïca",
+    "countryId": "country:ncl",
+    "city": "Nouméa",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-asc-gaica.svg",
+    "reputation": 41,
+    "transferBudget": 50000,
+    "wageBudget": 180000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-hienghene-sport",
+    "name": "Hienghène Sport",
+    "shortName": "Hienghène Sport",
+    "countryId": "country:ncl",
+    "city": "Hienghène",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-hienghene-sport.svg",
+    "reputation": 42,
+    "transferBudget": 60000,
+    "wageBudget": 200000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-tiga-sport",
+    "name": "Tiga Sport",
+    "shortName": "Tiga Sport",
+    "countryId": "country:ncl",
+    "city": "Nouméa",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-tiga-sport.svg",
+    "reputation": 39,
+    "transferBudget": 40000,
+    "wageBudget": 140000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-lossi",
+    "name": "AS Lössi",
+    "shortName": "Lössi",
+    "countryId": "country:ncl",
+    "city": "Nouméa",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-as-lossi.svg",
+    "reputation": 37,
+    "transferBudget": 25000,
+    "wageBudget": 100000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-mont-dore",
+    "name": "AS Mont-Dore",
+    "shortName": "Mont-Dore",
+    "countryId": "country:ncl",
+    "city": "Mont-Dore",
+    "stadium": "Stade Boewa",
+    "capacity": 2000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ncl-as-mont-dore.svg",
+    "reputation": 36,
+    "transferBudget": 20000,
+    "wageBudget": 85000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-kunie",
+    "name": "AS Kunié",
+    "shortName": "Kunié",
+    "countryId": "country:ncl",
+    "city": "L'Île-des-Pins",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1989,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ncl-as-kunie.svg",
+    "reputation": 35,
+    "transferBudget": 15000,
+    "wageBudget": 70000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-horizon-patho",
+    "name": "Horizon Patho",
+    "shortName": "Horizon Patho",
+    "countryId": "country:ncl",
+    "city": "La Roche",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ncl-horizon-patho.svg",
+    "reputation": 34,
+    "transferBudget": 12000,
+    "wageBudget": 60000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-sc-ne-drehu",
+    "name": "SC Ne Drehu",
+    "shortName": "Ne Drehu",
+    "countryId": "country:ncl",
+    "city": "Wé",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ncl-sc-ne-drehu.svg",
+    "reputation": 35,
+    "transferBudget": 15000,
+    "wageBudget": 70000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-qanono-sport",
+    "name": "Qanono Sport",
+    "shortName": "Qanono",
+    "countryId": "country:ncl",
+    "city": "Wé",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ncl-qanono-sport.svg",
+    "reputation": 33,
+    "transferBudget": 10000,
+    "wageBudget": 50000,
+    "competitionId": "competition:ncl-super-ligue",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

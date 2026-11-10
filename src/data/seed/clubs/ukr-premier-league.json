@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:ukr-shakhtar-donetsk",
+    "name": "FC Shakhtar Donetsk",
+    "shortName": "Shakhtar",
+    "countryId": "country:ukr",
+    "city": "Donetsk",
+    "stadium": "NSC Olimpiyskiy",
+    "capacity": 70050,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ukr-shakhtar-donetsk.svg",
+    "reputation": 78,
+    "transferBudget": 10500000,
+    "wageBudget": 21000000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-dynamo-kyiv",
+    "name": "FC Dynamo Kyiv",
+    "shortName": "Dynamo Kyiv",
+    "countryId": "country:ukr",
+    "city": "Kyiv",
+    "stadium": "Dynamo Stadium",
+    "capacity": 16873,
+    "founded": 1927,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ukr-dynamo-kyiv.svg",
+    "reputation": 77,
+    "transferBudget": 9000000,
+    "wageBudget": 19000000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-kryvbas-kryvyi-rih",
+    "name": "FC Kryvbas Kryvyi Rih",
+    "shortName": "Kryvbas",
+    "countryId": "country:ukr",
+    "city": "Kryvyi Rih",
+    "stadium": "Hirnyk Stadium",
+    "capacity": 2500,
+    "founded": 1959,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-kryvbas-kryvyi-rih.svg",
+    "reputation": 70,
+    "transferBudget": 2800000,
+    "wageBudget": 5600000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-polissya-zhytomyr",
+    "name": "FC Polissya Zhytomyr",
+    "shortName": "Polissya",
+    "countryId": "country:ukr",
+    "city": "Zhytomyr",
+    "stadium": "Tsentralnyi Stadion",
+    "capacity": 5928,
+    "founded": 1959,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ukr-polissya-zhytomyr.svg",
+    "reputation": 69,
+    "transferBudget": 2500000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-rukh-lviv",
+    "name": "FC Rukh Lviv",
+    "shortName": "Rukh Lviv",
+    "countryId": "country:ukr",
+    "city": "Lviv",
+    "stadium": "Arena Lviv",
+    "capacity": 34915,
+    "founded": 2003,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ukr-rukh-lviv.svg",
+    "reputation": 68,
+    "transferBudget": 2100000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-vorskla-poltava",
+    "name": "FC Vorskla Poltava",
+    "shortName": "Vorskla",
+    "countryId": "country:ukr",
+    "city": "Poltava",
+    "stadium": "Butovsky Vorskla Stadium",
+    "capacity": 24795,
+    "founded": 1955,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-vorskla-poltava.svg",
+    "reputation": 67,
+    "transferBudget": 1800000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-karpaty-lviv",
+    "name": "FC Karpaty Lviv",
+    "shortName": "Karpaty",
+    "countryId": "country:ukr",
+    "city": "Lviv",
+    "stadium": "Ukraina Stadium",
+    "capacity": 27925,
+    "founded": 1963,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-karpaty-lviv.svg",
+    "reputation": 67,
+    "transferBudget": 1800000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-zorya-luhansk",
+    "name": "FC Zorya Luhansk",
+    "shortName": "Zorya",
+    "countryId": "country:ukr",
+    "city": "Luhansk",
+    "stadium": "Slavutych-Arena",
+    "capacity": 12000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-zorya-luhansk.svg",
+    "reputation": 68,
+    "transferBudget": 2100000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-kolos-kovalivka",
+    "name": "FC Kolos Kovalivka",
+    "shortName": "Kolos",
+    "countryId": "country:ukr",
+    "city": "Kovalivka",
+    "stadium": "Kolos Stadium",
+    "capacity": 5050,
+    "founded": 2012,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-kolos-kovalivka.svg",
+    "reputation": 65,
+    "transferBudget": 1300000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-lnz-cherkasy",
+    "name": "FC LNZ Cherkasy",
+    "shortName": "LNZ Cherkasy",
+    "countryId": "country:ukr",
+    "city": "Cherkasy",
+    "stadium": "Cherkasy Arena",
+    "capacity": 10321,
+    "founded": 2006,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-lnz-cherkasy.svg",
+    "reputation": 64,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-oleksandriya",
+    "name": "FC Oleksandriya",
+    "shortName": "Oleksandriya",
+    "countryId": "country:ukr",
+    "city": "Oleksandriya",
+    "stadium": "CSC Nika Stadium",
+    "capacity": 7000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/ukr-oleksandriya.svg",
+    "reputation": 66,
+    "transferBudget": 1500000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-obolon-kyiv",
+    "name": "FC Obolon Kyiv",
+    "shortName": "Obolon",
+    "countryId": "country:ukr",
+    "city": "Kyiv",
+    "stadium": "Obolon Arena",
+    "capacity": 5100,
+    "founded": 2013,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-obolon-kyiv.svg",
+    "reputation": 63,
+    "transferBudget": 900000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:ukr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

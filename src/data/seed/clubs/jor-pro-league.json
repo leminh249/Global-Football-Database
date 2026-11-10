@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:jor-al-hussein-irbid",
+    "name": "Al-Hussein SC (Irbid)",
+    "shortName": "Al-Hussein",
+    "countryId": "country:jor",
+    "city": "Irbid",
+    "stadium": "Al-Hassan Stadium",
+    "capacity": 12000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jor-al-hussein-irbid.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-wehdat",
+    "name": "Al-Wehdat SC",
+    "shortName": "Al-Wehdat",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "Amman International Stadium",
+    "capacity": 17619,
+    "founded": 1956,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/jor-al-wehdat.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-faisaly",
+    "name": "Al-Faisaly SC (Amman)",
+    "shortName": "Al-Faisaly Amman",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "Amman International Stadium",
+    "capacity": 17619,
+    "founded": 1932,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-faisaly.svg",
+    "reputation": 63,
+    "transferBudget": 2000000,
+    "wageBudget": 5800000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-shabab-al-aqaba",
+    "name": "Shabab Al-Aqaba Club",
+    "shortName": "Shabab Al-Aqaba",
+    "countryId": "country:jor",
+    "city": "Aqaba",
+    "stadium": "Al-Aqaba Stadium",
+    "capacity": 3800,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-shabab-al-aqaba.svg",
+    "reputation": 57,
+    "transferBudget": 750000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-ramtha",
+    "name": "Al-Ramtha SC",
+    "shortName": "Al-Ramtha",
+    "countryId": "country:jor",
+    "city": "Ar-Ramtha",
+    "stadium": "Prince Hashim Stadium",
+    "capacity": 5000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-ramtha.svg",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-maan",
+    "name": "FC Ma'an",
+    "shortName": "Ma'an",
+    "countryId": "country:jor",
+    "city": "Ma'an",
+    "stadium": "Princess Haya Stadium",
+    "capacity": 1000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jor-maan.svg",
+    "reputation": 53,
+    "transferBudget": 420000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-mugheer-al-sarhan",
+    "name": "Mugheer Al-Sarhan SC",
+    "shortName": "Mugheer Al-Sarhan",
+    "countryId": "country:jor",
+    "city": "Badiah Gharbiah",
+    "stadium": "Prince Mohammed Stadium",
+    "capacity": 15000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-mugheer-al-sarhan.svg",
+    "reputation": 52,
+    "transferBudget": 350000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-shabab-al-ordon",
+    "name": "Shabab Al-Ordon Club",
+    "shortName": "Shabab Al-Ordon",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "King Abdullah II Stadium",
+    "capacity": 13000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-shabab-al-ordon.svg",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-sahab",
+    "name": "Sahab SC",
+    "shortName": "Sahab",
+    "countryId": "country:jor",
+    "city": "Sahab",
+    "stadium": "King Abdullah II Stadium",
+    "capacity": 13000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-sahab.svg",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-jalil",
+    "name": "Al-Jalil SC (Irbid)",
+    "shortName": "Al-Jalil",
+    "countryId": "country:jor",
+    "city": "Irbid",
+    "stadium": "Al-Hassan Stadium",
+    "capacity": 12000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-jalil.svg",
+    "reputation": 50,
+    "transferBudget": 250000,
+    "wageBudget": 900000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

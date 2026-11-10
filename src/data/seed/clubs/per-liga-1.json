@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:per-universitario",
+    "name": "Club Universitario de Deportes",
+    "shortName": "Universitario",
+    "countryId": "country:per",
+    "city": "Lima",
+    "stadium": "Estadio Monumental \"U\" Marathon",
+    "capacity": 80093,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FFFDD0",
+      "secondary": "#800000"
+    },
+    "logo": "/assets/clubs/per-universitario.svg",
+    "reputation": 72,
+    "transferBudget": 5500000,
+    "wageBudget": 11500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-alianza-lima",
+    "name": "Club Alianza Lima",
+    "shortName": "Alianza Lima",
+    "countryId": "country:per",
+    "city": "Lima",
+    "stadium": "Estadio Alejandro Villanueva",
+    "capacity": 33938,
+    "founded": 1901,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-alianza-lima.svg",
+    "reputation": 71,
+    "transferBudget": 5000000,
+    "wageBudget": 10500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-sporting-cristal",
+    "name": "Club Sporting Cristal",
+    "shortName": "Sporting Cristal",
+    "countryId": "country:per",
+    "city": "Lima",
+    "stadium": "Estadio Alberto Gallardo",
+    "capacity": 11600,
+    "founded": 1955,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-sporting-cristal.svg",
+    "reputation": 70,
+    "transferBudget": 4500000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-melgar",
+    "name": "FBC Melgar",
+    "shortName": "Melgar",
+    "countryId": "country:per",
+    "city": "Arequipa",
+    "stadium": "Estadio Monumental de la UNSA",
+    "capacity": 40370,
+    "founded": 1915,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/per-melgar.svg",
+    "reputation": 68,
+    "transferBudget": 3500000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-cusco-fc",
+    "name": "Cusco F.C.",
+    "shortName": "Cusco FC",
+    "countryId": "country:per",
+    "city": "Cusco",
+    "stadium": "Estadio Inca Garcilaso de la Vega",
+    "capacity": 42056,
+    "founded": 2009,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/per-cusco-fc.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-cienciano",
+    "name": "Club Cienciano",
+    "shortName": "Cienciano",
+    "countryId": "country:per",
+    "city": "Cusco",
+    "stadium": "Estadio Inca Garcilaso de la Vega",
+    "capacity": 42056,
+    "founded": 1901,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-cienciano.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-adt",
+    "name": "Asociación Deportiva Tarma",
+    "shortName": "ADT",
+    "countryId": "country:per",
+    "city": "Tarma",
+    "stadium": "Estadio Unión Tarma",
+    "capacity": 9100,
+    "founded": 1929,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-adt.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-deportivo-garcilaso",
+    "name": "C.D. Garcilaso",
+    "shortName": "Deportivo Garcilaso",
+    "countryId": "country:per",
+    "city": "Cusco",
+    "stadium": "Estadio Inca Garcilaso de la Vega",
+    "capacity": 42056,
+    "founded": 1957,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-deportivo-garcilaso.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-sport-huancayo",
+    "name": "C.D. Sport Huancayo",
+    "shortName": "Sport Huancayo",
+    "countryId": "country:per",
+    "city": "Huancayo",
+    "stadium": "Estadio Huancayo",
+    "capacity": 20000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/per-sport-huancayo.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-universidad-cesar-vallejo",
+    "name": "Club Universidad César Vallejo",
+    "shortName": "César Vallejo",
+    "countryId": "country:per",
+    "city": "Trujillo",
+    "stadium": "Estadio Mansiche",
+    "capacity": 25036,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FF8000"
+    },
+    "logo": "/assets/clubs/per-universidad-cesar-vallejo.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-utc",
+    "name": "Universidad Técnica de Cajamarca",
+    "shortName": "UTC",
+    "countryId": "country:per",
+    "city": "Cajamarca",
+    "stadium": "Estadio Héroes de San Ramón",
+    "capacity": 18000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/per-utc.svg",
+    "reputation": 60,
+    "transferBudget": 900000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:per-sport-boys",
+    "name": "Sport Boys Association",
+    "shortName": "Sport Boys",
+    "countryId": "country:per",
+    "city": "Callao",
+    "stadium": "Estadio Miguel Grau",
+    "capacity": 17000,
+    "founded": 1927,
+    "colors": {
+      "primary": "#FF69B4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/per-sport-boys.svg",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:per-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

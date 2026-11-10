@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cuw-jong-holland",
+    "name": "CRKSV Jong Holland",
+    "shortName": "Jong Holland",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-jong-holland.svg",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-subt",
+    "name": "Sport Unie Brion Trappers",
+    "shortName": "SUBT",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Dr. Antoine Maduro Stadium",
+    "capacity": 7000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cuw-subt.svg",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 950000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-scherpenheuvel",
+    "name": "RKSV Scherpenheuvel",
+    "shortName": "Scherpenheuvel",
+    "countryId": "country:cuw",
+    "city": "Scherpenheuvel",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-scherpenheuvel.svg",
+    "reputation": 47,
+    "transferBudget": 300000,
+    "wageBudget": 850000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-victory-boys",
+    "name": "C.V.V. Victory Boys",
+    "shortName": "Victory Boys",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cuw-victory-boys.svg",
+    "reputation": 45,
+    "transferBudget": 220000,
+    "wageBudget": 650000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-undeba",
+    "name": "SV Undeba",
+    "shortName": "Undeba",
+    "countryId": "country:cuw",
+    "city": "Banda Abou",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-undeba.svg",
+    "reputation": 44,
+    "transferBudget": 180000,
+    "wageBudget": 550000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-centro-dominguito",
+    "name": "SV Centro Dominguito",
+    "shortName": "Centro Dominguito",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cuw-centro-dominguito.svg",
+    "reputation": 43,
+    "transferBudget": 140000,
+    "wageBudget": 450000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-sithoc",
+    "name": "SV Sithoc",
+    "shortName": "Sithoc",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1942,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-sithoc.svg",
+    "reputation": 42,
+    "transferBudget": 110000,
+    "wageBudget": 380000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-inter-willemstad",
+    "name": "Inter Willemstad",
+    "shortName": "Inter Willemstad",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/cuw-inter-willemstad.svg",
+    "reputation": 40,
+    "transferBudget": 80000,
+    "wageBudget": 300000,
+    "competitionId": "competition:cuw-prome-divishon",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

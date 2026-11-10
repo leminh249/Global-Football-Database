@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:cro-dinamo-zagreb",
+    "name": "GNK Dinamo Zagreb",
+    "shortName": "Dinamo Zagreb",
+    "countryId": "country:cro",
+    "city": "Zagreb",
+    "stadium": "Stadion Maksimir",
+    "capacity": 24851,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-dinamo-zagreb.svg",
+    "reputation": 78,
+    "transferBudget": 14000000,
+    "wageBudget": 25000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-hajduk-split",
+    "name": "HNK Hajduk Split",
+    "shortName": "Hajduk Split",
+    "countryId": "country:cro",
+    "city": "Split",
+    "stadium": "Stadion Poljud",
+    "capacity": 34198,
+    "founded": 1911,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-hajduk-split.svg",
+    "reputation": 75,
+    "transferBudget": 8000000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-rijeka",
+    "name": "HNK Rijeka",
+    "shortName": "Rijeka",
+    "countryId": "country:cro",
+    "city": "Rijeka",
+    "stadium": "Stadion Rujevica",
+    "capacity": 8279,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/cro-rijeka.svg",
+    "reputation": 74,
+    "transferBudget": 6500000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-osijek",
+    "name": "NK Osijek",
+    "shortName": "Osijek",
+    "countryId": "country:cro",
+    "city": "Osijek",
+    "stadium": "Opus Arena",
+    "capacity": 13005,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#005EA6"
+    },
+    "logo": "/assets/clubs/cro-osijek.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-lokomotiva",
+    "name": "NK Lokomotiva Zagreb",
+    "shortName": "Lokomotiva",
+    "countryId": "country:cro",
+    "city": "Zagreb",
+    "stadium": "Stadion Kranjčevićeva",
+    "capacity": 5350,
+    "founded": 1914,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-lokomotiva.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-varazdin",
+    "name": "NK Varaždin",
+    "shortName": "Varaždin",
+    "countryId": "country:cro",
+    "city": "Varaždin",
+    "stadium": "Stadion Varteks",
+    "capacity": 8850,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/cro-varazdin.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-istra-1961",
+    "name": "NK Istra 1961",
+    "shortName": "Istra 1961",
+    "countryId": "country:cro",
+    "city": "Pula",
+    "stadium": "Stadion Aldo Drosina",
+    "capacity": 8923,
+    "founded": 1948,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cro-istra-1961.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-gorica",
+    "name": "HNK Gorica",
+    "shortName": "Gorica",
+    "countryId": "country:cro",
+    "city": "Velika Gorica",
+    "stadium": "Gradski stadion Velika Gorica",
+    "capacity": 5200,
+    "founded": 2009,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cro-gorica.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-slaven-belupo",
+    "name": "NK Slaven Belupo",
+    "shortName": "Slaven Belupo",
+    "countryId": "country:cro",
+    "city": "Koprivnica",
+    "stadium": "Gradski stadion Ivan Kušek-Apaš",
+    "capacity": 3134,
+    "founded": 1907,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-slaven-belupo.svg",
+    "reputation": 62,
+    "transferBudget": 1000000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-sibenik",
+    "name": "HNK Šibenik",
+    "shortName": "Šibenik",
+    "countryId": "country:cro",
+    "city": "Šibenik",
+    "stadium": "Stadion Šubićevac",
+    "capacity": 3412,
+    "founded": 1932,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cro-sibenik.svg",
+    "reputation": 61,
+    "transferBudget": 800000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:cro-hnl",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

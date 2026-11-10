@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mli-djoliba-ac",
+    "name": "Djoliba AC",
+    "shortName": "Djoliba",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Hérémakono",
+    "capacity": 10000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/mli-djoliba-ac.svg",
+    "reputation": 59,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-stade-malien",
+    "name": "Stade Malien",
+    "shortName": "Stade Malien",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade 26 Mars",
+    "capacity": 50000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/mli-stade-malien.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-as-real-bamako",
+    "name": "AS Real Bamako",
+    "shortName": "Real Bamako",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mli-as-real-bamako.svg",
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-usfas-bamako",
+    "name": "USFAS Bamako",
+    "shortName": "USFAS",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Municipal de USFAS",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/mli-usfas-bamako.svg",
+    "reputation": 53,
+    "transferBudget": 300000,
+    "wageBudget": 950000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-bakaridjan",
+    "name": "AS Bakaridjan",
+    "shortName": "Bakaridjan",
+    "countryId": "country:mli",
+    "city": "Barouéli",
+    "stadium": "Stade Amary Daou",
+    "capacity": 15000,
+    "founded": 1989,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#0080FF"
+    },
+    "logo": "/assets/clubs/mli-bakaridjan.svg",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 800000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-binga-fc",
+    "name": "Binga FC",
+    "shortName": "Binga",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade 26 Mars",
+    "capacity": 50000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-binga-fc.svg",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 800000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-onze-createurs",
+    "name": "Onze Créateurs de Niaréla",
+    "shortName": "Onze Créateurs",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-onze-createurs.svg",
+    "reputation": 54,
+    "transferBudget": 350000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-bougouni",
+    "name": "US Bougouni",
+    "shortName": "Bougouni",
+    "countryId": "country:mli",
+    "city": "Bougouni",
+    "stadium": "Stade UTB de Bougouni",
+    "capacity": 4000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-bougouni.svg",
+    "reputation": 49,
+    "transferBudget": 150000,
+    "wageBudget": 550000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-korofina",
+    "name": "AS Korofina",
+    "shortName": "Korofina",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mli-korofina.svg",
+    "reputation": 50,
+    "transferBudget": 180000,
+    "wageBudget": 650000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-afrique-football-elite",
+    "name": "Afrique Football Élite",
+    "shortName": "AFÉ",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mli-afrique-football-elite.svg",
+    "reputation": 51,
+    "transferBudget": 220000,
+    "wageBudget": 750000,
+    "competitionId": "competition:mli-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

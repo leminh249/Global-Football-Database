@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:ven-deportivo-tachira",
+    "name": "Deportivo Táchira F.C.",
+    "shortName": "Deportivo Táchira",
+    "countryId": "country:ven",
+    "city": "San Cristóbal",
+    "stadium": "Polideportivo de Pueblo Nuevo",
+    "capacity": 38755,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ven-deportivo-tachira.svg",
+    "reputation": 64,
+    "transferBudget": 2800000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-caracas-fc",
+    "name": "Caracas F.C.",
+    "shortName": "Caracas FC",
+    "countryId": "country:ven",
+    "city": "Caracas",
+    "stadium": "Estadio Olímpico de la UCV",
+    "capacity": 24900,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ven-caracas-fc.svg",
+    "reputation": 63,
+    "transferBudget": 2400000,
+    "wageBudget": 5800000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-carabobo",
+    "name": "Carabobo F.C.",
+    "shortName": "Carabobo",
+    "countryId": "country:ven",
+    "city": "Valencia",
+    "stadium": "Estadio Misael Delgado",
+    "capacity": 10400,
+    "founded": 1997,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-carabobo.svg",
+    "reputation": 61,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-monagas",
+    "name": "Monagas S.C.",
+    "shortName": "Monagas",
+    "countryId": "country:ven",
+    "city": "Maturín",
+    "stadium": "Estadio Monumental de Maturín",
+    "capacity": 51796,
+    "founded": 1987,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#800000"
+    },
+    "logo": "/assets/clubs/ven-monagas.svg",
+    "reputation": 60,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-deportivo-la-guaira",
+    "name": "Deportivo La Guaira F.C.",
+    "shortName": "La Guaira",
+    "countryId": "country:ven",
+    "city": "Caracas",
+    "stadium": "Estadio Olímpico de la UCV",
+    "capacity": 24900,
+    "founded": 2008,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#4B0082"
+    },
+    "logo": "/assets/clubs/ven-deportivo-la-guaira.svg",
+    "reputation": 59,
+    "transferBudget": 1300000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-metropolitanos",
+    "name": "Metropolitanos F.C.",
+    "shortName": "Metropolitanos",
+    "countryId": "country:ven",
+    "city": "Caracas",
+    "stadium": "Estadio Olímpico de la UCV",
+    "capacity": 24900,
+    "founded": 2012,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-metropolitanos.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-puerto-cabello",
+    "name": "Academia Puerto Cabello",
+    "shortName": "Puerto Cabello",
+    "countryId": "country:ven",
+    "city": "Puerto Cabello",
+    "stadium": "Complejo Deportivo Socialista",
+    "capacity": 7000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FF8000"
+    },
+    "logo": "/assets/clubs/ven-puerto-cabello.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-portuguesa",
+    "name": "Portuguesa F.C.",
+    "shortName": "Portuguesa",
+    "countryId": "country:ven",
+    "city": "Acarigua",
+    "stadium": "Estadio General José Antonio Páez",
+    "capacity": 14000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ven-portuguesa.svg",
+    "reputation": 56,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-zamora",
+    "name": "Zamora F.C.",
+    "shortName": "Zamora",
+    "countryId": "country:ven",
+    "city": "Barinas",
+    "stadium": "Estadio Agustín Tovar",
+    "capacity": 24396,
+    "founded": 2002,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-zamora.svg",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-estudiantes-de-merida",
+    "name": "Estudiantes de Mérida F.C.",
+    "shortName": "Estudiantes Mérida",
+    "countryId": "country:ven",
+    "city": "Mérida",
+    "stadium": "Estadio Metropolitano de Mérida",
+    "capacity": 42200,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-estudiantes-de-merida.svg",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:ven-liga-futve",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

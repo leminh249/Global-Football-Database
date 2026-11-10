@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:civ-fc-san-pedro",
+    "name": "FC San Pédro",
+    "shortName": "San Pédro",
+    "countryId": "country:civ",
+    "city": "San-Pédro",
+    "stadium": "Stade Laurent Pokou",
+    "capacity": 20000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/civ-fc-san-pedro.svg",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-stade-dabidjan",
+    "name": "Stade d'Abidjan",
+    "shortName": "Stade d'Abidjan",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 10000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/civ-stade-dabidjan.svg",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-asec-mimosas",
+    "name": "ASEC Mimosas",
+    "shortName": "ASEC Mimosas",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Félix Houphouët-Boigny",
+    "capacity": 33000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/civ-asec-mimosas.svg",
+    "reputation": 66,
+    "transferBudget": 1800000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-soa",
+    "name": "Société Omnisports de l'Armée",
+    "shortName": "SOA",
+    "countryId": "country:civ",
+    "city": "Yamoussoukro",
+    "stadium": "Stade de Yamoussoukro",
+    "capacity": 20000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/civ-soa.svg",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-racing-club-dabidjan",
+    "name": "Racing Club d'Abidjan",
+    "shortName": "Racing Abidjan",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 10000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-racing-club-dabidjan.svg",
+    "reputation": 59,
+    "transferBudget": 700000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-afad-djekanou",
+    "name": "AFAD Djékanou",
+    "shortName": "AFAD",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Municipal d'Abidjan",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-afad-djekanou.svg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-stella-club-dadjame",
+    "name": "Stella Club d'Adjamé",
+    "shortName": "Stella Club",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 10000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-stella-club-dadjame.svg",
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-sol-fc",
+    "name": "SOL FC d'Abobo",
+    "shortName": "SOL FC",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 10000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-sol-fc.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-co-korhogo",
+    "name": "Club Omnisports de Korhogo",
+    "shortName": "Korhogo",
+    "countryId": "country:civ",
+    "city": "Korhogo",
+    "stadium": "Stade Amadou Gon Coulibaly",
+    "capacity": 20000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/civ-co-korhogo.svg",
+    "reputation": 54,
+    "transferBudget": 300000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-lys-sassandra",
+    "name": "LYS Sassandra",
+    "shortName": "LYS Sassandra",
+    "countryId": "country:civ",
+    "city": "Sassandra",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 10000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-lys-sassandra.svg",
+    "reputation": 53,
+    "transferBudget": 250000,
+    "wageBudget": 850000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-denguele",
+    "name": "AS Denguélé",
+    "shortName": "Denguélé",
+    "countryId": "country:civ",
+    "city": "Odienné",
+    "stadium": "Stade El-Hadj-Mamadou-Coulibaly",
+    "capacity": 3000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#800080",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-denguele.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-sporting-club-de-gagnoa",
+    "name": "Sporting Club de Gagnoa",
+    "shortName": "SC Gagnoa",
+    "countryId": "country:civ",
+    "city": "Gagnoa",
+    "stadium": "Stade Victor Biaka Boda",
+    "capacity": 20000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/civ-sporting-club-de-gagnoa.svg",
+    "reputation": 56,
+    "transferBudget": 420000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:civ-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]
