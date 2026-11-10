@@ -1,11 +1,12 @@
 import { POSITION_GROUP } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import type { Club, Player, PlayerClubHistory, Position } from '../../domain/types';
+import type { Club, Player, PlayerClubHistory, PlayerTransferHistory, Position } from '../../domain/types';
 import type { Rng } from '../rng';
 
-const MIN_HISTORY_AGE = 24;
-const MAX_HISTORY_ENTRIES = 3;
+const MIN_HISTORY_AGE = 20;
+const MAX_HISTORY_YEARS = 8;
+const DEBUT_AGE = 18;
 
 export function seedPreCareerHistory(
   player: Player,
@@ -14,30 +15,79 @@ export function seedPreCareerHistory(
   currentSeasonYear: number,
 ): Player {
   if (clubs.length === 0) {
-    return { ...player, clubHistory: [] };
+    return { ...player, clubHistory: [], transferHistory: [] };
   }
 
-  const age = currentSeasonYear - Number(player.birthDate.slice(0, 4));
+  const birthYear = Number(player.birthDate.slice(0, 4));
+  const age = currentSeasonYear - birthYear;
   if (!Number.isFinite(age) || age < MIN_HISTORY_AGE) {
-    return { ...player, clubHistory: [] };
+    return { ...player, clubHistory: [], transferHistory: [] };
   }
 
-  const seasonCount = rng.int(0, MAX_HISTORY_ENTRIES);
+  const pastYears = Math.min(MAX_HISTORY_YEARS, age - DEBUT_AGE);
+  if (pastYears <= 0) {
+    return { ...player, clubHistory: [], transferHistory: [] };
+  }
+
+  const domesticClubs = clubs.filter((c) => c.countryId === player.nationalityId);
+  const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
+  const rating = getOverallRating(player);
+
+  // Divide past years into 1-3 distinct stints of 2-4 seasons each
+  const stints: Array<{ club: Club; seasons: number }> = [];
+  let remainingYears = pastYears;
+
+  while (remainingYears > 0) {
+    const stintLength = Math.min(remainingYears, rng.int(2, 4));
+    remainingYears -= stintLength;
+
+    let selectedClub: Club;
+    if (remainingYears === 0 && player.clubId && rng.chance(0.5)) {
+      // Final past stint at current club
+      const current = clubs.find((c) => c.id === player.clubId);
+      selectedClub = current ?? rng.pick(pool);
+    } else {
+      // Pick club suitable for player tier/nationality
+      const candidates = pool.filter((c) => Math.abs(c.reputation - (rating - 5)) <= 25);
+      selectedClub = candidates.length > 0 ? rng.pick(candidates) : rng.pick(pool);
+    }
+
+    // Avoid adjacent identical clubs if possible
+    if (stints.length > 0 && stints[stints.length - 1].club.id === selectedClub.id && pool.length > 1) {
+      const alt = pool.filter((c) => c.id !== selectedClub.id);
+      if (alt.length > 0) selectedClub = rng.pick(alt);
+    }
+
+    stints.push({ club: selectedClub, seasons: stintLength });
+  }
+
   const history: PlayerClubHistory[] = [];
-  let remainingEntries = MAX_HISTORY_ENTRIES;
+  const transferHistory: PlayerTransferHistory[] = [];
+  let seasonYear = currentSeasonYear - pastYears;
+  let previousClubId: string | null = null;
 
-  // Allocate from the most recent prior season backwards so the newest season
-  // is never dropped. A season may contain two clubs (a mid-season move), but
-  // the total stays within the three-entry contract. The result is reversed
-  // before returning so the history reads chronologically.
-  for (let offset = 1; offset <= seasonCount && remainingEntries > 0; offset += 1) {
-    const seasonYear = currentSeasonYear - offset;
-    const seasonId = seasonIdFor(seasonYear);
-    const clubCount = Math.min(remainingEntries, rng.int(1, 2));
-    const seasonClubs = rng.shuffle(clubs).slice(0, clubCount);
+  for (let sIdx = 0; sIdx < stints.length; sIdx += 1) {
+    const stint = stints[sIdx];
+    const stintClub = stint.club;
 
-    for (const club of seasonClubs) {
-      const appearances = rng.int(0, 34);
+    // Record transfer into this stint
+    const transferSeasonId = seasonIdFor(seasonYear);
+    const estimatedFee = sIdx === 0
+      ? 0 // Youth / initial professional contract
+      : Math.round(Math.max(50_000, player.value * (0.4 + rng.next() * 0.7)) / 10_000) * 10_000;
+
+    transferHistory.push({
+      transferId: `pre-transfer:${player.id}:${previousClubId ?? 'free'}:${stintClub.id}:${transferSeasonId}`,
+      seasonId: transferSeasonId,
+      fromClubId: previousClubId,
+      toClubId: stintClub.id,
+      fee: estimatedFee,
+    });
+    previousClubId = stintClub.id;
+
+    for (let yr = 0; yr < stint.seasons; yr += 1) {
+      const currSeasonId = seasonIdFor(seasonYear);
+      const appearances = rng.int(10, 34);
       const { goals, assists } = statLine(player.position, appearances, rng);
       const avgRating = appearances === 0
         ? 0
@@ -46,19 +96,42 @@ export function seedPreCareerHistory(
           Math.max(
             6.1,
             6.6
-              + (getOverallRating(player) - 65) * 0.015
+              + (rating - 65) * 0.015
               + (goals * 0.35 + assists * 0.25) / appearances,
           ),
         );
       const ratingSum = Math.round(appearances * avgRating * 10) / 10;
-      history.push({ seasonId, clubId: club.id, appearances, goals, assists, ratingSum });
-    }
 
-    remainingEntries -= clubCount;
+      history.push({
+        seasonId: currSeasonId,
+        clubId: stintClub.id,
+        appearances,
+        goals,
+        assists,
+        ratingSum,
+      });
+
+      seasonYear += 1;
+    }
   }
 
-  history.reverse();
-  return { ...player, clubHistory: history };
+  // If the last historical club differs from current club, log transfer to current club
+  if (player.clubId && previousClubId && previousClubId !== player.clubId) {
+    const joinSeasonId = seasonIdFor(currentSeasonYear);
+    transferHistory.push({
+      transferId: `pre-transfer:${player.id}:${previousClubId}:${player.clubId}:${joinSeasonId}`,
+      seasonId: joinSeasonId,
+      fromClubId: previousClubId,
+      toClubId: player.clubId,
+      fee: Math.round(Math.max(100_000, player.value * (0.8 + rng.next() * 0.5)) / 10_000) * 10_000,
+    });
+  }
+
+  return {
+    ...player,
+    clubHistory: history,
+    transferHistory,
+  };
 }
 
 function statLine(

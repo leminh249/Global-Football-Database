@@ -22,7 +22,7 @@ import { generateDomesticFixtures } from '../schedule/domestic';
 import { seedPreCareerHistory } from './history';
 import { generateSquad, generateYouthSquad } from './players';
 import { generateReferees } from './referees';
-import { generateClubStaff } from './staff';
+import { generateClubStaff, seedPreCareerStaffHistory } from './staff';
 
 const INITIAL_SEASON_YEAR = 2025;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
@@ -79,7 +79,13 @@ export function createNewGame(seed: string): GameState {
       rng: createRng(`${seed}:staff:${club.id}`),
       seasonYear: INITIAL_SEASON_YEAR,
     })) {
-      staff[member.id] = member;
+      const withHistory = seedPreCareerStaffHistory(
+        member,
+        clubList,
+        createRng(`${seed}:staff-history:${member.id}`),
+        INITIAL_SEASON_YEAR,
+      );
+      staff[withHistory.id] = withHistory;
     }
   }
 

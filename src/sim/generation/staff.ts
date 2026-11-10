@@ -8,6 +8,7 @@ import type {
   NamePool,
   Staff,
   StaffAttributes,
+  StaffClubHistory,
 } from '../../domain/types';
 import type { Rng } from '../rng';
 import { foreignOriginChoices } from './foreignOrigins';
@@ -165,4 +166,62 @@ function buildAttributes(role: StaffRole, club: Club, rng: Rng): StaffAttributes
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+export function seedPreCareerStaffHistory(
+  staff: Staff,
+  clubs: Club[],
+  rng: Rng,
+  currentSeasonYear: number,
+): Staff {
+  if (clubs.length === 0) return staff;
+  const birthYear = Number(staff.birthDate.slice(0, 4));
+  const age = currentSeasonYear - birthYear;
+  const debutAge = 35;
+  const pastYears = Math.min(10, Math.max(0, age - debutAge));
+  if (pastYears <= 0) return staff;
+
+  const domesticClubs = clubs.filter((c) => c.countryId === staff.nationalityId);
+  const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
+  const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant' }> = [];
+  let remainingYears = pastYears;
+
+  while (remainingYears > 0) {
+    const stintLength = Math.min(remainingYears, rng.int(2, 4));
+    remainingYears -= stintLength;
+    const selectedClub = rng.pick(pool);
+    const role: 'head_coach' | 'assistant' = stints.length === 0 && rng.chance(0.5) ? 'assistant' : 'head_coach';
+    stints.push({ club: selectedClub, seasons: stintLength, role });
+  }
+
+  const history: StaffClubHistory[] = [];
+  let seasonYear = currentSeasonYear - pastYears;
+
+  for (const stint of stints) {
+    for (let yr = 0; yr < stint.seasons; yr += 1) {
+      history.push({
+        seasonId: seasonIdFor(seasonYear),
+        clubId: stint.club.id,
+        role: stint.role,
+      });
+      seasonYear += 1;
+    }
+  }
+
+  const currentSeasonId = seasonIdFor(currentSeasonYear);
+  const currentEntry = staff.clubHistory.find((entry) => entry.seasonId === currentSeasonId);
+  if (currentEntry) {
+    history.push(currentEntry);
+  } else if (staff.clubId) {
+    history.push({
+      seasonId: currentSeasonId,
+      clubId: staff.clubId,
+      role: staff.role,
+    });
+  }
+
+  return {
+    ...staff,
+    clubHistory: history,
+  };
 }

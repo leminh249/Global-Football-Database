@@ -3,7 +3,7 @@ import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { FOOTBALL_POWERS, FORMATION_SLOTS } from '../../domain/constants';
 import { buildDisplayName } from '../../domain/personName';
 import { createRng } from '../rng';
-import { generateClubStaff } from './staff';
+import { generateClubStaff, seedPreCareerStaffHistory } from './staff';
 
 const countries = loadCountries();
 const namePools = loadNamePools();
@@ -102,5 +102,32 @@ describe('generateClubStaff', () => {
       }
     }
     expect(ids.size).toBe(6);
+  });
+
+  it('generates plausible pre-career managerial history for staff', () => {
+    const clubs = loadClubs();
+    const staff = generateClubStaff({
+      club,
+      countries: countryMap,
+      namePools,
+      rng: createRng('staff-history-test'),
+      seasonYear: 2025,
+    })[0]; // head coach, age >= 35
+
+    const withHistory = seedPreCareerStaffHistory(staff, clubs, createRng('staff-hist-seed'), 2025);
+    expect(withHistory.clubHistory.length).toBeGreaterThan(1);
+    // Last entry is the current season
+    const currentEntry = withHistory.clubHistory[withHistory.clubHistory.length - 1];
+    expect(currentEntry.seasonId).toBe('season:2025-26');
+    expect(currentEntry.clubId).toBe(club.id);
+
+    // Prior entries are in previous seasons
+    for (let i = 0; i < withHistory.clubHistory.length - 1; i += 1) {
+      const entry = withHistory.clubHistory[i];
+      const year = Number(entry.seasonId.slice(7, 11));
+      expect(year).toBeLessThan(2025);
+      expect(['head_coach', 'assistant']).toContain(entry.role);
+      expect(clubs.some((c) => c.id === entry.clubId)).toBe(true);
+    }
   });
 });

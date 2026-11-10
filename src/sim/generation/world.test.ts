@@ -167,16 +167,16 @@ describe('createNewGame', () => {
     }
   }, 60_000);
 
-  it('applies pre-career history only to players aged 24 or older', () => {
+  it('applies pre-career history only to players aged 20 or older', () => {
     const game = createNewGame('history-world');
     let olderPlayers = 0;
     for (const player of Object.values(game.players)) {
       const age = 2025 - Number(player.birthDate.slice(0, 4));
-      if (age < 24) {
+      if (age < 20) {
         expect(player.clubHistory).toEqual([]);
       } else {
         olderPlayers += 1;
-        expect(player.clubHistory.length).toBeLessThanOrEqual(3);
+        expect(player.clubHistory.length).toBeGreaterThan(0);
         expect(player.clubHistory.every((entry) => Boolean(game.clubs[entry.clubId]))).toBe(true);
       }
     }
