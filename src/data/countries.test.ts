@@ -25,6 +25,69 @@ describe('country seed data', () => {
     }
   });
 
+  it('has exactly 64 name pools covering all 63 domestic league nations plus Ghana', () => {
+    const pools = loadNamePools();
+    const poolKeys = Object.keys(pools);
+    expect(poolKeys).toHaveLength(64);
+
+    const domestic63PlusGhana = [
+      // 29 original domestic league nations
+      'country:eng', 'country:fra', 'country:ger', 'country:ita', 'country:esp',
+      'country:por', 'country:ned', 'country:bel', 'country:sco', 'country:tur',
+      'country:arg', 'country:bra', 'country:col', 'country:uru', 'country:chi',
+      'country:usa', 'country:mex', 'country:crc',
+      'country:jpn', 'country:kor', 'country:ksa', 'country:aus', 'country:vie',
+      'country:egy', 'country:mar', 'country:alg', 'country:rsa',
+      'country:nzl', 'country:fij',
+      // 34 expansion domestic league nations
+      'country:sui', 'country:cro', 'country:den', 'country:aut', 'country:nor', 'country:swe', 'country:pol', 'country:ukr',
+      'country:ecu', 'country:par', 'country:ven', 'country:per', 'country:bol',
+      'country:can', 'country:pan', 'country:hon', 'country:jam', 'country:cuw', 'country:hai',
+      'country:irn', 'country:uzb', 'country:qat', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
+      'country:sen', 'country:civ', 'country:nga', 'country:cod', 'country:cmr', 'country:mli',
+      'country:sol', 'country:ncl',
+      // Ghana (deferred domestic league, existing football power)
+      'country:gha',
+    ];
+
+    expect(domestic63PlusGhana).toHaveLength(64);
+    for (const countryId of domestic63PlusGhana) {
+      expect(pools[countryId as any], `Missing name pool for ${countryId}`).toBeDefined();
+    }
+
+    for (const [id, pool] of Object.entries(pools)) {
+      expect(pool.firstNames.length, `${id} firstNames count`).toBeGreaterThanOrEqual(20);
+      expect(pool.lastNames.length, `${id} lastNames count`).toBeGreaterThanOrEqual(20);
+      for (const fn of pool.firstNames) {
+        expect(typeof fn).toBe('string');
+        expect(fn.trim().length).toBeGreaterThan(0);
+      }
+      for (const ln of pool.lastNames) {
+        expect(typeof ln).toBe('string');
+        expect(ln.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    const new25ExpansionNations = [
+      'country:aut', 'country:pol', 'country:ukr',
+      'country:ecu', 'country:par', 'country:ven', 'country:per', 'country:bol',
+      'country:can', 'country:pan', 'country:hon', 'country:jam', 'country:cuw', 'country:hai',
+      'country:irn', 'country:uzb', 'country:qat', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
+      'country:cod', 'country:mli',
+      'country:sol', 'country:ncl',
+    ];
+
+    expect(new25ExpansionNations).toHaveLength(25);
+    for (const countryId of new25ExpansionNations) {
+      const pool = pools[countryId as any];
+      expect(pool, `Missing new expansion name pool for ${countryId}`).toBeDefined();
+      const uniqueFirst = new Set(pool.firstNames);
+      const uniqueLast = new Set(pool.lastNames);
+      expect(uniqueFirst.size, `${countryId} unique firstNames count`).toBeGreaterThanOrEqual(24);
+      expect(uniqueLast.size, `${countryId} unique lastNames count`).toBeGreaterThanOrEqual(24);
+    }
+  });
+
   it('assigns a valid and unique fifaRank (1..211) to every country', () => {
     const countries = loadCountries();
     expect(countries).toHaveLength(211);

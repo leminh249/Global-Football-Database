@@ -58,4 +58,36 @@ describe('generatePersonName', () => {
     expect(name.displayName).toBe(`${name.firstName} ${name.lastName}`);
     expect(name.displayName).not.toMatch(/^[A-Z]\./);
   });
+
+  it('generates valid non-empty names across all 25 new expansion nations', () => {
+    const countries = loadCountries();
+    const countryMap = new Map(countries.map((c) => [c.id, c]));
+    const pools = loadNamePools();
+
+    const new25ExpansionNations = [
+      'country:aut', 'country:pol', 'country:ukr',
+      'country:ecu', 'country:par', 'country:ven', 'country:per', 'country:bol',
+      'country:can', 'country:pan', 'country:hon', 'country:jam', 'country:cuw', 'country:hai',
+      'country:irn', 'country:uzb', 'country:qat', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
+      'country:cod', 'country:mli',
+      'country:sol', 'country:ncl',
+    ];
+
+    for (const countryId of new25ExpansionNations) {
+      const country = countryMap.get(countryId as any);
+      expect(country, `Missing country in countryMap: ${countryId}`).toBeDefined();
+      const pool = pools[countryId as any];
+      expect(pool, `Missing name pool for ${countryId}`).toBeDefined();
+
+      for (let i = 0; i < 10; i++) {
+        const rng = createRng(`test-gen-${countryId}-${i}`);
+        const name = generatePersonName(country!, pool, rng);
+        expect(name.firstName.trim().length, `${countryId} empty firstName`).toBeGreaterThan(0);
+        expect(name.lastName.trim().length, `${countryId} empty lastName`).toBeGreaterThan(0);
+        expect(name.fullName.trim().length, `${countryId} empty fullName`).toBeGreaterThan(0);
+        expect(name.displayName.trim().length, `${countryId} empty displayName`).toBeGreaterThan(0);
+        expect(name.displayName).not.toMatch(/^[A-Z]\./);
+      }
+    }
+  });
 });
