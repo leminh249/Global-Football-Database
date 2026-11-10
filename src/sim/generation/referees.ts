@@ -2,17 +2,6 @@ import type { Country, CountryId, NamePool, Referee } from '../../domain/types';
 import type { Rng } from '../rng';
 import { generatePersonName } from './names';
 
-const LEGACY_REFEREE_COUNTRIES: CountryId[] = [
-  'country:fra', 'country:esp', 'country:ita', 'country:ger', 'country:eng',
-  'country:por', 'country:ned', 'country:bel', 'country:cro', 'country:nor',
-  'country:den', 'country:swe', 'country:bra', 'country:arg', 'country:uru',
-  'country:col', 'country:chi', 'country:mex', 'country:usa', 'country:jpn',
-  'country:kor', 'country:sen', 'country:civ', 'country:mar', 'country:nga',
-  'country:gha', 'country:cmr', 'country:egy', 'country:alg', 'country:sui',
-  'country:sco', 'country:tur', 'country:crc', 'country:ksa', 'country:aus',
-  'country:vie', 'country:rsa', 'country:nzl', 'country:fij',
-];
-
 export interface RefereeGenerationInput {
   countries: Record<CountryId, Country>;
   namePools: Record<CountryId, NamePool>;
@@ -23,25 +12,43 @@ export interface RefereeGenerationInput {
 // ages are relative to the game's initial season.
 const REFEREE_ANCHOR_YEAR = 2025;
 
+export function refereeFifaRankWeight(fifaRank: number | null | undefined): number {
+  if (fifaRank == null || fifaRank < 1) {
+    return 1;
+  }
+  if (fifaRank <= 10) return 5;
+  if (fifaRank <= 30) return 4;
+  if (fifaRank <= 60) return 3;
+  if (fifaRank <= 100) return 2;
+  return 1;
+}
+
 export function generateReferees(count: number, input: RefereeGenerationInput): Referee[] {
   if (!Number.isInteger(count) || count < 0) {
     throw new RangeError(`Invalid referee count: ${count}`);
   }
 
   const { countries, namePools, rng } = input;
-  const countryIds = LEGACY_REFEREE_COUNTRIES.filter(
-    (countryId) => countries[countryId] && namePools[countryId],
-  );
+  const countryIds = (Object.keys(namePools) as CountryId[])
+    .filter((countryId) => Boolean(countries[countryId] && namePools[countryId]))
+    .sort();
   if (countryIds.length === 0) {
     throw new Error('No referee name pools are available');
   }
+
+  const weightedCountryChoices = countryIds.map((countryId) => ({
+    value: countryId,
+    weight: refereeFifaRankWeight(countries[countryId]?.fifaRank),
+  }));
 
   const counters = new Map<string, number>();
   const referees: Referee[] = [];
   const seededCountries = count >= countryIds.length ? rng.shuffle(countryIds) : [];
 
   for (let index = 0; index < count; index += 1) {
-    const countryId = index < seededCountries.length ? seededCountries[index] : rng.pick(countryIds);
+    const countryId = index < seededCountries.length
+      ? seededCountries[index]
+      : rng.weighted(weightedCountryChoices);
     const country = countries[countryId];
     const pool = namePools[countryId];
     const name = generatePersonName(country, pool, rng);

@@ -26,7 +26,7 @@ import { generateClubStaff, seedPreCareerStaffHistory } from './staff';
 
 const INITIAL_SEASON_YEAR = 2025;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
-const REFEREE_COUNT = 150;
+const REFEREE_COUNT = 240;
 
 export function createNewGame(seed: string): GameState {
   const countryList = loadCountries();

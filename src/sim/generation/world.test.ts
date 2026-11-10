@@ -12,7 +12,7 @@ describe('createNewGame', () => {
     expect(Object.keys(game.clubs)).toHaveLength(556);
     expect(Object.keys(game.players)).toHaveLength(27244);
     expect(Object.keys(game.staff)).toHaveLength(1112);
-    expect(Object.keys(game.referees)).toHaveLength(150);
+    expect(Object.keys(game.referees)).toHaveLength(240);
     expect(game.seasons).toHaveLength(1);
     expect(game.seasons[0].year).toBe(2025);
     for (const club of Object.values(game.clubs)) {
