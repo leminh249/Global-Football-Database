@@ -158,4 +158,50 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career?.players['player:eng-001'].displayName).toBe('Sam Green');
     expect(saveWorld).toHaveBeenCalledWith('world-import', 'Imported', state);
   });
+
+  it('runs multi-week batch simulation, updates progress, and saves once upon completion', async () => {
+    const initialState = makeGameState({
+      seasons: [makeSeason({ currentWeek: 1 })],
+    });
+    const finalSeason = makeSeason({ currentWeek: 6 });
+    const finalState = makeGameState({
+      seasons: [finalSeason],
+    });
+
+    useCareerStore.setState({
+      career: initialState,
+      currentWorldId: 'world-batch',
+      currentWorldName: 'Batch World',
+    });
+
+    saveWorld.mockResolvedValue(undefined);
+    request.mockImplementation((command, onProgress) => {
+      onProgress?.({
+        id: 1,
+        type: 'progress',
+        currentStep: 1,
+        totalSteps: 5,
+        currentWeek: 1,
+        phase: 'regular',
+        label: 'Vòng 2/34',
+      });
+      expect(useCareerStore.getState().simulationProgress).toEqual({
+        current: 1,
+        total: 5,
+        label: 'Vòng 2/34',
+      });
+      return Promise.resolve({ id: 1, ok: true, state: finalState });
+    });
+
+    await useCareerStore.getState().simulateWeeks(5, false);
+
+    expect(request).toHaveBeenCalledWith(
+      { type: 'simulate-weeks', weeks: 5, includeOffseason: false },
+      expect.any(Function),
+    );
+    expect(saveWorld).toHaveBeenCalledTimes(1);
+    expect(useCareerStore.getState().career?.seasons[0].currentWeek).toBe(6);
+    expect(useCareerStore.getState().simulationProgress).toBeNull();
+    expect(useCareerStore.getState().status).toBe('ready');
+  });
 });

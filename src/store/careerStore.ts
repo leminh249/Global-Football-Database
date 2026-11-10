@@ -19,9 +19,16 @@ import type { SimulationCommand } from '../sim/workerProtocol';
 
 export type CareerStatus = 'loading' | 'ready' | 'simulating' | 'error';
 
+export interface SimulationProgress {
+  current: number;
+  total: number;
+  label: string;
+}
+
 export interface CareerStore {
   career: GameState | null;
   status: CareerStatus;
+  simulationProgress: SimulationProgress | null;
   error: string | null;
   restoredFromBackup: boolean;
   currentWorldId: string | null;
@@ -37,6 +44,7 @@ export interface CareerStore {
   advanceWeek(): Promise<void>;
   advanceOffseasonWeek(): Promise<void>;
   startNextSeason(): Promise<void>;
+  simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
   clearCareer(): Promise<void>;
   dismissError(): void;
@@ -105,6 +113,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
   return {
     career: null,
     status: 'ready',
+    simulationProgress: null,
     error: null,
     restoredFromBackup: false,
     currentWorldId: null,
@@ -312,6 +321,67 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async startNextSeason() {
       await runCommand(() => ({ type: 'start-season' }));
+    },
+
+    async simulateWeeks(weeks, includeOffseason) {
+      const career = get().career;
+      if (!career) {
+        set({ error: 'Create or import a career first' });
+        return;
+      }
+
+      const targetWeeks = Math.max(1, Math.floor(weeks));
+      set({
+        status: 'simulating',
+        error: null,
+        simulationProgress: {
+          current: 0,
+          total: targetWeeks,
+          label: 'Bắt đầu mô phỏng...',
+        },
+      });
+
+      try {
+        const response = await getSimulationClient().request(
+          {
+            type: 'simulate-weeks',
+            weeks: targetWeeks,
+            includeOffseason: Boolean(includeOffseason),
+          },
+          (progress) => {
+            set({
+              simulationProgress: {
+                current: progress.currentStep,
+                total: progress.totalSteps,
+                label: progress.label,
+              },
+            });
+          },
+        );
+
+        if (!response.ok) {
+          set({ status: 'ready', simulationProgress: null, error: response.error });
+          return;
+        }
+
+        const next = mergeWorkerState(career, response.state);
+        set({ career: next, simulationProgress: null });
+
+        try {
+          const worldId = get().currentWorldId;
+          const worldName = get().currentWorldName;
+          if (worldId) {
+            await saveWorld(worldId, worldName, next);
+          } else {
+            await saveCareer(next);
+          }
+          set({ status: 'ready', error: null });
+        } catch {
+          set({ status: 'ready', error: SAVE_WARNING });
+        }
+      } catch (error) {
+        set({ status: 'ready', simulationProgress: null, error: errorMessage(error) });
+      }
     },
 
     async replaceCareer(career) {
