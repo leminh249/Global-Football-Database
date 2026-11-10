@@ -1118,7 +1118,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/conmebol-youth-league.png",
-    "teamCount": 16,
+    "teamCount": 32,
     "format": "youth_knockout"
   },
   {
@@ -1173,7 +1173,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/concacaf-youth-league.svg",
-    "teamCount": 16,
+    "teamCount": 32,
     "format": "youth_knockout"
   },
   {
@@ -1228,7 +1228,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/afc-youth-league.svg",
-    "teamCount": 16,
+    "teamCount": 32,
     "format": "youth_knockout"
   },
   {
@@ -1283,7 +1283,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/caf-youth-league.png",
-    "teamCount": 16,
+    "teamCount": 32,
     "format": "youth_knockout"
   },
   {
@@ -1338,7 +1338,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/ofc-youth-league.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "youth_knockout"
   }
 ]

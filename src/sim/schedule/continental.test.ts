@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCompetitions } from '../../data/seedData';
 import { makeGameState, makeSeason, makeStanding } from '../../test/fixtures';
 import { createRng } from '../rng';
-import { generateContinentalLeaguePhase, initializeContinentalCompetitions, selectEuropeanClubs, UEFA_SLOTS } from './continental';
+import { generateContinentalLeaguePhase, initializeContinentalCompetitions, selectEuropeanClubs, UEFA_SLOTS, CONFEDERATION_PYRAMIDS } from './continental';
 import { generateDomesticFixtures } from './domestic';
 
 const UCL = 'competition:uefa-champions-league';
@@ -233,6 +233,19 @@ describe('combined calendar', () => {
         const gap = (Date.parse(unique[index]) - Date.parse(unique[index - 1])) / 86_400_000;
         expect(gap).toBeGreaterThanOrEqual(2);
       }
+    }
+  });
+});
+
+describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
+  it('allocates 32 youth clubs for 5 confederations and 16 youth clubs for OFC', () => {
+    const ofc = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'OFC')!;
+    expect(ofc.youthClubCount).toBe(16);
+
+    const nonOfc = CONFEDERATION_PYRAMIDS.filter((p) => p.confederation !== 'OFC');
+    expect(nonOfc).toHaveLength(5);
+    for (const pyramid of nonOfc) {
+      expect(pyramid.youthClubCount).toBe(32);
     }
   });
 });

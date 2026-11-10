@@ -36,6 +36,7 @@ export type FixtureStage =
   | 'preliminary'
   | 'round_of_32'
   | 'league_phase'
+  | 'group_stage'
   | 'playoff'
   | 'round_of_16'
   | 'quarter_final'
@@ -243,6 +244,7 @@ export interface Referee {
 export interface Standing {
   competitionId: CompetitionId;
   clubId: ClubId;
+  group?: string;
   played: number;
   won: number;
   drawn: number;
@@ -268,6 +270,7 @@ export interface Fixture {
   matchId: MatchId | null;
   stage: FixtureStage | null;
   leg: 1 | 2 | null;
+  group?: string;
 }
 
 export interface Lineup {

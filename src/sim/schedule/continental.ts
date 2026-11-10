@@ -89,7 +89,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     superCup: 'competition:conmebol-recopa',
     youthLeague: 'competition:conmebol-youth-league',
     clubCount: 24,
-    youthClubCount: 16,
+    youthClubCount: 32,
     countries: ['country:bra', 'country:arg', 'country:col', 'country:chi', 'country:uru'],
     slots: {
       'competition:bra-serie-a': { c1: 6, c2: 6 },
@@ -107,7 +107,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     superCup: 'competition:concacaf-super-cup',
     youthLeague: 'competition:concacaf-youth-league',
     clubCount: 16,
-    youthClubCount: 16,
+    youthClubCount: 32,
     countries: ['country:usa', 'country:mex', 'country:crc'],
     slots: {
       'competition:usa-mls': { c1: 6, c2: 6 },
@@ -123,7 +123,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     superCup: 'competition:afc-super-cup',
     youthLeague: 'competition:afc-youth-league',
     clubCount: 24,
-    youthClubCount: 16,
+    youthClubCount: 32,
     countries: ['country:jpn', 'country:kor', 'country:ksa', 'country:aus', 'country:vie'],
     slots: {
       'competition:jpn-j1-league': { c1: 6, c2: 6 },
@@ -141,7 +141,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     superCup: 'competition:caf-super-cup',
     youthLeague: 'competition:caf-youth-league',
     clubCount: 16,
-    youthClubCount: 16,
+    youthClubCount: 32,
     countries: ['country:egy', 'country:mar', 'country:rsa', 'country:alg'],
     slots: {
       'competition:egy-premier-league': { c1: 5, c2: 5 },
@@ -158,7 +158,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     superCup: 'competition:ofc-super-cup',
     youthLeague: 'competition:ofc-youth-league',
     clubCount: 8,
-    youthClubCount: 8,
+    youthClubCount: 16,
     countries: ['country:nzl', 'country:fij'],
     slots: {
       'competition:nzl-national-league': { c1: 4, c2: 4 },
