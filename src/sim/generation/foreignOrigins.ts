@@ -41,6 +41,9 @@ const CLUB_FIT: Record<RecruitmentTier, Record<Country['strength'], number>> = {
   lower: { 1: 1.0, 2: 1.0, 3: 0.7, 4: 0.35, 5: 0.15 },
 };
 
+const MID_REGIONAL_OUTSIDE_SHARE = 5 / 85;
+const MID_GLOBAL_TOP100_SHARE = 10 / 85;
+
 export function developmentWeight(strength: Country['strength']): number {
   return DEVELOPMENT_WEIGHTS[strength];
 }
@@ -111,20 +114,71 @@ export function foreignOriginChoices(
     return toChoices(regionalPool, tier);
   }
 
-  // Elite, Strong, and Mid tiers
-  let qualifyingTop100: Country[];
   if (tier === 'mid') {
-    // Mid tier: same confederation top 100
-    qualifyingTop100 = availableCountries.filter(
-      (c) => clubConfederation && c.confederation === clubConfederation && c.fifaRank != null && c.fifaRank <= 100,
+    // Mid tier: regional top 100 primary, regional outside top 100, and a
+    // smaller global top-100 pool outside the confederation.
+    const regionalTop100 = availableCountries.filter(
+      (c) => clubConfederation
+        && c.confederation === clubConfederation
+        && c.fifaRank != null
+        && c.fifaRank <= 100,
     );
-  } else {
-    // Elite & Strong tiers: global top 100
-    qualifyingTop100 = availableCountries.filter((c) => c.fifaRank != null && c.fifaRank <= 100);
+    const regionalOutside100 = availableCountries.filter(
+      (c) => clubConfederation
+        && c.confederation === clubConfederation
+        && (c.fifaRank == null || c.fifaRank > 100),
+    );
+    const regionalAll = availableCountries.filter(
+      (c) => clubConfederation && c.confederation === clubConfederation,
+    );
+    const globalTop100Outside = availableCountries.filter(
+      (c) => (!clubConfederation || c.confederation !== clubConfederation)
+        && c.fifaRank != null
+        && c.fifaRank <= 100,
+    );
+
+    let primaryCountries: Country[];
+    let includeRegionalOutside: boolean;
+    let includeGlobalTop100: boolean;
+
+    if (regionalTop100.length > 0) {
+      primaryCountries = regionalTop100;
+      includeRegionalOutside = true;
+      includeGlobalTop100 = true;
+    } else if (regionalAll.length > 0) {
+      primaryCountries = regionalAll;
+      includeRegionalOutside = false;
+      includeGlobalTop100 = true;
+    } else {
+      primaryCountries = availableCountries;
+      includeRegionalOutside = false;
+      includeGlobalTop100 = false;
+    }
+
+    const primaryChoices = toChoices(primaryCountries, tier);
+    const primaryTotal = primaryChoices.reduce((sum, choice) => sum + choice.weight, 0);
+    const result = [...primaryChoices];
+
+    if (includeRegionalOutside) {
+      result.push(...scaleToTotal(
+        toChoices(regionalOutside100, tier),
+        primaryTotal * MID_REGIONAL_OUTSIDE_SHARE,
+      ));
+    }
+    if (includeGlobalTop100) {
+      result.push(...scaleToTotal(
+        toChoices(globalTop100Outside, tier),
+        primaryTotal * MID_GLOBAL_TOP100_SHARE,
+      ));
+    }
+    return result;
   }
 
-  // Fallback: If filtered choices are empty (e.g. OFC top-100 pool after excluding NZL),
-  // fall back to same-confederation countries with name pools.
+  // Elite & Strong tiers: global top 100
+  const qualifyingTop100 = availableCountries.filter((c) => c.fifaRank != null && c.fifaRank <= 100);
+
+  // Fallback: If filtered choices are empty, fall back to same-confederation
+  // countries with name pools, then to the global pool.
   if (qualifyingTop100.length === 0) {
     let regionalFallback = availableCountries.filter(
       (c) => clubConfederation && c.confederation === clubConfederation,
