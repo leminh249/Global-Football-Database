@@ -1,29 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
-  <defs>
-    <linearGradient id="shieldGrad_per-utc" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#800000" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.8" />
-    </linearGradient>
-    <linearGradient id="goldGrad_per-utc" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFDF00" />
-      <stop offset="100%" stop-color="#D4AF37" />
-    </linearGradient>
-    <filter id="shadow_per-utc" x="-10%" y="-10%" width="130%" height="130%">
-      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.35"/>
-    </filter>
-  </defs>
-  <!-- Outer Shield -->
-  <path d="M25,25 L175,25 Q175,145 100,225 Q25,145 25,25 Z" fill="url(#shieldGrad_per-utc)" stroke="#FFFFFF" stroke-width="6" filter="url(#shadow_per-utc)"/>
-  <!-- Inner Border -->
-  <path d="M35,35 L165,35 Q165,140 100,212 Q35,140 35,35 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.5"/>
-  <!-- Top Banner / Stars -->
-  <text x="100" y="55" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="url(#goldGrad_per-utc)" text-anchor="middle" letter-spacing="3">★</text>
-  <!-- Center Emblem -->
-  <circle cx="100" cy="115" r="42" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="3"/>
-  <text x="100" y="125" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">U</text>
-  <!-- Club Name Banner -->
-  <rect x="35" y="165" width="130" height="22" rx="4" fill="#000000" fill-opacity="0.35"/>
-  <text x="100" y="180" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">UTC</text>
-  <!-- Founded Year -->
-  <text x="100" y="202" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">EST. 1964</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Creator: CorelDRAW X7 -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xml:space="preserve"
+   width="300"
+   height="300"
+   version="1.1"
+   style="clip-rule:evenodd;fill-rule:evenodd;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
+   viewBox="0 0 7937.499 7937.499"
+   id="svg19"
+   sodipodi:docname="017-300x300.svg"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"><metadata
+   id="metadata23"><rdf:RDF><cc:Work
+       rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+         rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><sodipodi:namedview
+   pagecolor="#ffffff"
+   bordercolor="#666666"
+   borderopacity="1"
+   objecttolerance="10"
+   gridtolerance="10"
+   guidetolerance="10"
+   inkscape:pageopacity="0"
+   inkscape:pageshadow="2"
+   inkscape:window-width="1304"
+   inkscape:window-height="745"
+   id="namedview21"
+   showgrid="false"
+   showguides="false"
+   inkscape:zoom="1.1893044"
+   inkscape:cx="223.16307"
+   inkscape:cy="141.35392"
+   inkscape:window-x="-8"
+   inkscape:window-y="-8"
+   inkscape:window-maximized="1"
+   inkscape:current-layer="svg19"
+   units="px" />
+ <defs
+   id="defs4">
+  <style
+   type="text/css"
+   id="style2">
+   <![CDATA[
+    .fil1 {fill:#7F1927}
+    .fil0 {fill:#F0F0DB}
+   ]]>
+  </style>
+ </defs>
+ <g
+   id="g858"
+   transform="matrix(0.99760016,0,0,0.99760016,-11798.158,-10132.39)"><g
+     transform="translate(6562.8348,133.48139)"
+     id="g847"><ellipse
+       style="clip-rule:evenodd;opacity:1;fill:#79181f;fill-opacity:1;fill-rule:evenodd;stroke:#79181f;stroke-width:26.45833397;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke;image-rendering:optimizeQuality;shape-rendering:geometricPrecision;text-rendering:geometricPrecision"
+       id="path822-2"
+       cx="9242.002"
+       cy="14001.583"
+       rx="3965.0681"
+       ry="3965.0679" /><ellipse
+       style="opacity:1;fill:#ffffe1;fill-opacity:1;stroke:none;stroke-width:6.48005629;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="path822"
+       cx="9230.0811"
+       cy="14012.602"
+       rx="3489.26"
+       ry="3489.2598" /><g
+       id="Слой_x0020_1"
+       style="fill:#000000"
+       transform="matrix(0.76154292,0,0,0.74990029,2131.6163,3590.0172)">
+  <metadata
+   id="CorelCorpID_0Corel-Layer" />
+  <g
+   id="_703194160"
+   style="fill:#000000">
+   
+   
+   <path
+   class="fil0"
+   d="m 5641.9546,12025.466 h 1077.035 c 1171.2077,-1294.888 2155.6037,-1234.887 2155.6037,-1234.887 v 7197.363 l 833.8335,-2.985 v -7194.378 c 0,0 1244.3742,-29.638 2187.2792,1234.888 h 1077.035 C 11675.777,9667.1651 9291.5101,9837.9517 9291.5101,9837.9517 c 0,0 -2338.1512,-115.8272 -3649.5555,2187.5143 z"
+   id="path11"
+   style="fill:#79181f;fill-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="cccccccccc" />
+   <path
+   class="fil0"
+   d="M 7450.1278,12343.007 V 16540.28 C 6012.8196,15419.803 5847.2832,13951.563 6407.8359,12589.984 H 5365.544 c -759.1483,2787.664 819.1397,4762.215 2918.4173,5240.047 v -5804.566 z"
+   id="path13"
+   inkscape:connector-curvature="0"
+   style="fill:#79181f;fill-opacity:1"
+   sodipodi:nodetypes="ccccccc" />
+   <path
+   class="fil0"
+   d="m 10299.059,17870.041 c 1092,-196 2002.794,-947.346 2350.368,-1610.68 l -648.246,-670.367 c -263.187,435.998 -798.802,882.062 -798.802,882.062 V 13255.27 c 0,0 555.886,350.9 833.833,916.745 l 660.118,-699.969 c -348.542,-546.833 -1242.026,-1356.077 -2397.271,-1612.409 z"
+   id="path15"
+   style="fill:#79181f;fill-opacity:1"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccccccccc" />
+  </g>
+ </g></g></g>
 </svg>

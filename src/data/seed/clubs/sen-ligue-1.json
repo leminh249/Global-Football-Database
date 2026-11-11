@@ -12,7 +12,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/sen-teungueth-fc.svg",
+    "logo": "/assets/clubs/sen-teungueth-fc.png",
     "reputation": 64,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -33,7 +33,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sen-asc-jaraaf.svg",
+    "logo": "/assets/clubs/sen-asc-jaraaf.png",
     "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
@@ -96,7 +96,7 @@
       "primary": "#FFDE00",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/sen-sonacos.svg",
+    "logo": "/assets/clubs/sen-sonacos.png",
     "reputation": 57,
     "transferBudget": 500000,
     "wageBudget": 1600000,
@@ -117,7 +117,7 @@
       "primary": "#008751",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/sen-as-pikine.svg",
+    "logo": "/assets/clubs/sen-as-pikine.png",
     "reputation": 58,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -138,7 +138,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sen-casa-sports.svg",
+    "logo": "/assets/clubs/sen-casa-sports.png",
     "reputation": 59,
     "transferBudget": 700000,
     "wageBudget": 2100000,
@@ -159,7 +159,7 @@
       "primary": "#800000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sen-generation-foot.svg",
+    "logo": "/assets/clubs/sen-generation-foot.png",
     "reputation": 61,
     "transferBudget": 950000,
     "wageBudget": 2800000,
@@ -180,7 +180,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sen-us-goree.svg",
+    "logo": "/assets/clubs/sen-us-goree.jpg",
     "reputation": 56,
     "transferBudget": 420000,
     "wageBudget": 1350000,
@@ -201,7 +201,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/sen-linguere.svg",
+    "logo": "/assets/clubs/sen-linguere.jpg",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,
@@ -222,7 +222,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sen-jamono-fatick.svg",
+    "logo": "/assets/clubs/sen-jamono-fatick.png",
     "reputation": 52,
     "transferBudget": 220000,
     "wageBudget": 750000,
@@ -243,7 +243,7 @@
       "primary": "#FFDE00",
       "secondary": "#008751"
     },
-    "logo": "/assets/clubs/sen-stade-de-mbour.svg",
+    "logo": "/assets/clubs/sen-stade-de-mbour.jpg",
     "reputation": 54,
     "transferBudget": 300000,
     "wageBudget": 1000000,

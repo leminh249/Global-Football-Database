@@ -12,7 +12,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/pan-independiente-de-la-chorrera.svg",
+    "logo": "/assets/clubs/pan-independiente-de-la-chorrera.png",
     "reputation": 60,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
@@ -33,7 +33,7 @@
       "primary": "#000000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/pan-tauro-fc.svg",
+    "logo": "/assets/clubs/pan-tauro-fc.png",
     "reputation": 59,
     "transferBudget": 1100000,
     "wageBudget": 3000000,
@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/pan-plaza-amador.svg",
+    "logo": "/assets/clubs/pan-plaza-amador.png",
     "reputation": 57,
     "transferBudget": 850000,
     "wageBudget": 2400000,
@@ -117,7 +117,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/pan-alianza-fc.svg",
+    "logo": "/assets/clubs/pan-alianza-fc.jpg",
     "reputation": 54,
     "transferBudget": 550000,
     "wageBudget": 1700000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/pan-herrera-fc.svg",
+    "logo": "/assets/clubs/pan-herrera-fc.png",
     "reputation": 52,
     "transferBudget": 400000,
     "wageBudget": 1300000,
@@ -180,7 +180,7 @@
       "primary": "#FFDE00",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/pan-universitario.svg",
+    "logo": "/assets/clubs/pan-universitario.png",
     "reputation": 53,
     "transferBudget": 480000,
     "wageBudget": 1500000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/pan-umecit.svg",
+    "logo": "/assets/clubs/pan-umecit.png",
     "reputation": 50,
     "transferBudget": 300000,
     "wageBudget": 1000000,

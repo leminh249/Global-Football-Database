@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/hon-motagua.svg",
+    "logo": "/assets/clubs/hon-motagua.png",
     "reputation": 61,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -96,7 +96,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hon-olancho.svg",
+    "logo": "/assets/clubs/hon-olancho.png",
     "reputation": 55,
     "transferBudget": 600000,
     "wageBudget": 1900000,
@@ -117,7 +117,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hon-victoria.svg",
+    "logo": "/assets/clubs/hon-victoria.png",
     "reputation": 54,
     "transferBudget": 500000,
     "wageBudget": 1600000,
@@ -138,7 +138,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/hon-genesis.svg",
+    "logo": "/assets/clubs/hon-genesis.png",
     "reputation": 53,
     "transferBudget": 420000,
     "wageBudget": 1400000,
@@ -159,7 +159,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hon-real-sociedad.svg",
+    "logo": "/assets/clubs/hon-real-sociedad.png",
     "reputation": 52,
     "transferBudget": 350000,
     "wageBudget": 1200000,
@@ -180,7 +180,7 @@
       "primary": "#FF8000",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/hon-lobos-upnfm.svg",
+    "logo": "/assets/clubs/hon-lobos-upnfm.png",
     "reputation": 51,
     "transferBudget": 300000,
     "wageBudget": 1100000,
@@ -201,7 +201,7 @@
       "primary": "#008751",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/hon-juticalpa.svg",
+    "logo": "/assets/clubs/hon-juticalpa.jpg",
     "reputation": 50,
     "transferBudget": 250000,
     "wageBudget": 950000,

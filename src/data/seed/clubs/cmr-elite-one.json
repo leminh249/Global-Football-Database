@@ -12,7 +12,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-victoria-united.svg",
+    "logo": "/assets/clubs/cmr-victoria-united.jpg",
     "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
@@ -33,7 +33,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-coton-sport.svg",
+    "logo": "/assets/clubs/cmr-coton-sport.png",
     "reputation": 66,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
@@ -54,7 +54,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-stade-renard.svg",
+    "logo": "/assets/clubs/cmr-stade-renard.png",
     "reputation": 61,
     "transferBudget": 950000,
     "wageBudget": 2800000,
@@ -75,7 +75,7 @@
       "primary": "#4B0082",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-colombe-sportive.svg",
+    "logo": "/assets/clubs/cmr-colombe-sportive.png",
     "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -96,7 +96,7 @@
       "primary": "#008751",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/cmr-canon-yaounde.svg",
+    "logo": "/assets/clubs/cmr-canon-yaounde.png",
     "reputation": 64,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -117,7 +117,7 @@
       "primary": "#008751",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/cmr-gazelle-fa.svg",
+    "logo": "/assets/clubs/cmr-gazelle-fa.jpg",
     "reputation": 58,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -138,7 +138,7 @@
       "primary": "#FFDE00",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/cmr-dynamo-douala.svg",
+    "logo": "/assets/clubs/cmr-dynamo-douala.png",
     "reputation": 59,
     "transferBudget": 700000,
     "wageBudget": 2100000,
@@ -159,7 +159,7 @@
       "primary": "#FFDE00",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/cmr-young-sports-academy.svg",
+    "logo": "/assets/clubs/cmr-young-sports-academy.png",
     "reputation": 56,
     "transferBudget": 420000,
     "wageBudget": 1350000,
@@ -180,7 +180,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-union-douala.svg",
+    "logo": "/assets/clubs/cmr-union-douala.png",
     "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/cmr-fovu-de-baham.svg",
+    "logo": "/assets/clubs/cmr-fovu-de-baham.png",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,
@@ -222,7 +222,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/cmr-aigle-royal.svg",
+    "logo": "/assets/clubs/cmr-aigle-royal.jpg",
     "reputation": 54,
     "transferBudget": 300000,
     "wageBudget": 1000000,
@@ -243,7 +243,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cmr-pwd-bamenda.svg",
+    "logo": "/assets/clubs/cmr-pwd-bamenda.png",
     "reputation": 56,
     "transferBudget": 420000,
     "wageBudget": 1350000,

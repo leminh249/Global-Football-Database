@@ -54,7 +54,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cuw-scherpenheuvel.svg",
+    "logo": "/assets/clubs/cuw-scherpenheuvel.jpg",
     "reputation": 47,
     "transferBudget": 300000,
     "wageBudget": 850000,
@@ -159,7 +159,7 @@
       "primary": "#000000",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/cuw-inter-willemstad.svg",
+    "logo": "/assets/clubs/cuw-inter-willemstad.png",
     "reputation": 40,
     "transferBudget": 80000,
     "wageBudget": 300000,

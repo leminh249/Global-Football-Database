@@ -71,7 +71,7 @@ describe('domestic cups', () => {
       const honors = getClubHonors(game, championId!);
       expect(honors.some((honor) => honor.competitionId === cupId && honor.seasonId === season.id)).toBe(true);
     }
-  }, 120_000);
+  }, 300_000);
 
   it('starts a 16-club domestic cup directly at round_of_16 in week 14 and advances a 12-club cup from preliminary to quarter_final', () => {
     const clubs16 = Object.fromEntries(

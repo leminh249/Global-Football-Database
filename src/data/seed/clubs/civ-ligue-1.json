@@ -12,7 +12,7 @@
       "primary": "#FF8000",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/civ-fc-san-pedro.svg",
+    "logo": "/assets/clubs/civ-fc-san-pedro.png",
     "reputation": 64,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/civ-stade-dabidjan.svg",
+    "logo": "/assets/clubs/civ-stade-dabidjan.png",
     "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
@@ -54,7 +54,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/civ-asec-mimosas.svg",
+    "logo": "/assets/clubs/civ-asec-mimosas.png",
     "reputation": 66,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
@@ -75,7 +75,7 @@
       "primary": "#008751",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/civ-soa.svg",
+    "logo": "/assets/clubs/civ-soa.png",
     "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -96,7 +96,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-racing-club-dabidjan.svg",
+    "logo": "/assets/clubs/civ-racing-club-dabidjan.png",
     "reputation": 59,
     "transferBudget": 700000,
     "wageBudget": 2100000,
@@ -117,7 +117,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-afad-djekanou.svg",
+    "logo": "/assets/clubs/civ-afad-djekanou.png",
     "reputation": 58,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -138,7 +138,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-stella-club-dadjame.svg",
+    "logo": "/assets/clubs/civ-stella-club-dadjame.png",
     "reputation": 57,
     "transferBudget": 500000,
     "wageBudget": 1600000,
@@ -159,7 +159,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-sol-fc.svg",
+    "logo": "/assets/clubs/civ-sol-fc.png",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,
@@ -201,7 +201,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-lys-sassandra.svg",
+    "logo": "/assets/clubs/civ-lys-sassandra.png",
     "reputation": 53,
     "transferBudget": 250000,
     "wageBudget": 850000,
@@ -222,7 +222,7 @@
       "primary": "#800080",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/civ-denguele.svg",
+    "logo": "/assets/clubs/civ-denguele.png",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,
@@ -243,7 +243,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/civ-sporting-club-de-gagnoa.svg",
+    "logo": "/assets/clubs/civ-sporting-club-de-gagnoa.png",
     "reputation": 56,
     "transferBudget": 420000,
     "wageBudget": 1350000,

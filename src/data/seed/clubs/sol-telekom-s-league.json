@@ -33,7 +33,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sol-solomon-warriors.svg",
+    "logo": "/assets/clubs/sol-solomon-warriors.png",
     "reputation": 43,
     "transferBudget": 70000,
     "wageBudget": 220000,
@@ -54,7 +54,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/sol-marist-fc.svg",
+    "logo": "/assets/clubs/sol-marist-fc.png",
     "reputation": 40,
     "transferBudget": 45000,
     "wageBudget": 160000,
@@ -75,7 +75,7 @@
       "primary": "#E30613",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/sol-henderson-eels.svg",
+    "logo": "/assets/clubs/sol-henderson-eels.png",
     "reputation": 41,
     "transferBudget": 50000,
     "wageBudget": 180000,
@@ -96,7 +96,7 @@
       "primary": "#FFDE00",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/sol-kossa-fc.svg",
+    "logo": "/assets/clubs/sol-kossa-fc.png",
     "reputation": 38,
     "transferBudget": 30000,
     "wageBudget": 120000,
@@ -159,7 +159,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/sol-real-kakamora.svg",
+    "logo": "/assets/clubs/sol-real-kakamora.png",
     "reputation": 34,
     "transferBudget": 12000,
     "wageBudget": 60000,

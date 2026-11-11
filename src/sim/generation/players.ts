@@ -15,7 +15,7 @@ import type {
   Position,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { foreignOriginChoices, getRecruitmentTier } from './foreignOrigins';
+import { foreignOriginChoices, getRecruitmentTier, type RecruitmentTier } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
 export interface PlayerGenerationInput {
@@ -41,6 +41,23 @@ type AttributeKey = keyof AttributeValues;
 const NAME_ATTEMPTS = 25;
 const SQUAD_WAGE_SHARE = 0.65;
 export const MIN_VALUE = 25_000;
+
+// Naturalized players are an occasional accent: each club has an independent
+// chance of carrying at most one, instead of every club above a reputation
+// threshold always receiving one.
+const SENIOR_NATURALIZED_CHANCE: Record<RecruitmentTier, number> = {
+  elite: 0.3,
+  strong: 0.2,
+  mid: 0.1,
+  lower: 0.05,
+};
+
+const YOUTH_NATURALIZED_CHANCE: Record<RecruitmentTier, number> = {
+  elite: 0.12,
+  strong: 0.08,
+  mid: 0.04,
+  lower: 0,
+};
 
 // Fixed 26-slot opening distribution: the group totals are 3/8/8/7.
 const SQUAD_SLOTS: readonly Position[] = [
@@ -126,15 +143,15 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   switch (tier) {
     case 'elite':
       seniorForeignCount = rng.int(10, 14);
-      seniorNaturalizedCount = 2;
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.elite, rng);
       break;
     case 'strong':
       seniorForeignCount = rng.int(7, 11);
-      seniorNaturalizedCount = 2;
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.strong, rng);
       break;
     case 'mid':
       seniorForeignCount = rng.int(4, 7);
-      seniorNaturalizedCount = 1;
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.mid, rng);
       break;
     case 'lower':
       if (club.reputation < 50) {
@@ -142,7 +159,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
         seniorNaturalizedCount = 0;
       } else {
         seniorForeignCount = rng.int(2, 4);
-        seniorNaturalizedCount = 1;
+        seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.lower, rng);
       }
       break;
   }
@@ -272,15 +289,15 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   switch (tier) {
     case 'elite':
       youthForeignCount = rng.int(3, 5);
-      youthNaturalizedCount = 1;
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.elite, rng);
       break;
     case 'strong':
       youthForeignCount = rng.int(2, 4);
-      youthNaturalizedCount = 1;
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.strong, rng);
       break;
     case 'mid':
       youthForeignCount = rng.int(1, 3);
-      youthNaturalizedCount = 1;
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.mid, rng);
       break;
     case 'lower':
       if (club.reputation < 50) {
@@ -288,7 +305,7 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
         youthNaturalizedCount = 0;
       } else {
         youthForeignCount = rng.int(0, 2);
-        youthNaturalizedCount = 0;
+        youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.lower, rng);
       }
       break;
   }
@@ -471,6 +488,10 @@ function requirePool(namePools: Record<CountryId, NamePool>, countryId: CountryI
     throw new Error(`Missing name pool for country: ${countryId}`);
   }
   return pool;
+}
+
+function rollNaturalized(chance: number, rng: Rng): number {
+  return rng.chance(chance) ? 1 : 0;
 }
 
 function clubSlug(club: Club): string {

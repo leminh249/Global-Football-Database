@@ -12,7 +12,7 @@
       "primary": "#E30613",
       "secondary": "#008751"
     },
-    "logo": "/assets/clubs/mli-djoliba-ac.svg",
+    "logo": "/assets/clubs/mli-djoliba-ac.png",
     "reputation": 59,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -33,7 +33,7 @@
       "primary": "#FFFFFF",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/mli-stade-malien.svg",
+    "logo": "/assets/clubs/mli-stade-malien.jpg",
     "reputation": 60,
     "transferBudget": 950000,
     "wageBudget": 2800000,
@@ -54,7 +54,7 @@
       "primary": "#000000",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/mli-as-real-bamako.svg",
+    "logo": "/assets/clubs/mli-as-real-bamako.png",
     "reputation": 57,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -96,7 +96,7 @@
       "primary": "#E30613",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/mli-bakaridjan.svg",
+    "logo": "/assets/clubs/mli-bakaridjan.png",
     "reputation": 52,
     "transferBudget": 250000,
     "wageBudget": 800000,
@@ -117,7 +117,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mli-binga-fc.svg",
+    "logo": "/assets/clubs/mli-binga-fc.png",
     "reputation": 52,
     "transferBudget": 250000,
     "wageBudget": 800000,
@@ -138,7 +138,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mli-onze-createurs.svg",
+    "logo": "/assets/clubs/mli-onze-createurs.png",
     "reputation": 54,
     "transferBudget": 350000,
     "wageBudget": 1100000,
@@ -159,7 +159,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mli-bougouni.svg",
+    "logo": "/assets/clubs/mli-bougouni.jpg",
     "reputation": 49,
     "transferBudget": 150000,
     "wageBudget": 550000,
@@ -180,7 +180,7 @@
       "primary": "#FF8000",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/mli-korofina.svg",
+    "logo": "/assets/clubs/mli-korofina.png",
     "reputation": 50,
     "transferBudget": 180000,
     "wageBudget": 650000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/mli-afrique-football-elite.svg",
+    "logo": "/assets/clubs/mli-afrique-football-elite.jpg",
     "reputation": 51,
     "transferBudget": 220000,
     "wageBudget": 750000,

@@ -53,11 +53,15 @@ describe('createNewGame', () => {
     let tierOneForeigners = 0;
     let tierTwoPlayers = 0;
     let tierTwoForeigners = 0;
+    let totalClubs = 0;
+    let clubsWithNaturalized = 0;
 
     for (const club of Object.values(game.clubs)) {
       const allPlayers = players.filter((player) => player.clubId === club.id);
       const seniorSquad = allPlayers.filter((p) => (p.squad ?? 'senior') === 'senior');
       const youthSquad = allPlayers.filter((p) => p.squad === 'u19');
+      totalClubs += 1;
+      if (allPlayers.some((player) => player.naturalized)) clubsWithNaturalized += 1;
       expect(seniorSquad).toHaveLength(26);
       expect(youthSquad).toHaveLength(23);
 
@@ -89,26 +93,26 @@ describe('createNewGame', () => {
         case 'elite':
           expect(seniorForeigners.length).toBeGreaterThanOrEqual(10);
           expect(seniorForeigners.length).toBeLessThanOrEqual(14);
-          expect(seniorNaturalized).toHaveLength(2);
+          expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
           expect(youthForeigners.length).toBeGreaterThanOrEqual(3);
           expect(youthForeigners.length).toBeLessThanOrEqual(5);
-          expect(youthNaturalized).toHaveLength(1);
+          expect(youthNaturalized.length).toBeLessThanOrEqual(1);
           break;
         case 'strong':
           expect(seniorForeigners.length).toBeGreaterThanOrEqual(7);
           expect(seniorForeigners.length).toBeLessThanOrEqual(11);
-          expect(seniorNaturalized).toHaveLength(2);
+          expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
           expect(youthForeigners.length).toBeGreaterThanOrEqual(2);
           expect(youthForeigners.length).toBeLessThanOrEqual(4);
-          expect(youthNaturalized).toHaveLength(1);
+          expect(youthNaturalized.length).toBeLessThanOrEqual(1);
           break;
         case 'mid':
           expect(seniorForeigners.length).toBeGreaterThanOrEqual(4);
           expect(seniorForeigners.length).toBeLessThanOrEqual(7);
-          expect(seniorNaturalized).toHaveLength(1);
+          expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
           expect(youthForeigners.length).toBeGreaterThanOrEqual(1);
           expect(youthForeigners.length).toBeLessThanOrEqual(3);
-          expect(youthNaturalized).toHaveLength(1);
+          expect(youthNaturalized.length).toBeLessThanOrEqual(1);
           break;
         case 'lower':
           if (club.reputation < 50) {
@@ -121,7 +125,7 @@ describe('createNewGame', () => {
           } else {
             expect(seniorForeigners.length).toBeGreaterThanOrEqual(2);
             expect(seniorForeigners.length).toBeLessThanOrEqual(4);
-            expect(seniorNaturalized).toHaveLength(1);
+            expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
             expect(youthForeigners.length).toBeGreaterThanOrEqual(0);
             expect(youthForeigners.length).toBeLessThanOrEqual(2);
             expect(youthNaturalized).toHaveLength(0);
@@ -169,9 +173,12 @@ describe('createNewGame', () => {
     expect(tierTwoForeigners / tierTwoPlayers).toBeGreaterThanOrEqual(0.15);
     expect(tierTwoForeigners / tierTwoPlayers).toBeLessThanOrEqual(0.35);
 
+    // Naturalized players are an occasional accent, not a fixture of most squads.
+    expect(clubsWithNaturalized / totalClubs).toBeGreaterThanOrEqual(0.03);
+    expect(clubsWithNaturalized / totalClubs).toBeLessThanOrEqual(0.35);
     const naturalized = players.filter((player) => player.naturalized);
-    expect(naturalized.length / players.length).toBeGreaterThanOrEqual(0.015);
-    expect(naturalized.length / players.length).toBeLessThanOrEqual(0.04);
+    expect(naturalized.length / players.length).toBeGreaterThanOrEqual(0.001);
+    expect(naturalized.length / players.length).toBeLessThanOrEqual(0.02);
     expect(naturalized.every((player) => Boolean(player.secondNationalityId) && player.birthCountryId !== player.nationalityId)).toBe(true);
   }, 60_000);
 

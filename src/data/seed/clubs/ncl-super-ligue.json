@@ -12,7 +12,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ncl-as-magenta.svg",
+    "logo": "/assets/clubs/ncl-as-magenta.png",
     "reputation": 43,
     "transferBudget": 70000,
     "wageBudget": 220000,
@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ncl-asc-gaica.svg",
+    "logo": "/assets/clubs/ncl-asc-gaica.png",
     "reputation": 41,
     "transferBudget": 50000,
     "wageBudget": 180000,
@@ -54,7 +54,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ncl-hienghene-sport.svg",
+    "logo": "/assets/clubs/ncl-hienghene-sport.png",
     "reputation": 42,
     "transferBudget": 60000,
     "wageBudget": 200000,
@@ -96,7 +96,7 @@
       "primary": "#FF8000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ncl-as-lossi.svg",
+    "logo": "/assets/clubs/ncl-as-lossi.png",
     "reputation": 37,
     "transferBudget": 25000,
     "wageBudget": 100000,
@@ -117,7 +117,7 @@
       "primary": "#E30613",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/ncl-as-mont-dore.svg",
+    "logo": "/assets/clubs/ncl-as-mont-dore.png",
     "reputation": 36,
     "transferBudget": 20000,
     "wageBudget": 85000,

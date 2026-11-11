@@ -12,7 +12,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/jam-cavalier-fc.svg",
+    "logo": "/assets/clubs/jam-cavalier-fc.png",
     "reputation": 56,
     "transferBudget": 800000,
     "wageBudget": 2200000,
@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/jam-mount-pleasant.svg",
+    "logo": "/assets/clubs/jam-mount-pleasant.png",
     "reputation": 55,
     "transferBudget": 700000,
     "wageBudget": 2000000,
@@ -54,7 +54,7 @@
       "primary": "#E30613",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/jam-arnett-gardens.svg",
+    "logo": "/assets/clubs/jam-arnett-gardens.png",
     "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/jam-waterhouse.svg",
+    "logo": "/assets/clubs/jam-waterhouse.jpg",
     "reputation": 53,
     "transferBudget": 500000,
     "wageBudget": 1600000,
@@ -117,7 +117,7 @@
       "primary": "#FF8000",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/jam-tivoli-gardens.svg",
+    "logo": "/assets/clubs/jam-tivoli-gardens.png",
     "reputation": 51,
     "transferBudget": 350000,
     "wageBudget": 1200000,
@@ -138,7 +138,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/jam-montego-bay-united.svg",
+    "logo": "/assets/clubs/jam-montego-bay-united.jpg",
     "reputation": 50,
     "transferBudget": 300000,
     "wageBudget": 1100000,
@@ -159,7 +159,7 @@
       "primary": "#FFDE00",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/jam-harbour-view.svg",
+    "logo": "/assets/clubs/jam-harbour-view.png",
     "reputation": 50,
     "transferBudget": 300000,
     "wageBudget": 1100000,
@@ -180,7 +180,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/jam-dunbeholden.svg",
+    "logo": "/assets/clubs/jam-dunbeholden.png",
     "reputation": 48,
     "transferBudget": 200000,
     "wageBudget": 850000,
@@ -201,7 +201,7 @@
       "primary": "#008751",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/jam-vere-united.svg",
+    "logo": "/assets/clubs/jam-vere-united.png",
     "reputation": 46,
     "transferBudget": 150000,
     "wageBudget": 700000,

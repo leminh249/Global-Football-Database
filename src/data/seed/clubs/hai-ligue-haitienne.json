@@ -12,7 +12,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hai-violette-ac.svg",
+    "logo": "/assets/clubs/hai-violette-ac.png",
     "reputation": 51,
     "transferBudget": 500000,
     "wageBudget": 1400000,
@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/hai-arcahaie-fc.svg",
+    "logo": "/assets/clubs/hai-arcahaie-fc.jpg",
     "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 1000000,
@@ -54,7 +54,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/hai-as-capoise.svg",
+    "logo": "/assets/clubs/hai-as-capoise.png",
     "reputation": 47,
     "transferBudget": 300000,
     "wageBudget": 850000,
@@ -75,7 +75,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hai-real-du-cap.svg",
+    "logo": "/assets/clubs/hai-real-du-cap.png",
     "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 750000,
@@ -96,7 +96,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/hai-don-bosco.svg",
+    "logo": "/assets/clubs/hai-don-bosco.jpg",
     "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 750000,
@@ -117,7 +117,7 @@
       "primary": "#FFDE00",
       "secondary": "#008751"
     },
-    "logo": "/assets/clubs/hai-fica.svg",
+    "logo": "/assets/clubs/hai-fica.png",
     "reputation": 45,
     "transferBudget": 220000,
     "wageBudget": 650000,
@@ -159,7 +159,7 @@
       "primary": "#FF8000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hai-baltimore-sc.svg",
+    "logo": "/assets/clubs/hai-baltimore-sc.jpg",
     "reputation": 44,
     "transferBudget": 180000,
     "wageBudget": 550000,
@@ -180,7 +180,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hai-cavaly-as.svg",
+    "logo": "/assets/clubs/hai-cavaly-as.png",
     "reputation": 42,
     "transferBudget": 120000,
     "wageBudget": 420000,
@@ -201,7 +201,7 @@
       "primary": "#FFDE00",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/hai-racing-fc-des-gonaives.svg",
+    "logo": "/assets/clubs/hai-racing-fc-des-gonaives.png",
     "reputation": 41,
     "transferBudget": 100000,
     "wageBudget": 350000,

@@ -119,7 +119,7 @@ describe('generateSquad', () => {
     expect(top100Imports / totalImports).toBeGreaterThanOrEqual(0.99);
   });
 
-  it('generates squad foreign and naturalized counts conforming to recruitment tiers', () => {
+  it('generates squad foreign counts conforming to recruitment tiers and at most one naturalized player', () => {
     const eliteClub = findClub((c) => c.reputation >= 85);
     const strongClub = findClub((c) => c.reputation >= 75 && c.reputation < 85);
     const midClub = findClub((c) => c.reputation >= 60 && c.reputation < 75);
@@ -127,58 +127,58 @@ describe('generateSquad', () => {
     const lowRepClub = findClub((c) => c.reputation < 50);
 
     for (let seed = 0; seed < 10; seed += 1) {
-      // Elite: Senior foreign 10-14, naturalized 2; Youth foreign 3-5, naturalized 1
+      // Elite: Senior foreign 10-14; Youth foreign 3-5; naturalized is occasional.
       const eliteSenior = generateSquad({ club: eliteClub, countries: countryMap, namePools, rng: createRng(`elite-s-${seed}`), seasonYear: 2025 });
       const eliteForeign = eliteSenior.filter((p) => p.nationalityId !== eliteClub.countryId);
       const eliteNat = eliteSenior.filter((p) => p.naturalized);
       expect(eliteForeign.length).toBeGreaterThanOrEqual(10);
       expect(eliteForeign.length).toBeLessThanOrEqual(14);
-      expect(eliteNat.length).toBe(2);
+      expect(eliteNat.length).toBeLessThanOrEqual(1);
 
       const eliteYouth = generateYouthSquad({ club: eliteClub, countries: countryMap, namePools, rng: createRng(`elite-y-${seed}`), seasonYear: 2025 });
       const eliteYForeign = eliteYouth.filter((p) => p.nationalityId !== eliteClub.countryId);
       const eliteYNat = eliteYouth.filter((p) => p.naturalized);
       expect(eliteYForeign.length).toBeGreaterThanOrEqual(3);
       expect(eliteYForeign.length).toBeLessThanOrEqual(5);
-      expect(eliteYNat.length).toBe(1);
+      expect(eliteYNat.length).toBeLessThanOrEqual(1);
 
-      // Strong: Senior foreign 7-11, naturalized 2; Youth foreign 2-4, naturalized 1
+      // Strong: Senior foreign 7-11; Youth foreign 2-4.
       const strongSenior = generateSquad({ club: strongClub, countries: countryMap, namePools, rng: createRng(`strong-s-${seed}`), seasonYear: 2025 });
       const strongForeign = strongSenior.filter((p) => p.nationalityId !== strongClub.countryId);
       const strongNat = strongSenior.filter((p) => p.naturalized);
       expect(strongForeign.length).toBeGreaterThanOrEqual(7);
       expect(strongForeign.length).toBeLessThanOrEqual(11);
-      expect(strongNat.length).toBe(2);
+      expect(strongNat.length).toBeLessThanOrEqual(1);
 
       const strongYouth = generateYouthSquad({ club: strongClub, countries: countryMap, namePools, rng: createRng(`strong-y-${seed}`), seasonYear: 2025 });
       const strongYForeign = strongYouth.filter((p) => p.nationalityId !== strongClub.countryId);
       const strongYNat = strongYouth.filter((p) => p.naturalized);
       expect(strongYForeign.length).toBeGreaterThanOrEqual(2);
       expect(strongYForeign.length).toBeLessThanOrEqual(4);
-      expect(strongYNat.length).toBe(1);
+      expect(strongYNat.length).toBeLessThanOrEqual(1);
 
-      // Mid: Senior foreign 4-7, naturalized 1; Youth foreign 1-3, naturalized 1
+      // Mid: Senior foreign 4-7; Youth foreign 1-3.
       const midSenior = generateSquad({ club: midClub, countries: countryMap, namePools, rng: createRng(`mid-s-${seed}`), seasonYear: 2025 });
       const midForeign = midSenior.filter((p) => p.nationalityId !== midClub.countryId);
       const midNat = midSenior.filter((p) => p.naturalized);
       expect(midForeign.length).toBeGreaterThanOrEqual(4);
       expect(midForeign.length).toBeLessThanOrEqual(7);
-      expect(midNat.length).toBe(1);
+      expect(midNat.length).toBeLessThanOrEqual(1);
 
       const midYouth = generateYouthSquad({ club: midClub, countries: countryMap, namePools, rng: createRng(`mid-y-${seed}`), seasonYear: 2025 });
       const midYForeign = midYouth.filter((p) => p.nationalityId !== midClub.countryId);
       const midYNat = midYouth.filter((p) => p.naturalized);
       expect(midYForeign.length).toBeGreaterThanOrEqual(1);
       expect(midYForeign.length).toBeLessThanOrEqual(3);
-      expect(midYNat.length).toBe(1);
+      expect(midYNat.length).toBeLessThanOrEqual(1);
 
-      // Lower (rep 50..59): Senior foreign 2-4, naturalized 1; Youth foreign 0-2, naturalized 0
+      // Lower (rep 50..59): Senior foreign 2-4, naturalized occasional; Youth foreign 0-2, naturalized 0
       const lowerSenior = generateSquad({ club: lowerClub, countries: countryMap, namePools, rng: createRng(`lower-s-${seed}`), seasonYear: 2025 });
       const lowerForeign = lowerSenior.filter((p) => p.nationalityId !== lowerClub.countryId);
       const lowerNat = lowerSenior.filter((p) => p.naturalized);
       expect(lowerForeign.length).toBeGreaterThanOrEqual(2);
       expect(lowerForeign.length).toBeLessThanOrEqual(4);
-      expect(lowerNat.length).toBe(1);
+      expect(lowerNat.length).toBeLessThanOrEqual(1);
 
       const lowerYouth = generateYouthSquad({ club: lowerClub, countries: countryMap, namePools, rng: createRng(`lower-y-${seed}`), seasonYear: 2025 });
       const lowerYForeign = lowerYouth.filter((p) => p.nationalityId !== lowerClub.countryId);
@@ -204,13 +204,63 @@ describe('generateSquad', () => {
     }
   });
 
-  it('generates naturalized players with two nationalities and long names', () => {
-    const club = clubs.find((c) => c.id === 'club:eng-arsenal')!;
-    const squad = generateSquad({ club, countries: countryMap, namePools, rng: createRng('naturalized-squad'), seasonYear: 2025 });
-    const naturalized = squad.filter((p) => p.naturalized);
-    if (naturalized.length > 0) {
-      expect(naturalized.every((p) => p.secondNationalityId && p.birthCountryId !== p.nationalityId)).toBe(true);
+  it('gives only a minority of clubs a naturalized player', () => {
+    const sample = [
+      ...clubs.filter((c) => c.reputation >= 85).slice(0, 10),
+      ...clubs.filter((c) => c.reputation >= 75 && c.reputation < 85).slice(0, 10),
+      ...clubs.filter((c) => c.reputation >= 60 && c.reputation < 75).slice(0, 10),
+      ...clubs.filter((c) => c.reputation >= 50 && c.reputation < 60).slice(0, 10),
+      ...clubs.filter((c) => c.reputation < 50).slice(0, 10),
+    ];
+    let seniorSquads = 0;
+    let seniorWithNaturalized = 0;
+    let youthSquads = 0;
+    let youthWithNaturalized = 0;
+
+    for (const club of sample) {
+      for (let seed = 0; seed < 20; seed += 1) {
+        const senior = generateSquad({
+          club,
+          countries: countryMap,
+          namePools,
+          rng: createRng(`naturalized-frequency-senior-${club.id}-${seed}`),
+          seasonYear: 2025,
+        });
+        const youth = generateYouthSquad({
+          club,
+          countries: countryMap,
+          namePools,
+          rng: createRng(`naturalized-frequency-youth-${club.id}-${seed}`),
+          seasonYear: 2025,
+        });
+        seniorSquads += 1;
+        youthSquads += 1;
+        if (senior.some((p) => p.naturalized)) seniorWithNaturalized += 1;
+        if (youth.some((p) => p.naturalized)) youthWithNaturalized += 1;
+      }
     }
+
+    expect(seniorWithNaturalized).toBeGreaterThan(0);
+    expect(seniorWithNaturalized / seniorSquads).toBeLessThanOrEqual(0.35);
+    expect(youthWithNaturalized).toBeGreaterThan(0);
+    expect(youthWithNaturalized / youthSquads).toBeLessThanOrEqual(0.25);
+  });
+
+  it('generates naturalized players with two nationalities and long names', () => {
+    const club = findClub((c) => c.reputation >= 85);
+    const naturalized: ReturnType<typeof generateSquad> = [];
+    for (let seed = 0; seed < 100 && naturalized.length === 0; seed += 1) {
+      const squad = generateSquad({
+        club,
+        countries: countryMap,
+        namePools,
+        rng: createRng(`naturalized-squad-${seed}`),
+        seasonYear: 2025,
+      });
+      naturalized.push(...squad.filter((p) => p.naturalized));
+    }
+    expect(naturalized.length).toBeGreaterThan(0);
+    expect(naturalized.every((p) => p.secondNationalityId && p.birthCountryId !== p.nationalityId)).toBe(true);
   });
 
   it('generates a single youth player with high potential', () => {

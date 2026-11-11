@@ -12,7 +12,7 @@
       "primary": "#FFFFFF",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/nga-enugu-rangers.svg",
+    "logo": "/assets/clubs/nga-enugu-rangers.png",
     "reputation": 65,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
@@ -33,7 +33,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nga-remo-stars.svg",
+    "logo": "/assets/clubs/nga-remo-stars.png",
     "reputation": 64,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -54,7 +54,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nga-enyimba.svg",
+    "logo": "/assets/clubs/nga-enyimba.png",
     "reputation": 66,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
@@ -96,7 +96,7 @@
       "primary": "#008751",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/nga-plateau-united.svg",
+    "logo": "/assets/clubs/nga-plateau-united.png",
     "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -117,7 +117,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nga-lobi-stars.svg",
+    "logo": "/assets/clubs/nga-lobi-stars.png",
     "reputation": 58,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nga-rivers-united.svg",
+    "logo": "/assets/clubs/nga-rivers-united.png",
     "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
@@ -159,7 +159,7 @@
       "primary": "#008751",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/nga-bendel-insurance.svg",
+    "logo": "/assets/clubs/nga-bendel-insurance.png",
     "reputation": 59,
     "transferBudget": 700000,
     "wageBudget": 2100000,
@@ -201,7 +201,7 @@
       "primary": "#008751",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/nga-katsina-united.svg",
+    "logo": "/assets/clubs/nga-katsina-united.png",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,
@@ -243,7 +243,7 @@
       "primary": "#FF8000",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/nga-sunshine-stars.svg",
+    "logo": "/assets/clubs/nga-sunshine-stars.png",
     "reputation": 57,
     "transferBudget": 500000,
     "wageBudget": 1600000,

@@ -54,7 +54,7 @@
       "primary": "#E30613",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/uzb-navbahor.svg",
+    "logo": "/assets/clubs/uzb-navbahor.png",
     "reputation": 64,
     "transferBudget": 2200000,
     "wageBudget": 6000000,
@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/uzb-sogdiana.svg",
+    "logo": "/assets/clubs/uzb-sogdiana.jpg",
     "reputation": 61,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
@@ -117,7 +117,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/uzb-neftchi-fergana.svg",
+    "logo": "/assets/clubs/uzb-neftchi-fergana.png",
     "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 3200000,
@@ -159,7 +159,7 @@
       "primary": "#E30613",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/uzb-qizilqum.svg",
+    "logo": "/assets/clubs/uzb-qizilqum.png",
     "reputation": 58,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -180,7 +180,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/uzb-olympic-tashkent.svg",
+    "logo": "/assets/clubs/uzb-olympic-tashkent.png",
     "reputation": 56,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FF8000"
     },
-    "logo": "/assets/clubs/uzb-metallurg-bekabad.svg",
+    "logo": "/assets/clubs/uzb-metallurg-bekabad.png",
     "reputation": 55,
     "transferBudget": 500000,
     "wageBudget": 1600000,

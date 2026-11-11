@@ -117,7 +117,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/per-cienciano.svg",
+    "logo": "/assets/clubs/per-cienciano.png",
     "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FF8000"
     },
-    "logo": "/assets/clubs/per-universidad-cesar-vallejo.svg",
+    "logo": "/assets/clubs/per-universidad-cesar-vallejo.jpg",
     "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3200000,

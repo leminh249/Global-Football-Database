@@ -27,7 +27,7 @@ describe('asset URLs', () => {
     for (const comp of allCompetitions) {
       expect(comp.logo, comp.id).not.toBeNull();
       const assetKey = comp.logo!;
-      expect(assetKey, comp.id).toMatch(/^\/assets\/competitions\/[a-z0-9-]+\.(svg|png)$/);
+      expect(assetKey, comp.id).toMatch(/^\/assets\/competitions\/[a-z0-9-]+\.(svg|png|jpg|jpeg|webp)$/);
       const filePath = resolve(process.cwd(), 'public', assetKey.replace(/^\//, ''));
       expect(existsSync(filePath), `Missing asset for ${comp.id}: ${filePath}`).toBe(true);
       const size = statSync(filePath).size;

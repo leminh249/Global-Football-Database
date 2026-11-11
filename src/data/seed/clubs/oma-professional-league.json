@@ -12,7 +12,7 @@
       "primary": "#FFDE00",
       "secondary": "#008751"
     },
-    "logo": "/assets/clubs/oma-al-seeb.svg",
+    "logo": "/assets/clubs/oma-al-seeb.jpg",
     "reputation": 64,
     "transferBudget": 2400000,
     "wageBudget": 6500000,
@@ -33,7 +33,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-dhofar.svg",
+    "logo": "/assets/clubs/oma-dhofar.png",
     "reputation": 63,
     "transferBudget": 2000000,
     "wageBudget": 5800000,
@@ -54,7 +54,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-al-nahda.svg",
+    "logo": "/assets/clubs/oma-al-nahda.png",
     "reputation": 62,
     "transferBudget": 1700000,
     "wageBudget": 5000000,
@@ -75,7 +75,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-oman-club.svg",
+    "logo": "/assets/clubs/oma-oman-club.png",
     "reputation": 58,
     "transferBudget": 900000,
     "wageBudget": 2700000,
@@ -96,7 +96,7 @@
       "primary": "#008751",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-sohar.svg",
+    "logo": "/assets/clubs/oma-sohar.png",
     "reputation": 57,
     "transferBudget": 800000,
     "wageBudget": 2400000,
@@ -117,7 +117,7 @@
       "primary": "#800000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-al-rustaq.svg",
+    "logo": "/assets/clubs/oma-al-rustaq.jpg",
     "reputation": 56,
     "transferBudget": 650000,
     "wageBudget": 2000000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-al-nasr.svg",
+    "logo": "/assets/clubs/oma-al-nasr.png",
     "reputation": 58,
     "transferBudget": 900000,
     "wageBudget": 2700000,
@@ -159,7 +159,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/oma-bahla.svg",
+    "logo": "/assets/clubs/oma-bahla.png",
     "reputation": 52,
     "transferBudget": 350000,
     "wageBudget": 1200000,
@@ -180,7 +180,7 @@
       "primary": "#008751",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/oma-ibri.svg",
+    "logo": "/assets/clubs/oma-ibri.jpg",
     "reputation": 51,
     "transferBudget": 300000,
     "wageBudget": 1050000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/oma-sur.svg",
+    "logo": "/assets/clubs/oma-sur.png",
     "reputation": 53,
     "transferBudget": 420000,
     "wageBudget": 1400000,

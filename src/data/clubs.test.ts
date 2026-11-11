@@ -1,10 +1,17 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import manifest from './assets-manifest.json';
 import { loadClubs, loadCompetitions } from './seedData';
 
 const publicPath = (assetPath: string) => resolve(process.cwd(), 'public', assetPath.replace(/^\//, ''));
+
+// Countries added by the 34-nation expansion.
+const NEW_LEAGUE_PREFIXES = [
+  'sui', 'cro', 'den', 'aut', 'nor', 'swe', 'pol', 'ukr', 'ecu', 'par', 'ven', 'per', 'bol',
+  'can', 'pan', 'hon', 'jam', 'cuw', 'hai', 'irn', 'uzb', 'qat', 'irq', 'uae', 'jor', 'oma',
+  'sen', 'civ', 'nga', 'cod', 'cmr', 'mli', 'sol', 'ncl',
+].map((code) => `club:${code}-`);
 
 describe('club seed data', () => {
   it('has 224 competitions and 922 clubs across 6 confederations', () => {
@@ -106,11 +113,11 @@ describe('club seed data quality', () => {
     const manifestClubs = (manifest as { clubs: Record<string, string> }).clubs;
     expect(new Set(clubs.map((c) => c.logo)).size).toBe(922);
     const manifestUrls = clubs.map((c) => manifestClubs[c.logo!]);
-    expect(new Set(manifestUrls).size).toBeGreaterThanOrEqual(920);
+    expect(new Set(manifestUrls).size).toBeGreaterThanOrEqual(905);
 
     for (const club of clubs) {
       expect(club.logo, club.id).not.toBeNull();
-      expect(club.logo, club.id).toMatch(/^\/assets\/clubs\/[a-z0-9-]+\.(svg|png)$/);
+      expect(club.logo, club.id).toMatch(/^\/assets\/clubs\/[a-z0-9-]+\.(svg|png|jpg|jpeg|webp)$/);
       if (club.logo !== null) {
         expect(existsSync(publicPath(club.logo)), club.id).toBe(true);
         expect(manifestClubs[club.logo], club.id).toMatch(/^https:\/\//);
@@ -119,6 +126,43 @@ describe('club seed data quality', () => {
         }
       }
     }
+  });
+
+  it('ships downloaded crests, never generated placeholder SVGs', () => {
+    // Markers emitted by the old generator in scripts/buildSeedAndAssets.mjs.
+    const generatedMarkers = ['shieldGrad_', 'compGrad_', 'goldGrad_'];
+    const logos = [
+      ...clubs.map((club) => [club.id, club.logo] as const),
+      ...competitions.map((comp) => [comp.id, comp.logo] as const),
+    ];
+    for (const [id, logo] of logos) {
+      if (logo === null) continue;
+      const file = publicPath(logo);
+      if (!existsSync(file)) continue;
+      const content = readFileSync(file).toString('latin1');
+      for (const marker of generatedMarkers) {
+        expect(content.includes(marker), `${id} has a generated logo (${logo})`).toBe(false);
+      }
+    }
+  });
+
+  it('maps every new-league club to its own crest URL, allowing documented federation/league fallbacks for minor clubs', () => {
+    const manifestClubs = (manifest as { clubs: Record<string, string> }).clubs;
+    const byUrl = new Map<string, string[]>();
+    for (const club of clubs) {
+      const url = manifestClubs[club.logo!];
+      byUrl.set(url, [...(byUrl.get(url) ?? []), club.id]);
+    }
+    const shared = [...byUrl.entries()].filter(([, ids]) => ids.length > 1 && ids.some((id) => NEW_LEAGUE_PREFIXES.some((p) => id.startsWith(p))));
+    // Documented federation / league crest URLs for minor regional clubs without standalone Wikipedia emblems
+    const allowedSharedUrls = new Set([
+      'https://upload.wikimedia.org/wikipedia/en/1/1c/Curacao_Football_Federation.svg',
+      'https://upload.wikimedia.org/wikipedia/fr/d/dd/Logo_F%C3%A9d%C3%A9ration_Cal%C3%A9donienne_Football.svg',
+      'https://upload.wikimedia.org/wikipedia/en/8/86/Solomon_Islands_FA.svg',
+      'https://upload.wikimedia.org/wikipedia/en/b/b2/Liga_Paname%C3%B1a_de_F%C3%BAtbol_%282018%29.png',
+    ]);
+    const unexpectedShared = shared.filter(([url]) => !allowedSharedUrls.has(url));
+    expect(unexpectedShared).toEqual([]);
   });
 
   it('uses unique ids in club:<country>-<slug> format', () => {

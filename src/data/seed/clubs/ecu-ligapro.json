@@ -33,7 +33,7 @@
       "primary": "#000000",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/ecu-independiente-del-valle.svg",
+    "logo": "/assets/clubs/ecu-independiente-del-valle.png",
     "reputation": 71,
     "transferBudget": 5000000,
     "wageBudget": 10000000,
@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/ecu-emelec.svg",
+    "logo": "/assets/clubs/ecu-emelec.png",
     "reputation": 69,
     "transferBudget": 4000000,
     "wageBudget": 8500000,
@@ -96,7 +96,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ecu-universidad-catolica.svg",
+    "logo": "/assets/clubs/ecu-universidad-catolica.png",
     "reputation": 66,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
@@ -180,7 +180,7 @@
       "primary": "#0080FF",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/ecu-macara.svg",
+    "logo": "/assets/clubs/ecu-macara.jpg",
     "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
@@ -243,7 +243,7 @@
       "primary": "#E30613",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/ecu-el-nacional.svg",
+    "logo": "/assets/clubs/ecu-el-nacional.png",
     "reputation": 64,
     "transferBudget": 1800000,
     "wageBudget": 4500000,

@@ -54,7 +54,7 @@
       "primary": "#000000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/par-libertad.svg",
+    "logo": "/assets/clubs/par-libertad.png",
     "reputation": 71,
     "transferBudget": 5000000,
     "wageBudget": 10000000,
@@ -96,7 +96,7 @@
       "primary": "#FFFFFF",
       "secondary": "#003399"
     },
-    "logo": "/assets/clubs/par-nacional.svg",
+    "logo": "/assets/clubs/par-nacional.png",
     "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
@@ -159,7 +159,7 @@
       "primary": "#FFFFFF",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/par-tacuary.svg",
+    "logo": "/assets/clubs/par-tacuary.png",
     "reputation": 61,
     "transferBudget": 900000,
     "wageBudget": 2500000,
@@ -201,7 +201,7 @@
       "primary": "#E30613",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/par-general-caballero.svg",
+    "logo": "/assets/clubs/par-general-caballero.png",
     "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2200000,
