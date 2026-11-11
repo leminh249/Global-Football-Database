@@ -303,4 +303,19 @@ describe('foreign origin policy & recruitment tiers', () => {
 
     expect(choices).toEqual([]);
   });
+
+  it('keeps the elite outside-top-100 draw frequency at the 0.01% tail', () => {
+    const bayern = findClub((c) => c.id === 'club:ger-bayern-munich');
+    const choices = foreignOriginChoices({ club: bayern, countries: countryMap, namePools });
+    const rng = createRng('elite-tail-frequency');
+    const draws = 10_000;
+    let outside = 0;
+
+    for (let i = 0; i < draws; i += 1) {
+      const country = countryMap[rng.weighted(choices)]!;
+      if ((country.fifaRank ?? 211) > 100) outside += 1;
+    }
+
+    expect(outside / draws).toBeLessThanOrEqual(0.0002);
+  });
 });
