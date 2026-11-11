@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { X } from 'lucide-react';
 import { ClubLogo, Flag } from '../../components/domain';
 import {
-  Card, DataTable, EmptyState, Input, PageHeader, Pagination, Select, StatCard,
+  Card, Combobox, DataTable, EmptyState, Input, PageHeader, Pagination, Select, StatCard,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import { formatMoney, formatSeasonLabel } from '../../domain/format';
@@ -60,6 +61,55 @@ export function TransfersPage() {
     () => Object.values(game?.clubs ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
     [game?.clubs],
   );
+
+  const clubOptions = useMemo(
+    () =>
+      clubs.map((c) => {
+        const comp = c.competitionId ? game?.competitions[c.competitionId] : null;
+        return {
+          value: c.id,
+          label: c.name,
+          sublabel: comp?.name,
+          icon: <ClubLogo club={c} size={18} />,
+          keywords: [c.shortName, c.city].filter(Boolean),
+        };
+      }),
+    [clubs, game?.competitions],
+  );
+
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({ label: `Search: "${search.trim()}"`, onRemove: () => { setSearch(''); resetPage(); } });
+    }
+    if (seasonId !== 'all') {
+      const s = seasons.find((c) => c.id === seasonId);
+      list.push({
+        label: `Season: ${s ? formatSeasonLabel(s.year) : seasonId}`,
+        onRemove: () => { setSeasonId('all'); resetPage(); },
+      });
+    }
+    if (windowFilter !== 'all') {
+      list.push({
+        label: `Window: ${WINDOW_LABELS[windowFilter as TransferWindow]}`,
+        onRemove: () => { setWindowFilter('all'); resetPage(); },
+      });
+    }
+    if (typeFilter !== 'all') {
+      list.push({
+        label: `Type: ${TYPE_LABELS[typeFilter as TransferType]}`,
+        onRemove: () => { setTypeFilter('all'); resetPage(); },
+      });
+    }
+    if (clubId !== 'all') {
+      const c = game?.clubs[clubId];
+      list.push({
+        label: `Club: ${c?.name ?? clubId}`,
+        onRemove: () => { setClubId('all'); resetPage(); },
+      });
+    }
+    return list;
+  }, [search, seasonId, windowFilter, typeFilter, clubId, seasons, game]);
   const rows = useMemo<TransferRow[]>(() => {
     if (!game) return [];
     const query = normalizeText(search);
@@ -262,20 +312,54 @@ export function TransfersPage() {
             <option value="player">Players</option>
             <option value="staff">Staff</option>
           </Select>
-          <Select
+          <Combobox
             label="Club"
             value={clubId}
-            onChange={(event) => {
-              setClubId(event.target.value);
+            allOptionLabel="All clubs"
+            placeholder="Search club..."
+            options={clubOptions}
+            onChange={(val) => {
+              setClubId(val);
               resetPage();
             }}
-          >
-            <option value="all">All clubs</option>
-            {clubs.map((club) => (
-              <option key={club.id} value={club.id}>{club.name}</option>
-            ))}
-          </Select>
+          />
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus:outline-none"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setSeasonId('all');
+                setWindowFilter('all');
+                setTypeFilter('all');
+                setClubId('all');
+                resetPage();
+              }}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
       </Card>
 
       {rows.length === 0 ? (

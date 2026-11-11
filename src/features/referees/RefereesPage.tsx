@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { X } from 'lucide-react';
 import { Flag } from '../../components/domain';
-import { Card, DataTable, Input, PageHeader, Select } from '../../components/ui';
+import { Card, Combobox, DataTable, Input, PageHeader, Select } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import { currentSeason } from '../../domain/selectors';
 import type { Referee } from '../../domain/types';
@@ -29,16 +30,45 @@ export function RefereesPage() {
     [game?.countries],
   );
 
+  const nationalityOptions = useMemo(
+    () =>
+      countries.map((cntry) => ({
+        value: cntry.id,
+        label: cntry.name,
+        sublabel: cntry.code,
+        icon: <Flag country={cntry} width={20} />,
+        keywords: [cntry.code, cntry.name],
+      })),
+    [countries],
+  );
+
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({ label: `Search: "${search.trim()}"`, onRemove: () => setSearch('') });
+    }
+    if (nationalityId !== 'all') {
+      const cntry = game?.countries[nationalityId];
+      list.push({
+        label: `Nationality: ${cntry?.name ?? nationalityId}`,
+        onRemove: () => setNationalityId('all'),
+      });
+    }
+    return list;
+  }, [search, nationalityId, game]);
+
   const rows = useMemo<Referee[]>(() => {
     if (!game) return [];
     const query = normalizeText(search.trim());
+    const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
 
     return Object.values(game.referees)
       .filter((referee) => {
         if (nationalityId !== 'all' && referee.nationalityId !== nationalityId) return false;
-        if (query.length > 0) {
-          const haystack = `${normalizeText(referee.displayName)} ${normalizeText(referee.fullName)}`;
-          if (!haystack.includes(query)) return false;
+        if (queryTokens.length > 0) {
+          const country = referee.nationalityId ? game.countries[referee.nationalityId] : null;
+          const haystack = `${normalizeText(referee.displayName)} ${normalizeText(referee.fullName)} ${country ? normalizeText(country.name) : ''}`;
+          if (!queryTokens.every((token) => haystack.includes(token))) return false;
         }
         return true;
       })
@@ -113,19 +143,17 @@ export function RefereesPage() {
             label="Search referees"
             type="search"
             value={search}
-            placeholder="Known or full name"
+            placeholder="Name or nationality"
             onChange={(event) => setSearch(event.target.value)}
           />
-          <Select
+          <Combobox
             label="Nationality"
             value={nationalityId}
-            onChange={(event) => setNationalityId(event.target.value)}
-          >
-            <option value="all">All nationalities</option>
-            {countries.map((country) => (
-              <option key={country.id} value={country.id}>{country.name}</option>
-            ))}
-          </Select>
+            allOptionLabel="All nationalities"
+            placeholder="Search nationality..."
+            options={nationalityOptions}
+            onChange={(val) => setNationalityId(val)}
+          />
           <Select
             label="Sort by"
             value={sort}
@@ -136,6 +164,38 @@ export function RefereesPage() {
             <option value="cards">Cards per match</option>
           </Select>
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus:outline-none"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setNationalityId('all');
+              }}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
         <p className="mt-4 text-xs text-[var(--muted)]">
           Showing {rows.length} matching referees
         </p>

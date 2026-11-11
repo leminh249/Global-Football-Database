@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { X } from 'lucide-react';
 import { ClubLogo, Flag, PositionBadge } from '../../components/domain';
 import {
   Badge,
   Button,
   Card,
+  Combobox,
   DataTable,
   Input,
   PageHeader,
@@ -24,6 +26,19 @@ import { getAgeInSeason } from '../season';
 
 const PAGE_SIZE = 50;
 const POSITIONS: Position[] = ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST'];
+
+const POSITION_LABELS: Record<Position, string> = {
+  GK: 'GK - Goalkeeper',
+  CB: 'CB - Centre-Back',
+  LB: 'LB - Left-Back',
+  RB: 'RB - Right-Back',
+  DM: 'DM - Defensive Midfield',
+  CM: 'CM - Central Midfield',
+  AM: 'AM - Attacking Midfield',
+  LW: 'LW - Left Wing',
+  RW: 'RW - Right Wing',
+  ST: 'ST - Striker',
+};
 
 type PlayerSort = 'name' | 'overall' | 'value' | 'age';
 
@@ -60,9 +75,63 @@ export function PlayersPage() {
     [game?.countries],
   );
 
+  const competitionOptions = useMemo(
+    () =>
+      competitions.map((competition) => {
+        const country = competition.countryId ? game?.countries[competition.countryId] : null;
+        return {
+          value: competition.id,
+          label: competition.name,
+          sublabel: country?.name,
+          icon: country ? <Flag country={country} width={20} /> : undefined,
+          keywords: [competition.shortName, country?.name ?? ''].filter(Boolean),
+        };
+      }),
+    [competitions, game?.countries],
+  );
+
+  const clubOptions = useMemo(
+    () =>
+      clubs.map((club) => {
+        const comp = club.competitionId ? game?.competitions[club.competitionId] : null;
+        return {
+          value: club.id,
+          label: club.name,
+          sublabel: comp?.name,
+          icon: <ClubLogo club={club} size={18} />,
+          keywords: [club.shortName, club.city].filter(Boolean),
+        };
+      }),
+    [clubs, game?.competitions],
+  );
+
+  const positionOptions = useMemo(
+    () =>
+      POSITIONS.map((pos) => ({
+        value: pos,
+        label: POSITION_LABELS[pos],
+        icon: <PositionBadge position={pos} />,
+        keywords: [pos, POSITION_LABELS[pos]],
+      })),
+    [],
+  );
+
+  const nationalityOptions = useMemo(
+    () =>
+      countries.map((country) => ({
+        value: country.id,
+        label: country.name,
+        sublabel: country.code,
+        icon: <Flag country={country} width={20} />,
+        keywords: [country.code, country.name],
+      })),
+    [countries],
+  );
+
   const rows = useMemo<Player[]>(() => {
     if (!game || !season) return [];
     const query = normalizeText(debouncedSearch.trim());
+    const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
     const minAge = ageMin.trim() === '' ? null : Number(ageMin);
     const maxAge = ageMax.trim() === '' ? null : Number(ageMax);
     const minimumValue = minValue.trim() === '' ? null : Number(minValue);
@@ -82,9 +151,12 @@ export function PlayersPage() {
       if (maxAge !== null && Number.isFinite(maxAge) && age > maxAge) return false;
       if (minimumValue !== null && Number.isFinite(minimumValue) && player.value < minimumValue) return false;
 
-      if (query.length > 0) {
-        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)}`;
-        if (!haystack.includes(query)) return false;
+      if (queryTokens.length > 0) {
+        const club = player.clubId ? game.clubs[player.clubId] : null;
+        const country = player.nationalityId ? game.countries[player.nationalityId] : null;
+        const comp = club?.competitionId ? game.competitions[club.competitionId] : null;
+        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)} ${club ? normalizeText(club.name) : ''} ${country ? normalizeText(country.name) : ''} ${comp ? normalizeText(comp.name) : ''} ${player.position.toLowerCase()} ${POSITION_LABELS[player.position]?.toLowerCase() ?? ''}`;
+        if (!queryTokens.every((token) => haystack.includes(token))) return false;
       }
 
       return true;
@@ -110,6 +182,53 @@ export function PlayersPage() {
   const safePage = Math.min(page, pageCount);
   const pageRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const activeCount = Object.values(game.players).filter((player) => !player.retired).length;
+
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({ label: `Search: "${search.trim()}"`, onRemove: () => { setSearch(''); setPage(1); } });
+    }
+    if (competitionId !== 'all') {
+      const comp = game?.competitions[competitionId];
+      list.push({
+        label: `Competition: ${comp?.name ?? competitionId}`,
+        onRemove: () => { setCompetitionId('all'); setClubId('all'); setPage(1); },
+      });
+    }
+    if (clubId !== 'all') {
+      const c = game?.clubs[clubId];
+      list.push({
+        label: `Club: ${c?.name ?? clubId}`,
+        onRemove: () => { setClubId('all'); setPage(1); },
+      });
+    }
+    if (position !== 'all') {
+      list.push({
+        label: `Position: ${position}`,
+        onRemove: () => { setPosition('all'); setPage(1); },
+      });
+    }
+    if (nationalityId !== 'all') {
+      const cntry = game?.countries[nationalityId];
+      list.push({
+        label: `Nationality: ${cntry?.name ?? nationalityId}`,
+        onRemove: () => { setNationalityId('all'); setPage(1); },
+      });
+    }
+    if (ageMin.trim()) {
+      list.push({ label: `Min age: ${ageMin}`, onRemove: () => { setAgeMin(''); setPage(1); } });
+    }
+    if (ageMax.trim()) {
+      list.push({ label: `Max age: ${ageMax}`, onRemove: () => { setAgeMax(''); setPage(1); } });
+    }
+    if (minValue.trim()) {
+      list.push({ label: `Min value: £${Number(minValue).toLocaleString('en-GB')}`, onRemove: () => { setMinValue(''); setPage(1); } });
+    }
+    if (includeRetired) {
+      list.push({ label: 'Include retired', onRemove: () => { setIncludeRetired(false); setPage(1); } });
+    }
+    return list;
+  }, [search, competitionId, clubId, position, nationalityId, ageMin, ageMax, minValue, includeRetired, game]);
 
   function changePage(nextPage: number) {
     setPage(nextPage);
@@ -230,65 +349,57 @@ export function PlayersPage() {
             label="Search players"
             type="search"
             value={search}
-            placeholder="Known or full name"
+            placeholder="Name, club, competition, nation, or pos..."
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
             }}
           />
-          <Select
+          <Combobox
             label="Competition"
             value={competitionId}
-            onChange={(event) => {
-              setCompetitionId(event.target.value);
+            allOptionLabel="All competitions"
+            placeholder="Search competition..."
+            options={competitionOptions}
+            onChange={(val) => {
+              setCompetitionId(val);
               setClubId('all');
               setPage(1);
             }}
-          >
-            <option value="all">All competitions</option>
-            {competitions.map((competition) => (
-              <option key={competition.id} value={competition.id}>{competition.name}</option>
-            ))}
-          </Select>
-          <Select
+          />
+          <Combobox
             label="Club"
             value={clubId}
-            onChange={(event) => {
-              setClubId(event.target.value);
+            allOptionLabel="All clubs"
+            placeholder="Search club..."
+            options={clubOptions}
+            onChange={(val) => {
+              setClubId(val);
               setPage(1);
             }}
-          >
-            <option value="all">All clubs</option>
-            {clubs.map((club) => (
-              <option key={club.id} value={club.id}>{club.name}</option>
-            ))}
-          </Select>
-          <Select
+          />
+          <Combobox
             label="Position"
             value={position}
-            onChange={(event) => {
-              setPosition(event.target.value);
+            allOptionLabel="All positions"
+            placeholder="Search position..."
+            options={positionOptions}
+            onChange={(val) => {
+              setPosition(val);
               setPage(1);
             }}
-          >
-            <option value="all">All positions</option>
-            {POSITIONS.map((value) => (
-              <option key={value} value={value}>{value}</option>
-            ))}
-          </Select>
-          <Select
+          />
+          <Combobox
             label="Nationality"
             value={nationalityId}
-            onChange={(event) => {
-              setNationalityId(event.target.value);
+            allOptionLabel="All nationalities"
+            placeholder="Search nationality..."
+            options={nationalityOptions}
+            onChange={(val) => {
+              setNationalityId(val);
               setPage(1);
             }}
-          >
-            <option value="all">All nationalities</option>
-            {countries.map((country) => (
-              <option key={country.id} value={country.id}>{country.name}</option>
-            ))}
-          </Select>
+          />
           <Input
             label="Minimum age"
             type="number"
@@ -356,6 +467,35 @@ export function PlayersPage() {
             </Button>
           </div>
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus:outline-none"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
         <p className="mt-4 text-xs text-[var(--muted)]">
           Showing {pageRows.length} of {rows.length} matching players
         </p>

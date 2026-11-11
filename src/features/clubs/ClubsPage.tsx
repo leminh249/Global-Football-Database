@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ClubLogo } from '../../components/domain';
+import { X } from 'lucide-react';
+import { ClubLogo, Flag } from '../../components/domain';
 import {
   Card,
+  Combobox,
   DataTable,
   Input,
   PageHeader,
@@ -47,6 +49,21 @@ export function ClubsPage() {
     [game?.competitions],
   );
 
+  const competitionOptions = useMemo(
+    () =>
+      competitions.map((comp) => {
+        const country = comp.countryId ? game?.countries[comp.countryId] : null;
+        return {
+          value: comp.id,
+          label: comp.name,
+          sublabel: country?.name,
+          icon: country ? <Flag country={country} width={20} /> : undefined,
+          keywords: [comp.shortName, country?.name ?? ''].filter(Boolean),
+        };
+      }),
+    [competitions, game?.countries],
+  );
+
   const rows = useMemo<ClubRow[]>(() => {
     if (!game) return [];
     const squadCounts = new Map<ClubId, number>();
@@ -60,19 +77,35 @@ export function ClubsPage() {
     }));
   }, [game]);
 
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({ label: `Search: "${search.trim()}"`, onRemove: () => { setSearch(''); setPage(1); } });
+    }
+    if (competitionId !== 'all') {
+      const comp = game?.competitions[competitionId];
+      list.push({
+        label: `Competition: ${comp?.name ?? competitionId}`,
+        onRemove: () => { setCompetitionId('all'); setPage(1); },
+      });
+    }
+    return list;
+  }, [search, competitionId, game]);
+
   if (!game) return null;
 
   const query = normalizeText(search.trim());
+  const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
   const filtered = sortClubs(
-    rows.filter(({ club }) => (
-      (competitionId === 'all' || club.competitionId === competitionId)
-      && (
-        query.length === 0
-        || normalizeText(club.name).includes(query)
-        || normalizeText(club.shortName).includes(query)
-        || normalizeText(club.city).includes(query)
-      )
-    )),
+    rows.filter(({ club }) => {
+      if (competitionId !== 'all' && club.competitionId !== competitionId) return false;
+      if (queryTokens.length === 0) return true;
+
+      const comp = club.competitionId ? game.competitions[club.competitionId] : null;
+      const country = comp?.countryId ? game.countries[comp.countryId] : null;
+      const haystack = `${normalizeText(club.name)} ${normalizeText(club.shortName)} ${normalizeText(club.city)} ${comp ? normalizeText(comp.name) : ''} ${country ? normalizeText(country.name) : ''}`;
+      return queryTokens.every((token) => haystack.includes(token));
+    }),
     sort,
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -145,27 +178,23 @@ export function ClubsPage() {
             label="Search clubs"
             type="search"
             value={search}
-            placeholder="Name, short name, or city"
+            placeholder="Name, league, nation, or city"
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
             }}
           />
-          <Select
+          <Combobox
             label="Competition"
             value={competitionId}
-            onChange={(event) => {
-              setCompetitionId(event.target.value);
+            allOptionLabel="All competitions"
+            placeholder="Search competition..."
+            options={competitionOptions}
+            onChange={(val) => {
+              setCompetitionId(val);
               setPage(1);
             }}
-          >
-            <option value="all">All competitions</option>
-            {competitions.map((competition) => (
-              <option key={competition.id} value={competition.id}>
-                {competition.name}
-              </option>
-            ))}
-          </Select>
+          />
           <Select
             label="Sort by"
             value={sort}
@@ -179,6 +208,39 @@ export function ClubsPage() {
             <option value="squad">Squad size</option>
           </Select>
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus:outline-none"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setCompetitionId('all');
+                setPage(1);
+              }}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
         <p className="mt-4 text-xs text-[var(--muted)]">
           Showing {pageRows.length} of {filtered.length} clubs
         </p>

@@ -2,6 +2,7 @@ export * from './Badge';
 export * from './Button';
 export * from './buttonStyles';
 export * from './Card';
+export * from './Combobox';
 export * from './DataTable';
 export * from './EmptyState';
 export * from './Input';

@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { X } from 'lucide-react';
 import { ClubLogo, Flag } from '../../components/domain';
 import {
   Card,
+  Combobox,
   DataTable,
   Input,
   PageHeader,
@@ -42,9 +44,65 @@ export function StaffPage() {
     [game?.countries],
   );
 
+  const clubOptions = useMemo(
+    () =>
+      clubs.map((c) => {
+        const comp = c.competitionId ? game?.competitions[c.competitionId] : null;
+        return {
+          value: c.id,
+          label: c.name,
+          sublabel: comp?.name,
+          icon: <ClubLogo club={c} size={18} />,
+          keywords: [c.shortName, c.city].filter(Boolean),
+        };
+      }),
+    [clubs, game?.competitions],
+  );
+
+  const nationalityOptions = useMemo(
+    () =>
+      countries.map((cntry) => ({
+        value: cntry.id,
+        label: cntry.name,
+        sublabel: cntry.code,
+        icon: <Flag country={cntry} width={20} />,
+        keywords: [cntry.code, cntry.name],
+      })),
+    [countries],
+  );
+
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({ label: `Search: "${search.trim()}"`, onRemove: () => { setSearch(''); setPage(1); } });
+    }
+    if (clubId !== 'all') {
+      const c = game?.clubs[clubId];
+      list.push({
+        label: `Club: ${c?.name ?? clubId}`,
+        onRemove: () => { setClubId('all'); setPage(1); },
+      });
+    }
+    if (role !== 'all') {
+      list.push({
+        label: `Role: ${role === 'head_coach' ? 'Head coach' : 'Assistant'}`,
+        onRemove: () => { setRole('all'); setPage(1); },
+      });
+    }
+    if (nationalityId !== 'all') {
+      const cntry = game?.countries[nationalityId];
+      list.push({
+        label: `Nationality: ${cntry?.name ?? nationalityId}`,
+        onRemove: () => { setNationalityId('all'); setPage(1); },
+      });
+    }
+    return list;
+  }, [search, clubId, role, nationalityId, game]);
+
   const rows = useMemo<Staff[]>(() => {
     if (!game) return [];
     const query = normalizeText(search.trim());
+    const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
 
     return Object.values(game.staff)
       .filter((member) => {
@@ -52,9 +110,11 @@ export function StaffPage() {
         if (clubId !== 'all' && member.clubId !== clubId) return false;
         if (role !== 'all' && member.role !== role) return false;
         if (nationalityId !== 'all' && member.nationalityId !== nationalityId) return false;
-        if (query.length > 0) {
-          const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)}`;
-          if (!haystack.includes(query)) return false;
+        if (queryTokens.length > 0) {
+          const club = member.clubId ? game.clubs[member.clubId] : null;
+          const country = member.nationalityId ? game.countries[member.nationalityId] : null;
+          const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)} ${club ? normalizeText(club.name) : ''} ${country ? normalizeText(country.name) : ''} ${roleLabel(member.role).toLowerCase()}`;
+          if (!queryTokens.every((token) => haystack.includes(token))) return false;
         }
         return true;
       })
@@ -155,25 +215,23 @@ export function StaffPage() {
             label="Search staff"
             type="search"
             value={search}
-            placeholder="Known or full name"
+            placeholder="Name, club, nationality, or role"
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
             }}
           />
-          <Select
+          <Combobox
             label="Club"
             value={clubId}
-            onChange={(event) => {
-              setClubId(event.target.value);
+            allOptionLabel="All clubs"
+            placeholder="Search club..."
+            options={clubOptions}
+            onChange={(val) => {
+              setClubId(val);
               setPage(1);
             }}
-          >
-            <option value="all">All clubs</option>
-            {clubs.map((club) => (
-              <option key={club.id} value={club.id}>{club.name}</option>
-            ))}
-          </Select>
+          />
           <Select
             label="Role"
             value={role}
@@ -186,20 +244,53 @@ export function StaffPage() {
             <option value="head_coach">Head coach</option>
             <option value="assistant">Assistant</option>
           </Select>
-          <Select
+          <Combobox
             label="Nationality"
             value={nationalityId}
-            onChange={(event) => {
-              setNationalityId(event.target.value);
+            allOptionLabel="All nationalities"
+            placeholder="Search nationality..."
+            options={nationalityOptions}
+            onChange={(val) => {
+              setNationalityId(val);
               setPage(1);
             }}
-          >
-            <option value="all">All nationalities</option>
-            {countries.map((country) => (
-              <option key={country.id} value={country.id}>{country.name}</option>
-            ))}
-          </Select>
+          />
         </div>
+
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus:outline-none"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setSearch('');
+                setClubId('all');
+                setRole('all');
+                setNationalityId('all');
+                setPage(1);
+              }}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
         <p className="mt-4 text-xs text-[var(--muted)]">
           Showing {pageRows.length} of {rows.length} matching staff
         </p>

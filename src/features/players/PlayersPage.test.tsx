@@ -28,7 +28,7 @@ const alice = makePlayer({
 });
 const bob = makePlayer({
   id: 'player:bob', clubId: club.id, displayName: 'Bob Jones',
-  fullName: 'Bob Jones', position: 'CB',
+  fullName: 'Bob Jones', position: 'CB', nationalityId: brazil.id,
 });
 const season = makeSeason({
   id: 'season:2025-26',
@@ -69,6 +69,47 @@ describe('PlayersPage', () => {
     });
     expect(screen.getByText('Alice Smith')).toBeInTheDocument();
     expect(screen.getByText(/showing 1 of 1 matching players/i)).toBeInTheDocument();
+  });
+
+  it('searches players across position, club, and nationality in the main search bar', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+
+    // Type position 'CB' (Bob is CB, Alice is ST)
+    await user.type(screen.getByLabelText('Search players'), 'CB');
+
+    await waitFor(() => {
+      expect(screen.queryByText('Alice Smith')).not.toBeInTheDocument();
+    });
+    expect(screen.getByText('Bob Jones')).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText('Search players'));
+    // Type nationality 'England' (Alice is England, Bob has no nationality in fixture)
+    await user.type(screen.getByLabelText('Search players'), 'England ST');
+
+    await waitFor(() => {
+      expect(screen.queryByText('Bob Jones')).not.toBeInTheDocument();
+    });
+    expect(screen.getByText('Alice Smith')).toBeInTheDocument();
+  });
+
+  it('filters by nationality combobox and displays active filter chips with remove functionality', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+
+    const natInput = screen.getByLabelText('Nationality');
+    await user.click(natInput);
+    await user.type(natInput, 'England');
+    await user.click(screen.getByRole('option', { name: /England/i }));
+
+    // Chip should appear
+    expect(screen.getByText('Nationality: England')).toBeInTheDocument();
+    expect(screen.getByText('Alice Smith')).toBeInTheDocument();
+    expect(screen.queryByText('Bob Jones')).not.toBeInTheDocument();
+
+    // Clicking remove on the active filter chip restores the full list
+    await user.click(screen.getByLabelText('Remove filter: Nationality: England'));
+    expect(screen.getByText('Bob Jones')).toBeInTheDocument();
   });
 
   it('shows birth date, birth country for naturalized players, and active suspension badge on PlayerPage', () => {
