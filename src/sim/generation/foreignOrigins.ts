@@ -43,6 +43,7 @@ const CLUB_FIT: Record<RecruitmentTier, Record<Country['strength'], number>> = {
 
 const MID_REGIONAL_OUTSIDE_SHARE = 5 / 85;
 const MID_GLOBAL_TOP100_SHARE = 10 / 85;
+const LOWER_GLOBAL_TOP100_SHARE = 8 / 92;
 
 export function developmentWeight(strength: Country['strength']): number {
   return DEVELOPMENT_WEIGHTS[strength];
@@ -104,14 +105,32 @@ export function foreignOriginChoices(
   const tier = getRecruitmentTier(club.reputation);
 
   if (tier === 'lower') {
-    // Lower tier: same confederation, all ranks (weighted).
-    let regionalPool = availableCountries.filter(
+    // Lower tier: same confederation, all ranks, plus a small global
+    // top-100 pool outside the confederation.
+    const regionalAll = availableCountries.filter(
       (c) => clubConfederation && c.confederation === clubConfederation,
     );
-    if (regionalPool.length === 0) {
-      regionalPool = availableCountries;
+    const primaryCountries = regionalAll.length > 0 ? regionalAll : availableCountries;
+    const primaryChoices = toChoices(primaryCountries, tier);
+    const primaryTotal = primaryChoices.reduce((sum, choice) => sum + choice.weight, 0);
+
+    if (regionalAll.length === 0) {
+      return primaryChoices;
     }
-    return toChoices(regionalPool, tier);
+
+    const globalTop100Outside = availableCountries.filter(
+      (c) => (!clubConfederation || c.confederation !== clubConfederation)
+        && c.fifaRank != null
+        && c.fifaRank <= 100,
+    );
+
+    return [
+      ...primaryChoices,
+      ...scaleToTotal(
+        toChoices(globalTop100Outside, tier),
+        primaryTotal * LOWER_GLOBAL_TOP100_SHARE,
+      ),
+    ];
   }
 
   if (tier === 'mid') {

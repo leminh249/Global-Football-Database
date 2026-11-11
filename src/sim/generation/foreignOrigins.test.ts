@@ -205,42 +205,72 @@ describe('foreign origin policy & recruitment tiers', () => {
     expect(outside / draws).toBeLessThanOrEqual(0.08);
   });
 
-  it('restricts lower tier clubs to same confederation across all ranks with positive weights', () => {
-    const lowerClub = findClub((c) => c.reputation < 60 && countryMap[c.countryId]?.confederation === 'AFC');
-    const choices = foreignOriginChoices({ club: lowerClub, countries: countryMap, namePools });
+  it('adds a small global top-100 pool for lower clubs', () => {
+    const club = findClub((c) => c.reputation < 60 && c.countryId === 'country:aus');
+    const choices = foreignOriginChoices({ club, countries: countryMap, namePools });
+    const conf = countryMap[club.countryId]!.confederation;
+    const sameConf = (id: CountryId) => countryMap[id]!.confederation === conf;
+    const top100 = (id: CountryId) => (countryMap[id]!.fifaRank ?? 211) <= 100;
 
-    expect(choices.length).toBeGreaterThan(0);
-    expect(choices.some((c) => c.value === lowerClub.countryId)).toBe(false);
+    expect(choices.some((c) => c.value === club.countryId)).toBe(false);
+    expect(choices.some((c) => sameConf(c.value) && !top100(c.value))).toBe(true);
+    expect(choices.some((c) => !sameConf(c.value) && top100(c.value))).toBe(true);
 
-    // All choices must be in same confederation (AFC)
-    for (const choice of choices) {
-      expect(countryMap[choice.value]!.confederation).toBe('AFC');
-      expect(choice.weight).toBeGreaterThan(0);
-      expect(choice.weight).toBeCloseTo(expectedOriginWeight(countryMap[choice.value]!, 'lower'));
-    }
+    const sample = choices.find((c) => sameConf(c.value))!;
+    expect(sample.weight).toBeCloseTo(expectedOriginWeight(countryMap[sample.value]!, 'lower'));
 
-    // Outside-top-100 choices exist and keep a positive composite weight
-    const outsideTop100 = choices.filter((c) => (countryMap[c.value]?.fifaRank ?? 211) > 100);
-    expect(outsideTop100.length).toBeGreaterThan(0);
-    for (const choice of outsideTop100) {
-      expect(choice.weight).toBeGreaterThan(0);
-    }
+    const globalShare = weightShare(choices, (c) => !sameConf(c.value) && top100(c.value));
+    expect(globalShare).toBeGreaterThanOrEqual(0.05);
+    expect(globalShare).toBeLessThanOrEqual(0.12);
+
+    const ids = choices.map((c) => c.value);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('falls back to same-confederation pool when regional top-100 is empty', () => {
-    // Auckland City (NZL, OFC, rep ~62)
-    // Only NZL in OFC is top 100 (rank 85). Excluding NZL leaves 0 top-100 OFC nations.
-    const auckland = findClub((c) => c.countryId === 'country:nzl');
-    const choices = foreignOriginChoices({ club: auckland, countries: countryMap, namePools });
+  it('falls back to global all ranks when a lower club has no regional pool', () => {
+    const club = findClub((c) => c.reputation < 60 && c.countryId === 'country:aus');
+    const orphanClub: Club = { ...club, countryId: 'country:not-in-seed' };
+    const choices = foreignOriginChoices({ club: orphanClub, countries: countryMap, namePools });
 
     expect(choices.length).toBeGreaterThan(0);
-    expect(choices.some((c) => c.value === 'country:nzl')).toBe(false);
+    expect(choices.every((choice) => choice.weight > 0)).toBe(true);
+    const ids = choices.map((choice) => choice.value);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
 
-    // Fallback choices are same-confederation (OFC: FIJ, SOL, NCL)
-    for (const choice of choices) {
-      expect(countryMap[choice.value]!.confederation).toBe('OFC');
-      expect(choice.weight).toBeGreaterThan(0);
+  it('keeps lower OFC clubs regional while allowing rare global top-100 imports', () => {
+    const auckland = findClub((c) => c.countryId === 'country:nzl');
+    const choices = foreignOriginChoices({ club: auckland, countries: countryMap, namePools });
+    const conf = countryMap[auckland.countryId]!.confederation;
+
+    expect(choices.some((choice) => choice.value === auckland.countryId)).toBe(false);
+    expect(choices.some((choice) => (
+      countryMap[choice.value]!.confederation === conf
+      && (countryMap[choice.value]!.fifaRank ?? 211) > 100
+    ))).toBe(true);
+    expect(choices.some((choice) => (
+      countryMap[choice.value]!.confederation !== conf
+      && (countryMap[choice.value]!.fifaRank ?? 211) <= 100
+    ))).toBe(true);
+  });
+
+  it('draws occasional global top-100 lower origins at a realistic rate', () => {
+    const club = findClub((c) => c.reputation < 60 && c.countryId === 'country:aus');
+    const choices = foreignOriginChoices({ club, countries: countryMap, namePools });
+    const conf = countryMap[club.countryId]!.confederation;
+    const rng = createRng('lower-global-top100');
+    const draws = 1_000;
+    let globalTop100 = 0;
+
+    for (let i = 0; i < draws; i += 1) {
+      const country = countryMap[rng.weighted(choices)]!;
+      if (country.confederation !== conf && (country.fifaRank ?? 211) <= 100) {
+        globalTop100 += 1;
+      }
     }
+
+    expect(globalTop100 / draws).toBeGreaterThanOrEqual(0.04);
+    expect(globalTop100 / draws).toBeLessThanOrEqual(0.12);
   });
 
   it('treats unranked countries as outside the top 100 with positive weight', () => {
