@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
-import type { Club } from '../../domain/types';
+import type { Club, Country, CountryId } from '../../domain/types';
 import {
+  clubFit,
+  developmentWeight,
   fifaRankWeight,
   foreignOriginChoices,
   getRecruitmentTier,
+  type RecruitmentTier,
 } from './foreignOrigins';
 
 const countries = loadCountries();
@@ -16,6 +19,12 @@ function findClub(predicate: (club: Club) => boolean): Club {
   const club = clubs.find(predicate);
   if (!club) throw new Error('Test club not found');
   return club;
+}
+
+function expectedOriginWeight(country: Country, tier: RecruitmentTier): number {
+  return fifaRankWeight(country.fifaRank)
+    * developmentWeight(country.strength)
+    * clubFit(tier, country.strength);
 }
 
 describe('foreign origin policy & recruitment tiers', () => {
@@ -43,6 +52,22 @@ describe('foreign origin policy & recruitment tiers', () => {
     expect(fifaRankWeight(150)).toBe(1.5);
     expect(fifaRankWeight(151)).toBe(1.0);
     expect(fifaRankWeight(200)).toBe(1.0);
+  });
+
+  it('weights football development by country strength', () => {
+    expect([1, 2, 3, 4, 5].map((strength) => developmentWeight(strength as Country['strength'])))
+      .toEqual([0.6, 1.0, 1.5, 2.2, 3.0]);
+  });
+
+  it('applies a soft club-fit band per recruitment tier', () => {
+    expect(clubFit('elite', 5)).toBe(1.0);
+    expect(clubFit('elite', 1)).toBe(0.15);
+    expect(clubFit('mid', 3)).toBe(1.0);
+    expect(clubFit('mid', 5)).toBe(0.45);
+    expect(clubFit('lower', 1)).toBe(1.0);
+    expect(clubFit('lower', 5)).toBe(0.15);
+    expect(clubFit('elite', 5)).toBeGreaterThan(clubFit('mid', 5));
+    expect(clubFit('lower', 4)).toBeLessThan(clubFit('mid', 4));
   });
 
   it('limits elite clubs (Bayern Munich) to top 100 with <= 0.0002 tail weight fraction', () => {
@@ -73,9 +98,9 @@ describe('foreign origin policy & recruitment tiers', () => {
     expect(tailFraction).toBeLessThanOrEqual(0.0002);
     expect(tailFraction).toBeGreaterThan(0);
 
-    // Every choice with fifaRank <= 100 has primary rank band weight
+    // Every choice with fifaRank <= 100 has the composite origin weight
     for (const choice of top100) {
-      expect(choice.weight).toBe(fifaRankWeight(countryMap[choice.value]!.fifaRank));
+      expect(choice.weight).toBeCloseTo(expectedOriginWeight(countryMap[choice.value]!, 'elite'));
     }
   });
 
@@ -92,7 +117,7 @@ describe('foreign origin policy & recruitment tiers', () => {
     expect(nonTail.length).toBeGreaterThan(0);
     for (const choice of nonTail) {
       expect(countryMap[choice.value]!.confederation).toBe('UEFA');
-      expect(choice.weight).toBe(fifaRankWeight(countryMap[choice.value]!.fifaRank));
+      expect(choice.weight).toBeCloseTo(expectedOriginWeight(countryMap[choice.value]!, 'mid'));
     }
 
     // Tail choices (outside top 100) exist and have tail weight fraction <= 0.0002
@@ -113,14 +138,14 @@ describe('foreign origin policy & recruitment tiers', () => {
     for (const choice of choices) {
       expect(countryMap[choice.value]!.confederation).toBe('AFC');
       expect(choice.weight).toBeGreaterThan(0);
-      expect(choice.weight).toBe(fifaRankWeight(countryMap[choice.value]!.fifaRank));
+      expect(choice.weight).toBeCloseTo(expectedOriginWeight(countryMap[choice.value]!, 'lower'));
     }
 
-    // Outside-top-100 choices exist and have positive weight (1.5 or 1.0)
+    // Outside-top-100 choices exist and keep a positive composite weight
     const outsideTop100 = choices.filter((c) => (countryMap[c.value]?.fifaRank ?? 211) > 100);
     expect(outsideTop100.length).toBeGreaterThan(0);
     for (const choice of outsideTop100) {
-      expect(choice.weight).toBeGreaterThanOrEqual(1.0);
+      expect(choice.weight).toBeGreaterThan(0);
     }
   });
 
@@ -138,5 +163,36 @@ describe('foreign origin policy & recruitment tiers', () => {
       expect(countryMap[choice.value]!.confederation).toBe('OFC');
       expect(choice.weight).toBeGreaterThan(0);
     }
+  });
+
+  it('treats unranked countries as outside the top 100 with positive weight', () => {
+    const lowerClub = findClub((c) => c.reputation < 60 && c.countryId === 'country:aus');
+    const unrankedId: CountryId = 'country:test-unranked';
+    const countries = {
+      ...countryMap,
+      [unrankedId]: {
+        ...countryMap[lowerClub.countryId]!,
+        id: unrankedId,
+        name: 'Testland',
+        fifaRank: null,
+      },
+    };
+    const pools = { ...namePools, [unrankedId]: namePools[lowerClub.countryId]! };
+    const choice = foreignOriginChoices({ club: lowerClub, countries, namePools: pools })
+      .find((item) => item.value === unrankedId);
+
+    expect(choice).toBeDefined();
+    expect(choice!.weight).toBeGreaterThan(0);
+  });
+
+  it('returns no choices when no foreign name pool exists', () => {
+    const club = findClub((c) => c.reputation >= 85);
+    const choices = foreignOriginChoices({
+      club,
+      countries: countryMap,
+      namePools: { [club.countryId]: namePools[club.countryId]! },
+    });
+
+    expect(choices).toEqual([]);
   });
 });

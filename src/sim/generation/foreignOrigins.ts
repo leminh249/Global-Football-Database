@@ -26,6 +26,54 @@ export function fifaRankWeight(rank: number | null | undefined): number {
   return 1.0;
 }
 
+const DEVELOPMENT_WEIGHTS: Record<Country['strength'], number> = {
+  1: 0.6,
+  2: 1.0,
+  3: 1.5,
+  4: 2.2,
+  5: 3.0,
+};
+
+const CLUB_FIT: Record<RecruitmentTier, Record<Country['strength'], number>> = {
+  elite: { 1: 0.15, 2: 0.25, 3: 0.45, 4: 0.75, 5: 1.0 },
+  strong: { 1: 0.25, 2: 0.5, 3: 0.8, 4: 1.0, 5: 0.9 },
+  mid: { 1: 0.6, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.45 },
+  lower: { 1: 1.0, 2: 1.0, 3: 0.7, 4: 0.35, 5: 0.15 },
+};
+
+export function developmentWeight(strength: Country['strength']): number {
+  return DEVELOPMENT_WEIGHTS[strength];
+}
+
+export function clubFit(tier: RecruitmentTier, strength: Country['strength']): number {
+  return CLUB_FIT[tier][strength];
+}
+
+type WeightedChoice = { value: CountryId; weight: number };
+
+function originWeight(country: Country, tier: RecruitmentTier): number {
+  return fifaRankWeight(country.fifaRank)
+    * developmentWeight(country.strength)
+    * clubFit(tier, country.strength);
+}
+
+function toChoices(countries: readonly Country[], tier: RecruitmentTier): WeightedChoice[] {
+  return countries.map((country) => ({
+    value: country.id,
+    weight: originWeight(country, tier),
+  }));
+}
+
+function scaleToTotal(choices: readonly WeightedChoice[], targetTotal: number): WeightedChoice[] {
+  const total = choices.reduce((sum, choice) => sum + choice.weight, 0);
+  if (total <= 0) return [];
+  const scale = targetTotal / total;
+  return choices.map((choice) => ({
+    value: choice.value,
+    weight: choice.weight * scale,
+  }));
+}
+
 export function foreignOriginChoices(
   input: ForeignOriginInput,
 ): Array<{ value: CountryId; weight: number }> {
@@ -60,10 +108,7 @@ export function foreignOriginChoices(
     if (regionalPool.length === 0) {
       regionalPool = availableCountries;
     }
-    return regionalPool.map((c) => ({
-      value: c.id,
-      weight: fifaRankWeight(c.fifaRank),
-    }));
+    return toChoices(regionalPool, tier);
   }
 
   // Elite, Strong, and Mid tiers
@@ -87,17 +132,11 @@ export function foreignOriginChoices(
     if (regionalFallback.length === 0) {
       regionalFallback = availableCountries;
     }
-    return regionalFallback.map((c) => ({
-      value: c.id,
-      weight: fifaRankWeight(c.fifaRank),
-    }));
+    return toChoices(regionalFallback, tier);
   }
 
   // Primary top 100 choices
-  const top100Choices = qualifyingTop100.map((c) => ({
-    value: c.id,
-    weight: fifaRankWeight(c.fifaRank),
-  }));
+  const top100Choices = toChoices(qualifyingTop100, tier);
 
   const totalTop100Weight = top100Choices.reduce((sum, choice) => sum + choice.weight, 0);
   const tailWeight = totalTop100Weight * 0.0001;
@@ -108,11 +147,7 @@ export function foreignOriginChoices(
     return top100Choices;
   }
 
-  const perCountryTailWeight = tailWeight / outsideTop100.length;
-  const tailChoices = outsideTop100.map((c) => ({
-    value: c.id,
-    weight: perCountryTailWeight,
-  }));
+  const tailChoices = scaleToTotal(toChoices(outsideTop100, tier), tailWeight);
 
   return [...top100Choices, ...tailChoices];
 }
