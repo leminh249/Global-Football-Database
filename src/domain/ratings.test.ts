@@ -16,6 +16,16 @@ describe('ratings', () => {
     expect(getPositionRating(striker, 'ST')).toBeGreaterThan(getPositionRating(striker, 'CB'));
   });
 
+  it('uses a precomputed overall rating consistently', () => {
+    const player = makePlayer({ position: 'CM', secondaryPositions: ['DM'] });
+    const overall = getOverallRating(player);
+
+    for (const position of ['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST'] as const) {
+      expect(getPositionRating(player, position, overall)).toBe(getPositionRating(player, position));
+    }
+    expect(getPositionRating(player, 'CM', overall + 10)).toBe(overall + 10);
+  });
+
   it('computes average match ratings', () => {
     expect(getAverageRating({ appearances: 0, goals: 0, assists: 0, yellowCards: 0, redCards: 0, minutes: 0, ratingSum: 0 })).toBe(0);
     expect(getAverageRating({ appearances: 2, goals: 1, assists: 0, yellowCards: 0, redCards: 0, minutes: 180, ratingSum: 14.4 })).toBe(7.2);

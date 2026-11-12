@@ -24,18 +24,18 @@ export function getOverallRating(player: Player): number {
   return Math.round(total);
 }
 
-export function getPositionRating(player: Player, position: Position): number {
-  if (player.position === position) return getOverallRating(player);
-  const overall = getOverallRating(player);
+export function getPositionRating(player: Player, position: Position, overall?: number): number {
+  const playerOverall = overall ?? getOverallRating(player);
+  if (player.position === position) return playerOverall;
   const playerGroup = POSITION_GROUP[player.position];
   const targetGroup = POSITION_GROUP[position];
   const adjacent = (playerGroup === 'DEF' && targetGroup === 'MID')
     || (playerGroup === 'MID' && (targetGroup === 'DEF' || targetGroup === 'FWD'))
     || (playerGroup === 'FWD' && targetGroup === 'MID');
-  if (player.secondaryPositions.includes(position)) return Math.round(overall * 0.95);
-  if (playerGroup === targetGroup) return Math.round(overall * 0.9);
-  if (adjacent) return Math.round(overall * 0.75);
-  return Math.round(overall * 0.3);
+  if (player.secondaryPositions.includes(position)) return Math.round(playerOverall * 0.95);
+  if (playerGroup === targetGroup) return Math.round(playerOverall * 0.9);
+  if (adjacent) return Math.round(playerOverall * 0.75);
+  return Math.round(playerOverall * 0.3);
 }
 
 export function getAverageRating(stats: PlayerSeasonStats): number {
