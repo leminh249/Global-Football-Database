@@ -13,6 +13,6 @@ describe('phase-1 performance', () => {
     const weekMs = performance.now() - weekStart;
 
     console.info(`createNewGame: ${createMs.toFixed(0)} ms; advanceWeek: ${weekMs.toFixed(0)} ms`);
-    expect(weekMs).toBeLessThan(8_000);
+    expect(weekMs).toBeLessThan(4_000);
   }, 120_000);
 });
