@@ -406,11 +406,17 @@ export function advanceSuperCups(state: GameState): void {
   if (!season) return;
 
   if (season.currentWeek === 1) {
+    const fixturesByCompetition = new Map<CompetitionId, Fixture>();
+    for (const fixture of season.fixtures) {
+      if (fixture.week !== 1 || fixture.stage !== 'final') continue;
+      if (!fixturesByCompetition.has(fixture.competitionId)) {
+        fixturesByCompetition.set(fixture.competitionId, fixture);
+      }
+    }
+
     for (const cupId of ALL_SUPER_CUPS) {
-      const fixture = season.fixtures.find(
-        (f) => f.competitionId === cupId && f.stage === 'final' && f.week === 1,
-      );
-      if (fixture && fixture.status === 'completed') {
+      const fixture = fixturesByCompetition.get(cupId);
+      if (fixture?.status === 'completed') {
         season.continentalStages[cupId] = 'complete';
       }
     }
