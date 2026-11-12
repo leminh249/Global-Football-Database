@@ -4,12 +4,51 @@ import { createRng } from '../rng';
 import { generateClubStaff } from '../generation/staff';
 import { generateSquad, generateYouthSquad } from '../generation/players';
 import { selectLineup } from './lineup';
+import { makeClub, makePlayer, makeStaff } from '../../test/fixtures';
+import type { Position } from '../../domain/types';
 
 const club = loadClubs().find((c) => c.id === 'club:eng-arsenal')!;
 const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
 const namePools = loadNamePools();
 
 describe('selectLineup', () => {
+  it('keeps input order when candidate scores tie', () => {
+    const club = makeClub();
+    const staff = [makeStaff({ clubId: club.id, preferredFormation: '4-4-2' })];
+    const positions: Position[] = [
+      'GK', 'LB', 'CB', 'CB', 'RB', 'LW', 'CM', 'CM', 'RW', 'ST', 'ST',
+      'GK', 'CB', 'CM', 'CM', 'LW', 'RW', 'ST',
+    ];
+    const players = positions.map((position, index) => makePlayer({
+      id: `player:tie-${index}`,
+      clubId: club.id,
+      position,
+      fitness: 100,
+    }));
+
+    const lineup = selectLineup({
+      club,
+      players,
+      staff,
+      formation: '4-4-2',
+      rng: createRng('lineup-tie'),
+    });
+
+    expect(lineup.starters).toEqual([
+      'player:tie-0',
+      'player:tie-1',
+      'player:tie-2',
+      'player:tie-3',
+      'player:tie-4',
+      'player:tie-5',
+      'player:tie-6',
+      'player:tie-7',
+      'player:tie-8',
+      'player:tie-9',
+      'player:tie-10',
+    ]);
+  });
+
   it('chooses 11 starters, 7 bench players, a captain, and a goalkeeper', () => {
     const squad = generateSquad({ club, countries, namePools, rng: createRng('lineup-squad'), seasonYear: 2025 });
     const staff = generateClubStaff({ club, countries, namePools, rng: createRng('lineup-staff'), seasonYear: 2025 });
