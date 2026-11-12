@@ -23,7 +23,10 @@ describe('full career', () => {
     const game = createNewGame('e2e-career');
     const oldSeason = currentSeason(game);
 
+    const seasonStart = performance.now();
     for (let week = 0; week < 34; week += 1) advanceWeek(game);
+    const seasonMs = performance.now() - seasonStart;
+    console.info(`fullCareer: 34 weeks in ${seasonMs.toFixed(0)} ms`);
     expect(oldSeason.phase).toBe('offseason');
     expect(oldSeason.currentWeek).toBe(34);
     expect(oldSeason.offseasonWeek).toBe(0);
