@@ -47,8 +47,8 @@ export interface MatchSimulationResult {
 interface SideState {
   club: Club;
   lineup: Lineup;
-  active: PlayerId[];
-  bench: PlayerId[];
+  active: Player[];
+  bench: Player[];
   substitutions: number;
   goals: number;
   stats: MatchStats;
@@ -105,12 +105,12 @@ function clonePlayer(player: Player): Player {
   };
 }
 
-function startSide(club: Club, lineup: Lineup): SideState {
+function startSide(club: Club, lineup: Lineup, players: Record<PlayerId, Player>): SideState {
   return {
     club,
     lineup,
-    active: [...lineup.starters],
-    bench: [...lineup.bench],
+    active: lineup.starters.map((id) => players[id]).filter((candidate): candidate is Player => candidate !== undefined),
+    bench: lineup.bench.map((id) => players[id]).filter((candidate): candidate is Player => candidate !== undefined),
     substitutions: 0,
     goals: 0,
     stats: emptyStats(),
@@ -179,8 +179,8 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     isHome: false,
   });
 
-  const home = startSide(input.home.club, homeLineup);
-  const away = startSide(input.away.club, awayLineup);
+  const home = startSide(input.home.club, homeLineup, playerUpdates);
+  const away = startSide(input.away.club, awayLineup, playerUpdates);
   const sides = [home, away];
 
   const events: MatchEvent[] = [];
@@ -202,21 +202,27 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   let penaltiesAwarded = 0;
 
   const player = (id: PlayerId): Player | null => playerUpdates[id] ?? null;
-  const activePlayers = (side: SideState): Player[] => side.active
-    .map((id) => player(id))
-    .filter((candidate): candidate is Player => candidate !== null);
   const scoreAfter = (): { home: number; away: number } => ({ home: home.goals, away: away.goals });
-  const activeGoalkeeper = (side: SideState): Player | null => activePlayers(side)
+  const activeGoalkeeper = (side: SideState): Player | null => side.active
     .find((candidate) => candidate.position === 'GK') ?? null;
-  const bestGoalkeeper = (side: SideState): Player | null => [...activePlayers(side)]
-    .sort((a, b) => b.attributes.goalkeeping - a.attributes.goalkeeping)[0] ?? null;
+  const bestGoalkeeper = (side: SideState): Player | null => {
+    if (side.active.length === 0) return null;
+    let best = side.active[0];
+    for (let i = 1; i < side.active.length; i += 1) {
+      const candidate = side.active[i];
+      if (candidate.attributes.goalkeeping > best.attributes.goalkeeping) {
+        best = candidate;
+      }
+    }
+    return best;
+  };
 
   const handleKeeperLoss = (side: SideState, minute: number): void => {
     if (activeGoalkeeper(side)) {
       side.emergencyKeeperId = null;
       return;
     }
-    if (side.emergencyKeeperId && side.active.includes(side.emergencyKeeperId)) return;
+    if (side.emergencyKeeperId && side.active.some((candidate) => candidate.id === side.emergencyKeeperId)) return;
     const emergency = bestGoalkeeper(side);
     if (!emergency) {
       side.emergencyKeeperId = null;
@@ -237,14 +243,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     if (activeKeeper) return activeKeeper;
     if (side.emergencyKeeperId) {
       const emergency = player(side.emergencyKeeperId);
-      if (emergency && side.active.includes(emergency.id)) return emergency;
+      if (emergency && side.active.some((candidate) => candidate.id === emergency.id)) return emergency;
     }
     return bestGoalkeeper(side);
   };
 
   const removeFromActive = (side: SideState, playerId: PlayerId, minute: number): void => {
-    const removed = player(playerId);
-    side.active = side.active.filter((id) => id !== playerId);
+    const removed = side.active.find((candidate) => candidate.id === playerId) ?? player(playerId);
+    side.active = side.active.filter((candidate) => candidate.id !== playerId);
     side.injured.delete(playerId);
     if (removed?.position === 'GK' || side.emergencyKeeperId === playerId) {
       handleKeeperLoss(side, minute);
@@ -252,14 +258,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const pickShooter = (side: SideState): Player => rng.weighted(
-    activePlayers(side).map((candidate) => ({
+    side.active.map((candidate) => ({
       value: candidate,
       weight: POSITION_SHOT_WEIGHT[candidate.position],
     })),
   );
 
   const pickAssister = (side: SideState, scorerId: PlayerId): Player | null => {
-    const candidates = activePlayers(side).filter((candidate) => candidate.id !== scorerId);
+    const candidates = side.active.filter((candidate) => candidate.id !== scorerId);
     if (candidates.length === 0) return null;
     return rng.weighted(candidates.map((candidate) => ({
       value: candidate,
@@ -292,7 +298,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const takePenalty = (attacking: SideState, defending: SideState, minute: number): void => {
-    if (activePlayers(attacking).length === 0) return;
+    if (attacking.active.length === 0) return;
     penaltiesAwarded += 1;
     attacking.stats.shots += 1;
     attacking.stats.xg += 0.76;
@@ -315,7 +321,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const takeShot = (attacking: SideState, defending: SideState, minute: number): void => {
-    if (activePlayers(attacking).length === 0) return;
+    if (attacking.active.length === 0) return;
     attacking.stats.shots += 1;
     const shooter = pickShooter(attacking);
     const keeper = keeperOf(defending);
@@ -387,7 +393,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
   const commitFoul = (defending: SideState, attacking: SideState, minute: number): void => {
     defending.stats.fouls += 1;
-    const candidates = activePlayers(defending);
+    const candidates = defending.active;
     if (candidates.length === 0) return;
     const offender = rng.weighted(candidates.map((candidate) => ({
       value: candidate,
@@ -397,18 +403,25 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     const yellow = rng.chance(0.12 * strictness);
     const red = rng.chance(0.008 * strictness);
     if (yellow) bookPlayer(defending, offender, minute);
-    if (red && defending.active.includes(offender.id)) sendOff(defending, offender, minute);
-    if (rng.chance(0.1) && activePlayers(attacking).length > 0) {
+    if (red && defending.active.some((candidate) => candidate.id === offender.id)) sendOff(defending, offender, minute);
+    if (rng.chance(0.1) && attacking.active.length > 0) {
       takePenalty(attacking, defending, minute);
     }
   };
 
-  const benchFor = (side: SideState, candidate: Player): Player[] => side.bench
-    .map((id) => player(id))
-    .filter((reserve): reserve is Player => (
-      reserve !== null && POSITION_GROUP[reserve.position] === POSITION_GROUP[candidate.position]
-    ))
-    .sort((a, b) => getOverallRating(b) - getOverallRating(a));
+  const bestBenchFor = (side: SideState, group: 'GK' | 'DEF' | 'MID' | 'FWD'): Player | null => {
+    let best: Player | null = null;
+    let bestScore = -Infinity;
+    for (const reserve of side.bench) {
+      if (POSITION_GROUP[reserve.position] !== group) continue;
+      const score = getOverallRating(reserve);
+      if (score > bestScore) {
+        bestScore = score;
+        best = reserve;
+      }
+    }
+    return best;
+  };
 
   const replacePlayer = (
     side: SideState,
@@ -416,10 +429,12 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     onId: PlayerId,
     minute: number,
   ): boolean => {
-    const incoming = player(onId);
-    if (!incoming || !side.bench.includes(onId) || !side.active.includes(offId)) return false;
-    side.active = side.active.map((id) => (id === offId ? onId : id));
-    side.bench = side.bench.filter((id) => id !== onId);
+    const incoming = side.bench.find((candidate) => candidate.id === onId);
+    const hasOutgoing = side.active.some((candidate) => candidate.id === offId);
+    if (!incoming || !hasOutgoing) return false;
+
+    side.active = side.active.map((candidate) => (candidate.id === offId ? incoming : candidate));
+    side.bench = side.bench.filter((candidate) => candidate.id !== onId);
     side.substitutions += 1;
     side.enteredAsSub.add(onId);
     side.injured.delete(offId);
@@ -435,7 +450,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const injurePlayer = (side: SideState, minute: number): void => {
-    const candidates = activePlayers(side).filter((candidate) => !side.injured.has(candidate.id));
+    const candidates = side.active.filter((candidate) => !side.injured.has(candidate.id));
     if (candidates.length === 0) return;
     const victim = rng.pick(candidates);
     if (!rng.chance(0.004 * victim.injuryProneness / 50)) return;
@@ -455,7 +470,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       detail: injury.type,
     });
 
-    const replacement = benchFor(side, victim)[0];
+    const replacement = bestBenchFor(side, POSITION_GROUP[victim.position]);
     if (replacement && side.substitutions < MAX_SUBSTITUTIONS) {
       replacePlayer(side, victim.id, replacement.id, minute);
       return;
@@ -465,40 +480,47 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
   const substitute = (side: SideState, minute: number): void => {
     if (side.substitutions >= MAX_SUBSTITUTIONS || side.bench.length === 0) return;
-    const active = activePlayers(side);
+    const active = side.active;
     if (active.length === 0) return;
 
     if (!activeGoalkeeper(side)) {
-      const benchKeeper = side.bench
-        .map((id) => player(id))
-        .filter((reserve): reserve is Player => reserve !== null && reserve.position === 'GK')
-        .sort((a, b) => getOverallRating(b) - getOverallRating(a))[0];
-      const off = [...active]
-        .filter((candidate) => candidate.position !== 'GK')
-        .sort((a, b) => a.fitness - b.fitness)[0];
+      const benchKeeper = bestBenchFor(side, 'GK');
+      let off: Player | null = null;
+      let minFitness = Infinity;
+      for (const candidate of active) {
+        if (candidate.position === 'GK') continue;
+        if (candidate.fitness < minFitness) {
+          minFitness = candidate.fitness;
+          off = candidate;
+        }
+      }
       if (benchKeeper && off) {
         replacePlayer(side, off.id, benchKeeper.id, minute);
         return;
       }
     }
 
-    const off = [...active]
-      .filter((candidate) => candidate.position !== 'GK')
-      .filter((candidate) => benchFor(side, candidate).length > 0)
-      .sort((a, b) => a.fitness - b.fitness)[0];
+    let off: Player | null = null;
+    let minFitness = Infinity;
+    for (const candidate of active) {
+      if (candidate.position === 'GK') continue;
+      if (bestBenchFor(side, POSITION_GROUP[candidate.position]) === null) continue;
+      if (candidate.fitness < minFitness) {
+        minFitness = candidate.fitness;
+        off = candidate;
+      }
+    }
     if (!off) return;
-    const on = benchFor(side, off)[0];
+    const on = bestBenchFor(side, POSITION_GROUP[off.position]);
     if (!on) return;
     replacePlayer(side, off.id, on.id, minute);
   };
 
   const simulateMinute = (minute: number): void => {
     for (const side of sides) {
-      for (const id of side.active) {
-        const current = player(id);
-        if (!current) continue;
-        minutesByPlayer.set(id, (minutesByPlayer.get(id) ?? 0) + 1);
-        const drain = side.enteredAsSub.has(id) ? 0.15 : 0.25;
+      for (const current of side.active) {
+        minutesByPlayer.set(current.id, (minutesByPlayer.get(current.id) ?? 0) + 1);
+        const drain = side.enteredAsSub.has(current.id) ? 0.15 : 0.25;
         current.fitness = Math.max(0, current.fitness - drain);
       }
     }
@@ -569,8 +591,8 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
         const shootout = simulatePenaltyShootout({
           homeClubId: fixture.homeClubId,
           awayClubId: fixture.awayClubId,
-          homePlayers: activePlayers(home),
-          awayPlayers: activePlayers(away),
+          homePlayers: home.active,
+          awayPlayers: away.active,
           rng,
           minute: 120,
         });
