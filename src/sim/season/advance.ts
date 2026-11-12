@@ -51,7 +51,8 @@ function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
   const youth = new Map<ClubId, ReturnType<typeof getClubYouthPlayers>>();
   const staff = new Map<ClubId, ReturnType<typeof getClubStaff>>();
 
-  for (const player of Object.values(state.players)) {
+  for (const id in state.players) {
+    const player = state.players[id];
     if (!player.clubId || player.retired) continue;
     if (player.squad === 'u19') {
       const list = youth.get(player.clubId);
@@ -64,7 +65,8 @@ function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
     }
   }
 
-  for (const member of Object.values(state.staff)) {
+  for (const id in state.staff) {
+    const member = state.staff[id];
     if (!member.clubId || member.retired) continue;
     const list = staff.get(member.clubId);
     if (list) list.push(member);
@@ -130,7 +132,8 @@ function recoverPlayers(
   playedPlayerIds: Set<PlayerId>,
   clubsWithFixture: Set<ClubId>,
 ): void {
-  for (const player of Object.values(state.players)) {
+  for (const id in state.players) {
+    const player = state.players[id];
     if (player.retired) continue;
 
     if (player.injury && player.injury.occurredWeek < week) {
@@ -167,9 +170,15 @@ export function advanceWeek(state: GameState): void {
   if (season.phase !== 'regular' || season.currentWeek < 1 || season.currentWeek > 34) return;
 
   const week = season.currentWeek;
-  const fixtures = season.fixtures
-    .filter((fixture) => fixture.week === week && fixture.status === 'scheduled')
-    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const fixtures: Fixture[] = [];
+  const clubsWithFixture = new Set<ClubId>();
+  for (const fixture of season.fixtures) {
+    if (fixture.week !== week) continue;
+    clubsWithFixture.add(fixture.homeClubId);
+    clubsWithFixture.add(fixture.awayClubId);
+    if (fixture.status === 'scheduled') fixtures.push(fixture);
+  }
+  fixtures.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
   const playedPlayerIds = new Set<PlayerId>();
   const buckets = buildClubRosterBuckets(state);
@@ -181,12 +190,6 @@ export function advanceWeek(state: GameState): void {
     }
   }
 
-  const clubsWithFixture = new Set<ClubId>();
-  for (const fixture of season.fixtures) {
-    if (fixture.week !== week) continue;
-    clubsWithFixture.add(fixture.homeClubId);
-    clubsWithFixture.add(fixture.awayClubId);
-  }
   recoverPlayers(state, week, playedPlayerIds, clubsWithFixture);
 
   if (MIDSEASON_WINDOW_WEEKS.some((windowWeek) => windowWeek === week)) {

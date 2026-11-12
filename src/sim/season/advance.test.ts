@@ -65,6 +65,34 @@ function makeMiniGame() {
 }
 
 describe('advanceWeek', () => {
+  it('counts every fixture in the week when serving suspensions', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0];
+    const idleHome = clubs[2];
+    const idleAway = clubs[3];
+
+    season.fixtures.push(makeFixture({
+      id: 'fixture:mini-completed',
+      seasonId: season.id,
+      competitionId: 'competition:mini',
+      week: 1,
+      round: 1,
+      date: getWeekDate(2025, 1, 'midweek'),
+      homeClubId: idleHome.id,
+      awayClubId: idleAway.id,
+      status: 'completed',
+      homeScore: 1,
+      awayScore: 0,
+    }));
+
+    const suspended = Object.values(game.players).find((player) => player.clubId === idleHome.id)!;
+    suspended.suspensionMatches = 1;
+
+    advanceWeek(game);
+
+    expect(game.players[suspended.id].suspensionMatches).toBe(0);
+  });
+
   it('simulates every scheduled fixture, updates the table, and increments the week', () => {
     const game = makeMiniGame();
     advanceWeek(game);

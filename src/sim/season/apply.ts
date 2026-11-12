@@ -21,5 +21,4 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
 
   for (const [id, player] of Object.entries(result.playerUpdates)) state.players[id] = player;
   state.referees[result.refereeUpdate.id] = result.refereeUpdate;
-  state.updatedAt = new Date().toISOString();
 }
