@@ -13,7 +13,7 @@ import type {
   Referee,
   Staff,
 } from '../../domain/types';
-import type { Rng } from '../rng';
+import { weightedPick, type Rng } from '../rng';
 import { selectLineup } from './lineup';
 import { calculateTeamStrength } from './strength';
 import {
@@ -257,20 +257,26 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     }
   };
 
-  const pickShooter = (side: SideState): Player => rng.weighted(
-    side.active.map((candidate) => ({
-      value: candidate,
-      weight: POSITION_SHOT_WEIGHT[candidate.position],
-    })),
+  const pickShooter = (side: SideState): Player => weightedPick(
+    rng,
+    side.active,
+    (candidate) => POSITION_SHOT_WEIGHT[candidate.position],
   );
 
   const pickAssister = (side: SideState, scorerId: PlayerId): Player | null => {
-    const candidates = side.active.filter((candidate) => candidate.id !== scorerId);
-    if (candidates.length === 0) return null;
-    return rng.weighted(candidates.map((candidate) => ({
-      value: candidate,
-      weight: candidate.attributes.passing + candidate.attributes.dribbling + 10,
-    })));
+    let hasOtherCandidate = false;
+    for (const candidate of side.active) {
+      if (candidate.id !== scorerId) {
+        hasOtherCandidate = true;
+        break;
+      }
+    }
+    if (!hasOtherCandidate) return null;
+    return weightedPick(
+      rng,
+      side.active,
+      (candidate) => (candidate.id === scorerId ? 0 : candidate.attributes.passing + candidate.attributes.dribbling + 10),
+    );
   };
 
   const recordGoal = (
@@ -393,12 +399,12 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
   const commitFoul = (defending: SideState, attacking: SideState, minute: number): void => {
     defending.stats.fouls += 1;
-    const candidates = defending.active;
-    if (candidates.length === 0) return;
-    const offender = rng.weighted(candidates.map((candidate) => ({
-      value: candidate,
-      weight: 1 + (100 - candidate.discipline) / 50,
-    })));
+    if (defending.active.length === 0) return;
+    const offender = weightedPick(
+      rng,
+      defending.active,
+      (candidate) => 1 + (100 - candidate.discipline) / 50,
+    );
     const strictness = input.referee.strictness / 60;
     const yellow = rng.chance(0.12 * strictness);
     const red = rng.chance(0.008 * strictness);
@@ -450,9 +456,27 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const injurePlayer = (side: SideState, minute: number): void => {
-    const candidates = side.active.filter((candidate) => !side.injured.has(candidate.id));
-    if (candidates.length === 0) return;
-    const victim = rng.pick(candidates);
+    let eligibleCount = 0;
+    for (const candidate of side.active) {
+      if (!side.injured.has(candidate.id)) eligibleCount += 1;
+    }
+    if (eligibleCount === 0) return;
+
+    const roll = rng.next();
+    const targetIndex = Math.floor(roll * eligibleCount);
+    let currentIndex = 0;
+    let victim: Player | null = null;
+    for (const candidate of side.active) {
+      if (!side.injured.has(candidate.id)) {
+        if (currentIndex === targetIndex) {
+          victim = candidate;
+          break;
+        }
+        currentIndex += 1;
+      }
+    }
+    if (!victim) return;
+
     if (!rng.chance(0.004 * victim.injuryProneness / 50)) return;
     const injury = {
       type: rng.pick(INJURY_TYPES),

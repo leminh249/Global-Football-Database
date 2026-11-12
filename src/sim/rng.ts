@@ -98,3 +98,36 @@ export function createRng(seed: string): Rng {
 
   return { next, int, chance, pick, shuffle, weighted };
 }
+
+export function weightedPick<T>(
+  rng: Rng,
+  items: readonly T[],
+  weightOf: (item: T) => number,
+): T {
+  let total = 0;
+  let lastEligible: T | undefined;
+  let hasEligible = false;
+
+  for (const item of items) {
+    const weight = weightOf(item);
+    if (weight <= 0) continue;
+    total += weight;
+    lastEligible = item;
+    hasEligible = true;
+  }
+
+  if (!hasEligible) {
+    throw new RangeError('Cannot pick when the weighted list is empty or every weight is non-positive');
+  }
+
+  let roll = rng.next() * total;
+  for (const item of items) {
+    const weight = weightOf(item);
+    if (weight <= 0) continue;
+    roll -= weight;
+    if (roll < 0) return item;
+  }
+
+  return lastEligible as T;
+}
+
