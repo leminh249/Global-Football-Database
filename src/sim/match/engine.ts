@@ -95,13 +95,8 @@ function emptyStats(): MatchStats {
 function clonePlayer(player: Player): Player {
   return {
     ...player,
-    secondaryPositions: [...player.secondaryPositions],
-    attributes: { ...player.attributes },
-    injury: player.injury ? { ...player.injury } : null,
-    injuryHistory: player.injuryHistory.map((injury) => ({ ...injury })),
     seasonStats: { ...player.seasonStats },
-    clubHistory: player.clubHistory.map((entry) => ({ ...entry })),
-    transferHistory: player.transferHistory.map((entry) => ({ ...entry })),
+    injury: player.injury ? { ...player.injury } : null,
   };
 }
 

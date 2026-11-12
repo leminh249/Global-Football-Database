@@ -59,6 +59,15 @@ describe('simulateMatch', () => {
     expect(new Set(Object.keys(result.playerUpdates))).toEqual(lineupIds);
   });
 
+  it('does not mutate the input squad while simulating', () => {
+    const base = input('engine-input-immutability');
+    const before = structuredClone(base.home.players);
+
+    simulateMatch(base);
+
+    expect(base.home.players).toEqual(before);
+  });
+
   it('keeps goal events consistent with the final score', () => {
     const { match } = simulateMatch(input('engine-2'));
     const homeGoals = match.events.filter((event) => event.clubId === match.homeClubId && ['goal', 'penalty_goal'].includes(event.type)).length;
