@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: gfd
       POSTGRES_DB: gfd
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - gfd_pgdata:/var/lib/postgresql/data
       - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
