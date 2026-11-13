@@ -1,0 +1,36 @@
+import { randomUUID } from 'node:crypto';
+import type { ErrorRequestHandler, RequestHandler } from 'express';
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+
+  constructor(status: number, code: string, message: string) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+export const requestId: RequestHandler = (_req, res, next) => {
+  res.setHeader('X-Request-Id', randomUUID());
+  next();
+};
+
+export const securityHeaders: RequestHandler = (_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  next();
+};
+
+export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error instanceof ApiError) {
+    res.status(error.status).json({ error: error.code, message: error.message });
+    return;
+  }
+
+  console.error(error);
+  res.status(500).json({ error: 'internal', message: 'Internal server error' });
+};
