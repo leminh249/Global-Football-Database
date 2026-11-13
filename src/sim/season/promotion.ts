@@ -1,7 +1,12 @@
+import { downgradeStrengthForTier } from '../../domain/clubs';
 import { PROMOTION_RELEGATION_COUNT } from '../../domain/constants';
+import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
+  Competition,
   CompetitionId,
+  CompetitionTier,
+  CountryId,
   Fixture,
   GameState,
   Season,
@@ -15,19 +20,26 @@ import { applyMatchResult } from './apply';
 import { sortStandings } from './standings';
 
 const AUTOMATIC_PROMOTION_COUNT = 2;
-
-export const DOMESTIC_PAIRS: ReadonlyArray<readonly [CompetitionId, CompetitionId]> = [
-  ['competition:eng-premier-league', 'competition:eng-championship'],
-  ['competition:esp-la-liga', 'competition:esp-laliga-hypermotion'],
-  ['competition:ita-serie-a', 'competition:ita-serie-b'],
-  ['competition:ger-bundesliga', 'competition:ger-2-bundesliga'],
-  ['competition:fra-ligue-1', 'competition:fra-ligue-2'],
+const ADJACENT_TIER_PAIRS: ReadonlyArray<readonly [CompetitionTier, CompetitionTier]> = [
+  [1, 2],
+  [2, 3],
 ];
+
+export interface ActivePromotionPair {
+  countryId: CountryId;
+  topCompetitionId: CompetitionId;
+  lowerCompetitionId: CompetitionId;
+  topTier: CompetitionTier;
+  lowerTier: CompetitionTier;
+  kind: 'seeded-playoff' | 'automatic';
+  slots: number;
+}
 
 interface Movement {
   clubId: ClubId;
   fromCompetitionId: CompetitionId;
   toCompetitionId: CompetitionId;
+  targetTier: CompetitionTier;
   type: 'promoted' | 'relegated';
   reputationDelta: number;
   budgetFactor: number;
@@ -35,6 +47,91 @@ interface Movement {
 
 export function getFinalStandings(season: Season, competitionId: CompetitionId): Standing[] {
   return sortStandings(season.standings[competitionId] ?? []);
+}
+
+function getEligibleStandings(
+  state: GameState,
+  season: Season,
+  competitionId: CompetitionId,
+): Standing[] {
+  return getFinalStandings(season, competitionId).filter((row) => {
+    const club = state.clubs[row.clubId];
+    return Boolean(club && !club.nextCompetitionId);
+  });
+}
+
+export function getActivePromotionPairs(
+  state: GameState,
+  season: Season,
+): ActivePromotionPair[] {
+  const byCountry = new Map<CountryId, Map<CompetitionTier, Competition[]>>();
+
+  for (const competition of Object.values(state.competitions)) {
+    if (competition.type !== 'league' || !competition.countryId || !competition.tier) continue;
+    let byTier = byCountry.get(competition.countryId);
+    if (!byTier) {
+      byTier = new Map();
+      byCountry.set(competition.countryId, byTier);
+    }
+    const list = byTier.get(competition.tier);
+    if (list) list.push(competition);
+    else byTier.set(competition.tier, [competition]);
+  }
+
+  const pairs: ActivePromotionPair[] = [];
+  for (const countryId of [...byCountry.keys()].sort()) {
+    const byTier = byCountry.get(countryId)!;
+    for (const [topTier, lowerTier] of ADJACENT_TIER_PAIRS) {
+      const topList = byTier.get(topTier) ?? [];
+      const lowerList = byTier.get(lowerTier) ?? [];
+      if (topList.length !== 1 || lowerList.length !== 1) continue;
+
+      const topComp = topList[0];
+      const lowerComp = lowerList[0];
+      const topRoster = season.competitionClubs[topComp.id];
+      const lowerRoster = season.competitionClubs[lowerComp.id];
+      if (!topRoster || !lowerRoster) continue;
+      if (topComp.teamCount <= 0 || lowerComp.teamCount <= 0) continue;
+      if (topRoster.length !== topComp.teamCount || lowerRoster.length !== lowerComp.teamCount) {
+        continue;
+      }
+
+      const topEligible = getEligibleStandings(state, season, topComp.id);
+      const lowerEligible = getEligibleStandings(state, season, lowerComp.id);
+      if (topEligible.length === 0 || lowerEligible.length === 0) continue;
+
+      const isSeededPlayoff =
+        !topComp.createdSeasonId
+        && !lowerComp.createdSeasonId
+        && topTier === 1
+        && lowerTier === 2
+        && topEligible.length >= PROMOTION_RELEGATION_COUNT
+        && lowerEligible.length >= 6;
+
+      const slots = isSeededPlayoff
+        ? PROMOTION_RELEGATION_COUNT
+        : Math.max(
+            1,
+            Math.min(
+              PROMOTION_RELEGATION_COUNT,
+              topEligible.length - 2,
+              lowerEligible.length - 2,
+            ),
+          );
+
+      pairs.push({
+        countryId,
+        topCompetitionId: topComp.id,
+        lowerCompetitionId: lowerComp.id,
+        topTier,
+        lowerTier,
+        kind: isSeededPlayoff ? 'seeded-playoff' : 'automatic',
+        slots,
+      });
+    }
+  }
+
+  return pairs;
 }
 
 function createPlayoffFixture(
@@ -86,9 +183,9 @@ export function generatePromotionSemifinals(
   if (!competition) throw new Error(`Unknown competition ${competitionId}`);
   if (competition.tier !== 2) throw new Error(`${competitionId} is not a tier-2 competition`);
 
-  const table = getFinalStandings(season, competitionId);
+  const table = getEligibleStandings(state, season, competitionId);
   if (table.length < 6) {
-    throw new Error(`${competitionId} needs at least 6 clubs for promotion play-offs`);
+    throw new Error(`${competitionId} needs at least 6 eligible clubs for promotion play-offs`);
   }
 
   const pairings = [
@@ -159,17 +256,14 @@ export function generatePromotionFinal(
   return fixture;
 }
 
-export function simulatePromotionPlayoffs(
-  state: GameState,
-  rng: Rng,
-  pairs: ReadonlyArray<readonly [CompetitionId, CompetitionId]> = DOMESTIC_PAIRS,
-): void {
+export function simulatePromotionPlayoffs(state: GameState, rng: Rng): void {
+  const season = currentSeason(state);
+  const pairs = getActivePromotionPairs(state, season);
   const randomKey = rng.next();
 
-  for (const [, secondId] of pairs) {
-    if (!state.competitions[secondId]) {
-      throw new Error(`Unknown competition ${secondId}`);
-    }
+  for (const pair of pairs) {
+    if (pair.kind !== 'seeded-playoff') continue;
+    const secondId = pair.lowerCompetitionId;
 
     for (const semi of generatePromotionSemifinals(state, secondId)) {
       if (semi.status !== 'scheduled') continue;
@@ -205,65 +299,76 @@ export function getPromotionPlayoffWinner(
   return match ? getMatchWinner(match) : null;
 }
 
+function resolveSeededPromotedClubs(
+  season: Season,
+  lowerCompetitionId: CompetitionId,
+  lowerEligible: Standing[],
+): ClubId[] | null {
+  const final = playoffFixture(season, lowerCompetitionId, 3);
+  if (!final || final.status !== 'completed' || !final.matchId || !season.matches[final.matchId]) {
+    return null;
+  }
+
+  const rawWinner = getMatchWinner(season.matches[final.matchId]);
+  if (!rawWinner) return null;
+
+  const autoPromotedIds = lowerEligible
+    .slice(0, AUTOMATIC_PROMOTION_COUNT)
+    .map((row) => row.clubId);
+
+  const isWinnerEligible =
+    lowerEligible.some((row) => row.clubId === rawWinner) && !autoPromotedIds.includes(rawWinner);
+
+  const thirdPromotedId = isWinnerEligible
+    ? rawWinner
+    : lowerEligible.find((row) => !autoPromotedIds.includes(row.clubId))?.clubId;
+
+  if (!thirdPromotedId) return null;
+  return [...autoPromotedIds, thirdPromotedId];
+}
+
 export function applyPromotionRelegation(
   state: GameState,
-  pairs: ReadonlyArray<readonly [CompetitionId, CompetitionId]> = DOMESTIC_PAIRS,
+  season: Season = currentSeason(state),
 ): void {
-  const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
-  if (!season) throw new Error(`Current season ${state.currentSeasonId} not found`);
-
+  const pairs = getActivePromotionPairs(state, season);
   const movements: Movement[] = [];
   const movedClubs = new Set<ClubId>();
 
-  for (const [topId, secondId] of pairs) {
-    const topCompetition = state.competitions[topId];
-    const secondCompetition = state.competitions[secondId];
-    if (!topCompetition) throw new Error(`Unknown competition ${topId}`);
-    if (!secondCompetition) throw new Error(`Unknown competition ${secondId}`);
-    if (topCompetition.tier !== 1) throw new Error(`${topId} is not a tier-1 competition`);
-    if (secondCompetition.tier !== 2) throw new Error(`${secondId} is not a tier-2 competition`);
+  for (const pair of pairs) {
+    const topEligible = getEligibleStandings(state, season, pair.topCompetitionId);
+    const lowerEligible = getEligibleStandings(state, season, pair.lowerCompetitionId);
 
-    const topTable = getFinalStandings(season, topId);
-    const secondTable = getFinalStandings(season, secondId);
-    if (topTable.length !== topCompetition.teamCount) {
-      throw new Error(
-        `${topId} final table has ${topTable.length} rows, expected ${topCompetition.teamCount}`,
-      );
-    }
-    if (secondTable.length !== secondCompetition.teamCount) {
-      throw new Error(
-        `${secondId} final table has ${secondTable.length} rows, expected ${secondCompetition.teamCount}`,
-      );
-    }
+    let promotedClubIds: ClubId[];
+    let relegatedClubIds: ClubId[];
 
-    const relegated = topTable.slice(-PROMOTION_RELEGATION_COUNT);
-    const automaticallyPromoted = secondTable.slice(0, AUTOMATIC_PROMOTION_COUNT);
-    const playoffWinner = getPromotionPlayoffWinner(state, secondId);
-    if (!playoffWinner) {
-      throw new Error(`Promotion play-off winner missing for ${secondId}`);
-    }
-    if (!secondTable.some((row) => row.clubId === playoffWinner)) {
-      throw new Error(`Promotion play-off winner ${playoffWinner} is not in ${secondId}`);
-    }
-
-    const promotedClubIds = [...automaticallyPromoted.map((row) => row.clubId), playoffWinner];
-    if (new Set(promotedClubIds).size !== PROMOTION_RELEGATION_COUNT) {
-      throw new Error(`${secondId} does not have three unique promoted clubs`);
+    if (pair.kind === 'seeded-playoff') {
+      const resolved = resolveSeededPromotedClubs(season, pair.lowerCompetitionId, lowerEligible);
+      if (!resolved) continue;
+      promotedClubIds = resolved;
+      relegatedClubIds = topEligible
+        .slice(-PROMOTION_RELEGATION_COUNT)
+        .map((row) => row.clubId);
+    } else {
+      promotedClubIds = lowerEligible.slice(0, pair.slots).map((row) => row.clubId);
+      relegatedClubIds = topEligible.slice(-pair.slots).map((row) => row.clubId);
     }
 
     const pairMovements: Movement[] = [
       ...promotedClubIds.map((clubId): Movement => ({
         clubId,
-        fromCompetitionId: secondId,
-        toCompetitionId: topId,
+        fromCompetitionId: pair.lowerCompetitionId,
+        toCompetitionId: pair.topCompetitionId,
+        targetTier: pair.topTier,
         type: 'promoted',
         reputationDelta: 3,
         budgetFactor: 1.25,
       })),
-      ...relegated.map((row): Movement => ({
-        clubId: row.clubId,
-        fromCompetitionId: topId,
-        toCompetitionId: secondId,
+      ...relegatedClubIds.map((clubId): Movement => ({
+        clubId,
+        fromCompetitionId: pair.topCompetitionId,
+        toCompetitionId: pair.lowerCompetitionId,
+        targetTier: pair.lowerTier,
         type: 'relegated',
         reputationDelta: -3,
         budgetFactor: 0.8,
@@ -271,28 +376,27 @@ export function applyPromotionRelegation(
     ];
 
     const pairClubs = new Set(pairMovements.map((movement) => movement.clubId));
-    if (pairClubs.size !== PROMOTION_RELEGATION_COUNT * 2) {
-      throw new Error(`Promotion pair ${topId}/${secondId} does not move six distinct clubs`);
+    if (
+      pairClubs.size !== pairMovements.length
+      || pairMovements.some((movement) => !state.clubs[movement.clubId] || movedClubs.has(movement.clubId))
+    ) {
+      continue;
     }
 
     for (const movement of pairMovements) {
-      if (!state.clubs[movement.clubId]) {
-        throw new Error(`Unknown club ${movement.clubId}`);
-      }
-      if (movedClubs.has(movement.clubId)) {
-        throw new Error(`Club ${movement.clubId} appears in more than one promotion pair`);
-      }
       movedClubs.add(movement.clubId);
     }
-
     movements.push(...pairMovements);
   }
 
   for (const movement of movements) {
     const club = state.clubs[movement.clubId];
     club.competitionId = movement.toCompetitionId;
-    club.tier = movement.type === 'promoted' ? 1 : 2;
+    club.tier = movement.targetTier;
     club.reputation = Math.min(99, Math.max(1, club.reputation + movement.reputationDelta));
+    if (movement.type === 'relegated') {
+      downgradeStrengthForTier(club, movement.targetTier);
+    }
     club.transferBudget = Math.max(100_000, Math.round(club.transferBudget * movement.budgetFactor));
     club.promotionHistory.push({
       seasonId: season.id,

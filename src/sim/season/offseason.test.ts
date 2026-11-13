@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { getAge } from '../../domain/format';
 import { currentSeason, getClubPayroll } from '../../domain/selectors';
-import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStanding } from '../../test/fixtures';
 import { createNewGame } from '../generation/world';
 import { getWeekDate } from '../schedule/calendar';
-import { advanceOffseasonWeek, fillSquadsFromFreeAgents, startNextSeason } from './offseason';
+import {
+  advanceOffseasonWeek,
+  applyPendingClubMoves,
+  fillSquadsFromFreeAgents,
+  startNextSeason,
+} from './offseason';
 
 const UCL = 'competition:uefa-champions-league';
 const UEL = 'competition:uefa-europa-league';
@@ -196,5 +201,200 @@ describe('off-season and season rollover', () => {
       fee: 0,
     });
     expect(season.freeAgentPlayerIds).not.toContain(freeAgent.id);
+  });
+});
+
+function makeRolloverWorld(
+  leagues: Array<{
+    id: string;
+    countryId?: string;
+    tier?: 1 | 2 | 3;
+    teamCount: number;
+    nextTeamCount?: number;
+    createdSeasonId?: string;
+    clubCount: number;
+  }>,
+) {
+  const competitions: Record<string, ReturnType<typeof makeCompetition>> = {};
+  const clubs: Record<string, ReturnType<typeof makeClub>> = {};
+  const competitionClubs: Record<string, string[]> = {};
+  const standings: Record<string, ReturnType<typeof makeStanding>[]> = {};
+  const players: Record<string, ReturnType<typeof makePlayer>> = {};
+
+  for (const league of leagues) {
+    const comp = makeCompetition({
+      id: league.id,
+      name: league.id,
+      shortName: league.id.slice(0, 4).toUpperCase(),
+      countryId: league.countryId ?? 'country:eng',
+      tier: league.tier ?? 1,
+      type: 'league',
+      teamCount: league.teamCount,
+      ...(league.nextTeamCount !== undefined ? { nextTeamCount: league.nextTeamCount } : {}),
+      ...(league.createdSeasonId ? { createdSeasonId: league.createdSeasonId } : {}),
+    });
+    competitions[comp.id] = comp;
+
+    const ids: string[] = [];
+    const rows: ReturnType<typeof makeStanding>[] = [];
+    for (let i = 0; i < league.clubCount; i += 1) {
+      const clubId = `club:${league.id}:${i}`;
+      clubs[clubId] = makeClub({
+        id: clubId,
+        name: `${league.id} ${i}`,
+        countryId: league.countryId ?? 'country:eng',
+        competitionId: comp.id,
+        tier: league.tier ?? 1,
+        reputation: 60,
+      });
+      ids.push(clubId);
+      rows.push(makeStanding({ competitionId: comp.id, clubId, points: 50 - i }));
+      const playerId = `player:${clubId}:0`;
+      players[playerId] = makePlayer({
+        id: playerId,
+        clubId,
+        birthDate: '2000-01-01',
+        contractUntilSeason: 2028,
+      });
+    }
+    competitionClubs[comp.id] = league.teamCount > 0 ? ids : [];
+    if (league.teamCount > 0) {
+      standings[comp.id] = rows;
+    }
+  }
+
+  const season = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    phase: 'offseason',
+    offseasonWeek: 8,
+    competitionClubs,
+    standings,
+  });
+
+  return makeGameState({
+    competitions,
+    clubs,
+    players,
+    staff: {},
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
+
+describe('dynamic rollover and pending club moves', () => {
+  it('schedules a custom league and clears nextTeamCount on rollover', () => {
+    const game = makeRolloverWorld([
+      {
+        id: 'competition:custom:league',
+        tier: 1,
+        teamCount: 0,
+        nextTeamCount: 4,
+        createdSeasonId: 'season:2025-26',
+        clubCount: 4,
+      },
+    ]);
+
+    const nextSeason = startNextSeason(game);
+    expect(game.competitions['competition:custom:league'].teamCount).toBe(4);
+    expect(game.competitions['competition:custom:league'].nextTeamCount).toBeUndefined();
+    expect(nextSeason.competitionClubs['competition:custom:league']).toHaveLength(4);
+    expect(nextSeason.standings['competition:custom:league']).toHaveLength(4);
+    expect(
+      nextSeason.fixtures.filter((f) => f.competitionId === 'competition:custom:league'),
+    ).toHaveLength(12);
+  });
+
+  it('keeps a dormant league dormant with empty competitionClubs and no fixtures or standings', () => {
+    const game = makeRolloverWorld([
+      { id: 'competition:active', tier: 1, teamCount: 4, clubCount: 4 },
+      { id: 'competition:dormant', tier: 2, teamCount: 4, nextTeamCount: 0, clubCount: 0 },
+    ]);
+
+    const nextSeason = startNextSeason(game);
+    expect(game.competitions['competition:dormant'].teamCount).toBe(0);
+    expect(game.competitions['competition:dormant'].nextTeamCount).toBeUndefined();
+    expect(nextSeason.competitionClubs['competition:dormant']).toEqual([]);
+    expect(nextSeason.standings['competition:dormant']).toBeUndefined();
+    expect(
+      nextSeason.fixtures.filter((f) => f.competitionId === 'competition:dormant'),
+    ).toHaveLength(0);
+  });
+
+  it('throws before mutating state when world readiness fails', () => {
+    const game = makeRolloverWorld([
+      { id: 'competition:bad', tier: 1, teamCount: 4, nextTeamCount: 6, clubCount: 4 },
+    ]);
+    const player = game.players['player:club:competition:bad:0:0'];
+    const originalContract = player.contractUntilSeason;
+
+    expect(() => startNextSeason(game)).toThrow();
+    expect(game.seasons).toHaveLength(1);
+    expect(game.currentSeasonId).toBe('season:2025-26');
+    expect(player.contractUntilSeason).toBe(originalContract);
+  });
+
+  it('schedules a 19-team league with byes and no bye club IDs', () => {
+    const game = makeRolloverWorld([
+      { id: 'competition:nineteen', tier: 1, teamCount: 19, clubCount: 19 },
+    ]);
+
+    const nextSeason = startNextSeason(game);
+    const fixtures = nextSeason.fixtures.filter((f) => f.competitionId === 'competition:nineteen');
+    // 19 teams -> 38 rounds, 9 matches per round = 342 fixtures
+    expect(fixtures).toHaveLength(342);
+    expect(
+      fixtures.every((f) => game.clubs[f.homeClubId] && game.clubs[f.awayClubId]),
+    ).toBe(true);
+  });
+
+  it('applies pending club moves after promotion and reflects them in next season rosters', () => {
+    const game = makeRolloverWorld([
+      {
+        id: 'competition:t1',
+        tier: 1,
+        teamCount: 4,
+        nextTeamCount: 3,
+        createdSeasonId: 'season:2024-25',
+        clubCount: 4,
+      },
+      {
+        id: 'competition:t2',
+        tier: 2,
+        teamCount: 4,
+        nextTeamCount: 5,
+        createdSeasonId: 'season:2024-25',
+        clubCount: 4,
+      },
+    ]);
+    // Top-placed club in t1 has a pending move to t2 -> excluded from promotion/relegation,
+    // then moved to t2 after promotion/relegation runs.
+    const mover = game.clubs['club:competition:t1:0'];
+    mover.nextCompetitionId = 'competition:t2';
+
+    const nextSeason = startNextSeason(game);
+
+    expect(mover.competitionId).toBe('competition:t2');
+    expect(mover.tier).toBe(2);
+    expect(mover.nextCompetitionId).toBeUndefined();
+    expect(nextSeason.competitionClubs['competition:t1']).toHaveLength(3);
+    expect(nextSeason.competitionClubs['competition:t2']).toHaveLength(5);
+    expect(nextSeason.competitionClubs['competition:t2']).toContain(mover.id);
+    expect(nextSeason.competitionClubs['competition:t1']).not.toContain(mover.id);
+  });
+
+  it('applyPendingClubMoves updates competitionId, tier, and clears nextCompetitionId', () => {
+    const game = makeRolloverWorld([
+      { id: 'competition:t1', tier: 1, teamCount: 3, clubCount: 3 },
+      { id: 'competition:t3', tier: 3, teamCount: 3, clubCount: 3 },
+    ]);
+    const club = game.clubs['club:competition:t1:0'];
+    club.nextCompetitionId = 'competition:t3';
+
+    applyPendingClubMoves(game);
+
+    expect(club.competitionId).toBe('competition:t3');
+    expect(club.tier).toBe(3);
+    expect(club.nextCompetitionId).toBeUndefined();
   });
 });

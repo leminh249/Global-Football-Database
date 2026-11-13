@@ -35,7 +35,7 @@ import {
 import type { ScorerRow } from '../queries';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
-import { DOMESTIC_PAIRS } from '../../sim/season/promotion';
+import { getActivePromotionPairs } from '../../sim/season/promotion';
 
 type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
 
@@ -71,12 +71,12 @@ function zoneFor(
   competition: Competition,
   index: number,
   total: number,
+  hasSecondTier: boolean,
 ): Zone | null {
   if (competition.tier === 1) {
     if (total < 12) return null;
     const continentalCutoff = total >= 20 ? 8 : total >= 18 ? 7 : total >= 16 ? 5 : 4;
     if (index < continentalCutoff) return { label: 'Continental places', tone: 'info' };
-    const hasSecondTier = DOMESTIC_PAIRS.some(([topId]) => topId === competition.id);
     if (hasSecondTier && index >= total - 3) return { label: 'Relegation', tone: 'danger' };
     return null;
   }
@@ -305,7 +305,10 @@ function TablePanel({
       key: 'zone',
       header: 'Zone',
       render: (_row, index) => {
-        const zone = zoneFor(competition, index, rows.length);
+        const hasSecondTier = getActivePromotionPairs(game, season).some(
+          (pair) => pair.topCompetitionId === competition.id,
+        );
+        const zone = zoneFor(competition, index, rows.length, hasSecondTier);
         return zone ? (
           <Badge tone={zone.tone}>{zone.label}</Badge>
         ) : (
