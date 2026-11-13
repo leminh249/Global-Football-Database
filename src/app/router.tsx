@@ -6,6 +6,7 @@ import { ClubPage } from '../features/clubs/ClubPage';
 import { ClubsPage } from '../features/clubs/ClubsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DataPage } from '../features/data/DataPage';
+import { EditorPage } from '../features/editor/EditorPage';
 import { FixturesPage } from '../features/matches/FixturesPage';
 import { MatchPage } from '../features/matches/MatchPage';
 import { PlayerPage } from '../features/players/PlayerPage';
@@ -48,6 +49,7 @@ export const appRoutes: RouteObject[] = [
       { path: 'transfers', element: <TransfersPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'data', element: <DataPage /> },
+      { path: 'editor', element: <EditorPage /> },
       { path: '*', element: <PlaceholderPage title="Page not found" /> },
     ],
   },

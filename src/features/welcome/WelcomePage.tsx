@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, X } from 'lucide-react';
+import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Wrench, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectLogo } from '../../components/domain';
@@ -74,6 +74,22 @@ export function WelcomePage() {
       try {
         await loadNamedCareer(ongoingWorldId);
         navigate('/dashboard');
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
+  };
+
+  const handleOpenEditor = async () => {
+    if (career) {
+      navigate('/editor');
+      return;
+    }
+    if (ongoingWorldId) {
+      setIsSubmitting(true);
+      try {
+        await loadNamedCareer(ongoingWorldId);
+        navigate('/editor');
       } finally {
         setIsSubmitting(false);
       }
@@ -161,6 +177,26 @@ export function WelcomePage() {
             </div>
             <div>
               <p className="text-base font-bold text-white">Continue</p>
+              <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
+                {hasActiveCareer ? (ongoingWorldName || 'Current world') : 'No saved data'}
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
+
+        <button
+          type="button"
+          onClick={handleOpenEditor}
+          disabled={!hasActiveCareer || status === 'loading' || status === 'simulating' || isSubmitting}
+          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-700/70 to-emerald-800/70 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-600/80 hover:to-emerald-700/80 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/60 text-emerald-200">
+              <Wrench className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">World Editor</p>
               <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
                 {hasActiveCareer ? (ongoingWorldName || 'Current world') : 'No saved data'}
               </p>

@@ -1,0 +1,662 @@
+import { AlertTriangle, CheckCircle2, Info, Pencil, Plus, Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ClubLogo, CompetitionLogo, Flag } from '../../components/domain';
+import {
+  Badge,
+  Button,
+  Card,
+  DataTable,
+  EmptyState,
+  Input,
+  PageHeader,
+  Pagination,
+  Tabs,
+  buttonClasses,
+} from '../../components/ui';
+import type { BadgeTone, DataTableColumn } from '../../components/ui';
+import { getClubStrength } from '../../domain/clubs';
+import type { Club, ClubStrength, Competition } from '../../domain/types';
+import { normalizeText } from '../../lib/normalize';
+import {
+  createClub,
+  createLeague,
+  deleteClub,
+  deleteLeague,
+  getWorldReadiness,
+  updateClub,
+  updateLeague,
+} from '../../sim/editor';
+import { useCareerStore } from '../../store/careerStore';
+import { ClubModal } from './ClubModal';
+import type { ClubFormValues } from './ClubModal';
+import { DeleteModal } from './DeleteModal';
+import type { DeleteTarget } from './DeleteModal';
+import { LeagueModal } from './LeagueModal';
+import type { LeagueFormValues } from './LeagueModal';
+
+const CLUBS_PAGE_SIZE = 20;
+
+const STRENGTH_TONE: Record<ClubStrength, BadgeTone> = {
+  strong: 'success',
+  average: 'info',
+  weak: 'neutral',
+};
+
+const STRENGTH_LABEL: Record<ClubStrength, string> = {
+  strong: 'Strong',
+  average: 'Average',
+  weak: 'Weak',
+};
+
+export function EditorPage() {
+  const career = useCareerStore((state) => state.career);
+  const status = useCareerStore((state) => state.status);
+  const currentWorldName = useCareerStore((state) => state.currentWorldName);
+  const applyWorldEdit = useCareerStore((state) => state.applyWorldEdit);
+
+  const [activeTab, setActiveTab] = useState<'leagues' | 'clubs'>('leagues');
+  const [search, setSearch] = useState('');
+  const [clubPage, setClubPage] = useState(1);
+  const [saving, setSaving] = useState(false);
+
+  const [leagueModalOpen, setLeagueModalOpen] = useState(false);
+  const [editingLeague, setEditingLeague] = useState<Competition | null>(null);
+  const [clubModalOpen, setClubModalOpen] = useState(false);
+  const [editingClub, setEditingClub] = useState<Club | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+
+  const isStoreBusy = status === 'loading' || status === 'simulating';
+  const actionsDisabled = isStoreBusy || saving;
+
+  const clubCountsByLeague = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (!career) return counts;
+    for (const club of Object.values(career.clubs)) {
+      counts.set(club.competitionId, (counts.get(club.competitionId) ?? 0) + 1);
+    }
+    return counts;
+  }, [career]);
+
+  const leagues = useMemo(() => {
+    if (!career) return [];
+    return Object.values(career.competitions)
+      .filter((c) => c.type === 'league')
+      .sort((a, b) => {
+        const countryA = a.countryId ? career.countries[a.countryId]?.name ?? '' : '';
+        const countryB = b.countryId ? career.countries[b.countryId]?.name ?? '' : '';
+        return (
+          countryA.localeCompare(countryB) ||
+          (a.tier ?? 99) - (b.tier ?? 99) ||
+          a.name.localeCompare(b.name)
+        );
+      });
+  }, [career]);
+
+  const clubs = useMemo(() => {
+    if (!career) return [];
+    return Object.values(career.clubs).sort((a, b) => a.name.localeCompare(b.name));
+  }, [career]);
+
+  const normalizedSearch = normalizeText(search.trim());
+
+  const filteredLeagues = useMemo(() => {
+    if (!career) return [];
+    if (!normalizedSearch) return leagues;
+    return leagues.filter((league) => {
+      const countryName = league.countryId ? career.countries[league.countryId]?.name ?? '' : '';
+      return (
+        normalizeText(league.name).includes(normalizedSearch) ||
+        normalizeText(countryName).includes(normalizedSearch)
+      );
+    });
+  }, [career, leagues, normalizedSearch]);
+
+  const filteredClubs = useMemo(() => {
+    if (!career) return [];
+    if (!normalizedSearch) return clubs;
+    return clubs.filter((club) => {
+      const countryName = career.countries[club.countryId]?.name ?? '';
+      return (
+        normalizeText(club.name).includes(normalizedSearch) ||
+        normalizeText(countryName).includes(normalizedSearch)
+      );
+    });
+  }, [career, clubs, normalizedSearch]);
+
+  const clubPageCount = Math.max(1, Math.ceil(filteredClubs.length / CLUBS_PAGE_SIZE));
+  const safeClubPage = Math.min(clubPageCount, Math.max(1, clubPage));
+  const pagedClubs = useMemo(() => {
+    const start = (safeClubPage - 1) * CLUBS_PAGE_SIZE;
+    return filteredClubs.slice(start, start + CLUBS_PAGE_SIZE);
+  }, [filteredClubs, safeClubPage]);
+
+  const readinessIssues = useMemo(() => (career ? getWorldReadiness(career) : []), [career]);
+
+  if (!career) {
+    return (
+      <EmptyState
+        title="No world loaded"
+        description="Load or create a world from the welcome screen before opening the World Editor."
+        action={
+          <Link to="/" className={buttonClasses({ variant: 'primary' })}>
+            Back to welcome
+          </Link>
+        }
+      />
+    );
+  }
+
+  const handleSaveLeague = async (values: LeagueFormValues) => {
+    setSaving(true);
+    try {
+      const ok = await applyWorldEdit((draft) => {
+        if (editingLeague) {
+          updateLeague(draft, editingLeague.id, {
+            name: values.name,
+            logo: values.logo,
+            tier: values.tier,
+            teamCount: values.teamCount,
+          });
+        } else {
+          createLeague(draft, values);
+        }
+      });
+      if (ok) {
+        setLeagueModalOpen(false);
+        setEditingLeague(null);
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleSaveClub = async (values: ClubFormValues) => {
+    setSaving(true);
+    try {
+      const ok = await applyWorldEdit((draft) => {
+        if (editingClub) {
+          updateClub(draft, editingClub.id, values);
+        } else {
+          createClub(draft, values);
+        }
+      });
+      if (ok) {
+        setClubModalOpen(false);
+        setEditingClub(null);
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    setSaving(true);
+    try {
+      const ok = await applyWorldEdit((draft) => {
+        if (deleteTarget.kind === 'league') {
+          deleteLeague(draft, deleteTarget.league.id);
+        } else {
+          deleteClub(draft, deleteTarget.club.id);
+        }
+      });
+      if (ok) {
+        setDeleteTarget(null);
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const leagueColumns: Array<DataTableColumn<Competition>> = [
+    {
+      key: 'league',
+      header: 'League',
+      render: (league) => (
+        <div className="flex items-center gap-3">
+          <CompetitionLogo competition={league} size={28} />
+          <div className="min-w-0">
+            <p className="truncate font-medium text-[var(--text)]">{league.name}</p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'country',
+      header: 'Country',
+      render: (league) => {
+        const country = league.countryId ? career.countries[league.countryId] : null;
+        if (!country) return <span className="text-[var(--muted)]">—</span>;
+        return (
+          <div className="flex items-center gap-2">
+            <Flag country={country} width={20} />
+            <span className="text-[var(--text)]">{country.name}</span>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'tier',
+      header: 'Division',
+      render: (league) => (
+        <Badge tone="neutral">{league.tier ? `Tier ${league.tier}` : '—'}</Badge>
+      ),
+    },
+    {
+      key: 'current',
+      header: 'Clubs',
+      align: 'right',
+      render: (league) => clubCountsByLeague.get(league.id) ?? 0,
+    },
+    {
+      key: 'next',
+      header: 'Next season',
+      align: 'right',
+      render: (league) => {
+        if (league.nextTeamCount === undefined) {
+          return <span className="text-[var(--muted)]">—</span>;
+        }
+        return league.nextTeamCount === 0 ? (
+          <Badge tone="warning">Dormant (0)</Badge>
+        ) : (
+          <span>{league.nextTeamCount}</span>
+        );
+      },
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (league) => (
+        <div className="flex justify-end gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled={actionsDisabled}
+            onClick={() => {
+              setEditingLeague(league);
+              setLeagueModalOpen(true);
+            }}
+          >
+            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+            Edit
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={actionsDisabled}
+            onClick={() =>
+              setDeleteTarget({
+                kind: 'league',
+                league,
+                currentClubCount: clubCountsByLeague.get(league.id) ?? 0,
+              })
+            }
+          >
+            <Trash2 className="h-3.5 w-3.5 text-[var(--danger)]" aria-hidden="true" />
+            Delete
+          </Button>
+        </div>
+      ),
+    },
+  ];
+
+  const clubColumns: Array<DataTableColumn<Club>> = [
+    {
+      key: 'club',
+      header: 'Club',
+      render: (club) => {
+        const nextLeague = club.nextCompetitionId ? career.competitions[club.nextCompetitionId] : null;
+        return (
+          <div className="flex items-center gap-3">
+            <ClubLogo club={club} size={28} />
+            <div className="min-w-0">
+              <p className="truncate font-medium text-[var(--text)]">{club.name}</p>
+              {nextLeague ? (
+                <p className="truncate text-xs text-[var(--accent)]">
+                  Moves to {nextLeague.name} next season
+                </p>
+              ) : null}
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'country',
+      header: 'Country',
+      render: (club) => {
+        const country = career.countries[club.countryId];
+        if (!country) return <span className="text-[var(--muted)]">—</span>;
+        return (
+          <div className="flex items-center gap-2">
+            <Flag country={country} width={20} />
+            <span className="text-[var(--text)]">{country.name}</span>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'league',
+      header: 'League',
+      render: (club) => (
+        <span className="text-[var(--text)]">
+          {career.competitions[club.competitionId]?.name ?? club.competitionId}
+        </span>
+      ),
+    },
+    {
+      key: 'strength',
+      header: 'Strength',
+      render: (club) => {
+        const s = getClubStrength(club);
+        return <Badge tone={STRENGTH_TONE[s]}>{STRENGTH_LABEL[s]}</Badge>;
+      },
+    },
+    {
+      key: 'actions',
+      header: 'Actions',
+      align: 'right',
+      render: (club) => (
+        <div className="flex justify-end gap-2">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            disabled={actionsDisabled}
+            onClick={() => {
+              setEditingClub(club);
+              setClubModalOpen(true);
+            }}
+          >
+            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+            Edit
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={actionsDisabled}
+            onClick={() => setDeleteTarget({ kind: 'club', club })}
+          >
+            <Trash2 className="h-3.5 w-3.5 text-[var(--danger)]" aria-hidden="true" />
+            Delete
+          </Button>
+        </div>
+      ),
+    },
+  ];
+
+  const leaguesPanel = (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-sm text-[var(--muted)]">
+          {filteredLeagues.length} {filteredLeagues.length === 1 ? 'league' : 'leagues'}
+        </p>
+        <Button
+          type="button"
+          size="sm"
+          disabled={actionsDisabled}
+          onClick={() => {
+            setEditingLeague(null);
+            setLeagueModalOpen(true);
+          }}
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          Add league
+        </Button>
+      </div>
+
+      {leagues.length === 0 ? (
+        <EmptyState
+          title="No leagues yet"
+          description="Add a domestic league to start building this world."
+          action={
+            <Button
+              type="button"
+              disabled={actionsDisabled}
+              onClick={() => {
+                setEditingLeague(null);
+                setLeagueModalOpen(true);
+              }}
+            >
+              Add league
+            </Button>
+          }
+        />
+      ) : filteredLeagues.length === 0 ? (
+        <EmptyState
+          title="No matching leagues"
+          description={`No leagues matched "${search}".`}
+        />
+      ) : (
+        <DataTable
+          caption="Editable domestic leagues"
+          columns={leagueColumns}
+          rows={filteredLeagues}
+          getRowKey={(league) => league.id}
+        />
+      )}
+    </div>
+  );
+
+  const clubsPanel = (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <p className="text-sm text-[var(--muted)]">
+          {filteredClubs.length} {filteredClubs.length === 1 ? 'club' : 'clubs'}
+        </p>
+        <Button
+          type="button"
+          size="sm"
+          disabled={actionsDisabled || leagues.length === 0}
+          onClick={() => {
+            setEditingClub(null);
+            setClubModalOpen(true);
+          }}
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          Add club
+        </Button>
+      </div>
+
+      {clubs.length === 0 ? (
+        <EmptyState
+          title="No clubs yet"
+          description="Add a club to an existing league to populate this world."
+          action={
+            leagues.length > 0 ? (
+              <Button
+                type="button"
+                disabled={actionsDisabled}
+                onClick={() => {
+                  setEditingClub(null);
+                  setClubModalOpen(true);
+                }}
+              >
+                Add club
+              </Button>
+            ) : undefined
+          }
+        />
+      ) : filteredClubs.length === 0 ? (
+        <EmptyState
+          title="No matching clubs"
+          description={`No clubs matched "${search}".`}
+        />
+      ) : (
+        <>
+          <DataTable
+            caption="Editable clubs"
+            columns={clubColumns}
+            rows={pagedClubs}
+            getRowKey={(club) => club.id}
+          />
+          {clubPageCount > 1 ? (
+            <Pagination
+              page={safeClubPage}
+              pageCount={clubPageCount}
+              onPageChange={setClubPage}
+              label="Clubs pagination"
+            />
+          ) : null}
+        </>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={currentWorldName || 'World'}
+        title="World Editor"
+        description="Edit leagues, clubs, strengths, and custom logos for this saved world."
+        actions={
+          <Link to="/" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+            Back to welcome
+          </Link>
+        }
+      />
+
+      <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)]">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+        <p>
+          <strong className="font-medium text-[var(--text)]">Immediate vs. next season:</strong> Name
+          and logo changes apply immediately. New leagues, division tier changes, target team counts,
+          and club league moves take effect at the next season rollover.
+        </p>
+      </div>
+
+      {isStoreBusy ? (
+        <div
+          role="status"
+          className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+        >
+          World is busy while loading or simulating. Editing actions are temporarily disabled.
+        </div>
+      ) : null}
+
+      <Card title="Next-season readiness">
+        {readinessIssues.length === 0 ? (
+          <div className="flex items-center gap-2 text-sm text-emerald-300">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>All leagues and clubs are ready for the next season rollover.</span>
+          </div>
+        ) : (
+          <ul className="space-y-2 text-sm">
+            {readinessIssues.map((issue, idx) => {
+              const league = issue.competitionId ? career.competitions[issue.competitionId] : undefined;
+              const club = issue.clubId ? career.clubs[issue.clubId] : undefined;
+              return (
+                <li
+                  key={`${issue.severity}-${issue.competitionId ?? ''}-${issue.clubId ?? ''}-${idx}`}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle
+                      className={
+                        issue.severity === 'error'
+                          ? 'h-4 w-4 shrink-0 text-[var(--danger)]'
+                          : 'h-4 w-4 shrink-0 text-amber-400'
+                      }
+                      aria-hidden="true"
+                    />
+                    <Badge tone={issue.severity === 'error' ? 'danger' : 'warning'}>
+                      {issue.severity === 'error' ? 'Error' : 'Warning'}
+                    </Badge>
+                    <span className="text-[var(--text)]">{issue.message}</span>
+                  </div>
+                  {league ? (
+                    <button
+                      type="button"
+                      className="text-xs font-medium text-[var(--accent)] hover:underline"
+                      onClick={() => {
+                        setActiveTab('leagues');
+                        setSearch(league.name);
+                      }}
+                    >
+                      View league
+                    </button>
+                  ) : club ? (
+                    <button
+                      type="button"
+                      className="text-xs font-medium text-[var(--accent)] hover:underline"
+                      onClick={() => {
+                        setActiveTab('clubs');
+                        setSearch(club.name);
+                        setClubPage(1);
+                      }}
+                    >
+                      View club
+                    </button>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      <Card>
+        <div className="mb-4">
+          <Input
+            label="Search"
+            type="search"
+            value={search}
+            placeholder="Filter by league, club, or country..."
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setClubPage(1);
+            }}
+          />
+        </div>
+
+        <Tabs
+          value={activeTab}
+          onChange={(val) => setActiveTab(val as 'leagues' | 'clubs')}
+          ariaLabel="World Editor sections"
+          items={[
+            { value: 'leagues', label: 'Leagues', panel: leaguesPanel },
+            { value: 'clubs', label: 'Clubs', panel: clubsPanel },
+          ]}
+        />
+      </Card>
+
+      <LeagueModal
+        open={leagueModalOpen}
+        state={career}
+        league={editingLeague}
+        currentClubCount={editingLeague ? clubCountsByLeague.get(editingLeague.id) ?? 0 : 0}
+        busy={actionsDisabled}
+        onClose={() => {
+          setLeagueModalOpen(false);
+          setEditingLeague(null);
+        }}
+        onSave={handleSaveLeague}
+      />
+
+      <ClubModal
+        open={clubModalOpen}
+        state={career}
+        club={editingClub}
+        busy={actionsDisabled}
+        onClose={() => {
+          setClubModalOpen(false);
+          setEditingClub(null);
+        }}
+        onSave={handleSaveClub}
+      />
+
+      <DeleteModal
+        open={deleteTarget !== null}
+        target={deleteTarget}
+        busy={actionsDisabled}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+      />
+    </div>
+  );
+}

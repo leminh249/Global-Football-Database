@@ -123,7 +123,7 @@ describe('WelcomePage', () => {
     expect(useCareerStore.getState().init).toHaveBeenCalled();
     const continueBtn = screen.getByRole('button', { name: /Continue/i });
     expect(continueBtn).toBeEnabled();
-    expect(screen.getByText('Premier League Dynasty')).toBeInTheDocument();
+    expect(screen.getAllByText('Premier League Dynasty').length).toBeGreaterThanOrEqual(1);
 
     fireEvent.click(continueBtn);
     await waitFor(() => {
@@ -170,6 +170,73 @@ describe('WelcomePage', () => {
 
     const continueBtn = screen.getByRole('button', { name: /Continue/i });
     expect(continueBtn).toBeDisabled();
-    expect(screen.getByText('No saved data')).toBeInTheDocument();
+    expect(screen.getAllByText('No saved data').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('button', { name: /World Editor/i })).toBeDisabled();
+  });
+
+  it('places World Editor between Continue and Load Game and loads ongoing world before navigating to /editor', async () => {
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    const buttons = screen.getAllByRole('button');
+    const continueIdx = buttons.findIndex((b) => /Continue/i.test(b.textContent ?? ''));
+    const editorIdx = buttons.findIndex((b) => /World Editor/i.test(b.textContent ?? ''));
+    const loadIdx = buttons.findIndex((b) => /Load Game/i.test(b.textContent ?? ''));
+    expect(continueIdx).toBeGreaterThan(-1);
+    expect(editorIdx).toBeGreaterThan(continueIdx);
+    expect(loadIdx).toBeGreaterThan(editorIdx);
+
+    const editorBtn = screen.getByRole('button', { name: /World Editor/i });
+    expect(editorBtn).toBeEnabled();
+    expect(editorBtn).toHaveTextContent('Premier League Dynasty');
+
+    fireEvent.click(editorBtn);
+    await waitFor(() => {
+      expect(useCareerStore.getState().loadNamedCareer).toHaveBeenCalledWith('world-1');
+      expect(navigateMock).toHaveBeenCalledWith('/editor');
+    });
+  });
+
+  it('navigates directly to /editor on World Editor when career is already in memory', async () => {
+    useCareerStore.setState({
+      career: makeGameState(),
+      currentWorldId: 'world-1',
+      currentWorldName: 'Premier League Dynasty',
+    });
+
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    const editorBtn = screen.getByRole('button', { name: /World Editor/i });
+    fireEvent.click(editorBtn);
+    await waitFor(() => {
+      expect(useCareerStore.getState().loadNamedCareer).not.toHaveBeenCalled();
+      expect(navigateMock).toHaveBeenCalledWith('/editor');
+    });
+  });
+
+  it('disables World Editor when store status is loading or simulating', () => {
+    useCareerStore.setState({ status: 'loading' });
+    const { unmount } = render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: /World Editor/i })).toBeDisabled();
+    unmount();
+
+    useCareerStore.setState({ status: 'simulating' });
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: /World Editor/i })).toBeDisabled();
   });
 });
