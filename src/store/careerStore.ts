@@ -4,12 +4,6 @@ import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
 import {
-  executePlayerTransfer,
-  executeStaffTransfer,
-  type ExecutePlayerTransferInput,
-  type ExecuteStaffTransferInput,
-} from '../sim/transfers/manual';
-import {
   clearCareer as clearStoredCareer,
   deleteWorld,
   getActiveWorldId,
@@ -18,7 +12,6 @@ import {
   loadWorld,
   saveCareer,
   saveWorld,
-  setActiveWorldId,
   type SavedWorldSummary,
 } from '../lib/storage';
 import type { SimulationCommand } from '../sim/workerProtocol';
@@ -52,8 +45,6 @@ export interface CareerStore {
   startNextSeason(): Promise<void>;
   simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
-  transferPlayer(input: ExecutePlayerTransferInput): Promise<void>;
-  transferStaff(input: ExecuteStaffTransferInput): Promise<void>;
   clearCareer(): Promise<void>;
   dismissError(): void;
 }
@@ -144,8 +135,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       try {
         const worlds = await listSavedWorlds();
         const activeId = await getActiveWorldId();
-        if (activeId) {
-          const activeRecord = await loadWorld(activeId);
+        const targetWorldId = activeId || (worlds.length > 0 ? worlds[0].id : null);
+        if (targetWorldId) {
+          const activeRecord = await loadWorld(targetWorldId);
           if (activeRecord) {
             getSimulationClient().syncState(toWorkerState(activeRecord.record.state));
             set({
@@ -162,10 +154,11 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
         const loaded = await loadCareer();
         if (!loaded) {
+          const firstWorld = worlds[0];
           set({
             career: null,
-            currentWorldId: null,
-            currentWorldName: '',
+            currentWorldId: firstWorld ? firstWorld.id : null,
+            currentWorldName: firstWorld ? firstWorld.name : '',
             savedWorlds: worlds,
             status: 'ready',
             restoredFromBackup: false,
@@ -178,7 +171,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         set({
           career: loaded.career,
           currentWorldId: worldSummary?.id ?? 'legacy-world',
-          currentWorldName: worldSummary?.name ?? 'Thế giới của tôi',
+          currentWorldName: worldSummary?.name ?? 'My World',
           savedWorlds: worlds,
           status: 'ready',
           restoredFromBackup: loaded.restoredFromBackup,
@@ -231,7 +224,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         set({ error: 'Enter a seed to create a career' });
         return;
       }
-      const worldName = name.trim() || 'Thế giới mới';
+      const worldName = name.trim() || 'New World';
       const worldId = `world:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
 
       set({ status: 'simulating', error: null });
@@ -315,8 +308,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       if (currentWorldId && career) {
         void saveWorld(currentWorldId, currentWorldName, career);
       }
-      void setActiveWorldId(null);
-      set({ career: null, currentWorldId: null, currentWorldName: '' });
+      set({ career: null });
     },
 
     async advanceWeek() {
@@ -345,7 +337,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         simulationProgress: {
           current: 0,
           total: targetWeeks,
-          label: 'Bắt đầu mô phỏng...',
+          label: 'Starting simulation...',
         },
       });
 
@@ -397,54 +389,12 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       try {
         const normalized = normalizeCareerDisplayNames(career);
         const worldId = get().currentWorldId ?? 'legacy-world';
-        const worldName = get().currentWorldName || 'Thế giới của tôi';
+        const worldName = get().currentWorldName || 'My World';
         await saveWorld(worldId, worldName, normalized);
         getSimulationClient().syncState(toWorkerState(normalized));
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
-      }
-    },
-
-    async transferPlayer(input) {
-      const career = get().career;
-      if (!career) return;
-      const next = structuredClone(career);
-      executePlayerTransfer(next, input);
-      set({ career: next });
-      getSimulationClient().syncState(toWorkerState(next));
-
-      try {
-        const worldId = get().currentWorldId;
-        const worldName = get().currentWorldName;
-        if (worldId) {
-          await saveWorld(worldId, worldName, next);
-        } else {
-          await saveCareer(next);
-        }
-      } catch (saveError) {
-        set({ error: SAVE_WARNING });
-      }
-    },
-
-    async transferStaff(input) {
-      const career = get().career;
-      if (!career) return;
-      const next = structuredClone(career);
-      executeStaffTransfer(next, input);
-      set({ career: next });
-      getSimulationClient().syncState(toWorkerState(next));
-
-      try {
-        const worldId = get().currentWorldId;
-        const worldName = get().currentWorldName;
-        if (worldId) {
-          await saveWorld(worldId, worldName, next);
-        } else {
-          await saveCareer(next);
-        }
-      } catch (saveError) {
-        set({ error: SAVE_WARNING });
       }
     },
 

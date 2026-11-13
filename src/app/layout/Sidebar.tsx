@@ -1,7 +1,6 @@
 import {
   ArrowLeftRight,
   CalendarDays,
-  CircleDot,
   Database,
   Gavel,
   LayoutDashboard,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import { ProjectLogo } from '../../components/domain';
 import { cn } from '../../domain/format';
 
 interface NavItem {
@@ -22,7 +22,7 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/competitions', label: 'Competitions', icon: Trophy },
   { to: '/clubs', label: 'Clubs', icon: Shield },
   { to: '/players', label: 'Players', icon: Users },
@@ -36,18 +36,8 @@ const NAV_ITEMS: NavItem[] = [
 export function Sidebar() {
   return (
     <aside className="border-b border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:row-span-2 md:flex md:h-screen md:flex-col md:border-b-0 md:border-r">
-      <div className="hidden items-center gap-3 px-5 py-6 md:flex">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[#04120c]">
-          <CircleDot className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <span className="min-w-0">
-          <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-            Global
-          </span>
-          <span className="block truncate text-sm font-semibold text-[var(--text)]">
-            Football Database
-          </span>
-        </span>
+      <div className="hidden items-center px-5 py-6 md:flex">
+        <ProjectLogo size={36} showText={true} />
       </div>
 
       <nav

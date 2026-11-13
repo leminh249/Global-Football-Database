@@ -1,9 +1,7 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRightLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Badge,
-  Button,
   Card,
   DataTable,
   EmptyState,
@@ -14,7 +12,6 @@ import {
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import { ClubLogo, Flag } from '../../components/domain';
-import { TransferPersonModal } from '../transfers/TransferPersonModal';
 import { formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, StaffAttributes, StaffClubHistory } from '../../domain/types';
@@ -49,7 +46,6 @@ export function StaffMemberPage() {
   const { staffId } = useParams<{ staffId: string }>();
   const game = useCareerStore((state) => state.career);
   const member = game && staffId ? game.staff[staffId] ?? null : null;
-  const [isTransferOpen, setIsTransferOpen] = useState(false);
 
   if (!game) return null;
 
@@ -142,22 +138,10 @@ export function StaffMemberPage() {
             </span>
           }
           actions={
-            <div className="flex items-center gap-2">
-              {!member.retired ? (
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => setIsTransferOpen(true)}
-                >
-                  <ArrowRightLeft className="h-4 w-4" aria-hidden="true" />
-                  Transfer
-                </Button>
-              ) : null}
-              <Link to="/staff" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to staff
-              </Link>
-            </div>
+            <Link to="/staff" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Back to staff
+            </Link>
           }
         />
       </div>
@@ -196,13 +180,6 @@ export function StaffMemberPage() {
           emptyMessage="No staff history recorded."
         />
       </Card>
-
-      <TransferPersonModal
-        open={isTransferOpen}
-        onClose={() => setIsTransferOpen(false)}
-        person={member}
-        type="staff"
-      />
     </div>
   );
 }

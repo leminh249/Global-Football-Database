@@ -43,6 +43,10 @@ describe('full career', () => {
       expect(getChampion(game, oldSeason.id, comp.id), comp.id).toMatch(/^club:/);
     }
     expect(oldSeason.transfers.some((transfer) => transfer.window === 'midseason')).toBe(true);
+    const playerTransfers = oldSeason.transfers.filter((transfer) => transfer.type === 'player');
+    expect(playerTransfers.some((transfer) => (
+      transfer.fromClubId !== null && transfer.toClubId !== null
+    ))).toBe(true);
 
     const oldMatchId = Object.keys(oldSeason.matches)[0];
     const oldEvents = oldSeason.matches[oldMatchId].events;

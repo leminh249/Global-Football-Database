@@ -161,7 +161,7 @@ export async function saveWorld(
   const tx = db.transaction(['worlds', 'active', 'meta'], 'readwrite');
   const season = currentSeason(state);
   const now = new Date().toISOString();
-  const trimmedName = name.trim() || 'Thế giới mới';
+  const trimmedName = name.trim() || 'New World';
 
   const summary: SavedWorldSummary = {
     id,
@@ -206,7 +206,7 @@ export async function listSavedWorlds(): Promise<SavedWorldSummary[]> {
       const season = currentSeason(valid);
       const migratedSummary: SavedWorldSummary = {
         id: 'legacy-world',
-        name: 'Thế giới của tôi',
+        name: 'My World',
         seed: valid.seed,
         updatedAt: valid.updatedAt || new Date().toISOString(),
         seasonYear: season.year,

@@ -16,12 +16,13 @@ beforeEach(() => {
 });
 
 describe('AppLayout', () => {
-  it('renders the primary navigation and an empty-career prompt', () => {
-    const router = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
+  it('renders the primary navigation and an empty-career prompt on /dashboard', () => {
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
     expect(screen.getByRole('link', { name: /skip to main content/i })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Players' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
     expect(screen.getByText(/create or import a career/i)).toBeInTheDocument();
   });
 
@@ -31,26 +32,31 @@ describe('AppLayout', () => {
     expect(screen.getByRole('heading', { name: 'Data' })).toBeInTheDocument();
   });
 
-  it('shows the current season and week when a career is loaded, and includes Đổi World button in TopBar', () => {
+  it('shows the current season and week when a career is loaded, and includes Switch world button in TopBar', () => {
     const season = makeSeason({ currentWeek: 12, phase: 'regular' });
     useCareerStore.setState({
       career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
       currentWorldName: 'Test League',
       status: 'ready',
     });
-    const router = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
     const topBar = screen.getByRole('banner', { name: 'Career status' });
     expect(within(topBar).getByText(/2025\/26/i)).toBeInTheDocument();
     expect(within(topBar).getByText(/week 12/i)).toBeInTheDocument();
-    expect(within(topBar).getByRole('button', { name: /Đổi World/i })).toBeInTheDocument();
+    expect(within(topBar).getByRole('button', { name: /Switch world/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /simulate week/i })).toBeEnabled();
   });
 
-  it('renders the welcome page when navigating to /welcome', () => {
-    const router = createMemoryRouter(appRoutes, { initialEntries: ['/welcome'] });
-    render(<RouterProvider router={router} />);
+  it('renders the welcome page when navigating to / or /welcome', () => {
+    const routerRoot = createMemoryRouter(appRoutes, { initialEntries: ['/'] });
+    const { unmount } = render(<RouterProvider router={routerRoot} />);
     expect(screen.getByRole('heading', { name: 'Global Football Database' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /\+ Game mới/i })).toBeInTheDocument();
+    unmount();
+
+    const routerWelcome = createMemoryRouter(appRoutes, { initialEntries: ['/welcome'] });
+    render(<RouterProvider router={routerWelcome} />);
+    expect(screen.getByRole('heading', { name: 'Global Football Database' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /\+ New Game/i })).toBeInTheDocument();
   });
 });

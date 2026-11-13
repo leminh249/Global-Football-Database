@@ -78,11 +78,11 @@ export function TopBar() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5">
             <label htmlFor="simulate-weeks-input" className="text-xs font-medium text-[var(--muted)]">
-              Số tuần:
+              Weeks:
             </label>
             <input
               id="simulate-weeks-input"
-              aria-label="Số tuần"
+              aria-label="Weeks"
               type="number"
               min={1}
               max={remainingOffseason}
@@ -110,7 +110,7 @@ export function TopBar() {
               disabled={simulating}
               className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
             >
-              Hết off-season
+              Rest of off-season
             </button>
           </div>
           <Button
@@ -137,11 +137,11 @@ export function TopBar() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-1.5">
           <label htmlFor="simulate-weeks-input" className="text-xs font-medium text-[var(--muted)]">
-            Số tuần:
+            Weeks:
           </label>
           <input
             id="simulate-weeks-input"
-            aria-label="Số tuần"
+            aria-label="Weeks"
             type="number"
             min={1}
             max={42}
@@ -180,7 +180,7 @@ export function TopBar() {
             disabled={simulating}
             className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
           >
-            Hết vòng 34
+            Through week 34
           </button>
           <button
             type="button"
@@ -191,21 +191,21 @@ export function TopBar() {
             disabled={simulating}
             className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--muted)] transition-colors hover:bg-[var(--surface-3)] hover:text-[var(--text)]"
           >
-            Hết cả mùa
+            Full season
           </button>
         </div>
 
         <label className="flex cursor-pointer select-none items-center gap-1 text-[11px] text-[var(--muted)]">
           <input
             id="include-offseason-checkbox"
-            aria-label="Kèm Off-season"
+            aria-label="Include off-season"
             type="checkbox"
             checked={includeOffseason}
             onChange={(e) => setIncludeOffseason(e.target.checked)}
             disabled={simulating}
             className="h-3.5 w-3.5 rounded border-[var(--border)] text-[var(--accent)] focus:ring-[var(--accent)]"
           />
-          <span>Kèm Off-season</span>
+          <span>Include off-season</span>
         </label>
 
         <Button
@@ -277,14 +277,14 @@ export function TopBar() {
               size="sm"
               onClick={() => {
                 exitToCareerHub();
-                navigate('/welcome');
+                navigate('/');
               }}
               disabled={simulating}
-              title={currentWorldName ? `Thế giới: ${currentWorldName} (Bấm để đổi)` : 'Đổi World'}
+              title={currentWorldName ? `World: ${currentWorldName} (Click to switch)` : 'Switch world'}
               className="inline-flex items-center gap-1.5 text-xs"
             >
               <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>Đổi World</span>
+              <span>Switch world</span>
             </Button>
           ) : null}
           {action}

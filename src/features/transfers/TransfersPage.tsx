@@ -235,7 +235,7 @@ export function TransfersPage() {
     <div className="space-y-6">
       <PageHeader
         title="Transfers"
-        description="All player and staff moves across the career."
+        description="Every player and staff move, simulated automatically across the career."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

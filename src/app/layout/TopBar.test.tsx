@@ -34,7 +34,7 @@ describe('TopBar multi-week simulation UI', () => {
       </BrowserRouter>,
     );
 
-    const input = screen.getByLabelText(/số tuần/i);
+    const input = screen.getByLabelText(/weeks/i);
     expect(input).toBeInTheDocument();
     expect(input).toHaveValue(1);
 
@@ -47,7 +47,7 @@ describe('TopBar multi-week simulation UI', () => {
     expect(simulateWeeksMock).toHaveBeenCalledWith(3, false);
   });
 
-  it('calculates remaining regular weeks when clicking "Hết vòng 34"', () => {
+  it('calculates remaining regular weeks when clicking "Through week 34"', () => {
     const season = makeSeason({ currentWeek: 20, phase: 'regular' });
     useCareerStore.setState({
       career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
@@ -60,15 +60,15 @@ describe('TopBar multi-week simulation UI', () => {
       </BrowserRouter>,
     );
 
-    const preset34 = screen.getByRole('button', { name: /hết vòng 34/i });
+    const preset34 = screen.getByRole('button', { name: /through week 34/i });
     fireEvent.click(preset34);
 
-    const input = screen.getByLabelText(/số tuần/i);
+    const input = screen.getByLabelText(/weeks/i);
     // 34 - 20 + 1 = 15
     expect(input).toHaveValue(15);
   });
 
-  it('calculates full season weeks and checks offseason checkbox when clicking "Hết cả mùa"', () => {
+  it('calculates full season weeks and checks offseason checkbox when clicking "Full season"', () => {
     const season = makeSeason({ currentWeek: 20, phase: 'regular' });
     useCareerStore.setState({
       career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
@@ -81,14 +81,14 @@ describe('TopBar multi-week simulation UI', () => {
       </BrowserRouter>,
     );
 
-    const presetFull = screen.getByRole('button', { name: /hết cả mùa/i });
+    const presetFull = screen.getByRole('button', { name: /full season/i });
     fireEvent.click(presetFull);
 
-    const input = screen.getByLabelText(/số tuần/i);
+    const input = screen.getByLabelText(/weeks/i);
     // (34 - 20 + 1) + 8 = 23
     expect(input).toHaveValue(23);
 
-    const checkbox = screen.getByLabelText(/kèm off-season/i);
+    const checkbox = screen.getByLabelText(/include off-season/i);
     expect(checkbox).toBeChecked();
 
     const simulateBtn = screen.getByRole('button', { name: /simulate 23 weeks/i });
@@ -105,7 +105,7 @@ describe('TopBar multi-week simulation UI', () => {
       simulationProgress: {
         current: 5,
         total: 10,
-        label: 'Vòng 16/34',
+        label: 'Week 16/34',
       },
     });
 
@@ -115,7 +115,7 @@ describe('TopBar multi-week simulation UI', () => {
       </BrowserRouter>,
     );
 
-    expect(screen.getByText(/Vòng 16\/34/i)).toBeInTheDocument();
+    expect(screen.getByText(/Week 16\/34/i)).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 

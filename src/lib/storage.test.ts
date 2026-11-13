@@ -62,11 +62,11 @@ describe('career storage', () => {
   });
 
   it('supports multi-world persistence: saving, listing, loading, deleting, and active pointers', async () => {
-    const summary1 = await saveWorld('world-1', 'Ngoại Hạng Anh', career('alpha'));
+    const summary1 = await saveWorld('world-1', 'Premier League', career('alpha'));
     expect(summary1.id).toBe('world-1');
-    expect(summary1.name).toBe('Ngoại Hạng Anh');
+    expect(summary1.name).toBe('Premier League');
 
-    await saveWorld('world-2', 'La Liga Đỉnh Cao', career('beta'));
+    await saveWorld('world-2', 'La Liga Glory', career('beta'));
 
     const list = await listSavedWorlds();
     expect(list).toHaveLength(2);
@@ -75,7 +75,7 @@ describe('career storage', () => {
 
     const loaded1 = await loadWorld('world-1');
     expect(loaded1?.record.state.seed).toBe('alpha');
-    expect(loaded1?.record.name).toBe('Ngoại Hạng Anh');
+    expect(loaded1?.record.name).toBe('Premier League');
 
     await setActiveWorldId('world-2');
     expect(await getActiveWorldId()).toBe('world-2');

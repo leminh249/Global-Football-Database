@@ -147,6 +147,65 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career).toBeNull();
   });
 
+  it('saves the current world and retains ongoing world id when exiting to career hub', async () => {
+    const state = makeGameState({ seed: 'ongoing-seed' });
+    saveWorld.mockResolvedValue({
+      id: 'world-ongoing',
+      name: 'Ongoing World',
+      seed: 'ongoing-seed',
+      updatedAt: '2026-11-12T12:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 5,
+      clubCount: 20,
+    });
+    useCareerStore.setState({
+      career: state,
+      currentWorldId: 'world-ongoing',
+      currentWorldName: 'Ongoing World',
+    });
+
+    useCareerStore.getState().exitToCareerHub();
+
+    expect(saveWorld).toHaveBeenCalledWith('world-ongoing', 'Ongoing World', state);
+    expect(useCareerStore.getState().career).toBeNull();
+    expect(useCareerStore.getState().currentWorldId).toBe('world-ongoing');
+    expect(useCareerStore.getState().currentWorldName).toBe('Ongoing World');
+  });
+
+  it('initializes and falls back to most recent saved world if activeId is not set', async () => {
+    listSavedWorlds.mockResolvedValue([
+      {
+        id: 'world-recent',
+        name: 'Recent World',
+        seed: 'recent-seed',
+        updatedAt: '2026-11-12T12:00:00.000Z',
+        seasonYear: 2025,
+        currentWeek: 3,
+        clubCount: 20,
+      },
+    ]);
+    getActiveWorldId.mockResolvedValue(null);
+    loadWorld.mockResolvedValue({
+      record: {
+        id: 'world-recent',
+        name: 'Recent World',
+        seed: 'recent-seed',
+        updatedAt: '2026-11-12T12:00:00.000Z',
+        seasonYear: 2025,
+        currentWeek: 3,
+        clubCount: 20,
+        state: makeGameState({ seed: 'recent-seed' }),
+      },
+      restoredFromBackup: false,
+    });
+
+    await useCareerStore.getState().init();
+
+    expect(useCareerStore.getState().currentWorldId).toBe('world-recent');
+    expect(useCareerStore.getState().currentWorldName).toBe('Recent World');
+    expect(useCareerStore.getState().career?.seed).toBe('recent-seed');
+  });
+
   it('normalizes imported career names before saving and exposing them', async () => {
     const state = makeGameState();
     state.players['player:eng-001'].displayName = 'S. Green';
@@ -183,12 +242,12 @@ describe('career store actions', () => {
         totalSteps: 5,
         currentWeek: 1,
         phase: 'regular',
-        label: 'Vòng 2/34',
+        label: 'Week 2/34',
       });
       expect(useCareerStore.getState().simulationProgress).toEqual({
         current: 1,
         total: 5,
-        label: 'Vòng 2/34',
+        label: 'Week 2/34',
       });
       return Promise.resolve({ id: 1, ok: true, state: finalState });
     });
@@ -203,40 +262,5 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career?.seasons[0].currentWeek).toBe(6);
     expect(useCareerStore.getState().simulationProgress).toBeNull();
     expect(useCareerStore.getState().status).toBe('ready');
-  });
-
-  it('transferPlayer updates career state, syncs with worker, and saves world', async () => {
-    const { makeClub, makePlayer } = await import('../test/fixtures');
-    const clubA = makeClub({ id: 'club:a', transferBudget: 20_000_000 });
-    const clubB = makeClub({ id: 'club:b', transferBudget: 30_000_000 });
-    const player = makePlayer({ id: 'player:test', clubId: clubA.id, value: 5_000_000, salary: 50_000 });
-    const season = makeSeason({ id: 'season:2025-26', year: 2025 });
-    const game = makeGameState({
-      clubs: { [clubA.id]: clubA, [clubB.id]: clubB },
-      players: { [player.id]: player },
-      seasons: [season],
-      currentSeasonId: season.id,
-    });
-
-    useCareerStore.setState({
-      career: game,
-      currentWorldId: 'world-transfer',
-      currentWorldName: 'Transfer World',
-    });
-    saveWorld.mockResolvedValue(undefined);
-
-    await useCareerStore.getState().transferPlayer({
-      playerId: player.id,
-      toClubId: clubB.id,
-      fee: 5_000_000,
-      salary: 80_000,
-      contractYears: 3,
-    });
-
-    const current = useCareerStore.getState().career;
-    expect(current?.players[player.id].clubId).toBe(clubB.id);
-    expect(current?.clubs[clubB.id].transferBudget).toBe(25_000_000);
-    expect(syncState).toHaveBeenCalled();
-    expect(saveWorld).toHaveBeenCalledTimes(1);
   });
 });

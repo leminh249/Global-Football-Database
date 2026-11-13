@@ -31,6 +31,10 @@ const MAX_SQUAD = SQUAD_SIZE;
 const MIN_SQUAD = 22;
 const MAX_TRANSFER_AGE = 31;
 
+function isSenior(player: Player): boolean {
+  return (player.squad ?? 'senior') === 'senior';
+}
+
 export interface TransferWeekInput {
   state: GameState;
   window: TransferWindow;
@@ -207,26 +211,38 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   const transfers: Transfer[] = [];
   const anchor = ageDate(season);
   const squadByClub = new Map<ClubId, Player[]>();
-  const clubCandidates: Candidate[] = [];
+  const countsByClub = new Map<ClubId, Record<PositionGroup, number>>();
+  const candidatesByGroup: Record<PositionGroup, Candidate[]> = { GK: [], DEF: [], MID: [], FWD: [] };
   const freeAgentIds = new Set(season.freeAgentPlayerIds);
   const freeAgents: Player[] = [];
 
   for (const player of Object.values(state.players)) {
     if (player.retired) continue;
     if (player.clubId === null) {
-      if (freeAgentIds.has(player.id)) freeAgents.push(player);
+      if (freeAgentIds.has(player.id) && isSenior(player)) freeAgents.push(player);
       continue;
     }
+    if (!isSenior(player)) continue;
     const squad = squadByClub.get(player.clubId);
     if (squad) squad.push(player);
     else squadByClub.set(player.clubId, [player]);
-    clubCandidates.push({
+    candidatesByGroup[POSITION_GROUP[player.position]].push({
       player,
       fromClubId: player.clubId,
       age: getAge(player.birthDate, anchor),
       rating: getOverallRating(player),
     });
   }
+
+  function countsFor(clubId: ClubId): Record<PositionGroup, number> {
+    let counts = countsByClub.get(clubId);
+    if (!counts) {
+      counts = groupCounts(squadByClub.get(clubId) ?? []);
+      countsByClub.set(clubId, counts);
+    }
+    return counts;
+  }
+  for (const clubId of squadByClub.keys()) countsFor(clubId);
 
   const clubIds = rng.shuffle(Object.keys(state.clubs));
   const releasedClubs = new Set<ClubId>();
@@ -247,6 +263,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     if (transfer) {
       transfers.push(transfer);
       squadByClub.set(clubId, squad.filter((player) => player.id !== releasedPlayer.id));
+      countsFor(clubId)[POSITION_GROUP[releasedPlayer.position]] -= 1;
       freeAgentIds.add(releasedPlayer.id);
       freeAgents.push(releasedPlayer);
     }
@@ -262,12 +279,13 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const actions = squad.length < MIN_SQUAD ? 1 : rng.chance(0.35) ? 1 : 0;
     if (actions === 0) continue;
 
-    const counts = groupCounts(squad);
+    const counts = countsFor(clubId);
     const targetGroup = largestDeficit(counts);
     const payroll = squadPayroll(squad);
     const wageRoom = club.wageBudget - payroll;
     const smallSquad = squad.length < MIN_SQUAD;
     const eligible: Array<{ candidate: Candidate; score: number }> = [];
+    const candidateGroups = smallSquad ? POSITION_GROUPS : [targetGroup];
 
     for (const player of freeAgents) {
       if (player.retired || player.clubId !== null || !freeAgentIds.has(player.id)) continue;
@@ -284,28 +302,29 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       eligible.push({ candidate, score: candidateScore(candidate, counts) });
     }
 
-    for (const candidate of clubCandidates) {
-      const player = candidate.player;
-      if (player.clubId !== candidate.fromClubId || player.clubId === clubId) continue;
-      if (!candidate.fromClubId) continue;
+    for (const group of candidateGroups) {
+      for (const candidate of candidatesByGroup[group]) {
+        const player = candidate.player;
+        if (player.clubId !== candidate.fromClubId || player.clubId === clubId) continue;
+        if (!candidate.fromClubId) continue;
 
-      const sellerSquad = squadByClub.get(candidate.fromClubId);
-      if (!sellerSquad || sellerSquad.length < 20) continue;
-      const sellerCounts = groupCounts(sellerSquad);
-      const group = POSITION_GROUP[player.position];
-      const hasSurplus = sellerCounts[group] > SQUAD_POSITION_QUOTA[group];
-      if (sellerSquad.length <= MIN_SQUAD && !hasSurplus) continue;
-      if (isOnlyGoalkeeper(sellerSquad, player)) continue;
-      if (!smallSquad && POSITION_GROUP[player.position] !== targetGroup) continue;
-      if (candidate.age > MAX_TRANSFER_AGE) continue;
-      if (Math.round(player.value * 0.9) > club.transferBudget) continue;
-      if (Math.round(player.salary * 1.05) > wageRoom) continue;
+        const sellerSquad = squadByClub.get(candidate.fromClubId);
+        if (!sellerSquad || sellerSquad.length < 20) continue;
+        const sellerCounts = countsFor(candidate.fromClubId);
+        const playerGroup = POSITION_GROUP[player.position];
+        const hasSurplus = sellerCounts[playerGroup] > SQUAD_POSITION_QUOTA[playerGroup];
+        if (sellerSquad.length <= MIN_SQUAD && !hasSurplus) continue;
+        if (isOnlyGoalkeeper(sellerSquad, player)) continue;
+        if (candidate.age > MAX_TRANSFER_AGE) continue;
+        if (Math.round(player.value * 0.9) > club.transferBudget) continue;
+        if (Math.round(player.salary * 1.05) > wageRoom) continue;
 
-      const seller = state.clubs[candidate.fromClubId];
-      const expiring = player.contractUntilSeason <= season.year + 1;
-      if (seller && !expiring && club.reputation < seller.reputation - 8) continue;
+        const seller = state.clubs[candidate.fromClubId];
+        const expiring = player.contractUntilSeason <= season.year + 1;
+        if (seller && !expiring && club.reputation < seller.reputation - 8) continue;
 
-      eligible.push({ candidate, score: candidateScore(candidate, counts) });
+        eligible.push({ candidate, score: candidateScore(candidate, counts) });
+      }
     }
 
     if (eligible.length === 0) continue;
@@ -321,9 +340,9 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       } else {
         const sellerSquad = squadByClub.get(fromClubId);
         if (!sellerSquad || sellerSquad.length < 20) continue;
-        const sellerCounts = groupCounts(sellerSquad);
-        const group = POSITION_GROUP[player.position];
-        const hasSurplus = sellerCounts[group] > SQUAD_POSITION_QUOTA[group];
+        const sellerCounts = countsFor(fromClubId);
+        const playerGroup = POSITION_GROUP[player.position];
+        const hasSurplus = sellerCounts[playerGroup] > SQUAD_POSITION_QUOTA[playerGroup];
         if (sellerSquad.length <= MIN_SQUAD && !hasSurplus) continue;
         if (isOnlyGoalkeeper(sellerSquad, player)) continue;
       }
@@ -406,11 +425,13 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       } else {
         const sellerSquad = squadByClub.get(fromClubId) ?? [];
         squadByClub.set(fromClubId, sellerSquad.filter((candidatePlayer) => candidatePlayer.id !== player.id));
+        countsFor(fromClubId)[POSITION_GROUP[player.position]] -= 1;
       }
 
       const buyerSquad = squadByClub.get(clubId) ?? [];
       buyerSquad.push(player);
       squadByClub.set(clubId, buyerSquad);
+      countsFor(clubId)[POSITION_GROUP[player.position]] += 1;
       transfers.push(transfer);
       break;
     }

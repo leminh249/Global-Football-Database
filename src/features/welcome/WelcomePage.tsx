@@ -1,6 +1,7 @@
-import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Trophy, X } from 'lucide-react';
+import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ProjectLogo } from '../../components/domain';
 import { Button, Input } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { useCareerStore } from '../../store/careerStore';
@@ -21,25 +22,31 @@ export function WelcomePage() {
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const currentWorldId = useCareerStore((state) => state.currentWorldId);
   const savedWorlds = useCareerStore((state) => state.savedWorlds);
+  const init = useCareerStore((state) => state.init);
   const createNamedCareer = useCareerStore((state) => state.createNamedCareer);
   const loadNamedCareer = useCareerStore((state) => state.loadNamedCareer);
   const deleteSavedCareer = useCareerStore((state) => state.deleteSavedCareer);
-  const refreshSavedWorlds = useCareerStore((state) => state.refreshSavedWorlds);
 
   const [showNewGameModal, setShowNewGameModal] = useState(false);
   const [showLoadModal, setShowLoadModal] = useState(false);
-  const [worldName, setWorldName] = useState('Thế giới mới 1');
+  const [worldName, setWorldName] = useState('New World 1');
   const [seed, setSeed] = useState(() => generateRandomSeed());
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    void refreshSavedWorlds();
-  }, [refreshSavedWorlds]);
+    void init();
+  }, [init]);
 
-  const hasActiveCareer = Boolean(career || currentWorldId);
+  const ongoingWorldId = currentWorldId || savedWorlds[0]?.id || null;
+  const ongoingWorldName =
+    currentWorldName
+    || (ongoingWorldId ? savedWorlds.find((w) => w.id === ongoingWorldId)?.name : null)
+    || savedWorlds[0]?.name
+    || '';
+  const hasActiveCareer = Boolean(career || ongoingWorldId);
 
   const handleOpenNewGame = () => {
-    setWorldName(`Thế giới mới ${savedWorlds.length + 1}`);
+    setWorldName(`New World ${savedWorlds.length + 1}`);
     setSeed(generateRandomSeed());
     setShowNewGameModal(true);
   };
@@ -49,16 +56,28 @@ export function WelcomePage() {
     if (!seed.trim()) return;
     setIsSubmitting(true);
     try {
-      await createNamedCareer(worldName.trim() || 'Thế giới mới', seed.trim());
+      await createNamedCareer(worldName.trim() || 'New World', seed.trim());
       setShowNewGameModal(false);
-      navigate('/');
+      navigate('/dashboard');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleContinue = () => {
-    navigate('/');
+  const handleContinue = async () => {
+    if (career) {
+      navigate('/dashboard');
+      return;
+    }
+    if (ongoingWorldId) {
+      setIsSubmitting(true);
+      try {
+        await loadNamedCareer(ongoingWorldId);
+        navigate('/dashboard');
+      } finally {
+        setIsSubmitting(false);
+      }
+    }
   };
 
   const handleLoadWorld = async (id: string) => {
@@ -66,14 +85,14 @@ export function WelcomePage() {
     try {
       await loadNamedCareer(id);
       setShowLoadModal(false);
-      navigate('/');
+      navigate('/dashboard');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleDeleteWorld = async (id: string) => {
-    if (window.confirm('Bạn có chắc chắn muốn xóa thế giới này không?')) {
+    if (window.confirm('Are you sure you want to delete this world?')) {
       await deleteSavedCareer(id);
     }
   };
@@ -92,9 +111,13 @@ export function WelcomePage() {
 
       {/* Header section with branded Icon & Title */}
       <header className="relative z-10 mt-8 flex flex-col items-center text-center">
-        <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-tr from-amber-600 via-amber-400 to-yellow-200 shadow-2xl shadow-emerald-950/80 ring-4 ring-emerald-500/20">
-          <Trophy className="h-12 w-12 text-[#031309]" />
-          <div className="absolute -bottom-2 rounded-full bg-emerald-900/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/40">
+        <div className="relative">
+          <ProjectLogo
+            size={96}
+            variant="crest"
+            className="rounded-3xl shadow-2xl shadow-emerald-950/90 ring-4 ring-emerald-500/30"
+          />
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-emerald-900/90 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/40 shadow">
             Manager
           </div>
         </div>
@@ -102,7 +125,7 @@ export function WelcomePage() {
           Global Football Database
         </h1>
         <p className="mt-1 text-sm font-medium text-emerald-200/80">
-          Mô phỏng bóng đá & Quản lý thế giới
+          Football simulation & world management
         </p>
       </header>
 
@@ -119,8 +142,8 @@ export function WelcomePage() {
               <Plus className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-white">+ Game mới</p>
-              <p className="text-xs text-emerald-200/80">Tạo thế giới sự nghiệp mới</p>
+              <p className="text-base font-bold text-white">+ New Game</p>
+              <p className="text-xs text-emerald-200/80">Create a new career world</p>
             </div>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
@@ -137,9 +160,9 @@ export function WelcomePage() {
               <Clock className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-white">Tiếp tục</p>
+              <p className="text-base font-bold text-white">Continue</p>
               <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
-                {hasActiveCareer ? (currentWorldName || 'Thế giới hiện tại') : 'Chưa có dữ liệu'}
+                {hasActiveCareer ? (ongoingWorldName || 'Current world') : 'No saved data'}
               </p>
             </div>
           </div>
@@ -157,9 +180,11 @@ export function WelcomePage() {
               <FolderDown className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-base font-bold text-white">Tải trò chơi</p>
+              <p className="text-base font-bold text-white">Load Game</p>
               <p className="text-xs text-emerald-200/80">
-                {savedWorlds.length > 0 ? `${savedWorlds.length} thế giới đã lưu` : 'Chọn hoặc quản lý thế giới'}
+                {savedWorlds.length > 0
+                  ? `${savedWorlds.length} saved ${savedWorlds.length === 1 ? 'world' : 'worlds'}`
+                  : 'Select or manage worlds'}
               </p>
             </div>
           </div>
@@ -170,7 +195,7 @@ export function WelcomePage() {
       {/* Footer info */}
       <footer className="relative z-10 mb-4 flex flex-col items-center gap-1.5 text-center text-xs text-emerald-300/60">
         <p>Global Football Database &bull; Single-player offline career</p>
-        <p className="text-[11px] text-emerald-400/40">Phiên bản 2.0</p>
+        <p className="text-[11px] text-emerald-400/40">Version 2.0</p>
       </footer>
 
       {/* Modal: New Game */}
@@ -178,7 +203,7 @@ export function WelcomePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
-              <h2 className="text-lg font-bold text-emerald-100">Tạo thế giới mới</h2>
+              <h2 className="text-lg font-bold text-emerald-100">Create new world</h2>
               <button
                 type="button"
                 onClick={() => setShowNewGameModal(false)}
@@ -191,9 +216,9 @@ export function WelcomePage() {
             <form onSubmit={handleCreateCareer} className="mt-4 space-y-4">
               <div>
                 <Input
-                  label="Tên thế giới"
+                  label="World name"
                   value={worldName}
-                  placeholder="Ví dụ: Premier League Glory, World 1..."
+                  placeholder="Example: Premier League Glory, World 1..."
                   onChange={(e) => setWorldName(e.target.value)}
                   required
                 />
@@ -202,7 +227,7 @@ export function WelcomePage() {
               <div>
                 <div className="flex items-center justify-between">
                   <label htmlFor="seed-input" className="block text-sm font-medium text-emerald-200">
-                    Seed thế giới
+                    World seed
                   </label>
                   <button
                     type="button"
@@ -210,7 +235,7 @@ export function WelcomePage() {
                     className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300"
                   >
                     <Dices className="h-3.5 w-3.5" />
-                    Đổi ngẫu nhiên
+                    Randomize
                   </button>
                 </div>
                 <input
@@ -222,7 +247,7 @@ export function WelcomePage() {
                   required
                 />
                 <p className="mt-1 text-[11px] text-emerald-300/60">
-                  Seed quyết định cấu trúc cầu thủ, huấn luyện viên và tài chính của thế giới.
+                  The seed determines player, staff, and financial generation for this world.
                 </p>
               </div>
 
@@ -232,13 +257,13 @@ export function WelcomePage() {
                   variant="secondary"
                   onClick={() => setShowNewGameModal(false)}
                 >
-                  Hủy
+                  Cancel
                 </Button>
                 <Button
                   type="submit"
                   disabled={isSubmitting || status === 'simulating'}
                 >
-                  {isSubmitting ? 'Đang tạo thế giới...' : 'Bắt đầu sự nghiệp'}
+                  {isSubmitting ? 'Creating world...' : 'Start career'}
                 </Button>
               </div>
             </form>
@@ -251,7 +276,7 @@ export function WelcomePage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
-              <h2 className="text-lg font-bold text-emerald-100">Danh sách thế giới</h2>
+              <h2 className="text-lg font-bold text-emerald-100">Saved worlds</h2>
               <button
                 type="button"
                 onClick={() => setShowLoadModal(false)}
@@ -264,7 +289,7 @@ export function WelcomePage() {
             <div className="mt-4 flex-1 overflow-y-auto pr-1">
               {savedWorlds.length === 0 ? (
                 <div className="py-12 text-center text-sm text-emerald-300/60">
-                  Chưa có thế giới nào được lưu. Hãy chọn &quot;+ Game mới&quot; để bắt đầu!
+                  No saved worlds yet. Choose &quot;+ New Game&quot; to get started!
                 </div>
               ) : (
                 <ul className="space-y-3">
@@ -276,10 +301,10 @@ export function WelcomePage() {
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-base font-bold text-emerald-100">{world.name}</p>
                         <p className="mt-0.5 text-xs text-emerald-300/80">
-                          Tuần {world.currentWeek} &bull; Mùa {formatSeasonLabel(world.seasonYear)} &bull; {world.clubCount} CLB
+                          Week {world.currentWeek} &bull; Season {formatSeasonLabel(world.seasonYear)} &bull; {world.clubCount} clubs
                         </p>
                         <p className="mt-0.5 text-[11px] text-emerald-400/50">
-                          Lưu lúc: {formatDate(world.updatedAt.slice(0, 10))} &bull; Seed: {world.seed}
+                          Last saved: {formatDate(world.updatedAt.slice(0, 10))} &bull; Seed: {world.seed}
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2 pt-2 sm:pt-0">
@@ -289,13 +314,13 @@ export function WelcomePage() {
                           onClick={() => handleLoadWorld(world.id)}
                           disabled={isSubmitting}
                         >
-                          Chơi tiếp
+                          Load
                         </Button>
                         <button
                           type="button"
                           onClick={() => handleDeleteWorld(world.id)}
-                          title="Xóa thế giới"
-                          aria-label={`Xóa ${world.name}`}
+                          title="Delete world"
+                          aria-label={`Delete ${world.name}`}
                           className="rounded-lg p-2 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -313,7 +338,7 @@ export function WelcomePage() {
                 variant="secondary"
                 onClick={() => setShowLoadModal(false)}
               >
-                Đóng
+                Close
               </Button>
             </div>
           </div>

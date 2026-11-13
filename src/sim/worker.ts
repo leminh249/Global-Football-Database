@@ -71,7 +71,7 @@ export function createSimulationHandler(
                 totalSteps: targetWeeks,
                 currentWeek: weekBefore,
                 phase: 'regular',
-                label: isNowOffseason ? 'Vòng 34 kết thúc' : `Vòng ${seasonNow.currentWeek}/34`,
+                label: isNowOffseason ? 'Week 34 complete' : `Week ${seasonNow.currentWeek}/34`,
               });
               if (isNowOffseason && !includeOffseason) {
                 break;
@@ -89,7 +89,7 @@ export function createSimulationHandler(
                 totalSteps: targetWeeks,
                 currentWeek: season.offseasonWeek,
                 phase: 'offseason',
-                label: `Kỳ nghỉ hè tuần ${season.offseasonWeek}/8`,
+                label: `Off-season week ${season.offseasonWeek}/8`,
               });
               if (season.offseasonWeek >= 8) {
                 break;

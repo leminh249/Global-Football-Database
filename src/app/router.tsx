@@ -22,14 +22,17 @@ import { AppLayout } from './layout/AppLayout';
 
 export const appRoutes: RouteObject[] = [
   {
+    path: '/',
+    element: <WelcomePage />,
+  },
+  {
     path: '/welcome',
     element: <WelcomePage />,
   },
   {
-    path: '/',
     element: <AppLayout />,
     children: [
-      { index: true, element: <DashboardPage /> },
+      { path: 'dashboard', element: <DashboardPage /> },
       { path: 'competitions', element: <CompetitionsPage /> },
       { path: 'competitions/:competitionId', element: <CompetitionPage /> },
       { path: 'clubs', element: <ClubsPage /> },

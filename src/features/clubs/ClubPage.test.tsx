@@ -122,13 +122,13 @@ describe('ClubPage', () => {
     );
 
     // Initial state shows senior squad
-    expect(screen.getByRole('tab', { name: /Đội một/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Học viện U19/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Senior squad/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /U19 Academy/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /G\. Keeper/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Y\. Midfield/ })).not.toBeInTheDocument();
 
     // Click U19 academy tab
-    fireEvent.click(screen.getByRole('tab', { name: /Học viện U19/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /U19 Academy/i }));
     expect(screen.getByRole('link', { name: /Y\. Midfield/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /G\. Keeper/ })).not.toBeInTheDocument();
   });

@@ -1,12 +1,29 @@
-import { ArrowUpRight, CalendarDays } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowUpRight, CalendarDays, RotateCcw, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CompetitionLogo } from '../../components/domain';
-import { Badge, PageHeader, ProgressBar, buttonClasses } from '../../components/ui';
+import { CompetitionLogo, Flag } from '../../components/domain';
+import {
+  Badge,
+  Button,
+  Card,
+  Combobox,
+  EmptyState,
+  Input,
+  PageHeader,
+  ProgressBar,
+  Select,
+  buttonClasses,
+} from '../../components/ui';
 import { currentSeason } from '../../domain/selectors';
 import type { Competition, GameState, Season } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay } from '../display';
 import { getChampion, getCompetitionProgress, getCompetitionTable } from '../queries';
+import {
+  filterCompetitions,
+  matchesCategory,
+  type CompetitionCategory,
+} from './competitionFilters';
 
 function CompetitionCard({
   game,
@@ -112,28 +129,134 @@ function CompetitionGroup({
 
 export function CompetitionsPage() {
   const game = useCareerStore((state) => state.career);
+
+  const [search, setSearch] = useState('');
+  const [confederation, setConfederation] = useState('all');
+  const [countryId, setCountryId] = useState('all');
+  const [category, setCategory] = useState<CompetitionCategory>('all');
+
+  const allCompetitions = useMemo(
+    () => (game ? Object.values(game.competitions) : []),
+    [game],
+  );
+
+  const countryOptions = useMemo(() => {
+    if (!game) return [];
+    return Object.values(game.countries)
+      .filter((country) => confederation === 'all' || country.confederation === confederation)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((country) => ({
+        value: country.id,
+        label: country.name,
+        icon: <Flag country={country} width={20} />,
+        keywords: [country.code, country.name],
+      }));
+  }, [game, confederation]);
+
+  const activeFilters = useMemo(() => {
+    const list: Array<{ label: string; onRemove: () => void }> = [];
+    if (search.trim()) {
+      list.push({
+        label: `Search: "${search.trim()}"`,
+        onRemove: () => setSearch(''),
+      });
+    }
+    if (confederation !== 'all') {
+      list.push({
+        label: `Confederation: ${confederation}`,
+        onRemove: () => {
+          setConfederation('all');
+        },
+      });
+    }
+    if (countryId !== 'all') {
+      const country = game?.countries[countryId];
+      list.push({
+        label: `Country: ${country?.name ?? countryId}`,
+        onRemove: () => setCountryId('all'),
+      });
+    }
+    if (category !== 'all') {
+      const categoryLabels: Record<CompetitionCategory, string> = {
+        all: 'All categories',
+        top: 'Top divisions',
+        second: 'Second divisions',
+        domestic_cups: 'Domestic cups',
+        super_cups: 'Super cups',
+        continental: 'Continental',
+        youth: 'Youth competitions',
+      };
+      list.push({
+        label: `Category: ${categoryLabels[category] ?? category}`,
+        onRemove: () => setCategory('all'),
+      });
+    }
+    return list;
+  }, [search, confederation, countryId, category, game]);
+
+  const filtered = useMemo(() => {
+    if (!game) return [];
+    return filterCompetitions(allCompetitions, game.countries, {
+      search,
+      confederation,
+      countryId,
+      category,
+    });
+  }, [allCompetitions, game, search, confederation, countryId, category]);
+
+  const topDivisions = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'top'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const secondDivisions = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'second'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const domesticCups = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'domestic_cups'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const superCups = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'super_cups'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const continental = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'continental'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const youthCompetitions = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'youth'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+
+  const handleResetFilters = () => {
+    setSearch('');
+    setConfederation('all');
+    setCountryId('all');
+    setCategory('all');
+  };
+
   if (!game) return null;
 
   const season = currentSeason(game);
-  const competitions = Object.values(game.competitions);
-  const topDivisions = competitions
-    .filter((competition) => competition.type === 'league' && competition.tier === 1)
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const secondDivisions = competitions
-    .filter((competition) => competition.type === 'league' && competition.tier === 2)
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const domesticCups = competitions
-    .filter((competition) => competition.type === 'domestic_cup' || competition.type === 'cup')
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const superCups = competitions
-    .filter((competition) => competition.type === 'domestic_super_cup' || competition.type === 'continental_super_cup')
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const european = competitions
-    .filter((competition) => competition.type === 'continental')
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const youthCompetitions = competitions
-    .filter((competition) => competition.type === 'youth')
-    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <div className="space-y-8">
@@ -148,53 +271,156 @@ export function CompetitionsPage() {
         }
       />
 
-      <CompetitionGroup
-        title="Top divisions"
-        description="First divisions across Europe, South America, North America, Asia, Africa, and Oceania."
-        competitions={topDivisions}
-        game={game}
-        season={season}
-      />
+      <Card>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <Input
+            label="Search competitions"
+            type="search"
+            value={search}
+            placeholder="Search by competition, short name, or country..."
+            onChange={(event) => setSearch(event.target.value)}
+          />
+          <Select
+            label="Confederation"
+            value={confederation}
+            onChange={(event) => {
+              const nextConf = event.target.value;
+              setConfederation(nextConf);
+              if (nextConf !== 'all' && countryId !== 'all') {
+                const selectedCountry = game.countries[countryId];
+                if (selectedCountry && selectedCountry.confederation !== nextConf) {
+                  setCountryId('all');
+                }
+              }
+            }}
+          >
+            <option value="all">All confederations</option>
+            <option value="UEFA">UEFA (Europe)</option>
+            <option value="CONMEBOL">CONMEBOL (South America)</option>
+            <option value="CONCACAF">CONCACAF (North America)</option>
+            <option value="CAF">CAF (Africa)</option>
+            <option value="AFC">AFC (Asia)</option>
+            <option value="OFC">OFC (Oceania)</option>
+          </Select>
+          <Combobox
+            label="Country"
+            value={countryId}
+            allOptionLabel="All countries"
+            placeholder="Search country..."
+            options={countryOptions}
+            onChange={setCountryId}
+          />
+          <Select
+            label="Category"
+            value={category}
+            onChange={(event) => setCategory(event.target.value as CompetitionCategory)}
+          >
+            <option value="all">All categories</option>
+            <option value="top">Top divisions</option>
+            <option value="second">Second divisions</option>
+            <option value="domestic_cups">Domestic cups</option>
+            <option value="super_cups">Super cups</option>
+            <option value="continental">Continental</option>
+            <option value="youth">Youth competitions</option>
+          </Select>
+        </div>
 
-      <CompetitionGroup
-        title="Second divisions"
-        description="The second tier feeds three promoted clubs into each paired top division."
-        competitions={secondDivisions}
-        game={game}
-        season={season}
-      />
+        {activeFilters.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+            <span className="text-xs font-medium text-[var(--muted)]">Active filters:</span>
+            {activeFilters.map((filter) => (
+              <span
+                key={filter.label}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs text-[var(--text)]"
+              >
+                <span>{filter.label}</span>
+                <button
+                  type="button"
+                  onClick={filter.onRemove}
+                  aria-label={`Remove filter: ${filter.label}`}
+                  className="rounded p-0.5 text-[var(--muted)] hover:text-[var(--danger)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="ml-1 text-xs text-[var(--accent)] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded"
+            >
+              Clear all
+            </button>
+          </div>
+        )}
 
-      <CompetitionGroup
-        title="Domestic cups"
-        description="Single-elimination national cups across all 63 active football nations."
-        competitions={domesticCups}
-        game={game}
-        season={season}
-      />
+        <p className="mt-4 text-xs text-[var(--muted)]">
+          Showing {filtered.length} of {allCompetitions.length} competitions
+        </p>
+      </Card>
 
-      <CompetitionGroup
-        title="Super cups"
-        description="Single-match season curtain-raisers contested by domestic and continental winners."
-        competitions={superCups}
-        game={game}
-        season={season}
-      />
+      {filtered.length === 0 ? (
+        <EmptyState
+          title="No competitions match your search"
+          description="Try adjusting your keyword, confederation, country, or category filter."
+          action={
+            <Button type="button" variant="secondary" onClick={handleResetFilters}>
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Clear filters
+            </Button>
+          }
+        />
+      ) : (
+        <div className="space-y-8">
+          <CompetitionGroup
+            title={`Top divisions (${topDivisions.length})`}
+            description="First divisions across Europe, South America, North America, Asia, Africa, and Oceania."
+            competitions={topDivisions}
+            game={game}
+            season={season}
+          />
 
-      <CompetitionGroup
-        title="Continental"
-        description="UEFA, CONMEBOL, CONCACAF, AFC, CAF, and OFC club tournaments (Tier 1, Tier 2, and Tier 3)."
-        competitions={european}
-        game={game}
-        season={season}
-      />
+          <CompetitionGroup
+            title={`Second divisions (${secondDivisions.length})`}
+            description="The second tier feeds three promoted clubs into each paired top division."
+            competitions={secondDivisions}
+            game={game}
+            season={season}
+          />
 
-      <CompetitionGroup
-        title="Youth competitions"
-        description="Continental Under-19 youth knockout leagues across all 6 confederations."
-        competitions={youthCompetitions}
-        game={game}
-        season={season}
-      />
+          <CompetitionGroup
+            title={`Domestic cups (${domesticCups.length})`}
+            description="Single-elimination national cups across all 63 active football nations."
+            competitions={domesticCups}
+            game={game}
+            season={season}
+          />
+
+          <CompetitionGroup
+            title={`Super cups (${superCups.length})`}
+            description="Single-match season curtain-raisers contested by domestic and continental winners."
+            competitions={superCups}
+            game={game}
+            season={season}
+          />
+
+          <CompetitionGroup
+            title={`Continental (${continental.length})`}
+            description="UEFA, CONMEBOL, CONCACAF, AFC, CAF, and OFC club tournaments (Tier 1, Tier 2, and Tier 3)."
+            competitions={continental}
+            game={game}
+            season={season}
+          />
+
+          <CompetitionGroup
+            title={`Youth competitions (${youthCompetitions.length})`}
+            description="Continental Under-19 youth knockout leagues across all 6 confederations."
+            competitions={youthCompetitions}
+            game={game}
+            season={season}
+          />
+        </div>
+      )}
 
       <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--muted)]">
         <Badge tone="info">New</Badge>

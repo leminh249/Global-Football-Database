@@ -84,7 +84,7 @@ function SquadPanel({
               : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          Đội một ({seniorPlayers.length})
+          Senior squad ({seniorPlayers.length})
         </button>
         <button
           type="button"
@@ -97,7 +97,7 @@ function SquadPanel({
               : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
           }`}
         >
-          Học viện U19 ({youthPlayers.length})
+          U19 Academy ({youthPlayers.length})
         </button>
       </div>
 

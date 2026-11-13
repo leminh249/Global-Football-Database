@@ -6,3 +6,4 @@ export * from './Money';
 export * from './PositionBadge';
 export * from './RatingBadge';
 export * from './SeasonSelector';
+export * from './ProjectLogo';

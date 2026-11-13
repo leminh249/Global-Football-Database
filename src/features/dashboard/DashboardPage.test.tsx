@@ -85,7 +85,7 @@ describe('DashboardPage', () => {
     expect(screen.queryByText('League Ace')).not.toBeInTheDocument();
   });
 
-  it('renders "Đổi World" button and calls exitToCareerHub when clicked', () => {
+  it('renders "Switch world" button and calls exitToCareerHub when clicked', () => {
     const exitToCareerHubSpy = vi.fn();
     useCareerStore.setState({
       exitToCareerHub: exitToCareerHubSpy,
@@ -98,7 +98,7 @@ describe('DashboardPage', () => {
       </MemoryRouter>,
     );
 
-    const switchWorldBtn = screen.getByRole('button', { name: /Đổi World/i });
+    const switchWorldBtn = screen.getByRole('button', { name: /Switch world/i });
     expect(switchWorldBtn).toBeInTheDocument();
     expect(screen.getByText('Premier League Dynasty')).toBeInTheDocument();
 

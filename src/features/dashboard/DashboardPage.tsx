@@ -281,12 +281,12 @@ export function DashboardPage() {
               variant="secondary"
               onClick={() => {
                 exitToCareerHub();
-                navigate('/welcome');
+                navigate('/');
               }}
               className="inline-flex items-center gap-1.5"
             >
               <Globe className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              Đổi World
+              Switch world
             </Button>
           </div>
         }

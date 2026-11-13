@@ -85,6 +85,34 @@ describe('runTransferWeek', () => {
     expect(a.seasons[0].transfers).toEqual(b.seasons[0].transfers);
   });
 
+  it('does not release under-19 players or count them toward the senior squad limit', () => {
+    const game = gameWith(26, 22, 0);
+    const youth = Array.from({ length: 4 }, (_, index) => makePlayer({
+      id: `player:a-youth-${index}`,
+      clubId: clubA.id,
+      position: 'CM',
+      value: 200_000,
+      salary: 10_000,
+      contractUntilSeason: 2028,
+    }));
+    for (const player of youth) {
+      player.squad = 'u19';
+      game.players[player.id] = player;
+    }
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'offseason',
+      week: 1,
+      rng: deterministicRng(),
+    });
+
+    expect(transfers.filter((transfer) => (
+      transfer.fromClubId === clubA.id && transfer.toClubId === null
+    ))).toHaveLength(0);
+    expect(youth.every((player) => game.players[player.id].clubId === clubA.id)).toBe(true);
+  });
+
   it('does not sell a club’s only goalkeeper', () => {
     const game = gameWith(23, 22, 0);
     game.players['player:a-1'].position = 'CB';

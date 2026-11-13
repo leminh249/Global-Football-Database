@@ -66,7 +66,7 @@ export function AppLayout() {
                     description="Start a seeded world or bring back an exported save to unlock competitions, squads, transfers, and match history."
                     action={
                       <div className="flex flex-wrap items-center justify-center gap-3">
-                        <Link to="/welcome" className={buttonClasses()}>
+                        <Link to="/" className={buttonClasses()}>
                           Career Hub
                         </Link>
                         <Link to="/data" className={buttonClasses({ variant: 'secondary' })}>

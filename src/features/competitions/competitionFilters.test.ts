@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'vitest';
+import {
+  filterCompetitions,
+  getCompetitionConfederation,
+  matchesCategory,
+} from './competitionFilters';
+import type { CompetitionCategory } from './competitionFilters';
+import { makeCompetition, makeCountry } from '../../test/fixtures';
+
+describe('competitionFilters', () => {
+  const eng = makeCountry({ id: 'country:eng', name: 'England', confederation: 'UEFA' });
+  const esp = makeCountry({ id: 'country:esp', name: 'Spain', confederation: 'UEFA' });
+  const bra = makeCountry({ id: 'country:bra', name: 'Brazil', confederation: 'CONMEBOL' });
+  const vnm = makeCountry({ id: 'country:vnm', name: 'Vietnam', confederation: 'AFC' });
+  const countries = {
+    [eng.id]: eng,
+    [esp.id]: esp,
+    [bra.id]: bra,
+    [vnm.id]: vnm,
+  };
+
+  const pl = makeCompetition({
+    id: 'competition:eng-premier-league',
+    name: 'Premier League',
+    shortName: 'Premier League',
+    type: 'league',
+    tier: 1,
+    countryId: eng.id,
+  });
+  const champ = makeCompetition({
+    id: 'competition:eng-championship',
+    name: 'Championship',
+    shortName: 'Championship',
+    type: 'league',
+    tier: 2,
+    countryId: eng.id,
+  });
+  const faCup = makeCompetition({
+    id: 'competition:eng-fa-cup',
+    name: 'FA Cup',
+    shortName: 'FA Cup',
+    type: 'cup',
+    countryId: eng.id,
+  });
+  const communityShield = makeCompetition({
+    id: 'competition:eng-community-shield',
+    name: 'Community Shield',
+    shortName: 'Community Shield',
+    type: 'domestic_super_cup',
+    countryId: eng.id,
+  });
+  const ucl = makeCompetition({
+    id: 'competition:uefa-champions-league',
+    name: 'UEFA Champions League',
+    shortName: 'Champions League',
+    type: 'continental',
+    countryId: null,
+  });
+  const uefayouth = makeCompetition({
+    id: 'competition:uefa-youth-league',
+    name: 'UEFA Youth League',
+    shortName: 'Youth League',
+    type: 'youth',
+    countryId: null,
+  });
+  const libertadores = makeCompetition({
+    id: 'competition:conmebol-libertadores',
+    name: 'Copa Libertadores',
+    shortName: 'Libertadores',
+    type: 'continental',
+    countryId: null,
+  });
+  const vLeague = makeCompetition({
+    id: 'competition:vnm-v-league-1',
+    name: 'V.League 1',
+    shortName: 'V-League',
+    type: 'league',
+    tier: 1,
+    countryId: vnm.id,
+  });
+
+  const allComps = [pl, champ, faCup, communityShield, ucl, uefayouth, libertadores, vLeague];
+
+  describe('getCompetitionConfederation', () => {
+    it('resolves confederation from domestic country', () => {
+      expect(getCompetitionConfederation(pl, countries)).toBe('UEFA');
+      expect(getCompetitionConfederation(vLeague, countries)).toBe('AFC');
+    });
+
+    it('resolves confederation for continental and youth tournaments', () => {
+      expect(getCompetitionConfederation(ucl, countries)).toBe('UEFA');
+      expect(getCompetitionConfederation(uefayouth, countries)).toBe('UEFA');
+      expect(getCompetitionConfederation(libertadores, countries)).toBe('CONMEBOL');
+    });
+  });
+
+  describe('matchesCategory', () => {
+    it('matches top divisions correctly', () => {
+      expect(matchesCategory(pl, 'top')).toBe(true);
+      expect(matchesCategory(champ, 'top')).toBe(false);
+    });
+
+    it('matches second divisions correctly', () => {
+      expect(matchesCategory(champ, 'second')).toBe(true);
+      expect(matchesCategory(pl, 'second')).toBe(false);
+    });
+
+    it('matches cups and super cups correctly', () => {
+      expect(matchesCategory(faCup, 'domestic_cups')).toBe(true);
+      expect(matchesCategory(communityShield, 'super_cups')).toBe(true);
+    });
+
+    it('matches continental and youth correctly', () => {
+      expect(matchesCategory(ucl, 'continental')).toBe(true);
+      expect(matchesCategory(uefayouth, 'youth')).toBe(true);
+    });
+  });
+
+  describe('filterCompetitions', () => {
+    it('returns all when criteria is empty', () => {
+      expect(filterCompetitions(allComps, countries, {})).toEqual(allComps);
+    });
+
+    it('filters by search keyword matching name or short name', () => {
+      expect(filterCompetitions(allComps, countries, { search: 'Champions League' })).toEqual([ucl]);
+      expect(filterCompetitions(allComps, countries, { search: 'v-league' })).toEqual([vLeague]);
+    });
+
+    it('filters by search keyword matching country name', () => {
+      expect(filterCompetitions(allComps, countries, { search: 'Vietnam' })).toEqual([vLeague]);
+      expect(filterCompetitions(allComps, countries, { search: 'England' })).toEqual([
+        pl,
+        champ,
+        faCup,
+        communityShield,
+      ]);
+    });
+
+    it('filters by confederation', () => {
+      expect(filterCompetitions(allComps, countries, { confederation: 'CONMEBOL' })).toEqual([libertadores]);
+      expect(filterCompetitions(allComps, countries, { confederation: 'AFC' })).toEqual([vLeague]);
+    });
+
+    it('filters by countryId', () => {
+      expect(filterCompetitions(allComps, countries, { countryId: 'country:vnm' })).toEqual([vLeague]);
+    });
+
+    it('filters by category', () => {
+      expect(filterCompetitions(allComps, countries, { category: 'domestic_cups' })).toEqual([faCup]);
+      expect(filterCompetitions(allComps, countries, { category: 'youth' })).toEqual([uefayouth]);
+    });
+
+    it('combines multiple criteria correctly', () => {
+      const result = filterCompetitions(allComps, countries, {
+        confederation: 'UEFA',
+        category: 'top' as CompetitionCategory,
+        search: 'Premier',
+      });
+      expect(result).toEqual([pl]);
+    });
+  });
+});

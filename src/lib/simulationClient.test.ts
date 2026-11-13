@@ -91,8 +91,8 @@ describe('simulation client', () => {
       (progress) => progressList.push(progress),
     );
 
-    worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 2, currentWeek: 1, phase: 'regular', label: 'Vòng 2/34' });
-    worker.emit({ id: 1, type: 'progress', currentStep: 2, totalSteps: 2, currentWeek: 2, phase: 'regular', label: 'Vòng 3/34' });
+    worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 2, currentWeek: 1, phase: 'regular', label: 'Week 2/34' });
+    worker.emit({ id: 1, type: 'progress', currentStep: 2, totalSteps: 2, currentWeek: 2, phase: 'regular', label: 'Week 3/34' });
 
     expect(progressList).toHaveLength(2);
     expect(progressList[0]).toEqual({
@@ -102,7 +102,7 @@ describe('simulation client', () => {
       totalSteps: 2,
       currentWeek: 1,
       phase: 'regular',
-      label: 'Vòng 2/34',
+      label: 'Week 2/34',
     });
 
     // Request should still be pending until final response
@@ -123,7 +123,7 @@ describe('simulation client', () => {
       vi.advanceTimersByTime(45_000);
 
       // Emit heartbeat progress
-      worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 10, currentWeek: 1, phase: 'regular', label: 'Vòng 2/34' });
+      worker.emit({ id: 1, type: 'progress', currentStep: 1, totalSteps: 10, currentWeek: 1, phase: 'regular', label: 'Week 2/34' });
 
       // Advance another 45 seconds (total elapsed = 90s, but only 45s since last progress)
       vi.advanceTimersByTime(45_000);
