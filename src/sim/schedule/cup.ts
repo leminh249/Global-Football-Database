@@ -203,6 +203,7 @@ export function initializeDomesticCups(state: GameState, rng: Rng): GameState {
     if (clubs.length < 8) continue;
 
     const clubIds = clubs.map((club) => club.id);
+    cup.teamCount = clubIds.length;
     season.competitionClubs[cupId] = clubIds;
 
     const targetBracket = targetBracketFor(clubIds.length);

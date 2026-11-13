@@ -7,9 +7,11 @@ import { getChampion } from '../../features/queries';
 import {
   ALL_SUPER_CUPS,
   DOMESTIC_SUPER_CUPS,
+  initializeSuperCups,
   SUPER_CUP_CUPS,
   SUPER_CUP_LEAGUES,
 } from './supercup';
+import { createRng } from '../rng';
 
 describe('Super Cups Scheduling and Simulation', () => {
   it('loads all 224 competitions with correct type and tier distributions', () => {
@@ -133,4 +135,45 @@ describe('Super Cups Scheduling and Simulation', () => {
       expect(season.competitionClubs[cupId]).toContain(champion);
     }
   }, 60_000);
+
+  it('skips a super cup when fallback or previous participants are deleted instead of selecting non-existent clubs', () => {
+    const game = createNewGame('supercup-deleted-fallback');
+    const prevSeason = currentSeason(game);
+
+    // Delete all English clubs and the hardcoded fallback clubs
+    for (const [clubId, club] of Object.entries(game.clubs)) {
+      if (
+        club.countryId === 'country:eng'
+        || clubId === 'club:esp-real-madrid'
+        || clubId === 'club:ita-atalanta'
+      ) {
+        delete game.clubs[clubId];
+      }
+    }
+
+    const nextSeason = {
+      ...structuredClone(prevSeason),
+      id: 'season:2026-27',
+      year: 2026,
+      currentWeek: 1,
+      fixtures: [] as typeof prevSeason.fixtures,
+      matches: {} as typeof prevSeason.matches,
+      standings: {} as typeof prevSeason.standings,
+      competitionClubs: {} as typeof prevSeason.competitionClubs,
+      continentalStages: {} as typeof prevSeason.continentalStages,
+    };
+    game.seasons.push(nextSeason);
+    game.currentSeasonId = nextSeason.id;
+
+    expect(() => initializeSuperCups(game, createRng('supercup-next'), prevSeason)).not.toThrow();
+    expect(nextSeason.competitionClubs['competition:eng-community-shield']).toBeUndefined();
+    expect(
+      nextSeason.fixtures.filter((f) => f.competitionId === 'competition:eng-community-shield'),
+    ).toHaveLength(0);
+    for (const fixture of nextSeason.fixtures) {
+      expect(game.clubs[fixture.homeClubId]).toBeDefined();
+      expect(game.clubs[fixture.awayClubId]).toBeDefined();
+      expect(fixture.homeClubId).not.toBe(fixture.awayClubId);
+    }
+  });
 });

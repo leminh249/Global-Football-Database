@@ -264,12 +264,16 @@ export const SEASON_1_SUPER_CUP_PAIRS: Record<CompetitionId, { home: ClubId; awa
   },
 };
 
+function validClubId(state: GameState, clubId: ClubId | null | undefined): ClubId | null {
+  return clubId && state.clubs[clubId] ? clubId : null;
+}
+
 function defaultSuperCupPair(
   state: GameState,
   competitionId: CompetitionId,
 ): { homeClubId: ClubId; awayClubId: ClubId } | null {
   const fixed = SEASON_1_SUPER_CUP_PAIRS[competitionId];
-  if (fixed && state.clubs[fixed.home] && state.clubs[fixed.away]) {
+  if (fixed && state.clubs[fixed.home] && state.clubs[fixed.away] && fixed.home !== fixed.away) {
     return { homeClubId: fixed.home, awayClubId: fixed.away };
   }
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
@@ -299,46 +303,49 @@ export function selectSuperCupParticipants(
   state: GameState,
   previousSeason: Season,
   competitionId: CompetitionId,
-): { homeClubId: ClubId; awayClubId: ClubId } {
-  const fallback = defaultSuperCupPair(state, competitionId) ?? {
-    homeClubId: 'club:esp-real-madrid' as ClubId,
-    awayClubId: 'club:ita-atalanta' as ClubId,
-  };
+): { homeClubId: ClubId; awayClubId: ClubId } | null {
+  const fallback = defaultSuperCupPair(state, competitionId);
 
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
   if (conf) {
-    const c1Champion = getChampion(state, previousSeason.id, conf.c1);
-    const c2Champion = getChampion(state, previousSeason.id, conf.c2);
+    const c1Champion = validClubId(state, getChampion(state, previousSeason.id, conf.c1));
+    const c2Champion = validClubId(state, getChampion(state, previousSeason.id, conf.c2));
 
-    const homeClubId = c1Champion ?? fallback.homeClubId;
+    const homeClubId = c1Champion ?? fallback?.homeClubId ?? null;
     const awayClubId =
-      c2Champion && c2Champion !== homeClubId
-        ? c2Champion
-        : fallback.awayClubId !== homeClubId
-          ? fallback.awayClubId
-          : fallback.homeClubId;
+      (c2Champion && c2Champion !== homeClubId ? c2Champion : null)
+      ?? (fallback?.awayClubId && fallback.awayClubId !== homeClubId ? fallback.awayClubId : null)
+      ?? (fallback?.homeClubId && fallback.homeClubId !== homeClubId ? fallback.homeClubId : null);
 
+    if (!homeClubId || !awayClubId || homeClubId === awayClubId) return null;
+    if (!state.clubs[homeClubId] || !state.clubs[awayClubId]) return null;
     return { homeClubId, awayClubId };
   }
 
   const leagueId = SUPER_CUP_LEAGUES[competitionId];
   const cupId = SUPER_CUP_CUPS[competitionId];
 
-  const leagueChampion = leagueId ? getChampion(state, previousSeason.id, leagueId) : null;
-  const cupChampion = cupId ? getChampion(state, previousSeason.id, cupId) : null;
+  const leagueChampion = validClubId(state, leagueId ? getChampion(state, previousSeason.id, leagueId) : null);
+  const cupChampion = validClubId(state, cupId ? getChampion(state, previousSeason.id, cupId) : null);
 
-  const table = leagueId ? getCompetitionTable(previousSeason, leagueId) : [];
-  const leagueRunnerUp = table[1]?.clubId ?? table[0]?.clubId;
+  const table = leagueId
+    ? getCompetitionTable(previousSeason, leagueId).filter((row) => Boolean(state.clubs[row.clubId]))
+    : [];
+  const leagueRunnerUp = table[1]?.clubId ?? table[0]?.clubId ?? null;
 
-  const home = leagueChampion ?? table[0]?.clubId ?? fallback.homeClubId;
-  let away = cupChampion ?? leagueRunnerUp ?? fallback.awayClubId;
+  const home: ClubId | null = leagueChampion ?? table[0]?.clubId ?? fallback?.homeClubId ?? null;
+  let away: ClubId | null = cupChampion ?? leagueRunnerUp ?? fallback?.awayClubId ?? null;
 
-  if (home === away) {
-    away = leagueRunnerUp && leagueRunnerUp !== home
-      ? leagueRunnerUp
-      : table[2]?.clubId ?? (fallback.awayClubId !== home ? fallback.awayClubId : fallback.homeClubId);
+  if (home && home === away) {
+    away =
+      (leagueRunnerUp && leagueRunnerUp !== home ? leagueRunnerUp : null)
+      ?? table.find((row) => row.clubId !== home)?.clubId
+      ?? (fallback?.awayClubId && fallback.awayClubId !== home ? fallback.awayClubId : null)
+      ?? (fallback?.homeClubId && fallback.homeClubId !== home ? fallback.homeClubId : null);
   }
 
+  if (!home || !away || home === away) return null;
+  if (!state.clubs[home] || !state.clubs[away]) return null;
   return { homeClubId: home, awayClubId: away };
 }
 
@@ -381,9 +388,16 @@ export function initializeSuperCups(
 
     if (!previousSeason) {
       participants = defaultSuperCupPair(state, cupId);
-      if (!participants) continue;
     } else {
       participants = selectSuperCupParticipants(state, previousSeason, cupId);
+    }
+    if (
+      !participants
+      || !state.clubs[participants.homeClubId]
+      || !state.clubs[participants.awayClubId]
+      || participants.homeClubId === participants.awayClubId
+    ) {
+      continue;
     }
 
     season.competitionClubs[cupId] = [participants.homeClubId, participants.awayClubId];

@@ -1,6 +1,7 @@
 import type {
   Club,
   ClubId,
+  Competition,
   CompetitionId,
   Fixture,
   GameState,
@@ -233,6 +234,13 @@ export interface EuropeanSelectionInput {
   clubs: Club[];
   season: Season;
   previousSeason?: Season;
+  competitions?: Record<CompetitionId, Competition>;
+}
+
+function isCustomLeagueClub(club: Club, competitions?: Record<CompetitionId, Competition>): boolean {
+  if (club.competitionId.startsWith('competition:custom:')) return true;
+  if (competitions && competitions[club.competitionId]?.createdSeasonId) return true;
+  return false;
 }
 
 function previousRanking(competitionId: CompetitionId, season: Season, previousSeason?: Season): ClubId[] {
@@ -324,7 +332,8 @@ export function selectConfederationClubs(
   for (const [competitionId, slots] of Object.entries(slotTable)) {
     const current = (input.season.competitionClubs[competitionId] ?? [])
       .map((id) => byId.get(id))
-      .filter((club): club is Club => Boolean(club));
+      .filter((club): club is Club => Boolean(club))
+      .filter((club) => !isCustomLeagueClub(club, input.competitions));
     if (current.length === 0) continue;
     const rankedIds = previousRanking(competitionId, input.season, input.previousSeason);
     const byRank = new Map(rankedIds.map((id, index) => [id, index]));
@@ -358,7 +367,12 @@ export function selectConfederationClubs(
   if (c1.length < expected) {
     const selectedC1 = new Set(c1);
     const pool = input.clubs
-      .filter((club) => countrySet.has(club.countryId) && !selectedC1.has(club.id) && !relegated.has(club.id))
+      .filter((club) => (
+        countrySet.has(club.countryId)
+        && !isCustomLeagueClub(club, input.competitions)
+        && !selectedC1.has(club.id)
+        && !relegated.has(club.id)
+      ))
       .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     for (const club of pool) {
       if (c1.length >= expected) break;
@@ -370,7 +384,12 @@ export function selectConfederationClubs(
   if (c2.length < expected) {
     const selectedC1C2 = new Set([...c1, ...c2]);
     const pool = input.clubs
-      .filter((club) => countrySet.has(club.countryId) && !selectedC1C2.has(club.id) && !relegated.has(club.id))
+      .filter((club) => (
+        countrySet.has(club.countryId)
+        && !isCustomLeagueClub(club, input.competitions)
+        && !selectedC1C2.has(club.id)
+        && !relegated.has(club.id)
+      ))
       .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
     for (const club of pool) {
       if (c2.length >= expected) break;
@@ -388,7 +407,12 @@ export function selectConfederationClubs(
 
   const selected = new Set<ClubId>([...c1, ...c2]);
   const candidates = input.clubs
-    .filter((club) => countrySet.has(club.countryId) && !selected.has(club.id) && !relegated.has(club.id))
+    .filter((club) => (
+      countrySet.has(club.countryId)
+      && !isCustomLeagueClub(club, input.competitions)
+      && !selected.has(club.id)
+      && !relegated.has(club.id)
+    ))
     .sort((a, b) => (
       a.tier - b.tier
       || b.reputation - a.reputation
@@ -543,11 +567,37 @@ export function initializeContinentalCompetitions(
     if (!state.competitions[config.c1] || !state.competitions[config.c2] || !state.competitions[config.c3]) {
       continue;
     }
-    const { c1, c2, c3 } = selectConfederationClubs(config, {
-      clubs: allClubs,
-      season,
-      previousSeason,
-    });
+    const countrySet = new Set(config.countries);
+    const eligibleCount = allClubs.filter(
+      (club) => countrySet.has(club.countryId) && !isCustomLeagueClub(club, state.competitions),
+    ).length;
+    if (eligibleCount < config.clubCount * 3) {
+      continue;
+    }
+
+    let selected: { c1: ClubId[]; c2: ClubId[]; c3: ClubId[] };
+    try {
+      selected = selectConfederationClubs(config, {
+        clubs: allClubs,
+        season,
+        previousSeason,
+        competitions: state.competitions,
+      });
+    } catch {
+      continue;
+    }
+
+    const { c1, c2, c3 } = selected;
+    const allSelected = [...c1, ...c2, ...c3];
+    if (
+      c1.length !== config.clubCount
+      || c2.length !== config.clubCount
+      || c3.length !== config.clubCount
+      || new Set(allSelected).size !== config.clubCount * 3
+      || allSelected.some((id) => !state.clubs[id])
+    ) {
+      continue;
+    }
 
     for (const [competitionId, clubIds] of [
       [config.c1, c1],

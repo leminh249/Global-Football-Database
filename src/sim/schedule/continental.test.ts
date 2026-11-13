@@ -199,6 +199,81 @@ describe('initializeContinentalCompetitions', () => {
     const ueclFixtures = current.fixtures.filter((fixture) => fixture.competitionId === UECL);
     expect(ueclFixtures.every((fixture) => new Date(`${fixture.date}T00:00:00Z`).getUTCDay() === 1)).toBe(true);
   });
+
+  it('skips a confederation when it lacks clubCount * 3 existing clubs without throwing', () => {
+    const uefaConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'UEFA')!;
+    const uefaCountries = new Set(uefaConfig.countries);
+    const reducedClubs = clubs.filter((club) => !uefaCountries.has(club.countryId));
+    const reducedSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: Object.fromEntries(
+        competitions.filter((c) => c.type === 'league').map((c) => [
+          c.id,
+          reducedClubs.filter((club) => club.competitionId === c.id).map((club) => club.id),
+        ]),
+      ),
+    });
+    const game = makeGameState({
+      clubs: Object.fromEntries(reducedClubs.map((club) => [club.id, club])),
+      competitions: Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
+      seasons: [reducedSeason],
+      currentSeasonId: reducedSeason.id,
+    });
+
+    expect(() => initializeContinentalCompetitions(game, createRng('continental-skip'))).not.toThrow();
+    expect(reducedSeason.competitionClubs[UCL]).toBeUndefined();
+    expect(reducedSeason.competitionClubs[UEL]).toBeUndefined();
+    expect(reducedSeason.competitionClubs[UECL]).toBeUndefined();
+    expect(reducedSeason.competitionClubs['competition:conmebol-libertadores']).toHaveLength(24);
+  });
+
+  it('excludes clubs currently in a custom league from the continental selection pool', () => {
+    const uefaConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'UEFA')!;
+    const customCompId = 'competition:custom:eng-tier-3';
+    const customClub = makeClub({
+      id: 'club:custom-supergiant',
+      name: 'Custom Supergiant FC',
+      countryId: 'country:eng',
+      competitionId: customCompId,
+      tier: 1,
+      reputation: 9999,
+    });
+    const game = makeGameState({
+      clubs: {
+        ...Object.fromEntries(clubs.map((club) => [club.id, club])),
+        [customClub.id]: customClub,
+      },
+      competitions: {
+        ...Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
+        [customCompId]: {
+          id: customCompId,
+          name: 'Custom League',
+          shortName: 'CL',
+          countryId: 'country:eng',
+          type: 'league',
+          tier: 3,
+          teamCount: 3,
+          logo: '',
+          format: 'double_round_robin',
+          createdSeasonId: 'season:2025-26',
+        },
+      },
+      seasons: [structuredClone(season)],
+      currentSeasonId: season.id,
+    });
+
+    const { c1, c2, c3 } = selectConfederationClubs(uefaConfig, {
+      clubs: Object.values(game.clubs),
+      season: game.seasons[0],
+    });
+    expect([...c1, ...c2, ...c3]).not.toContain(customClub.id);
+
+    initializeContinentalCompetitions(game, createRng('continental-custom-exclude'));
+    for (const competitionId of [UCL, UEL, UECL]) {
+      expect(game.seasons[0].competitionClubs[competitionId]).not.toContain(customClub.id);
+    }
+  });
 });
 
 describe('combined calendar', () => {

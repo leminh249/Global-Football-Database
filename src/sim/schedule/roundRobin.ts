@@ -9,11 +9,12 @@ export interface RoundPair {
 export type Round = RoundPair[];
 
 export function generateRoundRobin(clubIds: ClubId[], rng: Rng): Round[] {
-  if (clubIds.length < 2 || clubIds.length % 2 !== 0) {
-    throw new Error('Round robin requires an even number of clubs');
+  if (clubIds.length < 2) {
+    throw new Error('Round robin requires at least 2 clubs');
   }
-  const n = clubIds.length;
-  let rotation = rng.shuffle(clubIds);
+  const shuffled = rng.shuffle(clubIds);
+  let rotation: Array<ClubId | null> = shuffled.length % 2 === 0 ? shuffled : [...shuffled, null];
+  const n = rotation.length;
   const firstHalf: Round[] = [];
 
   for (let round = 0; round < n - 1; round += 1) {
@@ -21,6 +22,7 @@ export function generateRoundRobin(clubIds: ClubId[], rng: Rng): Round[] {
     for (let i = 0; i < n / 2; i += 1) {
       const a = rotation[i];
       const b = rotation[n - 1 - i];
+      if (a === null || b === null) continue;
       pairs.push((round + i) % 2 === 0
         ? { homeClubId: a, awayClubId: b }
         : { homeClubId: b, awayClubId: a });
