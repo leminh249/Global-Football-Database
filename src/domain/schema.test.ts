@@ -170,4 +170,247 @@ describe('schema and referential integrity', () => {
     expect(countrySchema.safeParse({ ...base, fifaRank: 12.5 }).success).toBe(false);
     expect(countrySchema.safeParse({ ...base, fifaRank: '12' }).success).toBe(false);
   });
+
+  describe('world editor extensions', () => {
+    it('accepts tier 3 and teamCount 0 on competitions', () => {
+      const state = validState();
+      const comp = state.competitions['competition:mini'];
+      (comp as any).tier = 3;
+      comp.teamCount = 0;
+      state.seasons[0].competitionClubs[comp.id] = [];
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+
+    it('validates nextTeamCount on competitionSchema: allows 0, 3..24, rejects 1, 2, 25', () => {
+      const state = validState();
+      const comp = state.competitions['competition:mini'];
+      (comp as any).nextTeamCount = 0;
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      (comp as any).nextTeamCount = 3;
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      (comp as any).nextTeamCount = 18;
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      (comp as any).nextTeamCount = 24;
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+      (comp as any).nextTeamCount = 1;
+      expect(gameStateSchema.safeParse(state).success).toBe(false);
+      (comp as any).nextTeamCount = 2;
+      expect(gameStateSchema.safeParse(state).success).toBe(false);
+      (comp as any).nextTeamCount = 25;
+      expect(gameStateSchema.safeParse(state).success).toBe(false);
+    });
+
+    it('validates club strength and nextCompetitionId optional fields', () => {
+      const state = validState();
+      const club = state.clubs['club:a'];
+      (club as any).strength = 'strong';
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+      (club as any).strength = 'invalid';
+      expect(gameStateSchema.safeParse(state).success).toBe(false);
+    });
+
+    it('rejects duplicate leagues with the same country and tier', () => {
+      const state = validState();
+      const league2 = makeCompetition({
+        id: 'competition:mini-2',
+        name: 'Mini 2',
+        shortName: 'M2',
+        countryId: 'country:eng',
+        tier: 1,
+        type: 'league',
+        teamCount: 0,
+      });
+      state.competitions[league2.id] = league2;
+      state.seasons[0].competitionClubs[league2.id] = [];
+
+      expect(() => assertReferentialIntegrity(state)).toThrow(/duplicate league/i);
+    });
+
+    it('enforces club explicit strength legality in tier', () => {
+      const state = validState();
+      const club = state.clubs['club:a'];
+      (club as any).tier = 2;
+      (club as any).strength = 'strong';
+      state.competitions['competition:mini'].tier = 2;
+
+      expect(() => assertReferentialIntegrity(state)).toThrow(/strength strong is not allowed in tier 2/i);
+
+      // Untouched club with high reputation but no explicit strength is valid in tier 2
+      delete (club as any).strength;
+      club.reputation = 95;
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+
+      // Explicit weak is allowed in tier 2
+      (club as any).strength = 'weak';
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+
+      // Tier 3 only allows weak
+      (club as any).tier = 3;
+      state.competitions['competition:mini'].tier = 3;
+      (club as any).strength = 'average';
+      expect(() => assertReferentialIntegrity(state)).toThrow(/strength average is not allowed in tier 3/i);
+    });
+
+    it('validates nextCompetitionId exists, is a league, and has a tier', () => {
+      const state = validState();
+      const club = state.clubs['club:a'];
+      (club as any).nextCompetitionId = 'competition:missing';
+      expect(() => assertReferentialIntegrity(state)).toThrow(/nextCompetitionId.*does not exist/i);
+
+      const cup = makeCompetition({
+        id: 'competition:cup',
+        name: 'FA Cup',
+        shortName: 'Cup',
+        type: 'cup',
+        countryId: 'country:eng',
+        tier: null,
+        teamCount: 1,
+      });
+      state.competitions[cup.id] = cup;
+      (club as any).nextCompetitionId = cup.id;
+      expect(() => assertReferentialIntegrity(state)).toThrow(/must be a league/i);
+    });
+
+    it('enforces club explicit strength against nextCompetitionId target tier', () => {
+      const state = validState();
+      const targetLeague = makeCompetition({
+        id: 'competition:target',
+        name: 'Target Tier 2',
+        shortName: 'T2',
+        countryId: 'country:eng',
+        tier: 2,
+        type: 'league',
+        teamCount: 0,
+      });
+      state.competitions[targetLeague.id] = targetLeague;
+      state.seasons[0].competitionClubs[targetLeague.id] = [];
+
+      const club = state.clubs['club:a'];
+      (club as any).strength = 'strong'; // allowed in current tier 1
+      (club as any).nextCompetitionId = targetLeague.id; // tier 2 does not allow strong
+
+      expect(() => assertReferentialIntegrity(state)).toThrow(/strength strong is not allowed in nextCompetitionId tier 2/i);
+
+      (club as any).strength = 'average'; // allowed in both tier 1 and tier 2
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+
+    it('validates createdSeasonId and requires league only from createdSeasonId onward', () => {
+      const state = validState();
+      const customLeague = makeCompetition({
+        id: 'competition:custom',
+        name: 'Custom League',
+        shortName: 'Custom',
+        countryId: 'country:eng',
+        tier: 2,
+        type: 'league',
+        teamCount: 0,
+        createdSeasonId: 'season:future',
+      });
+      state.competitions[customLeague.id] = customLeague;
+
+      // Non-existent createdSeasonId fails
+      expect(() => assertReferentialIntegrity(state)).toThrow(/createdSeasonId.*does not exist/i);
+
+      // Now set createdSeasonId to a second season (2026-27)
+      const season2 = makeSeason({
+        id: 'season:2026-27',
+        year: 2026,
+        competitionClubs: {
+          'competition:mini': ['club:a'],
+          [customLeague.id]: [],
+        },
+        fixtures: [],
+        standings: { 'competition:mini': [] },
+      });
+      state.seasons.push(season2);
+      (customLeague as any).createdSeasonId = season2.id;
+
+      // In season 1 (2025-26), customLeague is NOT in competitionClubs, which is allowed!
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+
+      // But in season 2 (2026-27), customLeague IS required in competitionClubs
+      delete season2.competitionClubs[customLeague.id];
+      expect(() => assertReferentialIntegrity(state)).toThrow(/missing domestic competition competition:custom/i);
+    });
+
+    it('checks league teamCount only on the current season', () => {
+      const state = validState();
+      const comp = state.competitions['competition:mini'];
+      comp.teamCount = 2; // current season has 1 club, expects 2 -> throws
+
+      expect(() => assertReferentialIntegrity(state)).toThrow(/expected 2 clubs, got 1/i);
+
+      // If mismatch is in a historical season, it does NOT throw
+      comp.teamCount = 1;
+      const pastSeason = makeSeason({
+        id: 'season:2024-25',
+        year: 2024,
+        competitionClubs: { [comp.id]: ['club:a', 'club:b'] }, // 2 clubs, but comp.teamCount is 1
+        fixtures: [],
+        standings: { [comp.id]: [] },
+      });
+      // Add club:b to clubs so club existence check passes
+      const clubB = makeClub({ id: 'club:b', competitionId: comp.id, countryId: 'country:eng' });
+      state.clubs[clubB.id] = clubB;
+      state.seasons.unshift(pastSeason);
+
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+
+    it('loads without any of the optional editor fields and accepts them when present', () => {
+      const state = validState();
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+      const target = makeCompetition({
+        id: 'competition:target', name: 'Target', shortName: 'T',
+        countryId: 'country:eng', tier: 2, type: 'league', teamCount: 0,
+        createdSeasonId: 'season:2025-26', nextTeamCount: 18,
+      });
+      state.competitions[target.id] = target;
+      state.seasons[0].competitionClubs[target.id] = [];
+      state.clubs['club:a'].strength = 'average';
+      state.clubs['club:a'].nextCompetitionId = target.id;
+
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+
+    it('accepts a 19-team current league', () => {
+      const state = validState();
+      const comp = state.competitions['competition:mini'];
+      const ids = ['club:a'];
+      for (let i = 2; i <= 19; i += 1) {
+        const club = makeClub({ id: `club:${i}`, competitionId: comp.id, countryId: 'country:eng', tier: 1 });
+        state.clubs[club.id] = club;
+        ids.push(club.id);
+      }
+      comp.teamCount = 19;
+      state.seasons[0].competitionClubs[comp.id] = ids;
+
+      expect(gameStateSchema.safeParse(state).success).toBe(true);
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+
+    it('does not compare cup competition club count to teamCount', () => {
+      const state = validState();
+      const cup = makeCompetition({
+        id: 'competition:cup',
+        name: 'FA Cup',
+        shortName: 'Cup',
+        type: 'cup',
+        countryId: 'country:eng',
+        tier: null,
+        teamCount: 64,
+      });
+      state.competitions[cup.id] = cup;
+      // Current season has only 1 club enrolled in the cup
+      state.seasons[0].competitionClubs[cup.id] = ['club:a'];
+
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+    });
+  });
 });

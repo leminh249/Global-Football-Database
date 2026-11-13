@@ -21,7 +21,8 @@ export type CompetitionType =
   | 'continental'
   | 'continental_super_cup'
   | 'youth';
-export type CompetitionTier = 1 | 2;
+export type CompetitionTier = 1 | 2 | 3;
+export type ClubStrength = 'strong' | 'average' | 'weak';
 export type CompetitionFormat =
   | 'double_round_robin'
   | 'single_elimination'
@@ -83,6 +84,8 @@ export interface Competition {
   tier: CompetitionTier | null;
   logo: string | null;
   teamCount: number;
+  nextTeamCount?: number;
+  createdSeasonId?: SeasonId;
   format: CompetitionFormat;
 }
 
@@ -102,6 +105,8 @@ export interface Club {
   wageBudget: number;
   competitionId: CompetitionId;
   tier: CompetitionTier;
+  strength?: ClubStrength;
+  nextCompetitionId?: CompetitionId;
   promotionHistory: PromotionRecord[];
 }
 

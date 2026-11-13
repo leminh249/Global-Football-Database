@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { GameState } from './types';
 import { SCHEMA_VERSION } from '../lib/version';
+import { allowedStrengths } from './clubs';
 
 const idSchema = z.string().min(1);
 const dateSchema = z.string().min(1);
@@ -24,7 +25,8 @@ const competitionTypeSchema = z.enum([
   'continental_super_cup',
   'youth',
 ]);
-const competitionTierSchema = z.union([z.literal(1), z.literal(2)]);
+export const competitionTierSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+export const clubStrengthSchema = z.enum(['strong', 'average', 'weak']);
 const competitionFormatSchema = z.enum([
   'double_round_robin',
   'single_elimination',
@@ -79,7 +81,15 @@ const competitionSchema = z.object({
   countryId: idSchema.nullable(),
   tier: competitionTierSchema.nullable(),
   logo: z.string().nullable(),
-  teamCount: z.number().int().positive(),
+  teamCount: countSchema,
+  nextTeamCount: z
+    .number()
+    .int()
+    .refine((n) => n === 0 || (n >= 3 && n <= 24), {
+      message: 'nextTeamCount must be 0 or between 3 and 24',
+    })
+    .optional(),
+  createdSeasonId: idSchema.optional(),
   format: competitionFormatSchema,
 });
 
@@ -109,6 +119,8 @@ const clubSchema = z.object({
   wageBudget: amountSchema,
   competitionId: idSchema,
   tier: competitionTierSchema,
+  strength: clubStrengthSchema.optional(),
+  nextCompetitionId: idSchema.optional(),
   promotionHistory: z.array(promotionRecordSchema),
 });
 
@@ -610,10 +622,57 @@ export function assertReferentialIntegrity(state: GameState): void {
   for (const [id, club] of Object.entries(state.clubs)) {
     checkCompetition(club.competitionId, `clubs.${id}.competitionId`);
     checkCountry(club.countryId, `clubs.${id}.countryId`);
+
+    if (club.strength !== undefined) {
+      const allowed = allowedStrengths(club.tier);
+      if (!allowed.includes(club.strength)) {
+        add(`clubs.${id}.strength: strength ${club.strength} is not allowed in tier ${club.tier}`);
+      }
+    }
+
+    if (club.nextCompetitionId !== undefined && club.nextCompetitionId !== null) {
+      const targetCompetition = state.competitions[club.nextCompetitionId];
+      if (!targetCompetition) {
+        add(`clubs.${id}.nextCompetitionId: ${club.nextCompetitionId} does not exist`);
+      } else {
+        if (targetCompetition.type !== 'league') {
+          add(`clubs.${id}.nextCompetitionId: ${club.nextCompetitionId} must be a league`);
+        }
+        if (targetCompetition.tier === null) {
+          add(`clubs.${id}.nextCompetitionId: ${club.nextCompetitionId} must have a non-null tier`);
+        } else if (club.strength !== undefined) {
+          const targetAllowed = allowedStrengths(targetCompetition.tier);
+          if (!targetAllowed.includes(club.strength)) {
+            add(
+              `clubs.${id}.strength: strength ${club.strength} is not allowed in nextCompetitionId tier ${targetCompetition.tier}`,
+            );
+          }
+        }
+      }
+    }
   }
 
+  const leagueTiersByCountry = new Set<string>();
   for (const [id, competition] of Object.entries(state.competitions)) {
     checkCountry(competition.countryId, `competitions.${id}.countryId`);
+
+    if (competition.type === 'league' && competition.countryId !== null && competition.tier !== null) {
+      const countryTierKey = `${competition.countryId}:${competition.tier}`;
+      if (leagueTiersByCountry.has(countryTierKey)) {
+        add(
+          `competitions.${id}: duplicate league for country ${competition.countryId} and tier ${competition.tier}`,
+        );
+      }
+      leagueTiersByCountry.add(countryTierKey);
+    }
+
+    if (competition.createdSeasonId) {
+      if (!state.seasons.some((season) => season.id === competition.createdSeasonId)) {
+        add(
+          `competitions.${id}.createdSeasonId: ${competition.createdSeasonId} does not exist in seasons`,
+        );
+      }
+    }
   }
 
   const seasonIds = new Set<string>();
@@ -640,7 +699,11 @@ export function assertReferentialIntegrity(state: GameState): void {
         add(`seasons.${season.id}.competitionClubs.${competitionId}: competition does not exist`);
         continue;
       }
-      if ((competition.type === 'league' || competition.type === 'cup') && clubIdsInCompetition.length !== competition.teamCount) {
+      if (
+        competition.type === 'league' &&
+        season.id === state.currentSeasonId &&
+        clubIdsInCompetition.length !== competition.teamCount
+      ) {
         add(
           `seasons.${season.id}.competitionClubs.${competitionId}: expected ${competition.teamCount} clubs, got ${clubIdsInCompetition.length}`,
         );
@@ -673,8 +736,19 @@ export function assertReferentialIntegrity(state: GameState): void {
     }
 
     for (const competition of Object.values(state.competitions)) {
-      if (competition.type === 'league' && !(competition.id in season.competitionClubs)) {
-        add(`seasons.${season.id}.competitionClubs: missing domestic competition ${competition.id}`);
+      if (competition.type === 'league') {
+        let isRequired = true;
+        if (competition.createdSeasonId) {
+          const createdSeason = state.seasons.find((s) => s.id === competition.createdSeasonId);
+          if (createdSeason) {
+            isRequired = season.year >= createdSeason.year;
+          } else {
+            isRequired = false;
+          }
+        }
+        if (isRequired && !(competition.id in season.competitionClubs)) {
+          add(`seasons.${season.id}.competitionClubs: missing domestic competition ${competition.id}`);
+        }
       }
     }
     for (const [clubId, competitionIdsForClub] of domesticAppearances) {
