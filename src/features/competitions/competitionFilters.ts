@@ -5,6 +5,7 @@ export type CompetitionCategory =
   | 'all'
   | 'top'
   | 'second'
+  | 'third'
   | 'domestic_cups'
   | 'super_cups'
   | 'continental'
@@ -58,6 +59,8 @@ export function matchesCategory(competition: Competition, category: CompetitionC
       return competition.type === 'league' && competition.tier === 1;
     case 'second':
       return competition.type === 'league' && competition.tier === 2;
+    case 'third':
+      return competition.type === 'league' && competition.tier === 3;
     case 'domestic_cups':
       return competition.type === 'domestic_cup' || competition.type === 'cup';
     case 'super_cups':

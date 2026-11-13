@@ -35,6 +35,14 @@ describe('competitionFilters', () => {
     tier: 2,
     countryId: eng.id,
   });
+  const leagueOne = makeCompetition({
+    id: 'competition:eng-league-one',
+    name: 'League One',
+    shortName: 'League One',
+    type: 'league',
+    tier: 3,
+    countryId: eng.id,
+  });
   const faCup = makeCompetition({
     id: 'competition:eng-fa-cup',
     name: 'FA Cup',
@@ -79,7 +87,7 @@ describe('competitionFilters', () => {
     countryId: vnm.id,
   });
 
-  const allComps = [pl, champ, faCup, communityShield, ucl, uefayouth, libertadores, vLeague];
+  const allComps = [pl, champ, leagueOne, faCup, communityShield, ucl, uefayouth, libertadores, vLeague];
 
   describe('getCompetitionConfederation', () => {
     it('resolves confederation from domestic country', () => {
@@ -103,6 +111,12 @@ describe('competitionFilters', () => {
     it('matches second divisions correctly', () => {
       expect(matchesCategory(champ, 'second')).toBe(true);
       expect(matchesCategory(pl, 'second')).toBe(false);
+    });
+
+    it('matches third divisions correctly', () => {
+      expect(matchesCategory(leagueOne, 'third')).toBe(true);
+      expect(matchesCategory(champ, 'third')).toBe(false);
+      expect(matchesCategory(pl, 'third')).toBe(false);
     });
 
     it('matches cups and super cups correctly', () => {
@@ -131,6 +145,7 @@ describe('competitionFilters', () => {
       expect(filterCompetitions(allComps, countries, { search: 'England' })).toEqual([
         pl,
         champ,
+        leagueOne,
         faCup,
         communityShield,
       ]);
@@ -148,6 +163,7 @@ describe('competitionFilters', () => {
     it('filters by category', () => {
       expect(filterCompetitions(allComps, countries, { category: 'domestic_cups' })).toEqual([faCup]);
       expect(filterCompetitions(allComps, countries, { category: 'youth' })).toEqual([uefayouth]);
+      expect(filterCompetitions(allComps, countries, { category: 'third' })).toEqual([leagueOne]);
     });
 
     it('combines multiple criteria correctly', () => {

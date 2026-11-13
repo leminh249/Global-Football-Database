@@ -17,6 +17,7 @@ import { normalizeText } from '../../lib/normalize';
 import type { Club, ClubId } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getSeasonStartDate } from '../season';
+import { ClubStrengthBadge } from './ClubStrengthBadge';
 
 const PAGE_SIZE = 50;
 
@@ -150,6 +151,11 @@ export function ClubsPage() {
       key: 'stadium',
       header: 'Stadium',
       render: ({ club }) => <span className="whitespace-nowrap text-[var(--muted)]">{club.stadium}</span>,
+    },
+    {
+      key: 'strength',
+      header: 'Strength',
+      render: ({ club }) => <ClubStrengthBadge club={club} />,
     },
     {
       key: 'reputation',

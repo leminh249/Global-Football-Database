@@ -288,4 +288,46 @@ describe('CompetitionsPage', () => {
     expect(screen.queryByText('Active filters:')).not.toBeInTheDocument();
     expect(screen.getByText(/Showing 7 of 7 competitions/)).toBeInTheDocument();
   });
+
+  it('renders Third divisions group, third category filter, and dormant league target', () => {
+    const thirdLeague = makeCompetition({
+      id: 'competition:third-league',
+      name: 'League One',
+      shortName: 'League One',
+      type: 'league',
+      tier: 3,
+      countryId: engCountry.id,
+      teamCount: 0,
+      nextTeamCount: 18,
+      createdSeasonId: season.id,
+    });
+    const current = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...current,
+        competitions: {
+          ...current.competitions,
+          [thirdLeague.id]: thirdLeague,
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions']}>
+        <Routes>
+          <Route path="/competitions" element={<CompetitionsPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: /Third divisions/ })).toBeInTheDocument();
+    expect(screen.getByText('League One')).toBeInTheDocument();
+    expect(screen.getByText(/No clubs yet/)).toBeInTheDocument();
+    expect(screen.getByText(/18 clubs/)).toBeInTheDocument();
+
+    const categorySelect = screen.getByRole('combobox', { name: /Category/i });
+    fireEvent.change(categorySelect, { target: { value: 'third' } });
+    expect(screen.getByText('League One')).toBeInTheDocument();
+    expect(screen.queryByText('Premier League')).not.toBeInTheDocument();
+  });
 });

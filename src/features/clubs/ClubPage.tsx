@@ -42,6 +42,7 @@ import {
   getClubSeasonHistory,
 } from '../queries';
 import { getAgeInSeason } from '../season';
+import { ClubStrengthBadge } from './ClubStrengthBadge';
 
 const POSITION_GROUPS: Array<{ key: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
   { key: 'GK', label: 'Goalkeepers' },
@@ -455,6 +456,9 @@ export function ClubPage() {
   const season = currentSeason(game);
   const country = getCountryDisplay(game, club.countryId);
   const competition = game.competitions[club.competitionId] ?? null;
+  const nextCompetition = club.nextCompetitionId
+    ? game.competitions[club.nextCompetitionId] ?? null
+    : null;
   const players = getClubPlayers(game.players, club.id);
   const youthPlayers = getClubYouthPlayers(game.players, club.id);
   const averageOverall = players.length === 0
@@ -502,13 +506,26 @@ export function ClubPage() {
         />
       </div>
 
+      {nextCompetition ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs text-sky-200">
+          <Badge tone="info">Next season</Badge>
+          <span>
+            {competition?.name ?? club.competitionId} → {nextCompetition.name}
+          </span>
+        </div>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard label="Squad" value={players.length} detail="Active players" />
         <StatCard label="Average overall" value={averageOverall || '—'} detail="Senior squad" />
         <StatCard label="Payroll" value={formatMoney(payroll)} detail="Weekly wages" />
         <StatCard label="Transfer budget" value={formatMoney(club.transferBudget)} detail="Available funds" />
         <StatCard label="Wage budget" value={formatMoney(club.wageBudget)} detail="Weekly ceiling" />
-        <StatCard label="Reputation" value={club.reputation} detail={`Tier ${club.tier}`} />
+        <StatCard
+          label="Strength"
+          value={<ClubStrengthBadge club={club} />}
+          detail={`Tier ${club.tier} · Reputation ${club.reputation}`}
+        />
       </div>
 
       <StaffCard game={game} club={club} season={season} />

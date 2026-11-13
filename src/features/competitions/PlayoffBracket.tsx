@@ -4,6 +4,7 @@ import { Badge } from '../../components/ui';
 import { cn, formatDate } from '../../domain/format';
 import type { CompetitionId, Fixture, GameState, Season } from '../../domain/types';
 import { getMatchWinner } from '../../sim/match/knockout';
+import { getActivePromotionPairs } from '../../sim/season/promotion';
 import { getClubDisplay } from '../display';
 
 const PLAYOFF_LABELS: Record<number, string> = {
@@ -102,6 +103,13 @@ export interface PlayoffBracketProps {
 }
 
 export function PlayoffBracket({ game, season, competitionId }: PlayoffBracketProps) {
+  const isSeededPair = getActivePromotionPairs(game, season).some(
+    (pair) => pair.lowerCompetitionId === competitionId && pair.kind === 'seeded-playoff',
+  );
+  if (!isSeededPair) {
+    return null;
+  }
+
   const fixtures = season.fixtures
     .filter((fixture) => fixture.competitionId === competitionId && fixture.stage === 'playoff')
     .sort((a, b) => a.round - b.round);

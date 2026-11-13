@@ -35,6 +35,7 @@ function CompetitionCard({
   competition: Competition;
 }) {
   const progress = getCompetitionProgress(season, competition.id);
+  const isDormant = competition.type === 'league' && competition.teamCount === 0;
   const championId = getChampion(game, season.id, competition.id);
   const leaderId = championId ?? getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
   const leader = leaderId ? getClubDisplay(game, leaderId).name : null;
@@ -55,7 +56,11 @@ function CompetitionCard({
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-[var(--text)]">{competition.name}</p>
             <p className="mt-0.5 text-xs text-[var(--muted)]">
-              {competition.teamCount} clubs
+              {isDormant
+                ? competition.nextTeamCount
+                  ? `No clubs yet · Next season: ${competition.nextTeamCount} clubs`
+                  : 'No clubs yet'
+                : `${competition.teamCount} clubs`}
               {competition.tier ? ` · Tier ${competition.tier}` : ''}
             </p>
           </div>
@@ -181,6 +186,7 @@ export function CompetitionsPage() {
         all: 'All categories',
         top: 'Top divisions',
         second: 'Second divisions',
+        third: 'Third divisions',
         domestic_cups: 'Domestic cups',
         super_cups: 'Super cups',
         continental: 'Continental',
@@ -215,6 +221,13 @@ export function CompetitionsPage() {
     () =>
       filtered
         .filter((competition) => matchesCategory(competition, 'second'))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [filtered],
+  );
+  const thirdDivisions = useMemo(
+    () =>
+      filtered
+        .filter((competition) => matchesCategory(competition, 'third'))
         .sort((a, b) => a.name.localeCompare(b.name)),
     [filtered],
   );
@@ -318,6 +331,7 @@ export function CompetitionsPage() {
             <option value="all">All categories</option>
             <option value="top">Top divisions</option>
             <option value="second">Second divisions</option>
+            <option value="third">Third divisions</option>
             <option value="domestic_cups">Domestic cups</option>
             <option value="super_cups">Super cups</option>
             <option value="continental">Continental</option>
@@ -382,8 +396,16 @@ export function CompetitionsPage() {
 
           <CompetitionGroup
             title={`Second divisions (${secondDivisions.length})`}
-            description="The second tier feeds three promoted clubs into each paired top division."
+            description="The second tier feeds promoted clubs into each paired top division."
             competitions={secondDivisions}
+            game={game}
+            season={season}
+          />
+
+          <CompetitionGroup
+            title={`Third divisions (${thirdDivisions.length})`}
+            description="The third tier feeds promoted clubs into each paired second division."
+            competitions={thirdDivisions}
             game={game}
             season={season}
           />

@@ -35,7 +35,7 @@ import {
 import type { ScorerRow } from '../queries';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
-import { getActivePromotionPairs } from '../../sim/season/promotion';
+import { getActivePromotionPairs, type ActivePromotionPair } from '../../sim/season/promotion';
 
 type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
 
@@ -71,24 +71,64 @@ function zoneFor(
   competition: Competition,
   index: number,
   total: number,
-  hasSecondTier: boolean,
+  promotionPair: ActivePromotionPair | null,
+  relegationPair: ActivePromotionPair | null,
 ): Zone | null {
   if (competition.tier === 1) {
-    if (total < 12) return null;
-    const continentalCutoff = total >= 20 ? 8 : total >= 18 ? 7 : total >= 16 ? 5 : 4;
-    if (index < continentalCutoff) return { label: 'Continental places', tone: 'info' };
-    if (hasSecondTier && index >= total - 3) return { label: 'Relegation', tone: 'danger' };
+    if (!competition.createdSeasonId && total >= 12) {
+      const continentalCutoff = total >= 20 ? 8 : total >= 18 ? 7 : total >= 16 ? 5 : 4;
+      if (index < continentalCutoff) return { label: 'Continental places', tone: 'info' };
+    }
+    if (relegationPair && index >= total - relegationPair.slots) {
+      return { label: 'Relegation', tone: 'danger' };
+    }
     return null;
   }
 
-  if (competition.tier === 2) {
-    if (total < 8) return null;
-    if (index < 2) return { label: 'Promotion', tone: 'success' };
-    if (index < 6) return { label: 'Play-offs', tone: 'warning' };
+  if (competition.tier === 2 || competition.tier === 3) {
+    if (promotionPair) {
+      if (promotionPair.kind === 'seeded-playoff') {
+        if (index < 2) return { label: 'Promotion', tone: 'success' };
+        if (index < 6) return { label: 'Play-offs', tone: 'warning' };
+      } else if (index < promotionPair.slots) {
+        return { label: 'Promotion', tone: 'success' };
+      }
+    }
+    if (relegationPair && index >= total - relegationPair.slots) {
+      return { label: 'Relegation', tone: 'danger' };
+    }
     return null;
   }
 
   return null;
+}
+
+function buildLeagueMovementHints(
+  game: GameState,
+  promotionPair: ActivePromotionPair | null,
+  relegationPair: ActivePromotionPair | null,
+): string[] {
+  const hints: string[] = [];
+  if (promotionPair) {
+    const topName = game.competitions[promotionPair.topCompetitionId]?.name ?? 'the division above';
+    hints.push(
+      promotionPair.kind === 'seeded-playoff'
+        ? `Promotion to ${topName}: Top 2 promoted and positions 3–6 enter the play-offs (3 up, 3 down).`
+        : `Promotion to ${topName}: Top ${promotionPair.slots} promoted / bottom ${promotionPair.slots} relegated automatically (no play-offs).`,
+    );
+  }
+  if (relegationPair) {
+    const lowerName = game.competitions[relegationPair.lowerCompetitionId]?.name ?? 'the division below';
+    hints.push(
+      relegationPair.kind === 'seeded-playoff'
+        ? `Relegation to ${lowerName}: Bottom 3 relegated (3 up, 3 down).`
+        : `Relegation to ${lowerName}: Top ${relegationPair.slots} promoted / bottom ${relegationPair.slots} relegated automatically.`,
+    );
+  }
+  if (hints.length === 0) {
+    hints.push('No automatic promotion or relegation for this league.');
+  }
+  return hints;
 }
 
 function TablePanel({
@@ -224,11 +264,19 @@ function TablePanel({
   }
 
   const rows = getCompetitionTable(season, competition.id);
+  const activePairs = competition.type === 'league'
+    ? getActivePromotionPairs(game, season)
+    : [];
+  const promotionPair = activePairs.find((pair) => pair.lowerCompetitionId === competition.id) ?? null;
+  const relegationPair = activePairs.find((pair) => pair.topCompetitionId === competition.id) ?? null;
   const playoffFixtureCount = season.fixtures.filter((fixture) => (
     fixture.competitionId === competition.id && fixture.stage === 'playoff'
   )).length;
-  const showPlayoffs = competition.tier === 2
+  const showPlayoffs = promotionPair?.kind === 'seeded-playoff'
     && (playoffFixtureCount > 0 || season.currentWeek >= 34 || season.phase === 'offseason');
+  const movementHints = competition.type === 'league'
+    ? buildLeagueMovementHints(game, promotionPair, relegationPair)
+    : [];
 
   if (rows.length === 0) {
     return (
@@ -305,10 +353,7 @@ function TablePanel({
       key: 'zone',
       header: 'Zone',
       render: (_row, index) => {
-        const hasSecondTier = getActivePromotionPairs(game, season).some(
-          (pair) => pair.topCompetitionId === competition.id,
-        );
-        const zone = zoneFor(competition, index, rows.length, hasSecondTier);
+        const zone = zoneFor(competition, index, rows.length, promotionPair, relegationPair);
         return zone ? (
           <Badge tone={zone.tone}>{zone.label}</Badge>
         ) : (
@@ -335,10 +380,12 @@ function TablePanel({
         emptyMessage="No table data for this season."
       />
 
-      {competition.tier === 2 ? (
-        <p className="text-xs leading-5 text-[var(--muted)]">
-          No relegation from the second tier. The top two are promoted and positions 3–6 enter the play-offs.
-        </p>
+      {movementHints.length > 0 ? (
+        <div className="space-y-1 text-xs leading-5 text-[var(--muted)]">
+          {movementHints.map((hint) => (
+            <p key={hint}>{hint}</p>
+          ))}
+        </div>
       ) : null}
 
       {competition.type === 'continental' ? (

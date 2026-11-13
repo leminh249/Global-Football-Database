@@ -132,4 +132,45 @@ describe('ClubPage', () => {
     expect(screen.getByRole('link', { name: /Y\. Midfield/ })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /G\. Keeper/ })).not.toBeInTheDocument();
   });
+
+  it('displays strength badge, league tier, reputation, and pending move when nextCompetitionId is set', () => {
+    const nextComp = makeCompetition({
+      id: 'competition:second',
+      name: 'Second League',
+      shortName: 'Second',
+      teamCount: 2,
+      tier: 2,
+      type: 'league',
+    });
+    const currentState = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...currentState,
+        competitions: {
+          ...currentState.competitions,
+          [nextComp.id]: nextComp,
+        },
+        clubs: {
+          ...currentState.clubs,
+          [club.id]: {
+            ...club,
+            strength: 'average',
+            nextCompetitionId: nextComp.id,
+          },
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Strength')).toBeInTheDocument();
+    expect(screen.getByText('Average')).toBeInTheDocument();
+    expect(screen.getByText(/Tier 1/)).toBeInTheDocument();
+    expect(screen.getByText(/Reputation 70/)).toBeInTheDocument();
+    expect(screen.getByText(/Mini League\s*→\s*Second League/)).toBeInTheDocument();
+  });
 });
