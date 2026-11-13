@@ -316,6 +316,47 @@ describe('EditorPage', () => {
     expect(screen.getByRole('button', { name: /Add league/i })).toBeDisabled();
     expect(screen.getByText(/busy/i)).toBeInTheDocument();
   });
+
+  it('shows inline submitError in LeagueModal and ClubModal when applyWorldEdit returns false', async () => {
+    applyWorldEditMock.mockImplementation(async () => {
+      useCareerStore.setState({ error: 'Duplicate league name in country' });
+      return false;
+    });
+
+    render(
+      <MemoryRouter>
+        <EditorPage />
+      </MemoryRouter>,
+    );
+
+    // LeagueModal
+    fireEvent.click(screen.getByRole('button', { name: /Add league/i }));
+    let dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText(/League name/i), { target: { value: 'Liga NOS' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /Create league/i }));
+
+    await waitFor(() => {
+      expect(within(dialog).getByRole('alert')).toHaveTextContent('Duplicate league name in country');
+    });
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: /Cancel/i }));
+
+    // ClubModal
+    applyWorldEditMock.mockImplementation(async () => {
+      useCareerStore.setState({ error: 'Club name already exists' });
+      return false;
+    });
+    fireEvent.click(screen.getByRole('tab', { name: 'Clubs' }));
+    fireEvent.click(screen.getByRole('button', { name: /Add club/i }));
+    dialog = screen.getByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText(/Club name/i), { target: { value: 'FC Porto' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: /Create club/i }));
+
+    await waitFor(() => {
+      expect(within(dialog).getByRole('alert')).toHaveTextContent('Club name already exists');
+    });
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
 });
 
 describe('processLogoFile', () => {

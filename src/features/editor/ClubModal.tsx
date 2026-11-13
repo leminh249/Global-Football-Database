@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Input, Modal, Select } from '../../components/ui';
 import {
@@ -31,14 +31,20 @@ const STRENGTH_LABELS: Record<ClubStrength, string> = {
   weak: 'Weak',
 };
 
-export function ClubModal({
-  open,
+export function ClubModal({ open, club, ...rest }: ClubModalProps) {
+  if (!open) return null;
+  return <ClubModalContent key={club?.id ?? 'new'} club={club} {...rest} />;
+}
+
+type ClubModalContentProps = Omit<ClubModalProps, 'open'>;
+
+function ClubModalContent({
   state,
   club,
   busy = false,
   onClose,
   onSave,
-}: ClubModalProps) {
+}: ClubModalContentProps) {
   const isEdit = Boolean(club);
 
   const leaguesByCountry = useMemo(() => {
@@ -56,39 +62,20 @@ export function ClubModal({
     return Array.from(groups.values()).sort((a, b) => a.countryName.localeCompare(b.countryName));
   }, [state.competitions, state.countries]);
 
-  const defaultLeagueId = useMemo(() => {
-    if (club) return club.nextCompetitionId ?? club.competitionId;
-    return leaguesByCountry[0]?.leagues[0]?.id ?? '';
-  }, [club, leaguesByCountry]);
+  const firstLeague = leaguesByCountry[0]?.leagues[0];
+  const initialLeagueId = club ? club.nextCompetitionId ?? club.competitionId : firstLeague?.id ?? '';
+  const initialStrength = club
+    ? getClubStrength(club)
+    : (firstLeague?.tier ? allowedStrengths(firstLeague.tier)[0] : undefined) ?? 'average';
+  const defaultLeagueId = initialLeagueId;
 
-  const [name, setName] = useState('');
-  const [logo, setLogo] = useState<string | null>(null);
-  const [competitionId, setCompetitionId] = useState<CompetitionId>('');
-  const [strength, setStrength] = useState<ClubStrength>('average');
+  const [name, setName] = useState(club?.name ?? '');
+  const [logo, setLogo] = useState<string | null>(club?.logo ?? null);
+  const [competitionId, setCompetitionId] = useState<CompetitionId>(initialLeagueId);
+  const [strength, setStrength] = useState<ClubStrength>(initialStrength);
   const [strengthAdjustedNote, setStrengthAdjustedNote] = useState(false);
   const [nameError, setNameError] = useState<string | undefined>();
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    if (club) {
-      const initialLeagueId = club.nextCompetitionId ?? club.competitionId;
-      setName(club.name);
-      setLogo(club.logo);
-      setCompetitionId(initialLeagueId);
-      setStrength(getClubStrength(club));
-    } else {
-      const firstLeague = leaguesByCountry[0]?.leagues[0];
-      const initialAllowed = firstLeague?.tier ? allowedStrengths(firstLeague.tier) : ['average' as const];
-      setName('');
-      setLogo(null);
-      setCompetitionId(firstLeague?.id ?? '');
-      setStrength(initialAllowed[0] ?? 'average');
-    }
-    setStrengthAdjustedNote(false);
-    setNameError(undefined);
-    setSubmitError(null);
-  }, [open, club, leaguesByCountry]);
 
   const selectedLeague = competitionId ? state.competitions[competitionId] : undefined;
   const selectedTier = selectedLeague?.tier ?? 1;
@@ -146,7 +133,7 @@ export function ClubModal({
 
   return (
     <Modal
-      open={open}
+      open
       onClose={onClose}
       title={isEdit ? `Edit ${club?.name ?? 'club'}` : 'Add club'}
       footer={

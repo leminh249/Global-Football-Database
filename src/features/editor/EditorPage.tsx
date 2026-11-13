@@ -162,10 +162,11 @@ export function EditorPage() {
           createLeague(draft, values);
         }
       });
-      if (ok) {
-        setLeagueModalOpen(false);
-        setEditingLeague(null);
+      if (!ok) {
+        throw new Error(useCareerStore.getState().error || 'Failed to save changes');
       }
+      setLeagueModalOpen(false);
+      setEditingLeague(null);
     } finally {
       setSaving(false);
     }
@@ -181,10 +182,11 @@ export function EditorPage() {
           createClub(draft, values);
         }
       });
-      if (ok) {
-        setClubModalOpen(false);
-        setEditingClub(null);
+      if (!ok) {
+        throw new Error(useCareerStore.getState().error || 'Failed to save changes');
       }
+      setClubModalOpen(false);
+      setEditingClub(null);
     } finally {
       setSaving(false);
     }

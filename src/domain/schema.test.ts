@@ -175,7 +175,7 @@ describe('schema and referential integrity', () => {
     it('accepts tier 3 and teamCount 0 on competitions', () => {
       const state = validState();
       const comp = state.competitions['competition:mini'];
-      (comp as any).tier = 3;
+      comp.tier = 3;
       comp.teamCount = 0;
       state.seasons[0].competitionClubs[comp.id] = [];
       expect(gameStateSchema.safeParse(state).success).toBe(true);
@@ -185,30 +185,30 @@ describe('schema and referential integrity', () => {
     it('validates nextTeamCount on competitionSchema: allows 0, 3..24, rejects 1, 2, 25', () => {
       const state = validState();
       const comp = state.competitions['competition:mini'];
-      (comp as any).nextTeamCount = 0;
+      comp.nextTeamCount = 0;
       expect(gameStateSchema.safeParse(state).success).toBe(true);
-      (comp as any).nextTeamCount = 3;
+      comp.nextTeamCount = 3;
       expect(gameStateSchema.safeParse(state).success).toBe(true);
-      (comp as any).nextTeamCount = 18;
+      comp.nextTeamCount = 18;
       expect(gameStateSchema.safeParse(state).success).toBe(true);
-      (comp as any).nextTeamCount = 24;
+      comp.nextTeamCount = 24;
       expect(gameStateSchema.safeParse(state).success).toBe(true);
 
-      (comp as any).nextTeamCount = 1;
+      comp.nextTeamCount = 1;
       expect(gameStateSchema.safeParse(state).success).toBe(false);
-      (comp as any).nextTeamCount = 2;
+      comp.nextTeamCount = 2;
       expect(gameStateSchema.safeParse(state).success).toBe(false);
-      (comp as any).nextTeamCount = 25;
+      comp.nextTeamCount = 25;
       expect(gameStateSchema.safeParse(state).success).toBe(false);
     });
 
     it('validates club strength and nextCompetitionId optional fields', () => {
       const state = validState();
       const club = state.clubs['club:a'];
-      (club as any).strength = 'strong';
+      club.strength = 'strong';
       expect(gameStateSchema.safeParse(state).success).toBe(true);
 
-      (club as any).strength = 'invalid';
+      (club as unknown as { strength?: string }).strength = 'invalid';
       expect(gameStateSchema.safeParse(state).success).toBe(false);
     });
 
@@ -232,32 +232,32 @@ describe('schema and referential integrity', () => {
     it('enforces club explicit strength legality in tier', () => {
       const state = validState();
       const club = state.clubs['club:a'];
-      (club as any).tier = 2;
-      (club as any).strength = 'strong';
+      club.tier = 2;
+      club.strength = 'strong';
       state.competitions['competition:mini'].tier = 2;
 
       expect(() => assertReferentialIntegrity(state)).toThrow(/strength strong is not allowed in tier 2/i);
 
       // Untouched club with high reputation but no explicit strength is valid in tier 2
-      delete (club as any).strength;
+      delete club.strength;
       club.reputation = 95;
       expect(() => assertReferentialIntegrity(state)).not.toThrow();
 
       // Explicit weak is allowed in tier 2
-      (club as any).strength = 'weak';
+      club.strength = 'weak';
       expect(() => assertReferentialIntegrity(state)).not.toThrow();
 
       // Tier 3 only allows weak
-      (club as any).tier = 3;
+      club.tier = 3;
       state.competitions['competition:mini'].tier = 3;
-      (club as any).strength = 'average';
+      club.strength = 'average';
       expect(() => assertReferentialIntegrity(state)).toThrow(/strength average is not allowed in tier 3/i);
     });
 
     it('validates nextCompetitionId exists, is a league, and has a tier', () => {
       const state = validState();
       const club = state.clubs['club:a'];
-      (club as any).nextCompetitionId = 'competition:missing';
+      club.nextCompetitionId = 'competition:missing';
       expect(() => assertReferentialIntegrity(state)).toThrow(/nextCompetitionId.*does not exist/i);
 
       const cup = makeCompetition({
@@ -270,7 +270,7 @@ describe('schema and referential integrity', () => {
         teamCount: 1,
       });
       state.competitions[cup.id] = cup;
-      (club as any).nextCompetitionId = cup.id;
+      club.nextCompetitionId = cup.id;
       expect(() => assertReferentialIntegrity(state)).toThrow(/must be a league/i);
     });
 
@@ -289,12 +289,12 @@ describe('schema and referential integrity', () => {
       state.seasons[0].competitionClubs[targetLeague.id] = [];
 
       const club = state.clubs['club:a'];
-      (club as any).strength = 'strong'; // allowed in current tier 1
-      (club as any).nextCompetitionId = targetLeague.id; // tier 2 does not allow strong
+      club.strength = 'strong'; // allowed in current tier 1
+      club.nextCompetitionId = targetLeague.id; // tier 2 does not allow strong
 
       expect(() => assertReferentialIntegrity(state)).toThrow(/strength strong is not allowed in nextCompetitionId tier 2/i);
 
-      (club as any).strength = 'average'; // allowed in both tier 1 and tier 2
+      club.strength = 'average'; // allowed in both tier 1 and tier 2
       expect(() => assertReferentialIntegrity(state)).not.toThrow();
     });
 
@@ -327,7 +327,7 @@ describe('schema and referential integrity', () => {
         standings: { 'competition:mini': [] },
       });
       state.seasons.push(season2);
-      (customLeague as any).createdSeasonId = season2.id;
+      customLeague.createdSeasonId = season2.id;
 
       // In season 1 (2025-26), customLeague is NOT in competitionClubs, which is allowed!
       expect(() => assertReferentialIntegrity(state)).not.toThrow();

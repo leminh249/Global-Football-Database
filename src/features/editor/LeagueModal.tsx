@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Input, Modal, Select } from '../../components/ui';
 import type { Competition, CompetitionTier, CountryId, GameState } from '../../domain/types';
@@ -44,15 +44,21 @@ function getOccupiedTiers(
   return occupied;
 }
 
-export function LeagueModal({
-  open,
+export function LeagueModal({ open, league, ...rest }: LeagueModalProps) {
+  if (!open) return null;
+  return <LeagueModalContent key={league?.id ?? 'new'} league={league} {...rest} />;
+}
+
+type LeagueModalContentProps = Omit<LeagueModalProps, 'open'>;
+
+function LeagueModalContent({
   state,
   league,
   currentClubCount,
   busy = false,
   onClose,
   onSave,
-}: LeagueModalProps) {
+}: LeagueModalContentProps) {
   const isEdit = Boolean(league);
 
   const countries = useMemo(
@@ -66,38 +72,21 @@ export function LeagueModal({
     return withFreeTier?.id ?? countries[0]?.id ?? '';
   }, [league, countries, state]);
 
-  const [name, setName] = useState('');
-  const [logo, setLogo] = useState<string | null>(null);
-  const [countryId, setCountryId] = useState<CountryId>('');
-  const [tier, setTier] = useState<CompetitionTier>(1);
-  const [teamCountInput, setTeamCountInput] = useState('18');
+  const initialTier: CompetitionTier = league
+    ? (league.tier ?? 1)
+    : ((defaultCountryId ? suggestLeagueTier(state, defaultCountryId) : 1) ?? 1);
+
+  const [name, setName] = useState(league?.name ?? '');
+  const [logo, setLogo] = useState<string | null>(league?.logo ?? null);
+  const [countryId, setCountryId] = useState<CountryId>(league ? (league.countryId ?? '') : defaultCountryId);
+  const [tier, setTier] = useState<CompetitionTier>(initialTier);
+  const [teamCountInput, setTeamCountInput] = useState(
+    league ? String(league.nextTeamCount ?? league.teamCount) : '18',
+  );
   const [nameError, setNameError] = useState<string | undefined>();
   const [tierError, setTierError] = useState<string | undefined>();
   const [teamCountError, setTeamCountError] = useState<string | undefined>();
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    if (league) {
-      setName(league.name);
-      setLogo(league.logo);
-      setCountryId(league.countryId ?? '');
-      setTier(league.tier ?? 1);
-      setTeamCountInput(String(league.nextTeamCount ?? league.teamCount));
-    } else {
-      const initialCountry = defaultCountryId;
-      const suggested = initialCountry ? suggestLeagueTier(state, initialCountry) : 1;
-      setName('');
-      setLogo(null);
-      setCountryId(initialCountry);
-      setTier(suggested ?? 1);
-      setTeamCountInput('18');
-    }
-    setNameError(undefined);
-    setTierError(undefined);
-    setTeamCountError(undefined);
-    setSubmitError(null);
-  }, [open, league, defaultCountryId, state]);
 
   const occupiedTiers = useMemo(
     () => (countryId ? getOccupiedTiers(state, countryId, league?.id) : new Set<CompetitionTier>()),
@@ -167,7 +156,7 @@ export function LeagueModal({
 
   return (
     <Modal
-      open={open}
+      open
       onClose={onClose}
       title={isEdit ? `Edit ${league?.name ?? 'league'}` : 'Add league'}
       footer={
