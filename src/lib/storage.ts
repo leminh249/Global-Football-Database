@@ -1,13 +1,9 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { loadClubs, loadCompetitions } from '../data/seedData';
 import { assertReferentialIntegrity, gameStateSchema } from '../domain/schema';
 import { currentSeason } from '../domain/selectors';
 import type { GameState } from '../domain/types';
 import { normalizeCareerDisplayNames } from './personNames';
 import { APP_VERSION, SCHEMA_VERSION } from './version';
-
-const SEED_CLUB_LOGOS = new Map(loadClubs().map((c) => [c.id, c.logo]));
-const SEED_COMP_LOGOS = new Map(loadCompetitions().map((c) => [c.id, c.logo]));
 
 export interface SavedWorldSummary {
   id: string;
@@ -119,18 +115,6 @@ function validateCareer(value: unknown): GameState | null {
     return null;
   }
   normalizeCareerDisplayNames(parsed.data);
-  for (const club of Object.values(parsed.data.clubs)) {
-    const latestLogo = SEED_CLUB_LOGOS.get(club.id);
-    if (latestLogo !== undefined) {
-      club.logo = latestLogo;
-    }
-  }
-  for (const comp of Object.values(parsed.data.competitions)) {
-    const latestLogo = SEED_COMP_LOGOS.get(comp.id);
-    if (latestLogo !== undefined) {
-      comp.logo = latestLogo;
-    }
-  }
   return parsed.data;
 }
 

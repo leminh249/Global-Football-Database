@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { assertReferentialIntegrity } from '../domain/schema';
 import type { GameState } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
@@ -45,6 +46,7 @@ export interface CareerStore {
   startNextSeason(): Promise<void>;
   simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
+  applyWorldEdit(edit: (draft: GameState) => void): Promise<boolean>;
   clearCareer(): Promise<void>;
   dismissError(): void;
 }
@@ -395,6 +397,32 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
+      }
+    },
+
+    async applyWorldEdit(edit) {
+      const { career, currentWorldId, currentWorldName, status } = get();
+      if (!career || !currentWorldId) {
+        set({ error: 'Load a world before editing' });
+        return false;
+      }
+      if (status === 'simulating' || status === 'loading') {
+        set({ error: 'Cannot edit world while simulation or loading is in progress' });
+        return false;
+      }
+
+      try {
+        const next = structuredClone(career);
+        edit(next);
+        next.updatedAt = new Date().toISOString();
+        assertReferentialIntegrity(next);
+        await saveWorld(currentWorldId, currentWorldName, next);
+        getSimulationClient().syncState(toWorkerState(next));
+        set({ career: next, status: 'ready', error: null });
+        return true;
+      } catch (error) {
+        set({ error: errorMessage(error) });
+        return false;
       }
     },
 

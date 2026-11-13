@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { makeGameState, makeSeason } from '../test/fixtures';
+import { makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason } from '../test/fixtures';
 import { mergeWorkerState, toWorkerState, useCareerStore } from './careerStore';
 
 const request = vi.fn();
@@ -35,6 +35,7 @@ beforeEach(() => {
   saveCareer.mockReset();
   loadCareer.mockReset();
   clearCareer.mockReset();
+  saveWorld.mockReset();
   useCareerStore.setState({
     career: null, status: 'ready', error: null, restoredFromBackup: false,
     currentWorldId: null, currentWorldName: '',
@@ -262,5 +263,147 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career?.seasons[0].currentWeek).toBe(6);
     expect(useCareerStore.getState().simulationProgress).toBeNull();
     expect(useCareerStore.getState().status).toBe('ready');
+  });
+});
+
+describe('applyWorldEdit', () => {
+  function makeValidState(updatedAt = '2026-01-01T00:00:00.000Z') {
+    const country = makeCountry({ id: 'country:eng' });
+    const competition = makeCompetition({ id: 'competition:eng-premier-league', teamCount: 1, tier: 1, type: 'league' });
+    const club = makeClub({ id: 'club:eng-arsenal', competitionId: competition.id, countryId: country.id });
+    const player = makePlayer({ id: 'player:eng-001', clubId: club.id, nationalityId: country.id, birthCountryId: country.id });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [competition.id]: [club.id] },
+      fixtures: [],
+      standings: { [competition.id]: [] },
+    });
+    return makeGameState({
+      updatedAt,
+      countries: { [country.id]: country },
+      competitions: { [competition.id]: competition },
+      clubs: { [club.id]: club },
+      players: { [player.id]: player },
+      staff: {},
+      referees: {},
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+  }
+
+  it('clones career, applies edit, validates, saves, syncs worker, and commits', async () => {
+    const initial = makeValidState('2026-01-01T00:00:00.000Z');
+    useCareerStore.setState({
+      career: initial,
+      status: 'ready',
+      currentWorldId: 'world-edit',
+      currentWorldName: 'Editable World',
+    });
+    saveWorld.mockResolvedValue({
+      id: 'world-edit',
+      name: 'Editable World',
+      seed: initial.seed,
+      updatedAt: '2026-11-13T00:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 2,
+    });
+
+    const ok = await useCareerStore.getState().applyWorldEdit((draft) => {
+      draft.clubs['club:eng-arsenal'].name = 'Edited Arsenal';
+      draft.clubs['club:eng-arsenal'].logo = 'data:image/png;base64,edited';
+    });
+
+    expect(ok).toBe(true);
+    expect(initial.clubs['club:eng-arsenal'].name).toBe('Arsenal');
+    expect(useCareerStore.getState().career?.clubs['club:eng-arsenal'].name).toBe('Edited Arsenal');
+    expect(useCareerStore.getState().career?.clubs['club:eng-arsenal'].logo).toBe('data:image/png;base64,edited');
+    expect(useCareerStore.getState().career?.updatedAt).not.toBe('2026-01-01T00:00:00.000Z');
+    expect(useCareerStore.getState().error).toBeNull();
+    expect(saveWorld).toHaveBeenCalledWith(
+      'world-edit',
+      'Editable World',
+      expect.objectContaining({
+        clubs: expect.objectContaining({
+          'club:eng-arsenal': expect.objectContaining({ name: 'Edited Arsenal' }),
+        }),
+      }),
+    );
+    expect(syncState).toHaveBeenCalledWith(toWorkerState(useCareerStore.getState().career!));
+  });
+
+  it('requires a loaded career and currentWorldId', async () => {
+    useCareerStore.setState({ career: null, currentWorldId: null, status: 'ready' });
+    const okNoCareer = await useCareerStore.getState().applyWorldEdit(() => {});
+    expect(okNoCareer).toBe(false);
+    expect(useCareerStore.getState().error).toBeTruthy();
+    expect(saveWorld).not.toHaveBeenCalled();
+
+    useCareerStore.setState({ career: makeGameState(), currentWorldId: null, status: 'ready', error: null });
+    const okNoWorld = await useCareerStore.getState().applyWorldEdit(() => {});
+    expect(okNoWorld).toBe(false);
+    expect(useCareerStore.getState().error).toBeTruthy();
+    expect(saveWorld).not.toHaveBeenCalled();
+  });
+
+  it('refuses to run while status is simulating or loading', async () => {
+    const initial = makeGameState();
+    for (const busyStatus of ['simulating', 'loading'] as const) {
+      useCareerStore.setState({
+        career: initial,
+        status: busyStatus,
+        currentWorldId: 'world-busy',
+        currentWorldName: 'Busy World',
+        error: null,
+      });
+
+      const ok = await useCareerStore.getState().applyWorldEdit((draft) => {
+        draft.clubs['club:eng-arsenal'].name = 'Should Not Apply';
+      });
+
+      expect(ok).toBe(false);
+      expect(useCareerStore.getState().career).toBe(initial);
+      expect(useCareerStore.getState().career?.clubs['club:eng-arsenal'].name).toBe('Arsenal');
+      expect(useCareerStore.getState().error).toBeTruthy();
+      expect(saveWorld).not.toHaveBeenCalled();
+      expect(syncState).not.toHaveBeenCalled();
+    }
+  });
+
+  it('keeps previous career and sets error when edit, integrity check, or save fails', async () => {
+    const initial = makeValidState();
+    useCareerStore.setState({
+      career: initial,
+      status: 'ready',
+      currentWorldId: 'world-fail',
+      currentWorldName: 'Fail World',
+      error: null,
+    });
+
+    const okThrow = await useCareerStore.getState().applyWorldEdit(() => {
+      throw new Error('Edit failed');
+    });
+    expect(okThrow).toBe(false);
+    expect(useCareerStore.getState().career).toBe(initial);
+    expect(useCareerStore.getState().error).toBe('Edit failed');
+    expect(saveWorld).not.toHaveBeenCalled();
+
+    const okIntegrity = await useCareerStore.getState().applyWorldEdit((draft) => {
+      draft.clubs['club:eng-arsenal'].competitionId = 'competition:does-not-exist';
+    });
+    expect(okIntegrity).toBe(false);
+    expect(useCareerStore.getState().career).toBe(initial);
+    expect(useCareerStore.getState().error).toBeTruthy();
+    expect(saveWorld).not.toHaveBeenCalled();
+
+    saveWorld.mockRejectedValueOnce(new Error('IndexedDB write failed'));
+    const okSaveFail = await useCareerStore.getState().applyWorldEdit((draft) => {
+      draft.clubs['club:eng-arsenal'].name = 'Unsaved Edit';
+    });
+    expect(okSaveFail).toBe(false);
+    expect(useCareerStore.getState().career).toBe(initial);
+    expect(useCareerStore.getState().career?.clubs['club:eng-arsenal'].name).toBe('Arsenal');
+    expect(useCareerStore.getState().error).toBe('IndexedDB write failed');
+    expect(syncState).not.toHaveBeenCalled();
   });
 });

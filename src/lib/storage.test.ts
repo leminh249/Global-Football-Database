@@ -165,4 +165,54 @@ describe('career storage', () => {
 
     expect(loaded?.record.state.players[player.id].displayName).toBe('Sam Green');
   });
+
+  it('preserves edited logos and names on seeded clubs and competitions across save and reload', async () => {
+    const country = makeCountry({ id: 'country:eng' });
+    const competition = makeCompetition({
+      id: 'competition:eng-premier-league',
+      name: 'Custom Premier League',
+      logo: 'data:image/png;base64,custom-comp-logo',
+      teamCount: 1,
+      tier: 1,
+      type: 'league',
+    });
+    const club = makeClub({
+      id: 'club:eng-arsenal',
+      name: 'Custom Arsenal',
+      logo: 'data:image/png;base64,custom-club-logo',
+      competitionId: competition.id,
+      countryId: country.id,
+    });
+    const player = makePlayer({
+      id: 'player:eng-001',
+      clubId: club.id,
+      nationalityId: country.id,
+      birthCountryId: country.id,
+    });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [competition.id]: [club.id] },
+      fixtures: [],
+      standings: { [competition.id]: [] },
+    });
+    const state = makeGameState({
+      seed: 'logo-persist',
+      countries: { [country.id]: country },
+      competitions: { [competition.id]: competition },
+      clubs: { [club.id]: club },
+      players: { [player.id]: player },
+      staff: {},
+      referees: {},
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    await saveWorld('world-logos', 'Logo World', state);
+    const loaded = await loadWorld('world-logos');
+
+    expect(loaded?.record.state.clubs[club.id].logo).toBe('data:image/png;base64,custom-club-logo');
+    expect(loaded?.record.state.clubs[club.id].name).toBe('Custom Arsenal');
+    expect(loaded?.record.state.competitions[competition.id].logo).toBe('data:image/png;base64,custom-comp-logo');
+    expect(loaded?.record.state.competitions[competition.id].name).toBe('Custom Premier League');
+  });
 });
