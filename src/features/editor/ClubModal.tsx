@@ -143,8 +143,6 @@ export function ClubModal({
 
   const isPendingMoveSelected = Boolean(club && competitionId && competitionId !== club.competitionId);
   const currentLeagueName = club ? state.competitions[club.competitionId]?.name ?? club.competitionId : '';
-  const pendingTargetName =
-    club?.nextCompetitionId ? state.competitions[club.nextCompetitionId]?.name ?? club.nextCompetitionId : '';
 
   return (
     <Modal
@@ -194,11 +192,9 @@ export function ClubModal({
           onChange={(e) => handleLeagueChange(e.target.value)}
           disabled={busy}
           hint={
-            club?.nextCompetitionId
-              ? `Currently: ${currentLeagueName}. Moves to: ${pendingTargetName} next season.`
-              : isPendingMoveSelected && selectedLeague
-                ? `Currently: ${currentLeagueName}. Moves to: ${selectedLeague.name} next season.`
-                : undefined
+            isPendingMoveSelected && selectedLeague
+              ? `Currently: ${currentLeagueName}. Moves to: ${selectedLeague.name} next season.`
+              : undefined
           }
         >
           {leaguesByCountry.map((group) => (

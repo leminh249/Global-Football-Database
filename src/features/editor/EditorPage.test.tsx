@@ -254,6 +254,14 @@ describe('EditorPage', () => {
     dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText(/Currently: Premier League\. Moves to: Championship next season\./i)).toBeInTheDocument();
 
+    // Changing to another league updates the hint dynamically
+    fireEvent.change(within(dialog).getByLabelText(/League/i), { target: { value: 'competition:esp-t1' } });
+    expect(within(dialog).getByText(/Currently: Premier League\. Moves to: La Liga next season\./i)).toBeInTheDocument();
+
+    // Reverting to current league clears the pending move hint
+    fireEvent.change(within(dialog).getByLabelText(/League/i), { target: { value: 'competition:eng-t1' } });
+    expect(within(dialog).queryByText(/Moves to:/i)).not.toBeInTheDocument();
+
     // Edit Arsenal and change league to Championship -> label changes and legalStrengthsForMove applies
     fireEvent.click(within(dialog).getByRole('button', { name: /Cancel/i }));
     const arsenalRow = screen.getByText('Arsenal').closest('tr')!;
