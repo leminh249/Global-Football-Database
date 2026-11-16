@@ -10,6 +10,8 @@ import type { ServerConfig } from './config.ts';
 import { ApiError } from './http.ts';
 
 const SCRYPT_OPTIONS = { N: 16384, r: 8, p: 1 };
+// One scrypt always runs on login so unknown-email responses match wrong-password timing.
+const DUMMY_HASH = hashPassword(randomBytes(16).toString('base64url'));
 
 function scryptAsync(password: string, salt: Buffer, keylen: number): Promise<Buffer> {
   return new Promise((resolve, reject) => {
@@ -34,9 +36,11 @@ export async function verifyPassword(password: string, stored: string): Promise<
   if (parts.length !== 6 || parts[0] !== 'scrypt') return false;
   const [, n, r, p, salt, key] = parts;
   if (n !== '16384' || r !== '8' || p !== '1') return false;
+  const saltBytes = Buffer.from(salt, 'base64url');
   const expected = Buffer.from(key, 'base64url');
-  const actual = await scryptAsync(password, Buffer.from(salt, 'base64url'), expected.length);
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
+  if (saltBytes.length !== 16 || expected.length !== 64) return false;
+  const actual = await scryptAsync(password, saltBytes, 64);
+  return timingSafeEqual(actual, expected);
 }
 
 export async function createSession(
@@ -120,7 +124,7 @@ export function registerAuthRoutes(app: Express, pool: Pool, config: ServerConfi
       [email],
     );
     const row = rows[0];
-    const valid = row ? await verifyPassword(password, row.password_hash) : false;
+    const valid = await verifyPassword(password, row ? row.password_hash : await DUMMY_HASH);
     if (!row || !valid) {
       throw new ApiError(401, 'unauthorized', 'Invalid email or password');
     }
@@ -168,7 +172,8 @@ function createRateLimiter(windowMs: number, max: number): RequestHandler {
       res.status(429).json({ error: 'rate_limited' });
       return;
     }
-    const email = typeof req.body?.email === 'string' ? req.body.email.toLowerCase() : null;
+    const email =
+      typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : null;
     if (email && !consume(`email:${email}`, now)) {
       res.status(429).json({ error: 'rate_limited' });
       return;

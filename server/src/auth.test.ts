@@ -123,7 +123,35 @@ describe('auth', () => {
     });
 
     expect(res.status).toBe(401);
-    expect(await res.json()).toMatchObject({ error: 'unauthorized' });
+    expect(await res.json()).toEqual({
+      error: 'unauthorized',
+      message: 'Invalid email or password',
+    });
+  });
+
+  it('rejects an unknown email with the same generic 401', async () => {
+    const res = await postJson(server.baseUrl, '/api/auth/login', {
+      email: 'ghost@example.com',
+      password,
+    });
+
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({
+      error: 'unauthorized',
+      message: 'Invalid email or password',
+    });
+  });
+
+  it('logs in with padded and case-variant emails', async () => {
+    await registerUser(server.baseUrl, 'trim@example.com');
+
+    const res = await postJson(server.baseUrl, '/api/auth/login', {
+      email: '  TRIM@example.com ',
+      password,
+    });
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ user: { email: 'trim@example.com' } });
   });
 
   it('rejects and deletes an expired session', async () => {
@@ -178,6 +206,11 @@ describe('password hashing', () => {
   it('rejects malformed stored hashes', async () => {
     await expect(verifyPassword(password, 'not-a-hash')).resolves.toBe(false);
   });
+
+  it('rejects stored hashes with short or empty salt and key segments', async () => {
+    await expect(verifyPassword(password, 'scrypt$16384$8$1$$')).resolves.toBe(false);
+    await expect(verifyPassword(password, 'scrypt$16384$8$1$AAAA$')).resolves.toBe(false);
+  });
 });
 
 describe('auth rate limit', () => {
@@ -207,6 +240,35 @@ describe('auth rate limit', () => {
     });
     expect(blocked.status).toBe(429);
     expect(await blocked.json()).toMatchObject({ error: 'rate_limited' });
+  });
+});
+
+describe('auth rate limit per email', () => {
+  let limited: TestServer;
+  beforeAll(async () => {
+    // trustProxy lets each request fake a distinct client IP, so only the email budget can trip.
+    limited = await startTestServer({ authRateWindowMs: 60_000, authRateMax: 2, trustProxy: '1' });
+  });
+  afterAll(async () => {
+    await limited.close();
+  });
+
+  it('shares one budget across padded and case-variant emails', async () => {
+    const emails = [' A@B.COM ', 'a@b.com', 'a@b.com'];
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < emails.length; attempt += 1) {
+      const res = await fetch(`${limited.baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-forwarded-for': `10.9.0.${attempt}`,
+        },
+        body: JSON.stringify({ email: emails[attempt], password }),
+      });
+      statuses.push(res.status);
+    }
+
+    expect(statuses).toEqual([401, 401, 429]);
   });
 });
 
