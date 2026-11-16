@@ -246,8 +246,9 @@ describe('auth rate limit', () => {
 describe('auth rate limit per email', () => {
   let limited: TestServer;
   beforeAll(async () => {
-    // trustProxy lets each request fake a distinct client IP, so only the email budget can trip.
-    limited = await startTestServer({ authRateWindowMs: 60_000, authRateMax: 2, trustProxy: '1' });
+    // trustProxy as hop count (number) makes each request's fake X-Forwarded-For a distinct
+    // client IP, so only the email budget can trip.
+    limited = await startTestServer({ authRateWindowMs: 60_000, authRateMax: 2, trustProxy: 1 });
   });
   afterAll(async () => {
     await limited.close();
