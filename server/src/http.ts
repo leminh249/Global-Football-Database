@@ -31,6 +31,18 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
 
+  // body-parser failures (express.json) surface as typed http-errors, not ApiError.
+  if (error instanceof Error && 'type' in error) {
+    if (error.type === 'entity.parse.failed') {
+      res.status(400).json({ error: 'invalid_json' });
+      return;
+    }
+    if (error.type === 'entity.too.large') {
+      res.status(413).json({ error: 'payload_too_large' });
+      return;
+    }
+  }
+
   console.error(error);
   res.status(500).json({ error: 'internal', message: 'Internal server error' });
 };
