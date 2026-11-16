@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { WorldSummary } from './worlds.ts';
 import {
   registerUser,
   startTestServer,
@@ -65,6 +66,60 @@ async function seedWorld(
     ],
   );
   return { current, previous };
+}
+
+type PutOptions = {
+  baseRevision?: number;
+  overwriteRevision?: number;
+  name?: string;
+  seed?: string;
+  seasonYear?: number;
+  currentWeek?: number;
+  clubCount?: number;
+  contentSha?: string;
+  /** `null` omits the header entirely. */
+  stateSha?: string | null;
+  /** Send identity JSON instead of gzip. */
+  identity?: boolean;
+  /** Send these exact uncompressed bytes instead of JSON.stringify(state). */
+  rawBody?: Buffer;
+};
+
+async function putWorld(
+  baseUrl: string,
+  cookie: string,
+  id: string,
+  state: unknown,
+  opts: PutOptions = {},
+): Promise<Response> {
+  const raw = opts.rawBody ?? Buffer.from(JSON.stringify(state), 'utf8');
+  const body = opts.identity ? raw : gzipSync(raw);
+  const headers: Record<string, string> = {
+    cookie,
+    'content-type': 'application/json',
+    'x-content-sha256': opts.contentSha ?? createHash('sha256').update(body).digest('hex'),
+  };
+  const stateSha = opts.stateSha === null ? null : (opts.stateSha ?? createHash('sha256').update(raw).digest('hex'));
+  if (stateSha) headers['x-state-sha256'] = stateSha;
+  if (!opts.identity) headers['x-world-encoding'] = 'gzip';
+  if (opts.baseRevision !== undefined) headers['x-base-revision'] = String(opts.baseRevision);
+  if (opts.overwriteRevision !== undefined) headers['x-overwrite-revision'] = String(opts.overwriteRevision);
+  const params = new URLSearchParams({
+    name: opts.name ?? `World ${id}`,
+    seed: opts.seed ?? `seed-${id}`,
+    seasonYear: String(opts.seasonYear ?? 2026),
+    currentWeek: String(opts.currentWeek ?? 12),
+    clubCount: String(opts.clubCount ?? 20),
+  });
+  return fetch(`${baseUrl}/api/worlds/${id}?${params}`, {
+    method: 'PUT',
+    headers,
+    body,
+  });
+}
+
+function asSummary(res: Response): Promise<WorldSummary> {
+  return res.json() as Promise<WorldSummary>;
 }
 
 describe('worlds', () => {
@@ -202,5 +257,222 @@ describe('worlds', () => {
       headers: { cookie: stranger.cookie },
     });
     expect(unknown.status).toBe(404);
+  });
+
+  it('creates a world and reports revision 1', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    const res = await putWorld(server.baseUrl, cookie, 'w-create', { world: 'w-create' });
+
+    expect(res.status).toBe(201);
+    const summary = await asSummary(res);
+    expect(summary.id).toBe('w-create');
+    expect(summary.name).toBe('World w-create');
+    expect(summary.seed).toBe('seed-w-create');
+    expect(summary.seasonYear).toBe(2026);
+    expect(summary.currentWeek).toBe(12);
+    expect(summary.clubCount).toBe(20);
+    expect(summary.revision).toBe(1);
+    expect(summary.sizeBytes).toBeGreaterThan(0);
+    expect(summary.updatedAt).toBeTruthy();
+  });
+
+  it('updates with a base revision and moves the old state to previous', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    const v1 = { world: 'w-update', version: 'v1' };
+    await putWorld(server.baseUrl, cookie, 'w-update', v1);
+
+    const updated = await putWorld(server.baseUrl, cookie, 'w-update', { version: 'v2' }, {
+      baseRevision: 1,
+    });
+    expect(updated.status).toBe(200);
+    expect((await asSummary(updated)).revision).toBe(2);
+
+    const prev = await fetch(`${server.baseUrl}/api/worlds/w-update?version=previous`, {
+      headers: { cookie },
+    });
+    expect(prev.status).toBe(200);
+    expect(prev.headers.get('x-world-revision')).toBe('1');
+    expect(JSON.parse(gunzipSync(Buffer.from(await prev.arrayBuffer())).toString('utf8'))).toEqual(v1);
+  });
+
+  it('guards updates with revision checks', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v1' });
+    await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v2' }, { baseRevision: 1 });
+
+    const stale = await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v3' }, {
+      baseRevision: 1,
+    });
+    expect(stale.status).toBe(409);
+    const conflict = (await stale.json()) as { error: string; world: { revision: number } };
+    expect(conflict.error).toBe('conflict');
+    expect(conflict.world.revision).toBe(2);
+
+    expect((await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v3' }, {})).status).toBe(409);
+
+    const forced = await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v3' }, {
+      overwriteRevision: 2,
+    });
+    expect(forced.status).toBe(200);
+    expect((await asSummary(forced)).revision).toBe(3);
+
+    expect((await putWorld(server.baseUrl, cookie, 'w-guard', { version: 'v4' }, {
+      overwriteRevision: 2,
+    })).status).toBe(409);
+  });
+
+  it('returns 404 when the base revision points at a world deleted elsewhere', async () => {
+    const { cookie, user } = await registerUser(server.baseUrl);
+    await putWorld(server.baseUrl, cookie, 'w-gone', { version: 'v1' });
+    await server.pool.query('delete from worlds where user_id = $1 and id = $2', [user.id, 'w-gone']);
+
+    const res = await putWorld(server.baseUrl, cookie, 'w-gone', { version: 'v2' }, {
+      baseRevision: 99,
+    });
+
+    expect(res.status).toBe(404);
+  });
+
+  it('keeps the overwritten state as previous after a forced overwrite', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    await putWorld(server.baseUrl, cookie, 'w-over', { version: 'v1' });
+    await putWorld(server.baseUrl, cookie, 'w-over', { version: 'v2' }, { baseRevision: 1 });
+
+    const forced = await putWorld(server.baseUrl, cookie, 'w-over', { version: 'v3' }, {
+      overwriteRevision: 2,
+    });
+    expect(forced.status).toBe(200);
+
+    const prev = await fetch(`${server.baseUrl}/api/worlds/w-over?version=previous`, {
+      headers: { cookie },
+    });
+    expect(prev.status).toBe(200);
+    expect(prev.headers.get('x-world-revision')).toBe('2');
+    expect(JSON.parse(gunzipSync(Buffer.from(await prev.arrayBuffer())).toString('utf8'))).toEqual({
+      version: 'v2',
+    });
+  });
+
+  it('rejects tampered content and state hashes', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    const tamperedContent = await putWorld(server.baseUrl, cookie, 'w-hash1', { version: 1 }, {
+      contentSha: '0'.repeat(64),
+    });
+    expect(tamperedContent.status).toBe(400);
+
+    const tamperedState = await putWorld(server.baseUrl, cookie, 'w-hash2', { version: 1 }, {
+      stateSha: '0'.repeat(64),
+    });
+    expect(tamperedState.status).toBe(400);
+  });
+
+  it('accepts an identity body and stores it gzipped', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    const state = { world: 'w-plain', version: 'identity' };
+
+    const res = await putWorld(server.baseUrl, cookie, 'w-plain', state, { identity: true });
+    expect(res.status).toBe(201);
+
+    const dl = await fetch(`${server.baseUrl}/api/worlds/w-plain`, { headers: { cookie } });
+    const stored = Buffer.from(await dl.arrayBuffer());
+    expect(stored.equals(gzipSync(Buffer.from(JSON.stringify(state), 'utf8')))).toBe(true);
+  });
+
+  it('rejects malformed gzip bodies', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    const raw = Buffer.from(JSON.stringify({ version: 1 }), 'utf8');
+
+    const res = await fetch(
+      `${server.baseUrl}/api/worlds/w-badzip?name=N&seed=S&seasonYear=2026&currentWeek=1&clubCount=0`,
+      {
+        method: 'PUT',
+        headers: {
+          cookie,
+          'content-type': 'application/octet-stream',
+          'x-world-encoding': 'gzip',
+          'x-content-sha256': createHash('sha256').update(raw).digest('hex'),
+          'x-state-sha256': createHash('sha256').update(raw).digest('hex'),
+        },
+        body: raw,
+      },
+    );
+
+    expect(res.status).toBe(400);
+  });
+
+  it('rejects invalid ids and metadata', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    expect((await putWorld(server.baseUrl, cookie, 'bad id', {})).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'x'.repeat(101), {})).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'w-meta', {}, { name: 'y'.repeat(201) })).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'w-meta', {}, { seed: '' })).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'w-meta', {}, { seasonYear: 1899 })).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'w-meta', {}, { currentWeek: 41 })).status).toBe(400);
+    expect((await putWorld(server.baseUrl, cookie, 'w-meta', {}, { clubCount: 5001 })).status).toBe(400);
+  });
+
+  it('requires a session to upload', async () => {
+    const res = await fetch(
+      `${server.baseUrl}/api/worlds/w-noauth?name=N&seed=S&seasonYear=2026&currentWeek=1&clubCount=0`,
+      { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{"v":1}' },
+    );
+
+    expect(res.status).toBe(401);
+  });
+
+  it('hides other users worlds behind 404 on upload', async () => {
+    const owner = await registerUser(server.baseUrl);
+    await putWorld(server.baseUrl, owner.cookie, 'w-owned', { version: 1 });
+    const stranger = await registerUser(server.baseUrl);
+
+    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-owned', { version: 2 }, {})).status).toBe(404);
+    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-owned', { version: 2 }, {
+      overwriteRevision: 1,
+    })).status).toBe(404);
+  });
+
+  it('serializes concurrent updates: exactly one 200 and one 409', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    await putWorld(server.baseUrl, cookie, 'w-race', { version: 'v1' });
+
+    const results = await Promise.all([
+      putWorld(server.baseUrl, cookie, 'w-race', { version: 'v2' }, { baseRevision: 1 }),
+      putWorld(server.baseUrl, cookie, 'w-race', { version: 'v3' }, { baseRevision: 1 }),
+    ]);
+
+    expect(results.map((res) => res.status).sort()).toEqual([200, 409]);
+  });
+
+  it('rejects request bodies over maxWorldBytes with 413', async () => {
+    const small = await startTestServer({ maxWorldBytes: 1024 });
+    try {
+      const { cookie } = await registerUser(small.baseUrl);
+
+      const res = await putWorld(small.baseUrl, cookie, 'w-big', null, {
+        rawBody: Buffer.from(crypto.getRandomValues(new Uint8Array(2048))),
+      });
+
+      expect(res.status).toBe(413);
+    } finally {
+      await small.close();
+    }
+  });
+
+  it('rejects decompressed states over maxStateBytes with 413', async () => {
+    const limited = await startTestServer({ maxStateBytes: 1024 * 1024 });
+    try {
+      const { cookie } = await registerUser(limited.baseUrl);
+
+      const res = await putWorld(limited.baseUrl, cookie, 'w-bomb', null, {
+        rawBody: Buffer.alloc(2 * 1024 * 1024),
+      });
+
+      expect(res.status).toBe(413);
+    } finally {
+      await limited.close();
+    }
   });
 });

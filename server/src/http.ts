@@ -4,12 +4,14 @@ import type { ErrorRequestHandler, RequestHandler } from 'express';
 export class ApiError extends Error {
   status: number;
   code: string;
+  details?: Record<string, unknown>;
 
-  constructor(status: number, code: string, message: string) {
+  constructor(status: number, code: string, message: string, details?: Record<string, unknown>) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -27,7 +29,7 @@ export const securityHeaders: RequestHandler = (_req, res, next) => {
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof ApiError) {
-    res.status(error.status).json({ error: error.code, message: error.message });
+    res.status(error.status).json({ error: error.code, message: error.message, ...error.details });
     return;
   }
 

@@ -1,5 +1,6 @@
-import { gunzipSync } from 'node:zlib';
-import type { Express } from 'express';
+import { createHash } from 'node:crypto';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import express, { type Express, type Request } from 'express';
 import type { Pool } from 'pg';
 import { getAuthUser, requireAuth } from './auth.ts';
 import type { ServerConfig } from './config.ts';
@@ -39,6 +40,16 @@ type WorldRow = {
 
 type SummaryRow = Pick<WorldRow, 'id' | 'name' | 'seed' | 'season_year' | 'current_week' | 'club_count' | 'revision' | 'size_bytes' | 'updated_at'>;
 
+const SUMMARY_COLUMNS = 'id, name, seed, season_year, current_week, club_count, revision, size_bytes, updated_at';
+
+type WorldMeta = {
+  name: string;
+  seed: string;
+  seasonYear: number;
+  currentWeek: number;
+  clubCount: number;
+};
+
 export function toWorldSummary(row: SummaryRow): WorldSummary {
   return {
     id: row.id,
@@ -53,8 +64,132 @@ export function toWorldSummary(row: SummaryRow): WorldSummary {
   };
 }
 
-export function registerWorldRoutes(app: Express, pool: Pool, _config: ServerConfig): void {
+export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConfig): void {
   const withAuth = requireAuth(pool);
+  const parseWorldBody = express.raw({
+    type: ['application/json', 'application/octet-stream'],
+    limit: config.maxWorldBytes,
+    inflate: false,
+  });
+
+  app.put('/api/worlds/:id', withAuth, parseWorldBody, async (req, res) => {
+    const id = req.params.id;
+    if (typeof id !== 'string' || !WORLD_ID_PATTERN.test(id)) {
+      throw new ApiError(400, 'invalid_metadata', 'Invalid world id');
+    }
+    const body = req.body;
+    if (!Buffer.isBuffer(body) || body.length === 0) {
+      throw new ApiError(400, 'invalid_request', 'World state body required');
+    }
+
+    const contentHeader = readSha256Header(req, 'x-content-sha256');
+    if (createHash('sha256').update(body).digest('hex') !== contentHeader) {
+      throw new ApiError(400, 'invalid_hash', 'X-Content-SHA256 does not match the request body');
+    }
+
+    const mentionsGzip = (value: unknown) =>
+      typeof value === 'string' && value.toLowerCase().includes('gzip');
+    const isGzip =
+      mentionsGzip(req.headers['content-encoding']) ||
+      mentionsGzip(req.headers['x-world-encoding']) ||
+      (body[0] === 0x1f && body[1] === 0x8b);
+    let state: Buffer;
+    if (isGzip) {
+      try {
+        state = gunzipSync(body, { maxOutputLength: config.maxStateBytes });
+      } catch (error) {
+        if ((error as { code?: string }).code === 'ERR_BUFFER_TOO_LARGE') {
+          throw new ApiError(413, 'state_too_large', 'Decompressed state exceeds the size limit');
+        }
+        throw new ApiError(400, 'invalid_gzip', 'Malformed gzip body');
+      }
+    } else {
+      state = body;
+    }
+    const stateSha256 = readSha256Header(req, 'x-state-sha256');
+    if (createHash('sha256').update(state).digest('hex') !== stateSha256) {
+      throw new ApiError(400, 'invalid_hash', 'X-State-SHA256 does not match the state bytes');
+    }
+
+    // content_sha256 always describes the stored gzip layer; identity bodies are gzipped first.
+    const stored = isGzip ? body : gzipSync(body);
+    const storedContentSha = createHash('sha256').update(stored).digest('hex');
+    const meta = readMetadata(req);
+    const base = readRevisionHeader(req, 'x-base-revision');
+    const overwrite = readRevisionHeader(req, 'x-overwrite-revision');
+    const userId = getAuthUser(res).id;
+
+    const client = await pool.connect();
+    try {
+      await client.query('begin');
+      const locked = await client.query<WorldRow>(
+        'select * from worlds where user_id = $1 and id = $2 for update',
+        [userId, id],
+      );
+      const existing = locked.rows[0];
+      let status: number;
+      let row: SummaryRow;
+      if (existing) {
+        const guarded =
+          overwrite !== undefined
+            ? overwrite === existing.revision
+            : base !== undefined && base === existing.revision;
+        if (!guarded) {
+          throw new ApiError(409, 'conflict', 'World was changed by another device', {
+            world: toWorldSummary(existing),
+          });
+        }
+        const updated = await client.query<SummaryRow>(
+          `update worlds set
+             previous_state = state,
+             previous_content_sha256 = content_sha256,
+             previous_state_sha256 = state_sha256,
+             state = $3, content_sha256 = $4, state_sha256 = $5,
+             size_bytes = $6, revision = $7,
+             name = $8, seed = $9, season_year = $10, current_week = $11, club_count = $12,
+             updated_at = now()
+           where user_id = $1 and id = $2
+           returning ${SUMMARY_COLUMNS}`,
+          [
+            userId, id, stored, storedContentSha, stateSha256, state.length, existing.revision + 1,
+            meta.name, meta.seed, meta.seasonYear, meta.currentWeek, meta.clubCount,
+          ],
+        );
+        row = updated.rows[0];
+        status = 200;
+      } else {
+        // Ids are user-scoped, but a live id owned by anyone else must stay invisible: 404, never a create.
+        const taken = await client.query('select 1 from worlds where id = $1 limit 1', [id]);
+        if (
+          taken.rows.length > 0 ||
+          overwrite !== undefined ||
+          (base !== undefined && base !== 0)
+        ) {
+          throw new ApiError(404, 'not_found', 'World not found');
+        }
+        const inserted = await client.query<SummaryRow>(
+          `insert into worlds
+             (user_id, id, name, seed, season_year, current_week, club_count, revision,
+              state, content_sha256, state_sha256, size_bytes)
+           values ($1, $2, $3, $4, $5, $6, $7, 1, $8, $9, $10, $11)
+           returning ${SUMMARY_COLUMNS}`,
+          [
+            userId, id, meta.name, meta.seed, meta.seasonYear, meta.currentWeek, meta.clubCount,
+            stored, storedContentSha, stateSha256, state.length,
+          ],
+        );
+        row = inserted.rows[0];
+        status = 201;
+      }
+      await client.query('commit');
+      res.status(status).json(toWorldSummary(row));
+    } catch (error) {
+      await client.query('rollback').catch(() => undefined);
+      throw error;
+    } finally {
+      client.release();
+    }
+  });
 
   app.get('/api/worlds', withAuth, async (_req, res) => {
     const { rows } = await pool.query<SummaryRow>(
@@ -119,4 +254,53 @@ export function registerWorldRoutes(app: Express, pool: Pool, _config: ServerCon
     res.setHeader('X-World-Content-SHA256', contentSha256);
     res.send(state);
   });
+}
+
+function readMetadata(req: Request): WorldMeta {
+  return {
+    name: readMetaString(req.query.name, 'name'),
+    seed: readMetaString(req.query.seed, 'seed'),
+    seasonYear: readMetaInt(req.query.seasonYear, 'seasonYear', 1900, 3000),
+    currentWeek: readMetaInt(req.query.currentWeek, 'currentWeek', 1, 40),
+    clubCount: readMetaInt(req.query.clubCount, 'clubCount', 0, 5000),
+  };
+}
+
+function readMetaString(value: unknown, field: string): string {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 200) {
+    throw new ApiError(400, 'invalid_metadata', `Invalid ${field}`);
+  }
+  return value;
+}
+
+function readMetaInt(value: unknown, field: string, min: number, max: number): number {
+  const parsed = typeof value === 'string' ? Number(value) : Number.NaN;
+  if (!Number.isInteger(parsed) || parsed < min || parsed > max) {
+    throw new ApiError(400, 'invalid_metadata', `Invalid ${field}`);
+  }
+  return parsed;
+}
+
+function readRevisionHeader(req: Request, name: string): number | undefined {
+  const raw = readHeader(req, name);
+  if (raw === undefined) return undefined;
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 0) {
+    throw new ApiError(400, 'invalid_request', `Invalid ${name} header`);
+  }
+  return parsed;
+}
+
+function readSha256Header(req: Request, name: string): string {
+  const raw = readHeader(req, name);
+  if (!raw || !/^[0-9a-fA-F]{64}$/.test(raw)) {
+    throw new ApiError(400, 'invalid_hash', `Missing or malformed ${name}`);
+  }
+  return raw.toLowerCase();
+}
+
+function readHeader(req: Request, name: string): string | undefined {
+  const value = req.headers[name];
+  const first = Array.isArray(value) ? value[0] : value;
+  return first === '' ? undefined : first;
 }
