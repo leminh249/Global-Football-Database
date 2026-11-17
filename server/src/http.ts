@@ -43,6 +43,13 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
       res.status(413).json({ error: 'payload_too_large' });
       return;
     }
+    if (error.type === 'encoding.unsupported') {
+      res.status(415).json({
+        error: 'unsupported_encoding',
+        message: error instanceof Error ? error.message : 'Unsupported content encoding',
+      });
+      return;
+    }
   }
 
   console.error(error);

@@ -1,6 +1,11 @@
 import { createHash } from 'node:crypto';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import express, { type Express, type Request } from 'express';
+import express, {
+  type Express,
+  type NextFunction,
+  type Request,
+  type Response,
+} from 'express';
 import type { Pool } from 'pg';
 import { getAuthUser, requireAuth } from './auth.ts';
 import type { ServerConfig } from './config.ts';
@@ -72,7 +77,7 @@ export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConf
     inflate: false,
   });
 
-  app.put('/api/worlds/:id', withAuth, parseWorldBody, async (req, res) => {
+  app.put('/api/worlds/:id', withAuth, normalizeContentEncoding, parseWorldBody, async (req, res) => {
     const id = req.params.id;
     if (typeof id !== 'string' || !WORLD_ID_PATTERN.test(id)) {
       throw new ApiError(400, 'invalid_metadata', 'Invalid world id');
@@ -158,13 +163,9 @@ export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConf
         row = updated.rows[0];
         status = 200;
       } else {
-        // Ids are user-scoped, but a live id owned by anyone else must stay invisible: 404, never a create.
-        const taken = await client.query('select 1 from worlds where id = $1 limit 1', [id]);
-        if (
-          taken.rows.length > 0 ||
-          overwrite !== undefined ||
-          (base !== undefined && base !== 0)
-        ) {
+        // Guarded writes require an existing row for this user; ids are per-user, so an
+        // id owned by someone else is simply a fresh cloud world for this session.
+        if (overwrite !== undefined || (base !== undefined && base !== 0)) {
           throw new ApiError(404, 'not_found', 'World not found');
         }
         const inserted = await client.query<SummaryRow>(
@@ -172,6 +173,7 @@ export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConf
              (user_id, id, name, seed, season_year, current_week, club_count, revision,
               state, content_sha256, state_sha256, size_bytes)
            values ($1, $2, $3, $4, $5, $6, $7, 1, $8, $9, $10, $11)
+           on conflict (user_id, id) do nothing
            returning ${SUMMARY_COLUMNS}`,
           [
             userId, id, meta.name, meta.seed, meta.seasonYear, meta.currentWeek, meta.clubCount,
@@ -180,6 +182,21 @@ export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConf
         );
         row = inserted.rows[0];
         status = 201;
+        if (!row) {
+          // Lost a create race; READ COMMITTED now sees the committed winner.
+          const winner = (
+            await client.query<SummaryRow>(
+              `select ${SUMMARY_COLUMNS} from worlds where user_id = $1 and id = $2`,
+              [userId, id],
+            )
+          ).rows[0];
+          if (!winner) {
+            throw new ApiError(404, 'not_found', 'World not found');
+          }
+          throw new ApiError(409, 'conflict', 'World was created by another device', {
+            world: toWorldSummary(winner),
+          });
+        }
       }
       await client.query('commit');
       res.status(status).json(toWorldSummary(row));
@@ -303,4 +320,17 @@ function readHeader(req: Request, name: string): string | undefined {
   const value = req.headers[name];
   const first = Array.isArray(value) ? value[0] : value;
   return first === '' ? undefined : first;
+}
+
+// body-parser with inflate:false rejects Content-Encoding, but the design documents gzip
+// uploads via that header; normalize it onto X-World-Encoding, which the handler already reads.
+function normalizeContentEncoding(req: Request, _res: Response, next: NextFunction): void {
+  const encoding = readHeader(req, 'content-encoding');
+  if (encoding && encoding.toLowerCase().includes('gzip')) {
+    if (!readHeader(req, 'x-world-encoding')) {
+      req.headers['x-world-encoding'] = 'gzip';
+    }
+    delete req.headers['content-encoding'];
+  }
+  next();
 }

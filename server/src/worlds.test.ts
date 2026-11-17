@@ -12,7 +12,8 @@ import {
 
 let server: TestServer;
 beforeAll(async () => {
-  server = await startTestServer();
+  // This file registers ~20 users against one server; lift the default 20/10min IP limit.
+  server = await startTestServer({ authRateMax: 1000 });
 });
 afterAll(async () => {
   await server.close();
@@ -79,6 +80,10 @@ type PutOptions = {
   contentSha?: string;
   /** `null` omits the header entirely. */
   stateSha?: string | null;
+  /** Override or disable (`null`) the x-world-encoding header. */
+  worldEncoding?: string | null;
+  /** Raw content-encoding header (e.g. 'gzip', 'br'). */
+  contentEncoding?: string;
   /** Send identity JSON instead of gzip. */
   identity?: boolean;
   /** Send these exact uncompressed bytes instead of JSON.stringify(state). */
@@ -101,7 +106,13 @@ async function putWorld(
   };
   const stateSha = opts.stateSha === null ? null : (opts.stateSha ?? createHash('sha256').update(raw).digest('hex'));
   if (stateSha) headers['x-state-sha256'] = stateSha;
-  if (!opts.identity) headers['x-world-encoding'] = 'gzip';
+  const worldEncoding = opts.identity
+    ? null
+    : opts.worldEncoding !== undefined
+      ? opts.worldEncoding
+      : 'gzip';
+  if (worldEncoding) headers['x-world-encoding'] = worldEncoding;
+  if (opts.contentEncoding) headers['content-encoding'] = opts.contentEncoding;
   if (opts.baseRevision !== undefined) headers['x-base-revision'] = String(opts.baseRevision);
   if (opts.overwriteRevision !== undefined) headers['x-overwrite-revision'] = String(opts.overwriteRevision);
   const params = new URLSearchParams({
@@ -423,15 +434,87 @@ describe('worlds', () => {
     expect(res.status).toBe(401);
   });
 
-  it('hides other users worlds behind 404 on upload', async () => {
+  it('creates per-user rows for identical ids and keeps guarded writes 404', async () => {
     const owner = await registerUser(server.baseUrl);
-    await putWorld(server.baseUrl, owner.cookie, 'w-owned', { version: 1 });
+    const ownerState = { version: 'owner' };
+    await putWorld(server.baseUrl, owner.cookie, 'w-owned', ownerState, { name: 'Owner World' });
     const stranger = await registerUser(server.baseUrl);
 
-    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-owned', { version: 2 }, {})).status).toBe(404);
-    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-owned', { version: 2 }, {
+    const created = await putWorld(server.baseUrl, stranger.cookie, 'w-owned', { version: 'stranger' }, {
+      name: 'Stranger World',
+    });
+    expect(created.status).toBe(201);
+
+    const ownerDl = await fetch(`${server.baseUrl}/api/worlds/w-owned`, {
+      headers: { cookie: owner.cookie },
+    });
+    expect(ownerDl.status).toBe(200);
+    expect(ownerDl.headers.get('x-world-name')).toBe(encodeURIComponent('Owner World'));
+    expect(JSON.parse(gunzipSync(Buffer.from(await ownerDl.arrayBuffer())).toString('utf8'))).toEqual(ownerState);
+
+    const strangerDl = await fetch(`${server.baseUrl}/api/worlds/w-owned`, {
+      headers: { cookie: stranger.cookie },
+    });
+    expect(strangerDl.status).toBe(200);
+    expect(strangerDl.headers.get('x-world-name')).toBe(encodeURIComponent('Stranger World'));
+    expect(JSON.parse(gunzipSync(Buffer.from(await strangerDl.arrayBuffer())).toString('utf8'))).toEqual({
+      version: 'stranger',
+    });
+
+    // Guarded writes for ids the stranger has never created still 404.
+    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-guarded-none', { version: 2 }, {
       overwriteRevision: 1,
     })).status).toBe(404);
+    expect((await putWorld(server.baseUrl, stranger.cookie, 'w-guarded-none', { version: 2 }, {
+      baseRevision: 1,
+    })).status).toBe(404);
+  });
+
+  it('serializes concurrent creates: exactly one 201 and one 409', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    const results = await Promise.all([
+      putWorld(server.baseUrl, cookie, 'w-create-race', { version: 'v1' }, { name: 'First' }),
+      putWorld(server.baseUrl, cookie, 'w-create-race', { version: 'v2' }, { name: 'Second' }),
+    ]);
+
+    expect(results.map((res) => res.status).sort()).toEqual([201, 409]);
+    const conflict = (await results.find((res) => res.status === 409)!.json()) as {
+      error: string;
+      world: { revision: number };
+    };
+    expect(conflict.error).toBe('conflict');
+    expect(conflict.world.revision).toBe(1);
+
+    const list = await fetch(`${server.baseUrl}/api/worlds`, { headers: { cookie } });
+    const body = (await list.json()) as { worlds: unknown[] };
+    expect(body.worlds).toHaveLength(1);
+  });
+
+  it('accepts a documented content-encoding: gzip upload without x-world-encoding', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+    const state = { world: 'w-ce-gzip', version: 'v1' };
+
+    const res = await putWorld(server.baseUrl, cookie, 'w-ce-gzip', state, {
+      contentEncoding: 'gzip',
+      worldEncoding: null,
+    });
+    expect(res.status).toBe(201);
+
+    const dl = await fetch(`${server.baseUrl}/api/worlds/w-ce-gzip`, { headers: { cookie } });
+    const stored = Buffer.from(await dl.arrayBuffer());
+    expect(stored.equals(gzipSync(Buffer.from(JSON.stringify(state), 'utf8')))).toBe(true);
+  });
+
+  it('rejects unsupported content encodings with 415', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    const res = await putWorld(server.baseUrl, cookie, 'w-ce-br', { version: 1 }, {
+      contentEncoding: 'br',
+      worldEncoding: null,
+    });
+
+    expect(res.status).toBe(415);
   });
 
   it('serializes concurrent updates: exactly one 200 and one 409', async () => {
