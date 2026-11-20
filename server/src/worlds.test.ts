@@ -558,4 +558,111 @@ describe('worlds', () => {
       await limited.close();
     }
   });
+
+  it('rejects delete without auth', async () => {
+    const res = await fetch(`${server.baseUrl}/api/worlds/w1`, { method: 'DELETE' });
+    expect(res.status).toBe(401);
+  });
+
+  it('rejects delete with missing revision header', async () => {
+    const { cookie, user } = await registerUser(server.baseUrl);
+    await seedWorld(server.pool, user.id, 'w-del-missing');
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/w-del-missing`, {
+      method: 'DELETE',
+      headers: { cookie },
+    });
+
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toBe('invalid_revision');
+  });
+
+  it('rejects delete with malformed revision header', async () => {
+    const { cookie, user } = await registerUser(server.baseUrl);
+    await seedWorld(server.pool, user.id, 'w-del-badrev');
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/w-del-badrev`, {
+      method: 'DELETE',
+      headers: { cookie, 'x-expected-revision': 'abc' },
+    });
+
+    expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: string };
+    expect(body.error).toBe('invalid_revision');
+  });
+
+  it('returns 409 conflict with current summary on stale delete revision', async () => {
+    const { cookie, user } = await registerUser(server.baseUrl);
+    await seedWorld(server.pool, user.id, 'w-del-stale', {
+      updatedAt: '2026-03-04T05:06:07.890Z',
+    });
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/w-del-stale`, {
+      method: 'DELETE',
+      headers: { cookie, 'x-expected-revision': '2' },
+    });
+
+    expect(res.status).toBe(409);
+    const body = (await res.json()) as { error: string; world: WorldSummary };
+    expect(body.error).toBe('conflict');
+    expect(body.world).toEqual({
+      id: 'w-del-stale',
+      name: 'World w-del-stale',
+      seed: 'seed-w-del-stale',
+      seasonYear: 2026,
+      currentWeek: 12,
+      clubCount: 20,
+      revision: 3,
+      sizeBytes: expect.any(Number),
+      updatedAt: '2026-03-04T05:06:07.890Z',
+    });
+  });
+
+  it('deletes with correct revision and removes it from list', async () => {
+    const { cookie, user } = await registerUser(server.baseUrl);
+    await seedWorld(server.pool, user.id, 'w-del-ok');
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/w-del-ok`, {
+      method: 'DELETE',
+      headers: { cookie, 'x-expected-revision': '3' },
+    });
+
+    expect(res.status).toBe(204);
+    expect(await res.text()).toBe('');
+
+    const list = await fetch(`${server.baseUrl}/api/worlds`, { headers: { cookie } });
+    const body = (await list.json()) as { worlds: WorldSummary[] };
+    expect(body.worlds.some((w) => w.id === 'w-del-ok')).toBe(false);
+  });
+
+  it('returns 404 deleting an unknown world', async () => {
+    const { cookie } = await registerUser(server.baseUrl);
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/no-such-world`, {
+      method: 'DELETE',
+      headers: { cookie, 'x-expected-revision': '1' },
+    });
+
+    expect(res.status).toBe(404);
+  });
+
+  it("returns 404 deleting another user's world and keeps the owner's row", async () => {
+    const owner = await registerUser(server.baseUrl);
+    await seedWorld(server.pool, owner.user.id, 'w-del-foreign');
+    const stranger = await registerUser(server.baseUrl);
+
+    const res = await fetch(`${server.baseUrl}/api/worlds/w-del-foreign`, {
+      method: 'DELETE',
+      headers: { cookie: stranger.cookie, 'x-expected-revision': '3' },
+    });
+
+    expect(res.status).toBe(404);
+
+    const row = await server.pool.query('select 1 from worlds where user_id = $1 and id = $2', [
+      owner.user.id,
+      'w-del-foreign',
+    ]);
+    expect(row.rowCount).toBe(1);
+  });
 });

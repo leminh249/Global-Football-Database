@@ -271,6 +271,41 @@ export function registerWorldRoutes(app: Express, pool: Pool, config: ServerConf
     res.setHeader('X-World-Content-SHA256', contentSha256);
     res.send(state);
   });
+
+  app.delete('/api/worlds/:id', withAuth, async (req, res) => {
+    const expected = readHeader(req, 'x-expected-revision');
+    const revision =
+      expected !== undefined && /^[0-9]+$/.test(expected) ? Number(expected) : NaN;
+    if (!Number.isInteger(revision)) {
+      throw new ApiError(400, 'invalid_revision', 'Missing or malformed X-Expected-Revision header');
+    }
+
+    const id = req.params.id;
+    if (typeof id !== 'string' || !WORLD_ID_PATTERN.test(id)) {
+      throw new ApiError(404, 'not_found', 'World not found');
+    }
+
+    const userId = getAuthUser(res).id;
+    const deleted = await pool.query<{ id: string }>(
+      'delete from worlds where user_id = $1 and id = $2 and revision = $3 returning id',
+      [userId, id, revision],
+    );
+    if (deleted.rowCount === 1) {
+      res.status(204).end();
+      return;
+    }
+
+    const current = await pool.query<SummaryRow>(
+      `select ${SUMMARY_COLUMNS} from worlds where user_id = $1 and id = $2`,
+      [userId, id],
+    );
+    if (current.rows[0]) {
+      throw new ApiError(409, 'conflict', 'World was changed by another device', {
+        world: toWorldSummary(current.rows[0]),
+      });
+    }
+    throw new ApiError(404, 'not_found', 'World not found');
+  });
 }
 
 function readMetadata(req: Request): WorldMeta {
