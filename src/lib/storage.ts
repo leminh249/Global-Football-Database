@@ -1,8 +1,7 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { assertReferentialIntegrity, gameStateSchema } from '../domain/schema';
 import { currentSeason } from '../domain/selectors';
 import type { GameState } from '../domain/types';
-import { normalizeCareerDisplayNames } from './personNames';
+import { validateCareer } from './careerValidation';
 import { APP_VERSION, SCHEMA_VERSION } from './version';
 
 export interface SavedWorldSummary {
@@ -103,19 +102,6 @@ export function openStorage(): Promise<IDBPDatabase<GfdDB>> {
     });
   }
   return dbPromise;
-}
-
-function validateCareer(value: unknown): GameState | null {
-  if (value === undefined || value === null) return null;
-  const parsed = gameStateSchema.safeParse(value);
-  if (!parsed.success) return null;
-  try {
-    assertReferentialIntegrity(parsed.data);
-  } catch {
-    return null;
-  }
-  normalizeCareerDisplayNames(parsed.data);
-  return parsed.data;
 }
 
 function metaFor(career: GameState): StorageMeta {
