@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createExportEnvelope } from '../../domain/schema';
 import { makeCompetition, makeGameState, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
@@ -51,5 +51,40 @@ describe('DataPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /replace current career/i }));
     await waitFor(() => expect(replaceCareer).toHaveBeenCalledWith(career));
+  });
+});
+
+describe('DataPage cloud-sync hash scroll', () => {
+  const scrollIntoView = vi.fn();
+  const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+
+  beforeEach(() => {
+    scrollIntoView.mockReset();
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+  });
+
+  afterEach(() => {
+    HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+  });
+
+  it('scrolls #cloud-sync into view when the route hash is #cloud-sync', () => {
+    render(
+      <MemoryRouter initialEntries={['/data#cloud-sync']}>
+        <DataPage />
+      </MemoryRouter>,
+    );
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView.mock.instances[0]).toBe(document.getElementById('cloud-sync'));
+  });
+
+  it('does not scroll when the route has no hash', () => {
+    render(
+      <MemoryRouter initialEntries={['/data']}>
+        <DataPage />
+      </MemoryRouter>,
+    );
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 });
