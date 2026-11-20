@@ -385,6 +385,39 @@ describe('cloud API client', () => {
       expect(result.summary.name).toBe(name);
       expect(result.summary.seed).toBe(seed);
     });
+
+    it('maps a failed body stream read to network with the original error text', async () => {
+      const response = new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.error(new Error('boom'));
+          },
+        }),
+      );
+      fetchMock.mockResolvedValue(response);
+
+      const thrown = await downloadCloudWorld('w1').catch((error: unknown) => error);
+      expect(thrown).toBeInstanceOf(CloudApiError);
+      expect(thrown).toMatchObject({
+        status: 200,
+        code: 'network',
+      });
+      expect((thrown as CloudApiError).message).toContain('boom');
+    });
+
+    it('maps malformed percent-encoding in a metadata header to integrity', async () => {
+      const response = await downloadResponse(makeGameState());
+      response.headers.set('X-World-Name', '%E0%A4%A');
+      fetchMock.mockResolvedValue(response);
+
+      const thrown = await downloadCloudWorld('w1').catch((error: unknown) => error);
+      expect(thrown).toBeInstanceOf(CloudApiError);
+      expect(thrown).toMatchObject({
+        status: 200,
+        code: 'integrity',
+        message: 'Cloud world metadata is malformed',
+      });
+    });
   });
 
   describe('deleteCloudWorld', () => {

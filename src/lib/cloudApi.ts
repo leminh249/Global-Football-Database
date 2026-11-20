@@ -188,18 +188,28 @@ async function gunzip(bytes: Uint8Array<ArrayBuffer>, status: number): Promise<U
   }
 }
 
-function summaryFromDownloadHeaders(headers: Headers, sizeBytes: number, fallbackId: string): CloudWorldSummary {
-  return {
-    id: headers.get('x-world-id') ?? fallbackId,
-    name: decodeURIComponent(headers.get('x-world-name') ?? ''),
-    seed: decodeURIComponent(headers.get('x-world-seed') ?? ''),
-    seasonYear: Number(headers.get('x-world-season-year')),
-    currentWeek: Number(headers.get('x-world-current-week')),
-    clubCount: Number(headers.get('x-world-club-count')),
-    revision: Number(headers.get('x-world-revision')),
-    sizeBytes,
-    updatedAt: headers.get('x-world-updated-at') ?? '',
-  };
+function summaryFromDownloadHeaders(
+  headers: Headers,
+  sizeBytes: number,
+  fallbackId: string,
+  status: number,
+): CloudWorldSummary {
+  try {
+    return {
+      id: headers.get('x-world-id') ?? fallbackId,
+      name: decodeURIComponent(headers.get('x-world-name') ?? ''),
+      seed: decodeURIComponent(headers.get('x-world-seed') ?? ''),
+      seasonYear: Number(headers.get('x-world-season-year')),
+      currentWeek: Number(headers.get('x-world-current-week')),
+      clubCount: Number(headers.get('x-world-club-count')),
+      revision: Number(headers.get('x-world-revision')),
+      sizeBytes,
+      updatedAt: headers.get('x-world-updated-at') ?? '',
+    };
+  } catch (cause) {
+    if (cause instanceof CloudApiError) throw cause;
+    throw new CloudApiError(status, 'integrity', 'Cloud world metadata is malformed');
+  }
 }
 
 export async function downloadCloudWorld(
@@ -216,7 +226,14 @@ export async function downloadCloudWorld(
   const response = await request(path);
   const status = response.status;
   const headers = response.headers;
-  const received = new Uint8Array(await response.arrayBuffer());
+  let received: Uint8Array<ArrayBuffer>;
+  try {
+    received = new Uint8Array(await response.arrayBuffer());
+  } catch (cause) {
+    if (cause instanceof CloudApiError) throw cause;
+    const detail = cause instanceof Error ? cause.message : String(cause);
+    throw new CloudApiError(status, 'network', `Could not read response body: ${detail}`);
+  }
   const encoding = headers.get('x-world-encoding');
   const stateSha256 = (headers.get('x-world-state-sha256') ?? '').toLowerCase();
 
@@ -250,7 +267,7 @@ export async function downloadCloudWorld(
   }
 
   return {
-    summary: summaryFromDownloadHeaders(headers, stateBytes.byteLength, id),
+    summary: summaryFromDownloadHeaders(headers, stateBytes.byteLength, id, status),
     state,
     isPrevious: headers.get('x-world-is-previous') === '1',
   };
