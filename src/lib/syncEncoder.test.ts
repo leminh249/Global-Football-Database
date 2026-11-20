@@ -201,28 +201,44 @@ describe('sync encoder', () => {
       await expect(second).resolves.toMatchObject({ stateSha256: expected.stateSha256 });
     });
 
-    it('rejects worker error events and clears pending requests', async () => {
+    it('rejects worker error events and discards the dead worker', async () => {
       const { FakeWorker, instances } = fakeWorkerClass();
       vi.stubGlobal('Worker', FakeWorker);
       const state = makeGameState();
+      const expected = await encodeWorldStateInMemory(state);
 
       const first = encoder.encodeWorldState(state);
       instances[0].emitError('crashed');
       await expect(first).rejects.toThrow(/crashed/);
 
+      // A worker that emitted an error is discarded; later calls use the fallback.
       const second = encoder.encodeWorldState(state);
-      expect(instances[0].postMessage.mock.calls[1][0]).toMatchObject({ id: 2 });
-      const expected = await encodeWorldStateInMemory(state);
-      instances[0].emit({
-        id: 2,
-        ok: true,
-        body: expected.body.slice().buffer,
-        encoding: expected.encoding,
-        contentSha256: expected.contentSha256,
-        stateSha256: expected.stateSha256,
-        sizeBytes: expected.sizeBytes,
-      });
       await expect(second).resolves.toMatchObject({ stateSha256: expected.stateSha256 });
+      expect(instances).toHaveLength(1);
+    });
+
+    it('times out a stalled worker, resolves in memory, and never reuses it', async () => {
+      const state = makeGameState();
+      vi.stubGlobal('CompressionStream', undefined);
+      const expected = await encodeWorldStateInMemory(state);
+
+      vi.useFakeTimers();
+      try {
+        const { FakeWorker, instances } = fakeWorkerClass();
+        vi.stubGlobal('Worker', FakeWorker);
+
+        const first = encoder.encodeWorldState(state);
+        expect(instances).toHaveLength(1);
+        // The fake worker never replies, so the 30 s per-request timeout must fire.
+        vi.advanceTimersByTime(30_000);
+        await expect(first).resolves.toMatchObject({ stateSha256: expected.stateSha256 });
+
+        const second = encoder.encodeWorldState(state);
+        await expect(second).resolves.toMatchObject({ stateSha256: expected.stateSha256 });
+        expect(instances).toHaveLength(1);
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     it('accepts an ArrayBufferView body and copies only its bytes', async () => {

@@ -24,9 +24,13 @@ type WorkerFailure = { id: number; ok: false; error: string };
 
 type WorkerResponse = WorkerSuccess | WorkerFailure;
 
+const WORKER_TIMEOUT_MS = 30_000;
+
 type PendingRequest = {
+  state: GameState;
   resolve: (encoded: EncodedWorldState) => void;
   reject: (error: Error) => void;
+  timeout: ReturnType<typeof setTimeout>;
 };
 
 const pending = new Map<number, PendingRequest>();
@@ -80,12 +84,32 @@ function copyBody(body: ArrayBuffer | ArrayBufferView): Uint8Array {
   return view.slice();
 }
 
+function discardWorker(): void {
+  const instance = worker;
+  worker = null;
+  try {
+    instance?.terminate();
+  } catch {
+    // The worker is already discarded; termination is best-effort.
+  }
+}
+
+function onTimeout(id: number): void {
+  const entry = pending.get(id);
+  if (!entry) return;
+  clearTimeout(entry.timeout);
+  pending.delete(id);
+  discardWorker();
+  void encodeWorldStateInMemory(entry.state).then(entry.resolve, entry.reject);
+}
+
 function onMessage(event: MessageEvent): void {
   const message = event.data as WorkerResponse | undefined;
   if (!message || typeof message.id !== 'number') return;
 
   const entry = pending.get(message.id);
   if (!entry) return;
+  clearTimeout(entry.timeout);
   pending.delete(message.id);
 
   if (!message.ok) {
@@ -110,9 +134,11 @@ function onMessage(event: MessageEvent): void {
 function onError(event: ErrorEvent): void {
   const detail = event.message || 'unknown error';
   for (const [id, entry] of pending) {
+    clearTimeout(entry.timeout);
     pending.delete(id);
     entry.reject(new Error(`Sync encoder worker failed: ${detail}`));
   }
+  discardWorker();
 }
 
 function ensureWorker(): Worker | null {
@@ -140,10 +166,12 @@ export function encodeWorldState(state: GameState): Promise<EncodedWorldState> {
   const id = nextId;
   nextId += 1;
   return new Promise<EncodedWorldState>((resolve, reject) => {
-    pending.set(id, { resolve, reject });
+    const timeout = setTimeout(() => onTimeout(id), WORKER_TIMEOUT_MS);
+    pending.set(id, { state, resolve, reject, timeout });
     try {
       instance.postMessage({ id, state });
     } catch (error) {
+      clearTimeout(timeout);
       pending.delete(id);
       reject(error);
     }
