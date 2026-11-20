@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Wrench, X } from 'lucide-react';
+import { ArrowRight, Clock, Cloud, Dices, FolderDown, Plus, Trash2, Wrench, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectLogo } from '../../components/domain';
@@ -222,6 +222,23 @@ export function WelcomePage() {
                   ? `${savedWorlds.length} saved ${savedWorlds.length === 1 ? 'world' : 'worlds'}`
                   : 'Select or manage worlds'}
               </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/data#cloud-sync')}
+          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-900/70 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 active:scale-[0.98]"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
+              <Cloud className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">Cloud sync</p>
+              <p className="text-xs text-emerald-200/80">Optional account and cloud worlds</p>
             </div>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />

@@ -132,6 +132,18 @@ describe('WelcomePage', () => {
     });
   });
 
+  it('navigates to the cloud sync card from the Cloud sync button', () => {
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Cloud sync/i }));
+
+    expect(navigateMock).toHaveBeenCalledWith('/data#cloud-sync');
+  });
+
   it('navigates directly to /dashboard on Continue when career is already in memory', async () => {
     useCareerStore.setState({
       career: makeGameState(),

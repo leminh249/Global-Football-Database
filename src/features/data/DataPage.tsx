@@ -3,7 +3,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Button, Card, EmptyState, Input, Modal, PageHeader, ProgressBar,
 } from '../../components/ui';
@@ -15,6 +15,7 @@ import { downloadCareerExport, estimateExportBytes } from '../../lib/exportImpor
 import { deleteCareerDatabase, getStorageEstimate } from '../../lib/storage';
 import { APP_VERSION, SCHEMA_VERSION } from '../../lib/version';
 import { useCareerStore } from '../../store/careerStore';
+import { CloudSyncCard } from './CloudSyncCard';
 import { ImportPreviewModal } from './ImportPreviewModal';
 
 const LARGE_EXPORT_BYTES = 50 * 1024 * 1024;
@@ -104,6 +105,7 @@ export function DataPage() {
   const createCareer = useCareerStore((state) => state.createCareer);
   const clearCareer = useCareerStore((state) => state.clearCareer);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [seed, setSeed] = useState(makeSeed);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -153,6 +155,11 @@ export function DataPage() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (location.hash !== '#cloud-sync') return;
+    document.getElementById('cloud-sync')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  }, [location.hash]);
 
   function handleExport() {
     if (!career) return;
@@ -307,6 +314,8 @@ export function DataPage() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
+        <CloudSyncCard />
+
         {career ? (
           <Card title="Export">
             <p className="text-sm leading-6 text-[var(--muted)]">
