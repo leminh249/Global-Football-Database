@@ -1,0 +1,335 @@
+import { create } from 'zustand';
+import {
+  CloudApiError,
+  listCloudWorlds,
+  uploadCloudWorld,
+  type CloudWorldSummary,
+} from '../lib/cloudApi';
+import { encodeWorldState } from '../lib/syncEncoder';
+import {
+  clearWorldCloudMeta,
+  getWorldRecord,
+  listSavedWorlds,
+  markWorldCloudSynced,
+  type SavedWorldRecord,
+} from '../lib/storage';
+import { useAuthStore } from './authStore';
+
+export const SYNC_DEBOUNCE_MS = 2000;
+export const SYNC_MAX_WAIT_MS = 10000;
+
+export type WorldSyncStatus =
+  | 'synced'
+  | 'pending'
+  | 'syncing'
+  | 'offline'
+  | 'conflict'
+  | 'blocked-account'
+  | 'error';
+
+export type CloudConflict = { worldId: string; cloud: CloudWorldSummary };
+
+export interface CloudValidationFailure {
+  message: string;
+}
+
+export interface SyncWorldOptions {
+  allowUnlinked?: boolean;
+  overwriteRevision?: number;
+}
+
+export interface CloudStore {
+  worlds: CloudWorldSummary[];
+  statusByWorld: Record<string, WorldSyncStatus>;
+  preparing: boolean;
+  conflict: CloudConflict | null;
+  validationFailure: CloudValidationFailure | null;
+  refreshWorlds(): Promise<void>;
+  enqueueWorldSync(worldId: string): Promise<void>;
+  flushWorldSync(worldId: string): Promise<void>;
+  syncWorld(worldId: string, options?: SyncWorldOptions): Promise<void>;
+  syncAllLocalWorlds(): Promise<void>;
+  unlinkCloudWorld(id: string): Promise<void>;
+  init(): Promise<void>;
+}
+
+// Queue state is module-scoped so every caller of enqueueWorldSync coalesces
+// into the same per-world timer and single in-flight upload.
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+const firstQueuedAt = new Map<string, number>();
+const inFlight = new Map<string, true>();
+const rerun = new Map<string, true>();
+let preparingDepth = 0;
+
+function updateStatus(worldId: string, status: WorldSyncStatus): void {
+  useCloudStore.setState((state) => ({
+    statusByWorld: { ...state.statusByWorld, [worldId]: status },
+  }));
+}
+
+function setAllStatuses(status: WorldSyncStatus): void {
+  const statusByWorld = { ...useCloudStore.getState().statusByWorld };
+  for (const id of Object.keys(statusByWorld)) statusByWorld[id] = status;
+  useCloudStore.setState({ statusByWorld });
+}
+
+function beginPreparing(): void {
+  preparingDepth += 1;
+  useCloudStore.setState({ preparing: true });
+}
+
+function endPreparing(): void {
+  preparingDepth = Math.max(0, preparingDepth - 1);
+  if (preparingDepth === 0) useCloudStore.setState({ preparing: false });
+}
+
+function cancelTimer(worldId: string): void {
+  const timer = timers.get(worldId);
+  if (timer !== undefined) clearTimeout(timer);
+  timers.delete(worldId);
+}
+
+function clearTimer(worldId: string): void {
+  cancelTimer(worldId);
+  firstQueuedAt.delete(worldId);
+}
+
+function scheduleTimer(worldId: string): void {
+  cancelTimer(worldId);
+  const now = Date.now();
+  if (!firstQueuedAt.has(worldId)) firstQueuedAt.set(worldId, now);
+  const remaining = SYNC_MAX_WAIT_MS - (now - firstQueuedAt.get(worldId)!);
+  const delay = Math.min(SYNC_DEBOUNCE_MS, Math.max(0, remaining));
+  const timer = setTimeout(() => {
+    timers.delete(worldId);
+    firstQueuedAt.delete(worldId);
+    void runUpload(worldId, { allowUnlinked: true });
+  }, delay);
+  timers.set(worldId, timer);
+}
+
+function summaryFromRecord(record: SavedWorldRecord): CloudWorldSummary {
+  return {
+    id: record.id,
+    name: record.name,
+    seed: record.seed,
+    seasonYear: record.seasonYear,
+    currentWeek: record.currentWeek,
+    clubCount: record.clubCount,
+    revision: record.cloudRevision ?? 0,
+    sizeBytes: 0,
+    updatedAt: record.updatedAt,
+  };
+}
+
+function applyUploadError(error: unknown, worldId: string, record: SavedWorldRecord): void {
+  if (error instanceof CloudApiError) {
+    if (error.status === 401) {
+      useAuthStore.setState({ user: null, status: 'offline' });
+      updateStatus(worldId, 'offline');
+      return;
+    }
+    if (error.status === 409) {
+      updateStatus(worldId, 'conflict');
+      useCloudStore.setState({
+        conflict: { worldId, cloud: error.world ?? summaryFromRecord(record) },
+      });
+      return;
+    }
+    if (error.code === 'network') {
+      updateStatus(worldId, 'offline');
+      return;
+    }
+  }
+  updateStatus(worldId, 'error');
+}
+
+async function runUpload(worldId: string, options: SyncWorldOptions = {}): Promise<void> {
+  const user = useAuthStore.getState().user;
+  if (!user) return;
+  if (inFlight.has(worldId)) {
+    rerun.set(worldId, true);
+    return;
+  }
+
+  inFlight.set(worldId, true);
+  try {
+    const record = await getWorldRecord(worldId);
+    if (!record) return;
+    if (record.cloudUserId !== undefined && record.cloudUserId !== user.id) {
+      updateStatus(worldId, 'blocked-account');
+      return;
+    }
+    if (record.cloudRevision === undefined && !options.allowUnlinked) {
+      updateStatus(worldId, 'pending');
+      return;
+    }
+
+    updateStatus(worldId, 'syncing');
+    let needsRerun = false;
+    beginPreparing();
+    try {
+      // Snapshot before encoding: saveWorld may advance localRevision while the
+      // upload is in flight, and markWorldCloudSynced rejects a stale snapshot.
+      const snapshotLocalRevision = record.localRevision ?? 0;
+      const encoded = await encodeWorldState(record.state);
+      const summary = await uploadCloudWorld({
+        id: record.id,
+        name: record.name,
+        seed: record.seed,
+        seasonYear: record.seasonYear,
+        currentWeek: record.currentWeek,
+        clubCount: record.clubCount,
+        body: encoded.body,
+        encoding: encoded.encoding,
+        contentSha256: encoded.contentSha256,
+        stateSha256: encoded.stateSha256,
+        ...(record.cloudRevision !== undefined
+          ? { baseRevision: record.cloudRevision }
+          : {}),
+        ...(options.overwriteRevision !== undefined
+          ? { overwriteRevision: options.overwriteRevision }
+          : {}),
+      });
+      const synced = await markWorldCloudSynced(
+        record.id,
+        summary.revision,
+        snapshotLocalRevision,
+        user.id,
+      );
+      if (synced) {
+        updateStatus(worldId, 'synced');
+        if (useCloudStore.getState().conflict?.worldId === worldId) {
+          useCloudStore.setState({ conflict: null });
+        }
+      } else {
+        updateStatus(worldId, 'pending');
+        needsRerun = true;
+      }
+    } catch (error) {
+      applyUploadError(error, worldId, record);
+    } finally {
+      endPreparing();
+    }
+
+    const status = useCloudStore.getState().statusByWorld[worldId];
+    if (status === 'conflict' || !useAuthStore.getState().user) {
+      // A 409 ends automatic retries; a 401 leaves no user to upload as.
+      rerun.delete(worldId);
+    } else if (needsRerun || rerun.get(worldId)) {
+      rerun.delete(worldId);
+      updateStatus(worldId, 'pending');
+      scheduleTimer(worldId);
+    }
+  } finally {
+    inFlight.delete(worldId);
+  }
+}
+
+async function enqueueWorldSync(worldId: string): Promise<void> {
+  const user = useAuthStore.getState().user;
+  if (!user) return;
+  // A 409 stops automatic retries for that world until an explicit action.
+  if (useCloudStore.getState().statusByWorld[worldId] === 'conflict') return;
+
+  const record = await getWorldRecord(worldId);
+  if (!record) return;
+  if (record.cloudUserId !== undefined && record.cloudUserId !== user.id) {
+    updateStatus(worldId, 'blocked-account');
+    return;
+  }
+  if (inFlight.has(worldId)) {
+    rerun.set(worldId, true);
+    return;
+  }
+
+  const canAutoSync =
+    (record.cloudRevision !== undefined && record.cloudUserId === user.id) ||
+    (record.cloudUserId === undefined && record.createdByUserId === user.id);
+  if (!canAutoSync) {
+    updateStatus(worldId, 'pending');
+    return;
+  }
+  scheduleTimer(worldId);
+  updateStatus(worldId, 'pending');
+}
+
+async function syncWorld(worldId: string, options: SyncWorldOptions = {}): Promise<void> {
+  clearTimer(worldId);
+  await runUpload(worldId, options);
+}
+
+async function flushWorldSync(worldId: string): Promise<void> {
+  clearTimer(worldId);
+  await syncWorld(worldId, { allowUnlinked: true });
+}
+
+async function syncAllLocalWorlds(): Promise<void> {
+  const user = useAuthStore.getState().user;
+  if (!user) return;
+  beginPreparing();
+  try {
+    const summaries = await listSavedWorlds();
+    for (const summary of summaries) {
+      try {
+        await syncWorld(summary.id, { allowUnlinked: true });
+      } catch {
+        // One failing world must not block the rest of the local worlds.
+      }
+    }
+  } finally {
+    endPreparing();
+  }
+}
+
+async function unlinkCloudWorld(id: string): Promise<void> {
+  clearTimer(id);
+  rerun.delete(id);
+  await clearWorldCloudMeta(id);
+  if (useCloudStore.getState().conflict?.worldId === id) {
+    useCloudStore.setState({ conflict: null });
+  }
+  updateStatus(id, 'pending');
+}
+
+async function refreshWorlds(): Promise<void> {
+  try {
+    const worlds = await listCloudWorlds();
+    useCloudStore.setState({ worlds });
+  } catch (error) {
+    if (error instanceof CloudApiError && error.status === 401) {
+      useAuthStore.setState({ user: null, status: 'offline' });
+    }
+    setAllStatuses(error instanceof CloudApiError && error.code === 'server' ? 'error' : 'offline');
+  }
+}
+
+async function init(): Promise<void> {
+  const user = useAuthStore.getState().user;
+  if (!user) return;
+  await refreshWorlds();
+  const summaries = await listSavedWorlds();
+  for (const summary of summaries) {
+    if (
+      summary.cloudUserId === user.id &&
+      summary.localRevision !== summary.cloudSyncedLocalRevision
+    ) {
+      await enqueueWorldSync(summary.id);
+    }
+  }
+}
+
+export const useCloudStore = create<CloudStore>(() => ({
+  worlds: [],
+  statusByWorld: {},
+  preparing: false,
+  conflict: null,
+  validationFailure: null,
+  refreshWorlds,
+  enqueueWorldSync,
+  flushWorldSync,
+  syncWorld,
+  syncAllLocalWorlds,
+  unlinkCloudWorld,
+  init,
+}));
