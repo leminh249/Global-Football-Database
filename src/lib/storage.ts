@@ -304,7 +304,6 @@ export async function clearWorldCloudMeta(id: string): Promise<void> {
     delete record.cloudRevision;
     delete record.cloudSyncedLocalRevision;
     delete record.cloudUserId;
-    delete record.createdByUserId;
     await store.put(record, id);
   }
   await tx.done;

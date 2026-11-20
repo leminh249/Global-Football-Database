@@ -320,7 +320,7 @@ describe('world revision and cloud metadata', () => {
     expect((await getWorldRecord('stale-world'))?.cloudSyncedLocalRevision).toBeUndefined();
   });
 
-  it('clears cloud metadata but keeps local state and revision', async () => {
+  it('clears cloud fields but keeps local state, revision, and creator', async () => {
     await saveWorld('clear-world', 'Clear', career('clear'));
     await markWorldCloudSynced('clear-world', 6, 1, 'user-f');
     await setWorldCreatedBy('clear-world', 'creator-f');
@@ -333,7 +333,7 @@ describe('world revision and cloud metadata', () => {
     expect(record?.cloudRevision).toBeUndefined();
     expect(record?.cloudSyncedLocalRevision).toBeUndefined();
     expect(record?.cloudUserId).toBeUndefined();
-    expect(record?.createdByUserId).toBeUndefined();
+    expect(record?.createdByUserId).toBe('creator-f');
   });
 
   it('reads a record without changing the active pointer', async () => {
