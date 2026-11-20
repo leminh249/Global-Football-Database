@@ -12,10 +12,19 @@ export interface SavedWorldSummary {
   seasonYear: number;
   currentWeek: number;
   clubCount: number;
+  localRevision?: number;
+  cloudRevision?: number;
+  cloudSyncedLocalRevision?: number;
+  cloudUserId?: string;
+  createdByUserId?: string;
 }
 
 export interface SavedWorldRecord extends SavedWorldSummary {
   state: GameState;
+}
+
+export interface SaveWorldOptions {
+  activate?: boolean;
 }
 
 interface GfdDB extends DBSchema {
@@ -126,9 +135,11 @@ export async function saveWorld(
   id: string,
   name: string,
   state: GameState,
+  options: SaveWorldOptions = {},
 ): Promise<SavedWorldSummary> {
   const db = await openStorage();
   const tx = db.transaction(['worlds', 'active', 'meta'], 'readwrite');
+  const existing = await tx.objectStore('worlds').get(id);
   const season = currentSeason(state);
   const now = new Date().toISOString();
   const trimmedName = name.trim() || 'New World';
@@ -141,7 +152,14 @@ export async function saveWorld(
     seasonYear: season.year,
     currentWeek: season.currentWeek,
     clubCount: Object.keys(state.clubs).length,
+    localRevision: (existing?.localRevision ?? 0) + 1,
   };
+  if (existing?.cloudRevision !== undefined) summary.cloudRevision = existing.cloudRevision;
+  if (existing?.cloudSyncedLocalRevision !== undefined) {
+    summary.cloudSyncedLocalRevision = existing.cloudSyncedLocalRevision;
+  }
+  if (existing?.cloudUserId !== undefined) summary.cloudUserId = existing.cloudUserId;
+  if (existing?.createdByUserId !== undefined) summary.createdByUserId = existing.createdByUserId;
 
   const record: SavedWorldRecord = {
     ...summary,
@@ -149,7 +167,9 @@ export async function saveWorld(
   };
 
   await tx.objectStore('worlds').put(record, id);
-  await tx.objectStore('active').put(id, 'currentId');
+  if (options.activate !== false) {
+    await tx.objectStore('active').put(id, 'currentId');
+  }
 
   const storageMeta: StorageMeta = {
     appVersion: APP_VERSION,
@@ -196,15 +216,7 @@ export async function listSavedWorlds(): Promise<SavedWorldSummary[]> {
 
   await tx.done;
   return records
-    .map(({ id, name, seed, updatedAt, seasonYear, currentWeek, clubCount }) => ({
-      id,
-      name,
-      seed,
-      updatedAt,
-      seasonYear,
-      currentWeek,
-      clubCount,
-    }))
+    .map(({ state: _state, ...summary }) => summary)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
@@ -247,6 +259,65 @@ export async function deleteWorld(id: string): Promise<void> {
   const activeId = await tx.objectStore('active').get('currentId');
   if (activeId === id) {
     await tx.objectStore('active').delete('currentId');
+  }
+  await tx.done;
+}
+
+export async function getWorldRecord(id: string): Promise<SavedWorldRecord | null> {
+  const db = await openStorage();
+  const tx = db.transaction('worlds', 'readonly');
+  const record = await tx.objectStore('worlds').get(id);
+  await tx.done;
+  return record ?? null;
+}
+
+export async function markWorldCloudSynced(
+  id: string,
+  cloudRevision: number,
+  uploadedLocalRevision: number,
+  cloudUserId: string,
+): Promise<boolean> {
+  const db = await openStorage();
+  const tx = db.transaction('worlds', 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (!record) {
+    await tx.done;
+    return false;
+  }
+
+  const synced = record.localRevision === uploadedLocalRevision;
+  record.cloudRevision = cloudRevision;
+  record.cloudUserId = cloudUserId;
+  if (synced) record.cloudSyncedLocalRevision = uploadedLocalRevision;
+  await store.put(record, id);
+  await tx.done;
+  return synced;
+}
+
+export async function clearWorldCloudMeta(id: string): Promise<void> {
+  const db = await openStorage();
+  const tx = db.transaction('worlds', 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (record) {
+    delete record.cloudRevision;
+    delete record.cloudSyncedLocalRevision;
+    delete record.cloudUserId;
+    delete record.createdByUserId;
+    await store.put(record, id);
+  }
+  await tx.done;
+}
+
+export async function setWorldCreatedBy(id: string, userId: string): Promise<void> {
+  const db = await openStorage();
+  const tx = db.transaction('worlds', 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (record) {
+    record.createdByUserId = userId;
+    await store.put(record, id);
   }
   await tx.done;
 }

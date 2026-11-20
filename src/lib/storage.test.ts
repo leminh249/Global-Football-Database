@@ -2,7 +2,23 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDB } from 'idb';
 import { makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason } from '../test/fixtures';
-import { clearCareer, deleteCareerDatabase, deleteWorld, getActiveWorldId, listSavedWorlds, loadCareer, loadWorld, saveCareer, saveWorld, setActiveWorldId, STORAGE_DB_VERSION } from './storage';
+import {
+  clearCareer,
+  clearWorldCloudMeta,
+  deleteCareerDatabase,
+  deleteWorld,
+  getActiveWorldId,
+  getWorldRecord,
+  listSavedWorlds,
+  loadCareer,
+  loadWorld,
+  markWorldCloudSynced,
+  saveCareer,
+  saveWorld,
+  setActiveWorldId,
+  setWorldCreatedBy,
+  STORAGE_DB_VERSION,
+} from './storage';
 
 function career(label: string) {
   const country = makeCountry({ id: 'country:eng' });
@@ -214,5 +230,130 @@ describe('career storage', () => {
     expect(loaded?.record.state.clubs[club.id].name).toBe('Custom Arsenal');
     expect(loaded?.record.state.competitions[competition.id].logo).toBe('data:image/png;base64,custom-comp-logo');
     expect(loaded?.record.state.competitions[competition.id].name).toBe('Custom Premier League');
+  });
+});
+
+describe('world revision and cloud metadata', () => {
+  it('increments localRevision on each save and preserves cloud fields', async () => {
+    const first = await saveWorld('rev-world', 'Revision World', career('rev-1'));
+    expect(first.localRevision).toBe(1);
+
+    expect(await markWorldCloudSynced('rev-world', 7, 1, 'user-a')).toBe(true);
+    await setWorldCreatedBy('rev-world', 'creator-a');
+
+    const second = await saveWorld('rev-world', 'Revision World', career('rev-2'));
+    expect(second.localRevision).toBe(2);
+
+    const record = await getWorldRecord('rev-world');
+    expect(record?.localRevision).toBe(2);
+    expect(record?.cloudRevision).toBe(7);
+    expect(record?.cloudSyncedLocalRevision).toBe(1);
+    expect(record?.cloudUserId).toBe('user-a');
+    expect(record?.createdByUserId).toBe('creator-a');
+    expect(record?.state.seed).toBe('rev-2');
+  });
+
+  it('leaves the active pointer untouched with activate: false', async () => {
+    await saveWorld('active-one', 'One', career('active-one'));
+    await saveWorld('active-two', 'Two', career('active-two'), { activate: false });
+    expect(await getActiveWorldId()).toBe('active-one');
+
+    await saveWorld('active-two', 'Two', career('active-two'));
+    expect(await getActiveWorldId()).toBe('active-two');
+  });
+
+  it('treats a legacy record without metadata as revision 0', async () => {
+    const db = await openDB('gfd', STORAGE_DB_VERSION, {
+      upgrade(upgradeDb) {
+        for (const store of ['career', 'backup', 'meta', 'worlds', 'active']) {
+          upgradeDb.createObjectStore(store);
+        }
+      },
+    });
+    await db.put('worlds', {
+      id: 'legacy-rev',
+      name: 'Legacy',
+      seed: 'legacy',
+      updatedAt: '2020-01-01T00:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 1,
+      state: career('legacy'),
+    }, 'legacy-rev');
+    db.close();
+
+    const summary = await saveWorld('legacy-rev', 'Legacy', career('legacy-new'));
+    expect(summary.localRevision).toBe(1);
+    expect(await getWorldRecord('legacy-rev')).toMatchObject({ localRevision: 1 });
+  });
+
+  it('exposes metadata in listSavedWorlds', async () => {
+    await saveWorld('listed', 'Listed', career('listed'));
+    await markWorldCloudSynced('listed', 3, 1, 'user-b');
+    await setWorldCreatedBy('listed', 'creator-b');
+
+    const listed = (await listSavedWorlds()).find((w) => w.id === 'listed');
+    expect(listed?.localRevision).toBe(1);
+    expect(listed?.cloudRevision).toBe(3);
+    expect(listed?.cloudSyncedLocalRevision).toBe(1);
+    expect(listed?.cloudUserId).toBe('user-b');
+    expect(listed?.createdByUserId).toBe('creator-b');
+  });
+
+  it('marks synced only for the current local revision', async () => {
+    await saveWorld('sync-world', 'Sync', career('sync'));
+
+    expect(await markWorldCloudSynced('sync-world', 4, 1, 'user-c')).toBe(true);
+    expect(await markWorldCloudSynced('missing-world', 4, 1, 'user-c')).toBe(false);
+    expect(await markWorldCloudSynced('sync-world', 5, 0, 'user-d')).toBe(false);
+
+    const record = await getWorldRecord('sync-world');
+    expect(record?.cloudRevision).toBe(5);
+    expect(record?.cloudUserId).toBe('user-d');
+    expect(record?.cloudSyncedLocalRevision).toBe(1);
+  });
+
+  it('keeps cloudSyncedLocalRevision unset when a stale upload fails', async () => {
+    await saveWorld('stale-world', 'Stale', career('stale'));
+
+    expect(await markWorldCloudSynced('stale-world', 9, 0, 'user-e')).toBe(false);
+    expect((await getWorldRecord('stale-world'))?.cloudSyncedLocalRevision).toBeUndefined();
+  });
+
+  it('clears cloud metadata but keeps local state and revision', async () => {
+    await saveWorld('clear-world', 'Clear', career('clear'));
+    await markWorldCloudSynced('clear-world', 6, 1, 'user-f');
+    await setWorldCreatedBy('clear-world', 'creator-f');
+
+    await clearWorldCloudMeta('clear-world');
+
+    const record = await getWorldRecord('clear-world');
+    expect(record?.state.seed).toBe('clear');
+    expect(record?.localRevision).toBe(1);
+    expect(record?.cloudRevision).toBeUndefined();
+    expect(record?.cloudSyncedLocalRevision).toBeUndefined();
+    expect(record?.cloudUserId).toBeUndefined();
+    expect(record?.createdByUserId).toBeUndefined();
+  });
+
+  it('reads a record without changing the active pointer', async () => {
+    await saveWorld('read-one', 'Read One', career('read-one'));
+    await setActiveWorldId('read-one');
+
+    expect(await getWorldRecord('missing-record')).toBeNull();
+    expect((await getWorldRecord('read-one'))?.id).toBe('read-one');
+    expect(await getActiveWorldId()).toBe('read-one');
+  });
+
+  it('deletes only the named world', async () => {
+    await saveWorld('keep-world', 'Keep', career('keep'));
+    await saveWorld('remove-world', 'Remove', career('remove'));
+    await setActiveWorldId('keep-world');
+
+    await deleteWorld('remove-world');
+
+    expect(await getWorldRecord('remove-world')).toBeNull();
+    expect(await getWorldRecord('keep-world')).not.toBeNull();
+    expect(await getActiveWorldId()).toBe('keep-world');
   });
 });
