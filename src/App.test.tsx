@@ -27,6 +27,6 @@ describe('App', () => {
   it('renders the dashboard route inside the app shell when navigating to /dashboard', () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
   });
 });

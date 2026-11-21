@@ -2,7 +2,7 @@ import { ArrowRight, ChevronDown, Globe, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClubLogo, Flag } from '../../components/domain';
-import { Badge, Button, Card, PageHeader } from '../../components/ui';
+import { Badge, Button, Card, PageHeader, ProgressBar } from '../../components/ui';
 import { cn, formatDate, formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, Match, Season, Standing, Transfer } from '../../domain/types';
@@ -89,8 +89,56 @@ function goalScorerLine(game: GameState, match: Match): string | null {
   return names.length > 0 ? names.join(' · ') : null;
 }
 
-function LeadStory({ game, model }: { game: GameState; model: DashboardModel }) {
-  const { leadMatch, leadFixture } = model;
+function LeadStory({ game, model, offseason }: { game: GameState; model: DashboardModel; offseason: boolean }) {
+  const { leadMatch, leadFixture, championId, focusCompetition, focusTable } = model;
+
+  if (offseason) {
+    const champion = championId ? getClubDisplay(game, championId) : null;
+    const championRow = championId ? focusTable.find((row) => row.clubId === championId) : null;
+
+    return (
+      <article
+        aria-label="Lead story"
+        className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+      >
+        <div className="border-b border-[var(--border)] px-5 py-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Season complete</p>
+        </div>
+        {champion ? (
+          <>
+            <div className="flex items-center gap-4 px-5 py-6">
+              <ClubLogo club={champion} size={56} />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Champions</p>
+                <p className="truncate text-2xl font-semibold tracking-tight text-[var(--text)]" title={champion.name}>
+                  {champion.name}
+                </p>
+                <p className="mt-1 text-xs text-[var(--muted)]">
+                  {championRow ? `${championRow.points} pts · ${championRow.played} played` : focusCompetition?.name}
+                </p>
+              </div>
+            </div>
+            {focusCompetition ? (
+              <div className="border-t border-[var(--border)] px-5 py-3">
+                <Link
+                  to={`/competitions/${focusCompetition.id}`}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                >
+                  View league
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <div className="px-5 py-6">
+            <h2 className="text-lg font-semibold text-[var(--text)]">Season complete</h2>
+            <p className="mt-1 text-sm text-[var(--muted)]">No champion decided for the focus league.</p>
+          </div>
+        )}
+      </article>
+    );
+  }
 
   if (!leadMatch && !leadFixture) {
     return (
@@ -353,6 +401,34 @@ function FocusLeague({ game, model }: { game: GameState; model: DashboardModel }
   );
 }
 
+function OffseasonCard({ game, model }: { game: GameState; model: DashboardModel }) {
+  const { week, total, complete } = model.offseasonProgress;
+
+  return (
+    <Card
+      title="Off-season"
+      actions={<Badge tone={complete ? 'success' : 'info'}>{complete ? 'Complete' : 'In progress'}</Badge>}
+    >
+      <div className="space-y-4">
+        <div>
+          <div className="mb-2 flex items-center justify-between text-xs text-[var(--muted)]">
+            <span>Off-season progress</span>
+            <span className="tabular-nums">{week}/{total}</span>
+          </div>
+          <ProgressBar value={week} max={total} label="Off-season progress" />
+        </div>
+        <p className="text-sm text-[var(--text)]">
+          Next: <span className="font-medium">{complete ? 'Start next season' : 'Advance off-season week'}</span>
+        </p>
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Latest moves</p>
+          <TransferRows game={game} transfers={model.transfers} emptyMessage="No moves yet." compact />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function TopScorers({ game, model }: { game: GameState; model: DashboardModel }) {
   return (
     <Card
@@ -413,7 +489,8 @@ export function DashboardPage() {
   if (!game || !model) return null;
 
   const season = currentSeason(game);
-  const phaseDescription = season.phase === 'offseason'
+  const offseason = season.phase === 'offseason';
+  const phaseDescription = offseason
     ? `Off-season week ${season.offseasonWeek} of ${model.offseasonProgress.total}`
     : `Week ${season.currentWeek} · Regular season`;
 
@@ -464,9 +541,15 @@ export function DashboardPage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
-          <LeadStory game={game} model={model} />
-          <LastResults game={game} results={model.results} />
-          <NextUp game={game} upcoming={model.upcoming} />
+          <LeadStory game={game} model={model} offseason={offseason} />
+          {offseason ? (
+            <OffseasonCard game={game} model={model} />
+          ) : (
+            <>
+              <LastResults game={game} results={model.results} />
+              <NextUp game={game} upcoming={model.upcoming} />
+            </>
+          )}
         </div>
 
         <div className="min-w-0 space-y-6">

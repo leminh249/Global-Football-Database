@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
+import type { Competition, Season } from '../../domain/types';
 import {
   makeClub,
   makeCompetition,
@@ -15,7 +16,13 @@ import {
 } from '../../test/fixtures';
 import { DashboardPage } from './DashboardPage';
 
-function setup() {
+interface SetupOptions {
+  season?: Partial<Season>;
+  competitions?: Record<string, Competition>;
+  alphaName?: string;
+}
+
+function setup(options: SetupOptions = {}) {
   window.localStorage.clear();
 
   const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
@@ -23,7 +30,7 @@ function setup() {
   const other = makeCompetition({ id: 'competition:other', name: 'Other League', shortName: 'Other', teamCount: 2, tier: 2, type: 'league' });
   const ucl = makeCompetition({ id: 'competition:uefa-champions-league', name: 'UEFA Champions League', shortName: 'UCL', teamCount: 2, tier: null, type: 'continental', format: 'continental_league_phase' });
 
-  const alpha = makeClub({ id: 'club:alpha', name: 'Alpha', competitionId: mini.id, reputation: 80 });
+  const alpha = makeClub({ id: 'club:alpha', name: options.alphaName ?? 'Alpha', competitionId: mini.id, reputation: 80 });
   const beta = makeClub({ id: 'club:beta', name: 'Beta', competitionId: mini.id, reputation: 70 });
   const gamma = makeClub({ id: 'club:gamma', name: 'Gamma', competitionId: other.id, reputation: 60 });
   const delta = makeClub({ id: 'club:delta', name: 'Delta', competitionId: other.id, reputation: 50 });
@@ -87,12 +94,13 @@ function setup() {
     ],
     matches: { [leadMatch.id]: leadMatch, [otherMatch.id]: otherMatch, [olderMatch.id]: olderMatch },
     transfers: [],
+    ...options.season,
   });
 
   useCareerStore.setState({
     career: makeGameState({
       countries: { [england.id]: england },
-      competitions: { [mini.id]: mini, [other.id]: other, [ucl.id]: ucl },
+      competitions: options.competitions ?? { [mini.id]: mini, [other.id]: other, [ucl.id]: ucl },
       clubs: { [alpha.id]: alpha, [beta.id]: beta, [gamma.id]: gamma, [delta.id]: delta },
       players: { [leagueAce.id]: leagueAce, [uclHero.id]: uclHero, [betaBack.id]: betaBack },
       seasons: [season],
@@ -107,7 +115,7 @@ function setup() {
   });
 }
 
-beforeEach(setup);
+beforeEach(() => setup());
 
 function renderPage() {
   return render(
@@ -173,5 +181,71 @@ describe('DashboardPage', () => {
 
     fireEvent.click(switchWorldBtn);
     expect(exitToCareerHubSpy).toHaveBeenCalled();
+  });
+});
+
+describe('DashboardPage seasons and edge cases', () => {
+  it('shows the focus-league champion and off-season progress instead of results', () => {
+    setup({
+      season: {
+        phase: 'offseason',
+        offseasonWeek: 3,
+        fixtures: [
+          makeFixture({ id: 'fixture:older', competitionId: 'competition:mini', week: 1, status: 'completed', matchId: 'match:older' }),
+          makeFixture({ id: 'fixture:lead', competitionId: 'competition:mini', week: 2, status: 'completed', matchId: 'match:lead' }),
+          makeFixture({ id: 'fixture:other', competitionId: 'competition:other', week: 2, status: 'completed', matchId: 'match:other' }),
+          makeFixture({ id: 'fixture:next-2', competitionId: 'competition:other', week: 3, homeClubId: 'club:beta', awayClubId: 'club:delta' }),
+        ],
+      },
+    });
+    renderPage();
+
+    expect(screen.getByText('Champions')).toBeInTheDocument();
+    expect(screen.getAllByText('Alpha').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/advance off-season week/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Next up' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Last results' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Season review' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('table')).toHaveLength(1);
+  });
+
+  it('uses the biggest scheduled fixture as the lead before any match is played', () => {
+    setup({
+      season: {
+        currentWeek: 1,
+        matches: {},
+        fixtures: [
+          makeFixture({ id: 'fixture:only', competitionId: 'competition:mini', week: 1, status: 'scheduled', homeClubId: 'club:alpha', awayClubId: 'club:gamma' }),
+        ],
+      },
+    });
+    renderPage();
+
+    const lead = screen.getByRole('article', { name: 'Lead story' });
+    expect(within(lead).getByText('v')).toBeInTheDocument();
+    expect(within(lead).getByText('Alpha')).toBeInTheDocument();
+    expect(screen.getByText('No matches played yet.')).toBeInTheDocument();
+  });
+
+  it('hides the focus controls when the career has no leagues', () => {
+    const ucl = makeCompetition({ id: 'competition:uefa-champions-league', name: 'UEFA Champions League', shortName: 'UCL', teamCount: 2, tier: null, type: 'continental', format: 'continental_league_phase' });
+    setup({
+      competitions: { [ucl.id]: ucl },
+      season: { competitionClubs: { [ucl.id]: ['club:alpha', 'club:gamma'] } },
+    });
+    renderPage();
+
+    expect(screen.queryByLabelText('Focus league')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Focus league' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
+  });
+
+  it('truncates long club names without losing the full value', () => {
+    const longName = 'Alpha Football Club With An Extremely Long Name That Overflows';
+    setup({ alphaName: longName });
+    renderPage();
+
+    expect(screen.getAllByTitle(longName).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
   });
 });
