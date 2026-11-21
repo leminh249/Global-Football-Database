@@ -102,6 +102,21 @@ export function getWeekResults(
     .slice(0, limit);
 }
 
+export function getMatchScorers(game: GameState, match: Match): string[] {
+  return [...match.events]
+    .filter((event) => event.type === 'goal' || event.type === 'penalty_goal' || event.type === 'own_goal')
+    .sort((a, b) => a.minute - b.minute)
+    .slice(0, 6)
+    .map((event) => {
+      const name = event.playerId ? game.players[event.playerId]?.displayName : null;
+      if (!name) return null;
+      if (event.type === 'own_goal') return `${name} (OG)`;
+      if (event.type === 'penalty_goal') return `${name} (pen)`;
+      return name;
+    })
+    .filter((name): name is string => name !== null);
+}
+
 export function describeTransferWindow(season: Season): string {
   if (season.phase === 'offseason') return 'Off-season window open until the new season starts.';
   if (season.currentWeek < 18) return 'Mid-season window opens in week 18.';

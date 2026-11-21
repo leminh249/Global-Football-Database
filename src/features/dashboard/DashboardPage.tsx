@@ -11,6 +11,7 @@ import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferClubName, getTransferPerson } from '../transfers/transferDisplay';
 import {
   buildDashboardModel,
+  getMatchScorers,
   readStoredFocusLeague,
   writeStoredFocusLeague,
   type DashboardModel,
@@ -72,21 +73,6 @@ function TransferRows({
       })}
     </ul>
   );
-}
-
-function goalScorerLine(game: GameState, match: Match): string | null {
-  const names = match.events
-    .filter((event) => event.type === 'goal' || event.type === 'penalty_goal' || event.type === 'own_goal')
-    .map((event) => {
-      const name = event.playerId ? game.players[event.playerId]?.displayName : null;
-      if (!name) return null;
-      if (event.type === 'own_goal') return `${name} (OG)`;
-      if (event.type === 'penalty_goal') return `${name} (pen)`;
-      return name;
-    })
-    .filter((name): name is string => name !== null);
-
-  return names.length > 0 ? names.join(' · ') : null;
 }
 
 function LeadStory({ game, model, offseason }: { game: GameState; model: DashboardModel; offseason: boolean }) {
@@ -152,9 +138,9 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
   const competition = game.competitions[fixture.competitionId];
-  const scorers = leadMatch ? goalScorerLine(game, leadMatch) : null;
+  const scorers = leadMatch ? getMatchScorers(game, leadMatch) : [];
   const destination = leadMatch ? `/matches/${leadMatch.id}` : `/competitions/${fixture.competitionId}`;
-  const kicker = leadMatch ? 'Full time' : 'Next up';
+  const kicker = leadMatch ? 'FT' : 'Next up';
 
   return (
     <article
@@ -201,7 +187,9 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
           </div>
         </div>
 
-        {scorers ? <p className="mt-5 text-center text-xs text-[var(--muted)]">{scorers}</p> : null}
+        {scorers.length > 0 ? (
+          <p className="mt-5 text-center text-xs text-[var(--muted)]">{scorers.join(' · ')}</p>
+        ) : null}
       </div>
 
       <div className="border-t border-[var(--border)] px-5 py-3">
@@ -217,18 +205,21 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
   );
 }
 
-function LastResults({ game, results }: { game: GameState; results: Match[] }) {
+function LastResults({ game, week, results }: { game: GameState; week: number | null; results: Match[] }) {
   return (
     <Card
       title="Last results"
       actions={
-        <Link
-          to="/fixtures"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
-        >
-          All fixtures
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <div className="flex items-center gap-3">
+          {week !== null ? <span className="text-xs tabular-nums text-[var(--muted)]">Week {week}</span> : null}
+          <Link
+            to="/fixtures"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+          >
+            All fixtures
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       }
     >
       {results.length === 0 ? (
@@ -273,17 +264,22 @@ function LastResults({ game, results }: { game: GameState; results: Match[] }) {
 }
 
 function NextUp({ game, upcoming }: { game: GameState; upcoming: Season['fixtures'] }) {
+  const week = upcoming[0]?.week;
+
   return (
     <Card
       title="Next up"
       actions={
-        <Link
-          to="/fixtures"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
-        >
-          All fixtures
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <div className="flex items-center gap-3">
+          {week !== undefined ? <span className="text-xs tabular-nums text-[var(--muted)]">Week {week}</span> : null}
+          <Link
+            to="/fixtures"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+          >
+            All fixtures
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       }
     >
       {upcoming.length === 0 ? (
@@ -546,7 +542,7 @@ export function DashboardPage() {
             <OffseasonCard game={game} model={model} />
           ) : (
             <>
-              <LastResults game={game} results={model.results} />
+              <LastResults game={game} week={model.latestWeek} results={model.results} />
               <NextUp game={game} upcoming={model.upcoming} />
             </>
           )}

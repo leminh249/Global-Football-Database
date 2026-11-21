@@ -18,6 +18,7 @@ import {
   getLatestPlayedWeek,
   getLeadMatch,
   getLeagueOptions,
+  getMatchScorers,
   getWeekResults,
   readStoredFocusLeague,
   resolveFocusLeagueId,
@@ -272,6 +273,33 @@ describe('match selection', () => {
     expect(model.leadMatch).toBeNull();
     expect(model.leadFixture?.id).toBe('fixture:next-1');
     expect(model.upcoming.map((fixture) => fixture.id)).toEqual(['fixture:next-2']);
+  });
+});
+
+describe('getMatchScorers', () => {
+  it('orders by minute, caps at six, and marks penalties and own goals', () => {
+    const game = makeGame();
+    const match = makeMatch({
+      events: [
+        { id: 'ev:1', minute: 70, type: 'goal', clubId: 'club:a1', playerId: 'player:scorer-1', scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:2', minute: 10, type: 'penalty_goal', clubId: 'club:a1', playerId: 'player:scorer-2', scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:3', minute: 30, type: 'own_goal', clubId: 'club:a2', playerId: 'player:scorer-3', scoreAfter: { home: 2, away: 0 } },
+        { id: 'ev:4', minute: 50, type: 'goal', clubId: 'club:a1', playerId: 'player:scorer-4', scoreAfter: { home: 3, away: 0 } },
+        { id: 'ev:5', minute: 20, type: 'yellow_card', clubId: 'club:a2', playerId: 'player:scorer-5' },
+        { id: 'ev:6', minute: 60, type: 'goal', clubId: 'club:a1', playerId: 'player:scorer-5', scoreAfter: { home: 4, away: 0 } },
+        { id: 'ev:7', minute: 40, type: 'goal', clubId: 'club:a1', playerId: 'player:scorer-6', scoreAfter: { home: 5, away: 0 } },
+        { id: 'ev:8', minute: 80, type: 'goal', clubId: 'club:a2', playerId: 'player:scorer-1', scoreAfter: { home: 5, away: 1 } },
+      ],
+    });
+
+    expect(getMatchScorers(game, match)).toEqual([
+      'Scorer 2 (pen)',
+      'Scorer 3 (OG)',
+      'Scorer 6',
+      'Scorer 4',
+      'Scorer 5',
+      'Scorer 1',
+    ]);
   });
 });
 
