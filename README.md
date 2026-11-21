@@ -116,6 +116,72 @@ Visit `http://localhost:5173` in your browser. Click **New Game**, choose a worl
 | `npm run test` | Executes the complete test suite (72 test files, 276+ unit/integration tests) with Vitest. |
 | `npm run test:watch` | Starts Vitest in interactive watch mode for rapid test-driven development. |
 | `npm run lint` | Analyzes code quality and accessibility standards via ESLint. |
+| `npm run desktop:dev` | Opens the Tauri desktop window against the Vite dev server. |
+| `npm run desktop:build` | Builds the Windows portable EXE and NSIS installer. |
+
+---
+
+## 📦 Desktop, Android & Docker
+
+### Windows desktop
+
+```bash
+npm run desktop:dev      # development window
+npm run desktop:build    # portable EXE + NSIS installer
+```
+
+Outputs:
+
+- `src-tauri/target/release/global-football-database.exe`
+- `src-tauri/target/release/bundle/nsis/*-setup.exe`
+
+The executable is unsigned, so Windows SmartScreen may warn on first launch.
+
+### Android
+
+```bash
+npm run build
+npx cap add android
+npx capacitor-assets generate --android
+npx cap sync android
+cd android
+./gradlew assembleDebug        # Windows PowerShell: .\gradlew.bat assembleDebug
+```
+
+Output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+The `android/` folder is generated and gitignored; delete it to regenerate from
+`capacitor.config.ts`. The APK is debug-signed for sideloading, not Play Store
+ready.
+
+### Docker
+
+```bash
+docker compose up --build -d
+```
+
+Open `http://localhost:8080`; stop with `docker compose down`.
+
+The release workflow also publishes a private image:
+
+```bash
+echo $GH_TOKEN | docker login ghcr.io -u leminh249 --password-stdin
+docker pull ghcr.io/leminh249/global-football-database:latest
+docker run --rm -p 8080:80 ghcr.io/leminh249/global-football-database:latest
+```
+
+The token needs the `read:packages` scope.
+
+### Releases
+
+Pushing a `v*` tag builds and publishes:
+
+- `GlobalFootballDatabase-<version>-windows-x64-setup.exe`
+- `GlobalFootballDatabase-<version>-windows-x64-portable.exe`
+- `GlobalFootballDatabase-<version>-android-debug.apk`
+
+and the GHCR image. The repository is private, so releases and the image are
+visible only to users with access.
 
 ---
 
