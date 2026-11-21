@@ -20,6 +20,7 @@ interface SetupOptions {
   season?: Partial<Season>;
   competitions?: Record<string, Competition>;
   alphaName?: string;
+  leadPenalties?: { home: number; away: number };
 }
 
 function setup(options: SetupOptions = {}) {
@@ -50,6 +51,8 @@ function setup(options: SetupOptions = {}) {
   const leadMatch = makeMatch({
     id: 'match:lead', competitionId: mini.id, week: 2, date: '2025-08-23',
     homeClubId: alpha.id, awayClubId: beta.id, homeScore: 3, awayScore: 1,
+    homePenaltyScore: options.leadPenalties?.home ?? null,
+    awayPenaltyScore: options.leadPenalties?.away ?? null,
     events: [
       { id: 'ev:1', minute: 12, type: 'goal', clubId: alpha.id, playerId: leagueAce.id, scoreAfter: { home: 1, away: 0 } },
       { id: 'ev:2', minute: 44, type: 'own_goal', clubId: alpha.id, playerId: betaBack.id, scoreAfter: { home: 2, away: 0 } },
@@ -247,5 +250,30 @@ describe('DashboardPage seasons and edge cases', () => {
 
     expect(screen.getAllByTitle(longName).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
+  });
+
+  it('shows the penalty shootout score on the lead story', () => {
+    setup({ leadPenalties: { home: 4, away: 3 } });
+    renderPage();
+
+    const lead = screen.getByRole('article', { name: 'Lead story' });
+    expect(within(lead).getByText('3–1')).toBeInTheDocument();
+    expect(within(lead).getByText('4–3 pens')).toBeInTheDocument();
+  });
+
+  it('degrades to Season complete when the off-season has no champion', () => {
+    setup({
+      season: {
+        phase: 'offseason',
+        offseasonWeek: 1,
+        fixtures: [
+          makeFixture({ id: 'fixture:pending', competitionId: 'competition:mini', week: 1, status: 'scheduled', homeClubId: 'club:alpha', awayClubId: 'club:beta' }),
+        ],
+      },
+    });
+    renderPage();
+
+    expect(screen.getByRole('heading', { name: 'Season complete' })).toBeInTheDocument();
+    expect(screen.getByText('No champion decided for the focus league.')).toBeInTheDocument();
   });
 });
