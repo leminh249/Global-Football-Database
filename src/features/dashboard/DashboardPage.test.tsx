@@ -1,88 +1,161 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
-  makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
+  makeClub,
+  makeCompetition,
+  makeCountry,
+  makeFixture,
+  makeGameState,
+  makeMatch,
+  makePlayer,
+  makeSeason,
+  makeStanding,
 } from '../../test/fixtures';
 import { DashboardPage } from './DashboardPage';
 
 function setup() {
+  window.localStorage.clear();
+
   const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
-  const competition = makeCompetition({ id: 'competition:mini', name: 'Mini League', shortName: 'Mini', teamCount: 2, tier: 1, type: 'league' });
+  const mini = makeCompetition({ id: 'competition:mini', name: 'Mini League', shortName: 'Mini', teamCount: 2, tier: 1, type: 'league' });
+  const other = makeCompetition({ id: 'competition:other', name: 'Other League', shortName: 'Other', teamCount: 2, tier: 2, type: 'league' });
   const ucl = makeCompetition({ id: 'competition:uefa-champions-league', name: 'UEFA Champions League', shortName: 'UCL', teamCount: 2, tier: null, type: 'continental', format: 'continental_league_phase' });
-  const a = makeClub({ id: 'club:a', name: 'Alpha', competitionId: competition.id });
-  const b = makeClub({ id: 'club:b', name: 'Beta', competitionId: competition.id });
-  const leagueScorer = makePlayer({
-    id: 'player:league', clubId: a.id, displayName: 'League Ace', nationalityId: england.id,
-    seasonStats: { appearances: 1, goals: 1, assists: 0, yellowCards: 0, redCards: 0, minutes: 90, ratingSum: 7.8 },
+
+  const alpha = makeClub({ id: 'club:alpha', name: 'Alpha', competitionId: mini.id, reputation: 80 });
+  const beta = makeClub({ id: 'club:beta', name: 'Beta', competitionId: mini.id, reputation: 70 });
+  const gamma = makeClub({ id: 'club:gamma', name: 'Gamma', competitionId: other.id, reputation: 60 });
+  const delta = makeClub({ id: 'club:delta', name: 'Delta', competitionId: other.id, reputation: 50 });
+
+  const leagueAce = makePlayer({
+    id: 'player:league', clubId: alpha.id, displayName: 'League Ace', nationalityId: england.id,
+    seasonStats: { appearances: 2, goals: 5, assists: 1, yellowCards: 0, redCards: 0, minutes: 180, ratingSum: 15.6 },
   });
-  const uclScorer = makePlayer({
-    id: 'player:ucl', clubId: b.id, displayName: 'UCL Hero', nationalityId: england.id,
-    seasonStats: { appearances: 1, goals: 2, assists: 0, yellowCards: 0, redCards: 0, minutes: 90, ratingSum: 8.5 },
+  const uclHero = makePlayer({
+    id: 'player:ucl', clubId: beta.id, displayName: 'UCL Hero', nationalityId: england.id,
+    seasonStats: { appearances: 2, goals: 2, assists: 0, yellowCards: 0, redCards: 0, minutes: 180, ratingSum: 15 },
   });
-  const leagueMatch = makeMatch({
-    id: 'match:l1', fixtureId: 'fix:l1', competitionId: competition.id,
-    homeClubId: a.id, awayClubId: b.id, homeScore: 1, awayScore: 0,
-    events: [{ id: 'ev:l1', minute: 15, type: 'goal', clubId: a.id, playerId: leagueScorer.id, scoreAfter: { home: 1, away: 0 } }],
-    playerRatings: { [leagueScorer.id]: 7.8 },
+  const betaBack = makePlayer({
+    id: 'player:back', clubId: beta.id, displayName: 'Beta Back', nationalityId: england.id,
   });
-  const uclMatch = makeMatch({
-    id: 'match:u1', fixtureId: 'fix:u1', competitionId: ucl.id,
-    homeClubId: b.id, awayClubId: a.id, homeScore: 2, awayScore: 0,
+
+  const leadMatch = makeMatch({
+    id: 'match:lead', competitionId: mini.id, week: 2, date: '2025-08-23',
+    homeClubId: alpha.id, awayClubId: beta.id, homeScore: 3, awayScore: 1,
     events: [
-      { id: 'ev:u1', minute: 20, type: 'goal', clubId: b.id, playerId: uclScorer.id, scoreAfter: { home: 1, away: 0 } },
-      { id: 'ev:u2', minute: 50, type: 'goal', clubId: b.id, playerId: uclScorer.id, scoreAfter: { home: 2, away: 0 } },
+      { id: 'ev:1', minute: 12, type: 'goal', clubId: alpha.id, playerId: leagueAce.id, scoreAfter: { home: 1, away: 0 } },
+      { id: 'ev:2', minute: 44, type: 'own_goal', clubId: alpha.id, playerId: betaBack.id, scoreAfter: { home: 2, away: 0 } },
     ],
-    playerRatings: { [uclScorer.id]: 8.5 },
+    playerRatings: { [leagueAce.id]: 8.4 },
   });
+  const otherMatch = makeMatch({
+    id: 'match:other', competitionId: other.id, week: 2, date: '2025-08-24',
+    homeClubId: gamma.id, awayClubId: delta.id, homeScore: 0, awayScore: 0,
+  });
+  const olderMatch = makeMatch({
+    id: 'match:older', competitionId: mini.id, week: 1, date: '2025-08-16',
+    homeClubId: alpha.id, awayClubId: gamma.id, homeScore: 1, awayScore: 0,
+  });
+
   const season = makeSeason({
     id: 'season:2025-26',
     year: 2025,
-    currentWeek: 1,
+    currentWeek: 3,
+    phase: 'regular',
     competitionClubs: {
-      [competition.id]: [a.id, b.id],
-      [ucl.id]: [a.id, b.id],
+      [mini.id]: [alpha.id, beta.id],
+      [other.id]: [gamma.id, delta.id],
+      [ucl.id]: [alpha.id, gamma.id],
     },
-    standings: { [competition.id]: [
-      makeStanding({ competitionId: competition.id, clubId: a.id, points: 3, played: 1 }),
-      makeStanding({ competitionId: competition.id, clubId: b.id, points: 0, played: 1 }),
-    ] },
-    matches: { [leagueMatch.id]: leagueMatch, [uclMatch.id]: uclMatch },
+    standings: {
+      [mini.id]: [
+        makeStanding({ competitionId: mini.id, clubId: alpha.id, points: 6, played: 2 }),
+        makeStanding({ competitionId: mini.id, clubId: beta.id, points: 0, played: 2 }),
+      ],
+      [other.id]: [
+        makeStanding({ competitionId: other.id, clubId: gamma.id, points: 4, played: 2 }),
+        makeStanding({ competitionId: other.id, clubId: delta.id, points: 1, played: 2 }),
+      ],
+    },
+    fixtures: [
+      makeFixture({ id: 'fixture:older', competitionId: mini.id, week: 1, status: 'completed', matchId: olderMatch.id }),
+      makeFixture({ id: 'fixture:lead', competitionId: mini.id, week: 2, status: 'completed', matchId: leadMatch.id }),
+      makeFixture({ id: 'fixture:other', competitionId: other.id, week: 2, status: 'completed', matchId: otherMatch.id }),
+      makeFixture({ id: 'fixture:next-1', competitionId: mini.id, week: 3, homeClubId: alpha.id, awayClubId: gamma.id }),
+      makeFixture({ id: 'fixture:next-2', competitionId: other.id, week: 3, homeClubId: beta.id, awayClubId: delta.id }),
+    ],
+    matches: { [leadMatch.id]: leadMatch, [otherMatch.id]: otherMatch, [olderMatch.id]: olderMatch },
+    transfers: [],
   });
+
   useCareerStore.setState({
     career: makeGameState({
       countries: { [england.id]: england },
-      competitions: { [competition.id]: competition, [ucl.id]: ucl },
-      clubs: { [a.id]: a, [b.id]: b },
-      players: { [leagueScorer.id]: leagueScorer, [uclScorer.id]: uclScorer },
+      competitions: { [mini.id]: mini, [other.id]: other, [ucl.id]: ucl },
+      clubs: { [alpha.id]: alpha, [beta.id]: beta, [gamma.id]: gamma, [delta.id]: delta },
+      players: { [leagueAce.id]: leagueAce, [uclHero.id]: uclHero, [betaBack.id]: betaBack },
       seasons: [season],
       currentSeasonId: season.id,
     }),
     status: 'ready',
     error: null,
     restoredFromBackup: false,
+    exitToCareerHub: vi.fn(),
+    currentWorldName: undefined,
     init: async () => undefined,
   });
 }
 
 beforeEach(setup);
 
+function renderPage() {
+  return render(
+    <MemoryRouter>
+      <DashboardPage />
+    </MemoryRouter>,
+  );
+}
+
 describe('DashboardPage', () => {
-  it('renders the season, league table, per-competition top scorers filter, and transfer state', () => {
-    render(<MemoryRouter><DashboardPage /></MemoryRouter>);
-    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument();
-    expect(screen.getAllByText('Mini League').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('Alpha').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/window closed/i)).toBeInTheDocument();
-    expect(screen.getByText(/no transfers yet/i)).toBeInTheDocument();
+  it('renders one lead scoreline, last results, next fixtures, a single table, scorers, and transfers', () => {
+    renderPage();
 
-    expect(screen.getByText('UCL Hero')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
+    expect(screen.getAllByRole('table')).toHaveLength(1);
+
+    const lead = screen.getByRole('article', { name: 'Lead story' });
+    expect(within(lead).getByText('3–1')).toBeInTheDocument();
+    expect(within(lead).getByText('Alpha')).toBeInTheDocument();
+    expect(within(lead).getByText(/OG/)).toBeInTheDocument();
+
+    const results = screen.getByRole('heading', { name: 'Last results' }).closest('section')!;
+    expect(within(results).getByText('Gamma')).toBeInTheDocument();
+    expect(within(results).queryByText('Alpha')).not.toBeInTheDocument();
+
+    const next = screen.getByRole('heading', { name: 'Next up' }).closest('section')!;
+    expect(within(next).getByText('Alpha')).toBeInTheDocument();
+    expect(within(next).getByText('Gamma')).toBeInTheDocument();
+
+    const focus = screen.getByRole('heading', { name: 'Focus league' }).closest('section')!;
+    expect(within(focus).getByText('Alpha')).toBeInTheDocument();
+
     expect(screen.getByText('League Ace')).toBeInTheDocument();
-
-    fireEvent.change(screen.getByLabelText('Top scorers competition'), { target: { value: 'competition:uefa-champions-league' } });
     expect(screen.getByText('UCL Hero')).toBeInTheDocument();
-    expect(screen.queryByText('League Ace')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Top scorers competition')).not.toBeInTheDocument();
+    expect(screen.getByText(/window closed/i)).toBeInTheDocument();
+    expect(screen.getByText('Mid-season window opens in week 18.')).toBeInTheDocument();
+  });
+
+  it('switches the focus table and remembers the pinned league', () => {
+    renderPage();
+
+    fireEvent.change(screen.getByLabelText('Focus league'), { target: { value: 'competition:other' } });
+
+    const focus = screen.getByRole('heading', { name: 'Focus league' }).closest('section')!;
+    expect(within(focus).getByText('Gamma')).toBeInTheDocument();
+    expect(within(focus).queryByText('Alpha')).not.toBeInTheDocument();
+    expect(window.localStorage.getItem('gfd.focusLeague')).toBe('competition:other');
   });
 
   it('renders "Switch world" button and calls exitToCareerHub when clicked', () => {
@@ -92,11 +165,7 @@ describe('DashboardPage', () => {
       currentWorldName: 'Premier League Dynasty',
     });
 
-    render(
-      <MemoryRouter>
-        <DashboardPage />
-      </MemoryRouter>,
-    );
+    renderPage();
 
     const switchWorldBtn = screen.getByRole('button', { name: /Switch world/i });
     expect(switchWorldBtn).toBeInTheDocument();

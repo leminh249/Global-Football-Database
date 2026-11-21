@@ -1,42 +1,20 @@
-import { ArrowRight, Globe, Trophy } from 'lucide-react';
-import { useState } from 'react';
+import { ArrowRight, ChevronDown, Globe, Trophy } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClubLogo, Flag } from '../../components/domain';
-import { Badge, Button, Card, PageHeader, ProgressBar, Select } from '../../components/ui';
+import { Badge, Button, Card, PageHeader } from '../../components/ui';
 import { cn, formatDate, formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
-import type { GameState, Season, Transfer } from '../../domain/types';
+import type { GameState, Match, Season, Standing, Transfer } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferClubName, getTransferPerson } from '../transfers/transferDisplay';
 import {
-  getChampion,
-  getCompetitionTable,
-  getFeaturedFixtures,
-  getOffseasonProgress,
-  getTopScorers,
-  getTransferWindowStatus,
-} from '../queries';
-
-function StatCard({
-  label,
-  value,
-  detail,
-}: {
-  label: string;
-  value: string;
-  detail: string;
-}) {
-  return (
-    <Card>
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-        {label}
-      </p>
-      <p className="mt-2 text-xl font-semibold tracking-tight text-[var(--text)]">{value}</p>
-      <p className="mt-1 text-xs leading-5 text-[var(--muted)]">{detail}</p>
-    </Card>
-  );
-}
+  buildDashboardModel,
+  readStoredFocusLeague,
+  writeStoredFocusLeague,
+  type DashboardModel,
+} from './dashboardModel';
 
 function TransferRows({
   game,
@@ -70,12 +48,12 @@ function TransferRows({
                   className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                 >
                   {country ? <Flag country={country} width={20} /> : null}
-                  <span className="truncate">{person.name}</span>
+                  <span className="truncate" title={person.name}>{person.name}</span>
                 </Link>
               ) : (
                 <p className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)]">
                   {country ? <Flag country={country} width={20} /> : null}
-                  <span className="truncate">{person.name}</span>
+                  <span className="truncate" title={person.name}>{person.name}</span>
                 </p>
               )}
               <p className={cn('mt-1 flex items-center gap-1.5 truncate text-xs text-[var(--muted)]', compact && 'max-w-56')}>
@@ -96,36 +74,243 @@ function TransferRows({
   );
 }
 
-function LeagueTableCard({
-  game,
-  season,
-  competitionId,
-}: {
-  game: GameState;
-  season: Season;
-  competitionId: string;
-}) {
-  const competition = game.competitions[competitionId];
-  const rows = getCompetitionTable(season, competitionId);
-  const visiblePositions = new Set<number>();
+function goalScorerLine(game: GameState, match: Match): string | null {
+  const names = match.events
+    .filter((event) => event.type === 'goal' || event.type === 'penalty_goal' || event.type === 'own_goal')
+    .map((event) => {
+      const name = event.playerId ? game.players[event.playerId]?.displayName : null;
+      if (!name) return null;
+      if (event.type === 'own_goal') return `${name} (OG)`;
+      if (event.type === 'penalty_goal') return `${name} (pen)`;
+      return name;
+    })
+    .filter((name): name is string => name !== null);
 
-  for (let index = 0; index < Math.min(4, rows.length); index += 1) {
-    visiblePositions.add(index);
-  }
-  for (let index = Math.max(0, rows.length - 2); index < rows.length; index += 1) {
-    visiblePositions.add(index);
+  return names.length > 0 ? names.join(' · ') : null;
+}
+
+function LeadStory({ game, model }: { game: GameState; model: DashboardModel }) {
+  const { leadMatch, leadFixture } = model;
+
+  if (!leadMatch && !leadFixture) {
+    return (
+      <article aria-label="Lead story" className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <p className="text-sm text-[var(--muted)]">No matches or fixtures yet.</p>
+      </article>
+    );
   }
 
-  const visible = [...visiblePositions]
-    .sort((a, b) => a - b)
-    .map((index) => ({ position: index + 1, row: rows[index] }));
+  const fixture = leadMatch ?? leadFixture!;
+  const home = getClubDisplay(game, fixture.homeClubId);
+  const away = getClubDisplay(game, fixture.awayClubId);
+  const competition = game.competitions[fixture.competitionId];
+  const scorers = leadMatch ? goalScorerLine(game, leadMatch) : null;
+  const destination = leadMatch ? `/matches/${leadMatch.id}` : `/competitions/${fixture.competitionId}`;
+  const kicker = leadMatch ? 'Full time' : 'Next up';
+
+  return (
+    <article
+      aria-label="Lead story"
+      className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[var(--border)] px-5 py-3">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">{kicker}</p>
+        <p className="text-xs text-[var(--muted)]">
+          {competition?.shortName ?? 'Fixture'} · Week {fixture.week} · {formatDate(fixture.date)}
+        </p>
+      </div>
+
+      <div className="px-5 py-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+          <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+            <ClubLogo club={home} size={40} />
+            <span className="max-w-full truncate text-sm font-medium text-[var(--text)]" title={home.name}>
+              {home.name}
+            </span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <span
+              className={cn(
+                'font-semibold tabular-nums tracking-tight text-[var(--text)]',
+                leadMatch ? 'text-4xl sm:text-5xl' : 'text-3xl text-[var(--muted)]',
+              )}
+            >
+              {leadMatch ? `${leadMatch.homeScore}–${leadMatch.awayScore}` : 'v'}
+            </span>
+            {leadMatch && leadMatch.homePenaltyScore !== null && leadMatch.awayPenaltyScore !== null ? (
+              <span className="mt-1 text-xs tabular-nums text-[var(--muted)]">
+                {leadMatch.homePenaltyScore}–{leadMatch.awayPenaltyScore} pens
+              </span>
+            ) : null}
+          </div>
+
+          <div className="flex min-w-0 flex-col items-center gap-2 text-center">
+            <ClubLogo club={away} size={40} />
+            <span className="max-w-full truncate text-sm font-medium text-[var(--text)]" title={away.name}>
+              {away.name}
+            </span>
+          </div>
+        </div>
+
+        {scorers ? <p className="mt-5 text-center text-xs text-[var(--muted)]">{scorers}</p> : null}
+      </div>
+
+      <div className="border-t border-[var(--border)] px-5 py-3">
+        <Link
+          to={destination}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+        >
+          {leadMatch ? 'Match report' : 'View competition'}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+function LastResults({ game, results }: { game: GameState; results: Match[] }) {
+  return (
+    <Card
+      title="Last results"
+      actions={
+        <Link
+          to="/fixtures"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+        >
+          All fixtures
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      }
+    >
+      {results.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No matches played yet.</p>
+      ) : (
+        <ul className="divide-y divide-[var(--border)]/60">
+          {results.map((match) => {
+            const home = getClubDisplay(game, match.homeClubId);
+            const away = getClubDisplay(game, match.awayClubId);
+            const competition = game.competitions[match.competitionId];
+
+            return (
+              <li key={match.id}>
+                <Link
+                  to={`/matches/${match.id}`}
+                  className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
+                >
+                  <div className="flex min-w-0 items-center justify-end gap-2 text-right">
+                    <span className="truncate text-sm font-medium text-[var(--text)]" title={home.name}>{home.name}</span>
+                    <ClubLogo club={home} size={20} />
+                  </div>
+                  <div className="flex flex-col items-center">
+                    <span className="text-sm font-semibold tabular-nums text-[var(--text)]">
+                      {match.homeScore}–{match.awayScore}
+                    </span>
+                    <span className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+                      {competition?.shortName ?? 'FT'}
+                    </span>
+                  </div>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <ClubLogo club={away} size={20} />
+                    <span className="truncate text-sm font-medium text-[var(--text)]" title={away.name}>{away.name}</span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function NextUp({ game, upcoming }: { game: GameState; upcoming: Season['fixtures'] }) {
+  return (
+    <Card
+      title="Next up"
+      actions={
+        <Link
+          to="/fixtures"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+        >
+          All fixtures
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      }
+    >
+      {upcoming.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No fixtures scheduled.</p>
+      ) : (
+        <ul className="divide-y divide-[var(--border)]/60">
+          {upcoming.map((fixture) => {
+            const home = getClubDisplay(game, fixture.homeClubId);
+            const away = getClubDisplay(game, fixture.awayClubId);
+            const competition = game.competitions[fixture.competitionId];
+
+            return (
+              <li key={fixture.id}>
+                <Link
+                  to={`/competitions/${fixture.competitionId}`}
+                  className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
+                >
+                  <div className="min-w-0">
+                    <p className="flex min-w-0 items-center gap-1 text-sm font-medium text-[var(--text)]">
+                      <span className="truncate" title={home.name}>{home.name}</span>
+                      <span className="shrink-0 text-[var(--muted)]">v</span>
+                      <span className="truncate" title={away.name}>{away.name}</span>
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                      {competition?.shortName ?? 'Fixture'} · Week {fixture.week}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-xs tabular-nums text-[var(--muted)]">{formatDate(fixture.date)}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+function LeagueTableRow({ game, position, row }: { game: GameState; position: number; row: Standing }) {
+  const club = getClubDisplay(game, row.clubId);
+  return (
+    <tr className="border-b border-[var(--border)]/50 last:border-0">
+      <td className={cn('py-2 text-right text-xs tabular-nums', position === 1 ? 'font-semibold text-[var(--accent)]' : 'text-[var(--muted)]')}>
+        {position}
+      </td>
+      <td className="py-2 pl-2">
+        <Link
+          to={`/clubs/${row.clubId}`}
+          className="flex items-center gap-2 text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+        >
+          <ClubLogo club={club} size={20} />
+          <span className="min-w-0 truncate" title={club.name}>{club.name}</span>
+        </Link>
+      </td>
+      <td className="py-2 text-right text-sm tabular-nums text-[var(--muted)]">{row.played}</td>
+      <td className="py-2 text-right text-sm font-semibold tabular-nums text-[var(--text)]">{row.points}</td>
+    </tr>
+  );
+}
+
+function FocusLeague({ game, model }: { game: GameState; model: DashboardModel }) {
+  const competition = model.focusCompetition;
+  if (!competition) return null;
+
+  const rows = model.focusTable;
+  const top = rows.length <= 7 ? rows : rows.slice(0, 5);
+  const bottom = rows.length <= 7 || rows.length <= 5 ? [] : rows.slice(rows.length - 2);
+  const bottomStart = rows.length - bottom.length;
 
   return (
     <Card
-      title={competition?.name ?? competitionId}
+      title="Focus league"
       actions={
         <Link
-          to={`/competitions/${competitionId}`}
+          to={`/competitions/${competition.id}`}
           className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
         >
           View league
@@ -133,46 +318,33 @@ function LeagueTableCard({
         </Link>
       }
     >
-      {visible.length === 0 ? (
+      <p className="mb-3 text-xs font-medium text-[var(--muted)]">{competition.name}</p>
+      {rows.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">No table data yet.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
-            <caption className="sr-only">{competition?.name ?? competitionId} standings</caption>
+            <caption className="sr-only">{competition.name} standings</caption>
             <thead>
               <tr className="border-b border-[var(--border)] text-xs text-[var(--muted)]">
-                <th scope="col" className="w-8 py-2 text-right font-medium">Pos</th>
+                <th scope="col" className="w-8 py-2 text-right font-medium">#</th>
                 <th scope="col" className="py-2 pl-2 text-left font-medium">Club</th>
                 <th scope="col" className="w-10 py-2 text-right font-medium">P</th>
-                <th scope="col" className="w-12 py-2 text-right font-medium">GD</th>
                 <th scope="col" className="w-12 py-2 text-right font-medium">Pts</th>
               </tr>
             </thead>
             <tbody>
-              {visible.map(({ position, row }) => {
-                const club = getClubDisplay(game, row.clubId);
-                const goalDifference = row.goalsFor - row.goalsAgainst;
-
-                return (
-                  <tr key={row.clubId} className="border-b border-[var(--border)]/50 last:border-0">
-                    <td className="py-2 text-right text-xs tabular-nums text-[var(--muted)]">{position}</td>
-                    <td className="py-2 pl-2">
-                      <Link
-                        to={`/clubs/${row.clubId}`}
-                        className="flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                      >
-                        <ClubLogo club={club} size={20} />
-                        <span className="truncate">{club.name}</span>
-                      </Link>
-                    </td>
-                    <td className="py-2 text-right tabular-nums text-[var(--muted)]">{row.played}</td>
-                    <td className="py-2 text-right tabular-nums text-[var(--muted)]">
-                      {goalDifference > 0 ? `+${goalDifference}` : goalDifference}
-                    </td>
-                    <td className="py-2 text-right font-semibold tabular-nums text-[var(--text)]">{row.points}</td>
-                  </tr>
-                );
-              })}
+              {top.map((row, index) => (
+                <LeagueTableRow key={row.clubId} game={game} position={index + 1} row={row} />
+              ))}
+              {bottom.length > 0 ? (
+                <tr aria-hidden="true">
+                  <td colSpan={4} className="h-2 border-b border-dashed border-[var(--border)]" />
+                </tr>
+              ) : null}
+              {bottom.map((row, index) => (
+                <LeagueTableRow key={row.clubId} game={game} position={bottomStart + index + 1} row={row} />
+              ))}
             </tbody>
           </table>
         </div>
@@ -181,101 +353,99 @@ function LeagueTableCard({
   );
 }
 
-function FeaturedFixture({
-  game,
-  fixture,
-}: {
-  game: GameState;
-  fixture: Season['fixtures'][number];
-}) {
-  const home = getClubDisplay(game, fixture.homeClubId);
-  const away = getClubDisplay(game, fixture.awayClubId);
-  const competition = game.competitions[fixture.competitionId];
-  const completed = fixture.status === 'completed' && fixture.matchId !== null;
-  const destination = completed
-    ? `/matches/${fixture.matchId}`
-    : `/competitions/${fixture.competitionId}`;
-
+function TopScorers({ game, model }: { game: GameState; model: DashboardModel }) {
   return (
-    <li>
-      <Link
-        to={destination}
-        className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
-      >
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-            <span>{competition?.shortName ?? 'Fixture'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">{formatDate(fixture.date)}</span>
-          </div>
-          <div className="mt-1 flex items-center gap-2">
-            <ClubLogo club={home} size={20} />
-            <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
-          </div>
-        </div>
+    <Card
+      title="Top scorers"
+      actions={
+        <span className="inline-flex items-center gap-1 text-xs text-[var(--muted)]">
+          <Trophy className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+          All competitions
+        </span>
+      }
+    >
+      {model.scorers.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No goals scored yet.</p>
+      ) : (
+        <ol className="divide-y divide-[var(--border)]/60">
+          {model.scorers.map((scorer, index) => {
+            const club = scorer.clubId ? getClubDisplay(game, scorer.clubId) : null;
+            const player = game.players[scorer.playerId];
+            const country = player ? getCountryDisplay(game, player.nationalityId) : null;
 
-        <div className="flex min-w-14 flex-col items-center">
-          <span className="text-base font-semibold tabular-nums text-[var(--text)]">
-            {completed ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}` : 'vs'}
-          </span>
-          <span className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-            {completed ? 'FT' : 'Scheduled'}
-          </span>
-        </div>
-
-        <div className="flex min-w-0 items-center justify-end gap-2 text-right">
-          <span className="truncate text-sm font-medium text-[var(--text)]">{away.name}</span>
-          <ClubLogo club={away} size={20} />
-        </div>
-      </Link>
-    </li>
+            return (
+              <li key={scorer.playerId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                <span className="w-5 shrink-0 text-right text-xs tabular-nums text-[var(--muted)]">{index + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <Link
+                    to={`/players/${scorer.playerId}`}
+                    className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    {country ? <Flag country={country} width={20} /> : null}
+                    <span className="truncate" title={scorer.name}>{scorer.name}</span>
+                  </Link>
+                  <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[var(--muted)]">
+                    {club ? <ClubLogo club={club} size={14} /> : null}
+                    <span className="truncate">{club?.shortName ?? 'Free agent'}</span>
+                  </div>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-sm font-semibold tabular-nums text-[var(--text)]">{scorer.goals}G</p>
+                  <p className="text-[11px] tabular-nums text-[var(--muted)]">{scorer.assists}A</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </Card>
   );
 }
 
 export function DashboardPage() {
   const game = useCareerStore((state) => state.career);
-  const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
+  const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
   const navigate = useNavigate();
-  const [scorerCompetitionId, setScorerCompetitionId] = useState('all');
-  if (!game) return null;
+  const [storedFocus, setStoredFocus] = useState(() => readStoredFocusLeague());
+  const model = useMemo(() => (game ? buildDashboardModel(game, storedFocus) : null), [game, storedFocus]);
+
+  if (!game || !model) return null;
 
   const season = currentSeason(game);
-  const transferStatus = getTransferWindowStatus(season);
-  const fixturesPlayed = season.fixtures.filter((fixture) => fixture.status === 'completed').length;
-  const featured = getFeaturedFixtures(game, season, season.currentWeek, 6);
-  const scorers = getTopScorers(
-    game,
-    season.id,
-    scorerCompetitionId === 'all' ? undefined : scorerCompetitionId,
-    8,
-  );
-  const transfers = [...season.transfers]
-    .sort((a, b) => b.week - a.week || b.id.localeCompare(a.id))
-    .slice(0, 8);
-  const domesticCompetitions = Object.values(game.competitions)
-    .filter((competition) => competition.type === 'league')
-    .sort((a, b) => (a.tier ?? 0) - (b.tier ?? 0) || a.name.localeCompare(b.name));
-  const allCompetitions = Object.values(game.competitions)
-    .sort((a, b) => (a.type === b.type ? 0 : a.type === 'league' ? -1 : 1) || a.name.localeCompare(b.name));
-  const offseason = season.phase === 'offseason';
-  const offseasonProgress = getOffseasonProgress(season);
-  const phaseDescription = offseason
-    ? `Off-season week ${season.offseasonWeek} of ${offseasonProgress.total}`
+  const phaseDescription = season.phase === 'offseason'
+    ? `Off-season week ${season.offseasonWeek} of ${model.offseasonProgress.total}`
     : `Week ${season.currentWeek} · Regular season`;
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Dashboard"
+        title="Matchday briefing"
         eyebrow={formatSeasonLabel(season.year)}
         description={phaseDescription}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {model.leagues.length > 0 ? (
+              <label className="relative inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-2 pl-3 pr-8 text-xs focus-within:ring-2 focus-within:ring-[var(--accent)]/40">
+                <span className="font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Following</span>
+                <select
+                  aria-label="Focus league"
+                  value={model.focusCompetition?.id ?? ''}
+                  onChange={(event) => {
+                    setStoredFocus(event.target.value);
+                    writeStoredFocusLeague(event.target.value);
+                  }}
+                  className="max-w-44 appearance-none truncate bg-transparent text-xs font-semibold text-[var(--text)] outline-none"
+                >
+                  {model.leagues.map((competition) => (
+                    <option key={competition.id} value={competition.id}>{competition.name}</option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
+              </label>
+            ) : null}
             {currentWorldName ? (
-              <Badge tone="neutral" className="hidden sm:inline-flex text-xs">
-                {currentWorldName}
-              </Badge>
+              <Badge tone="neutral" className="hidden text-xs sm:inline-flex">{currentWorldName}</Badge>
             ) : null}
             <Button
               variant="secondary"
@@ -292,186 +462,18 @@ export function DashboardPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <StatCard
-          label="Season"
-          value={offseason ? 'Off-season' : `Week ${season.currentWeek}`}
-          detail={`${season.phase === 'offseason' ? 'Off-season' : 'Regular season'} · ${fixturesPlayed} of ${season.fixtures.length} fixtures played`}
-        />
-        <StatCard
-          label="Transfer window"
-          value={transferStatus.label}
-          detail={transferStatus.open ? 'Clubs can complete moves this week' : 'Mid-season window runs from week 18 to 21'}
-        />
-        <StatCard
-          label="Career"
-          value={`${Object.keys(game.clubs).length} clubs`}
-          detail={`${Object.keys(game.players).length} players · ${game.seasons.length} seasons · Seed ${game.seed}`}
-        />
-      </div>
-
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
-          {offseason ? (
-            <Card
-              title="Off-season"
-              actions={
-                <Badge tone={offseasonProgress.complete ? 'success' : 'info'}>
-                  {offseasonProgress.complete ? 'Complete' : 'In progress'}
-                </Badge>
-              }
-            >
-              <div className="space-y-4">
-                <div>
-                  <div className="mb-2 flex items-center justify-between text-xs text-[var(--muted)]">
-                    <span>Off-season week</span>
-                    <span className="tabular-nums">
-                      {offseasonProgress.week}/{offseasonProgress.total}
-                    </span>
-                  </div>
-                  <ProgressBar
-                    value={offseasonProgress.week}
-                    max={offseasonProgress.total}
-                    label="Off-season progress"
-                  />
-                </div>
-                <p className="text-sm text-[var(--text)]">
-                  Next: <span className="font-medium">{offseasonProgress.complete ? 'Start next season' : 'Advance off-season week'}</span>
-                </p>
-                <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-                    Latest moves
-                  </p>
-                  <TransferRows
-                    game={game}
-                    transfers={transfers.slice(0, 3)}
-                    emptyMessage="No moves yet."
-                    compact
-                  />
-                </div>
-              </div>
-            </Card>
-          ) : (
-            <Card
-              title="Featured this week"
-              actions={
-                <Link
-                  to="/fixtures"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
-                >
-                  All fixtures
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              }
-            >
-              {featured.length === 0 ? (
-                <p className="text-sm text-[var(--muted)]">No fixtures scheduled.</p>
-              ) : (
-                <ul className="divide-y divide-[var(--border)]/60">
-                  {featured.map((fixture) => (
-                    <FeaturedFixture key={fixture.id} game={game} fixture={fixture} />
-                  ))}
-                </ul>
-              )}
-            </Card>
-          )}
-
-          {offseason ? (
-            <Card title="Season review">
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {allCompetitions.map((competition) => {
-                  const championId = getChampion(game, season.id, competition.id);
-                  const champion = championId
-                    ? getClubDisplay(game, championId).name
-                    : 'Not decided';
-
-                  return (
-                    <li
-                      key={competition.id}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/50 px-3 py-2.5"
-                    >
-                      <span className="min-w-0 truncate text-xs text-[var(--muted)]">
-                        {competition.name}
-                      </span>
-                      <span className="shrink-0 text-xs font-semibold text-[var(--text)]">
-                        {champion}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Card>
-          ) : null}
-
-          {domesticCompetitions.map((competition) => (
-            <LeagueTableCard
-              key={competition.id}
-              game={game}
-              season={season}
-              competitionId={competition.id}
-            />
-          ))}
+          <LeadStory game={game} model={model} />
+          <LastResults game={game} results={model.results} />
+          <NextUp game={game} upcoming={model.upcoming} />
         </div>
 
         <div className="min-w-0 space-y-6">
+          <FocusLeague game={game} model={model} />
+          <TopScorers game={game} model={model} />
           <Card
-            title="Top scorers"
-            actions={<Trophy className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />}
-          >
-            <div className="mb-3">
-              <Select
-                label="Top scorers competition"
-                value={scorerCompetitionId}
-                onChange={(event) => setScorerCompetitionId(event.target.value)}
-              >
-                <option value="all">All competitions</option>
-                {allCompetitions.map((competition) => (
-                  <option key={competition.id} value={competition.id}>
-                    {competition.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
-            {scorers.length === 0 ? (
-              <p className="text-sm text-[var(--muted)]">No goals scored yet.</p>
-            ) : (
-              <ol className="divide-y divide-[var(--border)]/60">
-                {scorers.map((scorer, index) => {
-                  const club = scorer.clubId ? getClubDisplay(game, scorer.clubId) : null;
-                  const player = game.players[scorer.playerId];
-                  const country = player ? getCountryDisplay(game, player.nationalityId) : null;
-
-                  return (
-                    <li key={scorer.playerId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-                      <span className="w-5 shrink-0 text-right text-xs tabular-nums text-[var(--muted)]">
-                        {index + 1}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <Link
-                          to={`/players/${scorer.playerId}`}
-                          className="inline-flex max-w-full items-center gap-2 truncate text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                        >
-                          {country ? <Flag country={country} width={20} /> : null}
-                          <span className="truncate">{scorer.name}</span>
-                        </Link>
-                        <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-[var(--muted)]">
-                          {club ? <ClubLogo club={club} size={14} /> : null}
-                          <span className="truncate">{club?.shortName ?? 'Free agent'}</span>
-                        </div>
-                      </div>
-                      <div className="shrink-0 text-right">
-                        <p className="text-sm font-semibold tabular-nums text-[var(--text)]">{scorer.goals}G</p>
-                        <p className="text-[11px] tabular-nums text-[var(--muted)]">{scorer.assists}A</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            )}
-          </Card>
-
-          <Card
-            title="Latest transfers"
+            title="Transfers"
             actions={
               <Link
                 to="/transfers"
@@ -482,7 +484,15 @@ export function DashboardPage() {
               </Link>
             }
           >
-            <TransferRows game={game} transfers={transfers} emptyMessage="No transfers yet" />
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={model.transferStatus.open ? 'success' : 'neutral'}>{model.transferStatus.label}</Badge>
+              </div>
+              <p className="text-xs leading-5 text-[var(--muted)]">{model.transferNote}</p>
+              {model.transferStatus.open ? (
+                <TransferRows game={game} transfers={model.transfers} emptyMessage="No moves yet." compact />
+              ) : null}
+            </div>
           </Card>
         </div>
       </div>
