@@ -1,12 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Input, Modal, Select } from '../../components/ui';
-import {
-  allowedStrengths,
-  getClubStrength,
-  legalStrengthsForMove,
-} from '../../domain/clubs';
-import type { Club, ClubStrength, Competition, CompetitionId, GameState } from '../../domain/types';
+import { allowedStrengths, getClubStrength } from '../../domain/clubs';
+import type { Club, ClubStrength, Competition, CompetitionId, WorldTemplate } from '../../domain/types';
 import { LogoField } from './LogoField';
 
 export interface ClubFormValues {
@@ -18,7 +14,7 @@ export interface ClubFormValues {
 
 export interface ClubModalProps {
   open: boolean;
-  state: GameState;
+  template: WorldTemplate;
   club: Club | null;
   busy?: boolean;
   onClose: () => void;
@@ -39,7 +35,7 @@ export function ClubModal({ open, club, ...rest }: ClubModalProps) {
 type ClubModalContentProps = Omit<ClubModalProps, 'open'>;
 
 function ClubModalContent({
-  state,
+  template,
   club,
   busy = false,
   onClose,
@@ -49,9 +45,9 @@ function ClubModalContent({
 
   const leaguesByCountry = useMemo(() => {
     const groups = new Map<string, { countryName: string; leagues: Competition[] }>();
-    for (const comp of Object.values(state.competitions)) {
+    for (const comp of Object.values(template.competitions)) {
       if (comp.type !== 'league' || comp.tier === null || !comp.countryId) continue;
-      const countryName = state.countries[comp.countryId]?.name ?? comp.countryId;
+      const countryName = template.countries[comp.countryId]?.name ?? comp.countryId;
       const group = groups.get(comp.countryId) ?? { countryName, leagues: [] };
       group.leagues.push(comp);
       groups.set(comp.countryId, group);
@@ -60,10 +56,10 @@ function ClubModalContent({
       group.leagues.sort((a, b) => (a.tier ?? 99) - (b.tier ?? 99) || a.name.localeCompare(b.name));
     }
     return Array.from(groups.values()).sort((a, b) => a.countryName.localeCompare(b.countryName));
-  }, [state.competitions, state.countries]);
+  }, [template.competitions, template.countries]);
 
   const firstLeague = leaguesByCountry[0]?.leagues[0];
-  const initialLeagueId = club ? club.nextCompetitionId ?? club.competitionId : firstLeague?.id ?? '';
+  const initialLeagueId = club ? club.competitionId : firstLeague?.id ?? '';
   const initialStrength = club
     ? getClubStrength(club)
     : (firstLeague?.tier ? allowedStrengths(firstLeague.tier)[0] : undefined) ?? 'average';
@@ -77,25 +73,17 @@ function ClubModalContent({
   const [nameError, setNameError] = useState<string | undefined>();
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const selectedLeague = competitionId ? state.competitions[competitionId] : undefined;
+  const selectedLeague = competitionId ? template.competitions[competitionId] : undefined;
   const selectedTier = selectedLeague?.tier ?? 1;
 
-  const strengthOptions = useMemo(() => {
-    if (club && competitionId && competitionId !== club.competitionId) {
-      return legalStrengthsForMove(club.tier, selectedTier);
-    }
-    return allowedStrengths(selectedTier);
-  }, [club, competitionId, selectedTier]);
+  const strengthOptions = useMemo(() => allowedStrengths(selectedTier), [selectedTier]);
 
   const handleLeagueChange = (nextCompetitionId: CompetitionId) => {
     setCompetitionId(nextCompetitionId);
     setSubmitError(null);
-    const nextLeague = state.competitions[nextCompetitionId];
+    const nextLeague = template.competitions[nextCompetitionId];
     const nextTier = nextLeague?.tier ?? 1;
-    const nextAllowed =
-      club && nextCompetitionId !== club.competitionId
-        ? legalStrengthsForMove(club.tier, nextTier)
-        : allowedStrengths(nextTier);
+    const nextAllowed = allowedStrengths(nextTier);
 
     if (!nextAllowed.includes(strength)) {
       setStrength(nextAllowed[0] ?? 'weak');
@@ -127,9 +115,6 @@ function ClubModalContent({
       setSubmitError(err instanceof Error ? err.message : String(err));
     }
   };
-
-  const isPendingMoveSelected = Boolean(club && competitionId && competitionId !== club.competitionId);
-  const currentLeagueName = club ? state.competitions[club.competitionId]?.name ?? club.competitionId : '';
 
   return (
     <Modal
@@ -174,15 +159,10 @@ function ClubModalContent({
         />
 
         <Select
-          label={isPendingMoveSelected ? 'League (takes effect next season)' : 'League'}
+          label="League"
           value={competitionId || defaultLeagueId}
           onChange={(e) => handleLeagueChange(e.target.value)}
           disabled={busy}
-          hint={
-            isPendingMoveSelected && selectedLeague
-              ? `Currently: ${currentLeagueName}. Moves to: ${selectedLeague.name} next season.`
-              : undefined
-          }
         >
           {leaguesByCountry.map((group) => (
             <optgroup key={group.countryName} label={group.countryName}>
@@ -203,7 +183,7 @@ function ClubModalContent({
             setStrengthAdjustedNote(false);
           }}
           disabled={busy}
-          hint="Strength affects reputation and newly generated players. Existing squads are unchanged."
+          hint="Strength sets the club's reputation and shapes generated squads when creating a new world."
         >
           {strengthOptions.map((option) => (
             <option key={option} value={option}>

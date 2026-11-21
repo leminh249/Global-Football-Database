@@ -12,13 +12,16 @@ import type {
   Staff,
   StaffId,
   Standing,
+  WorldTemplate,
 } from '../../domain/types';
 import { createRng } from '../rng';
-import { initializeContinentalCompetitions, UEFA_COMPETITIONS } from '../schedule/continental';
+import { initializeContinentalCompetitions } from '../schedule/continental';
 import { initializeDomesticCups } from '../schedule/cup';
 import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
+import { assertTemplateReadyForNewGame } from '../worldTemplate';
+import { getLeagueCountryIds } from './foreignOrigins';
 import { seedPreCareerHistory } from './history';
 import { generateSquad, generateYouthSquad } from './players';
 import { generateReferees } from './referees';
@@ -28,10 +31,31 @@ const INITIAL_SEASON_YEAR = 2025;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
 const REFEREE_COUNT = 240;
 
-export function createNewGame(seed: string): GameState {
-  const countryList = loadCountries();
-  const competitionList = loadCompetitions();
-  const clubList = loadClubs();
+export function createNewGame(seed: string, template?: WorldTemplate): GameState {
+  if (template) {
+    assertTemplateReadyForNewGame(template);
+  }
+
+  const countryList = template
+    ? Object.values(template.countries).map((country) => structuredClone(country))
+    : loadCountries();
+  const competitionList = template
+    ? Object.values(template.competitions).map((competition) => {
+        const copy = structuredClone(competition);
+        delete copy.nextTeamCount;
+        if (copy.type === 'league' && copy.id.startsWith('competition:custom:')) {
+          copy.createdSeasonId = INITIAL_SEASON_ID;
+        }
+        return copy;
+      })
+    : loadCompetitions();
+  const clubList = template
+    ? Object.values(template.clubs).map((club) => {
+        const copy = structuredClone(club);
+        delete copy.nextCompetitionId;
+        return copy;
+      })
+    : loadClubs();
   const namePools = loadNamePools();
 
   const countries = Object.fromEntries(countryList.map((country) => [country.id, country])) as GameState['countries'];
@@ -39,6 +63,8 @@ export function createNewGame(seed: string): GameState {
     competitionList.map((competition) => [competition.id, competition]),
   ) as GameState['competitions'];
   const clubs = Object.fromEntries(clubList.map((club) => [club.id, club])) as GameState['clubs'];
+
+  const leagueCountryIds = getLeagueCountryIds(competitionList);
 
   const players: Record<PlayerId, Player> = {};
   const staff: Record<StaffId, Staff> = {};
@@ -48,6 +74,7 @@ export function createNewGame(seed: string): GameState {
       club,
       countries,
       namePools,
+      leagueCountryIds,
       rng: createRng(`${seed}:squad:${club.id}`),
       seasonYear: INITIAL_SEASON_YEAR,
     });
@@ -65,6 +92,7 @@ export function createNewGame(seed: string): GameState {
       club,
       countries,
       namePools,
+      leagueCountryIds,
       rng: createRng(`${seed}:youth-squad:${club.id}`),
       seasonYear: INITIAL_SEASON_YEAR,
     });
@@ -76,6 +104,7 @@ export function createNewGame(seed: string): GameState {
       club,
       countries,
       namePools,
+      leagueCountryIds,
       rng: createRng(`${seed}:staff:${club.id}`),
       seasonYear: INITIAL_SEASON_YEAR,
     })) {
@@ -110,17 +139,16 @@ export function createNewGame(seed: string): GameState {
     if (!isDomesticLeague(competition)) {
       continue;
     }
-    standings[competition.id] = (competitionClubs[competition.id] ?? []).map((clubId) =>
+    const members = competitionClubs[competition.id] ?? [];
+    if (members.length === 0) {
+      continue;
+    }
+    standings[competition.id] = members.map((clubId) =>
       zeroStanding(competition.id, clubId),
     );
   }
 
   const continentalStages: Season['continentalStages'] = {};
-  for (const competitionId of Object.values(UEFA_COMPETITIONS)) {
-    if (competitions[competitionId]) {
-      continentalStages[competitionId] = 'league_phase';
-    }
-  }
 
   const now = new Date().toISOString();
   const season: Season = {

@@ -1,5 +1,11 @@
 import type { GameState } from '../domain/types';
-import type { SimulationCommand, SimulationProgressMessage, SimulationResponse } from '../sim/workerProtocol';
+import { applySimulationDelta } from '../sim/delta';
+import type {
+  SimulationCommand,
+  SimulationProgressMessage,
+  SimulationResponse,
+  SimulationWireResponse,
+} from '../sim/workerProtocol';
 
 export interface WorkerLike {
   postMessage(message: unknown): void;
@@ -63,7 +69,7 @@ export function createSimulationClient(
   };
 
   const onMessage = (event: MessageEvent | ErrorEvent): void => {
-    const message = (event as MessageEvent).data as (SimulationResponse | SimulationProgressMessage) | undefined;
+    const message = (event as MessageEvent).data as (SimulationWireResponse | SimulationProgressMessage) | undefined;
     if (!message || typeof message.id !== 'number') return;
 
     const entry = pending.get(message.id);
@@ -79,18 +85,49 @@ export function createSimulationClient(
       return;
     }
 
-    const response = message as SimulationResponse;
+    const wire = message as SimulationWireResponse;
     clearTimeout(entry.timeout);
-    pending.delete(response.id);
-    if (response.ok) {
-      lastGoodState = response.state;
-      sendState = false;
-    } else {
+    pending.delete(wire.id);
+    if (!wire.ok) {
       // The worker may have mutated its copy before throwing. Re-send the last
       // known-good state with the next command.
       sendState = true;
+      entry.resolve(wire);
+      return;
     }
-    entry.resolve(response);
+
+    if ('state' in wire) {
+      lastGoodState = wire.state;
+      sendState = false;
+      entry.resolve(wire);
+      return;
+    }
+
+    if (!lastGoodState) {
+      sendState = true;
+      entry.resolve({ id: wire.id, ok: false, error: 'Missing base state for simulation delta' });
+      return;
+    }
+
+    try {
+      const nextState = applySimulationDelta(lastGoodState, wire.delta);
+      lastGoodState = nextState;
+      sendState = false;
+      entry.resolve({
+        id: wire.id,
+        ok: true,
+        state: nextState,
+        delta: wire.delta,
+        ...(wire.transfers ? { transfers: wire.transfers } : {}),
+      });
+    } catch (error) {
+      sendState = true;
+      entry.resolve({
+        id: wire.id,
+        ok: false,
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
   };
 
   const onError = (event: MessageEvent | ErrorEvent): void => {

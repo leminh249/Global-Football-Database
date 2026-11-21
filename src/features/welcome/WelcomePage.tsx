@@ -22,7 +22,8 @@ export function WelcomePage() {
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const currentWorldId = useCareerStore((state) => state.currentWorldId);
   const savedWorlds = useCareerStore((state) => state.savedWorlds);
-  const init = useCareerStore((state) => state.init);
+  const hasCustomTemplate = useCareerStore((state) => state.hasCustomTemplate);
+  const initWelcome = useCareerStore((state) => state.initWelcome);
   const createNamedCareer = useCareerStore((state) => state.createNamedCareer);
   const loadNamedCareer = useCareerStore((state) => state.loadNamedCareer);
   const deleteSavedCareer = useCareerStore((state) => state.deleteSavedCareer);
@@ -32,10 +33,12 @@ export function WelcomePage() {
   const [worldName, setWorldName] = useState('New World 1');
   const [seed, setSeed] = useState(() => generateRandomSeed());
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
-    void init();
-  }, [init]);
+    void initWelcome();
+  }, [initWelcome]);
 
   const ongoingWorldId = currentWorldId || savedWorlds[0]?.id || null;
   const ongoingWorldName =
@@ -48,6 +51,7 @@ export function WelcomePage() {
   const handleOpenNewGame = () => {
     setWorldName(`New World ${savedWorlds.length + 1}`);
     setSeed(generateRandomSeed());
+    setCreateError(null);
     setShowNewGameModal(true);
   };
 
@@ -55,8 +59,13 @@ export function WelcomePage() {
     e.preventDefault();
     if (!seed.trim()) return;
     setIsSubmitting(true);
+    setCreateError(null);
     try {
-      await createNamedCareer(worldName.trim() || 'New World', seed.trim());
+      const ok = await createNamedCareer(worldName.trim() || 'New World', seed.trim());
+      if (!ok) {
+        setCreateError(useCareerStore.getState().error || 'Could not create world.');
+        return;
+      }
       setShowNewGameModal(false);
       navigate('/dashboard');
     } finally {
@@ -72,44 +81,42 @@ export function WelcomePage() {
     if (ongoingWorldId) {
       setIsSubmitting(true);
       try {
-        await loadNamedCareer(ongoingWorldId);
-        navigate('/dashboard');
+        const ok = await loadNamedCareer(ongoingWorldId);
+        if (ok) {
+          navigate('/dashboard');
+        }
       } finally {
         setIsSubmitting(false);
       }
     }
   };
 
-  const handleOpenEditor = async () => {
-    if (career) {
-      navigate('/editor');
-      return;
-    }
-    if (ongoingWorldId) {
-      setIsSubmitting(true);
-      try {
-        await loadNamedCareer(ongoingWorldId);
-        navigate('/editor');
-      } finally {
-        setIsSubmitting(false);
-      }
-    }
+  const handleOpenEditor = () => {
+    navigate('/editor');
   };
 
   const handleLoadWorld = async (id: string) => {
     setIsSubmitting(true);
     try {
-      await loadNamedCareer(id);
-      setShowLoadModal(false);
-      navigate('/dashboard');
+      const ok = await loadNamedCareer(id);
+      if (ok) {
+        setShowLoadModal(false);
+        navigate('/dashboard');
+      }
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleDeleteWorld = async (id: string) => {
+    if (deletingId) return;
     if (window.confirm('Are you sure you want to delete this world?')) {
-      await deleteSavedCareer(id);
+      setDeletingId(id);
+      try {
+        await deleteSavedCareer(id);
+      } finally {
+        setDeletingId(null);
+      }
     }
   };
 
@@ -141,7 +148,7 @@ export function WelcomePage() {
           Global Football Database
         </h1>
         <p className="mt-1 text-sm font-medium text-emerald-200/80">
-          Football simulation & world management
+          Football simulation &amp; world management
         </p>
       </header>
 
@@ -159,7 +166,9 @@ export function WelcomePage() {
             </div>
             <div>
               <p className="text-base font-bold text-white">+ New Game</p>
-              <p className="text-xs text-emerald-200/80">Create a new career world</p>
+              <p className="text-xs text-emerald-200/80">
+                {hasCustomTemplate ? 'Uses your edited global database' : 'Create a new career world'}
+              </p>
             </div>
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
@@ -188,7 +197,7 @@ export function WelcomePage() {
         <button
           type="button"
           onClick={handleOpenEditor}
-          disabled={!hasActiveCareer || status === 'loading' || status === 'simulating' || isSubmitting}
+          disabled={status === 'simulating' || isSubmitting}
           className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-700/70 to-emerald-800/70 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-600/80 hover:to-emerald-700/80 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
         >
           <div className="flex items-center gap-3.5">
@@ -197,8 +206,10 @@ export function WelcomePage() {
             </div>
             <div>
               <p className="text-base font-bold text-white">World Editor</p>
-              <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
-                {hasActiveCareer ? (ongoingWorldName || 'Current world') : 'No saved data'}
+              <p className="text-xs text-emerald-200/80 truncate max-w-[14rem]">
+                {hasCustomTemplate
+                  ? 'Customized for new worlds'
+                  : 'Customize leagues & clubs for new worlds'}
               </p>
             </div>
           </div>
@@ -283,9 +294,30 @@ export function WelcomePage() {
                   required
                 />
                 <p className="mt-1 text-[11px] text-emerald-300/60">
-                  The seed determines player, staff, and financial generation for this world.
+                  {hasCustomTemplate
+                    ? 'This world will start with your edited Global World Editor database.'
+                    : 'The seed determines player, staff, and financial generation for this world.'}
                 </p>
               </div>
+
+              {createError ? (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-rose-500/40 bg-rose-950/50 px-3 py-2 text-xs text-rose-200 space-y-2"
+                >
+                  <p>{createError}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowNewGameModal(false);
+                      navigate('/editor');
+                    }}
+                    className="font-semibold text-emerald-300 underline hover:text-emerald-200"
+                  >
+                    Open World Editor
+                  </button>
+                </div>
+              ) : null}
 
               <div className="mt-6 flex justify-end gap-3 pt-2">
                 <Button
@@ -348,16 +380,17 @@ export function WelcomePage() {
                           type="button"
                           size="sm"
                           onClick={() => handleLoadWorld(world.id)}
-                          disabled={isSubmitting}
+                          disabled={isSubmitting || deletingId !== null}
                         >
                           Load
                         </Button>
                         <button
                           type="button"
                           onClick={() => handleDeleteWorld(world.id)}
+                          disabled={deletingId !== null}
                           title="Delete world"
                           aria-label={`Delete ${world.name}`}
-                          className="rounded-lg p-2 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300"
+                          className="rounded-lg p-2 text-rose-400 hover:bg-rose-950/50 hover:text-rose-300 disabled:opacity-50"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

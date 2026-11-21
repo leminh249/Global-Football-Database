@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tri-defence-force",
+    "name": "Defence Force F.C.",
+    "shortName": "Defence Force",
+    "countryId": "country:tri",
+    "city": "Chaguaramas",
+    "stadium": "Hasely Crawford Stadium",
+    "capacity": 23000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/tri-defence-force.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-ac-port-of-spain",
+    "name": "AC Port of Spain",
+    "shortName": "AC Port of Spain",
+    "countryId": "country:tri",
+    "city": "Port of Spain",
+    "stadium": "Hasely Crawford Stadium",
+    "capacity": 23000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-ac-port-of-spain.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-police-fc-tri",
+    "name": "Police FC",
+    "shortName": "Police FC",
+    "countryId": "country:tri",
+    "city": "Saint James",
+    "stadium": "Manny Ramjohn Stadium",
+    "capacity": 10000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-police-fc-tri.png",
+    "reputation": 54,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-club-sando",
+    "name": "Club Sando F.C.",
+    "shortName": "Club Sando",
+    "countryId": "country:tri",
+    "city": "San Fernando",
+    "stadium": "Mahaica Oval",
+    "capacity": 2500,
+    "founded": 1991,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tri-club-sando.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-central-fc",
+    "name": "Central F.C.",
+    "shortName": "Central FC",
+    "countryId": "country:tri",
+    "city": "California",
+    "stadium": "Ato Boldon Stadium",
+    "capacity": 10000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-central-fc.png",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-san-juan-jabloteh",
+    "name": "San Juan Jabloteh F.C.",
+    "shortName": "Jabloteh",
+    "countryId": "country:tri",
+    "city": "San Juan",
+    "stadium": "Hasely Crawford Stadium",
+    "capacity": 23000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/tri-san-juan-jabloteh.svg",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-caledonia-aia",
+    "name": "Morvant Caledonia United",
+    "shortName": "Caledonia",
+    "countryId": "country:tri",
+    "city": "Morvant",
+    "stadium": "Larry Gomes Stadium",
+    "capacity": 10000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tri-caledonia-aia.png",
+    "reputation": 52,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-point-fortin-civic",
+    "name": "Point Fortin Civic F.C.",
+    "shortName": "Point Fortin",
+    "countryId": "country:tri",
+    "city": "Point Fortin",
+    "stadium": "Mahaica Oval",
+    "capacity": 2500,
+    "founded": 1968,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/tri-point-fortin-civic.png",
+    "reputation": 51,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:tri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

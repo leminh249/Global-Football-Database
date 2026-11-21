@@ -286,4 +286,51 @@ describe('CompetitionPage', () => {
 
     expect(screen.getByText('Promotion play-offs')).toBeInTheDocument();
   });
+
+  it('displays the Qualification preliminary stage description and knockout bracket for continental competitions', () => {
+    const ucl = makeCompetition({
+      id: 'competition:uefa-champions-league',
+      name: 'UEFA Champions League',
+      shortName: 'UCL',
+      type: 'continental',
+      teamCount: 36,
+    });
+    const uclSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 1,
+      competitionClubs: { [ucl.id]: [a.id, b.id] },
+      continentalStages: { [ucl.id]: 'preliminary' },
+      standings: {
+        [ucl.id]: [
+          makeStanding({ competitionId: ucl.id, clubId: a.id, points: 0, played: 0 }),
+          makeStanding({ competitionId: ucl.id, clubId: b.id, points: 0, played: 0 }),
+        ],
+      },
+      fixtures: [],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [ucl.id]: ucl },
+        clubs: { [a.id]: a, [b.id]: b },
+        players: {},
+        seasons: [uclSeason],
+        currentSeasonId: uclSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-champions-league']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/Two-legged Qualification ties in Weeks 1–2/i)).toBeInTheDocument();
+    expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+  });
 });

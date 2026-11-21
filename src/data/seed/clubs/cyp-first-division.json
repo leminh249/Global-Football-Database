@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cyp-apoel",
+    "name": "APOEL FC",
+    "shortName": "APOEL",
+    "countryId": "country:cyp",
+    "city": "Nicosia",
+    "stadium": "GSP Stadium",
+    "capacity": 22859,
+    "founded": 1926,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cyp-apoel.svg",
+    "reputation": 72,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-pafos-fc",
+    "name": "Pafos FC",
+    "shortName": "Pafos FC",
+    "countryId": "country:cyp",
+    "city": "Paphos",
+    "stadium": "Stelios Kyriakides Stadium",
+    "capacity": 9394,
+    "founded": 2014,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cyp-pafos-fc.svg",
+    "reputation": 70,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-aris-limassol",
+    "name": "Aris Limassol FC",
+    "shortName": "Aris Limassol",
+    "countryId": "country:cyp",
+    "city": "Limassol",
+    "stadium": "Alphamega Stadium",
+    "capacity": 10700,
+    "founded": 1930,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cyp-aris-limassol.svg",
+    "reputation": 70,
+    "transferBudget": 4200000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-omonia-nicosia",
+    "name": "AC Omonia",
+    "shortName": "Omonia",
+    "countryId": "country:cyp",
+    "city": "Nicosia",
+    "stadium": "GSP Stadium",
+    "capacity": 22859,
+    "founded": 1948,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cyp-omonia-nicosia.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-aek-larnaca",
+    "name": "AEK Larnaca FC",
+    "shortName": "AEK Larnaca",
+    "countryId": "country:cyp",
+    "city": "Larnaca",
+    "stadium": "AEK Arena",
+    "capacity": 7400,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/cyp-aek-larnaca.svg",
+    "reputation": 69,
+    "transferBudget": 3500000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-apollon-limassol",
+    "name": "Apollon Limassol FC",
+    "shortName": "Apollon",
+    "countryId": "country:cyp",
+    "city": "Limassol",
+    "stadium": "Alphamega Stadium",
+    "capacity": 10700,
+    "founded": 1954,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cyp-apollon-limassol.png",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-anorthosis",
+    "name": "Anorthosis Famagusta FC",
+    "shortName": "Anorthosis",
+    "countryId": "country:cyp",
+    "city": "Larnaca",
+    "stadium": "Antonis Papadopoulos Stadium",
+    "capacity": 10230,
+    "founded": 1911,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cyp-anorthosis.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cyp-ael-limassol",
+    "name": "AEL Limassol",
+    "shortName": "AEL Limassol",
+    "countryId": "country:cyp",
+    "city": "Limassol",
+    "stadium": "Alphamega Stadium",
+    "capacity": 10700,
+    "founded": 1930,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cyp-ael-limassol.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:cyp-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

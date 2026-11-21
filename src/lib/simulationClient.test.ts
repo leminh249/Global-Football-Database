@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { makeFixture, makeGameState, makeMatch, makePlayer, makeSeason } from '../test/fixtures';
+import { buildSimulationDelta, captureStateCheckpoint } from '../sim/delta';
 import { createSimulationClient, type WorkerLike } from './simulationClient';
 
 function fakeWorker() {
@@ -140,5 +142,45 @@ describe('simulation client', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('applies a compact delta wire response onto the held client state and exposes the delta', async () => {
+    const worker = fakeWorker();
+    const client = createSimulationClient(() => worker);
+
+    const fixture = makeFixture({ id: 'fixture:1', status: 'scheduled', week: 1 });
+    const player = makePlayer({ id: 'player:1', fitness: 95 });
+    const season = makeSeason({ id: 'season:2025-26', currentWeek: 1, fixtures: [fixture], matches: {} });
+    const baseState = makeGameState({
+      seed: 'delta-client',
+      players: { [player.id]: player },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+    const workerCopy = structuredClone(baseState);
+
+    client.syncState(baseState);
+    const promise = client.request({ type: 'simulate-weeks', weeks: 1 });
+
+    // Mutate workerCopy and build compact delta
+    const checkpoint = captureStateCheckpoint(workerCopy);
+    const match = makeMatch({ id: 'match:1', fixtureId: fixture.id, homeScore: 2, awayScore: 1 });
+    workerCopy.seasons[0].matches[match.id] = match;
+    workerCopy.seasons[0].fixtures[0].status = 'completed';
+    workerCopy.seasons[0].fixtures[0].homeScore = 2;
+    workerCopy.seasons[0].fixtures[0].awayScore = 1;
+    workerCopy.seasons[0].fixtures[0].matchId = match.id;
+    workerCopy.seasons[0].currentWeek = 2;
+    workerCopy.players[player.id].fitness = 80;
+    const delta = buildSimulationDelta(workerCopy, checkpoint)!;
+
+    worker.emit({ id: 1, ok: true, delta });
+    const result = await promise;
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error(result.error);
+    expect(result.state).toEqual(workerCopy);
+    expect(result.delta).toBe(delta);
+    client.dispose();
   });
 });

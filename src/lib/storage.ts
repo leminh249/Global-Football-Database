@@ -1,7 +1,16 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { assertReferentialIntegrity, gameStateSchema } from '../domain/schema';
+import { assertReferentialIntegrity, gameStateSchema, worldTemplateSchema } from '../domain/schema';
 import { currentSeason } from '../domain/selectors';
-import type { GameState } from '../domain/types';
+import type { GameState, WorldTemplate } from '../domain/types';
+import {
+  applyPlayerScalars,
+  applySimulationDelta,
+  computePlayerOrderHash,
+  stripPlayerScalars,
+  type PlayerScalarSnapshot,
+  type SimulationDelta,
+  type StoredSimulationDelta,
+} from '../sim/delta';
 import { normalizeCareerDisplayNames } from './personNames';
 import { APP_VERSION, SCHEMA_VERSION } from './version';
 
@@ -24,6 +33,10 @@ interface GfdDB extends DBSchema {
   backup: { key: 'previous'; value: GameState };
   meta: { key: 'app'; value: StorageMeta };
   worlds: { key: string; value: SavedWorldRecord };
+  worldSummaries: { key: string; value: SavedWorldSummary };
+  worldDeltas: { key: [string, number]; value: StoredSimulationDelta };
+  worldPlayerScalars: { key: string; value: PlayerScalarSnapshot };
+  worldTemplate: { key: 'global'; value: WorldTemplate };
   active: { key: 'currentId'; value: string };
 }
 
@@ -47,16 +60,39 @@ export class CareerStorageError extends Error {
   }
 }
 
-export const STORAGE_DB_VERSION = 4;
+export const STORAGE_DB_VERSION = 6;
 
-type GfdStoreName = 'career' | 'backup' | 'meta' | 'worlds' | 'active';
-const REQUIRED_STORES: readonly GfdStoreName[] = ['career', 'backup', 'meta', 'worlds', 'active'];
+type GfdStoreName =
+  | 'career'
+  | 'backup'
+  | 'meta'
+  | 'worlds'
+  | 'worldSummaries'
+  | 'worldDeltas'
+  | 'worldPlayerScalars'
+  | 'worldTemplate'
+  | 'active';
+const REQUIRED_STORES: readonly GfdStoreName[] = [
+  'career',
+  'backup',
+  'meta',
+  'worlds',
+  'worldSummaries',
+  'worldDeltas',
+  'worldPlayerScalars',
+  'worldTemplate',
+  'active',
+];
 
 function createMissingStores(db: IDBPDatabase<GfdDB>): void {
   if (!db.objectStoreNames.contains('career')) db.createObjectStore('career');
   if (!db.objectStoreNames.contains('backup')) db.createObjectStore('backup');
   if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
   if (!db.objectStoreNames.contains('worlds')) db.createObjectStore('worlds');
+  if (!db.objectStoreNames.contains('worldSummaries')) db.createObjectStore('worldSummaries');
+  if (!db.objectStoreNames.contains('worldDeltas')) db.createObjectStore('worldDeltas');
+  if (!db.objectStoreNames.contains('worldPlayerScalars')) db.createObjectStore('worldPlayerScalars');
+  if (!db.objectStoreNames.contains('worldTemplate')) db.createObjectStore('worldTemplate');
   if (!db.objectStoreNames.contains('active')) db.createObjectStore('active');
 }
 
@@ -136,13 +172,33 @@ function isStorageMeta(value: unknown): value is StorageMeta {
     && typeof meta.seed === 'string';
 }
 
+function toSummary(record: SavedWorldSummary): SavedWorldSummary {
+  return {
+    id: record.id,
+    name: record.name,
+    seed: record.seed,
+    updatedAt: record.updatedAt,
+    seasonYear: record.seasonYear,
+    currentWeek: record.currentWeek,
+    clubCount: record.clubCount,
+  };
+}
+
+function worldDeltaRange(id: string): IDBKeyRange {
+  return IDBKeyRange.bound([id, 0], [id, Number.MAX_SAFE_INTEGER]);
+}
+
 export async function saveWorld(
   id: string,
   name: string,
   state: GameState,
+  delta?: SimulationDelta,
 ): Promise<SavedWorldSummary> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'active', 'meta'], 'readwrite');
+  const tx = db.transaction(
+    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'meta'],
+    'readwrite',
+  );
   const season = currentSeason(state);
   const now = new Date().toISOString();
   const trimmedName = name.trim() || 'New World';
@@ -157,20 +213,60 @@ export async function saveWorld(
     clubCount: Object.keys(state.clubs).length,
   };
 
-  const record: SavedWorldRecord = {
-    ...summary,
-    state: { ...state, updatedAt: now },
-  };
-
-  await tx.objectStore('worlds').put(record, id);
-  await tx.objectStore('active').put(id, 'currentId');
-
   const storageMeta: StorageMeta = {
     appVersion: APP_VERSION,
     schemaVersion: SCHEMA_VERSION,
     lastSavedAt: now,
     seed: state.seed,
   };
+
+  const deltasStore = tx.objectStore('worldDeltas');
+  const scalarsStore = tx.objectStore('worldPlayerScalars');
+
+  let savedIncrementally = false;
+  if (delta) {
+    const [baseKey, existingMeta] = await Promise.all([
+      tx.objectStore('worlds').getKey(id),
+      scalarsStore.get(id),
+    ]);
+    if (
+      baseKey !== undefined
+      && existingMeta
+      && existingMeta.baseSeasonId === delta.seasonId
+      && existingMeta.playerCount === delta.playerCount
+      && existingMeta.playerOrderHash === delta.playerOrderHash
+    ) {
+      const lastCursor = await deltasStore.openKeyCursor(worldDeltaRange(id), 'prev');
+      const nextSeq = lastCursor ? lastCursor.key[1] + 1 : 1;
+      const { stored, scalars } = stripPlayerScalars({ ...delta, updatedAt: now });
+      await deltasStore.put(stored, [id, nextSeq]);
+      await scalarsStore.put(scalars, id);
+      savedIncrementally = true;
+    }
+  }
+
+  if (!savedIncrementally) {
+    const record: SavedWorldRecord = {
+      ...summary,
+      state: { ...state, updatedAt: now },
+    };
+    const { playerCount, playerOrderHash } = computePlayerOrderHash(state.players);
+    await tx.objectStore('worlds').put(record, id);
+    await deltasStore.delete(worldDeltaRange(id));
+    await scalarsStore.put(
+      {
+        baseSeasonId: season.id,
+        playerCount,
+        playerOrderHash,
+        floats: null,
+        ints: null,
+      },
+      id,
+    );
+  }
+
+  await tx.objectStore('worldSummaries').put(summary, id);
+  await tx.objectStore('active').put(id, 'currentId');
   await tx.objectStore('meta').put(storageMeta, 'app');
 
   await tx.done;
@@ -179,54 +275,70 @@ export async function saveWorld(
 
 export async function listSavedWorlds(): Promise<SavedWorldSummary[]> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'career', 'active'], 'readwrite');
-  const worldsStore = tx.objectStore('worlds');
-  const records = await worldsStore.getAll();
 
-  if (records.length === 0) {
-    const legacyCurrent = await tx.objectStore('career').get('current');
-    const valid = validateCareer(legacyCurrent);
-    if (valid) {
-      const season = currentSeason(valid);
-      const migratedSummary: SavedWorldSummary = {
-        id: 'legacy-world',
-        name: 'My World',
-        seed: valid.seed,
-        updatedAt: valid.updatedAt || new Date().toISOString(),
-        seasonYear: season.year,
-        currentWeek: season.currentWeek,
-        clubCount: Object.keys(valid.clubs).length,
-      };
-      const migratedRecord: SavedWorldRecord = {
-        ...migratedSummary,
-        state: valid,
-      };
-      await worldsStore.put(migratedRecord, migratedSummary.id);
-      await tx.objectStore('active').put(migratedSummary.id, 'currentId');
-      await tx.done;
-      return [migratedSummary];
+  // Fast path: read only lightweight summaries (~200 B each) instead of 30 MB world states.
+  const fastSummaries = await db.getAll('worldSummaries');
+  if (fastSummaries.length > 0) {
+    return fastSummaries
+      .map(toSummary)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }
+
+  const tx = db.transaction(['worlds', 'worldSummaries', 'career', 'backup', 'active'], 'readwrite');
+  const worldsStore = tx.objectStore('worlds');
+  const summariesStore = tx.objectStore('worldSummaries');
+  const existingKeys = await worldsStore.getAllKeys();
+
+  if (existingKeys.length > 0) {
+    const records = await worldsStore.getAll();
+    const summaries = records.map(toSummary);
+    for (const summary of summaries) {
+      await summariesStore.put(summary, summary.id);
     }
+    await tx.done;
+    return summaries.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }
+
+  const legacyCurrent = await tx.objectStore('career').get('current');
+  const valid = validateCareer(legacyCurrent);
+  if (valid) {
+    const season = currentSeason(valid);
+    const migratedSummary: SavedWorldSummary = {
+      id: 'legacy-world',
+      name: 'My World',
+      seed: valid.seed,
+      updatedAt: valid.updatedAt || new Date().toISOString(),
+      seasonYear: season.year,
+      currentWeek: season.currentWeek,
+      clubCount: Object.keys(valid.clubs).length,
+    };
+    const migratedRecord: SavedWorldRecord = {
+      ...migratedSummary,
+      state: valid,
+    };
+    await worldsStore.put(migratedRecord, migratedSummary.id);
+    await summariesStore.put(migratedSummary, migratedSummary.id);
+    await tx.objectStore('active').put(migratedSummary.id, 'currentId');
+    // Clear legacy single-career stores once migrated so deleting this world cannot resurrect it.
+    await tx.objectStore('career').delete('current');
+    await tx.objectStore('backup').delete('previous');
+    lastSavedCareer = null;
+    await tx.done;
+    return [migratedSummary];
   }
 
   await tx.done;
-  return records
-    .map(({ id, name, seed, updatedAt, seasonYear, currentWeek, clubCount }) => ({
-      id,
-      name,
-      seed,
-      updatedAt,
-      seasonYear,
-      currentWeek,
-      clubCount,
-    }))
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return [];
 }
 
 export async function loadWorld(
   id: string,
 ): Promise<{ record: SavedWorldRecord; restoredFromBackup: boolean } | null> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'active', 'career', 'backup', 'meta'], 'readwrite');
+  const tx = db.transaction(
+    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
+    'readwrite',
+  );
   const raw = await tx.objectStore('worlds').get(id);
 
   if (!raw) {
@@ -234,21 +346,57 @@ export async function loadWorld(
     return null;
   }
 
-  const valid = validateCareer(raw.state);
+  const [deltas, scalars] = await Promise.all([
+    tx.objectStore('worldDeltas').getAll(worldDeltaRange(id)),
+    tx.objectStore('worldPlayerScalars').get(id),
+  ]);
+
+  let reconstructed: GameState = raw.state;
+  if (deltas.length > 0) {
+    try {
+      for (const delta of deltas) {
+        reconstructed = applySimulationDelta(reconstructed, delta);
+      }
+      if (scalars) {
+        applyPlayerScalars(reconstructed, scalars);
+      }
+    } catch {
+      await tx.done;
+      return null;
+    }
+  }
+
+  const valid = validateCareer(reconstructed);
   if (!valid) {
     await tx.done;
     return null;
   }
 
-  const record: SavedWorldRecord = { ...raw, state: valid };
-  await tx.objectStore('active').put(id, 'currentId');
-
-  const current = await tx.objectStore('career').get('current');
-  const currentCareer = validateCareer(current);
-  if (currentCareer && currentCareer.seed !== valid.seed) {
-    await tx.objectStore('backup').put(currentCareer, 'previous');
+  const season = currentSeason(valid);
+  if (!scalars) {
+    const { playerCount, playerOrderHash } = computePlayerOrderHash(valid.players);
+    await tx.objectStore('worldPlayerScalars').put(
+      {
+        baseSeasonId: season.id,
+        playerCount,
+        playerOrderHash,
+        floats: null,
+        ints: null,
+      },
+      id,
+    );
   }
-  await tx.objectStore('career').put(valid, 'current');
+
+  const record: SavedWorldRecord = {
+    ...raw,
+    updatedAt: valid.updatedAt || raw.updatedAt,
+    seasonYear: season.year,
+    currentWeek: season.currentWeek,
+    clubCount: Object.keys(valid.clubs).length,
+    state: valid,
+  };
+  await tx.objectStore('worldSummaries').put(toSummary(record), id);
+  await tx.objectStore('active').put(id, 'currentId');
 
   await tx.done;
   return { record, restoredFromBackup: false };
@@ -256,26 +404,39 @@ export async function loadWorld(
 
 export async function deleteWorld(id: string): Promise<void> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'active'], 'readwrite');
+  const tx = db.transaction(
+    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'career', 'backup'],
+    'readwrite',
+  );
   await tx.objectStore('worlds').delete(id);
+  await tx.objectStore('worldSummaries').delete(id);
+  await tx.objectStore('worldDeltas').delete(worldDeltaRange(id));
+  await tx.objectStore('worldPlayerScalars').delete(id);
   const activeId = await tx.objectStore('active').get('currentId');
   if (activeId === id) {
     await tx.objectStore('active').delete('currentId');
+  }
+  const remaining = await tx.objectStore('worlds').count();
+  if (remaining === 0) {
+    await tx.objectStore('career').clear();
+    await tx.objectStore('backup').clear();
+    lastSavedCareer = null;
   }
   await tx.done;
 }
 
 export async function getActiveWorldId(): Promise<string | null> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'active'], 'readonly');
+  const tx = db.transaction(['worldSummaries', 'worlds', 'active'], 'readonly');
   const activeId = await tx.objectStore('active').get('currentId');
   if (!activeId) {
     await tx.done;
     return null;
   }
-  const exists = await tx.objectStore('worlds').get(activeId);
+  const existsKey = (await tx.objectStore('worldSummaries').getKey(activeId))
+    ?? (await tx.objectStore('worlds').getKey(activeId));
   await tx.done;
-  return exists ? activeId : null;
+  return existsKey !== undefined ? activeId : null;
 }
 
 export async function setActiveWorldId(id: string | null): Promise<void> {
@@ -361,15 +522,54 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 export async function clearCareer(): Promise<void> {
   lastSavedCareer = null;
   const db = await openStorage();
-  const tx = db.transaction(['career', 'backup', 'meta', 'worlds', 'active'], 'readwrite');
+  const tx = db.transaction(
+    ['career', 'backup', 'meta', 'worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
+    'readwrite',
+  );
   await Promise.all([
     tx.objectStore('career').clear(),
     tx.objectStore('backup').clear(),
     tx.objectStore('meta').clear(),
     tx.objectStore('worlds').clear(),
+    tx.objectStore('worldSummaries').clear(),
+    tx.objectStore('worldDeltas').clear(),
+    tx.objectStore('worldPlayerScalars').clear(),
     tx.objectStore('active').clear(),
   ]);
   await tx.done;
+}
+
+export async function saveWorldTemplate(template: WorldTemplate): Promise<WorldTemplate> {
+  const candidate: WorldTemplate = {
+    ...template,
+    schemaVersion: SCHEMA_VERSION,
+    updatedAt: new Date().toISOString(),
+  };
+  const parsed = worldTemplateSchema.safeParse(candidate);
+  if (!parsed.success) {
+    throw new CareerStorageError('Global world template data is invalid.');
+  }
+  const db = await openStorage();
+  await db.put('worldTemplate', parsed.data, 'global');
+  return parsed.data;
+}
+
+export async function loadWorldTemplate(): Promise<WorldTemplate | null> {
+  const db = await openStorage();
+  const raw = await db.get('worldTemplate', 'global');
+  if (!raw) return null;
+  const parsed = worldTemplateSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+export async function hasCustomWorldTemplate(): Promise<boolean> {
+  const db = await openStorage();
+  return (await db.getKey('worldTemplate', 'global')) !== undefined;
+}
+
+export async function deleteWorldTemplate(): Promise<void> {
+  const db = await openStorage();
+  await db.delete('worldTemplate', 'global');
 }
 
 export async function deleteCareerDatabase(): Promise<void> {

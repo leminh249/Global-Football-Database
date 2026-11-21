@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:usa-louisville-city",
+    "name": "Louisville City FC",
+    "shortName": "Louisville City",
+    "countryId": "country:usa",
+    "city": "Louisville",
+    "stadium": "Lynn Family Stadium",
+    "capacity": 15304,
+    "founded": 2014,
+    "colors": {
+      "primary": "#662D91",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/usa-louisville-city.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-charleston-battery",
+    "name": "Charleston Battery",
+    "shortName": "Charleston",
+    "countryId": "country:usa",
+    "city": "Mount Pleasant",
+    "stadium": "Patriots Point Soccer Complex",
+    "capacity": 3900,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-charleston-battery.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-sacramento-republic",
+    "name": "Sacramento Republic FC",
+    "shortName": "Sacramento",
+    "countryId": "country:usa",
+    "city": "Sacramento",
+    "stadium": "Heart Health Park",
+    "capacity": 11569,
+    "founded": 2012,
+    "colors": {
+      "primary": "#8A1538",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/usa-sacramento-republic.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-phoenix-rising",
+    "name": "Phoenix Rising FC",
+    "shortName": "Phoenix Rising",
+    "countryId": "country:usa",
+    "city": "Phoenix",
+    "stadium": "Phoenix Rising Soccer Stadium",
+    "capacity": 10000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-phoenix-rising.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-tampa-bay-rowdies",
+    "name": "Tampa Bay Rowdies",
+    "shortName": "Rowdies",
+    "countryId": "country:usa",
+    "city": "St. Petersburg",
+    "stadium": "Al Lang Stadium",
+    "capacity": 7227,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/usa-tampa-bay-rowdies.svg",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-indy-eleven",
+    "name": "Indy Eleven",
+    "shortName": "Indy Eleven",
+    "countryId": "country:usa",
+    "city": "Indianapolis",
+    "stadium": "Michael A. Carroll Stadium",
+    "capacity": 10524,
+    "founded": 2013,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/usa-indy-eleven.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-detroit-city",
+    "name": "Detroit City FC",
+    "shortName": "Detroit City",
+    "countryId": "country:usa",
+    "city": "Hamtramck",
+    "stadium": "Keyworth Stadium",
+    "capacity": 7933,
+    "founded": 2012,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/usa-detroit-city.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:usa-new-mexico-united",
+    "name": "New Mexico United",
+    "shortName": "New Mexico Utd",
+    "countryId": "country:usa",
+    "city": "Albuquerque",
+    "stadium": "Isotopes Park",
+    "capacity": 13500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/usa-new-mexico-united.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:usa-usl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

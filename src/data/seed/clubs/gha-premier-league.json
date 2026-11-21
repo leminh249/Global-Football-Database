@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gha-asante-kotoko",
+    "name": "Asante Kotoko S.C.",
+    "shortName": "Asante Kotoko",
+    "countryId": "country:gha",
+    "city": "Kumasi",
+    "stadium": "Baba Yara Stadium",
+    "capacity": 40528,
+    "founded": 1935,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/gha-asante-kotoko.png",
+    "reputation": 66,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-hearts-of-oak",
+    "name": "Accra Hearts of Oak S.C.",
+    "shortName": "Hearts of Oak",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "Accra Sports Stadium",
+    "capacity": 40000,
+    "founded": 1911,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gha-hearts-of-oak.png",
+    "reputation": 65,
+    "transferBudget": 1600000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-medeama-sc",
+    "name": "Medeama S.C.",
+    "shortName": "Medeama",
+    "countryId": "country:gha",
+    "city": "Tarkwa",
+    "stadium": "TnA Stadium",
+    "capacity": 10000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#662D91",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/gha-medeama-sc.png",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-fc-samartex",
+    "name": "FC Samartex 1996",
+    "shortName": "Samartex",
+    "countryId": "country:gha",
+    "city": "Samreboi",
+    "stadium": "Nsenkyire Sports Arena",
+    "capacity": 7000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-fc-samartex.svg",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-aduana-stars",
+    "name": "Aduana Stars F.C.",
+    "shortName": "Aduana Stars",
+    "countryId": "country:gha",
+    "city": "Dormaa Ahenkro",
+    "stadium": "Nana Agyeman Badu I Park",
+    "capacity": 7000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/gha-aduana-stars.png",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-berekum-chelsea",
+    "name": "Berekum Chelsea F.C.",
+    "shortName": "Berekum Chelsea",
+    "countryId": "country:gha",
+    "city": "Berekum",
+    "stadium": "Golden City Park",
+    "capacity": 5000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-berekum-chelsea.png",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-ashanti-gold",
+    "name": "Ashanti Gold S.C.",
+    "shortName": "Ashanti Gold",
+    "countryId": "country:gha",
+    "city": "Obuasi",
+    "stadium": "Len Clay Stadium",
+    "capacity": 20000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gha-ashanti-gold.png",
+    "reputation": 60,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-great-olympics",
+    "name": "Accra Great Olympics F.C.",
+    "shortName": "Great Olympics",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "Accra Sports Stadium",
+    "capacity": 40000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-great-olympics.jpg",
+    "reputation": 59,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

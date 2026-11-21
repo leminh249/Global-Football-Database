@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tun-esperance-tunis",
+    "name": "Espérance Sportive de Tunis",
+    "shortName": "Espérance",
+    "countryId": "country:tun",
+    "city": "Tunis",
+    "stadium": "Stade Hammadi Agrebi",
+    "capacity": 60000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tun-esperance-tunis.png",
+    "reputation": 73,
+    "transferBudget": 4500000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-etoile-du-sahel",
+    "name": "Étoile Sportive du Sahel",
+    "shortName": "Étoile du Sahel",
+    "countryId": "country:tun",
+    "city": "Sousse",
+    "stadium": "Stade Olympique de Sousse",
+    "capacity": 40000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-etoile-du-sahel.svg",
+    "reputation": 70,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-club-africain",
+    "name": "Club Africain",
+    "shortName": "Club Africain",
+    "countryId": "country:tun",
+    "city": "Tunis",
+    "stadium": "Stade Hammadi Agrebi",
+    "capacity": 60000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-club-africain.svg",
+    "reputation": 69,
+    "transferBudget": 2800000,
+    "wageBudget": 6200000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-cs-sfaxien",
+    "name": "CS Sfaxien",
+    "shortName": "CS Sfaxien",
+    "countryId": "country:tun",
+    "city": "Sfax",
+    "stadium": "Stade Taïeb Mhiri",
+    "capacity": 22000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-cs-sfaxien.svg",
+    "reputation": 68,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-us-monastir",
+    "name": "US Monastir",
+    "shortName": "US Monastir",
+    "countryId": "country:tun",
+    "city": "Monastir",
+    "stadium": "Stade Mustapha Ben Jannet",
+    "capacity": 20000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-us-monastir.png",
+    "reputation": 67,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-stade-tunisien",
+    "name": "Stade Tunisien",
+    "shortName": "Stade Tunisien",
+    "countryId": "country:tun",
+    "city": "Le Bardo",
+    "stadium": "Stade Hédi Enneifer",
+    "capacity": 11000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/tun-stade-tunisien.png",
+    "reputation": 65,
+    "transferBudget": 1600000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-ca-bizertin",
+    "name": "CA Bizertin",
+    "shortName": "CA Bizertin",
+    "countryId": "country:tun",
+    "city": "Bizerte",
+    "stadium": "Stade 15 Octobre",
+    "capacity": 20000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tun-ca-bizertin.png",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-olympique-beja",
+    "name": "Olympique de Béja",
+    "shortName": "Olympique Béja",
+    "countryId": "country:tun",
+    "city": "Béja",
+    "stadium": "Stade Boujemaa Kmiti",
+    "capacity": 15000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-olympique-beja.png",
+    "reputation": 62,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:tun-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:egy-arab-contractors",
+    "name": "Al Mokawloon Al Arab SC",
+    "shortName": "Al Mokawloon",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Osman Ahmed Osman Stadium",
+    "capacity": 35000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-arab-contractors.png",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-wadi-degla",
+    "name": "Wadi Degla SC",
+    "shortName": "Wadi Degla",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Al Salam Stadium",
+    "capacity": 30000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/egy-wadi-degla.png",
+    "reputation": 63,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-petrojet",
+    "name": "Petrojet SC",
+    "shortName": "Petrojet",
+    "countryId": "country:egy",
+    "city": "Suez",
+    "stadium": "Suez Stadium",
+    "capacity": 27000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/egy-petrojet.png",
+    "reputation": 63,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-haras-el-hodoud",
+    "name": "Haras El Hodoud SC",
+    "shortName": "Haras El Hodoud",
+    "countryId": "country:egy",
+    "city": "Alexandria",
+    "stadium": "Harras El-Hedoud Stadium",
+    "capacity": 22000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/egy-haras-el-hodoud.png",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-el-dakhleya",
+    "name": "El Dakhleya SC",
+    "shortName": "El Dakhleya",
+    "countryId": "country:egy",
+    "city": "Cairo",
+    "stadium": "Police Academy Stadium",
+    "capacity": 12000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/egy-el-dakhleya.png",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-baladiyat-el-mahalla",
+    "name": "Baladiyat El Mahalla SC",
+    "shortName": "Baladiyat",
+    "countryId": "country:egy",
+    "city": "El Mahalla El Kubra",
+    "stadium": "Baladiyat El Mahalla Stadium",
+    "capacity": 20000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-baladiyat-el-mahalla.svg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-aswan-sc",
+    "name": "Aswan SC",
+    "shortName": "Aswan SC",
+    "countryId": "country:egy",
+    "city": "Aswan",
+    "stadium": "Aswan Stadium",
+    "capacity": 20000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-aswan-sc.png",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:egy-tersana-sc",
+    "name": "Tersana SC",
+    "shortName": "Tersana",
+    "countryId": "country:egy",
+    "city": "Giza",
+    "stadium": "Mit Okba Stadium",
+    "capacity": 15000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/egy-tersana-sc.jpg",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:egy-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

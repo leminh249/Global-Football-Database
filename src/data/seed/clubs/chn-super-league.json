@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:chn-shanghai-port",
+    "name": "Shanghai Port F.C.",
+    "shortName": "Shanghai Port",
+    "countryId": "country:chn",
+    "city": "Shanghai",
+    "stadium": "Pudong Football Stadium",
+    "capacity": 37000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#C8102E",
+      "secondary": "#8A1538"
+    },
+    "logo": "/assets/clubs/chn-shanghai-port.svg",
+    "reputation": 72,
+    "transferBudget": 6500000,
+    "wageBudget": 14000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-shanghai-shenhua",
+    "name": "Shanghai Shenhua F.C.",
+    "shortName": "Shanghai Shenhua",
+    "countryId": "country:chn",
+    "city": "Shanghai",
+    "stadium": "Shanghai Stadium",
+    "capacity": 71066,
+    "founded": 1993,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/chn-shanghai-shenhua.svg",
+    "reputation": 71,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-shandong-taishan",
+    "name": "Shandong Taishan F.C.",
+    "shortName": "Shandong Taishan",
+    "countryId": "country:chn",
+    "city": "Jinan",
+    "stadium": "Jinan Olympic Sports Center Stadium",
+    "capacity": 56808,
+    "founded": 1993,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/chn-shandong-taishan.svg",
+    "reputation": 71,
+    "transferBudget": 5500000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-beijing-guoan",
+    "name": "Beijing Guoan F.C.",
+    "shortName": "Beijing Guoan",
+    "countryId": "country:chn",
+    "city": "Beijing",
+    "stadium": "Workers' Stadium",
+    "capacity": 68000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/chn-beijing-guoan.svg",
+    "reputation": 70,
+    "transferBudget": 5000000,
+    "wageBudget": 11000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chengdu-rongcheng",
+    "name": "Chengdu Rongcheng F.C.",
+    "shortName": "Chengdu Rongcheng",
+    "countryId": "country:chn",
+    "city": "Chengdu",
+    "stadium": "Phoenix Hill Football Stadium",
+    "capacity": 50695,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chengdu-rongcheng.svg",
+    "reputation": 68,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-zhejiang-fc",
+    "name": "Zhejiang Professional F.C.",
+    "shortName": "Zhejiang FC",
+    "countryId": "country:chn",
+    "city": "Hangzhou",
+    "stadium": "Huanglong Sports Center Stadium",
+    "capacity": 51971,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-zhejiang-fc.svg",
+    "reputation": 67,
+    "transferBudget": 3500000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-tianjin-jinmen-tiger",
+    "name": "Tianjin Jinmen Tiger F.C.",
+    "shortName": "Tianjin Tiger",
+    "countryId": "country:chn",
+    "city": "Tianjin",
+    "stadium": "TEDA Football Stadium",
+    "capacity": 36390,
+    "founded": 1998,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-tianjin-jinmen-tiger.svg",
+    "reputation": 66,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-henan-fc",
+    "name": "Henan F.C.",
+    "shortName": "Henan FC",
+    "countryId": "country:chn",
+    "city": "Zhengzhou",
+    "stadium": "Hanghai Stadium",
+    "capacity": 29860,
+    "founded": 1994,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/chn-henan-fc.svg",
+    "reputation": 65,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

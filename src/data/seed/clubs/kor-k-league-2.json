@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:kor-suwon-samsung-bluewings",
+    "name": "Suwon Samsung Bluewings",
+    "shortName": "Suwon Bluewings",
+    "countryId": "country:kor",
+    "city": "Suwon",
+    "stadium": "Suwon World Cup Stadium",
+    "capacity": 44031,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kor-suwon-samsung-bluewings.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-fc-anyang",
+    "name": "FC Anyang",
+    "shortName": "FC Anyang",
+    "countryId": "country:kor",
+    "city": "Anyang",
+    "stadium": "Anyang Stadium",
+    "capacity": 17143,
+    "founded": 2013,
+    "colors": {
+      "primary": "#662D91",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-fc-anyang.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-busan-ipark",
+    "name": "Busan IPark",
+    "shortName": "Busan IPark",
+    "countryId": "country:kor",
+    "city": "Busan",
+    "stadium": "Busan Gudeok Stadium",
+    "capacity": 12349,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kor-busan-ipark.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-seoul-e-land",
+    "name": "Seoul E-Land FC",
+    "shortName": "Seoul E-Land",
+    "countryId": "country:kor",
+    "city": "Seoul",
+    "stadium": "Mokdong Stadium",
+    "capacity": 15511,
+    "founded": 2014,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/kor-seoul-e-land.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-jeonnam-dragons",
+    "name": "Jeonnam Dragons",
+    "shortName": "Jeonnam Dragons",
+    "countryId": "country:kor",
+    "city": "Gwangyang",
+    "stadium": "Gwangyang Football Stadium",
+    "capacity": 13496,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-jeonnam-dragons.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-seongnam-fc",
+    "name": "Seongnam FC",
+    "shortName": "Seongnam FC",
+    "countryId": "country:kor",
+    "city": "Seongnam",
+    "stadium": "Tancheon Stadium",
+    "capacity": 16146,
+    "founded": 1989,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kor-seongnam-fc.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-gyeongnam-fc",
+    "name": "Gyeongnam FC",
+    "shortName": "Gyeongnam FC",
+    "countryId": "country:kor",
+    "city": "Changwon",
+    "stadium": "Changwon Football Center",
+    "capacity": 15074,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-gyeongnam-fc.svg",
+    "reputation": 63,
+    "transferBudget": 1400000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kor-bucheon-fc-1995",
+    "name": "Bucheon FC 1995",
+    "shortName": "Bucheon FC",
+    "countryId": "country:kor",
+    "city": "Bucheon",
+    "stadium": "Bucheon Stadium",
+    "capacity": 34456,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kor-bucheon-fc-1995.svg",
+    "reputation": 62,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:kor-k-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

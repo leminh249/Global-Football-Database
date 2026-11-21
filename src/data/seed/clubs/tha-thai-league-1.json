@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tha-buriram-united",
+    "name": "Buriram United F.C.",
+    "shortName": "Buriram Utd",
+    "countryId": "country:tha",
+    "city": "Buriram",
+    "stadium": "Chang Arena",
+    "capacity": 32600,
+    "founded": 1970,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-buriram-united.svg",
+    "reputation": 70,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-bangkok-united",
+    "name": "True Bangkok United F.C.",
+    "shortName": "Bangkok Utd",
+    "countryId": "country:tha",
+    "city": "Pathum Thani",
+    "stadium": "Thammasat Stadium",
+    "capacity": 19375,
+    "founded": 1988,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-bangkok-united.png",
+    "reputation": 68,
+    "transferBudget": 3500000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-port-fc",
+    "name": "Port F.C.",
+    "shortName": "Port FC",
+    "countryId": "country:tha",
+    "city": "Bangkok",
+    "stadium": "PAT Stadium",
+    "capacity": 8000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/tha-port-fc.svg",
+    "reputation": 67,
+    "transferBudget": 3200000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-bg-pathum-united",
+    "name": "BG Pathum United F.C.",
+    "shortName": "BG Pathum Utd",
+    "countryId": "country:tha",
+    "city": "Pathum Thani",
+    "stadium": "BG Stadium",
+    "capacity": 15114,
+    "founded": 2006,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-bg-pathum-united.svg",
+    "reputation": 67,
+    "transferBudget": 3200000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-muangthong-united",
+    "name": "Muangthong United F.C.",
+    "shortName": "Muangthong Utd",
+    "countryId": "country:tha",
+    "city": "Nonthaburi",
+    "stadium": "Thunderdome Stadium",
+    "capacity": 15000,
+    "founded": 1989,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-muangthong-united.png",
+    "reputation": 66,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-ratchaburi",
+    "name": "Ratchaburi F.C.",
+    "shortName": "Ratchaburi",
+    "countryId": "country:tha",
+    "city": "Ratchaburi",
+    "stadium": "Dragon Solar Park",
+    "capacity": 10000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-ratchaburi.png",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-chiangrai-united",
+    "name": "Chiangrai United F.C.",
+    "shortName": "Chiangrai Utd",
+    "countryId": "country:tha",
+    "city": "Chiang Rai",
+    "stadium": "Singha Chiangrai Stadium",
+    "capacity": 13000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-chiangrai-united.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-chonburi",
+    "name": "Chonburi F.C.",
+    "shortName": "Chonburi",
+    "countryId": "country:tha",
+    "city": "Chonburi",
+    "stadium": "Chonburi UTA Stadium",
+    "capacity": 8680,
+    "founded": 1997,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#00AEEF"
+    },
+    "logo": "/assets/clubs/tha-chonburi.png",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

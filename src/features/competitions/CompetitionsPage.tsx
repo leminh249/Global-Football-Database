@@ -15,28 +15,38 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import { currentSeason } from '../../domain/selectors';
-import type { Competition, GameState, Season } from '../../domain/types';
+import type { ClubId, Competition, CompetitionId, GameState, Season } from '../../domain/types';
+import { getMatchWinner } from '../../sim/match/knockout';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay } from '../display';
-import { getChampion, getCompetitionProgress, getCompetitionTable } from '../queries';
+import { getCompetitionTable } from '../queries';
 import {
   filterCompetitions,
   matchesCategory,
   type CompetitionCategory,
 } from './competitionFilters';
 
+interface CompetitionSummary {
+  played: number;
+  total: number;
+  championId: ClubId | null;
+}
+
+const EMPTY_SUMMARY: CompetitionSummary = { played: 0, total: 0, championId: null };
+
 function CompetitionCard({
   game,
   season,
   competition,
+  summary,
 }: {
   game: GameState;
   season: Season;
   competition: Competition;
+  summary: CompetitionSummary;
 }) {
-  const progress = getCompetitionProgress(season, competition.id);
   const isDormant = competition.type === 'league' && competition.teamCount === 0;
-  const championId = getChampion(game, season.id, competition.id);
+  const championId = summary.championId;
   const leaderId = championId ?? getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
   const leader = leaderId ? getClubDisplay(game, leaderId).name : null;
   const leaderLabel = championId
@@ -84,12 +94,12 @@ function CompetitionCard({
         <div className="mb-1.5 flex items-center justify-between text-[11px] text-[var(--muted)]">
           <span>Fixtures played</span>
           <span className="tabular-nums">
-            {progress.played}/{progress.total}
+            {summary.played}/{summary.total}
           </span>
         </div>
         <ProgressBar
-          value={progress.played}
-          max={Math.max(progress.total, 1)}
+          value={summary.played}
+          max={Math.max(summary.total, 1)}
           label={`${competition.name} fixtures played`}
         />
       </div>
@@ -103,12 +113,14 @@ function CompetitionGroup({
   competitions,
   game,
   season,
+  summaries,
 }: {
   title: string;
   description: string;
   competitions: Competition[];
   game: GameState;
   season: Season;
+  summaries: Map<CompetitionId, CompetitionSummary>;
 }) {
   if (competitions.length === 0) return null;
 
@@ -125,6 +137,7 @@ function CompetitionGroup({
             game={game}
             season={season}
             competition={competition}
+            summary={summaries.get(competition.id) ?? EMPTY_SUMMARY}
           />
         ))}
       </div>
@@ -260,6 +273,44 @@ export function CompetitionsPage() {
     [filtered],
   );
 
+  const season = useMemo(() => (game ? currentSeason(game) : null), [game]);
+
+  const summaries = useMemo(() => {
+    const map = new Map<CompetitionId, CompetitionSummary>();
+    if (!game || !season) return map;
+
+    const counts = new Map<CompetitionId, { played: number; total: number; finalMatchId: string | null }>();
+    for (const fixture of season.fixtures) {
+      let entry = counts.get(fixture.competitionId);
+      if (!entry) {
+        entry = { played: 0, total: 0, finalMatchId: null };
+        counts.set(fixture.competitionId, entry);
+      }
+      entry.total += 1;
+      if (fixture.status === 'completed') entry.played += 1;
+      if (fixture.stage === 'final' && fixture.matchId !== null && entry.finalMatchId === null) {
+        entry.finalMatchId = fixture.matchId;
+      }
+    }
+
+    for (const competition of allCompetitions) {
+      const entry = counts.get(competition.id);
+      const played = entry?.played ?? 0;
+      const total = entry?.total ?? 0;
+      let championId: ClubId | null = null;
+      if (competition.type !== 'league') {
+        if (season.continentalStages[competition.id] === 'complete' && entry?.finalMatchId) {
+          const match = season.matches[entry.finalMatchId];
+          championId = match ? getMatchWinner(match) : null;
+        }
+      } else if (total > 0 && played === total) {
+        championId = getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
+      }
+      map.set(competition.id, { played, total, championId });
+    }
+    return map;
+  }, [allCompetitions, game, season]);
+
   const handleResetFilters = () => {
     setSearch('');
     setConfederation('all');
@@ -267,9 +318,7 @@ export function CompetitionsPage() {
     setCategory('all');
   };
 
-  if (!game) return null;
-
-  const season = currentSeason(game);
+  if (!game || !season) return null;
 
   return (
     <div className="space-y-8">
@@ -392,6 +441,7 @@ export function CompetitionsPage() {
             competitions={topDivisions}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
@@ -400,6 +450,7 @@ export function CompetitionsPage() {
             competitions={secondDivisions}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
@@ -408,14 +459,16 @@ export function CompetitionsPage() {
             competitions={thirdDivisions}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
             title={`Domestic cups (${domesticCups.length})`}
-            description="Single-elimination national cups across all 63 active football nations."
+            description="Single-elimination national cups across all 82 active football nations."
             competitions={domesticCups}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
@@ -424,6 +477,7 @@ export function CompetitionsPage() {
             competitions={superCups}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
@@ -432,6 +486,7 @@ export function CompetitionsPage() {
             competitions={continental}
             game={game}
             season={season}
+            summaries={summaries}
           />
 
           <CompetitionGroup
@@ -440,6 +495,7 @@ export function CompetitionsPage() {
             competitions={youthCompetitions}
             game={game}
             season={season}
+            summaries={summaries}
           />
         </div>
       )}

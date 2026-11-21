@@ -48,6 +48,8 @@ interface SideState {
   club: Club;
   lineup: Lineup;
   active: Player[];
+  activeMins: number[];
+  activeDrain: number[];
   bench: Player[];
   substitutions: number;
   goals: number;
@@ -101,10 +103,15 @@ function clonePlayer(player: Player): Player {
 }
 
 function startSide(club: Club, lineup: Lineup, players: Record<PlayerId, Player>): SideState {
+  const active = lineup.starters
+    .map((id) => players[id])
+    .filter((candidate): candidate is Player => candidate !== undefined);
   return {
     club,
     lineup,
-    active: lineup.starters.map((id) => players[id]).filter((candidate): candidate is Player => candidate !== undefined),
+    active,
+    activeMins: active.map(() => 0),
+    activeDrain: active.map(() => 0.25),
     bench: lineup.bench.map((id) => players[id]).filter((candidate): candidate is Player => candidate !== undefined),
     substitutions: 0,
     goals: 0,
@@ -244,8 +251,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const removeFromActive = (side: SideState, playerId: PlayerId, minute: number): void => {
-    const removed = side.active.find((candidate) => candidate.id === playerId) ?? player(playerId);
-    side.active = side.active.filter((candidate) => candidate.id !== playerId);
+    const idx = side.active.findIndex((candidate) => candidate.id === playerId);
+    const removed = idx >= 0 ? side.active[idx] : player(playerId);
+    if (idx >= 0) {
+      minutesByPlayer.set(playerId, (minutesByPlayer.get(playerId) ?? 0) + side.activeMins[idx]);
+      side.active.splice(idx, 1);
+      side.activeMins.splice(idx, 1);
+      side.activeDrain.splice(idx, 1);
+    }
     side.injured.delete(playerId);
     if (removed?.position === 'GK' || side.emergencyKeeperId === playerId) {
       handleKeeperLoss(side, minute);
@@ -430,12 +443,16 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     onId: PlayerId,
     minute: number,
   ): boolean => {
-    const incoming = side.bench.find((candidate) => candidate.id === onId);
-    const hasOutgoing = side.active.some((candidate) => candidate.id === offId);
-    if (!incoming || !hasOutgoing) return false;
+    const benchIdx = side.bench.findIndex((candidate) => candidate.id === onId);
+    const activeIdx = side.active.findIndex((candidate) => candidate.id === offId);
+    if (benchIdx < 0 || activeIdx < 0) return false;
+    const incoming = side.bench[benchIdx];
 
-    side.active = side.active.map((candidate) => (candidate.id === offId ? incoming : candidate));
-    side.bench = side.bench.filter((candidate) => candidate.id !== onId);
+    minutesByPlayer.set(offId, (minutesByPlayer.get(offId) ?? 0) + side.activeMins[activeIdx]);
+    side.active[activeIdx] = incoming;
+    side.activeMins[activeIdx] = 0;
+    side.activeDrain[activeIdx] = 0.15;
+    side.bench.splice(benchIdx, 1);
     side.substitutions += 1;
     side.enteredAsSub.add(onId);
     side.injured.delete(offId);
@@ -451,23 +468,29 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const injurePlayer = (side: SideState, minute: number): void => {
-    let eligibleCount = 0;
-    for (const candidate of side.active) {
-      if (!side.injured.has(candidate.id)) eligibleCount += 1;
-    }
-    if (eligibleCount === 0) return;
-
-    const roll = rng.next();
-    const targetIndex = Math.floor(roll * eligibleCount);
-    let currentIndex = 0;
     let victim: Player | null = null;
-    for (const candidate of side.active) {
-      if (!side.injured.has(candidate.id)) {
-        if (currentIndex === targetIndex) {
-          victim = candidate;
-          break;
+    if (side.injured.size === 0) {
+      const len = side.active.length;
+      if (len === 0) return;
+      victim = side.active[Math.floor(rng.next() * len)];
+    } else {
+      let eligibleCount = 0;
+      for (const candidate of side.active) {
+        if (!side.injured.has(candidate.id)) eligibleCount += 1;
+      }
+      if (eligibleCount === 0) return;
+
+      const roll = rng.next();
+      const targetIndex = Math.floor(roll * eligibleCount);
+      let currentIndex = 0;
+      for (const candidate of side.active) {
+        if (!side.injured.has(candidate.id)) {
+          if (currentIndex === targetIndex) {
+            victim = candidate;
+            break;
+          }
+          currentIndex += 1;
         }
-        currentIndex += 1;
       }
     }
     if (!victim) return;
@@ -536,11 +559,15 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const simulateMinute = (minute: number): void => {
-    for (const side of sides) {
-      for (const current of side.active) {
-        minutesByPlayer.set(current.id, (minutesByPlayer.get(current.id) ?? 0) + 1);
-        const drain = side.enteredAsSub.has(current.id) ? 0.15 : 0.25;
-        current.fitness = Math.max(0, current.fitness - drain);
+    for (let s = 0; s < 2; s += 1) {
+      const side = sides[s];
+      const active = side.active;
+      const mins = side.activeMins;
+      const drain = side.activeDrain;
+      for (let i = 0, len = active.length; i < len; i += 1) {
+        mins[i] += 1;
+        const nextFit = active[i].fitness - drain[i];
+        active[i].fitness = nextFit > 0 ? nextFit : 0;
       }
     }
 
@@ -632,6 +659,13 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   away.stats.possession = 100 - homePossession;
   home.stats.xg = Math.round(home.stats.xg * 100) / 100;
   away.stats.xg = Math.round(away.stats.xg * 100) / 100;
+
+  for (const side of sides) {
+    for (let i = 0; i < side.active.length; i += 1) {
+      const id = side.active[i].id;
+      minutesByPlayer.set(id, (minutesByPlayer.get(id) ?? 0) + side.activeMins[i]);
+    }
+  }
 
   const playerRatings: Record<PlayerId, number> = {};
   for (const side of sides) {

@@ -1,6 +1,7 @@
-import { AlertTriangle, CheckCircle2, Info, Pencil, Plus, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { AlertTriangle, CheckCircle2, Info, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ErrorBanner } from '../../app/layout/ErrorBanner';
 import { ClubLogo, CompetitionLogo, Flag } from '../../components/domain';
 import {
   Badge,
@@ -9,6 +10,7 @@ import {
   DataTable,
   EmptyState,
   Input,
+  Modal,
   PageHeader,
   Pagination,
   Tabs,
@@ -19,14 +21,14 @@ import { getClubStrength } from '../../domain/clubs';
 import type { Club, ClubStrength, Competition } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import {
-  createClub,
-  createLeague,
-  deleteClub,
-  deleteLeague,
-  getWorldReadiness,
-  updateClub,
-  updateLeague,
-} from '../../sim/editor';
+  createTemplateClub,
+  createTemplateLeague,
+  deleteTemplateClub,
+  deleteTemplateLeague,
+  getTemplateReadiness,
+  updateTemplateClub,
+  updateTemplateLeague,
+} from '../../sim/worldTemplate';
 import { useCareerStore } from '../../store/careerStore';
 import { ClubModal } from './ClubModal';
 import type { ClubFormValues } from './ClubModal';
@@ -50,10 +52,11 @@ const STRENGTH_LABEL: Record<ClubStrength, string> = {
 };
 
 export function EditorPage() {
-  const career = useCareerStore((state) => state.career);
-  const status = useCareerStore((state) => state.status);
-  const currentWorldName = useCareerStore((state) => state.currentWorldName);
-  const applyWorldEdit = useCareerStore((state) => state.applyWorldEdit);
+  const worldTemplate = useCareerStore((state) => state.worldTemplate);
+  const hasCustomTemplate = useCareerStore((state) => state.hasCustomTemplate);
+  const loadGlobalTemplate = useCareerStore((state) => state.loadGlobalTemplate);
+  const applyTemplateEdit = useCareerStore((state) => state.applyTemplateEdit);
+  const resetGlobalTemplate = useCareerStore((state) => state.resetGlobalTemplate);
 
   const [activeTab, setActiveTab] = useState<'leagues' | 'clubs'>('leagues');
   const [search, setSearch] = useState('');
@@ -65,64 +68,70 @@ export function EditorPage() {
   const [clubModalOpen, setClubModalOpen] = useState(false);
   const [editingClub, setEditingClub] = useState<Club | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const [resetModalOpen, setResetModalOpen] = useState(false);
 
-  const isStoreBusy = status === 'loading' || status === 'simulating';
-  const actionsDisabled = isStoreBusy || saving;
+  useEffect(() => {
+    if (!worldTemplate) {
+      void loadGlobalTemplate();
+    }
+  }, [worldTemplate, loadGlobalTemplate]);
+
+  const actionsDisabled = saving;
 
   const clubCountsByLeague = useMemo(() => {
     const counts = new Map<string, number>();
-    if (!career) return counts;
-    for (const club of Object.values(career.clubs)) {
+    if (!worldTemplate) return counts;
+    for (const club of Object.values(worldTemplate.clubs)) {
       counts.set(club.competitionId, (counts.get(club.competitionId) ?? 0) + 1);
     }
     return counts;
-  }, [career]);
+  }, [worldTemplate]);
 
   const leagues = useMemo(() => {
-    if (!career) return [];
-    return Object.values(career.competitions)
+    if (!worldTemplate) return [];
+    return Object.values(worldTemplate.competitions)
       .filter((c) => c.type === 'league')
       .sort((a, b) => {
-        const countryA = a.countryId ? career.countries[a.countryId]?.name ?? '' : '';
-        const countryB = b.countryId ? career.countries[b.countryId]?.name ?? '' : '';
+        const countryA = a.countryId ? worldTemplate.countries[a.countryId]?.name ?? '' : '';
+        const countryB = b.countryId ? worldTemplate.countries[b.countryId]?.name ?? '' : '';
         return (
           countryA.localeCompare(countryB) ||
           (a.tier ?? 99) - (b.tier ?? 99) ||
           a.name.localeCompare(b.name)
         );
       });
-  }, [career]);
+  }, [worldTemplate]);
 
   const clubs = useMemo(() => {
-    if (!career) return [];
-    return Object.values(career.clubs).sort((a, b) => a.name.localeCompare(b.name));
-  }, [career]);
+    if (!worldTemplate) return [];
+    return Object.values(worldTemplate.clubs).sort((a, b) => a.name.localeCompare(b.name));
+  }, [worldTemplate]);
 
   const normalizedSearch = normalizeText(search.trim());
 
   const filteredLeagues = useMemo(() => {
-    if (!career) return [];
+    if (!worldTemplate) return [];
     if (!normalizedSearch) return leagues;
     return leagues.filter((league) => {
-      const countryName = league.countryId ? career.countries[league.countryId]?.name ?? '' : '';
+      const countryName = league.countryId ? worldTemplate.countries[league.countryId]?.name ?? '' : '';
       return (
         normalizeText(league.name).includes(normalizedSearch) ||
         normalizeText(countryName).includes(normalizedSearch)
       );
     });
-  }, [career, leagues, normalizedSearch]);
+  }, [worldTemplate, leagues, normalizedSearch]);
 
   const filteredClubs = useMemo(() => {
-    if (!career) return [];
+    if (!worldTemplate) return [];
     if (!normalizedSearch) return clubs;
     return clubs.filter((club) => {
-      const countryName = career.countries[club.countryId]?.name ?? '';
+      const countryName = worldTemplate.countries[club.countryId]?.name ?? '';
       return (
         normalizeText(club.name).includes(normalizedSearch) ||
         normalizeText(countryName).includes(normalizedSearch)
       );
     });
-  }, [career, clubs, normalizedSearch]);
+  }, [worldTemplate, clubs, normalizedSearch]);
 
   const clubPageCount = Math.max(1, Math.ceil(filteredClubs.length / CLUBS_PAGE_SIZE));
   const safeClubPage = Math.min(clubPageCount, Math.max(1, clubPage));
@@ -131,35 +140,36 @@ export function EditorPage() {
     return filteredClubs.slice(start, start + CLUBS_PAGE_SIZE);
   }, [filteredClubs, safeClubPage]);
 
-  const readinessIssues = useMemo(() => (career ? getWorldReadiness(career) : []), [career]);
+  const readinessIssues = useMemo(
+    () => (worldTemplate ? getTemplateReadiness(worldTemplate) : []),
+    [worldTemplate],
+  );
 
-  if (!career) {
+  if (!worldTemplate) {
     return (
-      <EmptyState
-        title="No world loaded"
-        description="Load or create a world from the welcome screen before opening the World Editor."
-        action={
-          <Link to="/" className={buttonClasses({ variant: 'primary' })}>
-            Back to welcome
-          </Link>
-        }
-      />
+      <div className="min-h-screen bg-[var(--bg)] px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl space-y-4 py-20" aria-busy="true" aria-live="polite">
+          <p className="text-sm text-[var(--muted)]">Loading global world database…</p>
+          <div className="h-2 w-full animate-pulse rounded-full bg-[var(--surface-2)]" />
+          <div className="h-2 w-4/5 animate-pulse rounded-full bg-[var(--surface-2)]" />
+        </div>
+      </div>
     );
   }
 
   const handleSaveLeague = async (values: LeagueFormValues) => {
     setSaving(true);
     try {
-      const ok = await applyWorldEdit((draft) => {
+      const ok = await applyTemplateEdit((draft) => {
         if (editingLeague) {
-          updateLeague(draft, editingLeague.id, {
+          updateTemplateLeague(draft, editingLeague.id, {
             name: values.name,
             logo: values.logo,
             tier: values.tier,
             teamCount: values.teamCount,
           });
         } else {
-          createLeague(draft, values);
+          createTemplateLeague(draft, values);
         }
       });
       if (!ok) {
@@ -175,11 +185,11 @@ export function EditorPage() {
   const handleSaveClub = async (values: ClubFormValues) => {
     setSaving(true);
     try {
-      const ok = await applyWorldEdit((draft) => {
+      const ok = await applyTemplateEdit((draft) => {
         if (editingClub) {
-          updateClub(draft, editingClub.id, values);
+          updateTemplateClub(draft, editingClub.id, values);
         } else {
-          createClub(draft, values);
+          createTemplateClub(draft, values);
         }
       });
       if (!ok) {
@@ -196,15 +206,27 @@ export function EditorPage() {
     if (!deleteTarget) return;
     setSaving(true);
     try {
-      const ok = await applyWorldEdit((draft) => {
+      const ok = await applyTemplateEdit((draft) => {
         if (deleteTarget.kind === 'league') {
-          deleteLeague(draft, deleteTarget.league.id);
+          deleteTemplateLeague(draft, deleteTarget.league.id);
         } else {
-          deleteClub(draft, deleteTarget.club.id);
+          deleteTemplateClub(draft, deleteTarget.club.id);
         }
       });
       if (ok) {
         setDeleteTarget(null);
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConfirmReset = async () => {
+    setSaving(true);
+    try {
+      const ok = await resetGlobalTemplate();
+      if (ok) {
+        setResetModalOpen(false);
       }
     } finally {
       setSaving(false);
@@ -228,7 +250,7 @@ export function EditorPage() {
       key: 'country',
       header: 'Country',
       render: (league) => {
-        const country = league.countryId ? career.countries[league.countryId] : null;
+        const country = league.countryId ? worldTemplate.countries[league.countryId] : null;
         if (!country) return <span className="text-[var(--muted)]">—</span>;
         return (
           <div className="flex items-center gap-2">
@@ -246,24 +268,19 @@ export function EditorPage() {
       ),
     },
     {
-      key: 'current',
+      key: 'clubs',
       header: 'Clubs',
       align: 'right',
-      render: (league) => clubCountsByLeague.get(league.id) ?? 0,
-    },
-    {
-      key: 'next',
-      header: 'Next season',
-      align: 'right',
       render: (league) => {
-        if (league.nextTeamCount === undefined) {
-          return <span className="text-[var(--muted)]">—</span>;
+        const actual = clubCountsByLeague.get(league.id) ?? 0;
+        const target = league.teamCount;
+        if (target === 0 && actual === 0) {
+          return <Badge tone="warning">Dormant (0)</Badge>;
         }
-        return league.nextTeamCount === 0 ? (
-          <Badge tone="warning">Dormant (0)</Badge>
-        ) : (
-          <span>{league.nextTeamCount}</span>
-        );
+        if (actual !== target) {
+          return <Badge tone="danger">{`${actual} / ${target}`}</Badge>;
+        }
+        return <span className="tabular-nums text-[var(--text)]">{`${actual} / ${target}`}</span>;
       },
     },
     {
@@ -310,28 +327,20 @@ export function EditorPage() {
     {
       key: 'club',
       header: 'Club',
-      render: (club) => {
-        const nextLeague = club.nextCompetitionId ? career.competitions[club.nextCompetitionId] : null;
-        return (
-          <div className="flex items-center gap-3">
-            <ClubLogo club={club} size={28} />
-            <div className="min-w-0">
-              <p className="truncate font-medium text-[var(--text)]">{club.name}</p>
-              {nextLeague ? (
-                <p className="truncate text-xs text-[var(--accent)]">
-                  Moves to {nextLeague.name} next season
-                </p>
-              ) : null}
-            </div>
+      render: (club) => (
+        <div className="flex items-center gap-3">
+          <ClubLogo club={club} size={28} />
+          <div className="min-w-0">
+            <p className="truncate font-medium text-[var(--text)]">{club.name}</p>
           </div>
-        );
-      },
+        </div>
+      ),
     },
     {
       key: 'country',
       header: 'Country',
       render: (club) => {
-        const country = career.countries[club.countryId];
+        const country = worldTemplate.countries[club.countryId];
         if (!country) return <span className="text-[var(--muted)]">—</span>;
         return (
           <div className="flex items-center gap-2">
@@ -346,7 +355,7 @@ export function EditorPage() {
       header: 'League',
       render: (club) => (
         <span className="text-[var(--text)]">
-          {career.competitions[club.competitionId]?.name ?? club.competitionId}
+          {worldTemplate.competitions[club.competitionId]?.name ?? club.competitionId}
         </span>
       ),
     },
@@ -415,7 +424,7 @@ export function EditorPage() {
       {leagues.length === 0 ? (
         <EmptyState
           title="No leagues yet"
-          description="Add a domestic league to start building this world."
+          description="Add a domestic league to start building the global database."
           action={
             <Button
               type="button"
@@ -436,7 +445,7 @@ export function EditorPage() {
         />
       ) : (
         <DataTable
-          caption="Editable domestic leagues"
+          caption="Editable global domestic leagues"
           columns={leagueColumns}
           rows={filteredLeagues}
           getRowKey={(league) => league.id}
@@ -468,7 +477,7 @@ export function EditorPage() {
       {clubs.length === 0 ? (
         <EmptyState
           title="No clubs yet"
-          description="Add a club to an existing league to populate this world."
+          description="Add a club to an existing league to populate the global database."
           action={
             leagues.length > 0 ? (
               <Button
@@ -492,7 +501,7 @@ export function EditorPage() {
       ) : (
         <>
           <DataTable
-            caption="Editable clubs"
+            caption="Editable global clubs"
             columns={clubColumns}
             rows={pagedClubs}
             getRowKey={(club) => club.id}
@@ -511,154 +520,195 @@ export function EditorPage() {
   );
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow={currentWorldName || 'World'}
-        title="World Editor"
-        description="Edit leagues, clubs, strengths, and custom logos for this saved world."
-        actions={
-          <Link to="/" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-            Back to welcome
-          </Link>
-        }
-      />
+    <div className="min-h-screen bg-[var(--bg)] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="mx-auto w-full max-w-7xl space-y-6">
+        <ErrorBanner />
 
-      <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)]">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-        <p>
-          <strong className="font-medium text-[var(--text)]">Immediate vs. next season:</strong> Name
-          and logo changes apply immediately. New leagues, division tier changes, target team counts,
-          and club league moves take effect at the next season rollover.
-        </p>
-      </div>
-
-      {isStoreBusy ? (
-        <div
-          role="status"
-          className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
-        >
-          World is busy while loading or simulating. Editing actions are temporarily disabled.
-        </div>
-      ) : null}
-
-      <Card title="Next-season readiness">
-        {readinessIssues.length === 0 ? (
-          <div className="flex items-center gap-2 text-sm text-emerald-300">
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>All leagues and clubs are ready for the next season rollover.</span>
-          </div>
-        ) : (
-          <ul className="space-y-2 text-sm">
-            {readinessIssues.map((issue, idx) => {
-              const league = issue.competitionId ? career.competitions[issue.competitionId] : undefined;
-              const club = issue.clubId ? career.clubs[issue.clubId] : undefined;
-              return (
-                <li
-                  key={`${issue.severity}-${issue.competitionId ?? ''}-${issue.clubId ?? ''}-${idx}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2"
-                >
-                  <div className="flex items-center gap-2">
-                    <AlertTriangle
-                      className={
-                        issue.severity === 'error'
-                          ? 'h-4 w-4 shrink-0 text-[var(--danger)]'
-                          : 'h-4 w-4 shrink-0 text-amber-400'
-                      }
-                      aria-hidden="true"
-                    />
-                    <Badge tone={issue.severity === 'error' ? 'danger' : 'warning'}>
-                      {issue.severity === 'error' ? 'Error' : 'Warning'}
-                    </Badge>
-                    <span className="text-[var(--text)]">{issue.message}</span>
-                  </div>
-                  {league ? (
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-[var(--accent)] hover:underline"
-                      onClick={() => {
-                        setActiveTab('leagues');
-                        setSearch(league.name);
-                      }}
-                    >
-                      View league
-                    </button>
-                  ) : club ? (
-                    <button
-                      type="button"
-                      className="text-xs font-medium text-[var(--accent)] hover:underline"
-                      onClick={() => {
-                        setActiveTab('clubs');
-                        setSearch(club.name);
-                        setClubPage(1);
-                      }}
-                    >
-                      View club
-                    </button>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </Card>
-
-      <Card>
-        <div className="mb-4">
-          <Input
-            label="Search"
-            type="search"
-            value={search}
-            placeholder="Filter by league, club, or country..."
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setClubPage(1);
-            }}
-          />
-        </div>
-
-        <Tabs
-          value={activeTab}
-          onChange={(val) => setActiveTab(val as 'leagues' | 'clubs')}
-          ariaLabel="World Editor sections"
-          items={[
-            { value: 'leagues', label: 'Leagues', panel: leaguesPanel },
-            { value: 'clubs', label: 'Clubs', panel: clubsPanel },
-          ]}
+        <PageHeader
+          eyebrow={hasCustomTemplate ? 'Global database · Customized' : 'Global database · Default'}
+          title="World Editor"
+          description="Edit leagues, clubs, strengths, and custom logos shared across all new worlds."
+          actions={
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                disabled={!hasCustomTemplate || actionsDisabled}
+                onClick={() => setResetModalOpen(true)}
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset to default
+              </Button>
+              <Link to="/" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+                Back to welcome
+              </Link>
+            </div>
+          }
         />
-      </Card>
 
-      <LeagueModal
-        open={leagueModalOpen}
-        state={career}
-        league={editingLeague}
-        currentClubCount={editingLeague ? clubCountsByLeague.get(editingLeague.id) ?? 0 : 0}
-        busy={actionsDisabled}
-        onClose={() => {
-          setLeagueModalOpen(false);
-          setEditingLeague(null);
-        }}
-        onSave={handleSaveLeague}
-      />
+        <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--muted)]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+          <p>
+            <strong className="font-medium text-[var(--text)]">Applies to all new worlds:</strong>{' '}
+            Every change saved here is used immediately from Season 1 when you start a New Game.
+            Existing saved worlds keep their own data and history unchanged.
+          </p>
+        </div>
 
-      <ClubModal
-        open={clubModalOpen}
-        state={career}
-        club={editingClub}
-        busy={actionsDisabled}
-        onClose={() => {
-          setClubModalOpen(false);
-          setEditingClub(null);
-        }}
-        onSave={handleSaveClub}
-      />
+        <Card title="New-world readiness">
+          {readinessIssues.length === 0 ? (
+            <div className="flex items-center gap-2 text-sm text-emerald-300">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>All leagues and clubs are ready for new worlds.</span>
+            </div>
+          ) : (
+            <ul className="space-y-2 text-sm">
+              {readinessIssues.map((issue, idx) => {
+                const league = issue.competitionId ? worldTemplate.competitions[issue.competitionId] : undefined;
+                const club = issue.clubId ? worldTemplate.clubs[issue.clubId] : undefined;
+                return (
+                  <li
+                    key={`${issue.severity}-${issue.competitionId ?? ''}-${issue.clubId ?? ''}-${idx}`}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2"
+                  >
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle
+                        className={
+                          issue.severity === 'error'
+                            ? 'h-4 w-4 shrink-0 text-[var(--danger)]'
+                            : 'h-4 w-4 shrink-0 text-amber-400'
+                        }
+                        aria-hidden="true"
+                      />
+                      <Badge tone={issue.severity === 'error' ? 'danger' : 'warning'}>
+                        {issue.severity === 'error' ? 'Error' : 'Warning'}
+                      </Badge>
+                      <span className="text-[var(--text)]">{issue.message}</span>
+                    </div>
+                    {league ? (
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-[var(--accent)] hover:underline"
+                        onClick={() => {
+                          setActiveTab('leagues');
+                          setSearch(league.name);
+                        }}
+                      >
+                        View league
+                      </button>
+                    ) : club ? (
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-[var(--accent)] hover:underline"
+                        onClick={() => {
+                          setActiveTab('clubs');
+                          setSearch(club.name);
+                          setClubPage(1);
+                        }}
+                      >
+                        View club
+                      </button>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Card>
 
-      <DeleteModal
-        open={deleteTarget !== null}
-        target={deleteTarget}
-        busy={actionsDisabled}
-        onClose={() => setDeleteTarget(null)}
-        onConfirm={handleConfirmDelete}
-      />
+        <Card>
+          <div className="mb-4">
+            <Input
+              label="Search"
+              type="search"
+              value={search}
+              placeholder="Filter by league, club, or country..."
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setClubPage(1);
+              }}
+            />
+          </div>
+
+          <Tabs
+            value={activeTab}
+            onChange={(val) => setActiveTab(val as 'leagues' | 'clubs')}
+            ariaLabel="World Editor sections"
+            items={[
+              { value: 'leagues', label: 'Leagues', panel: leaguesPanel },
+              { value: 'clubs', label: 'Clubs', panel: clubsPanel },
+            ]}
+          />
+        </Card>
+
+        <LeagueModal
+          open={leagueModalOpen}
+          template={worldTemplate}
+          league={editingLeague}
+          currentClubCount={editingLeague ? clubCountsByLeague.get(editingLeague.id) ?? 0 : 0}
+          busy={actionsDisabled}
+          onClose={() => {
+            setLeagueModalOpen(false);
+            setEditingLeague(null);
+          }}
+          onSave={handleSaveLeague}
+        />
+
+        <ClubModal
+          open={clubModalOpen}
+          template={worldTemplate}
+          club={editingClub}
+          busy={actionsDisabled}
+          onClose={() => {
+            setClubModalOpen(false);
+            setEditingClub(null);
+          }}
+          onSave={handleSaveClub}
+        />
+
+        <DeleteModal
+          open={deleteTarget !== null}
+          target={deleteTarget}
+          busy={actionsDisabled}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={handleConfirmDelete}
+        />
+
+        <Modal
+          open={resetModalOpen}
+          onClose={() => {
+            if (!saving) setResetModalOpen(false);
+          }}
+          title="Reset global database to default?"
+          description="This discards all custom leagues, clubs, logos, and edits in the World Editor."
+          footer={
+            <>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={saving}
+                onClick={() => setResetModalOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                variant="danger"
+                loading={saving}
+                disabled={saving}
+                onClick={() => void handleConfirmReset()}
+              >
+                Reset database
+              </Button>
+            </>
+          }
+        >
+          <p className="text-sm text-[var(--muted)]">
+            Future new worlds will use the built-in default database again. Existing saved worlds will not be affected.
+          </p>
+        </Modal>
+      </main>
     </div>
   );
 }

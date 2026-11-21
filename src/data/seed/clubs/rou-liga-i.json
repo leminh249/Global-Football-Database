@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:rou-fcsb",
+    "name": "FCSB",
+    "shortName": "FCSB",
+    "countryId": "country:rou",
+    "city": "Bucharest",
+    "stadium": "Arena Națională",
+    "capacity": 55634,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-fcsb.svg",
+    "reputation": 74,
+    "transferBudget": 7500000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-cfr-cluj",
+    "name": "CFR Cluj",
+    "shortName": "CFR Cluj",
+    "countryId": "country:rou",
+    "city": "Cluj-Napoca",
+    "stadium": "Stadionul Dr. Constantin Rădulescu",
+    "capacity": 22198,
+    "founded": 1907,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-cfr-cluj.svg",
+    "reputation": 72,
+    "transferBudget": 6000000,
+    "wageBudget": 12500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-universitatea-craiova",
+    "name": "CS Universitatea Craiova",
+    "shortName": "U Craiova",
+    "countryId": "country:rou",
+    "city": "Craiova",
+    "stadium": "Stadionul Ion Oblemenco",
+    "capacity": 30983,
+    "founded": 1948,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-universitatea-craiova.svg",
+    "reputation": 70,
+    "transferBudget": 4500000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-rapid-bucuresti",
+    "name": "FC Rapid București",
+    "shortName": "Rapid București",
+    "countryId": "country:rou",
+    "city": "Bucharest",
+    "stadium": "Superbet Arena-Giulești",
+    "capacity": 14047,
+    "founded": 1923,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-rapid-bucuresti.svg",
+    "reputation": 69,
+    "transferBudget": 4200000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-dinamo-bucuresti",
+    "name": "FC Dinamo București",
+    "shortName": "Dinamo București",
+    "countryId": "country:rou",
+    "city": "Bucharest",
+    "stadium": "Stadionul Arcul de Triumf",
+    "capacity": 8207,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-dinamo-bucuresti.svg",
+    "reputation": 68,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-farul-constanta",
+    "name": "FCV Farul Constanța",
+    "shortName": "Farul Constanța",
+    "countryId": "country:rou",
+    "city": "Constanța",
+    "stadium": "Stadionul Viitorul",
+    "capacity": 4554,
+    "founded": 1920,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-farul-constanta.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-sepsi-osk",
+    "name": "Sepsi OSK Sfântu Gheorghe",
+    "shortName": "Sepsi OSK",
+    "countryId": "country:rou",
+    "city": "Sfântu Gheorghe",
+    "stadium": "Sepsi Arena",
+    "capacity": 8400,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-sepsi-osk.svg",
+    "reputation": 66,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-petrolul-ploiesti",
+    "name": "FC Petrolul Ploiești",
+    "shortName": "Petrolul",
+    "countryId": "country:rou",
+    "city": "Ploiești",
+    "stadium": "Stadionul Ilie Oană",
+    "capacity": 15073,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-petrolul-ploiesti.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

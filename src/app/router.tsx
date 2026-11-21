@@ -6,7 +6,6 @@ import { ClubPage } from '../features/clubs/ClubPage';
 import { ClubsPage } from '../features/clubs/ClubsPage';
 import { DashboardPage } from '../features/dashboard/DashboardPage';
 import { DataPage } from '../features/data/DataPage';
-import { EditorPage } from '../features/editor/EditorPage';
 import { FixturesPage } from '../features/matches/FixturesPage';
 import { MatchPage } from '../features/matches/MatchPage';
 import { PlayerPage } from '../features/players/PlayerPage';
@@ -31,6 +30,21 @@ export const appRoutes: RouteObject[] = [
     element: <WelcomePage />,
   },
   {
+    path: '/editor',
+    HydrateFallback: () => (
+      <div className="min-h-screen bg-[var(--bg)] px-4 py-8 sm:px-6 lg:px-8" aria-busy="true">
+        <div className="mx-auto max-w-2xl space-y-4 py-20">
+          <p className="text-sm text-[var(--muted)]">Loading World Editor…</p>
+          <div className="h-2 w-full animate-pulse rounded-full bg-[var(--surface-2)]" />
+        </div>
+      </div>
+    ),
+    lazy: async () => {
+      const { EditorPage } = await import('../features/editor/EditorPage');
+      return { Component: EditorPage };
+    },
+  },
+  {
     element: <AppLayout />,
     children: [
       { path: 'dashboard', element: <DashboardPage /> },
@@ -49,7 +63,6 @@ export const appRoutes: RouteObject[] = [
       { path: 'transfers', element: <TransfersPage /> },
       { path: 'search', element: <SearchPage /> },
       { path: 'data', element: <DataPage /> },
-      { path: 'editor', element: <EditorPage /> },
       { path: '*', element: <PlaceholderPage title="Page not found" /> },
     ],
   },

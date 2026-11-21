@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bel-zulte-waregem",
+    "name": "S.V. Zulte Waregem",
+    "shortName": "Zulte Waregem",
+    "countryId": "country:bel",
+    "city": "Waregem",
+    "stadium": "Elindus Arena",
+    "capacity": 12414,
+    "founded": 2001,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/bel-zulte-waregem.svg",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-eupen",
+    "name": "K.A.S. Eupen",
+    "shortName": "Eupen",
+    "countryId": "country:bel",
+    "city": "Eupen",
+    "stadium": "Kehrwegstadion",
+    "capacity": 8363,
+    "founded": 1945,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-eupen.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-rwdm",
+    "name": "RWD Molenbeek",
+    "shortName": "RWDM",
+    "countryId": "country:bel",
+    "city": "Molenbeek-Saint-Jean",
+    "stadium": "Edmond Machtens Stadium",
+    "capacity": 12266,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-rwdm.png",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-sk-beveren",
+    "name": "S.K. Beveren",
+    "shortName": "SK Beveren",
+    "countryId": "country:bel",
+    "city": "Beveren",
+    "stadium": "Freethiel Stadion",
+    "capacity": 8190,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bel-sk-beveren.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-lommel-sk",
+    "name": "Lommel S.K.",
+    "shortName": "Lommel",
+    "countryId": "country:bel",
+    "city": "Lommel",
+    "stadium": "Soevereinstadion",
+    "capacity": 8000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bel-lommel-sk.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-lierse",
+    "name": "K. Lierse S.K.",
+    "shortName": "Lierse",
+    "countryId": "country:bel",
+    "city": "Lier",
+    "stadium": "Herman Vanderpoortenstadion",
+    "capacity": 14538,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-lierse.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-rfc-seraing",
+    "name": "R.F.C. Seraing",
+    "shortName": "Seraing",
+    "countryId": "country:bel",
+    "city": "Seraing",
+    "stadium": "Stade du Pairay",
+    "capacity": 8207,
+    "founded": 1922,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bel-rfc-seraing.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bel-rfc-liege",
+    "name": "R.F.C. Liège",
+    "shortName": "RFC Liège",
+    "countryId": "country:bel",
+    "city": "Liège",
+    "stadium": "Stade de Rocourt",
+    "capacity": 4147,
+    "founded": 1892,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bel-rfc-liege.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:bel-challenger-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

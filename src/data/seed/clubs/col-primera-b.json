@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:col-union-magdalena",
+    "name": "Unión Magdalena",
+    "shortName": "Unión Magdalena",
+    "countryId": "country:col",
+    "city": "Santa Marta",
+    "stadium": "Estadio Sierra Nevada",
+    "capacity": 16000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/col-union-magdalena.png",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-cucuta-deportivo",
+    "name": "Cúcuta Deportivo",
+    "shortName": "Cúcuta",
+    "countryId": "country:col",
+    "city": "Cúcuta",
+    "stadium": "Estadio General Santander",
+    "capacity": 42901,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/col-cucuta-deportivo.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-deportes-quindio",
+    "name": "Deportes Quindío",
+    "shortName": "Quindío",
+    "countryId": "country:col",
+    "city": "Armenia",
+    "stadium": "Estadio Centenario de Armenia",
+    "capacity": 20716,
+    "founded": 1951,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/col-deportes-quindio.png",
+    "reputation": 61,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-atletico-huila",
+    "name": "Atlético Huila",
+    "shortName": "Atlético Huila",
+    "countryId": "country:col",
+    "city": "Neiva",
+    "stadium": "Estadio Guillermo Plazas Alcid",
+    "capacity": 22000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/col-atletico-huila.svg",
+    "reputation": 61,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-real-cartagena",
+    "name": "Real Cartagena",
+    "shortName": "Real Cartagena",
+    "countryId": "country:col",
+    "city": "Cartagena",
+    "stadium": "Estadio Jaime Morón León",
+    "capacity": 16068,
+    "founded": 1971,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/col-real-cartagena.svg",
+    "reputation": 60,
+    "transferBudget": 1000000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-llaneros-fc",
+    "name": "Llaneros F.C.",
+    "shortName": "Llaneros",
+    "countryId": "country:col",
+    "city": "Villavicencio",
+    "stadium": "Estadio Bello Horizonte",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/col-llaneros-fc.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-cortulua",
+    "name": "Cortuluá",
+    "shortName": "Cortuluá",
+    "countryId": "country:col",
+    "city": "Palmira",
+    "stadium": "Estadio Francisco Rivera Escobar",
+    "capacity": 15300,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/col-cortulua.jpg",
+    "reputation": 59,
+    "transferBudget": 850000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:col-barranquilla-fc",
+    "name": "Barranquilla F.C.",
+    "shortName": "Barranquilla FC",
+    "countryId": "country:col",
+    "city": "Barranquilla",
+    "stadium": "Estadio Romelio Martínez",
+    "capacity": 8600,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/col-barranquilla-fc.png",
+    "reputation": 58,
+    "transferBudget": 750000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:col-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

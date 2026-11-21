@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:idn-persib-bandung",
+    "name": "Persib Bandung",
+    "shortName": "Persib",
+    "countryId": "country:idn",
+    "city": "Bandung",
+    "stadium": "Gelora Bandung Lautan Api Stadium",
+    "capacity": 38000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-persib-bandung.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-persija-jakarta",
+    "name": "Persija Jakarta",
+    "shortName": "Persija",
+    "countryId": "country:idn",
+    "city": "Jakarta",
+    "stadium": "Jakarta International Stadium",
+    "capacity": 82000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#F37021"
+    },
+    "logo": "/assets/clubs/idn-persija-jakarta.png",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-bali-united",
+    "name": "Bali United F.C.",
+    "shortName": "Bali United",
+    "countryId": "country:idn",
+    "city": "Gianyar",
+    "stadium": "Kapten I Wayan Dipta Stadium",
+    "capacity": 18000,
+    "founded": 1989,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/idn-bali-united.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-borneo-fc",
+    "name": "Borneo F.C. Samarinda",
+    "shortName": "Borneo FC",
+    "countryId": "country:idn",
+    "city": "Samarinda",
+    "stadium": "Segiri Stadium",
+    "capacity": 13000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#8A1538"
+    },
+    "logo": "/assets/clubs/idn-borneo-fc.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-psm-makassar",
+    "name": "PSM Makassar",
+    "shortName": "PSM Makassar",
+    "countryId": "country:idn",
+    "city": "Makassar",
+    "stadium": "Gelora B.J. Habibie Stadium",
+    "capacity": 20000,
+    "founded": 1915,
+    "colors": {
+      "primary": "#9E0B0F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-psm-makassar.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-persebaya-surabaya",
+    "name": "Persebaya Surabaya",
+    "shortName": "Persebaya",
+    "countryId": "country:idn",
+    "city": "Surabaya",
+    "stadium": "Gelora Bung Tomo Stadium",
+    "capacity": 46806,
+    "founded": 1927,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/idn-persebaya-surabaya.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-arema-fc",
+    "name": "Arema F.C.",
+    "shortName": "Arema FC",
+    "countryId": "country:idn",
+    "city": "Malang",
+    "stadium": "Kanjuruhan Stadium",
+    "capacity": 21700,
+    "founded": 1987,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/idn-arema-fc.svg",
+    "reputation": 61,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-madura-united",
+    "name": "Madura United F.C.",
+    "shortName": "Madura United",
+    "countryId": "country:idn",
+    "city": "Pamekasan",
+    "stadium": "Gelora Bangkalan Stadium",
+    "capacity": 15000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-madura-united.png",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,6 +1,6 @@
 import { FORMATION_SLOTS, POSITION_GROUP } from '../../domain/constants';
-import { getOverallRating, getPositionRating } from '../../domain/ratings';
-import type { Club, Formation, Lineup, Player, Staff } from '../../domain/types';
+import { getOverallRating } from '../../domain/ratings';
+import type { Club, Formation, Lineup, Player, Position, Staff } from '../../domain/types';
 import type { Rng } from '../rng';
 
 export interface LineupSelectionInput {
@@ -12,20 +12,49 @@ export interface LineupSelectionInput {
   rng: Rng;
 }
 
-const BENCH_GROUPS = ['GK', 'DEF', 'MID', 'FWD'] as const;
+const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
+const BENCH_GROUP_NUMS = [0, 1, 2, 3] as const;
+
+const POS_GROUP_NUM: Record<Position, number> = {
+  GK: 0,
+  CB: 1,
+  LB: 1,
+  RB: 1,
+  DM: 2,
+  CM: 2,
+  AM: 2,
+  LW: 3,
+  RW: 3,
+  ST: 3,
+};
 
 function pickFormation(staff: Staff[], rng: Rng): Formation {
   const coach = staff.find((member) => member.role === 'head_coach');
   if (coach && rng.chance(0.75)) return coach.preferredFormation;
-  const formations = Object.keys(FORMATION_SLOTS) as Formation[];
-  return rng.pick(formations);
+  return rng.pick(FORMATIONS);
 }
 
-function starterScore(player: Player, slot: Player['position'], overall?: number): number {
-  return getPositionRating(player, slot, overall)
-    * (0.7 + player.form / 200)
-    * (0.75 + player.fitness / 400)
-    * (0.9 + player.morale / 1000);
+function fastPositionRating(
+  player: Player,
+  playerGroup: number,
+  slot: Position,
+  slotGroup: number,
+  overall: number,
+): number {
+  if (player.position === slot) return overall;
+  const sec = player.secondaryPositions;
+  for (let i = 0; i < sec.length; i += 1) {
+    if (sec[i] === slot) return Math.round(overall * 0.95);
+  }
+  if (playerGroup === slotGroup) return Math.round(overall * 0.9);
+  if (
+    playerGroup !== 0
+    && slotGroup !== 0
+    && (playerGroup - slotGroup === 1 || slotGroup - playerGroup === 1)
+  ) {
+    return Math.round(overall * 0.75);
+  }
+  return Math.round(overall * 0.3);
 }
 
 function bestBy<T>(items: readonly T[], score: (item: T) => number): T | undefined {
@@ -46,16 +75,7 @@ function bestBy<T>(items: readonly T[], score: (item: T) => number): T | undefin
 export function selectLineup(input: LineupSelectionInput): Lineup {
   const formation = input.formation ?? pickFormation(input.staff, input.rng);
   const slots = FORMATION_SLOTS[formation];
-
-  const overallCache = new WeakMap<Player, number>();
-  const overallOf = (player: Player): number => {
-    let rating = overallCache.get(player);
-    if (rating === undefined) {
-      rating = getOverallRating(player);
-      overallCache.set(player, rating);
-    }
-    return rating;
-  };
+  const overallOf = getOverallRating;
 
   const available: Player[] = [];
   const seniorUnavailable: Player[] = [];
@@ -112,37 +132,98 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
     }
   }
 
-  const pool = [...available, ...calledUpYouth];
-  const starters: Player[] = [];
-  for (const slot of slots) {
-    const chosen = bestBy(pool, (player) => starterScore(player, slot, overallOf(player))) ?? pool[0];
-    starters.push(chosen);
-    pool.splice(pool.indexOf(chosen), 1);
+  const pool = calledUpYouth.length > 0 ? [...available, ...calledUpYouth] : available;
+  const poolLen = pool.length;
+  const poolOveralls = new Int32Array(poolLen);
+  const poolGroups = new Uint8Array(poolLen);
+  const poolFormF = new Float64Array(poolLen);
+  const poolFitF = new Float64Array(poolLen);
+  const poolMoraleF = new Float64Array(poolLen);
+  const used = new Uint8Array(poolLen);
+
+  for (let i = 0; i < poolLen; i += 1) {
+    const p = pool[i];
+    poolOveralls[i] = overallOf(p);
+    poolGroups[i] = POS_GROUP_NUM[p.position];
+    poolFormF[i] = 0.7 + p.form / 200;
+    poolFitF[i] = 0.75 + p.fitness / 400;
+    poolMoraleF[i] = 0.9 + p.morale / 1000;
   }
 
-  const bench: Player[] = [];
-  for (const group of BENCH_GROUPS) {
-    const candidates = pool.filter((player) => POSITION_GROUP[player.position] === group);
-    const candidate = bestBy(candidates, (player) => overallOf(player));
-    if (candidate) {
-      bench.push(candidate);
-      pool.splice(pool.indexOf(candidate), 1);
+  const starters: Player[] = new Array(slots.length);
+  const starterIds: string[] = new Array(slots.length);
+  const starterOveralls = new Int32Array(slots.length);
+  let remaining = poolLen;
+
+  for (let sIdx = 0; sIdx < slots.length; sIdx += 1) {
+    const slot = slots[sIdx];
+    const slotGroup = POS_GROUP_NUM[slot];
+    let bestIdx = -1;
+    let bestScore = -Infinity;
+    for (let i = 0; i < poolLen; i += 1) {
+      if (used[i]) continue;
+      const rating = fastPositionRating(pool[i], poolGroups[i], slot, slotGroup, poolOveralls[i]);
+      const score = rating * poolFormF[i] * poolFitF[i] * poolMoraleF[i];
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+    used[bestIdx] = 1;
+    remaining -= 1;
+    starters[sIdx] = pool[bestIdx];
+    starterIds[sIdx] = pool[bestIdx].id;
+    starterOveralls[sIdx] = poolOveralls[bestIdx];
+  }
+
+  const benchIds: string[] = [];
+  for (let g = 0; g < BENCH_GROUP_NUMS.length; g += 1) {
+    const group = BENCH_GROUP_NUMS[g];
+    let bestIdx = -1;
+    let bestScore = -Infinity;
+    for (let i = 0; i < poolLen; i += 1) {
+      if (used[i] || poolGroups[i] !== group) continue;
+      if (poolOveralls[i] > bestScore) {
+        bestScore = poolOveralls[i];
+        bestIdx = i;
+      }
+    }
+    if (bestIdx >= 0) {
+      used[bestIdx] = 1;
+      remaining -= 1;
+      benchIds.push(pool[bestIdx].id);
     }
   }
-  while (bench.length < 7 && pool.length > 0) {
-    const candidate = bestBy(pool, (player) => overallOf(player))!;
-    bench.push(candidate);
-    pool.splice(pool.indexOf(candidate), 1);
+  while (benchIds.length < 7 && remaining > 0) {
+    let bestIdx = -1;
+    let bestScore = -Infinity;
+    for (let i = 0; i < poolLen; i += 1) {
+      if (used[i]) continue;
+      if (poolOveralls[i] > bestScore) {
+        bestScore = poolOveralls[i];
+        bestIdx = i;
+      }
+    }
+    if (bestIdx < 0) break;
+    used[bestIdx] = 1;
+    remaining -= 1;
+    benchIds.push(pool[bestIdx].id);
   }
 
-  const captain = bestBy(starters, (player) => (
-    overallOf(player) + (2025 - Number(player.birthDate.slice(0, 4))) * 0.1
-  ))!;
+  let captain = starters[0];
+  let bestCaptainScore = starterOveralls[0] + (2025 - Number(captain.birthDate.slice(0, 4))) * 0.1;
+  for (let i = 1; i < starters.length; i += 1) {
+    const s = starterOveralls[i] + (2025 - Number(starters[i].birthDate.slice(0, 4))) * 0.1;
+    if (s > bestCaptainScore) {
+      bestCaptainScore = s;
+      captain = starters[i];
+    }
+  }
 
   return {
     formation,
-    starters: starters.map((player) => player.id),
-    bench: bench.map((player) => player.id),
+    starters: starterIds,
+    bench: benchIds,
     captainId: captain.id,
   };
 }

@@ -23,6 +23,7 @@ describe('WelcomePage', () => {
       error: null,
       currentWorldId: null,
       currentWorldName: '',
+      hasCustomTemplate: false,
       savedWorlds: [
         {
           id: 'world-1',
@@ -35,12 +36,14 @@ describe('WelcomePage', () => {
         },
       ],
       init: vi.fn(),
-    createNamedCareer: vi.fn().mockImplementation(async (name: string, seed: string) => {
+      initWelcome: vi.fn(),
+      createNamedCareer: vi.fn().mockImplementation(async (name: string, seed: string) => {
         useCareerStore.setState({
           career: makeGameState({ seed }),
           currentWorldId: 'new-world-id',
           currentWorldName: name,
         });
+        return true;
       }),
       loadNamedCareer: vi.fn().mockImplementation(async (id: string) => {
         useCareerStore.setState({
@@ -48,6 +51,7 @@ describe('WelcomePage', () => {
           currentWorldId: id,
           currentWorldName: 'Premier League Dynasty',
         });
+        return true;
       }),
       deleteSavedCareer: vi.fn(),
       refreshSavedWorlds: vi.fn(),
@@ -91,6 +95,31 @@ describe('WelcomePage', () => {
     });
   });
 
+  it('shows inline error in New Game modal and stays on Welcome when creation fails', async () => {
+    useCareerStore.setState({
+      createNamedCareer: vi.fn().mockImplementation(async () => {
+        useCareerStore.setState({
+          error: 'World Editor needs attention before creating a new world: Premier League has 19 clubs (target 20).',
+        });
+        return false;
+      }),
+    });
+
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /\+ New Game/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Start career/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/Premier League has 19 clubs/i);
+    });
+    expect(navigateMock).not.toHaveBeenCalled();
+  });
+
   it('opens Load Game modal and lists saved worlds, loading navigates to /dashboard', async () => {
     render(
       <MemoryRouter>
@@ -113,14 +142,15 @@ describe('WelcomePage', () => {
     });
   });
 
-  it('calls init on mount and enables Continue with ongoing world name from savedWorlds', async () => {
+  it('calls lightweight initWelcome on mount instead of full init and enables Continue', async () => {
     render(
       <MemoryRouter>
         <WelcomePage />
       </MemoryRouter>,
     );
 
-    expect(useCareerStore.getState().init).toHaveBeenCalled();
+    expect(useCareerStore.getState().initWelcome).toHaveBeenCalledTimes(1);
+    expect(useCareerStore.getState().init).not.toHaveBeenCalled();
     const continueBtn = screen.getByRole('button', { name: /Continue/i });
     expect(continueBtn).toBeEnabled();
     expect(screen.getAllByText('Premier League Dynasty').length).toBeGreaterThanOrEqual(1);
@@ -154,7 +184,7 @@ describe('WelcomePage', () => {
     });
   });
 
-  it('disables Continue when no career and no saved worlds exist', () => {
+  it('disables Continue when no saved worlds exist, while keeping global World Editor enabled', () => {
     useCareerStore.setState({
       career: null,
       currentWorldId: null,
@@ -170,11 +200,16 @@ describe('WelcomePage', () => {
 
     const continueBtn = screen.getByRole('button', { name: /Continue/i });
     expect(continueBtn).toBeDisabled();
-    expect(screen.getAllByText('No saved data').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole('button', { name: /World Editor/i })).toBeDisabled();
+    expect(screen.getByText('No saved data')).toBeInTheDocument();
+
+    const editorBtn = screen.getByRole('button', { name: /World Editor/i });
+    expect(editorBtn).toBeEnabled();
+    expect(editorBtn).toHaveTextContent(/new worlds/i);
   });
 
-  it('places World Editor between Continue and Load Game and loads ongoing world before navigating to /editor', async () => {
+  it('navigates straight to /editor without loading any saved world', async () => {
+    useCareerStore.setState({ hasCustomTemplate: true });
+
     render(
       <MemoryRouter>
         <WelcomePage />
@@ -191,29 +226,8 @@ describe('WelcomePage', () => {
 
     const editorBtn = screen.getByRole('button', { name: /World Editor/i });
     expect(editorBtn).toBeEnabled();
-    expect(editorBtn).toHaveTextContent('Premier League Dynasty');
+    expect(editorBtn).toHaveTextContent(/Customized for new worlds/i);
 
-    fireEvent.click(editorBtn);
-    await waitFor(() => {
-      expect(useCareerStore.getState().loadNamedCareer).toHaveBeenCalledWith('world-1');
-      expect(navigateMock).toHaveBeenCalledWith('/editor');
-    });
-  });
-
-  it('navigates directly to /editor on World Editor when career is already in memory', async () => {
-    useCareerStore.setState({
-      career: makeGameState(),
-      currentWorldId: 'world-1',
-      currentWorldName: 'Premier League Dynasty',
-    });
-
-    render(
-      <MemoryRouter>
-        <WelcomePage />
-      </MemoryRouter>,
-    );
-
-    const editorBtn = screen.getByRole('button', { name: /World Editor/i });
     fireEvent.click(editorBtn);
     await waitFor(() => {
       expect(useCareerStore.getState().loadNamedCareer).not.toHaveBeenCalled();
@@ -221,16 +235,7 @@ describe('WelcomePage', () => {
     });
   });
 
-  it('disables World Editor when store status is loading or simulating', () => {
-    useCareerStore.setState({ status: 'loading' });
-    const { unmount } = render(
-      <MemoryRouter>
-        <WelcomePage />
-      </MemoryRouter>,
-    );
-    expect(screen.getByRole('button', { name: /World Editor/i })).toBeDisabled();
-    unmount();
-
+  it('disables World Editor while simulating', () => {
     useCareerStore.setState({ status: 'simulating' });
     render(
       <MemoryRouter>

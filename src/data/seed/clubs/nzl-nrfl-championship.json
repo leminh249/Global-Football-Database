@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:nzl-hamilton-wanderers",
+    "name": "Hamilton Wanderers AFC",
+    "shortName": "Hamilton Wanderers",
+    "countryId": "country:nzl",
+    "city": "Hamilton",
+    "stadium": "Porritt Stadium",
+    "capacity": 5000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-hamilton-wanderers.png",
+    "reputation": 48,
+    "transferBudget": 180000,
+    "wageBudget": 450000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-melville-united",
+    "name": "Melville United AFC",
+    "shortName": "Melville Utd",
+    "countryId": "country:nzl",
+    "city": "Hamilton",
+    "stadium": "Gower Park",
+    "capacity": 3500,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/nzl-melville-united.png",
+    "reputation": 47,
+    "transferBudget": 160000,
+    "wageBudget": 400000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-manukau-united",
+    "name": "Manukau United FC",
+    "shortName": "Manukau Utd",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Centre Park",
+    "capacity": 3500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#00205B"
+    },
+    "logo": "/assets/clubs/nzl-manukau-united.png",
+    "reputation": 47,
+    "transferBudget": 160000,
+    "wageBudget": 400000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-bay-olympic",
+    "name": "Bay Olympic FC",
+    "shortName": "Bay Olympic",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Olympic Park",
+    "capacity": 3500,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-bay-olympic.webp",
+    "reputation": 46,
+    "transferBudget": 150000,
+    "wageBudget": 370000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-east-coast-bays",
+    "name": "East Coast Bays AFC",
+    "shortName": "East Coast Bays",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Bay City Park",
+    "capacity": 3500,
+    "founded": 1958,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nzl-east-coast-bays.png",
+    "reputation": 46,
+    "transferBudget": 150000,
+    "wageBudget": 370000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-onehunga-mangere",
+    "name": "Onehunga Mangere United",
+    "shortName": "Onehunga Mangere",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Mangere Domain",
+    "capacity": 3000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nzl-onehunga-mangere.svg",
+    "reputation": 45,
+    "transferBudget": 140000,
+    "wageBudget": 350000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-takapuna-afc",
+    "name": "Takapuna AFC",
+    "shortName": "Takapuna",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Taharoto Park",
+    "capacity": 3000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/nzl-takapuna-afc.svg",
+    "reputation": 45,
+    "transferBudget": 140000,
+    "wageBudget": 350000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nzl-ellerslie-afc",
+    "name": "Ellerslie AFC",
+    "shortName": "Ellerslie",
+    "countryId": "country:nzl",
+    "city": "Auckland",
+    "stadium": "Michaels Avenue Reserve",
+    "capacity": 3000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/nzl-ellerslie-afc.svg",
+    "reputation": 44,
+    "transferBudget": 130000,
+    "wageBudget": 320000,
+    "competitionId": "competition:nzl-nrfl-championship",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

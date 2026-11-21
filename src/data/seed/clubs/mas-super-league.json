@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:mas-johor-darul-tazim",
+    "name": "Johor Darul Ta'zim F.C.",
+    "shortName": "JDT",
+    "countryId": "country:mas",
+    "city": "Iskandar Puteri",
+    "stadium": "Sultan Ibrahim Stadium",
+    "capacity": 40000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#C8102E"
+    },
+    "logo": "/assets/clubs/mas-johor-darul-tazim.svg",
+    "reputation": 70,
+    "transferBudget": 4500000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-selangor-fc",
+    "name": "Selangor F.C.",
+    "shortName": "Selangor",
+    "countryId": "country:mas",
+    "city": "Petaling Jaya",
+    "stadium": "Petaling Jaya Stadium",
+    "capacity": 25000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/mas-selangor-fc.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-terengganu-fc",
+    "name": "Terengganu F.C.",
+    "shortName": "Terengganu",
+    "countryId": "country:mas",
+    "city": "Kuala Terengganu",
+    "stadium": "Sultan Mizan Zainal Abidin Stadium",
+    "capacity": 50000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-terengganu-fc.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-sabah-fc",
+    "name": "Sabah F.C.",
+    "shortName": "Sabah FC",
+    "countryId": "country:mas",
+    "city": "Kota Kinabalu",
+    "stadium": "Likas Stadium",
+    "capacity": 35000,
+    "founded": 1955,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/mas-sabah-fc.png",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-kedah-darul-aman",
+    "name": "Kedah Darul Aman F.C.",
+    "shortName": "Kedah",
+    "countryId": "country:mas",
+    "city": "Alor Setar",
+    "stadium": "Darul Aman Stadium",
+    "capacity": 32387,
+    "founded": 1924,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/mas-kedah-darul-aman.svg",
+    "reputation": 61,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-kuala-lumpur-city",
+    "name": "Kuala Lumpur City F.C.",
+    "shortName": "KL City",
+    "countryId": "country:mas",
+    "city": "Kuala Lumpur",
+    "stadium": "Kuala Lumpur Stadium",
+    "capacity": 18000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-kuala-lumpur-city.png",
+    "reputation": 61,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-sri-pahang",
+    "name": "Sri Pahang F.C.",
+    "shortName": "Sri Pahang",
+    "countryId": "country:mas",
+    "city": "Kuantan",
+    "stadium": "Darul Makmur Stadium",
+    "capacity": 40000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#00205B"
+    },
+    "logo": "/assets/clubs/mas-sri-pahang.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-penang-fc",
+    "name": "Penang F.C.",
+    "shortName": "Penang FC",
+    "countryId": "country:mas",
+    "city": "George Town",
+    "stadium": "City Stadium Penang",
+    "capacity": 20000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/mas-penang-fc.svg",
+    "reputation": 59,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

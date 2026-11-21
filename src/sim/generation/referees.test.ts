@@ -46,18 +46,18 @@ describe('generateReferees', () => {
     expect(() => generateReferees(1.5, input)).toThrow(RangeError);
   });
 
-  it('generates 240 referees covering all 64 pool countries and all 6 confederations with FIFA-rank weighting', () => {
+  it('generates 240 referees covering all 128 pool countries and all 6 confederations with FIFA-rank weighting', () => {
     const countries = loadCountries();
     const namePools = loadNamePools();
     const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
     const poolCountryIds = Object.keys(namePools);
-    expect(poolCountryIds).toHaveLength(64);
+    expect(poolCountryIds).toHaveLength(128);
 
     const refs = generateReferees(240, { countries: countryMap, namePools, rng: createRng('global-refs-240') });
     expect(refs).toHaveLength(240);
 
     const refCountries = new Set(refs.map((r) => r.nationalityId));
-    expect(refCountries.size).toBe(64);
+    expect(refCountries.size).toBe(128);
     for (const poolCountryId of poolCountryIds) {
       expect(refCountries.has(poolCountryId)).toBe(true);
     }

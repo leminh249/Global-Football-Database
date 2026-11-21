@@ -1,8 +1,9 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { openDB } from 'idb';
-import { makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason } from '../test/fixtures';
-import { clearCareer, deleteCareerDatabase, deleteWorld, getActiveWorldId, listSavedWorlds, loadCareer, loadWorld, saveCareer, saveWorld, setActiveWorldId, STORAGE_DB_VERSION } from './storage';
+import { buildSimulationDelta, captureStateCheckpoint } from '../sim/delta';
+import { makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer, makeReferee, makeSeason, makeStaff } from '../test/fixtures';
+import { clearCareer, deleteCareerDatabase, deleteWorld, deleteWorldTemplate, getActiveWorldId, hasCustomWorldTemplate, listSavedWorlds, loadCareer, loadWorld, loadWorldTemplate, saveCareer, saveWorld, saveWorldTemplate, setActiveWorldId, STORAGE_DB_VERSION } from './storage';
 
 function career(label: string) {
   const country = makeCountry({ id: 'country:eng' });
@@ -214,5 +215,263 @@ describe('career storage', () => {
     expect(loaded?.record.state.clubs[club.id].name).toBe('Custom Arsenal');
     expect(loaded?.record.state.competitions[competition.id].logo).toBe('data:image/png;base64,custom-comp-logo');
     expect(loaded?.record.state.competitions[competition.id].name).toBe('Custom Premier League');
+  });
+
+  it('deletes the only saved world after loading it without resurrecting legacy-world', async () => {
+    await saveWorld('only-world', 'Solo World', career('solo-seed'));
+    const loaded = await loadWorld('only-world');
+    expect(loaded?.record.id).toBe('only-world');
+
+    await deleteWorld('only-world');
+
+    expect(await listSavedWorlds()).toEqual([]);
+    expect(await getActiveWorldId()).toBeNull();
+    expect(await loadCareer()).toBeNull();
+  });
+
+  it('deletes the only saved world even when legacy career and backup records already exist', async () => {
+    await saveCareer(career('old-backup'));
+    await saveCareer(career('old-current'));
+    await saveWorld('world-only', 'Only World', career('only-seed'));
+
+    await deleteWorld('world-only');
+
+    expect(await listSavedWorlds()).toEqual([]);
+    expect(await getActiveWorldId()).toBeNull();
+    expect(await loadCareer()).toBeNull();
+  });
+
+  it('does not write legacy career or backup stores when loading a saved world', async () => {
+    await saveWorld('world-clean-load', 'Clean Load', career('clean-seed'));
+    await loadWorld('world-clean-load');
+
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      expect(await db.get('career', 'current')).toBeUndefined();
+      expect(await db.get('backup', 'previous')).toBeUndefined();
+    } finally {
+      db.close();
+    }
+  });
+
+  it('stores lightweight summaries separately and backfills from v4 worlds store on upgrade', async () => {
+    const state = career('v4-seed');
+    const v4Db = await openDB('gfd', 4, {
+      upgrade(db) {
+        db.createObjectStore('career');
+        db.createObjectStore('backup');
+        db.createObjectStore('meta');
+        db.createObjectStore('worlds');
+        db.createObjectStore('active');
+      },
+    });
+    try {
+      await v4Db.put(
+        'worlds',
+        {
+          id: 'v4-world',
+          name: 'V4 World',
+          seed: 'v4-seed',
+          updatedAt: '2026-11-12T12:00:00.000Z',
+          seasonYear: 2025,
+          currentWeek: 1,
+          clubCount: 1,
+          state,
+        },
+        'v4-world',
+      );
+      await v4Db.put('active', 'v4-world', 'currentId');
+    } finally {
+      v4Db.close();
+    }
+
+    const list = await listSavedWorlds();
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ id: 'v4-world', name: 'V4 World', seed: 'v4-seed' });
+    expect(await getActiveWorldId()).toBe('v4-world');
+
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      expect(await db.get('worldSummaries', 'v4-world')).toMatchObject({ id: 'v4-world', name: 'V4 World' });
+    } finally {
+      db.close();
+    }
+  });
+
+  it('round-trips and deletes the global world template', async () => {
+    expect(await loadWorldTemplate()).toBeNull();
+    expect(await hasCustomWorldTemplate()).toBe(false);
+
+    const country = makeCountry({ id: 'country:eng' });
+    const competition = makeCompetition({ id: 'competition:eng-premier-league', teamCount: 1, tier: 1, type: 'league' });
+    const club = makeClub({ id: 'club:eng-arsenal', name: 'Global Arsenal', competitionId: competition.id, countryId: country.id });
+
+    await saveWorldTemplate({
+      schemaVersion: 1,
+      updatedAt: '2026-11-20T00:00:00.000Z',
+      countries: { [country.id]: country },
+      competitions: { [competition.id]: competition },
+      clubs: { [club.id]: club },
+    });
+
+    expect(await hasCustomWorldTemplate()).toBe(true);
+    const loaded = await loadWorldTemplate();
+    expect(loaded?.clubs[club.id].name).toBe('Global Arsenal');
+    expect(loaded?.competitions[competition.id].id).toBe(competition.id);
+
+    await deleteWorldTemplate();
+    expect(await hasCustomWorldTemplate()).toBe(false);
+    expect(await loadWorldTemplate()).toBeNull();
+  });
+
+  it('persists weekly deltas incrementally without rewriting the base worlds record and reconstructs exact state on load', async () => {
+    const country = makeCountry({ id: 'country:eng' });
+    const competition = makeCompetition({ id: 'competition:mini', teamCount: 2, tier: 1, type: 'league' });
+    const clubA = makeClub({ id: 'club:a', competitionId: competition.id, countryId: country.id });
+    const clubB = makeClub({ id: 'club:b', competitionId: competition.id, countryId: country.id });
+    const playersA = Array.from({ length: 11 }, (_, i) => makePlayer({
+      id: `player:a-${i + 1}`,
+      clubId: clubA.id,
+      nationalityId: country.id,
+      birthCountryId: country.id,
+      fitness: 95,
+    }));
+    const playersB = Array.from({ length: 11 }, (_, i) => makePlayer({
+      id: `player:b-${i + 1}`,
+      clubId: clubB.id,
+      nationalityId: country.id,
+      birthCountryId: country.id,
+      fitness: 92,
+    }));
+    const playerA = playersA[0];
+    const playerB = playersB[0];
+    const staffA = makeStaff({ id: 'staff:a-1', clubId: clubA.id, nationalityId: country.id });
+    const staffB = makeStaff({ id: 'staff:b-1', clubId: clubB.id, nationalityId: country.id });
+    const ref = makeReferee({ id: 'referee:1', nationalityId: country.id });
+    const fix1 = makeFixture({
+      id: 'fixture:1',
+      seasonId: 'season:2025-26',
+      competitionId: competition.id,
+      week: 1,
+      homeClubId: clubA.id,
+      awayClubId: clubB.id,
+    });
+    const fix2 = makeFixture({
+      id: 'fixture:2',
+      seasonId: 'season:2025-26',
+      competitionId: competition.id,
+      week: 2,
+      homeClubId: clubB.id,
+      awayClubId: clubA.id,
+    });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 1,
+      competitionClubs: { [competition.id]: [clubA.id, clubB.id] },
+      fixtures: [fix1, fix2],
+      standings: { [competition.id]: [] },
+      matches: {},
+    });
+    const state = makeGameState({
+      seed: 'inc-seed',
+      countries: { [country.id]: country },
+      competitions: { [competition.id]: competition },
+      clubs: { [clubA.id]: clubA, [clubB.id]: clubB },
+      players: Object.fromEntries([...playersA, ...playersB].map((p) => [p.id, p])),
+      staff: { [staffA.id]: staffA, [staffB.id]: staffB },
+      referees: { [ref.id]: ref },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    // Initial full save (Week 1)
+    await saveWorld('world-inc', 'Incremental World', state);
+
+    // Week 1 -> 2 incremental save with match, fixture update, player stats & injury
+    const cp1 = captureStateCheckpoint(state);
+    const match1 = makeMatch({
+      id: 'match:1',
+      fixtureId: fix1.id,
+      competitionId: competition.id,
+      week: 1,
+      homeClubId: clubA.id,
+      awayClubId: clubB.id,
+      homeScore: 2,
+      awayScore: 0,
+      homeLineup: { formation: '4-3-3', starters: playersA.map((p) => p.id), bench: [], captainId: playerA.id },
+      awayLineup: { formation: '4-3-3', starters: playersB.map((p) => p.id), bench: [], captainId: playerB.id },
+      homeCoachId: staffA.id,
+      awayCoachId: staffB.id,
+      refereeId: ref.id,
+      playerRatings: { [playerA.id]: 8.1, [playerB.id]: 6.3 },
+    });
+    state.seasons[0].matches[match1.id] = match1;
+    state.seasons[0].fixtures[0].status = 'completed';
+    state.seasons[0].fixtures[0].homeScore = 2;
+    state.seasons[0].fixtures[0].awayScore = 0;
+    state.seasons[0].fixtures[0].matchId = match1.id;
+    state.seasons[0].currentWeek = 2;
+    state.players[playerA.id].fitness = 77;
+    state.players[playerA.id].seasonStats.goals = 2;
+    state.players[playerB.id].injury = { type: 'Hamstring', weeksOut: 3, occurredWeek: 1 };
+    state.players[playerB.id].injuryHistory = [{ type: 'Hamstring', weeksOut: 3, occurredWeek: 1 }];
+    state.referees[ref.id].matches = 1;
+    const delta1 = buildSimulationDelta(state, cp1)!;
+
+    await saveWorld('world-inc', 'Incremental World', state, delta1);
+
+    // Week 2 -> 3 incremental save
+    const cp2 = captureStateCheckpoint(state);
+    state.seasons[0].currentWeek = 3;
+    state.players[playerA.id].fitness = 85;
+    state.players[playerA.id].seasonStats.goals = 3;
+    state.players[playerB.id].injury = { type: 'Hamstring', weeksOut: 2, occurredWeek: 1 };
+    const delta2 = buildSimulationDelta(state, cp2)!;
+
+    await saveWorld('world-inc', 'Incremental World', state, delta2);
+
+    // Base worlds record was NOT rewritten (still Week 1), while summary is Week 3
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      const baseRecord = await db.get('worlds', 'world-inc');
+      expect(baseRecord.currentWeek).toBe(1);
+      const summary = await db.get('worldSummaries', 'world-inc');
+      expect(summary.currentWeek).toBe(3);
+    } finally {
+      db.close();
+    }
+
+    // Loading reconstructs exact Week 3 state (including match & fixture & player scalars)
+    const loaded = await loadWorld('world-inc');
+    expect(loaded).not.toBeNull();
+    expect(loaded!.record.currentWeek).toBe(3);
+    expect(loaded!.record.state.seasons[0].currentWeek).toBe(3);
+    expect(loaded!.record.state.seasons[0].matches['match:1']).toEqual(match1);
+    expect(loaded!.record.state.seasons[0].fixtures[0].status).toBe('completed');
+    expect(loaded!.record.state.players[playerA.id].fitness).toBe(85);
+    expect(loaded!.record.state.players[playerA.id].seasonStats.goals).toBe(3);
+    expect(loaded!.record.state.players[playerB.id].injury).toEqual({ type: 'Hamstring', weeksOut: 2, occurredWeek: 1 });
+    expect(loaded!.record.state.referees[ref.id].matches).toBe(1);
+
+    // Full save compacts and clears deltas
+    await saveWorld('world-inc', 'Incremental World', loaded!.record.state);
+    const dbCompacted = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      expect((await dbCompacted.get('worlds', 'world-inc')).currentWeek).toBe(3);
+      expect(await dbCompacted.count('worldDeltas')).toBe(0);
+    } finally {
+      dbCompacted.close();
+    }
+
+    // Deleting world cleans up delta & scalar stores too
+    await deleteWorld('world-inc');
+    const dbAfter = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      expect(await dbAfter.count('worldDeltas')).toBe(0);
+      expect(await dbAfter.count('worldPlayerScalars')).toBe(0);
+    } finally {
+      dbAfter.close();
+    }
   });
 });

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tur-ankaragucu",
+    "name": "MKE Ankaragücü",
+    "shortName": "Ankaragücü",
+    "countryId": "country:tur",
+    "city": "Ankara",
+    "stadium": "Eryaman Stadium",
+    "capacity": 20560,
+    "founded": 1910,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tur-ankaragucu.svg",
+    "reputation": 68,
+    "transferBudget": 2800000,
+    "wageBudget": 6200000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-fatih-karagumruk",
+    "name": "Fatih Karagümrük S.K.",
+    "shortName": "Karagümrük",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Atatürk Olympic Stadium",
+    "capacity": 74753,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-fatih-karagumruk.png",
+    "reputation": 67,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-kocaelispor",
+    "name": "Kocaelispor",
+    "shortName": "Kocaelispor",
+    "countryId": "country:tur",
+    "city": "İzmit",
+    "stadium": "Kocaeli Stadium",
+    "capacity": 34712,
+    "founded": 1966,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-kocaelispor.svg",
+    "reputation": 67,
+    "transferBudget": 2400000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-sakaryaspor",
+    "name": "Sakaryaspor",
+    "shortName": "Sakaryaspor",
+    "countryId": "country:tur",
+    "city": "Adapazarı",
+    "stadium": "New Sakarya Stadium",
+    "capacity": 28154,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-sakaryaspor.png",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-genclerbirligi",
+    "name": "Gençlerbirliği S.K.",
+    "shortName": "Gençlerbirliği",
+    "countryId": "country:tur",
+    "city": "Ankara",
+    "stadium": "Eryaman Stadium",
+    "capacity": 20560,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-genclerbirligi.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-pendikspor",
+    "name": "Pendikspor",
+    "shortName": "Pendikspor",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Pendik Stadium",
+    "capacity": 4100,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-pendikspor.jpg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-istanbulspor",
+    "name": "İstanbulspor",
+    "shortName": "İstanbulspor",
+    "countryId": "country:tur",
+    "city": "Istanbul",
+    "stadium": "Esenyurt Necmi Kadıoğlu Stadium",
+    "capacity": 4488,
+    "founded": 1926,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tur-istanbulspor.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tur-bandirmaspor",
+    "name": "Bandırmaspor",
+    "shortName": "Bandırmaspor",
+    "countryId": "country:tur",
+    "city": "Bandırma",
+    "stadium": "Bandırma 17 Eylül Stadium",
+    "capacity": 12725,
+    "founded": 1965,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tur-bandirmaspor.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:tur-1-lig",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,18 +1,21 @@
 import { create } from 'zustand';
-import { assertReferentialIntegrity } from '../domain/schema';
-import type { GameState } from '../domain/types';
+import type { GameState, WorldTemplate } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
 import {
   clearCareer as clearStoredCareer,
   deleteWorld,
+  deleteWorldTemplate,
   getActiveWorldId,
+  hasCustomWorldTemplate,
   listSavedWorlds,
   loadCareer,
   loadWorld,
+  loadWorldTemplate,
   saveCareer,
   saveWorld,
+  saveWorldTemplate,
   type SavedWorldSummary,
 } from '../lib/storage';
 import type { SimulationCommand } from '../sim/workerProtocol';
@@ -34,10 +37,13 @@ export interface CareerStore {
   currentWorldId: string | null;
   currentWorldName: string;
   savedWorlds: SavedWorldSummary[];
+  worldTemplate: WorldTemplate | null;
+  hasCustomTemplate: boolean;
   init(): Promise<void>;
-  createCareer(seed: string): Promise<void>;
-  createNamedCareer(name: string, seed: string): Promise<void>;
-  loadNamedCareer(worldId: string): Promise<void>;
+  initWelcome(): Promise<void>;
+  createCareer(seed: string): Promise<boolean>;
+  createNamedCareer(name: string, seed: string): Promise<boolean>;
+  loadNamedCareer(worldId: string): Promise<boolean>;
   deleteSavedCareer(worldId: string): Promise<void>;
   refreshSavedWorlds(): Promise<void>;
   exitToCareerHub(): void;
@@ -46,7 +52,9 @@ export interface CareerStore {
   startNextSeason(): Promise<void>;
   simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
-  applyWorldEdit(edit: (draft: GameState) => void): Promise<boolean>;
+  loadGlobalTemplate(): Promise<WorldTemplate>;
+  applyTemplateEdit(edit: (draft: WorldTemplate) => void): Promise<boolean>;
+  resetGlobalTemplate(): Promise<boolean>;
   clearCareer(): Promise<void>;
   dismissError(): void;
 }
@@ -98,7 +106,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const worldId = get().currentWorldId;
         const worldName = get().currentWorldName;
         if (worldId) {
-          await saveWorld(worldId, worldName, next);
+          await (response.delta
+            ? saveWorld(worldId, worldName, next, response.delta)
+            : saveWorld(worldId, worldName, next));
         } else {
           await saveCareer(next);
         }
@@ -120,6 +130,38 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     currentWorldId: null,
     currentWorldName: '',
     savedWorlds: [],
+    worldTemplate: null,
+    hasCustomTemplate: false,
+
+    async initWelcome() {
+      try {
+        const [worlds, activeId, customTemplate] = await Promise.all([
+          listSavedWorlds(),
+          getActiveWorldId(),
+          hasCustomWorldTemplate(),
+        ]);
+        const current = get();
+        const targetId = activeId || (worlds.length > 0 ? worlds[0].id : null);
+        const targetWorld = targetId ? worlds.find((w) => w.id === targetId) : undefined;
+        set({
+          savedWorlds: worlds,
+          hasCustomTemplate: customTemplate,
+          ...(current.career
+            ? {}
+            : {
+                currentWorldId: targetWorld?.id ?? null,
+                currentWorldName: targetWorld?.name ?? '',
+              }),
+          status: current.status === 'loading' ? 'ready' : current.status,
+        });
+      } catch (error) {
+        set({
+          savedWorlds: [],
+          status: 'ready',
+          error: errorMessage(error),
+        });
+      }
+    },
 
     async init() {
       // If a career is already active in memory, keep it and refresh saved worlds list
@@ -195,16 +237,21 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       const trimmed = seed.trim();
       if (!trimmed) {
         set({ error: 'Enter a seed to create a career' });
-        return;
+        return false;
       }
 
       set({ status: 'simulating', error: null });
 
       try {
-        const response = await getSimulationClient().request({ type: 'new-game', seed: trimmed });
+        const template = await loadWorldTemplate();
+        const response = await getSimulationClient().request(
+          template
+            ? { type: 'new-game', seed: trimmed, template }
+            : { type: 'new-game', seed: trimmed },
+        );
         if (!response.ok) {
           set({ status: 'ready', error: response.error });
-          return;
+          return false;
         }
 
         set({ career: response.state, restoredFromBackup: false });
@@ -215,8 +262,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         } catch {
           set({ status: 'ready', error: SAVE_WARNING });
         }
+        return true;
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
+        return false;
       }
     },
 
@@ -224,7 +273,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       const trimmedSeed = seed.trim();
       if (!trimmedSeed) {
         set({ error: 'Enter a seed to create a career' });
-        return;
+        return false;
       }
       const worldName = name.trim() || 'New World';
       const worldId = `world:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
@@ -232,10 +281,15 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ status: 'simulating', error: null });
 
       try {
-        const response = await getSimulationClient().request({ type: 'new-game', seed: trimmedSeed });
+        const template = await loadWorldTemplate();
+        const response = await getSimulationClient().request(
+          template
+            ? { type: 'new-game', seed: trimmedSeed, template }
+            : { type: 'new-game', seed: trimmedSeed },
+        );
         if (!response.ok) {
           set({ status: 'ready', error: response.error });
-          return;
+          return false;
         }
 
         set({
@@ -252,8 +306,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         } catch {
           set({ status: 'ready', error: SAVE_WARNING });
         }
+        return true;
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
+        return false;
       }
     },
 
@@ -263,7 +319,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const result = await loadWorld(worldId);
         if (!result) {
           set({ status: 'error', error: 'Could not load world' });
-          return;
+          return false;
         }
         const worlds = await listSavedWorlds();
         getSimulationClient().syncState(toWorkerState(result.record.state));
@@ -275,8 +331,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
           status: 'ready',
           restoredFromBackup: result.restoredFromBackup,
         });
+        return true;
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
+        return false;
       }
     },
 
@@ -285,9 +343,17 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         await deleteWorld(worldId);
         const worlds = await listSavedWorlds();
         const isCurrent = get().currentWorldId === worldId;
+        const clearActive = isCurrent || worlds.length === 0;
+        const nextWorld = worlds[0];
         set({
           savedWorlds: worlds,
-          ...(isCurrent ? { career: null, currentWorldId: null, currentWorldName: '' } : {}),
+          ...(clearActive
+            ? {
+                career: null,
+                currentWorldId: nextWorld?.id ?? null,
+                currentWorldName: nextWorld?.name ?? '',
+              }
+            : {}),
           status: 'ready',
           error: null,
         });
@@ -373,7 +439,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
           const worldId = get().currentWorldId;
           const worldName = get().currentWorldName;
           if (worldId) {
-            await saveWorld(worldId, worldName, next);
+            await (response.delta
+              ? saveWorld(worldId, worldName, next, response.delta)
+              : saveWorld(worldId, worldName, next));
           } else {
             await saveCareer(next);
           }
@@ -400,25 +468,38 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       }
     },
 
-    async applyWorldEdit(edit) {
-      const { career, currentWorldId, currentWorldName, status } = get();
-      if (!career || !currentWorldId) {
-        set({ error: 'Load a world before editing' });
-        return false;
+    async loadGlobalTemplate() {
+      const stored = await loadWorldTemplate();
+      if (stored) {
+        set({ worldTemplate: stored, hasCustomTemplate: true, error: null });
+        return stored;
       }
-      if (status === 'simulating' || status === 'loading') {
-        set({ error: 'Cannot edit world while simulation or loading is in progress' });
-        return false;
-      }
+      const { createDefaultWorldTemplate } = await import('../sim/worldTemplate');
+      const fresh = createDefaultWorldTemplate();
+      set({ worldTemplate: fresh, hasCustomTemplate: false, error: null });
+      return fresh;
+    },
 
+    async applyTemplateEdit(edit) {
       try {
-        const next = structuredClone(career);
+        const base = get().worldTemplate ?? (await get().loadGlobalTemplate());
+        const next = structuredClone(base);
         edit(next);
-        next.updatedAt = new Date().toISOString();
-        assertReferentialIntegrity(next);
-        await saveWorld(currentWorldId, currentWorldName, next);
-        getSimulationClient().syncState(toWorkerState(next));
-        set({ career: next, status: 'ready', error: null });
+        const saved = await saveWorldTemplate(next);
+        set({ worldTemplate: saved, hasCustomTemplate: true, error: null });
+        return true;
+      } catch (error) {
+        set({ error: errorMessage(error) });
+        return false;
+      }
+    },
+
+    async resetGlobalTemplate() {
+      try {
+        await deleteWorldTemplate();
+        const { createDefaultWorldTemplate } = await import('../sim/worldTemplate');
+        const fresh = createDefaultWorldTemplate();
+        set({ worldTemplate: fresh, hasCustomTemplate: false, error: null });
         return true;
       } catch (error) {
         set({ error: errorMessage(error) });

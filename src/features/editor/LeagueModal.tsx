@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Input, Modal, Select } from '../../components/ui';
-import type { Competition, CompetitionTier, CountryId, GameState } from '../../domain/types';
-import { suggestLeagueTier } from '../../sim/editor';
+import type { Competition, CompetitionTier, CountryId, WorldTemplate } from '../../domain/types';
+import { suggestTemplateLeagueTier } from '../../sim/worldTemplate';
 import { LogoField } from './LogoField';
 
 const TIERS: readonly CompetitionTier[] = [1, 2, 3];
@@ -17,7 +17,7 @@ export interface LeagueFormValues {
 
 export interface LeagueModalProps {
   open: boolean;
-  state: GameState;
+  template: WorldTemplate;
   league: Competition | null;
   currentClubCount: number;
   busy?: boolean;
@@ -26,12 +26,12 @@ export interface LeagueModalProps {
 }
 
 function getOccupiedTiers(
-  state: GameState,
+  template: WorldTemplate,
   countryId: CountryId,
   excludeLeagueId?: string,
 ): Set<CompetitionTier> {
   const occupied = new Set<CompetitionTier>();
-  for (const comp of Object.values(state.competitions)) {
+  for (const comp of Object.values(template.competitions)) {
     if (
       comp.id !== excludeLeagueId &&
       comp.type === 'league' &&
@@ -52,7 +52,7 @@ export function LeagueModal({ open, league, ...rest }: LeagueModalProps) {
 type LeagueModalContentProps = Omit<LeagueModalProps, 'open'>;
 
 function LeagueModalContent({
-  state,
+  template,
   league,
   currentClubCount,
   busy = false,
@@ -62,26 +62,26 @@ function LeagueModalContent({
   const isEdit = Boolean(league);
 
   const countries = useMemo(
-    () => Object.values(state.countries).sort((a, b) => a.name.localeCompare(b.name)),
-    [state.countries],
+    () => Object.values(template.countries).sort((a, b) => a.name.localeCompare(b.name)),
+    [template.countries],
   );
 
   const defaultCountryId = useMemo(() => {
     if (league?.countryId) return league.countryId;
-    const withFreeTier = countries.find((c) => suggestLeagueTier(state, c.id) !== null);
+    const withFreeTier = countries.find((c) => suggestTemplateLeagueTier(template, c.id) !== null);
     return withFreeTier?.id ?? countries[0]?.id ?? '';
-  }, [league, countries, state]);
+  }, [league, countries, template]);
 
   const initialTier: CompetitionTier = league
     ? (league.tier ?? 1)
-    : ((defaultCountryId ? suggestLeagueTier(state, defaultCountryId) : 1) ?? 1);
+    : ((defaultCountryId ? suggestTemplateLeagueTier(template, defaultCountryId) : 1) ?? 1);
 
   const [name, setName] = useState(league?.name ?? '');
   const [logo, setLogo] = useState<string | null>(league?.logo ?? null);
   const [countryId, setCountryId] = useState<CountryId>(league ? (league.countryId ?? '') : defaultCountryId);
   const [tier, setTier] = useState<CompetitionTier>(initialTier);
   const [teamCountInput, setTeamCountInput] = useState(
-    league ? String(league.nextTeamCount ?? league.teamCount) : '18',
+    league ? String(league.teamCount) : '18',
   );
   const [nameError, setNameError] = useState<string | undefined>();
   const [tierError, setTierError] = useState<string | undefined>();
@@ -89,22 +89,18 @@ function LeagueModalContent({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const occupiedTiers = useMemo(
-    () => (countryId ? getOccupiedTiers(state, countryId, league?.id) : new Set<CompetitionTier>()),
-    [state, countryId, league?.id],
+    () => (countryId ? getOccupiedTiers(template, countryId, league?.id) : new Set<CompetitionTier>()),
+    [template, countryId, league?.id],
   );
 
   const allTiersOccupied = !isEdit && countryId !== '' && occupiedTiers.size >= TIERS.length;
   const isTierDowngrade = isEdit && league?.tier !== null && league?.tier !== undefined && tier > league.tier;
 
-  const parsedTeamCount = Number(teamCountInput);
-  const displayNextCount =
-    teamCountInput.trim() !== '' && Number.isInteger(parsedTeamCount) ? parsedTeamCount : '—';
-
   const handleCountryChange = (nextCountryId: CountryId) => {
     setCountryId(nextCountryId);
     setTierError(undefined);
     setSubmitError(null);
-    const suggested = suggestLeagueTier(state, nextCountryId);
+    const suggested = suggestTemplateLeagueTier(template, nextCountryId);
     if (suggested !== null) {
       setTier(suggested);
     }
@@ -252,8 +248,8 @@ function LeagueModalContent({
           error={teamCountError}
           hint={
             isEdit
-              ? `Next-season target (now ${currentClubCount} → next ${displayNextCount}). Choose 0 (dormant) or 3–24 clubs.`
-              : 'First-season size: 0 (dormant) or 3–24 clubs.'
+              ? `Current clubs: ${currentClubCount}. Target size: 0 (dormant) or 3–24 clubs.`
+              : 'League size for new worlds: 0 (dormant) or 3–24 clubs.'
           }
           disabled={busy}
         />

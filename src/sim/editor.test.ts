@@ -675,13 +675,13 @@ describe('getWorldReadiness & assertWorldReadyForNextSeason', () => {
 describe('editor smoke test on full createNewGame world', () => {
   it('creates a league + club, edits, deletes a club, and passes referential integrity', () => {
     const state = createNewGame('editor-smoke');
-    const tier = suggestLeagueTier(state, 'country:por');
+    const tier = suggestLeagueTier(state, 'country:aut');
     expect(tier).toBe(2);
 
     const newLeague = createLeague(state, {
-      name: 'Liga 2',
+      name: '2. Liga',
       logo: null,
-      countryId: 'country:por',
+      countryId: 'country:aut',
       tier: 2,
       teamCount: 3,
     });

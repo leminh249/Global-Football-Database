@@ -1,9 +1,11 @@
-import type { Club, Country, CountryId, NamePool } from '../../domain/types';
+import { loadCompetitions } from '../../data/seedData';
+import type { Club, Competition, CompetitionId, Country, CountryId, NamePool } from '../../domain/types';
 
 export interface ForeignOriginInput {
   club: Club;
   countries: Record<CountryId, Country>;
   namePools: Record<CountryId, NamePool>;
+  leagueCountryIds?: ReadonlySet<CountryId>;
 }
 
 export type RecruitmentTier = 'elite' | 'strong' | 'mid' | 'lower';
@@ -16,14 +18,61 @@ export function getRecruitmentTier(reputationOrClub: number | Club): Recruitment
   return 'lower';
 }
 
-export function fifaRankWeight(rank: number | null | undefined): number {
+export function getLeagueCountryIds(
+  competitions: Record<CompetitionId, Competition> | readonly Competition[],
+): ReadonlySet<CountryId> {
+  const list = Array.isArray(competitions) ? competitions : Object.values(competitions);
+  const ids = new Set<CountryId>();
+  for (const competition of list) {
+    if (competition.type === 'league' && competition.countryId) {
+      ids.add(competition.countryId);
+    }
+  }
+  return ids;
+}
+
+let cachedSeededLeagueCountryIds: ReadonlySet<CountryId> | null = null;
+
+function defaultLeagueCountryIds(): ReadonlySet<CountryId> {
+  if (!cachedSeededLeagueCountryIds) {
+    cachedSeededLeagueCountryIds = getLeagueCountryIds(loadCompetitions());
+  }
+  return cachedSeededLeagueCountryIds;
+}
+
+export function fifaRankWeight(
+  rank: number | null | undefined,
+  tier: RecruitmentTier = 'elite',
+): number {
   const r = rank ?? 211;
-  if (r <= 10) return 8;
-  if (r <= 30) return 5;
-  if (r <= 60) return 3;
-  if (r <= 100) return 1;
-  if (r <= 150) return 1.5;
-  return 1.0;
+  switch (tier) {
+    case 'elite':
+      if (r <= 10) return 6.0;
+      if (r <= 30) return 4.5;
+      if (r <= 60) return 2.5;
+      if (r <= 100) return 1.0;
+      return 0;
+    case 'strong':
+      if (r <= 10) return 4.5;
+      if (r <= 30) return 4.0;
+      if (r <= 60) return 3.0;
+      if (r <= 100) return 1.8;
+      return 0;
+    case 'mid':
+      if (r <= 10) return 1.5;
+      if (r <= 30) return 2.2;
+      if (r <= 60) return 3.0;
+      if (r <= 100) return 2.8;
+      if (r <= 150) return 1.8;
+      return 0.6;
+    case 'lower':
+      if (r <= 10) return 0.4;
+      if (r <= 30) return 0.8;
+      if (r <= 60) return 1.6;
+      if (r <= 100) return 2.5;
+      if (r <= 150) return 2.8;
+      return 2.0;
+  }
 }
 
 const DEVELOPMENT_WEIGHTS: Record<Country['strength'], number> = {
@@ -41,9 +90,10 @@ const CLUB_FIT: Record<RecruitmentTier, Record<Country['strength'], number>> = {
   lower: { 1: 1.0, 2: 1.0, 3: 0.7, 4: 0.35, 5: 0.15 },
 };
 
-const MID_REGIONAL_OUTSIDE_SHARE = 5 / 85;
-const MID_GLOBAL_TOP100_SHARE = 10 / 85;
-const LOWER_GLOBAL_TOP100_SHARE = 8 / 92;
+const LEAGUE_POOL_SHARE = 0.80;
+const NON_LEAGUE_POOL_SHARE = 0.20;
+const MID_REGIONAL_MAX_RANK = 165;
+const MID_GLOBAL_MAX_RANK = 145;
 
 export function developmentWeight(strength: Country['strength']): number {
   return DEVELOPMENT_WEIGHTS[strength];
@@ -56,19 +106,24 @@ export function clubFit(tier: RecruitmentTier, strength: Country['strength']): n
 type WeightedChoice = { value: CountryId; weight: number };
 
 function originWeight(country: Country, tier: RecruitmentTier): number {
-  return fifaRankWeight(country.fifaRank)
+  return fifaRankWeight(country.fifaRank, tier)
     * developmentWeight(country.strength)
     * clubFit(tier, country.strength);
 }
 
 function toChoices(countries: readonly Country[], tier: RecruitmentTier): WeightedChoice[] {
-  return countries.map((country) => ({
-    value: country.id,
-    weight: originWeight(country, tier),
-  }));
+  const choices: WeightedChoice[] = [];
+  for (const country of countries) {
+    const weight = originWeight(country, tier);
+    if (weight > 0) {
+      choices.push({ value: country.id, weight });
+    }
+  }
+  return choices;
 }
 
 function scaleToTotal(choices: readonly WeightedChoice[], targetTotal: number): WeightedChoice[] {
+  if (targetTotal <= 0 || choices.length === 0) return [];
   const total = choices.reduce((sum, choice) => sum + choice.weight, 0);
   if (total <= 0) return [];
   const scale = targetTotal / total;
@@ -78,10 +133,94 @@ function scaleToTotal(choices: readonly WeightedChoice[], targetTotal: number): 
   }));
 }
 
+function buildNormalizedPool(
+  buckets: ReadonlyArray<{ countries: readonly Country[]; share: number }>,
+  tier: RecruitmentTier,
+  poolTargetShare: number,
+): WeightedChoice[] {
+  const active: Array<{ choices: WeightedChoice[]; share: number }> = [];
+  let activeShareTotal = 0;
+
+  for (const bucket of buckets) {
+    const choices = toChoices(bucket.countries, tier);
+    if (choices.length > 0 && bucket.share > 0) {
+      active.push({ choices, share: bucket.share });
+      activeShareTotal += bucket.share;
+    }
+  }
+
+  if (activeShareTotal <= 0) return [];
+
+  const combined: WeightedChoice[] = [];
+  for (const entry of active) {
+    const target = poolTargetShare * (entry.share / activeShareTotal);
+    combined.push(...scaleToTotal(entry.choices, target));
+  }
+  return combined;
+}
+
+function combinePools(
+  leagueChoices: readonly WeightedChoice[],
+  nonLeagueChoices: readonly WeightedChoice[],
+): WeightedChoice[] {
+  if (leagueChoices.length > 0 && nonLeagueChoices.length > 0) {
+    return [...leagueChoices, ...nonLeagueChoices];
+  }
+  if (leagueChoices.length > 0) {
+    return scaleToTotal(leagueChoices, 1);
+  }
+  if (nonLeagueChoices.length > 0) {
+    return scaleToTotal(nonLeagueChoices, 1);
+  }
+  return [];
+}
+
+const originChoicesCache = new WeakMap<
+  Record<CountryId, Country>,
+  WeakMap<
+    Record<CountryId, NamePool>,
+    WeakMap<ReadonlySet<CountryId>, Map<string, WeightedChoice[]>>
+  >
+>();
+
 export function foreignOriginChoices(
   input: ForeignOriginInput,
 ): Array<{ value: CountryId; weight: number }> {
   const { club, countries, namePools } = input;
+  const leagueCountryIds = input.leagueCountryIds ?? defaultLeagueCountryIds();
+  const tier = getRecruitmentTier(club.reputation);
+  const cacheKey = `${club.countryId}:${tier}`;
+
+  let byPools = originChoicesCache.get(countries);
+  if (!byPools) {
+    byPools = new WeakMap();
+    originChoicesCache.set(countries, byPools);
+  }
+  let byLeagueSet = byPools.get(namePools);
+  if (!byLeagueSet) {
+    byLeagueSet = new WeakMap();
+    byPools.set(namePools, byLeagueSet);
+  }
+  let byKey = byLeagueSet.get(leagueCountryIds);
+  if (!byKey) {
+    byKey = new Map();
+    byLeagueSet.set(leagueCountryIds, byKey);
+  }
+  const cached = byKey.get(cacheKey);
+  if (cached) return cached;
+
+  const result = computeForeignOriginChoices(club, countries, namePools, leagueCountryIds, tier);
+  byKey.set(cacheKey, result);
+  return result;
+}
+
+function computeForeignOriginChoices(
+  club: Club,
+  countries: Record<CountryId, Country>,
+  namePools: Record<CountryId, NamePool>,
+  leagueCountryIds: ReadonlySet<CountryId>,
+  tier: RecruitmentTier,
+): WeightedChoice[] {
   const clubCountry = countries[club.countryId];
   const clubConfederation = clubCountry?.confederation;
 
@@ -102,125 +241,99 @@ export function foreignOriginChoices(
     return [];
   }
 
-  const tier = getRecruitmentTier(club.reputation);
+  const isSameConf = (c: Country): boolean => Boolean(clubConfederation && c.confederation === clubConfederation);
+  const rankOf = (c: Country): number => c.fifaRank ?? 211;
 
-  if (tier === 'lower') {
-    // Lower tier: same confederation, all ranks, plus a small global
-    // top-100 pool outside the confederation.
-    const regionalAll = availableCountries.filter(
-      (c) => clubConfederation && c.confederation === clubConfederation,
-    );
-    const primaryCountries = regionalAll.length > 0 ? regionalAll : availableCountries;
-    const primaryChoices = toChoices(primaryCountries, tier);
-    const primaryTotal = primaryChoices.reduce((sum, choice) => sum + choice.weight, 0);
-
-    if (regionalAll.length === 0) {
-      return primaryChoices;
+  // Elite & Strong tiers: strictly FIFA Top 100 (0% outside-top-100).
+  if (tier === 'elite' || tier === 'strong') {
+    const qualifyingTop100 = availableCountries.filter((c) => c.fifaRank != null && c.fifaRank <= 100);
+    if (qualifyingTop100.length > 0) {
+      return toChoices(qualifyingTop100, tier);
     }
-
-    const globalTop100Outside = availableCountries.filter(
-      (c) => (!clubConfederation || c.confederation !== clubConfederation)
-        && c.fifaRank != null
-        && c.fifaRank <= 100,
-    );
-
-    return [
-      ...primaryChoices,
-      ...scaleToTotal(
-        toChoices(globalTop100Outside, tier),
-        primaryTotal * LOWER_GLOBAL_TOP100_SHARE,
-      ),
-    ];
+    // Defensive fallback only for synthetic minimal test pools with no top-100 nations.
+    const regionalFallback = availableCountries.filter(isSameConf);
+    return toChoices(regionalFallback.length > 0 ? regionalFallback : availableCountries, 'mid');
   }
+
+  const leagueCountries = availableCountries.filter((c) => leagueCountryIds.has(c.id));
+  const nonLeagueCountries = availableCountries.filter((c) => !leagueCountryIds.has(c.id));
 
   if (tier === 'mid') {
-    // Mid tier: regional top 100 primary, regional outside top 100, and a
-    // smaller global top-100 pool outside the confederation.
-    const regionalTop100 = availableCountries.filter(
-      (c) => clubConfederation
-        && c.confederation === clubConfederation
-        && c.fifaRank != null
-        && c.fifaRank <= 100,
+    const regionalTop100League = leagueCountries.filter((c) => isSameConf(c) && rankOf(c) <= 100);
+    const regionalOutsideLeague = leagueCountries.filter(
+      (c) => isSameConf(c) && rankOf(c) > 100 && rankOf(c) <= MID_REGIONAL_MAX_RANK,
     );
-    const regionalOutside100 = availableCountries.filter(
-      (c) => clubConfederation
-        && c.confederation === clubConfederation
-        && (c.fifaRank == null || c.fifaRank > 100),
-    );
-    const regionalAll = availableCountries.filter(
-      (c) => clubConfederation && c.confederation === clubConfederation,
-    );
-    const globalTop100Outside = availableCountries.filter(
-      (c) => (!clubConfederation || c.confederation !== clubConfederation)
-        && c.fifaRank != null
-        && c.fifaRank <= 100,
+    const regionalAllLeague = leagueCountries.filter(isSameConf);
+    const globalMidLeague = leagueCountries.filter(
+      (c) => !isSameConf(c) && rankOf(c) <= MID_GLOBAL_MAX_RANK,
     );
 
-    let primaryCountries: Country[];
-    let includeRegionalOutside: boolean;
-    let includeGlobalTop100: boolean;
+    const leagueBuckets = regionalTop100League.length > 0
+      ? [
+          { countries: regionalTop100League, share: 52 },
+          { countries: regionalOutsideLeague, share: 14 },
+          { countries: globalMidLeague, share: 14 },
+        ]
+      : regionalAllLeague.length > 0
+        ? [
+            { countries: regionalAllLeague, share: 62 },
+            { countries: globalMidLeague, share: 18 },
+          ]
+        : [
+            {
+              countries: globalMidLeague.length > 0 ? globalMidLeague : leagueCountries,
+              share: 80,
+            },
+          ];
 
-    if (regionalTop100.length > 0) {
-      primaryCountries = regionalTop100;
-      includeRegionalOutside = true;
-      includeGlobalTop100 = true;
-    } else if (regionalAll.length > 0) {
-      primaryCountries = regionalAll;
-      includeRegionalOutside = false;
-      includeGlobalTop100 = true;
-    } else {
-      primaryCountries = availableCountries;
-      includeRegionalOutside = false;
-      includeGlobalTop100 = false;
-    }
+    const regionalNonLeague = nonLeagueCountries.filter(
+      (c) => isSameConf(c) && rankOf(c) <= MID_REGIONAL_MAX_RANK,
+    );
+    const globalNonLeague = nonLeagueCountries.filter(
+      (c) => !isSameConf(c) && rankOf(c) <= MID_GLOBAL_MAX_RANK,
+    );
+    const nonLeagueFallback = nonLeagueCountries.filter((c) => rankOf(c) <= MID_REGIONAL_MAX_RANK);
 
-    const primaryChoices = toChoices(primaryCountries, tier);
-    const primaryTotal = primaryChoices.reduce((sum, choice) => sum + choice.weight, 0);
-    const result = [...primaryChoices];
+    const nonLeagueBuckets = regionalNonLeague.length > 0 || globalNonLeague.length > 0
+      ? [
+          { countries: regionalNonLeague, share: 14 },
+          { countries: globalNonLeague, share: 6 },
+        ]
+      : [
+          {
+            countries: nonLeagueFallback.length > 0 ? nonLeagueFallback : nonLeagueCountries,
+            share: 20,
+          },
+        ];
 
-    if (includeRegionalOutside) {
-      result.push(...scaleToTotal(
-        toChoices(regionalOutside100, tier),
-        primaryTotal * MID_REGIONAL_OUTSIDE_SHARE,
-      ));
-    }
-    if (includeGlobalTop100) {
-      result.push(...scaleToTotal(
-        toChoices(globalTop100Outside, tier),
-        primaryTotal * MID_GLOBAL_TOP100_SHARE,
-      ));
-    }
-    return result;
+    const leagueChoices = buildNormalizedPool(leagueBuckets, tier, LEAGUE_POOL_SHARE);
+    const nonLeagueChoices = buildNormalizedPool(nonLeagueBuckets, tier, NON_LEAGUE_POOL_SHARE);
+    return combinePools(leagueChoices, nonLeagueChoices);
   }
 
-  // Elite & Strong tiers: global top 100
-  const qualifyingTop100 = availableCountries.filter((c) => c.fifaRank != null && c.fifaRank <= 100);
+  // Lower tier: 80% league nations (62% regional + 18% global, all ranks)
+  // + 20% non-league nations (14% regional + 6% global, all ranks).
+  const regionalLeague = leagueCountries.filter(isSameConf);
+  const globalLeague = leagueCountries.filter((c) => !isSameConf(c));
+  const regionalNonLeague = nonLeagueCountries.filter(isSameConf);
+  const globalNonLeague = nonLeagueCountries.filter((c) => !isSameConf(c));
 
-  // Fallback: If filtered choices are empty, fall back to same-confederation
-  // countries with name pools, then to the global pool.
-  if (qualifyingTop100.length === 0) {
-    let regionalFallback = availableCountries.filter(
-      (c) => clubConfederation && c.confederation === clubConfederation,
-    );
-    if (regionalFallback.length === 0) {
-      regionalFallback = availableCountries;
-    }
-    return toChoices(regionalFallback, tier);
-  }
+  const leagueChoices = buildNormalizedPool(
+    [
+      { countries: regionalLeague, share: 62 },
+      { countries: globalLeague, share: 18 },
+    ],
+    tier,
+    LEAGUE_POOL_SHARE,
+  );
+  const nonLeagueChoices = buildNormalizedPool(
+    [
+      { countries: regionalNonLeague, share: 14 },
+      { countries: globalNonLeague, share: 6 },
+    ],
+    tier,
+    NON_LEAGUE_POOL_SHARE,
+  );
 
-  // Primary top 100 choices
-  const top100Choices = toChoices(qualifyingTop100, tier);
-
-  const totalTop100Weight = top100Choices.reduce((sum, choice) => sum + choice.weight, 0);
-  const tailWeight = totalTop100Weight * 0.0001;
-
-  // Global 0.01% tail: outside-top-100 countries with name pools (excluding club's own country)
-  const outsideTop100 = availableCountries.filter((c) => c.fifaRank == null || c.fifaRank > 100);
-  if (outsideTop100.length === 0) {
-    return top100Choices;
-  }
-
-  const tailChoices = scaleToTotal(toChoices(outsideTop100, tier), tailWeight);
-
-  return [...top100Choices, ...tailChoices];
+  return combinePools(leagueChoices, nonLeagueChoices);
 }

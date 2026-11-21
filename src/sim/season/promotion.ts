@@ -15,7 +15,7 @@ import type {
 import { getMatchWinner } from '../match/knockout';
 import { createRng, type Rng } from '../rng';
 import { getWeekDate } from '../schedule/calendar';
-import { simulateFixture } from './advance';
+import { buildClubRosterBuckets, simulateFixture } from './advance';
 import { applyMatchResult } from './apply';
 import { sortStandings } from './standings';
 
@@ -260,27 +260,34 @@ export function simulatePromotionPlayoffs(state: GameState, rng: Rng): void {
   const season = currentSeason(state);
   const pairs = getActivePromotionPairs(state, season);
   const randomKey = rng.next();
+  const seededPairs = pairs.filter((pair) => pair.kind === 'seeded-playoff');
+  if (seededPairs.length === 0) return;
 
-  for (const pair of pairs) {
-    if (pair.kind !== 'seeded-playoff') continue;
+  const semiBuckets = buildClubRosterBuckets(state);
+  for (const pair of seededPairs) {
     const secondId = pair.lowerCompetitionId;
-
     for (const semi of generatePromotionSemifinals(state, secondId)) {
       if (semi.status !== 'scheduled') continue;
       const result = simulateFixture(
         state,
         semi,
         createRng(`${state.seed}:promotion:${randomKey}:${semi.id}`),
+        semiBuckets,
       );
       applyMatchResult(state, semi, result);
     }
+  }
 
+  const finalBuckets = buildClubRosterBuckets(state);
+  for (const pair of seededPairs) {
+    const secondId = pair.lowerCompetitionId;
     const final = generatePromotionFinal(state, secondId);
     if (final && final.status === 'scheduled') {
       const result = simulateFixture(
         state,
         final,
         createRng(`${state.seed}:promotion:${randomKey}:${final.id}`),
+        finalBuckets,
       );
       applyMatchResult(state, final, result);
     }

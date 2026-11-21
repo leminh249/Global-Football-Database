@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ksa-neom-sc",
+    "name": "NEOM S.C.",
+    "shortName": "NEOM SC",
+    "countryId": "country:ksa",
+    "city": "Tabuk",
+    "stadium": "King Khalid Sport City Stadium",
+    "capacity": 12000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/ksa-neom-sc.svg",
+    "reputation": 67,
+    "transferBudget": 3500000,
+    "wageBudget": 8000000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-hazem",
+    "name": "Al-Hazem F.C.",
+    "shortName": "Al-Hazem",
+    "countryId": "country:ksa",
+    "city": "Ar Rass",
+    "stadium": "Al-Hazem Club Stadium",
+    "capacity": 8000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ksa-al-hazem.svg",
+    "reputation": 65,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-abha-club",
+    "name": "Abha Club",
+    "shortName": "Abha",
+    "countryId": "country:ksa",
+    "city": "Abha",
+    "stadium": "Prince Sultan bin Abdul Aziz Stadium",
+    "capacity": 20000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/ksa-abha-club.svg",
+    "reputation": 65,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-tai",
+    "name": "Al-Tai F.C.",
+    "shortName": "Al-Tai",
+    "countryId": "country:ksa",
+    "city": "Ha'il",
+    "stadium": "Prince Abdul Aziz bin Musa'ed Stadium",
+    "capacity": 12250,
+    "founded": 1961,
+    "colors": {
+      "primary": "#808080",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-tai.svg",
+    "reputation": 65,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-faisaly-ksa",
+    "name": "Al-Faisaly F.C.",
+    "shortName": "Al-Faisaly",
+    "countryId": "country:ksa",
+    "city": "Harmah",
+    "stadium": "Al Majma'ah Sports City",
+    "capacity": 7000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-faisaly-ksa.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-adalah",
+    "name": "Al-Adalah F.C.",
+    "shortName": "Al-Adalah",
+    "countryId": "country:ksa",
+    "city": "Al-Hasa",
+    "stadium": "Prince Abdullah bin Jalawi Stadium",
+    "capacity": 26000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/ksa-al-adalah.png",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-batin",
+    "name": "Al-Batin F.C.",
+    "shortName": "Al-Batin",
+    "countryId": "country:ksa",
+    "city": "Hafar al-Batin",
+    "stadium": "Al-Batin Club Stadium",
+    "capacity": 6000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#00AEEF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ksa-al-batin.png",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ksa-al-jabalain",
+    "name": "Al-Jabalain F.C.",
+    "shortName": "Al-Jabalain",
+    "countryId": "country:ksa",
+    "city": "Ha'il",
+    "stadium": "Prince Abdul Aziz bin Musa'ed Stadium",
+    "capacity": 12250,
+    "founded": 1959,
+    "colors": {
+      "primary": "#7B3F00",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ksa-al-jabalain.png",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:ksa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

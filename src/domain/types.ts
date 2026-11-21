@@ -364,6 +364,14 @@ export interface Season {
   freeAgentStaffIds: StaffId[];
 }
 
+export interface WorldTemplate {
+  schemaVersion: 1;
+  updatedAt: string;
+  countries: Record<CountryId, Country>;
+  competitions: Record<CompetitionId, Competition>;
+  clubs: Record<ClubId, Club>;
+}
+
 export interface GameState {
   schemaVersion: 1;
   seed: string;

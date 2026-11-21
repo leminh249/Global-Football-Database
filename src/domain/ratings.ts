@@ -11,17 +11,35 @@ export const OVERALL_WEIGHTS: Record<PositionGroup, Partial<Record<AttributeKey,
   FWD: { shooting: 0.35, pace: 0.25, dribbling: 0.25, physical: 0.10, passing: 0.05 },
 };
 
-const ATTRIBUTE_KEYS: readonly AttributeKey[] = [
-  'pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical', 'goalkeeping',
-];
-
 export function getOverallRating(player: Player): number {
-  const weights = OVERALL_WEIGHTS[POSITION_GROUP[player.position]];
-  let total = 0;
-  for (const key of ATTRIBUTE_KEYS) {
-    total += player.attributes[key] * (weights[key] ?? 0);
+  const attr = player.attributes;
+  switch (POSITION_GROUP[player.position]) {
+    case 'GK':
+      return Math.round(
+        attr.passing * 0.10 + attr.physical * 0.15 + attr.goalkeeping * 0.75,
+      );
+    case 'DEF':
+      return Math.round(
+        attr.pace * 0.15 + attr.passing * 0.15 + attr.defending * 0.45 + attr.physical * 0.25,
+      );
+    case 'MID':
+      return Math.round(
+        attr.pace * 0.05
+        + attr.shooting * 0.10
+        + attr.passing * 0.30
+        + attr.dribbling * 0.25
+        + attr.defending * 0.15
+        + attr.physical * 0.15,
+      );
+    case 'FWD':
+      return Math.round(
+        attr.pace * 0.25
+        + attr.shooting * 0.35
+        + attr.passing * 0.05
+        + attr.dribbling * 0.25
+        + attr.physical * 0.10,
+      );
   }
-  return Math.round(total);
 }
 
 export function getPositionRating(player: Player, position: Position, overall?: number): number {

@@ -1,9 +1,9 @@
-import { loadNamePools } from '../data/seedData';
+import namePoolsJson from '../data/seed/name-pools.json';
 import { buildDisplayName } from '../domain/personName';
-import type { GameState, NameOrder } from '../domain/types';
+import type { GameState, NameOrder, NamePool } from '../domain/types';
 
 const NAME_ORDER_BY_COUNTRY = new Map<string, NameOrder>(
-  Object.values(loadNamePools()).map((pool) => [pool.countryId, pool.nameOrder ?? 'given-first']),
+  (namePoolsJson as NamePool[]).map((pool) => [pool.countryId, pool.nameOrder ?? 'given-first']),
 );
 
 function nameOrderFor(countryId: string): NameOrder {

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:png-hekari-united",
+    "name": "Hekari United F.C.",
+    "shortName": "Hekari United",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2003,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/png-hekari-united.png",
+    "reputation": 45,
+    "transferBudget": 140000,
+    "wageBudget": 350000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-lae-city",
+    "name": "Lae City F.C.",
+    "shortName": "Lae City",
+    "countryId": "country:png",
+    "city": "Lae",
+    "stadium": "Sir Ignatius Kilage Stadium",
+    "capacity": 5000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/png-lae-city.jpg",
+    "reputation": 42,
+    "transferBudget": 100000,
+    "wageBudget": 250000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-port-moresby-strikers",
+    "name": "Port Moresby Strikers F.C.",
+    "shortName": "PM Strikers",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-port-moresby-strikers.jpg",
+    "reputation": 39,
+    "transferBudget": 80000,
+    "wageBudget": 200000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-gulf-komara",
+    "name": "Gulf Komara F.C.",
+    "shortName": "Gulf Komara",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2015,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/png-gulf-komara.jpg",
+    "reputation": 38,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-morobe-wawens",
+    "name": "Morobe Wawens F.C.",
+    "shortName": "Morobe Wawens",
+    "countryId": "country:png",
+    "city": "Lae",
+    "stadium": "Sir Ignatius Kilage Stadium",
+    "capacity": 5000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/png-morobe-wawens.svg",
+    "reputation": 37,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-madang-fc",
+    "name": "Madang F.C.",
+    "shortName": "Madang FC",
+    "countryId": "country:png",
+    "city": "Madang",
+    "stadium": "Laiwaden Oval",
+    "capacity": 3500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/png-madang-fc.png",
+    "reputation": 37,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-morobe-united",
+    "name": "Morobe United F.C.",
+    "shortName": "Morobe United",
+    "countryId": "country:png",
+    "city": "Lae",
+    "stadium": "Sir Ignatius Kilage Stadium",
+    "capacity": 5000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-morobe-united.png",
+    "reputation": 36,
+    "transferBudget": 65000,
+    "wageBudget": 160000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-fc-bougainville",
+    "name": "FC Bougainville",
+    "shortName": "Bougainville",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2018,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#004B87"
+    },
+    "logo": "/assets/clubs/png-fc-bougainville.jpg",
+    "reputation": 35,
+    "transferBudget": 60000,
+    "wageBudget": 150000,
+    "competitionId": "competition:png-national-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

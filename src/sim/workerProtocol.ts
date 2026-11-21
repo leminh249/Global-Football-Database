@@ -1,7 +1,8 @@
-import type { GameState, Transfer } from '../domain/types';
+import type { GameState, Transfer, WorldTemplate } from '../domain/types';
+import type { SimulationDelta } from './delta';
 
 export type SimulationCommand =
-  | { type: 'new-game'; seed: string }
+  | { type: 'new-game'; seed: string; template?: WorldTemplate }
   // The worker keeps the last state in memory; `state` is only sent to sync a
   // loaded/imported career or to recover after a failed command.
   | { type: 'advance-week'; state?: GameState }
@@ -27,5 +28,9 @@ export type SimulationProgressMessage = {
 export type SimulationRequest = SimulationCommand & { id: number };
 
 export type SimulationResponse =
-  | { id: number; ok: true; state: GameState; transfers?: Transfer[] }
+  | { id: number; ok: true; state: GameState; delta?: SimulationDelta; transfers?: Transfer[] }
   | { id: number; ok: false; error: string };
+
+export type SimulationWireResponse =
+  | SimulationResponse
+  | { id: number; ok: true; delta: SimulationDelta; transfers?: Transfer[] };

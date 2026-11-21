@@ -8,6 +8,30 @@ const MIN_HISTORY_AGE = 20;
 const MAX_HISTORY_YEARS = 8;
 const DEBUT_AGE = 18;
 
+interface ClubLookupIndex {
+  byId: Map<string, Club>;
+  byCountry: Map<string, Club[]>;
+}
+
+const clubIndexCache = new WeakMap<readonly Club[], ClubLookupIndex>();
+
+function getClubIndex(clubs: readonly Club[]): ClubLookupIndex {
+  let cached = clubIndexCache.get(clubs);
+  if (cached) return cached;
+
+  const byId = new Map<string, Club>();
+  const byCountry = new Map<string, Club[]>();
+  for (const club of clubs) {
+    byId.set(club.id, club);
+    const list = byCountry.get(club.countryId);
+    if (list) list.push(club);
+    else byCountry.set(club.countryId, [club]);
+  }
+  cached = { byId, byCountry };
+  clubIndexCache.set(clubs, cached);
+  return cached;
+}
+
 export function seedPreCareerHistory(
   player: Player,
   clubs: Club[],
@@ -29,7 +53,8 @@ export function seedPreCareerHistory(
     return { ...player, clubHistory: [], transferHistory: [] };
   }
 
-  const domesticClubs = clubs.filter((c) => c.countryId === player.nationalityId);
+  const index = getClubIndex(clubs);
+  const domesticClubs = index.byCountry.get(player.nationalityId) ?? [];
   const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
   const rating = getOverallRating(player);
 
@@ -44,7 +69,7 @@ export function seedPreCareerHistory(
     let selectedClub: Club;
     if (remainingYears === 0 && player.clubId && rng.chance(0.5)) {
       // Final past stint at current club
-      const current = clubs.find((c) => c.id === player.clubId);
+      const current = index.byId.get(player.clubId);
       selectedClub = current ?? rng.pick(pool);
     } else {
       // Pick club suitable for player tier/nationality

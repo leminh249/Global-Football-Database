@@ -367,8 +367,11 @@ function TablePanel({
     <div className="space-y-4">
       {competition.type === 'continental' ? (
         <p className="text-xs leading-5 text-[var(--muted)]">
-          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'league_phase']}.
-          {' '}Top eight advance directly; ninth to 24th enter the play-off round.
+          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'preliminary']}.
+          {' '}
+          {season.continentalStages[competition.id] === 'preliminary'
+            ? 'Two-legged Qualification ties in Weeks 1–2 determine the final League Phase entrants; C1 losers transfer to C2 and C2 losers transfer to C3.'
+            : 'Top eight advance directly; ninth to 24th enter the play-off round.'}
         </p>
       ) : null}
 

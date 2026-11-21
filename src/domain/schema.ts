@@ -455,6 +455,14 @@ const seasonSchema = z.object({
   }
 });
 
+export const worldTemplateSchema = z.object({
+  schemaVersion: z.literal(SCHEMA_VERSION),
+  updatedAt: dateSchema,
+  countries: z.record(z.string(), countrySchema),
+  competitions: z.record(z.string(), competitionSchema),
+  clubs: z.record(z.string(), clubSchema),
+});
+
 const gameStateObjectSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   seed: z.string().min(1),

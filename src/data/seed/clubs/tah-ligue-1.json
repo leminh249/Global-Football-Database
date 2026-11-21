@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tah-as-pirae",
+    "name": "AS Pirae",
+    "shortName": "AS Pirae",
+    "countryId": "country:tah",
+    "city": "Pirae",
+    "stadium": "Stade Pater",
+    "capacity": 11700,
+    "founded": 1948,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-pirae.png",
+    "reputation": 44,
+    "transferBudget": 120000,
+    "wageBudget": 300000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-venus",
+    "name": "AS Vénus",
+    "shortName": "AS Vénus",
+    "countryId": "country:tah",
+    "city": "Mahina",
+    "stadium": "Stade Municipal de Mahina",
+    "capacity": 3000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-venus.png",
+    "reputation": 42,
+    "transferBudget": 100000,
+    "wageBudget": 250000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-tefana",
+    "name": "AS Tefana",
+    "shortName": "AS Tefana",
+    "countryId": "country:tah",
+    "city": "Faaa",
+    "stadium": "Stade Louis Ganivet",
+    "capacity": 5000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tah-as-tefana.svg",
+    "reputation": 42,
+    "transferBudget": 100000,
+    "wageBudget": 250000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-dragon",
+    "name": "AS Dragon",
+    "shortName": "AS Dragon",
+    "countryId": "country:tah",
+    "city": "Papeete",
+    "stadium": "Stade Pater",
+    "capacity": 11700,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tah-as-dragon.svg",
+    "reputation": 40,
+    "transferBudget": 85000,
+    "wageBudget": 210000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-central-sport",
+    "name": "AS Central Sport",
+    "shortName": "Central Sport",
+    "countryId": "country:tah",
+    "city": "Papeete",
+    "stadium": "Stade Pater",
+    "capacity": 11700,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tah-as-central-sport.png",
+    "reputation": 39,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-manu-ura",
+    "name": "AS Manu-Ura",
+    "shortName": "Manu-Ura",
+    "countryId": "country:tah",
+    "city": "Paea",
+    "stadium": "Stade Paea",
+    "capacity": 3000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#662D91",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-manu-ura.png",
+    "reputation": 37,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-tiare-tahiti",
+    "name": "AS Tiare Tahiti",
+    "shortName": "Tiare Tahiti",
+    "countryId": "country:tah",
+    "city": "Moorea",
+    "stadium": "Stade Afareaitu",
+    "capacity": 2000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-tiare-tahiti.png",
+    "reputation": 36,
+    "transferBudget": 65000,
+    "wageBudget": 160000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-tamarii-punaruu",
+    "name": "AS Tamarii Punaruu",
+    "shortName": "Tamarii Punaruu",
+    "countryId": "country:tah",
+    "city": "Punaauia",
+    "stadium": "Stade Punaruu",
+    "capacity": 2500,
+    "founded": 1963,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-tamarii-punaruu.jpg",
+    "reputation": 35,
+    "transferBudget": 60000,
+    "wageBudget": 150000,
+    "competitionId": "competition:tah-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -179,7 +179,7 @@ describe('generateContinentalLeaguePhase', () => {
 });
 
 describe('initializeContinentalCompetitions', () => {
-  it('builds league phases for the Champions League, Europa League, and Conference League', () => {
+  it('initializes two-legged C1 and C2 qualification (preliminary) rounds for Weeks 1 and 2 across all 6 confederations', () => {
     const game = makeGameState({
       clubs: Object.fromEntries(clubs.map((club) => [club.id, club])),
       competitions: Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
@@ -190,14 +190,27 @@ describe('initializeContinentalCompetitions', () => {
     initializeContinentalCompetitions(game, createRng('continental-init'));
 
     for (const competitionId of [UCL, UEL, UECL]) {
-      expect(current.competitionClubs[competitionId]).toHaveLength(36);
-      expect(current.standings[competitionId]).toHaveLength(36);
-      expect(current.fixtures.filter((fixture) => fixture.competitionId === competitionId)).toHaveLength(144);
-      expect(current.continentalStages[competitionId]).toBe('league_phase');
+      expect(current.continentalStages[competitionId]).toBe('preliminary');
     }
 
-    const ueclFixtures = current.fixtures.filter((fixture) => fixture.competitionId === UECL);
-    expect(ueclFixtures.every((fixture) => new Date(`${fixture.date}T00:00:00Z`).getUTCDay() === 1)).toBe(true);
+    // UEFA: 29 direct + 14 qualifying (7 ties) = 43 in UCL; 21 direct + 16 qualifying (8 ties) = 37 in UEL; 28 direct in UECL (total = 108 disjoint)
+    expect(current.competitionClubs[UCL]).toHaveLength(43);
+    expect(current.competitionClubs[UEL]).toHaveLength(37);
+    expect(current.competitionClubs[UECL]).toHaveLength(28);
+    expect(new Set([
+      ...current.competitionClubs[UCL],
+      ...current.competitionClubs[UEL],
+      ...current.competitionClubs[UECL],
+    ]).size).toBe(108);
+
+    const uclPrelim = current.fixtures.filter((fixture) => fixture.competitionId === UCL && fixture.stage === 'preliminary');
+    const uelPrelim = current.fixtures.filter((fixture) => fixture.competitionId === UEL && fixture.stage === 'preliminary');
+    expect(uclPrelim).toHaveLength(14);
+    expect(uelPrelim).toHaveLength(16);
+    expect(uclPrelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(7);
+    expect(uclPrelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(7);
+    expect(uelPrelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(8);
+    expect(uelPrelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(8);
   });
 
   it('skips a confederation when it lacks clubCount * 3 existing clubs without throwing', () => {
@@ -225,7 +238,7 @@ describe('initializeContinentalCompetitions', () => {
     expect(reducedSeason.competitionClubs[UCL]).toBeUndefined();
     expect(reducedSeason.competitionClubs[UEL]).toBeUndefined();
     expect(reducedSeason.competitionClubs[UECL]).toBeUndefined();
-    expect(reducedSeason.competitionClubs['competition:conmebol-libertadores']).toHaveLength(24);
+    expect(reducedSeason.competitionClubs['competition:conmebol-libertadores']).toHaveLength(28);
   });
 
   it('excludes clubs currently in a custom league from the continental selection pool', () => {
@@ -333,21 +346,21 @@ describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
   });
 });
 
-describe('CONFEDERATION_PYRAMIDS 34-nation expansion and slot redistribution', () => {
-  it('contains all 63 countries across the 6 confederation pyramids', () => {
+describe('CONFEDERATION_PYRAMIDS 82-nation expansion and slot redistribution', () => {
+  it('contains all 82 countries across the 6 confederation pyramids', () => {
     const expectedCounts: Record<string, number> = {
-      UEFA: 18,
+      UEFA: 24,
       CONMEBOL: 10,
-      CONCACAF: 9,
-      AFC: 12,
-      CAF: 10,
-      OFC: 4,
+      CONCACAF: 12,
+      AFC: 16,
+      CAF: 14,
+      OFC: 6,
     };
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       expect(pyramid.countries).toHaveLength(expectedCounts[pyramid.confederation]);
     }
     const totalCountries = CONFEDERATION_PYRAMIDS.reduce((acc, p) => acc + p.countries.length, 0);
-    expect(totalCountries).toBe(63);
+    expect(totalCountries).toBe(82);
   });
 
   it('balances C1 and C2 slot sums to exact clubCount for all 6 confederations', () => {

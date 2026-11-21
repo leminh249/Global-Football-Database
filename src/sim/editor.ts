@@ -19,6 +19,7 @@ import type {
   Season,
 } from '../domain/types';
 import { normalizeText } from '../lib/normalize';
+import { getLeagueCountryIds } from './generation/foreignOrigins';
 import { generateSquad, generateYouthSquad } from './generation/players';
 import { generateClubStaff } from './generation/staff';
 import { createRng } from './rng';
@@ -312,6 +313,7 @@ export function createClub(
   state.clubs[id] = club;
 
   const namePools = loadNamePools();
+  const leagueCountryIds = getLeagueCountryIds(state.competitions);
   const existingPlayerIds = new Set(Object.keys(state.players));
   const existingPlayers = Object.values(state.players);
 
@@ -319,6 +321,7 @@ export function createClub(
     club,
     countries: state.countries,
     namePools,
+    leagueCountryIds,
     rng: createRng(`${state.seed}:editor:squad:${club.id}:${currentSeason.year}`),
     seasonYear: currentSeason.year,
     existingIds: existingPlayerIds,
@@ -334,6 +337,7 @@ export function createClub(
     club,
     countries: state.countries,
     namePools,
+    leagueCountryIds,
     rng: createRng(`${state.seed}:editor:youth-squad:${club.id}:${currentSeason.year}`),
     seasonYear: currentSeason.year,
     existingIds: existingPlayerIds,
@@ -348,6 +352,7 @@ export function createClub(
     club,
     countries: state.countries,
     namePools,
+    leagueCountryIds,
     rng: createRng(`${state.seed}:editor:staff:${club.id}:${currentSeason.year}`),
     seasonYear: currentSeason.year,
     existingIds: existingStaffIds,

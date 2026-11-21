@@ -12,6 +12,7 @@ beforeEach(() => {
     error: null,
     restoredFromBackup: false,
     init: async () => undefined,
+    initWelcome: async () => undefined,
   });
 });
 
@@ -58,5 +59,24 @@ describe('AppLayout', () => {
     render(<RouterProvider router={routerWelcome} />);
     expect(screen.getByRole('heading', { name: 'Global Football Database' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /\+ New Game/i })).toBeInTheDocument();
+  });
+
+  it('renders /editor as a standalone global page without in-game sidebar or top bar', async () => {
+    useCareerStore.setState({
+      career: null,
+      worldTemplate: {
+        schemaVersion: 1,
+        updatedAt: '2026-11-20T00:00:00.000Z',
+        countries: {},
+        competitions: {},
+        clubs: {},
+      },
+      loadGlobalTemplate: async () => useCareerStore.getState().worldTemplate!,
+    });
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/editor'] });
+    render(<RouterProvider router={router} />);
+    expect(await screen.findByRole('heading', { name: 'World Editor' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: /primary/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('banner', { name: 'Career status' })).not.toBeInTheDocument();
   });
 });

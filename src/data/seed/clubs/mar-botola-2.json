@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:mar-mouloudia-oujda",
+    "name": "MC Oujda",
+    "shortName": "MC Oujda",
+    "countryId": "country:mar",
+    "city": "Oujda",
+    "stadium": "Honneur Stadium",
+    "capacity": 35000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-mouloudia-oujda.png",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-youssoufia-berrechid",
+    "name": "Youssoufia Berrechid",
+    "shortName": "Berrechid",
+    "countryId": "country:mar",
+    "city": "Berrechid",
+    "stadium": "Stade Municipal de Berrechid",
+    "capacity": 8000,
+    "founded": 1927,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/mar-youssoufia-berrechid.png",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-olympique-khouribga",
+    "name": "Olympique Club de Khouribga",
+    "shortName": "OC Khouribga",
+    "countryId": "country:mar",
+    "city": "Khouribga",
+    "stadium": "Complexe OCP",
+    "capacity": 10000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-olympique-khouribga.png",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-kawkab-marrakech",
+    "name": "KAC Marrakech",
+    "shortName": "Kawkab Marrakech",
+    "countryId": "country:mar",
+    "city": "Marrakesh",
+    "stadium": "Stade de Marrakech",
+    "capacity": 45240,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-kawkab-marrakech.png",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-kac-kenitra",
+    "name": "KAC Kénitra",
+    "shortName": "KAC Kénitra",
+    "countryId": "country:mar",
+    "city": "Kenitra",
+    "stadium": "Stade Municipal de Kénitra",
+    "capacity": 28000,
+    "founded": 1938,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-kac-kenitra.jpg",
+    "reputation": 61,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-raja-beni-mellal",
+    "name": "Raja Beni Mellal",
+    "shortName": "Beni Mellal",
+    "countryId": "country:mar",
+    "city": "Béni Mellal",
+    "stadium": "Stade d'Honneur de Beni Mellal",
+    "capacity": 15000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-raja-beni-mellal.jpg",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-stade-marocain",
+    "name": "Stade Marocain",
+    "shortName": "Stade Marocain",
+    "countryId": "country:mar",
+    "city": "Rabat",
+    "stadium": "Stade Ahmed Achhoud",
+    "capacity": 5000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-stade-marocain.svg",
+    "reputation": 59,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mar-racing-casablanca",
+    "name": "Racing Athletic Club",
+    "shortName": "Racing Casablanca",
+    "countryId": "country:mar",
+    "city": "Casablanca",
+    "stadium": "Stade Père Jégo",
+    "capacity": 10000,
+    "founded": 1917,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mar-racing-casablanca.png",
+    "reputation": 59,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:mar-botola-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

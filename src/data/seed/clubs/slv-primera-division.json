@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:slv-alianza-fc-slv",
+    "name": "Alianza F.C.",
+    "shortName": "Alianza",
+    "countryId": "country:slv",
+    "city": "San Salvador",
+    "stadium": "Estadio Cuscatlán",
+    "capacity": 44836,
+    "founded": 1958,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#004B87"
+    },
+    "logo": "/assets/clubs/slv-alianza-fc-slv.png",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-cd-fas",
+    "name": "C.D. FAS",
+    "shortName": "FAS",
+    "countryId": "country:slv",
+    "city": "Santa Ana",
+    "stadium": "Estadio Óscar Quiteño",
+    "capacity": 17500,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/slv-cd-fas.svg",
+    "reputation": 59,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-cd-aguila",
+    "name": "C.D. Águila",
+    "shortName": "Águila",
+    "countryId": "country:slv",
+    "city": "San Miguel",
+    "stadium": "Estadio Juan Francisco Barraza",
+    "capacity": 15500,
+    "founded": 1926,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/slv-cd-aguila.svg",
+    "reputation": 59,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-isidro-metapan",
+    "name": "A.D. Isidro Metapán",
+    "shortName": "Isidro Metapán",
+    "countryId": "country:slv",
+    "city": "Metapán",
+    "stadium": "Estadio Jorge Calero Suárez",
+    "capacity": 10000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/slv-isidro-metapan.png",
+    "reputation": 57,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-luis-angel-firpo",
+    "name": "C.D. Luis Ángel Firpo",
+    "shortName": "Firpo",
+    "countryId": "country:slv",
+    "city": "Usulután",
+    "stadium": "Estadio Sergio Torres",
+    "capacity": 10000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/slv-luis-angel-firpo.png",
+    "reputation": 57,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-municipal-limeno",
+    "name": "C.D. Municipal Limeño",
+    "shortName": "Limeño",
+    "countryId": "country:slv",
+    "city": "Santa Rosa de Lima",
+    "stadium": "Estadio Jose Ramon Flores",
+    "capacity": 5000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/slv-municipal-limeno.png",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-once-deportivo",
+    "name": "Once Deportivo de Ahuachapán",
+    "shortName": "Once Deportivo",
+    "countryId": "country:slv",
+    "city": "Ahuachapán",
+    "stadium": "Estadio Arturo Simeón Magaña",
+    "capacity": 5000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/slv-once-deportivo.svg",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-platense-zacatecoluca",
+    "name": "C.D. Platense Municipal Zacatecoluca",
+    "shortName": "Platense",
+    "countryId": "country:slv",
+    "city": "Zacatecoluca",
+    "stadium": "Estadio Antonio Toledo Valle",
+    "capacity": 6200,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/slv-platense-zacatecoluca.png",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:slv-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

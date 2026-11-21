@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { createSimulationHandler, handleSimulationRequest } from './worker';
+import { createSimulationHandler, createWorkerWireHandler, handleSimulationRequest } from './worker';
+import { applySimulationDelta } from './delta';
 
 describe('simulation worker protocol', () => {
   it('creates a complete new game', () => {
     const response = handleSimulationRequest({ id: 1, type: 'new-game', seed: 'worker-world' });
     expect(response.ok).toBe(true);
     if (!response.ok) throw new Error(response.error);
-    expect(Object.keys(response.state.players)).toHaveLength(45178);
-    expect(Object.keys(response.state.staff)).toHaveLength(1844);
-    expect(response.state.seasons[0].fixtures).toHaveLength(14917);
+    expect(Object.keys(response.state.players)).toHaveLength(59290);
+    expect(Object.keys(response.state.staff)).toHaveLength(2420);
+    expect(response.state.seasons[0].fixtures).toHaveLength(15710);
   }, 60_000);
 
   it('advances one week and returns the updated career snapshot', () => {
@@ -123,5 +124,29 @@ describe('simulation worker protocol', () => {
     const season = response.state.seasons[0];
     expect(season.phase).toBe('offseason');
     expect(season.offseasonWeek).toBe(8);
+  }, 120_000);
+
+  it('emits a compact transferable delta on the wire for simulate-weeks instead of the full state', () => {
+    const handleWire = createWorkerWireHandler();
+    const created = handleWire({ id: 1, type: 'new-game', seed: 'wire-delta-test' });
+    expect(created.message.ok).toBe(true);
+    if (!created.message.ok || !('state' in created.message)) {
+      throw new Error('Expected full state from new-game');
+    }
+    const clientState = structuredClone(created.message.state);
+
+    const weekResult = handleWire({ id: 2, type: 'simulate-weeks', weeks: 1 });
+    expect(weekResult.message.ok).toBe(true);
+    if (!weekResult.message.ok || !('delta' in weekResult.message) || 'state' in weekResult.message) {
+      throw new Error('Expected compact delta wire response without full state');
+    }
+    expect(weekResult.transfer).toHaveLength(2);
+
+    const transferredDelta = structuredClone(weekResult.message.delta, {
+      transfer: weekResult.transfer,
+    });
+    const reconstructed = applySimulationDelta(clientState, transferredDelta);
+    expect(reconstructed.seasons[0].currentWeek).toBe(2);
+    expect(Object.keys(reconstructed.seasons[0].matches).length).toBeGreaterThan(0);
   }, 120_000);
 });

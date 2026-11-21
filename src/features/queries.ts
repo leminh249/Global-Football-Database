@@ -134,28 +134,6 @@ export function getRecentMatches(season: Season, limit: number): Match[] {
     .slice(0, limit);
 }
 
-function currentSeasonScorers(
-  state: GameState,
-  season: Season,
-  competitionId?: CompetitionId,
-): ScorerRow[] {
-  const clubIds = competitionId
-    ? new Set(season.competitionClubs[competitionId] ?? [])
-    : null;
-
-  return Object.values(state.players)
-    .filter((player) => !player.retired && player.seasonStats.appearances > 0)
-    .filter((player) => clubIds === null || (player.clubId !== null && clubIds.has(player.clubId)))
-    .map((player) => ({
-      playerId: player.id,
-      name: player.displayName,
-      clubId: player.clubId,
-      goals: player.seasonStats.goals,
-      assists: player.seasonStats.assists,
-      appearances: player.seasonStats.appearances,
-    }));
-}
-
 function pastSeasonScorers(
   state: GameState,
   season: Season,
@@ -291,23 +269,128 @@ function competitionMatchScorers(
   return [...rows.values()];
 }
 
-function seasonPlayerRows(
+function compareScorers(a: ScorerRow, b: ScorerRow): number {
+  return b.goals - a.goals
+    || b.assists - a.assists
+    || a.name.localeCompare(b.name)
+    || a.playerId.localeCompare(b.playerId);
+}
+
+function compareAssisters(a: ScorerRow, b: ScorerRow): number {
+  return b.assists - a.assists
+    || b.goals - a.goals
+    || a.name.localeCompare(b.name)
+    || a.playerId.localeCompare(b.playerId);
+}
+
+function topCurrentSeasonPlayers(
+  state: GameState,
+  season: Season,
+  competitionId: CompetitionId | undefined,
+  limit: number,
+  byAssists: boolean,
+): { rows: ScorerRow[]; hasAnyLive: boolean } {
+  const clubIds = competitionId
+    ? new Set(season.competitionClubs[competitionId] ?? [])
+    : null;
+  const top: ScorerRow[] = [];
+  let hasAnyLive = false;
+  let worstPrimary = -1;
+  let worstSecondary = -1;
+
+  const isBetter = (
+    goals: number,
+    assists: number,
+    name: string,
+    playerId: PlayerId,
+    other: ScorerRow,
+  ): boolean => {
+    const pA = byAssists ? assists : goals;
+    const pB = byAssists ? other.assists : other.goals;
+    if (pA !== pB) return pA > pB;
+    const sA = byAssists ? goals : assists;
+    const sB = byAssists ? other.goals : other.assists;
+    if (sA !== sB) return sA > sB;
+    const nameCmp = name.localeCompare(other.name);
+    if (nameCmp !== 0) return nameCmp < 0;
+    return playerId.localeCompare(other.playerId) < 0;
+  };
+
+  for (const id in state.players) {
+    const player = state.players[id];
+    if (player.retired || player.seasonStats.appearances <= 0) continue;
+    if (clubIds !== null && (player.clubId === null || !clubIds.has(player.clubId))) continue;
+    hasAnyLive = true;
+
+    const goals = player.seasonStats.goals;
+    const assists = player.seasonStats.assists;
+    const primary = byAssists ? assists : goals;
+    const secondary = byAssists ? goals : assists;
+
+    if (top.length >= limit) {
+      if (primary < worstPrimary || (primary === worstPrimary && secondary < worstSecondary)) {
+        continue;
+      }
+      if (
+        primary === worstPrimary
+        && secondary === worstSecondary
+        && !isBetter(goals, assists, player.displayName, player.id, top[limit - 1])
+      ) {
+        continue;
+      }
+    }
+
+    const row: ScorerRow = {
+      playerId: player.id,
+      name: player.displayName,
+      clubId: player.clubId,
+      goals,
+      assists,
+      appearances: player.seasonStats.appearances,
+    };
+
+    let insertAt = top.length;
+    while (insertAt > 0 && isBetter(goals, assists, row.name, row.playerId, top[insertAt - 1])) {
+      insertAt -= 1;
+    }
+    top.splice(insertAt, 0, row);
+    if (top.length > limit) top.pop();
+    if (top.length === limit) {
+      const worst = top[limit - 1];
+      worstPrimary = byAssists ? worst.assists : worst.goals;
+      worstSecondary = byAssists ? worst.goals : worst.assists;
+    }
+  }
+
+  return { rows: top, hasAnyLive };
+}
+
+function topSeasonPlayers(
   state: GameState,
   seasonId: SeasonId,
-  competitionId?: CompetitionId,
+  competitionId: CompetitionId | undefined,
+  limit: number,
+  byAssists: boolean,
 ): ScorerRow[] {
+  if (limit <= 0) return [];
   const season = state.seasons.find((candidate) => candidate.id === seasonId);
   if (!season) return [];
+  const compare = byAssists ? compareAssisters : compareScorers;
+
   if (competitionId !== undefined && Object.keys(season.matches).length > 0) {
-    return competitionMatchScorers(state, season, competitionId);
+    return competitionMatchScorers(state, season, competitionId).sort(compare).slice(0, limit);
   }
-  if (season.id !== state.currentSeasonId) return pastSeasonScorers(state, season, competitionId);
+  if (season.id !== state.currentSeasonId) {
+    return pastSeasonScorers(state, season, competitionId).sort(compare).slice(0, limit);
+  }
 
   // finalizeSeasonHistory clears live season stats at the first off-season
   // step. Until rollover the completed season is still current, so fall back
   // to the recorded club history to keep its scoring charts visible.
-  const live = currentSeasonScorers(state, season, competitionId);
-  return live.length > 0 ? live : pastSeasonScorers(state, season, competitionId);
+  const { rows, hasAnyLive } = topCurrentSeasonPlayers(state, season, competitionId, limit, byAssists);
+  return hasAnyLive
+    ? rows
+    : pastSeasonScorers(state, season, competitionId).sort(compare).slice(0, limit);
 }
 
 export function getTopScorers(
@@ -316,12 +399,7 @@ export function getTopScorers(
   competitionId?: CompetitionId,
   limit = 10,
 ): ScorerRow[] {
-  return seasonPlayerRows(state, seasonId, competitionId)
-    .sort((a, b) => b.goals - a.goals
-      || b.assists - a.assists
-      || a.name.localeCompare(b.name)
-      || a.playerId.localeCompare(b.playerId))
-    .slice(0, limit);
+  return topSeasonPlayers(state, seasonId, competitionId, limit, false);
 }
 
 export function getTopAssists(
@@ -330,12 +408,7 @@ export function getTopAssists(
   competitionId?: CompetitionId,
   limit = 10,
 ): ScorerRow[] {
-  return seasonPlayerRows(state, seasonId, competitionId)
-    .sort((a, b) => b.assists - a.assists
-      || b.goals - a.goals
-      || a.name.localeCompare(b.name)
-      || a.playerId.localeCompare(b.playerId))
-    .slice(0, limit);
+  return topSeasonPlayers(state, seasonId, competitionId, limit, true);
 }
 
 export function getTransferWindowStatus(

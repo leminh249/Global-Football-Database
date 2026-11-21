@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:chi-deportes-la-serena",
+    "name": "Club Deportes La Serena",
+    "shortName": "La Serena",
+    "countryId": "country:chi",
+    "city": "La Serena",
+    "stadium": "Estadio La Portada",
+    "capacity": 18500,
+    "founded": 1955,
+    "colors": {
+      "primary": "#8A1538",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-deportes-la-serena.svg",
+    "reputation": 61,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-santiago-wanderers",
+    "name": "Santiago Wanderers",
+    "shortName": "Wanderers",
+    "countryId": "country:chi",
+    "city": "Valparaíso",
+    "stadium": "Estadio Elías Figueroa Brander",
+    "capacity": 21568,
+    "founded": 1892,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-santiago-wanderers.png",
+    "reputation": 61,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-rangers-de-talca",
+    "name": "Rangers de Talca",
+    "shortName": "Rangers",
+    "countryId": "country:chi",
+    "city": "Talca",
+    "stadium": "Estadio Fiscal de Talca",
+    "capacity": 16070,
+    "founded": 1902,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chi-rangers-de-talca.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-magallanes",
+    "name": "Deportes Magallanes",
+    "shortName": "Magallanes",
+    "countryId": "country:chi",
+    "city": "San Bernardo",
+    "stadium": "Estadio Municipal Luis Navarro Avilés",
+    "capacity": 3500,
+    "founded": 1897,
+    "colors": {
+      "primary": "#00AEEF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-magallanes.png",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-deportes-antofagasta",
+    "name": "C.D. Antofagasta",
+    "shortName": "Antofagasta",
+    "countryId": "country:chi",
+    "city": "Antofagasta",
+    "stadium": "Estadio Regional Calvo y Bascuñán",
+    "capacity": 21170,
+    "founded": 1966,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-deportes-antofagasta.png",
+    "reputation": 59,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-deportes-temuco",
+    "name": "Deportes Temuco",
+    "shortName": "Temuco",
+    "countryId": "country:chi",
+    "city": "Temuco",
+    "stadium": "Estadio Germán Becker",
+    "capacity": 18413,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chi-deportes-temuco.jpg",
+    "reputation": 59,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-universidad-concepcion",
+    "name": "C.D. Universidad de Concepción",
+    "shortName": "U. de Concepción",
+    "countryId": "country:chi",
+    "city": "Concepción",
+    "stadium": "Estadio Ester Roa",
+    "capacity": 30448,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/chi-universidad-concepcion.svg",
+    "reputation": 58,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chi-san-luis-quillota",
+    "name": "San Luis de Quillota",
+    "shortName": "San Luis",
+    "countryId": "country:chi",
+    "city": "Quillota",
+    "stadium": "Estadio Municipal Lucio Fariña Fernández",
+    "capacity": 7680,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chi-san-luis-quillota.png",
+    "reputation": 57,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:chi-primera-b",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

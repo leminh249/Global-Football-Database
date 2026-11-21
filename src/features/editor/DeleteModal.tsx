@@ -42,7 +42,7 @@ export function DeleteModal({
       open={open}
       onClose={onClose}
       title={title}
-      description="This action cannot be undone."
+      description="This removes it from the global database for future new worlds."
       footer={
         <>
           <button
@@ -70,23 +70,23 @@ export function DeleteModal({
         {isLeague ? (
           <>
             <p>
-              Deleting <strong>{target.league.name}</strong> will permanently remove the league and{' '}
+              Deleting <strong>{target.league.name}</strong> will remove the league and{' '}
               <strong>
                 {target.currentClubCount} {target.currentClubCount === 1 ? 'club' : 'clubs'}
               </strong>{' '}
-              currently competing in it, along with their squads, staff, fixtures, and standings.
+              assigned to it from the global world database.
             </p>
             <p className="text-xs text-[var(--muted)]">
-              Match and competition history for deleted clubs and this league is permanent and cannot be recovered.
+              Existing saved worlds stay untouched. You can restore the default database at any time using Reset to default.
             </p>
           </>
         ) : (
           <>
             <p>
-              Deleting <strong>{target.club.name}</strong> will permanently remove the club, release its players as free agents, delete its staff, and clear its fixtures and standings.
+              Deleting <strong>{target.club.name}</strong> will remove the club from the global world database for newly created worlds.
             </p>
             <p className="text-xs text-[var(--muted)]">
-              Match and season history for this club is permanent and cannot be recovered.
+              Existing saved worlds stay untouched. Remember to add a replacement club or adjust the league&apos;s team count before creating a new world.
             </p>
           </>
         )}

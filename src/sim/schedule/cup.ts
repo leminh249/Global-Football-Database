@@ -1,7 +1,9 @@
 import { currentSeason } from '../../domain/selectors';
 import type {
+  Club,
   ClubId,
   CompetitionId,
+  CountryId,
   Fixture,
   FixtureStage,
   GameState,
@@ -81,6 +83,30 @@ export const DOMESTIC_CUPS: readonly CompetitionId[] = [
   // OFC expansion (2)
   'competition:sol-solomon-cup',
   'competition:ncl-coupe-de-caledonie',
+  // Wave 2 UEFA expansion (6)
+  'competition:hun-magyar-kupa',
+  'competition:gre-greek-cup',
+  'competition:srb-serbian-cup',
+  'competition:cze-czech-cup',
+  'competition:rou-cupa-romaniei',
+  'competition:cyp-cypriot-cup',
+  // Wave 2 CONCACAF expansion (3)
+  'competition:gua-copa-guatemala',
+  'competition:slv-copa-presidente',
+  'competition:tri-fa-trophy',
+  // Wave 2 AFC expansion (4)
+  'competition:tha-fa-cup',
+  'competition:chn-fa-cup',
+  'competition:idn-piala-indonesia',
+  'competition:mas-fa-cup',
+  // Wave 2 CAF expansion (4)
+  'competition:tun-tunisian-cup',
+  'competition:gha-fa-cup',
+  'competition:ang-taca-de-angola',
+  'competition:tan-fa-cup',
+  // Wave 2 OFC expansion (2)
+  'competition:tah-tahiti-cup',
+  'competition:png-fa-cup',
 ] as const;
 
 export const CUP_STAGE_WEEKS = {
@@ -166,10 +192,12 @@ function stageWinners(
   season: Season,
   competitionId: CompetitionId,
   stage: FixtureStage,
+  fixturesByCompetition?: Map<CompetitionId, Fixture[]>,
 ): ClubId[] {
-  const fixtures = season.fixtures
-    .filter((fixture) => fixture.competitionId === competitionId && fixture.stage === stage)
-    .sort((a, b) => a.round - b.round || a.id.localeCompare(b.id));
+  const source = fixturesByCompetition
+    ? (fixturesByCompetition.get(competitionId) ?? [])
+    : season.fixtures.filter((fixture) => fixture.competitionId === competitionId && fixture.stage === stage);
+  const fixtures = [...source].sort((a, b) => a.round - b.round || a.id.localeCompare(b.id));
 
   return fixtures.map((fixture) => {
     const match = fixture.matchId ? season.matches[fixture.matchId] ?? null : null;
@@ -192,15 +220,23 @@ export function initializeDomesticCups(state: GameState, rng: Rng): GameState {
     }
   }
 
+  const clubsByCountry = new Map<CountryId, Club[]>();
+  for (const club of Object.values(state.clubs)) {
+    const list = clubsByCountry.get(club.countryId);
+    if (list) list.push(club);
+    else clubsByCountry.set(club.countryId, [club]);
+  }
+
   for (const cupId of cupIds) {
     const cup = state.competitions[cupId];
     if (!cup || !cup.countryId) continue;
 
-    const clubs = Object.values(state.clubs)
-      .filter((club) => club.countryId === cup.countryId)
-      .sort((a, b) => a.tier - b.tier || b.reputation - a.reputation || a.id.localeCompare(b.id));
+    const countryClubs = clubsByCountry.get(cup.countryId);
+    if (!countryClubs || countryClubs.length < 8) continue;
 
-    if (clubs.length < 8) continue;
+    const clubs = [...countryClubs].sort(
+      (a, b) => a.tier - b.tier || b.reputation - a.reputation || a.id.localeCompare(b.id),
+    );
 
     const clubIds = clubs.map((club) => club.id);
     cup.teamCount = clubIds.length;
@@ -237,11 +273,22 @@ export function initializeDomesticCups(state: GameState, rng: Rng): GameState {
   return state;
 }
 
+const CUP_WEEK_TO_STAGE: Record<number, FixtureStage> = {
+  [CUP_STAGE_WEEKS.preliminary]: 'preliminary',
+  [CUP_STAGE_WEEKS.round_of_32]: 'round_of_32',
+  [CUP_STAGE_WEEKS.round_of_16]: 'round_of_16',
+  [CUP_STAGE_WEEKS.quarter_final]: 'quarter_final',
+  [CUP_STAGE_WEEKS.semi_final]: 'semi_final',
+  [CUP_STAGE_WEEKS.final]: 'final',
+};
+
 export function advanceDomesticCups(
   state: GameState,
   rng: Rng = createRng(`${state.seed}:cup`),
 ): void {
   const season = currentSeason(state);
+  const activeStage = CUP_WEEK_TO_STAGE[season.currentWeek];
+  if (!activeStage) return;
 
   const cupIds = new Set<CompetitionId>(DOMESTIC_CUPS);
   for (const comp of Object.values(state.competitions)) {
@@ -250,17 +297,28 @@ export function advanceDomesticCups(
     }
   }
 
+  let fixturesByCompetition: Map<CompetitionId, Fixture[]> | undefined;
+  if (activeStage !== 'final') {
+    fixturesByCompetition = new Map<CompetitionId, Fixture[]>();
+    for (const fixture of season.fixtures) {
+      if (fixture.stage !== activeStage || !cupIds.has(fixture.competitionId)) continue;
+      const list = fixturesByCompetition.get(fixture.competitionId);
+      if (list) list.push(fixture);
+      else fixturesByCompetition.set(fixture.competitionId, [fixture]);
+    }
+  }
+
   for (const cupId of cupIds) {
     const stage = season.continentalStages[cupId];
-    if (!stage || stage === 'complete') continue;
+    if (!stage || stage === 'complete' || stage !== activeStage) continue;
 
-    if (season.currentWeek === CUP_STAGE_WEEKS.preliminary && stage === 'preliminary') {
+    if (activeStage === 'preliminary') {
       const allClubs = season.competitionClubs[cupId] ?? [];
       const targetBracket = targetBracketFor(allClubs.length);
       const firstBracketStage = firstBracketStageFor(targetBracket);
       const prelimClubCount = (allClubs.length - targetBracket) * 2;
       const byeClubs = allClubs.slice(0, allClubs.length - prelimClubCount);
-      const winners = stageWinners(season, cupId, 'preliminary');
+      const winners = stageWinners(season, cupId, 'preliminary', fixturesByCompetition);
       addSingleLegRound(
         season,
         cupId,
@@ -269,19 +327,19 @@ export function advanceDomesticCups(
         [...byeClubs, ...winners],
         rng,
       );
-    } else if (season.currentWeek === CUP_STAGE_WEEKS.round_of_32 && stage === 'round_of_32') {
-      const winners = stageWinners(season, cupId, 'round_of_32');
+    } else if (activeStage === 'round_of_32') {
+      const winners = stageWinners(season, cupId, 'round_of_32', fixturesByCompetition);
       addSingleLegRound(season, cupId, 'round_of_16', CUP_STAGE_WEEKS.round_of_16, winners, rng);
-    } else if (season.currentWeek === CUP_STAGE_WEEKS.round_of_16 && stage === 'round_of_16') {
-      const winners = stageWinners(season, cupId, 'round_of_16');
+    } else if (activeStage === 'round_of_16') {
+      const winners = stageWinners(season, cupId, 'round_of_16', fixturesByCompetition);
       addSingleLegRound(season, cupId, 'quarter_final', CUP_STAGE_WEEKS.quarter_final, winners, rng);
-    } else if (season.currentWeek === CUP_STAGE_WEEKS.quarter_final && stage === 'quarter_final') {
-      const winners = stageWinners(season, cupId, 'quarter_final');
+    } else if (activeStage === 'quarter_final') {
+      const winners = stageWinners(season, cupId, 'quarter_final', fixturesByCompetition);
       addSingleLegRound(season, cupId, 'semi_final', CUP_STAGE_WEEKS.semi_final, winners, rng);
-    } else if (season.currentWeek === CUP_STAGE_WEEKS.semi_final && stage === 'semi_final') {
-      const winners = stageWinners(season, cupId, 'semi_final');
+    } else if (activeStage === 'semi_final') {
+      const winners = stageWinners(season, cupId, 'semi_final', fixturesByCompetition);
       addSingleLegRound(season, cupId, 'final', CUP_STAGE_WEEKS.final, winners, rng);
-    } else if (season.currentWeek === CUP_STAGE_WEEKS.final && stage === 'final') {
+    } else if (activeStage === 'final') {
       season.continentalStages[cupId] = 'complete';
     }
   }

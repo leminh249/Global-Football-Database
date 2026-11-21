@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bra-santos",
+    "name": "Santos FC",
+    "shortName": "Santos",
+    "countryId": "country:bra",
+    "city": "Santos",
+    "stadium": "Estádio Urbano Caldeira",
+    "capacity": 16068,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-santos.png",
+    "reputation": 74,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-sport-recife",
+    "name": "Sport Club do Recife",
+    "shortName": "Sport Recife",
+    "countryId": "country:bra",
+    "city": "Recife",
+    "stadium": "Estádio Ilha do Retiro",
+    "capacity": 26418,
+    "founded": 1905,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-sport-recife.svg",
+    "reputation": 70,
+    "transferBudget": 3800000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-ceara",
+    "name": "Ceará Sporting Club",
+    "shortName": "Ceará",
+    "countryId": "country:bra",
+    "city": "Fortaleza",
+    "stadium": "Arena Castelão",
+    "capacity": 63903,
+    "founded": 1914,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-ceara.svg",
+    "reputation": 70,
+    "transferBudget": 3800000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-goias",
+    "name": "Goiás Esporte Clube",
+    "shortName": "Goiás",
+    "countryId": "country:bra",
+    "city": "Goiânia",
+    "stadium": "Estádio da Serrinha",
+    "capacity": 14525,
+    "founded": 1943,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-goias.svg",
+    "reputation": 69,
+    "transferBudget": 3200000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-coritiba",
+    "name": "Coritiba Foot Ball Club",
+    "shortName": "Coritiba",
+    "countryId": "country:bra",
+    "city": "Curitiba",
+    "stadium": "Estádio Couto Pereira",
+    "capacity": 40502,
+    "founded": 1909,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-coritiba.svg",
+    "reputation": 69,
+    "transferBudget": 3200000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-america-mineiro",
+    "name": "América Futebol Clube (MG)",
+    "shortName": "América-MG",
+    "countryId": "country:bra",
+    "city": "Belo Horizonte",
+    "stadium": "Arena Independência",
+    "capacity": 23018,
+    "founded": 1912,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bra-america-mineiro.svg",
+    "reputation": 68,
+    "transferBudget": 2800000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-avai",
+    "name": "Avaí FC",
+    "shortName": "Avaí",
+    "countryId": "country:bra",
+    "city": "Florianópolis",
+    "stadium": "Estádio da Ressacada",
+    "capacity": 17826,
+    "founded": 1923,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-avai.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bra-chapecoense",
+    "name": "Associação Chapecoense de Futebol",
+    "shortName": "Chapecoense",
+    "countryId": "country:bra",
+    "city": "Chapecó",
+    "stadium": "Arena Condá",
+    "capacity": 20089,
+    "founded": 1973,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bra-chapecoense.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bra-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

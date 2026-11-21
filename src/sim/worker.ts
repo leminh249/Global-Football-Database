@@ -1,10 +1,16 @@
 /// <reference lib="webworker" />
 import type { GameState } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
+import { buildSimulationDelta, captureStateCheckpoint } from './delta';
 import { createNewGame } from './generation/world';
 import { advanceWeek } from './season/advance';
 import { advanceOffseasonWeek, startNextSeason } from './season/offseason';
-import type { SimulationProgressMessage, SimulationRequest, SimulationResponse } from './workerProtocol';
+import type {
+  SimulationProgressMessage,
+  SimulationRequest,
+  SimulationResponse,
+  SimulationWireResponse,
+} from './workerProtocol';
 
 export function createSimulationHandler(
   postProgress?: (message: SimulationProgressMessage) => void,
@@ -15,7 +21,7 @@ export function createSimulationHandler(
     try {
       switch (request.type) {
         case 'new-game':
-          heldState = createNewGame(request.seed);
+          heldState = createNewGame(request.seed, request.template);
           return { id: request.id, ok: true, state: heldState };
         case 'advance-week': {
           const state = request.state ?? heldState;
@@ -108,16 +114,71 @@ export function createSimulationHandler(
   };
 }
 
+export interface WorkerWireResult {
+  message: SimulationWireResponse;
+  transfer: Transferable[];
+}
+
+export function createWorkerWireHandler(
+  postProgress?: (message: SimulationProgressMessage) => void,
+): (request: SimulationRequest) => WorkerWireResult {
+  const handle = createSimulationHandler(postProgress);
+  let heldState: GameState | null = null;
+
+  return function handleWireRequest(request: SimulationRequest): WorkerWireResult {
+    const canDelta =
+      request.type === 'advance-week'
+      || request.type === 'advance-offseason'
+      || request.type === 'simulate-weeks';
+    const baseState = canDelta ? (request.state ?? heldState) : null;
+    let checkpoint = null;
+    if (baseState) {
+      try {
+        checkpoint = captureStateCheckpoint(baseState);
+      } catch {
+        checkpoint = null;
+      }
+    }
+
+    const response = handle(request);
+    if (!response.ok) {
+      return { message: response, transfer: [] };
+    }
+
+    heldState = response.state;
+    if (checkpoint) {
+      const delta = buildSimulationDelta(response.state, checkpoint);
+      if (delta) {
+        return {
+          message: {
+            id: response.id,
+            ok: true,
+            delta,
+            ...(response.transfers ? { transfers: response.transfers } : {}),
+          },
+          transfer: [delta.playerFloats.buffer, delta.playerInts.buffer],
+        };
+      }
+    }
+
+    return { message: response, transfer: [] };
+  };
+}
+
 const ctx = (typeof self !== 'undefined' ? self : undefined) as unknown as DedicatedWorkerGlobalScope | undefined;
 
-export const handleSimulationRequest = createSimulationHandler((message) => {
+const postWorkerProgress = (message: SimulationProgressMessage) => {
   if (ctx && typeof ctx.postMessage === 'function') {
     ctx.postMessage(message);
   }
-});
+};
+
+export const handleSimulationRequest = createSimulationHandler(postWorkerProgress);
+const handleWorkerWireRequest = createWorkerWireHandler(postWorkerProgress);
 
 if (ctx && typeof ctx.addEventListener === 'function') {
   ctx.onmessage = (event: MessageEvent<SimulationRequest>) => {
-    ctx.postMessage(handleSimulationRequest(event.data));
+    const { message, transfer } = handleWorkerWireRequest(event.data);
+    ctx.postMessage(message, transfer);
   };
 }

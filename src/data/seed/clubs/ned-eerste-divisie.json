@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ned-vitesse",
+    "name": "SBV Vitesse",
+    "shortName": "Vitesse",
+    "countryId": "country:ned",
+    "city": "Arnhem",
+    "stadium": "GelreDome",
+    "capacity": 21248,
+    "founded": 1892,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ned-vitesse.svg",
+    "reputation": 69,
+    "transferBudget": 3000000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-excelsior",
+    "name": "Excelsior Rotterdam",
+    "shortName": "Excelsior",
+    "countryId": "country:ned",
+    "city": "Rotterdam",
+    "stadium": "Van Donge & De Roo Stadion",
+    "capacity": 4500,
+    "founded": 1902,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/ned-excelsior.svg",
+    "reputation": 68,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-volendam",
+    "name": "FC Volendam",
+    "shortName": "Volendam",
+    "countryId": "country:ned",
+    "city": "Volendam",
+    "stadium": "Kras Stadion",
+    "capacity": 7384,
+    "founded": 1977,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ned-volendam.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-cambuur",
+    "name": "SC Cambuur",
+    "shortName": "Cambuur",
+    "countryId": "country:ned",
+    "city": "Leeuwarden",
+    "stadium": "Kooi Stadion",
+    "capacity": 15000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ned-cambuur.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-ado-den-haag",
+    "name": "ADO Den Haag",
+    "shortName": "ADO Den Haag",
+    "countryId": "country:ned",
+    "city": "The Hague",
+    "stadium": "Bingoal Stadion",
+    "capacity": 15000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ned-ado-den-haag.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-de-graafschap",
+    "name": "De Graafschap",
+    "shortName": "De Graafschap",
+    "countryId": "country:ned",
+    "city": "Doetinchem",
+    "stadium": "De Vijverberg",
+    "capacity": 12600,
+    "founded": 1954,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-de-graafschap.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-roda-jc",
+    "name": "Roda JC Kerkrade",
+    "shortName": "Roda JC",
+    "countryId": "country:ned",
+    "city": "Kerkrade",
+    "stadium": "Parkstad Limburg Stadion",
+    "capacity": 19979,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ned-roda-jc.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ned-fc-emmen",
+    "name": "FC Emmen",
+    "shortName": "FC Emmen",
+    "countryId": "country:ned",
+    "city": "Emmen",
+    "stadium": "De Oude Meerdijk",
+    "capacity": 8600,
+    "founded": 1925,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ned-fc-emmen.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:ned-eerste-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

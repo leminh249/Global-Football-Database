@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gua-comunicaciones",
+    "name": "Comunicaciones F.C.",
+    "shortName": "Comunicaciones",
+    "countryId": "country:gua",
+    "city": "Guatemala City",
+    "stadium": "Estadio Cementos Progreso",
+    "capacity": 17000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gua-comunicaciones.png",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-municipal",
+    "name": "C.S.D. Municipal",
+    "shortName": "Municipal",
+    "countryId": "country:gua",
+    "city": "Guatemala City",
+    "stadium": "Estadio El Trébol",
+    "capacity": 10000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gua-municipal.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-antigua-gfc",
+    "name": "Antigua GFC",
+    "shortName": "Antigua GFC",
+    "countryId": "country:gua",
+    "city": "Antigua Guatemala",
+    "stadium": "Estadio Pensativo",
+    "capacity": 10000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-antigua-gfc.jpg",
+    "reputation": 60,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-coban-imperial",
+    "name": "C.S.D. Cobán Imperial",
+    "shortName": "Cobán Imperial",
+    "countryId": "country:gua",
+    "city": "Cobán",
+    "stadium": "Estadio Verapaz",
+    "capacity": 15000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-coban-imperial.png",
+    "reputation": 58,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-xelaju-mc",
+    "name": "C.S.D. Xelajú MC",
+    "shortName": "Xelajú MC",
+    "countryId": "country:gua",
+    "city": "Quetzaltenango",
+    "stadium": "Estadio Mario Camposeco",
+    "capacity": 11220,
+    "founded": 1942,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gua-xelaju-mc.png",
+    "reputation": 58,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-guastatoya",
+    "name": "C.D. Guastatoya",
+    "shortName": "Guastatoya",
+    "countryId": "country:gua",
+    "city": "Guastatoya",
+    "stadium": "Estadio David Cordón Hichos",
+    "capacity": 3100,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/gua-guastatoya.jpg",
+    "reputation": 56,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-malacateco",
+    "name": "C.D. Malacateco",
+    "shortName": "Malacateco",
+    "countryId": "country:gua",
+    "city": "Malacatán",
+    "stadium": "Estadio Santa Lucía",
+    "capacity": 8000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-malacateco.png",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-deportivo-mixco",
+    "name": "Deportivo Mixco",
+    "shortName": "Mixco",
+    "countryId": "country:gua",
+    "city": "Mixco",
+    "stadium": "Estadio Santo Domingo de Guzmán",
+    "capacity": 5200,
+    "founded": 1964,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/gua-deportivo-mixco.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:gua-liga-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

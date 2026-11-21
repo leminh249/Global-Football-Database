@@ -12,6 +12,7 @@ beforeEach(() => {
     error: null,
     restoredFromBackup: false,
     init: async () => undefined,
+    initWelcome: async () => undefined,
   });
 });
 

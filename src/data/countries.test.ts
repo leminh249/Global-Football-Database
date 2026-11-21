@@ -20,12 +20,12 @@ describe('country seed data', () => {
     }
   });
 
-  it('has exactly 64 name pools covering all 63 domestic league nations plus Ghana', () => {
+  it('has exactly 128 name pools covering all 82 domestic league nations and 46 curated non-league nations', () => {
     const pools = loadNamePools();
     const poolKeys = Object.keys(pools);
-    expect(poolKeys).toHaveLength(64);
+    expect(poolKeys).toHaveLength(128);
 
-    const domestic63PlusGhana = [
+    const domestic82 = [
       // 29 original domestic league nations
       'country:eng', 'country:fra', 'country:ger', 'country:ita', 'country:esp',
       'country:por', 'country:ned', 'country:bel', 'country:sco', 'country:tur',
@@ -34,20 +34,47 @@ describe('country seed data', () => {
       'country:jpn', 'country:kor', 'country:ksa', 'country:aus', 'country:vie',
       'country:egy', 'country:mar', 'country:alg', 'country:rsa',
       'country:nzl', 'country:fij',
-      // 34 expansion domestic league nations
+      // 34 wave-1 expansion domestic league nations
       'country:sui', 'country:cro', 'country:den', 'country:aut', 'country:nor', 'country:swe', 'country:pol', 'country:ukr',
       'country:ecu', 'country:par', 'country:ven', 'country:per', 'country:bol',
       'country:can', 'country:pan', 'country:hon', 'country:jam', 'country:cuw', 'country:hai',
       'country:irn', 'country:uzb', 'country:qat', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
       'country:sen', 'country:civ', 'country:nga', 'country:cod', 'country:cmr', 'country:mli',
       'country:sol', 'country:ncl',
-      // Ghana (deferred domestic league, existing football power)
-      'country:gha',
+      // 19 wave-2 expansion domestic league nations (including Ghana)
+      'country:hun', 'country:gre', 'country:srb', 'country:cze', 'country:rou', 'country:cyp',
+      'country:gua', 'country:slv', 'country:tri',
+      'country:tha', 'country:chn', 'country:idn', 'country:mas',
+      'country:tun', 'country:gha', 'country:ang', 'country:tan',
+      'country:tah', 'country:png',
     ];
 
-    expect(domestic63PlusGhana).toHaveLength(64);
-    for (const countryId of domestic63PlusGhana) {
+    const curatedNonLeague46 = [
+      // UEFA (16)
+      'country:wal', 'country:svk', 'country:svn', 'country:irl', 'country:bih', 'country:nir',
+      'country:alb', 'country:mkd', 'country:isl', 'country:geo', 'country:fin', 'country:mne',
+      'country:bul', 'country:arm', 'country:kaz', 'country:est',
+      // CAF (12)
+      'country:bfa', 'country:cpv', 'country:gui', 'country:gab', 'country:uga', 'country:ben',
+      'country:zam', 'country:mad', 'country:gam', 'country:ken', 'country:tog', 'country:zim',
+      // AFC (10)
+      'country:syr', 'country:ple', 'country:bhr', 'country:tjk', 'country:kgz', 'country:lbn',
+      'country:phi', 'country:ind', 'country:sgp', 'country:mya',
+      // CONCACAF (6)
+      'country:sur', 'country:dom', 'country:nca', 'country:guy', 'country:pur', 'country:cub',
+      // OFC (2)
+      'country:van', 'country:sam',
+    ];
+
+    expect(domestic82).toHaveLength(82);
+    expect(curatedNonLeague46).toHaveLength(46);
+    for (const countryId of [...domestic82, ...curatedNonLeague46]) {
       expect(pools[countryId as any], `Missing name pool for ${countryId}`).toBeDefined();
+    }
+    for (const countryId of curatedNonLeague46) {
+      const pool = pools[countryId as any]!;
+      expect(new Set(pool.firstNames).size, `${countryId} unique firstNames count`).toBeGreaterThanOrEqual(24);
+      expect(new Set(pool.lastNames).size, `${countryId} unique lastNames count`).toBeGreaterThanOrEqual(24);
     }
 
     for (const [id, pool] of Object.entries(pools)) {

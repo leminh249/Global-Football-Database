@@ -80,6 +80,30 @@ export const DOMESTIC_SUPER_CUPS: readonly CompetitionId[] = [
   // OFC expansion (2)
   'competition:sol-super-cup',
   'competition:ncl-super-cup',
+  // Wave 2 UEFA expansion (6)
+  'competition:hun-super-cup',
+  'competition:gre-super-cup',
+  'competition:srb-super-cup',
+  'competition:cze-super-cup',
+  'competition:rou-super-cup',
+  'competition:cyp-super-cup',
+  // Wave 2 CONCACAF expansion (3)
+  'competition:gua-super-cup',
+  'competition:slv-super-cup',
+  'competition:tri-super-cup',
+  // Wave 2 AFC expansion (4)
+  'competition:tha-super-cup',
+  'competition:chn-super-cup',
+  'competition:idn-super-cup',
+  'competition:mas-super-cup',
+  // Wave 2 CAF expansion (4)
+  'competition:tun-super-cup',
+  'competition:gha-super-cup',
+  'competition:ang-super-cup',
+  'competition:tan-super-cup',
+  // Wave 2 OFC expansion (2)
+  'competition:tah-super-cup',
+  'competition:png-super-cup',
 ] as const;
 
 export const UEFA_SUPER_CUP: CompetitionId = 'competition:uefa-super-cup';
@@ -163,6 +187,30 @@ export const SUPER_CUP_LEAGUES: Record<CompetitionId, CompetitionId> = {
   // OFC expansion (2)
   'competition:sol-super-cup': 'competition:sol-telekom-s-league',
   'competition:ncl-super-cup': 'competition:ncl-super-ligue',
+  // Wave 2 UEFA expansion (6)
+  'competition:hun-super-cup': 'competition:hun-nb-i',
+  'competition:gre-super-cup': 'competition:gre-super-league',
+  'competition:srb-super-cup': 'competition:srb-superliga',
+  'competition:cze-super-cup': 'competition:cze-first-league',
+  'competition:rou-super-cup': 'competition:rou-liga-i',
+  'competition:cyp-super-cup': 'competition:cyp-first-division',
+  // Wave 2 CONCACAF expansion (3)
+  'competition:gua-super-cup': 'competition:gua-liga-nacional',
+  'competition:slv-super-cup': 'competition:slv-primera-division',
+  'competition:tri-super-cup': 'competition:tri-premier-league',
+  // Wave 2 AFC expansion (4)
+  'competition:tha-super-cup': 'competition:tha-thai-league-1',
+  'competition:chn-super-cup': 'competition:chn-super-league',
+  'competition:idn-super-cup': 'competition:idn-liga-1',
+  'competition:mas-super-cup': 'competition:mas-super-league',
+  // Wave 2 CAF expansion (4)
+  'competition:tun-super-cup': 'competition:tun-ligue-1',
+  'competition:gha-super-cup': 'competition:gha-premier-league',
+  'competition:ang-super-cup': 'competition:ang-girabola',
+  'competition:tan-super-cup': 'competition:tan-premier-league',
+  // Wave 2 OFC expansion (2)
+  'competition:tah-super-cup': 'competition:tah-ligue-1',
+  'competition:png-super-cup': 'competition:png-national-soccer-league',
 };
 
 export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
@@ -235,6 +283,30 @@ export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
   // OFC expansion (2)
   'competition:sol-super-cup': 'competition:sol-solomon-cup',
   'competition:ncl-super-cup': 'competition:ncl-coupe-de-caledonie',
+  // Wave 2 UEFA expansion (6)
+  'competition:hun-super-cup': 'competition:hun-magyar-kupa',
+  'competition:gre-super-cup': 'competition:gre-greek-cup',
+  'competition:srb-super-cup': 'competition:srb-serbian-cup',
+  'competition:cze-super-cup': 'competition:cze-czech-cup',
+  'competition:rou-super-cup': 'competition:rou-cupa-romaniei',
+  'competition:cyp-super-cup': 'competition:cyp-cypriot-cup',
+  // Wave 2 CONCACAF expansion (3)
+  'competition:gua-super-cup': 'competition:gua-copa-guatemala',
+  'competition:slv-super-cup': 'competition:slv-copa-presidente',
+  'competition:tri-super-cup': 'competition:tri-fa-trophy',
+  // Wave 2 AFC expansion (4)
+  'competition:tha-super-cup': 'competition:tha-fa-cup',
+  'competition:chn-super-cup': 'competition:chn-fa-cup',
+  'competition:idn-super-cup': 'competition:idn-piala-indonesia',
+  'competition:mas-super-cup': 'competition:mas-fa-cup',
+  // Wave 2 CAF expansion (4)
+  'competition:tun-super-cup': 'competition:tun-tunisian-cup',
+  'competition:gha-super-cup': 'competition:gha-fa-cup',
+  'competition:ang-super-cup': 'competition:ang-taca-de-angola',
+  'competition:tan-super-cup': 'competition:tan-fa-cup',
+  // Wave 2 OFC expansion (2)
+  'competition:tah-super-cup': 'competition:tah-tahiti-cup',
+  'competition:png-super-cup': 'competition:png-fa-cup',
 };
 
 export const SEASON_1_SUPER_CUP_PAIRS: Record<CompetitionId, { home: ClubId; away: ClubId }> = {

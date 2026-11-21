@@ -14,21 +14,21 @@ import {
 import { createRng } from '../rng';
 
 describe('Super Cups Scheduling and Simulation', () => {
-  it('loads all 224 competitions with correct type and tier distributions', () => {
+  it('loads all 298 competitions with correct type and tier distributions', () => {
     const competitions = loadCompetitions();
-    expect(competitions).toHaveLength(224);
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(224);
+    expect(competitions).toHaveLength(298);
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(298);
 
     const leagues = competitions.filter((c) => c.type === 'league');
-    expect(leagues).toHaveLength(68);
-    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(63);
-    expect(leagues.filter((c) => c.tier === 2)).toHaveLength(5);
+    expect(leagues).toHaveLength(104);
+    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(82);
+    expect(leagues.filter((c) => c.tier === 2)).toHaveLength(22);
 
     const cups = competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup');
-    expect(cups).toHaveLength(63);
+    expect(cups).toHaveLength(82);
 
     const superCups = competitions.filter((c) => c.type === 'domestic_super_cup');
-    expect(superCups).toHaveLength(63);
+    expect(superCups).toHaveLength(82);
 
     const continental = competitions.filter((c) => c.type === 'continental');
     expect(continental).toHaveLength(18);
@@ -40,11 +40,11 @@ describe('Super Cups Scheduling and Simulation', () => {
     expect(youth).toHaveLength(6);
   });
 
-  it('contains all 63 domestic super cups with valid league and cup mappings', () => {
-    expect(DOMESTIC_SUPER_CUPS).toHaveLength(63);
-    expect(new Set(DOMESTIC_SUPER_CUPS).size).toBe(63);
-    expect(Object.keys(SUPER_CUP_LEAGUES)).toHaveLength(63);
-    expect(Object.keys(SUPER_CUP_CUPS)).toHaveLength(63);
+  it('contains all 82 domestic super cups with valid league and cup mappings', () => {
+    expect(DOMESTIC_SUPER_CUPS).toHaveLength(82);
+    expect(new Set(DOMESTIC_SUPER_CUPS).size).toBe(82);
+    expect(Object.keys(SUPER_CUP_LEAGUES)).toHaveLength(82);
+    expect(Object.keys(SUPER_CUP_CUPS)).toHaveLength(82);
 
     const competitions = new Map(loadCompetitions().map((c) => [c.id, c]));
 

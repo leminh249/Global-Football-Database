@@ -158,6 +158,110 @@ describe('continental progression', () => {
     expect(season8.continentalStages['competition:ofc-champions-league']).toBe('semi_final');
     expect(season8.fixtures.filter((f) => f.competitionId === 'competition:ofc-champions-league' && f.stage === 'semi_final')).toHaveLength(4);
   });
+
+  it('resolves two-legged qualification (preliminary) ties at Week 2 with C1 losers dropping to C2 and C2 losers dropping to C3', () => {
+    const ofcC1 = 'competition:ofc-champions-league';
+    const ofcC2 = 'competition:ofc-development-league';
+    const ofcC3 = 'competition:ofc-pacific-cup';
+    const c1Direct = Array.from({ length: 6 }, (_, i) => `club:ofc-c1-dir-${i + 1}`);
+    const c1Qual = ['club:ofc-c1-q1-seed', 'club:ofc-c1-q1-unseed', 'club:ofc-c1-q2-seed', 'club:ofc-c1-q2-unseed'];
+    const c2Direct = Array.from({ length: 4 }, (_, i) => `club:ofc-c2-dir-${i + 1}`);
+    const c2Qual = ['club:ofc-c2-q1-seed', 'club:ofc-c2-q1-unseed', 'club:ofc-c2-q2-seed', 'club:ofc-c2-q2-unseed'];
+    const c3Direct = Array.from({ length: 6 }, (_, i) => `club:ofc-c3-dir-${i + 1}`);
+
+    const prelimSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 2,
+      continentalStages: {
+        [ofcC1]: 'preliminary',
+        [ofcC2]: 'preliminary',
+        [ofcC3]: 'preliminary',
+      },
+      competitionClubs: {
+        [ofcC1]: [...c1Direct, ...c1Qual],
+        [ofcC2]: [...c2Direct, ...c2Qual],
+        [ofcC3]: [...c3Direct],
+      },
+    });
+
+    // Add 2 completed two-legged ties for C1 and 2 for C2
+    const ties = [
+      { comp: ofcC1, round: 1, seed: c1Qual[0], unseed: c1Qual[1] },
+      { comp: ofcC1, round: 2, seed: c1Qual[2], unseed: c1Qual[3] },
+      { comp: ofcC2, round: 1, seed: c2Qual[0], unseed: c2Qual[1] },
+      { comp: ofcC2, round: 2, seed: c2Qual[2], unseed: c2Qual[3] },
+    ];
+    for (const t of ties) {
+      const f1 = makeFixture({
+        id: `fixture:${t.comp}:prelim:${t.round}:1`,
+        competitionId: t.comp,
+        week: 1,
+        round: t.round,
+        stage: 'preliminary',
+        leg: 1,
+        homeClubId: t.unseed,
+        awayClubId: t.seed,
+        status: 'completed',
+        matchId: `match:${t.comp}:prelim:${t.round}:1`,
+      });
+      const f2 = makeFixture({
+        id: `fixture:${t.comp}:prelim:${t.round}:2`,
+        competitionId: t.comp,
+        week: 2,
+        round: t.round,
+        stage: 'preliminary',
+        leg: 2,
+        homeClubId: t.seed,
+        awayClubId: t.unseed,
+        status: 'completed',
+        matchId: `match:${t.comp}:prelim:${t.round}:2`,
+      });
+      prelimSeason.fixtures.push(f1, f2);
+      prelimSeason.matches[f1.matchId!] = makeMatch({
+        id: f1.matchId!,
+        fixtureId: f1.id,
+        competitionId: t.comp,
+        homeClubId: t.unseed,
+        awayClubId: t.seed,
+        homeScore: 0,
+        awayScore: 2,
+      });
+      prelimSeason.matches[f2.matchId!] = makeMatch({
+        id: f2.matchId!,
+        fixtureId: f2.id,
+        competitionId: t.comp,
+        homeClubId: t.seed,
+        awayClubId: t.unseed,
+        homeScore: 1,
+        awayScore: 0,
+      });
+    }
+
+    const game = makeGameState({
+      competitions: {
+        [ofcC1]: { id: ofcC1, name: 'OFC CL', shortName: 'OCL', type: 'continental', countryId: null, tier: 1, logo: null, teamCount: 8, format: 'continental_league_phase' },
+        [ofcC2]: { id: ofcC2, name: 'OFC DL', shortName: 'ODL', type: 'continental', countryId: null, tier: 2, logo: null, teamCount: 8, format: 'continental_league_phase' },
+        [ofcC3]: { id: ofcC3, name: 'OFC PC', shortName: 'OPC', type: 'continental', countryId: null, tier: 3, logo: null, teamCount: 8, format: 'continental_league_phase' },
+      },
+      seasons: [prelimSeason],
+      currentSeasonId: prelimSeason.id,
+    });
+
+    advanceContinentalStages(game, createRng('ofc-qual'));
+
+    expect(prelimSeason.continentalStages[ofcC1]).toBe('league_phase');
+    expect(prelimSeason.continentalStages[ofcC2]).toBe('league_phase');
+    expect(prelimSeason.continentalStages[ofcC3]).toBe('league_phase');
+
+    // Winners (c1Qual[0], c1Qual[2]) stay in C1; Losers (c1Qual[1], c1Qual[3]) drop to C2
+    expect(prelimSeason.competitionClubs[ofcC1]).toEqual([...c1Direct, c1Qual[0], c1Qual[2]]);
+    expect(prelimSeason.competitionClubs[ofcC2]).toEqual([...c2Direct, c1Qual[1], c1Qual[3], c2Qual[0], c2Qual[2]]);
+    expect(prelimSeason.competitionClubs[ofcC3]).toEqual([...c3Direct, c2Qual[1], c2Qual[3]]);
+    expect(prelimSeason.standings[ofcC1]).toHaveLength(8);
+    expect(prelimSeason.standings[ofcC2]).toHaveLength(8);
+    expect(prelimSeason.standings[ofcC3]).toHaveLength(8);
+  });
 });
 
 describe('getTieWinner', () => {

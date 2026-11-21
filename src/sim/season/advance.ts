@@ -39,14 +39,14 @@ function knockoutContext(state: GameState, fixture: Fixture): KnockoutContext | 
   };
 }
 
-interface ClubRosterBuckets {
+export interface ClubRosterBuckets {
   senior: Map<ClubId, ReturnType<typeof getClubPlayers>>;
   youth: Map<ClubId, ReturnType<typeof getClubYouthPlayers>>;
   staff: Map<ClubId, ReturnType<typeof getClubStaff>>;
   referees: ReturnType<typeof Object.values<GameState['referees'][string]>>;
 }
 
-function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
+export function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
   const senior = new Map<ClubId, ReturnType<typeof getClubPlayers>>();
   const youth = new Map<ClubId, ReturnType<typeof getClubYouthPlayers>>();
   const staff = new Map<ClubId, ReturnType<typeof getClubStaff>>();
@@ -185,7 +185,7 @@ export function advanceWeek(state: GameState): void {
   for (const fixture of fixtures) {
     const result = simulateFixture(state, fixture, createRng(`${state.seed}:${fixture.id}`), buckets);
     applyMatchResult(state, fixture, result);
-    for (const playerId of Object.keys(result.match.playerRatings)) {
+    for (const playerId in result.match.playerRatings) {
       playedPlayerIds.add(playerId);
     }
   }

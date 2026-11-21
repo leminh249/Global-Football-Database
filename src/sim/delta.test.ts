@@ -1,0 +1,207 @@
+import { describe, expect, it } from 'vitest';
+import { loadClubs, loadCountries, loadNamePools } from '../data/seedData';
+import { currentSeason } from '../domain/selectors';
+import type { GameState } from '../domain/types';
+import { makeCompetition, makeFixture, makeGameState, makeSeason } from '../test/fixtures';
+import { generateSquad, generateYouthSquad } from './generation/players';
+import { generateReferees } from './generation/referees';
+import { generateClubStaff } from './generation/staff';
+import { createRng } from './rng';
+import { getWeekDate } from './schedule/calendar';
+import { generateRoundRobin } from './schedule/roundRobin';
+import { advanceWeek } from './season/advance';
+import { advanceOffseasonWeek } from './season/offseason';
+import { createStandings } from './season/standings';
+import {
+  applyPlayerScalars,
+  applySimulationDelta,
+  buildSimulationDelta,
+  captureStateCheckpoint,
+  stripPlayerScalars,
+  type PlayerScalarSnapshot,
+  type StoredSimulationDelta,
+} from './delta';
+
+const clubs = loadClubs().slice(0, 6);
+const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+const namePools = loadNamePools();
+
+function makeMiniCareer(seed = 'delta-test'): GameState {
+  const players: GameState['players'] = {};
+  const staff: GameState['staff'] = {};
+  for (const club of clubs) {
+    for (const player of generateSquad({
+      club,
+      countries,
+      namePools,
+      rng: createRng(`${seed}:sq:${club.id}`),
+      seasonYear: 2025,
+    })) {
+      players[player.id] = player;
+    }
+    for (const youth of generateYouthSquad({
+      club,
+      countries,
+      namePools,
+      rng: createRng(`${seed}:ysq:${club.id}`),
+      seasonYear: 2025,
+    })) {
+      players[youth.id] = youth;
+    }
+    for (const member of generateClubStaff({
+      club,
+      countries,
+      namePools,
+      rng: createRng(`${seed}:st:${club.id}`),
+      seasonYear: 2025,
+    })) {
+      staff[member.id] = member;
+    }
+  }
+  const referees = Object.fromEntries(
+    generateReferees(20, { countries, namePools, rng: createRng(`${seed}:refs`) }).map((r) => [r.id, r]),
+  );
+  const competition = makeCompetition({
+    id: 'competition:mini',
+    name: 'Mini League',
+    shortName: 'Mini',
+    teamCount: clubs.length,
+    tier: 1,
+    type: 'league',
+  });
+  const clubIds = clubs.map((c) => c.id);
+  const clubMap = Object.fromEntries(clubs.map((c) => [c.id, { ...c, competitionId: competition.id }]));
+  const rounds = generateRoundRobin(clubIds, createRng(`${seed}:rr`));
+  const fixtures = rounds.flatMap((pairs, idx) =>
+    pairs.map((pair, pairIdx) =>
+      makeFixture({
+        id: `fixture:mini:${idx + 1}:${pairIdx + 1}`,
+        seasonId: 'season:2025-26',
+        competitionId: competition.id,
+        week: idx + 1,
+        round: idx + 1,
+        date: getWeekDate(2025, idx + 1, 'weekend'),
+        homeClubId: pair.homeClubId,
+        awayClubId: pair.awayClubId,
+      }),
+    ),
+  );
+  const season = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    currentWeek: 1,
+    competitionClubs: { [competition.id]: clubIds },
+    fixtures,
+    standings: { [competition.id]: createStandings(competition.id, clubIds) },
+  });
+
+  return makeGameState({
+    seed,
+    countries,
+    competitions: { [competition.id]: competition },
+    clubs: clubMap,
+    players,
+    staff,
+    referees,
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
+
+describe('simulation delta round-trip', () => {
+  it('reproduces exact GameState after regular advanceWeek via structuredClone-transferred delta', () => {
+    const workerState = makeMiniCareer('delta-reg');
+    const mainState = structuredClone(workerState);
+
+    const checkpoint = captureStateCheckpoint(workerState);
+    advanceWeek(workerState);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    // Simulate Web Worker transfer over postMessage
+    const wireDelta = structuredClone(delta!, {
+      transfer: [delta!.playerFloats.buffer, delta!.playerInts.buffer],
+    });
+    const nextMain = applySimulationDelta(mainState, wireDelta);
+
+    expect(nextMain).toEqual(workerState);
+    // Static reference maps are preserved without unnecessary cloning
+    expect(nextMain.countries).toBe(mainState.countries);
+    expect(nextMain.competitions).toBe(mainState.competitions);
+    expect(nextMain.clubs).toBe(mainState.clubs);
+  });
+
+  it('reproduces exact GameState across midseason transfer window (week 18)', () => {
+    const workerState = makeMiniCareer('delta-transfer');
+    // Force a club short on players and give a free agent + injury so every patch field fires
+    const season = currentSeason(workerState);
+    season.currentWeek = 18;
+    const club0Id = clubs[0].id;
+    const club0Players = Object.values(workerState.players)
+      .filter((p) => p.clubId === club0Id && p.squad !== 'u19')
+      .slice(0, 5);
+    for (const p of club0Players) {
+      p.clubId = null;
+      season.freeAgentPlayerIds.push(p.id);
+    }
+    const injured = Object.values(workerState.players).find((p) => p.clubId === clubs[1].id)!;
+    injured.injury = { type: 'Hamstring', weeksOut: 2, occurredWeek: 17 };
+    injured.seasonStats.appearances = 10;
+    injured.seasonStats.goals = 4;
+
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    advanceWeek(workerState);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    expect(delta!.appendedTransfers.length).toBeGreaterThan(0);
+
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+    expect(nextMain).toEqual(workerState);
+  });
+
+  it('reproduces exact GameState across offseason week 0 -> 1 (finalizeSeasonHistory + healInjuries + transfers)', () => {
+    const workerState = makeMiniCareer('delta-offseason');
+    advanceWeek(workerState);
+    advanceWeek(workerState);
+    const season = currentSeason(workerState);
+    season.currentWeek = 34;
+    season.phase = 'offseason';
+    season.offseasonWeek = 0;
+
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    advanceOffseasonWeek(workerState);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+    expect(nextMain).toEqual(workerState);
+  });
+
+  it('replays multiple stripped deltas followed by a single latest PlayerScalarSnapshot identically to full state', () => {
+    const workerState = makeMiniCareer('delta-replay');
+    const baseState = structuredClone(workerState);
+
+    const storedDeltas: StoredSimulationDelta[] = [];
+    let latestScalars: PlayerScalarSnapshot | null = null;
+
+    for (let step = 0; step < 3; step += 1) {
+      const checkpoint = captureStateCheckpoint(workerState);
+      advanceWeek(workerState);
+      const delta = buildSimulationDelta(workerState, checkpoint)!;
+      const { stored, scalars } = stripPlayerScalars(delta);
+      storedDeltas.push(structuredClone(stored));
+      latestScalars = structuredClone(scalars);
+    }
+
+    let replayed = baseState;
+    for (const stored of storedDeltas) {
+      replayed = applySimulationDelta(replayed, stored);
+    }
+    applyPlayerScalars(replayed, latestScalars!);
+
+    expect(replayed).toEqual(workerState);
+  });
+});

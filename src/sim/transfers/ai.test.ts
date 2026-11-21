@@ -305,4 +305,67 @@ describe('runStaffMarket', () => {
     const clubBCoaches = Object.values(game.staff).filter((s) => s.clubId === clubB.id && s.role === 'head_coach');
     expect(clubBCoaches).toHaveLength(1);
   });
+
+  it('skips unaffordable high-reputation blocks accurately when weak clubs search a large transfer pool', () => {
+    const comp = makeCompetition({ id: 'competition:multi-tier', teamCount: 140, tier: 1 });
+    const clubsMap: Record<string, typeof clubA> = {};
+    const playersMap: Record<string, ReturnType<typeof makePlayer>> = {};
+    const clubIds: string[] = [];
+
+    // 70 rich elite clubs (rep 85, expensive players) + 70 weak tier-3 clubs (rep 40, cheap players)
+    for (let c = 0; c < 140; c += 1) {
+      const elite = c < 70;
+      const cid = `club:t-${String(c).padStart(3, '0')}`;
+      clubIds.push(cid);
+      clubsMap[cid] = makeClub({
+        id: cid,
+        name: `Club ${c}`,
+        competitionId: comp.id,
+        reputation: elite ? 85 : 40,
+        transferBudget: elite ? 100_000_000 : 1_500_000,
+        wageBudget: elite ? 200_000_000 : 3_000_000,
+      });
+      const squadCount = elite ? 24 : (c === 70 ? 21 : 24);
+      for (let p = 0; p < squadCount; p += 1) {
+        const pid = `player:t-${String(c).padStart(3, '0')}-${p}`;
+        playersMap[pid] = makePlayer({
+          id: pid,
+          clubId: cid,
+          position: p < 2 ? 'GK' : p % 3 === 0 ? 'CB' : p % 3 === 1 ? 'CM' : 'ST',
+          value: elite ? 40_000_000 : 200_000,
+          salary: elite ? 5_000_000 : 50_000,
+          contractUntilSeason: 2028,
+        });
+      }
+    }
+
+    const season = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [comp.id]: clubIds },
+      freeAgentPlayerIds: [],
+    });
+    const state = makeGameState({
+      competitions: { [comp.id]: comp },
+      clubs: clubsMap,
+      players: playersMap,
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    const t0 = performance.now();
+    const moves = runTransferWeek({
+      state,
+      window: 'midseason',
+      week: 18,
+      rng: createRng('multi-tier-block-skip'),
+    });
+    const elapsedMs = performance.now() - t0;
+
+    // Weak club 70 (short squad of 21) must still find an affordable transfer from another weak club
+    const weakClubMove = moves.find((t) => t.toClubId === 'club:t-070');
+    expect(weakClubMove).toBeDefined();
+    expect(state.clubs['club:t-070'].transferBudget).toBeGreaterThanOrEqual(0);
+    expect(elapsedMs).toBeLessThan(1_000);
+  });
 });

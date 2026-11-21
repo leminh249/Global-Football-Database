@@ -1,0 +1,619 @@
+import { currentSeason } from '../domain/selectors';
+import type {
+  Club,
+  ClubId,
+  CompetitionId,
+  ContinentalStage,
+  Fixture,
+  FixtureStatus,
+  GameState,
+  Injury,
+  Match,
+  MatchId,
+  Player,
+  PlayerClubHistory,
+  PlayerId,
+  PlayerTransferHistory,
+  Referee,
+  RefereeId,
+  SeasonId,
+  SeasonPhase,
+  Staff,
+  StaffId,
+  Standing,
+  Transfer,
+} from '../domain/types';
+
+export const PLAYER_FLOAT_STRIDE = 4;
+export const PLAYER_INT_STRIDE = 7;
+
+export interface FixtureResultPatch {
+  index: number;
+  status: FixtureStatus;
+  homeScore: number | null;
+  awayScore: number | null;
+  matchId: MatchId | null;
+}
+
+export interface PlayerFieldPatch {
+  clubId?: ClubId | null;
+  retired?: boolean;
+  salary?: number;
+  contractUntilSeason?: number;
+  injury?: Injury | null;
+  injuryHistory?: Injury[];
+  clubHistory?: PlayerClubHistory[];
+  transferHistory?: PlayerTransferHistory[];
+}
+
+export interface PlayerScalarSnapshot {
+  baseSeasonId: SeasonId;
+  playerCount: number;
+  playerOrderHash: number;
+  floats: Float64Array | null;
+  ints: Int32Array | null;
+}
+
+export interface StoredSimulationDelta {
+  seasonId: SeasonId;
+  currentWeek: number;
+  phase: SeasonPhase;
+  offseasonWeek: number;
+  updatedAt: string;
+  playerCount: number;
+  playerOrderHash: number;
+  newMatches: Record<MatchId, Match>;
+  updatedFixtures: FixtureResultPatch[];
+  appendedFixtures: Fixture[];
+  standings: Record<CompetitionId, Standing[]>;
+  continentalStages: Record<CompetitionId, ContinentalStage>;
+  competitionClubs?: Record<CompetitionId, ClubId[]>;
+  appendedTransfers: Transfer[];
+  freeAgentPlayerIds?: PlayerId[];
+  freeAgentStaffIds?: StaffId[];
+  updatedClubs: Record<ClubId, Club>;
+  updatedStaff: Record<StaffId, Staff>;
+  updatedReferees: Record<RefereeId, Referee>;
+  playerPatches: Record<PlayerId, PlayerFieldPatch>;
+}
+
+export interface SimulationDelta extends StoredSimulationDelta {
+  playerFloats: Float64Array;
+  playerInts: Int32Array;
+}
+
+export interface StateCheckpoint {
+  seasonId: SeasonId;
+  prevOffseasonWeek: number;
+  prevMatchCount: number;
+  prevFixtureCount: number;
+  prevFixtureStatuses: Uint8Array;
+  prevTransferCount: number;
+  prevFreeAgentPlayerLen: number;
+  prevFreeAgentStaffLen: number;
+  prevStandings: Record<CompetitionId, Standing[]>;
+  prevCompetitionClubs: Record<CompetitionId, ClubId[]>;
+  clubIds: ClubId[];
+  prevClubBudgets: Float64Array;
+  refereeIds: RefereeId[];
+  prevRefereeMatches: Int32Array;
+  staffIds: StaffId[];
+  staffIndex: Map<StaffId, number>;
+  prevStaffClubIds: (ClubId | null)[];
+  prevStaffRoles: Staff['role'][];
+  prevStaffRetired: Uint8Array;
+  prevStaffSalaries: Float64Array;
+  prevStaffContracts: Int32Array;
+  prevStaffHistoryLen: Int32Array;
+  playerIds: PlayerId[];
+  playerOrderHash: number;
+  prevPlayerClubIds: (ClubId | null)[];
+  prevPlayerRetired: Uint8Array;
+  prevPlayerSalaries: Float64Array;
+  prevPlayerContracts: Int32Array;
+  prevPlayerInjuries: (Injury | null)[];
+  prevPlayerInjuryWeeks: Int16Array;
+  prevPlayerInjuryHistoryLen: Int32Array;
+  prevPlayerClubHistoryLen: Int32Array;
+  prevPlayerTransferHistoryLen: Int32Array;
+}
+
+function hashIdInto(hash: number, id: string): number {
+  const len = id.length;
+  let h = Math.imul(hash ^ len, 16777619);
+  if (len > 0) {
+    h = Math.imul(h ^ id.charCodeAt(0), 16777619);
+    h = Math.imul(h ^ id.charCodeAt(len >>> 1), 16777619);
+    const tailStart = len > 4 ? len - 4 : 0;
+    for (let i = tailStart; i < len; i += 1) {
+      h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+    }
+  }
+  return h;
+}
+
+export function computePlayerOrderHash(players: Record<PlayerId, Player>): {
+  playerCount: number;
+  playerOrderHash: number;
+} {
+  let hash = 2166136261;
+  let count = 0;
+  for (const id in players) {
+    count += 1;
+    hash = hashIdInto(hash, id);
+  }
+  return { playerCount: count, playerOrderHash: hash >>> 0 };
+}
+
+export function captureStateCheckpoint(state: GameState): StateCheckpoint {
+  const season = currentSeason(state);
+  const fixtures = season.fixtures;
+  const prevFixtureStatuses = new Uint8Array(fixtures.length);
+  for (let i = 0; i < fixtures.length; i += 1) {
+    prevFixtureStatuses[i] = fixtures[i].status === 'completed' ? 1 : 0;
+  }
+
+  const clubIds = Object.keys(state.clubs);
+  const prevClubBudgets = new Float64Array(clubIds.length);
+  for (let i = 0; i < clubIds.length; i += 1) {
+    prevClubBudgets[i] = state.clubs[clubIds[i]].transferBudget;
+  }
+
+  const refereeIds = Object.keys(state.referees);
+  const prevRefereeMatches = new Int32Array(refereeIds.length);
+  for (let i = 0; i < refereeIds.length; i += 1) {
+    prevRefereeMatches[i] = state.referees[refereeIds[i]].matches;
+  }
+
+  const staffIds = Object.keys(state.staff);
+  const staffIndex = new Map<StaffId, number>();
+  const prevStaffClubIds: (ClubId | null)[] = new Array(staffIds.length);
+  const prevStaffRoles: Staff['role'][] = new Array(staffIds.length);
+  const prevStaffRetired = new Uint8Array(staffIds.length);
+  const prevStaffSalaries = new Float64Array(staffIds.length);
+  const prevStaffContracts = new Int32Array(staffIds.length);
+  const prevStaffHistoryLen = new Int32Array(staffIds.length);
+  for (let i = 0; i < staffIds.length; i += 1) {
+    const id = staffIds[i];
+    const member = state.staff[id];
+    staffIndex.set(id, i);
+    prevStaffClubIds[i] = member.clubId;
+    prevStaffRoles[i] = member.role;
+    prevStaffRetired[i] = member.retired ? 1 : 0;
+    prevStaffSalaries[i] = member.salary;
+    prevStaffContracts[i] = member.contractUntilSeason;
+    prevStaffHistoryLen[i] = member.clubHistory.length;
+  }
+
+  const playerIds = Object.keys(state.players);
+  const n = playerIds.length;
+  const prevPlayerClubIds: (ClubId | null)[] = new Array(n);
+  const prevPlayerRetired = new Uint8Array(n);
+  const prevPlayerSalaries = new Float64Array(n);
+  const prevPlayerContracts = new Int32Array(n);
+  const prevPlayerInjuries: (Injury | null)[] = new Array(n);
+  const prevPlayerInjuryWeeks = new Int16Array(n);
+  const prevPlayerInjuryHistoryLen = new Int32Array(n);
+  const prevPlayerClubHistoryLen = new Int32Array(n);
+  const prevPlayerTransferHistoryLen = new Int32Array(n);
+  let hash = 2166136261;
+
+  for (let i = 0; i < n; i += 1) {
+    const id = playerIds[i];
+    const player = state.players[id];
+    hash = hashIdInto(hash, id);
+
+    prevPlayerClubIds[i] = player.clubId;
+    prevPlayerRetired[i] = player.retired ? 1 : 0;
+    prevPlayerSalaries[i] = player.salary;
+    prevPlayerContracts[i] = player.contractUntilSeason;
+    prevPlayerInjuries[i] = player.injury;
+    prevPlayerInjuryWeeks[i] = player.injury ? player.injury.weeksOut : -1;
+    prevPlayerInjuryHistoryLen[i] = player.injuryHistory.length;
+    prevPlayerClubHistoryLen[i] = player.clubHistory.length;
+    prevPlayerTransferHistoryLen[i] = player.transferHistory.length;
+  }
+
+  return {
+    seasonId: season.id,
+    prevOffseasonWeek: season.offseasonWeek,
+    prevMatchCount: Object.keys(season.matches).length,
+    prevFixtureCount: fixtures.length,
+    prevFixtureStatuses,
+    prevTransferCount: season.transfers.length,
+    prevFreeAgentPlayerLen: season.freeAgentPlayerIds.length,
+    prevFreeAgentStaffLen: season.freeAgentStaffIds.length,
+    prevStandings: { ...season.standings },
+    prevCompetitionClubs: { ...season.competitionClubs },
+    clubIds,
+    prevClubBudgets,
+    refereeIds,
+    prevRefereeMatches,
+    staffIds,
+    staffIndex,
+    prevStaffClubIds,
+    prevStaffRoles,
+    prevStaffRetired,
+    prevStaffSalaries,
+    prevStaffContracts,
+    prevStaffHistoryLen,
+    playerIds,
+    playerOrderHash: hash >>> 0,
+    prevPlayerClubIds,
+    prevPlayerRetired,
+    prevPlayerSalaries,
+    prevPlayerContracts,
+    prevPlayerInjuries,
+    prevPlayerInjuryWeeks,
+    prevPlayerInjuryHistoryLen,
+    prevPlayerClubHistoryLen,
+    prevPlayerTransferHistoryLen,
+  };
+}
+
+export function buildSimulationDelta(
+  state: GameState,
+  checkpoint: StateCheckpoint,
+): SimulationDelta | null {
+  const season = currentSeason(state);
+  if (season.id !== checkpoint.seasonId) return null;
+
+  const currentPlayerIds = Object.keys(state.players);
+  if (currentPlayerIds.length !== checkpoint.playerIds.length) return null;
+
+  const matchKeys = Object.keys(season.matches);
+  if (matchKeys.length < checkpoint.prevMatchCount) return null;
+  if (season.fixtures.length < checkpoint.prevFixtureCount) return null;
+
+  const newMatches: Record<MatchId, Match> = {};
+  const dirtyStandingCompetitions = new Set<CompetitionId>();
+  for (let i = checkpoint.prevMatchCount; i < matchKeys.length; i += 1) {
+    const id = matchKeys[i];
+    const match = season.matches[id];
+    newMatches[id] = match;
+    if (season.standings[match.competitionId]) {
+      dirtyStandingCompetitions.add(match.competitionId);
+    }
+  }
+
+  const updatedFixtures: FixtureResultPatch[] = [];
+  for (let i = 0; i < checkpoint.prevFixtureCount; i += 1) {
+    const fixture = season.fixtures[i];
+    const completed = fixture.status === 'completed' ? 1 : 0;
+    if (completed !== checkpoint.prevFixtureStatuses[i]) {
+      updatedFixtures.push({
+        index: i,
+        status: fixture.status,
+        homeScore: fixture.homeScore,
+        awayScore: fixture.awayScore,
+        matchId: fixture.matchId,
+      });
+    }
+  }
+  const appendedFixtures = season.fixtures.slice(checkpoint.prevFixtureCount);
+
+  for (const compId in season.standings) {
+    if (season.standings[compId] !== checkpoint.prevStandings[compId]) {
+      dirtyStandingCompetitions.add(compId);
+    }
+  }
+  const standings: Record<CompetitionId, Standing[]> = {};
+  for (const compId of dirtyStandingCompetitions) {
+    if (season.standings[compId]) {
+      standings[compId] = season.standings[compId];
+    }
+  }
+
+  let competitionClubs: Record<CompetitionId, ClubId[]> | undefined;
+  for (const compId in season.competitionClubs) {
+    if (season.competitionClubs[compId] !== checkpoint.prevCompetitionClubs[compId]) {
+      if (!competitionClubs) competitionClubs = {};
+      competitionClubs[compId] = season.competitionClubs[compId];
+    }
+  }
+
+  const appendedTransfers = season.transfers.slice(checkpoint.prevTransferCount);
+  const transfersChanged = appendedTransfers.length > 0;
+  const freeAgentPlayerIds =
+    transfersChanged || season.freeAgentPlayerIds.length !== checkpoint.prevFreeAgentPlayerLen
+      ? [...season.freeAgentPlayerIds]
+      : undefined;
+  const freeAgentStaffIds =
+    transfersChanged || season.freeAgentStaffIds.length !== checkpoint.prevFreeAgentStaffLen
+      ? [...season.freeAgentStaffIds]
+      : undefined;
+
+  const updatedClubs: Record<ClubId, Club> = {};
+  for (let i = 0; i < checkpoint.clubIds.length; i += 1) {
+    const id = checkpoint.clubIds[i];
+    const club = state.clubs[id];
+    if (club && club.transferBudget !== checkpoint.prevClubBudgets[i]) {
+      updatedClubs[id] = club;
+    }
+  }
+
+  const updatedReferees: Record<RefereeId, Referee> = {};
+  for (let i = 0; i < checkpoint.refereeIds.length; i += 1) {
+    const id = checkpoint.refereeIds[i];
+    const referee = state.referees[id];
+    if (referee && referee.matches !== checkpoint.prevRefereeMatches[i]) {
+      updatedReferees[id] = referee;
+    }
+  }
+
+  const ranFinalizeHistory = checkpoint.prevOffseasonWeek === 0 && season.offseasonWeek > 0;
+  const updatedStaff: Record<StaffId, Staff> = {};
+  for (const id in state.staff) {
+    const member = state.staff[id];
+    const prevIdx = checkpoint.staffIndex.get(id);
+    if (prevIdx === undefined) {
+      updatedStaff[id] = member;
+      continue;
+    }
+    const changed =
+      member.clubId !== checkpoint.prevStaffClubIds[prevIdx]
+      || member.role !== checkpoint.prevStaffRoles[prevIdx]
+      || (member.retired ? 1 : 0) !== checkpoint.prevStaffRetired[prevIdx]
+      || member.salary !== checkpoint.prevStaffSalaries[prevIdx]
+      || member.contractUntilSeason !== checkpoint.prevStaffContracts[prevIdx]
+      || member.clubHistory.length !== checkpoint.prevStaffHistoryLen[prevIdx]
+      || (ranFinalizeHistory && member.clubHistory.some((h) => h.seasonId === season.id));
+    if (changed) {
+      updatedStaff[id] = member;
+    }
+  }
+
+  const n = checkpoint.playerIds.length;
+  const playerFloats = new Float64Array(n * PLAYER_FLOAT_STRIDE);
+  const playerInts = new Int32Array(n * PLAYER_INT_STRIDE);
+  const playerPatches: Record<PlayerId, PlayerFieldPatch> = {};
+
+  for (let i = 0; i < n; i += 1) {
+    const id = checkpoint.playerIds[i];
+    const player = state.players[id];
+    if (!player) return null;
+
+    const fBase = i * PLAYER_FLOAT_STRIDE;
+    playerFloats[fBase] = player.fitness;
+    playerFloats[fBase + 1] = player.form;
+    playerFloats[fBase + 2] = player.morale;
+    playerFloats[fBase + 3] = player.seasonStats.ratingSum;
+
+    const iBase = i * PLAYER_INT_STRIDE;
+    playerInts[iBase] = player.suspensionMatches;
+    playerInts[iBase + 1] = player.seasonStats.appearances;
+    playerInts[iBase + 2] = player.seasonStats.goals;
+    playerInts[iBase + 3] = player.seasonStats.assists;
+    playerInts[iBase + 4] = player.seasonStats.yellowCards;
+    playerInts[iBase + 5] = player.seasonStats.redCards;
+    playerInts[iBase + 6] = player.seasonStats.minutes;
+
+    let patch: PlayerFieldPatch | null = null;
+    if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
+      patch = patch ?? {};
+      patch.clubId = player.clubId;
+    }
+    if ((player.retired ? 1 : 0) !== checkpoint.prevPlayerRetired[i]) {
+      patch = patch ?? {};
+      patch.retired = player.retired;
+    }
+    if (player.salary !== checkpoint.prevPlayerSalaries[i]) {
+      patch = patch ?? {};
+      patch.salary = player.salary;
+    }
+    if (player.contractUntilSeason !== checkpoint.prevPlayerContracts[i]) {
+      patch = patch ?? {};
+      patch.contractUntilSeason = player.contractUntilSeason;
+    }
+    const injuryWeeks = player.injury ? player.injury.weeksOut : -1;
+    if (
+      player.injury !== checkpoint.prevPlayerInjuries[i]
+      || injuryWeeks !== checkpoint.prevPlayerInjuryWeeks[i]
+    ) {
+      patch = patch ?? {};
+      patch.injury = player.injury;
+    }
+    if (player.injuryHistory.length !== checkpoint.prevPlayerInjuryHistoryLen[i]) {
+      patch = patch ?? {};
+      patch.injuryHistory = player.injuryHistory;
+    }
+    const transferHistoryChanged =
+      player.transferHistory.length !== checkpoint.prevPlayerTransferHistoryLen[i];
+    if (transferHistoryChanged) {
+      patch = patch ?? {};
+      patch.transferHistory = player.transferHistory;
+    }
+    if (
+      player.clubHistory.length !== checkpoint.prevPlayerClubHistoryLen[i]
+      || transferHistoryChanged
+      || (ranFinalizeHistory && player.clubHistory.some((h) => h.seasonId === season.id))
+    ) {
+      patch = patch ?? {};
+      patch.clubHistory = player.clubHistory;
+    }
+
+    if (patch) {
+      playerPatches[id] = patch;
+    }
+  }
+
+  return {
+    seasonId: season.id,
+    currentWeek: season.currentWeek,
+    phase: season.phase,
+    offseasonWeek: season.offseasonWeek,
+    updatedAt: state.updatedAt,
+    playerCount: n,
+    playerOrderHash: checkpoint.playerOrderHash,
+    newMatches,
+    updatedFixtures,
+    appendedFixtures,
+    standings,
+    continentalStages: { ...season.continentalStages },
+    ...(competitionClubs ? { competitionClubs } : {}),
+    appendedTransfers,
+    ...(freeAgentPlayerIds ? { freeAgentPlayerIds } : {}),
+    ...(freeAgentStaffIds ? { freeAgentStaffIds } : {}),
+    updatedClubs,
+    updatedStaff,
+    updatedReferees,
+    playerPatches,
+    playerFloats,
+    playerInts,
+  };
+}
+
+export function stripPlayerScalars(delta: SimulationDelta): {
+  stored: StoredSimulationDelta;
+  scalars: PlayerScalarSnapshot;
+} {
+  const { playerFloats, playerInts, ...stored } = delta;
+  return {
+    stored,
+    scalars: {
+      baseSeasonId: delta.seasonId,
+      playerCount: delta.playerCount,
+      playerOrderHash: delta.playerOrderHash,
+      floats: playerFloats,
+      ints: playerInts,
+    },
+  };
+}
+
+export function applyPlayerScalars(state: GameState, scalars: PlayerScalarSnapshot): void {
+  if (!scalars.floats || !scalars.ints) return;
+  const { playerCount, playerOrderHash } = computePlayerOrderHash(state.players);
+  if (playerCount !== scalars.playerCount || playerOrderHash !== scalars.playerOrderHash) {
+    throw new Error('Player scalar snapshot does not match state player order');
+  }
+  const floats = scalars.floats;
+  const ints = scalars.ints;
+  let i = 0;
+  for (const id in state.players) {
+    const player = state.players[id];
+    const fBase = i * PLAYER_FLOAT_STRIDE;
+    player.fitness = floats[fBase];
+    player.form = floats[fBase + 1];
+    player.morale = floats[fBase + 2];
+    player.seasonStats.ratingSum = floats[fBase + 3];
+
+    const iBase = i * PLAYER_INT_STRIDE;
+    player.suspensionMatches = ints[iBase];
+    player.seasonStats.appearances = ints[iBase + 1];
+    player.seasonStats.goals = ints[iBase + 2];
+    player.seasonStats.assists = ints[iBase + 3];
+    player.seasonStats.yellowCards = ints[iBase + 4];
+    player.seasonStats.redCards = ints[iBase + 5];
+    player.seasonStats.minutes = ints[iBase + 6];
+    i += 1;
+  }
+}
+
+export function applySimulationDelta(
+  base: GameState,
+  delta: SimulationDelta | StoredSimulationDelta,
+): GameState {
+  const seasonIdx = base.seasons.findIndex((s) => s.id === delta.seasonId);
+  if (seasonIdx < 0) {
+    throw new Error(`Delta season ${delta.seasonId} not found in base state`);
+  }
+  const prevSeason = base.seasons[seasonIdx];
+
+  const nextMatches = { ...prevSeason.matches };
+  for (const id in delta.newMatches) {
+    nextMatches[id] = delta.newMatches[id];
+  }
+
+  const nextFixtures = prevSeason.fixtures.slice();
+  for (let i = 0; i < delta.updatedFixtures.length; i += 1) {
+    const patch = delta.updatedFixtures[i];
+    nextFixtures[patch.index] = {
+      ...nextFixtures[patch.index],
+      status: patch.status,
+      homeScore: patch.homeScore,
+      awayScore: patch.awayScore,
+      matchId: patch.matchId,
+    };
+  }
+  if (delta.appendedFixtures.length > 0) {
+    nextFixtures.push(...delta.appendedFixtures);
+  }
+
+  const nextStandings = { ...prevSeason.standings };
+  for (const compId in delta.standings) {
+    nextStandings[compId] = delta.standings[compId];
+  }
+
+  const nextCompetitionClubs = delta.competitionClubs
+    ? { ...prevSeason.competitionClubs, ...delta.competitionClubs }
+    : prevSeason.competitionClubs;
+
+  const nextTransfers =
+    delta.appendedTransfers.length > 0
+      ? [...prevSeason.transfers, ...delta.appendedTransfers]
+      : prevSeason.transfers;
+
+  const nextSeason = {
+    ...prevSeason,
+    currentWeek: delta.currentWeek,
+    phase: delta.phase,
+    offseasonWeek: delta.offseasonWeek,
+    matches: nextMatches,
+    fixtures: nextFixtures,
+    standings: nextStandings,
+    continentalStages: delta.continentalStages,
+    competitionClubs: nextCompetitionClubs,
+    transfers: nextTransfers,
+    freeAgentPlayerIds: delta.freeAgentPlayerIds ?? prevSeason.freeAgentPlayerIds,
+    freeAgentStaffIds: delta.freeAgentStaffIds ?? prevSeason.freeAgentStaffIds,
+  };
+
+  const hasClubUpdates = Object.keys(delta.updatedClubs).length > 0;
+  const nextClubs = hasClubUpdates ? { ...base.clubs, ...delta.updatedClubs } : base.clubs;
+
+  const hasStaffUpdates = Object.keys(delta.updatedStaff).length > 0;
+  const nextStaff = hasStaffUpdates ? { ...base.staff, ...delta.updatedStaff } : base.staff;
+
+  const hasRefereeUpdates = Object.keys(delta.updatedReferees).length > 0;
+  const nextReferees = hasRefereeUpdates
+    ? { ...base.referees, ...delta.updatedReferees }
+    : base.referees;
+
+  for (const id in delta.playerPatches) {
+    const player = base.players[id];
+    if (!player) continue;
+    const patch = delta.playerPatches[id];
+    if ('clubId' in patch) player.clubId = patch.clubId ?? null;
+    if (patch.retired !== undefined) player.retired = patch.retired;
+    if (patch.salary !== undefined) player.salary = patch.salary;
+    if (patch.contractUntilSeason !== undefined) {
+      player.contractUntilSeason = patch.contractUntilSeason;
+    }
+    if ('injury' in patch) player.injury = patch.injury ?? null;
+    if (patch.injuryHistory !== undefined) player.injuryHistory = patch.injuryHistory;
+    if (patch.clubHistory !== undefined) player.clubHistory = patch.clubHistory;
+    if (patch.transferHistory !== undefined) player.transferHistory = patch.transferHistory;
+  }
+
+  if ('playerFloats' in delta && 'playerInts' in delta) {
+    applyPlayerScalars(base, {
+      baseSeasonId: delta.seasonId,
+      playerCount: delta.playerCount,
+      playerOrderHash: delta.playerOrderHash,
+      floats: delta.playerFloats,
+      ints: delta.playerInts,
+    });
+  }
+
+  const nextSeasons = base.seasons.slice();
+  nextSeasons[seasonIdx] = nextSeason;
+
+  return {
+    ...base,
+    updatedAt: delta.updatedAt,
+    clubs: nextClubs,
+    staff: nextStaff,
+    referees: nextReferees,
+    seasons: nextSeasons,
+  };
+}

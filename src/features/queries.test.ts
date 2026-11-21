@@ -62,6 +62,53 @@ describe('read models', () => {
     expect(getTopAssists(game, season.id, competition.id)[0]).toMatchObject({ goals: 0, assists: 6 });
   });
 
+  it('breaks ties identically by primary stat, secondary stat, displayName, then playerId across large player pools', () => {
+    const bulkPlayers: Record<string, ReturnType<typeof makePlayer>> = {};
+    for (let i = 0; i < 5_000; i += 1) {
+      const id = `player:bulk-${String(i).padStart(4, '0')}`;
+      bulkPlayers[id] = makePlayer({
+        id,
+        clubId: clubs[0].id,
+        displayName: `Player ${String(5000 - i).padStart(4, '0')}`,
+        seasonStats: { appearances: 10, goals: i % 4, assists: i % 3, yellowCards: 0, redCards: 0, minutes: 900, ratingSum: 70 },
+      });
+    }
+    // Add explicit tie cases at the top
+    bulkPlayers['player:tie-b'] = makePlayer({
+      id: 'player:tie-b', clubId: clubs[0].id, displayName: 'Alex Smith',
+      seasonStats: { appearances: 10, goals: 12, assists: 5, yellowCards: 0, redCards: 0, minutes: 900, ratingSum: 75 },
+    });
+    bulkPlayers['player:tie-a'] = makePlayer({
+      id: 'player:tie-a', clubId: clubs[0].id, displayName: 'Alex Smith',
+      seasonStats: { appearances: 10, goals: 12, assists: 5, yellowCards: 0, redCards: 0, minutes: 900, ratingSum: 75 },
+    });
+    bulkPlayers['player:tie-c'] = makePlayer({
+      id: 'player:tie-c', clubId: clubs[0].id, displayName: 'Aaron Young',
+      seasonStats: { appearances: 10, goals: 12, assists: 5, yellowCards: 0, redCards: 0, minutes: 900, ratingSum: 75 },
+    });
+    bulkPlayers['player:top'] = makePlayer({
+      id: 'player:top', clubId: clubs[0].id, displayName: 'Zed Striker',
+      seasonStats: { appearances: 10, goals: 12, assists: 6, yellowCards: 0, redCards: 0, minutes: 900, ratingSum: 78 },
+    });
+
+    const bulkGame = makeGameState({
+      ...game,
+      players: bulkPlayers,
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    const top4 = getTopScorers(bulkGame, season.id, undefined, 4);
+    expect(top4.map((r) => r.playerId)).toEqual([
+      'player:top',
+      'player:tie-c',
+      'player:tie-a',
+      'player:tie-b',
+    ]);
+    const topAssists2 = getTopAssists(bulkGame, season.id, undefined, 2);
+    expect(topAssists2.map((r) => r.playerId)).toEqual(['player:top', 'player:tie-c']);
+  });
+
   it('separates top scorers and assists per competition including Champions League and Europa League', () => {
     const ucl = makeCompetition({
       id: 'competition:uefa-champions-league',

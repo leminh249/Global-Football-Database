@@ -11,7 +11,11 @@ import type {
 import { getMatchWinner } from '../match/knockout';
 import { createRng, type Rng } from '../rng';
 import { getEuropeanDate } from '../schedule/calendar';
-import { THIRD_TIER_CONTINENTAL_COMPETITIONS } from '../schedule/continental';
+import {
+  CONFEDERATION_PYRAMIDS,
+  generateContinentalLeaguePhase,
+  THIRD_TIER_CONTINENTAL_COMPETITIONS,
+} from '../schedule/continental';
 import { sortStandings } from './standings';
 
 const TWO_LEGGED_WEEKS = {
@@ -291,13 +295,121 @@ export function generateFinal(
   return [fixture];
 }
 
+export function getTieLoser(
+  season: Season,
+  competitionId: CompetitionId,
+  stage: FixtureStage,
+  round: number,
+): ClubId | null {
+  const winner = getTieWinner(season, competitionId, stage, round);
+  if (!winner) return null;
+  const fixture = season.fixtures.find((f) => (
+    f.competitionId === competitionId
+    && f.stage === stage
+    && f.round === round
+  ));
+  if (!fixture) return null;
+  return fixture.homeClubId === winner ? fixture.awayClubId : fixture.homeClubId;
+}
+
+function advanceQualificationToLeaguePhase(
+  state: GameState,
+  season: Season,
+  rng: Rng,
+): void {
+  for (const config of CONFEDERATION_PYRAMIDS) {
+    if (
+      season.continentalStages[config.c1] !== 'preliminary'
+      || season.continentalStages[config.c2] !== 'preliminary'
+    ) {
+      continue;
+    }
+
+    const q1 = config.qualifyingTies.c1;
+    const q2 = config.qualifyingTies.c2;
+
+    const c1Winners: ClubId[] = [];
+    const c1Losers: ClubId[] = [];
+    let c1Ready = true;
+    for (let round = 1; round <= q1; round += 1) {
+      const winner = getTieWinner(season, config.c1, 'preliminary', round);
+      const loser = getTieLoser(season, config.c1, 'preliminary', round);
+      if (!winner || !loser) {
+        c1Ready = false;
+        break;
+      }
+      c1Winners.push(winner);
+      c1Losers.push(loser);
+    }
+    if (!c1Ready) continue;
+
+    const c2Winners: ClubId[] = [];
+    const c2Losers: ClubId[] = [];
+    let c2Ready = true;
+    for (let round = 1; round <= q2; round += 1) {
+      const winner = getTieWinner(season, config.c2, 'preliminary', round);
+      const loser = getTieLoser(season, config.c2, 'preliminary', round);
+      if (!winner || !loser) {
+        c2Ready = false;
+        break;
+      }
+      c2Winners.push(winner);
+      c2Losers.push(loser);
+    }
+    if (!c2Ready) continue;
+
+    const c1QualSet = new Set<ClubId>([...c1Winners, ...c1Losers]);
+    const c2QualSet = new Set<ClubId>([...c2Winners, ...c2Losers]);
+
+    const c1Direct = (season.competitionClubs[config.c1] ?? []).filter((id) => !c1QualSet.has(id));
+    const c2Direct = (season.competitionClubs[config.c2] ?? []).filter((id) => !c2QualSet.has(id));
+    const c3Direct = [...(season.competitionClubs[config.c3] ?? [])];
+
+    const finalC1 = [...c1Direct, ...c1Winners];
+    const finalC2 = [...c2Direct, ...c1Losers, ...c2Winners];
+    const finalC3 = [...c3Direct, ...c2Losers];
+
+    if (
+      finalC1.length !== config.clubCount
+      || finalC2.length !== config.clubCount
+      || finalC3.length !== config.clubCount
+    ) {
+      continue;
+    }
+
+    for (const [competitionId, clubIds] of [
+      [config.c1, finalC1],
+      [config.c2, finalC2],
+      [config.c3, finalC3],
+    ] as const) {
+      if (!state.competitions[competitionId]) continue;
+      season.competitionClubs[competitionId] = [...clubIds];
+      const { fixtures, standings } = generateContinentalLeaguePhase({
+        competitionId,
+        clubIds: [...clubIds],
+        seasonId: season.id,
+        seasonYear: season.year,
+        rng,
+      });
+      season.fixtures.push(...fixtures);
+      season.standings[competitionId] = standings;
+      season.continentalStages[competitionId] = 'league_phase';
+    }
+  }
+}
+
 export function advanceContinentalStages(
   state: GameState,
   rng: Rng = createRng(`${state.seed}:continental`),
 ): void {
   const season = currentSeason(state);
+  if (season.currentWeek === 2) {
+    advanceQualificationToLeaguePhase(state, season, rng);
+    return;
+  }
+
   for (const [competitionId, stage] of Object.entries(season.continentalStages)) {
-    if (!stage || stage === 'complete') continue;
+    if (!stage || stage === 'complete' || stage === 'preliminary') continue;
     const ranking = season.standings[competitionId];
     if (!ranking || ranking.length === 0) continue;
 

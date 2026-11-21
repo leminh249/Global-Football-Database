@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:vie-phu-dong-ninh-binh",
+    "name": "Phù Đổng Ninh Bình FC",
+    "shortName": "Ninh Bình",
+    "countryId": "country:vie",
+    "city": "Ninh Bình",
+    "stadium": "Sân vận động Ninh Bình",
+    "capacity": 22000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#9E0B0F",
+      "secondary": "#D4AF37"
+    },
+    "logo": "/assets/clubs/vie-phu-dong-ninh-binh.jpg",
+    "reputation": 58,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-binh-phuoc",
+    "name": "Trường Tươi Bình Phước FC",
+    "shortName": "Bình Phước",
+    "countryId": "country:vie",
+    "city": "Đồng Xoài",
+    "stadium": "Sân vận động Bình Phước",
+    "capacity": 11000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/vie-binh-phuoc.jpg",
+    "reputation": 57,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-pvf-cand",
+    "name": "PVF-CAND FC",
+    "shortName": "PVF-CAND",
+    "countryId": "country:vie",
+    "city": "Hưng Yên",
+    "stadium": "Sân vận động PVF",
+    "capacity": 4500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/vie-pvf-cand.svg",
+    "reputation": 57,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-khanh-hoa",
+    "name": "Khánh Hòa FC",
+    "shortName": "Khánh Hòa",
+    "countryId": "country:vie",
+    "city": "Nha Trang",
+    "stadium": "Sân vận động 19 tháng 8",
+    "capacity": 18000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-khanh-hoa.png",
+    "reputation": 56,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-ba-ria-vung-tau",
+    "name": "Bà Rịa-Vũng Tàu FC",
+    "shortName": "BR-VT",
+    "countryId": "country:vie",
+    "city": "Bà Rịa",
+    "stadium": "Sân vận động Bà Rịa",
+    "capacity": 10000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-ba-ria-vung-tau.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-hue-fc",
+    "name": "CLB Bóng đá Huế",
+    "shortName": "Huế FC",
+    "countryId": "country:vie",
+    "city": "Huế",
+    "stadium": "Sân vận động Tự Do",
+    "capacity": 16000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#662D91",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vie-hue-fc.svg",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-dong-thap",
+    "name": "Đồng Tháp FC",
+    "shortName": "Đồng Tháp",
+    "countryId": "country:vie",
+    "city": "Cao Lãnh",
+    "stadium": "Sân vận động Cao Lãnh",
+    "capacity": 18000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/vie-dong-thap.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vie-long-an",
+    "name": "Long An FC",
+    "shortName": "Long An",
+    "countryId": "country:vie",
+    "city": "Tân An",
+    "stadium": "Sân vận động Long An",
+    "capacity": 20000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/vie-long-an.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:vie-v-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

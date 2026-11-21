@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gre-olympiacos",
+    "name": "Olympiacos F.C.",
+    "shortName": "Olympiacos",
+    "countryId": "country:gre",
+    "city": "Piraeus",
+    "stadium": "Karaiskakis Stadium",
+    "capacity": 33334,
+    "founded": 1925,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-olympiacos.svg",
+    "reputation": 78,
+    "transferBudget": 14000000,
+    "wageBudget": 28000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-paok",
+    "name": "PAOK FC",
+    "shortName": "PAOK",
+    "countryId": "country:gre",
+    "city": "Thessaloniki",
+    "stadium": "Toumba Stadium",
+    "capacity": 28703,
+    "founded": 1926,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-paok.svg",
+    "reputation": 76,
+    "transferBudget": 11000000,
+    "wageBudget": 22000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-aek-athens",
+    "name": "AEK Athens F.C.",
+    "shortName": "AEK Athens",
+    "countryId": "country:gre",
+    "city": "Athens",
+    "stadium": "Agia Sophia Stadium",
+    "capacity": 32500,
+    "founded": 1924,
+    "colors": {
+      "primary": "#F5C400",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gre-aek-athens.svg",
+    "reputation": 75,
+    "transferBudget": 10000000,
+    "wageBudget": 20000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-panathinaikos",
+    "name": "Panathinaikos F.C.",
+    "shortName": "Panathinaikos",
+    "countryId": "country:gre",
+    "city": "Athens",
+    "stadium": "Apostolos Nikolaidis Stadium",
+    "capacity": 16003,
+    "founded": 1908,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-panathinaikos.svg",
+    "reputation": 75,
+    "transferBudget": 10000000,
+    "wageBudget": 20000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-aris-thessaloniki",
+    "name": "Aris Thessaloniki F.C.",
+    "shortName": "Aris",
+    "countryId": "country:gre",
+    "city": "Thessaloniki",
+    "stadium": "Kleanthis Vikelidis Stadium",
+    "capacity": 22800,
+    "founded": 1914,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gre-aris-thessaloniki.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-asteras-tripolis",
+    "name": "Asteras Tripolis F.C.",
+    "shortName": "Asteras Tripolis",
+    "countryId": "country:gre",
+    "city": "Tripoli",
+    "stadium": "Theodoros Kolokotronis Stadium",
+    "capacity": 7442,
+    "founded": 1931,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gre-asteras-tripolis.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-ofi-crete",
+    "name": "OFI Crete F.C.",
+    "shortName": "OFI Crete",
+    "countryId": "country:gre",
+    "city": "Heraklion",
+    "stadium": "Theodoros Vardinogiannis Stadium",
+    "capacity": 9088,
+    "founded": 1925,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-ofi-crete.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-atromitos",
+    "name": "Atromitos F.C.",
+    "shortName": "Atromitos",
+    "countryId": "country:gre",
+    "city": "Peristeri",
+    "stadium": "Peristeri Stadium",
+    "capacity": 9050,
+    "founded": 1923,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-atromitos.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -237,7 +237,7 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
 });
 
 describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
-  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 63 leagues', () => {
+  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 82 leagues', () => {
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       const leagueIds = Object.keys(pyramid.slots);
       const totalYouthSlots = leagueIds.reduce(
@@ -249,14 +249,18 @@ describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
   });
 
   it('allocates expected youth slots for new domestic leagues', () => {
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:sui-super-league']).toBe(2);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:cro-hnl']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sui-super-league']).toBe(1);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:cro-hnl']).toBe(1);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:ecu-ligapro']).toBe(3);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:can-canadian-premier-league']).toBe(3);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:irn-persian-gulf-pro-league']).toBe(3);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:sen-ligue-1']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:irn-persian-gulf-pro-league']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sen-ligue-1']).toBe(2);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:sol-telekom-s-league']).toBe(2);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:ncl-super-ligue']).toBe(4);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:ncl-super-ligue']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:hun-nb-i']).toBe(1);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:tha-thai-league-1']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:tun-ligue-1']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:tah-ligue-1']).toBe(2);
   });
 });
 

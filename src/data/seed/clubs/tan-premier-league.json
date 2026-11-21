@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tan-young-africans",
+    "name": "Young Africans S.C.",
+    "shortName": "Young Africans",
+    "countryId": "country:tan",
+    "city": "Dar es Salaam",
+    "stadium": "Benjamin Mkapa Stadium",
+    "capacity": 60000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tan-young-africans.png",
+    "reputation": 69,
+    "transferBudget": 2800000,
+    "wageBudget": 6200000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-simba-sc",
+    "name": "Simba S.C.",
+    "shortName": "Simba SC",
+    "countryId": "country:tan",
+    "city": "Dar es Salaam",
+    "stadium": "Benjamin Mkapa Stadium",
+    "capacity": 60000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-simba-sc.png",
+    "reputation": 69,
+    "transferBudget": 2800000,
+    "wageBudget": 6200000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-azam-fc",
+    "name": "Azam F.C.",
+    "shortName": "Azam FC",
+    "countryId": "country:tan",
+    "city": "Dar es Salaam",
+    "stadium": "Azam Complex Stadium",
+    "capacity": 10000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-azam-fc.png",
+    "reputation": 65,
+    "transferBudget": 1600000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-coastal-union",
+    "name": "Coastal Union F.C.",
+    "shortName": "Coastal Union",
+    "countryId": "country:tan",
+    "city": "Tanga",
+    "stadium": "Mkwakwani Stadium",
+    "capacity": 15000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-coastal-union.png",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-namungo-fc",
+    "name": "Namungo F.C.",
+    "shortName": "Namungo FC",
+    "countryId": "country:tan",
+    "city": "Lindi",
+    "stadium": "Majaliwa Stadium",
+    "capacity": 10000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tan-namungo-fc.png",
+    "reputation": 59,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-mtibwa-sugar",
+    "name": "Mtibwa Sugar F.C.",
+    "shortName": "Mtibwa Sugar",
+    "countryId": "country:tan",
+    "city": "Turiani",
+    "stadium": "Manungu Stadium",
+    "capacity": 5000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-mtibwa-sugar.jpg",
+    "reputation": 58,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-kmc-fc",
+    "name": "Kinondoni Municipal Council F.C.",
+    "shortName": "KMC FC",
+    "countryId": "country:tan",
+    "city": "Dar es Salaam",
+    "stadium": "Uhuru Stadium",
+    "capacity": 23000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tan-kmc-fc.jpg",
+    "reputation": 58,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-tanzania-prisons",
+    "name": "Tanzania Prisons S.C.",
+    "shortName": "Tanzania Prisons",
+    "countryId": "country:tan",
+    "city": "Mbeya",
+    "stadium": "Sokoine Stadium",
+    "capacity": 20000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tan-tanzania-prisons.png",
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:tan-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

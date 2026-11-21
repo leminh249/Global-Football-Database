@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:mex-atlante",
+    "name": "Club de Fútbol Atlante",
+    "shortName": "Atlante",
+    "countryId": "country:mex",
+    "city": "Mexico City",
+    "stadium": "Estadio Ciudad de los Deportes",
+    "capacity": 34253,
+    "founded": 1916,
+    "colors": {
+      "primary": "#00205B",
+      "secondary": "#8A1538"
+    },
+    "logo": "/assets/clubs/mex-atlante.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-leones-negros",
+    "name": "Leones Negros UdeG",
+    "shortName": "Leones Negros",
+    "countryId": "country:mex",
+    "city": "Guadalajara",
+    "stadium": "Estadio Jalisco",
+    "capacity": 55020,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/mex-leones-negros.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-atletico-morelia",
+    "name": "Club Atlético Morelia",
+    "shortName": "Morelia",
+    "countryId": "country:mex",
+    "city": "Morelia",
+    "stadium": "Estadio Morelos",
+    "capacity": 34795,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/mex-atletico-morelia.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-celaya",
+    "name": "Club Celaya",
+    "shortName": "Celaya",
+    "countryId": "country:mex",
+    "city": "Celaya",
+    "stadium": "Estadio Miguel Alemán Valdés",
+    "capacity": 23182,
+    "founded": 1954,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-celaya.svg",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-tapatio",
+    "name": "Club Deportivo Tapatío",
+    "shortName": "Tapatío",
+    "countryId": "country:mex",
+    "city": "Zapopan",
+    "stadium": "Estadio Akron",
+    "capacity": 46232,
+    "founded": 1973,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-tapatio.png",
+    "reputation": 64,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-cancun-fc",
+    "name": "Cancún F.C.",
+    "shortName": "Cancún FC",
+    "countryId": "country:mex",
+    "city": "Cancún",
+    "stadium": "Estadio Andrés Quintana Roo",
+    "capacity": 18844,
+    "founded": 2020,
+    "colors": {
+      "primary": "#00AEEF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mex-cancun-fc.png",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-mineros-zacatecas",
+    "name": "Mineros de Zacatecas",
+    "shortName": "Mineros",
+    "countryId": "country:mex",
+    "city": "Zacatecas",
+    "stadium": "Estadio Carlos Vega Villalba",
+    "capacity": 20068,
+    "founded": 2014,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mex-mineros-zacatecas.png",
+    "reputation": 63,
+    "transferBudget": 1400000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mex-correcaminos-uat",
+    "name": "Correcaminos UAT",
+    "shortName": "Correcaminos",
+    "countryId": "country:mex",
+    "city": "Ciudad Victoria",
+    "stadium": "Estadio Marte R. Gómez",
+    "capacity": 10520,
+    "founded": 1980,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#00205B"
+    },
+    "logo": "/assets/clubs/mex-correcaminos-uat.png",
+    "reputation": 62,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:mex-liga-expansion",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

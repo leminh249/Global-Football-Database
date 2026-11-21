@@ -9,6 +9,7 @@ import type {
   Season,
   Staff,
 } from '../../domain/types';
+import { getLeagueCountryIds } from '../generation/foreignOrigins';
 import { calculateValue, generateYouthPlayer, MIN_VALUE } from '../generation/players';
 import { generateClubStaff } from '../generation/staff';
 import type { Rng } from '../rng';
@@ -298,6 +299,7 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
   const season = currentSeason(state);
   const countries = countryMap();
   const namePools = loadNamePools();
+  const leagueCountryIds = getLeagueCountryIds(state.competitions);
   const existingIds = new Set(Object.keys(state.staff));
   const staffByClub = new Map<string, Staff[]>();
   for (const member of Object.values(state.staff)) {
@@ -319,6 +321,7 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
       club,
       countries,
       namePools,
+      leagueCountryIds,
       rng,
       seasonYear: season.year,
       existingIds,

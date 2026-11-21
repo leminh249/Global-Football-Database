@@ -18,6 +18,7 @@ export interface StaffGenerationInput {
   club: Club;
   countries: Record<CountryId, Country>;
   namePools: Record<CountryId, NamePool>;
+  leagueCountryIds?: ReadonlySet<CountryId>;
   rng: Rng;
   seasonYear: number;
   existingIds?: Set<string>;
@@ -54,7 +55,12 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
   const { club, countries, namePools, rng, seasonYear } = input;
   const clubCountry = requireCountry(countries, club.countryId);
   const clubPool = requirePool(namePools, club.countryId);
-  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  const foreignOrigins = foreignOriginChoices({
+    club,
+    countries,
+    namePools,
+    leagueCountryIds: input.leagueCountryIds,
+  });
   const foreignChance = foreignStaffChance(club);
   const usedNames = new Set<string>();
   const usedIds = collectExistingIds(input);
@@ -178,6 +184,22 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+const staffClubCountryCache = new WeakMap<readonly Club[], Map<string, Club[]>>();
+
+function getDomesticStaffClubs(clubs: readonly Club[], countryId: string): Club[] {
+  let byCountry = staffClubCountryCache.get(clubs);
+  if (!byCountry) {
+    byCountry = new Map<string, Club[]>();
+    for (const club of clubs) {
+      const list = byCountry.get(club.countryId);
+      if (list) list.push(club);
+      else byCountry.set(club.countryId, [club]);
+    }
+    staffClubCountryCache.set(clubs, byCountry);
+  }
+  return byCountry.get(countryId) ?? [];
+}
+
 export function seedPreCareerStaffHistory(
   staff: Staff,
   clubs: Club[],
@@ -191,7 +213,7 @@ export function seedPreCareerStaffHistory(
   const pastYears = Math.min(10, Math.max(0, age - debutAge));
   if (pastYears <= 0) return staff;
 
-  const domesticClubs = clubs.filter((c) => c.countryId === staff.nationalityId);
+  const domesticClubs = getDomesticStaffClubs(clubs, staff.nationalityId);
   const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
   const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant' }> = [];
   let remainingYears = pastYears;

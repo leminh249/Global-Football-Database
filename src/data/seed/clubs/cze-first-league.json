@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cze-sparta-prague",
+    "name": "AC Sparta Prague",
+    "shortName": "Sparta Prague",
+    "countryId": "country:cze",
+    "city": "Prague",
+    "stadium": "epet ARENA",
+    "capacity": 18887,
+    "founded": 1893,
+    "colors": {
+      "primary": "#9E0B0F",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/cze-sparta-prague.svg",
+    "reputation": 77,
+    "transferBudget": 12000000,
+    "wageBudget": 24000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-slavia-prague",
+    "name": "SK Slavia Prague",
+    "shortName": "Slavia Prague",
+    "countryId": "country:cze",
+    "city": "Prague",
+    "stadium": "Fortuna Arena",
+    "capacity": 19370,
+    "founded": 1892,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-slavia-prague.svg",
+    "reputation": 77,
+    "transferBudget": 12000000,
+    "wageBudget": 24000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-viktoria-plzen",
+    "name": "FC Viktoria Plzeň",
+    "shortName": "Viktoria Plzeň",
+    "countryId": "country:cze",
+    "city": "Plzeň",
+    "stadium": "Doosan Arena",
+    "capacity": 11700,
+    "founded": 1911,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#004B87"
+    },
+    "logo": "/assets/clubs/cze-viktoria-plzen.svg",
+    "reputation": 74,
+    "transferBudget": 7500000,
+    "wageBudget": 15000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-banik-ostrava",
+    "name": "FC Baník Ostrava",
+    "shortName": "Baník Ostrava",
+    "countryId": "country:cze",
+    "city": "Ostrava",
+    "stadium": "Městský stadion",
+    "capacity": 15123,
+    "founded": 1922,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-banik-ostrava.svg",
+    "reputation": 68,
+    "transferBudget": 3500000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-mlada-boleslav",
+    "name": "FK Mladá Boleslav",
+    "shortName": "Mladá Boleslav",
+    "countryId": "country:cze",
+    "city": "Mladá Boleslav",
+    "stadium": "Lokotrans Aréna",
+    "capacity": 5000,
+    "founded": 1902,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-mlada-boleslav.svg",
+    "reputation": 67,
+    "transferBudget": 3000000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-slovan-liberec",
+    "name": "FC Slovan Liberec",
+    "shortName": "Slovan Liberec",
+    "countryId": "country:cze",
+    "city": "Liberec",
+    "stadium": "Stadion u Nisy",
+    "capacity": 9900,
+    "founded": 1958,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-slovan-liberec.svg",
+    "reputation": 66,
+    "transferBudget": 2800000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-sigma-olomouc",
+    "name": "SK Sigma Olomouc",
+    "shortName": "Sigma Olomouc",
+    "countryId": "country:cze",
+    "city": "Olomouc",
+    "stadium": "Andrův stadion",
+    "capacity": 12474,
+    "founded": 1919,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-sigma-olomouc.svg",
+    "reputation": 65,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-bohemians-1905",
+    "name": "Bohemians 1905",
+    "shortName": "Bohemians 1905",
+    "countryId": "country:cze",
+    "city": "Prague",
+    "stadium": "Ďolíček",
+    "capacity": 6300,
+    "founded": 1905,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-bohemians-1905.svg",
+    "reputation": 64,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

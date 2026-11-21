@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:arg-colon",
+    "name": "Club Atlético Colón",
+    "shortName": "Colón",
+    "countryId": "country:arg",
+    "city": "Santa Fe",
+    "stadium": "Estadio Brigadier General Estanislao López",
+    "capacity": 40000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-colon.svg",
+    "reputation": 70,
+    "transferBudget": 3200000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-aldosivi",
+    "name": "Club Atlético Aldosivi",
+    "shortName": "Aldosivi",
+    "countryId": "country:arg",
+    "city": "Mar del Plata",
+    "stadium": "Estadio José María Minella",
+    "capacity": 35180,
+    "founded": 1913,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/arg-aldosivi.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-san-martin-tucuman",
+    "name": "Club Atlético San Martín (Tucumán)",
+    "shortName": "San Martín (T)",
+    "countryId": "country:arg",
+    "city": "San Miguel de Tucumán",
+    "stadium": "Estadio La Ciudadela",
+    "capacity": 30500,
+    "founded": 1909,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-san-martin-tucuman.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-quilmes",
+    "name": "Quilmes Atlético Club",
+    "shortName": "Quilmes",
+    "countryId": "country:arg",
+    "city": "Quilmes",
+    "stadium": "Estadio Centenario Ciudad de Quilmes",
+    "capacity": 30200,
+    "founded": 1887,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#00205B"
+    },
+    "logo": "/assets/clubs/arg-quilmes.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-ferro-carril-oeste",
+    "name": "Club Ferro Carril Oeste",
+    "shortName": "Ferro",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio Arquitecto Ricardo Etcheverri",
+    "capacity": 24442,
+    "founded": 1904,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/arg-ferro-carril-oeste.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-chacarita-juniors",
+    "name": "Club Atlético Chacarita Juniors",
+    "shortName": "Chacarita",
+    "countryId": "country:arg",
+    "city": "Villa Maipú",
+    "stadium": "Estadio de Chacarita Juniors",
+    "capacity": 26530,
+    "founded": 1906,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-chacarita-juniors.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-nueva-chicago",
+    "name": "Club Atlético Nueva Chicago",
+    "shortName": "Nueva Chicago",
+    "countryId": "country:arg",
+    "city": "Buenos Aires",
+    "stadium": "Estadio Nueva Chicago",
+    "capacity": 25000,
+    "founded": 1911,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-nueva-chicago.svg",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:arg-patronato",
+    "name": "Club Atlético Patronato",
+    "shortName": "Patronato",
+    "countryId": "country:arg",
+    "city": "Paraná",
+    "stadium": "Estadio Presbítero Bartolomé Grella",
+    "capacity": 22000,
+    "founded": 1914,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/arg-patronato.png",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:arg-primera-nacional",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -22,6 +22,7 @@ export interface PlayerGenerationInput {
   club: Club;
   countries: Record<CountryId, Country>;
   namePools: Record<CountryId, NamePool>;
+  leagueCountryIds?: ReadonlySet<CountryId>;
   rng: Rng;
   seasonYear: number;
   existingIds?: Set<string>;
@@ -42,21 +43,32 @@ const NAME_ATTEMPTS = 25;
 const SQUAD_WAGE_SHARE = 0.65;
 export const MIN_VALUE = 25_000;
 
-// Naturalized players are an occasional accent: each club has an independent
-// chance of carrying at most one, instead of every club above a reputation
-// threshold always receiving one.
-const SENIOR_NATURALIZED_CHANCE: Record<RecruitmentTier, number> = {
-  elite: 0.3,
-  strong: 0.2,
-  mid: 0.1,
-  lower: 0.05,
+interface NaturalizedSpec {
+  chance: number;
+  min: number;
+  max: number;
+}
+
+// Naturalized players appear in ~30-40% of clubs across domestic and foreign
+// leagues, leaving 60-70% of clubs with zero naturalized players.
+const SENIOR_NATURALIZED: Record<RecruitmentTier, NaturalizedSpec> = {
+  elite: { chance: 0.30, min: 1, max: 2 },
+  strong: { chance: 0.35, min: 1, max: 3 },
+  mid: { chance: 0.38, min: 3, max: 5 },
+  lower: { chance: 0.32, min: 1, max: 3 },
 };
 
-const YOUTH_NATURALIZED_CHANCE: Record<RecruitmentTier, number> = {
-  elite: 0.12,
-  strong: 0.08,
-  mid: 0.04,
-  lower: 0,
+const SENIOR_NATURALIZED_LOW_REP: NaturalizedSpec = {
+  chance: 0.32,
+  min: 1,
+  max: 2,
+};
+
+const YOUTH_NATURALIZED: Record<RecruitmentTier, NaturalizedSpec> = {
+  elite: { chance: 0.15, min: 1, max: 1 },
+  strong: { chance: 0.15, min: 1, max: 1 },
+  mid: { chance: 0.15, min: 1, max: 2 },
+  lower: { chance: 0.10, min: 1, max: 1 },
 };
 
 // Fixed 26-slot opening distribution: the group totals are 3/8/8/7.
@@ -143,23 +155,23 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   switch (tier) {
     case 'elite':
       seniorForeignCount = rng.int(10, 14);
-      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.elite, rng);
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED.elite, rng);
       break;
     case 'strong':
       seniorForeignCount = rng.int(7, 11);
-      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.strong, rng);
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED.strong, rng);
       break;
     case 'mid':
       seniorForeignCount = rng.int(4, 7);
-      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.mid, rng);
+      seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED.mid, rng);
       break;
     case 'lower':
       if (club.reputation < 50) {
         seniorForeignCount = rng.int(0, 2);
-        seniorNaturalizedCount = 0;
+        seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_LOW_REP, rng);
       } else {
         seniorForeignCount = rng.int(2, 4);
-        seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_CHANCE.lower, rng);
+        seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED.lower, rng);
       }
       break;
   }
@@ -170,7 +182,12 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
 
-  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  const foreignOrigins = foreignOriginChoices({
+    club,
+    countries,
+    namePools,
+    leagueCountryIds: input.leagueCountryIds,
+  });
   if (foreignOrigins.length === 0) {
     throw new Error(`No foreign name pools are available for ${club.id}`);
   }
@@ -289,23 +306,23 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   switch (tier) {
     case 'elite':
       youthForeignCount = rng.int(3, 5);
-      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.elite, rng);
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED.elite, rng);
       break;
     case 'strong':
       youthForeignCount = rng.int(2, 4);
-      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.strong, rng);
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED.strong, rng);
       break;
     case 'mid':
       youthForeignCount = rng.int(1, 3);
-      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.mid, rng);
+      youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED.mid, rng);
       break;
     case 'lower':
       if (club.reputation < 50) {
         youthForeignCount = rng.int(0, 1);
-        youthNaturalizedCount = 0;
+        youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED.lower, rng);
       } else {
         youthForeignCount = rng.int(0, 2);
-        youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED_CHANCE.lower, rng);
+        youthNaturalizedCount = rollNaturalized(YOUTH_NATURALIZED.lower, rng);
       }
       break;
   }
@@ -316,7 +333,12 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
   const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
 
-  const foreignOrigins = foreignOriginChoices({ club, countries, namePools });
+  const foreignOrigins = foreignOriginChoices({
+    club,
+    countries,
+    namePools,
+    leagueCountryIds: input.leagueCountryIds,
+  });
   if (foreignOrigins.length === 0) {
     throw new Error(`No foreign name pools are available for ${club.id}`);
   }
@@ -490,8 +512,8 @@ function requirePool(namePools: Record<CountryId, NamePool>, countryId: CountryI
   return pool;
 }
 
-function rollNaturalized(chance: number, rng: Rng): number {
-  return rng.chance(chance) ? 1 : 0;
+function rollNaturalized(spec: NaturalizedSpec, rng: Rng): number {
+  return rng.chance(spec.chance) ? rng.int(spec.min, spec.max) : 0;
 }
 
 function clubSlug(club: Club): string {

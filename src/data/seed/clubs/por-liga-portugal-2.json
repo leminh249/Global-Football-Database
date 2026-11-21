@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:por-maritimo",
+    "name": "C.S. Marítimo",
+    "shortName": "Marítimo",
+    "countryId": "country:por",
+    "city": "Funchal",
+    "stadium": "Estádio do Marítimo",
+    "capacity": 10932,
+    "founded": 1910,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/por-maritimo.svg",
+    "reputation": 68,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-pacos-de-ferreira",
+    "name": "F.C. Paços de Ferreira",
+    "shortName": "Paços de Ferreira",
+    "countryId": "country:por",
+    "city": "Paços de Ferreira",
+    "stadium": "Estádio Capital do Móvel",
+    "capacity": 9076,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/por-pacos-de-ferreira.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-chaves",
+    "name": "G.D. Chaves",
+    "shortName": "Chaves",
+    "countryId": "country:por",
+    "city": "Chaves",
+    "stadium": "Estádio Municipal Eng. Manuel Branco Teixeira",
+    "capacity": 8400,
+    "founded": 1949,
+    "colors": {
+      "primary": "#8A1538",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/por-chaves.svg",
+    "reputation": 67,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-vizela",
+    "name": "F.C. Vizela",
+    "shortName": "Vizela",
+    "countryId": "country:por",
+    "city": "Vizela",
+    "stadium": "Estádio do FC Vizela",
+    "capacity": 6000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#004B87",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-vizela.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-tondela",
+    "name": "C.D. Tondela",
+    "shortName": "Tondela",
+    "countryId": "country:por",
+    "city": "Tondela",
+    "stadium": "Estádio João Cardoso",
+    "capacity": 5000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/por-tondela.svg",
+    "reputation": 66,
+    "transferBudget": 1900000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-portimonense",
+    "name": "Portimonense S.C.",
+    "shortName": "Portimonense",
+    "countryId": "country:por",
+    "city": "Portimão",
+    "stadium": "Estádio Municipal de Portimão",
+    "capacity": 6204,
+    "founded": 1914,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-portimonense.svg",
+    "reputation": 66,
+    "transferBudget": 1900000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-leixoes",
+    "name": "Leixões S.C.",
+    "shortName": "Leixões",
+    "countryId": "country:por",
+    "city": "Matosinhos",
+    "stadium": "Estádio do Mar",
+    "capacity": 9730,
+    "founded": 1907,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-leixoes.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:por-feirense",
+    "name": "C.D. Feirense",
+    "shortName": "Feirense",
+    "countryId": "country:por",
+    "city": "Santa Maria da Feira",
+    "stadium": "Estádio Marcolino de Castro",
+    "capacity": 5401,
+    "founded": 1918,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/por-feirense.svg",
+    "reputation": 64,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:por-liga-portugal-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]
