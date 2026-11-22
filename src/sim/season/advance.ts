@@ -143,6 +143,7 @@ function simulateInternationalFixture(
       internationalContext: {
         strengthTier: homeNt.strengthTier,
         isNeutralVenue: Boolean(fixture.isNeutralVenue),
+        isVenueHost: fixture.venueHostId === homeNt.id,
       },
     },
     away: {
@@ -152,6 +153,7 @@ function simulateInternationalFixture(
       internationalContext: {
         strengthTier: awayNt.strengthTier,
         isNeutralVenue: Boolean(fixture.isNeutralVenue),
+        isVenueHost: fixture.venueHostId === awayNt.id,
       },
     },
     referee,

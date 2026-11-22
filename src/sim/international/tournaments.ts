@@ -9,7 +9,7 @@ import type {
   Season,
   Standing,
 } from '../../domain/types';
-import type { Rng } from '../rng';
+import { createRng, type Rng } from '../rng';
 import { getOffseasonDate } from '../schedule/calendar';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
@@ -24,6 +24,7 @@ import {
   resolveWorldCupQualifiedTeams,
   selectWorldCupHosts,
 } from './qualifiers';
+import { pickVenueHost } from './venues';
 
 const GROUP_LETTERS = 'ABCDEFGHIJKLMNOP';
 
@@ -408,8 +409,9 @@ export function initializeSummerTournaments(
         const date = getOffseasonDate(season.year, offWeek, matchday);
 
         for (const pair of rounds[r]) {
+          const fixtureId = `fixture:${season.id}:${spec.competitionId}:${groupName}:r${r + 1}:${pair.homeClubId}:${pair.awayClubId}`;
           const fixture: Fixture = {
-            id: `fixture:${season.id}:${spec.competitionId}:${groupName}:r${r + 1}:${pair.homeClubId}:${pair.awayClubId}`,
+            id: fixtureId,
             seasonId: season.id,
             competitionId: spec.competitionId,
             week,
@@ -426,6 +428,12 @@ export function initializeSummerTournaments(
             group: groupName,
             isInternational: true,
             isNeutralVenue: isNeutral,
+            venueHostId: pickVenueHost(
+              hosts,
+              pair.homeClubId,
+              pair.awayClubId,
+              createRng(`${fixtureId}:venue`),
+            ) ?? undefined,
           };
           season.fixtures.push(fixture);
         }
@@ -479,10 +487,12 @@ function scheduleKnockoutRound(
 ): void {
   const week1 = SEASON_WEEKS + Math.min(8, offWeek);
   const date1 = getOffseasonDate(season.year, Math.min(8, offWeek), 1);
+  const hosts = season.tournamentHosts?.[spec.competitionId] ?? [];
 
   for (let i = 0; i < pairs.length; i += 1) {
     const [home, away] = pairs[i];
     const id1 = `fixture:${season.id}:${spec.competitionId}:${stage}:t${i + 1}:l1:${home}:${away}`;
+    const venueHostId = pickVenueHost(hosts, home, away, createRng(`${id1}:venue`)) ?? undefined;
     if (!season.fixtures.some((f) => f.id === id1)) {
       season.fixtures.push({
         id: id1,
@@ -501,6 +511,7 @@ function scheduleKnockoutRound(
         leg: twoLegged ? 1 : null,
         isInternational: true,
         isNeutralVenue: !twoLegged,
+        venueHostId,
       });
     }
 
@@ -527,6 +538,7 @@ function scheduleKnockoutRound(
           leg: 2,
           isInternational: true,
           isNeutralVenue: false,
+          venueHostId,
         });
       }
     }

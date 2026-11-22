@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { gameStateSchema } from '../../domain/schema';
 import type { Club, Country, NationalTeam } from '../../domain/types';
 import { makeClub, makeCountry, makeGameState } from '../../test/fixtures';
-import { deriveNationalTeamVenue } from './venues';
+import { createRng } from '../rng';
+import { deriveNationalTeamVenue, pickVenueHost } from './venues';
 
 function nationalTeam(overrides: Partial<NationalTeam> = {}): NationalTeam {
   return {
@@ -52,5 +53,22 @@ describe('sim/international/venues', () => {
     });
 
     expect(gameStateSchema.safeParse(state).success).toBe(true);
+  });
+});
+
+describe('sim/international/venues pickVenueHost', () => {
+  it('prefers a host that is playing in the fixture', () => {
+    expect(pickVenueHost(['nt:a', 'nt:b', 'nt:c'], 'nt:x', 'nt:b', createRng('venue-1')))
+      .toBe('nt:b');
+  });
+
+  it('picks one of the hosts when neither side is hosting', () => {
+    const hosts = ['nt:a', 'nt:b', 'nt:c'];
+    const host = pickVenueHost(hosts, 'nt:x', 'nt:y', createRng('venue-2'));
+    expect(hosts).toContain(host);
+  });
+
+  it('returns null when there are no hosts', () => {
+    expect(pickVenueHost([], 'nt:x', 'nt:y', createRng('venue-3'))).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
-import type { CountryId, GameState } from '../../domain/types';
+import type { CountryId, GameState, NationalTeamId } from '../../domain/types';
+import type { Rng } from '../rng';
 
 export function deriveNationalTeamVenue(
   state: GameState,
@@ -13,4 +14,16 @@ export function deriveNationalTeamVenue(
 
   const name = state.countries[countryId]?.name ?? countryId;
   return { stadium: `${name} National Stadium`, city: name };
+}
+
+export function pickVenueHost(
+  hosts: readonly NationalTeamId[],
+  home: NationalTeamId,
+  away: NationalTeamId,
+  rng: Rng,
+): NationalTeamId | null {
+  if (hosts.length === 0) return null;
+  if (hosts.includes(home)) return home;
+  if (hosts.includes(away)) return away;
+  return rng.pick(hosts);
 }

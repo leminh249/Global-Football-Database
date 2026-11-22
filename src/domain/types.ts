@@ -351,6 +351,8 @@ export interface Fixture {
   group?: string;
   isInternational?: boolean;
   isNeutralVenue?: boolean;
+  /** National team whose stadium hosts this fixture (Euro / World Cup only). */
+  venueHostId?: NationalTeamId;
 }
 
 export interface Lineup {

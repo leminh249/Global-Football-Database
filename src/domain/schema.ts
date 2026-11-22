@@ -340,6 +340,7 @@ const fixtureSchema = z.object({
   group: z.string().optional(),
   isInternational: z.boolean().optional(),
   isNeutralVenue: z.boolean().optional(),
+  venueHostId: idSchema.optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
     ctx.addIssue({
