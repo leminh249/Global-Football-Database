@@ -233,7 +233,7 @@ describe('sim/international/tournaments', () => {
     }
   });
 
-  it('assigns 1-4 confederation-eligible hosts to continental tournaments', () => {
+  it('assigns hosts only to the World Cup and Euro, not other tournaments', () => {
     const state = makeTournamentState(2027, 160);
     const season = state.seasons[0];
     initializeSummerTournaments(state, season, createRng('hosts-2028'));
@@ -247,30 +247,18 @@ describe('sim/international/tournaments', () => {
       expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('UEFA');
     }
 
-    const copaHosts = season.tournamentHosts?.['competition:conmebol-copa-america'] ?? [];
-    expect(copaHosts.length).toBeGreaterThanOrEqual(1);
-    expect(copaHosts.length).toBeLessThanOrEqual(4);
-    for (const host of copaHosts) {
-      expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('CONMEBOL');
-    }
-
-    const ofcHosts = season.tournamentHosts?.['competition:ofc-nations-cup'] ?? [];
-    expect(ofcHosts.length).toBeGreaterThanOrEqual(1);
-    expect(ofcHosts.length).toBeLessThanOrEqual(4);
-    for (const host of ofcHosts) {
-      expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('OFC');
-    }
+    // Hosts and host venues are scoped to the World Cup and Euro only.
+    expect(season.tournamentHosts?.['competition:conmebol-copa-america']).toBeUndefined();
+    expect(season.tournamentHosts?.['competition:ofc-nations-cup']).toBeUndefined();
+    expect(season.fixtures.some(
+      (f) => f.competitionId === 'competition:conmebol-copa-america' && f.venueHostId,
+    )).toBe(false);
 
     const asiaState = makeTournamentState(2026, 160);
     const asiaSeason = asiaState.seasons[0];
     initializeSummerTournaments(asiaState, asiaSeason, createRng('hosts-2027'));
 
-    const asianHosts = asiaSeason.tournamentHosts?.['competition:afc-asian-cup'] ?? [];
-    expect(asianHosts.length).toBeGreaterThanOrEqual(1);
-    expect(asianHosts.length).toBeLessThanOrEqual(4);
-    for (const host of asianHosts) {
-      expect(asiaState.countries[asiaState.nationalTeams![host].countryId].confederation).toBe('AFC');
-    }
+    expect(asiaSeason.tournamentHosts?.['competition:afc-asian-cup']).toBeUndefined();
   });
 });
 
@@ -328,5 +316,34 @@ describe('sim/international/tournaments early draw', () => {
 
     expect(() => revealSummerTournamentDraws(state, season, createRng('sparse-draw'))).not.toThrow();
     expect(season.tournamentDraws?.[WC]).toBeUndefined();
+  });
+
+  it('persists a draw for a legacy save that never revealed one', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+
+    initializeSummerTournaments(state, season, createRng('legacy-draw'));
+
+    const draw = season.tournamentDraws?.[WC];
+    expect(draw).toBeDefined();
+    expect(Object.values(draw!.groups).flat().sort()).toEqual([...season.competitionClubs[WC]].sort());
+  });
+
+  it('replaces drawn teams that went inactive before the off-season', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+    revealSummerTournamentDraws(state, season, createRng('stale-draw'));
+    const drawn = Object.values(season.tournamentDraws![WC].groups).flat();
+    const deactivated = drawn[drawn.length - 1];
+    state.nationalTeams![deactivated].active = false;
+
+    initializeSummerTournaments(state, season, createRng('revalidate-draw'));
+
+    const field = Object.values(season.tournamentDraws![WC].groups).flat();
+    expect(field).not.toContain(deactivated);
+    expect(field.every((id) => state.nationalTeams![id].active)).toBe(true);
+    expect(season.fixtures.some(
+      (f) => f.competitionId === WC && (f.homeClubId === deactivated || f.awayClubId === deactivated),
+    )).toBe(false);
   });
 });

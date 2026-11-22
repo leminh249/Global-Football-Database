@@ -108,4 +108,12 @@ describe('getFixtureVenueLabel', () => {
     const { game } = drawState(true);
     expect(getFixtureVenueLabel(game, makeFixture())).toBeNull();
   });
+
+  it('falls back to a national stadium for a legacy host without a stadium', () => {
+    const { game } = drawState(true);
+    const host = game.nationalTeams![team('country:aa').id];
+    delete host.stadium;
+    expect(getFixtureVenueLabel(game, makeFixture({ venueHostId: host.id })))
+      .toContain('National Stadium');
+  });
 });

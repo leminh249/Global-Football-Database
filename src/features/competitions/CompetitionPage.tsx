@@ -178,7 +178,7 @@ function TablePanel({
           {' '}Single-leg knockout across all Tier 1 and Tier 2 clubs in the country.
         </p>
         <Card title="Knockout bracket">
-          <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+          <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
         </Card>
       </div>
     );
@@ -307,7 +307,7 @@ function TablePanel({
 
         {competition.type !== 'international_friendly' && competition.format !== 'round_robin' ? (
           <Card title="Knockout bracket">
-            <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+            <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
           </Card>
         ) : null}
       </div>
@@ -444,7 +444,7 @@ function TablePanel({
 
       {competition.type === 'continental' ? (
         <Card title="Knockout bracket">
-          <KnockoutBracket game={game} season={season} competitionId={competition.id} />
+          <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
         </Card>
       ) : null}
 
@@ -827,7 +827,7 @@ export function CompetitionPage() {
             label: 'Table',
             panel: <TablePanel game={game} season={season} competition={competition} />,
           },
-          ...(season.tournamentDraws?.[competition.id]
+          ...(competition.id === 'competition:fifa-world-cup' || competition.id === 'competition:uefa-euro'
             ? [{
               value: 'draw',
               label: 'Draw',

@@ -8,6 +8,7 @@ import type {
   NationalTeamId,
   Season,
   Standing,
+  TournamentDraw,
 } from '../../domain/types';
 import { createRng, type Rng } from '../rng';
 import { getOffseasonDate } from '../schedule/calendar';
@@ -284,6 +285,31 @@ const DRAWN_TOURNAMENTS = new Set([
   'competition:uefa-euro',
 ]);
 
+/** Keeps a revealed field in sync if a drawn nation deactivates before summer. */
+function revalidateDraw(state: GameState, draw: TournamentDraw): TournamentDraw {
+  const groups = Object.fromEntries(
+    Object.entries(draw.groups).map(([name, members]) => [name, [...members]]),
+  );
+  if (Object.values(groups).flat().every((id) => state.nationalTeams?.[id]?.active)) {
+    return draw;
+  }
+
+  const used = new Set(Object.values(groups).flat());
+  const replacements = activeTeamsForTier(state, 'senior')
+    .filter((team) => !used.has(team.id))
+    .map((team) => team.id);
+  let cursor = 0;
+  for (const name of Object.keys(groups)) {
+    groups[name] = groups[name].map((id) => (
+      state.nationalTeams?.[id]?.active ? id : replacements[cursor++] ?? id
+    ));
+  }
+  return {
+    hosts: draw.hosts.filter((id) => state.nationalTeams?.[id]?.active),
+    groups,
+  };
+}
+
 /** Reveals hosts and groups before any summer fixtures exist. Idempotent. */
 export function revealSummerTournamentDraws(
   state: GameState,
@@ -345,12 +371,15 @@ export function initializeSummerTournaments(
     // Skip if already initialized this season
     if (season.fixtures.some((f) => f.competitionId === spec.competitionId)) continue;
 
-    const draw = season.tournamentDraws?.[spec.competitionId];
+    const isDrawn = DRAWN_TOURNAMENTS.has(spec.competitionId);
+    const storedDraw = season.tournamentDraws?.[spec.competitionId];
     let participants: NationalTeamId[];
     let groups: Record<string, NationalTeamId[]>;
     let hosts: NationalTeamId[];
 
-    if (draw) {
+    if (storedDraw) {
+      const draw = revalidateDraw(state, storedDraw);
+      season.tournamentDraws![spec.competitionId] = draw;
       groups = draw.groups;
       participants = Object.values(groups).flat();
       hosts = draw.hosts;
@@ -358,7 +387,9 @@ export function initializeSummerTournaments(
       participants = selectParticipants(state, season, spec, worldCupTeams);
       if (participants.length < 4) continue;
 
-      if (spec.kind === 'world_cup') {
+      if (!isDrawn) {
+        hosts = [];
+      } else if (spec.kind === 'world_cup') {
         hosts = getWorldCupHostIds(state)
           .filter((id) => state.nationalTeams?.[id]?.active);
         if (hosts.length === 0) {
@@ -385,8 +416,14 @@ export function initializeSummerTournaments(
     }
 
     if (participants.length < 4) continue;
-    season.tournamentHosts = season.tournamentHosts ?? {};
-    season.tournamentHosts[spec.competitionId] = hosts;
+    if (isDrawn) {
+      season.tournamentHosts = season.tournamentHosts ?? {};
+      season.tournamentHosts[spec.competitionId] = hosts;
+      if (!storedDraw) {
+        season.tournamentDraws = season.tournamentDraws ?? {};
+        season.tournamentDraws[spec.competitionId] = { hosts, groups };
+      }
+    }
     if (spec.kind === 'world_cup') {
       for (const id of participants) worldCupTeams.add(id);
     }
