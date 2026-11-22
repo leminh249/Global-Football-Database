@@ -1,0 +1,332 @@
+import { describe, expect, it } from 'vitest';
+import { loadCountries } from '../../data/seedData';
+import { SEASON_WEEKS } from '../../domain/constants';
+import type { Fixture, GameState, NationalTeam, Season } from '../../domain/types';
+import { createRng } from '../rng';
+import { INTERNATIONAL_COMPETITIONS } from './competitions';
+import { seedFifaPoints } from './rankings';
+import {
+  advanceSummerTournamentStages,
+  initializeSummerTournaments,
+  revealSummerTournamentDraws,
+} from './tournaments';
+
+function makeTournamentState(seasonYear: number, activeCount = 120): GameState {
+  const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+  const nationalTeams: Record<string, NationalTeam> = {};
+  const sorted = Object.values(countries).sort((a, b) => (a.fifaRank ?? 211) - (b.fifaRank ?? 211));
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    const c = sorted[i];
+    const rank = c.fifaRank ?? i + 1;
+    const active = i < activeCount;
+    for (const tier of ['senior', 'u20'] as const) {
+      nationalTeams[`nt:${tier}:${c.id}`] = {
+        id: `nt:${tier}:${c.id}`,
+        countryId: c.id,
+        tier,
+        active,
+        fifaPoints: seedFifaPoints(rank),
+        fifaRank: rank,
+        previousFifaRank: rank,
+        strengthTier: rank <= 30 ? 'strong' : rank <= 100 ? 'average' : 'weak',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      };
+    }
+  }
+
+  const season: Season = {
+    id: `${seasonYear}-${String((seasonYear + 1) % 100).padStart(2, '0')}`,
+    year: seasonYear,
+    currentWeek: SEASON_WEEKS,
+    phase: 'offseason',
+    offseasonWeek: 0,
+    competitionClubs: {},
+    continentalStages: {},
+    fixtures: [],
+    standings: {},
+    matches: {},
+    transfers: [],
+    freeAgentPlayerIds: [],
+    freeAgentStaffIds: [],
+  };
+
+  return {
+    schemaVersion: 1,
+    seed: `tourney-${seasonYear}`,
+    createdAt: '2025-08-01T00:00:00Z',
+    updatedAt: '2025-08-01T00:00:00Z',
+    countries,
+    competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+    clubs: {},
+    nationalTeams,
+    players: {},
+    staff: {},
+    referees: {},
+    seasons: [season],
+    currentSeasonId: season.id,
+  };
+}
+
+function fakeCompleteWeek(season: Season, week: number): void {
+  for (const f of season.fixtures) {
+    if (f.week !== week || f.status === 'completed') continue;
+    f.status = 'completed';
+    f.homeScore = 2;
+    f.awayScore = 1;
+    f.matchId = `match:${f.id}`;
+    season.matches[f.matchId] = {
+      id: f.matchId,
+      fixtureId: f.id,
+      competitionId: f.competitionId,
+      week: f.week,
+      date: f.date,
+      homeClubId: f.homeClubId,
+      awayClubId: f.awayClubId,
+      homeScore: 2,
+      awayScore: 1,
+      homePenaltyScore: null,
+      awayPenaltyScore: null,
+      duration: 90,
+      status: 'completed',
+      homeLineup: { formation: '4-3-3', starters: [], bench: [], captainId: '' },
+      awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: '' },
+      homeCoachId: 'staff:1',
+      awayCoachId: 'staff:2',
+      refereeId: 'ref:1',
+      events: [],
+      stats: {
+        home: { possession: 50, shots: 10, shotsOnTarget: 5, corners: 4, fouls: 10, offsides: 1, yellowCards: 1, redCards: 0, xg: 1.5 },
+        away: { possession: 50, shots: 8, shotsOnTarget: 3, corners: 3, fouls: 10, offsides: 1, yellowCards: 1, redCards: 0, xg: 0.9 },
+      },
+      playerRatings: {},
+    };
+
+    if (f.stage === 'group_stage') {
+      const rows = season.standings[f.competitionId];
+      if (rows) {
+        for (const r of rows) {
+          if (r.clubId === f.homeClubId) {
+            r.played += 1; r.won += 1; r.goalsFor += 2; r.goalsAgainst += 1; r.points += 3;
+          } else if (r.clubId === f.awayClubId) {
+            r.played += 1; r.lost += 1; r.goalsFor += 1; r.goalsAgainst += 2;
+          }
+        }
+      }
+    }
+  }
+}
+
+describe('sim/international/tournaments', () => {
+  it('runs 32-team FIFA World Cup (8 groups of 4 -> R16 -> QF -> SF -> 3rd & Final) in summer 2026', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+    const rng = createRng('wc-2026');
+
+    initializeSummerTournaments(state, season, rng);
+
+    const wcTeams = season.competitionClubs['competition:fifa-world-cup'];
+    expect(wcTeams).toHaveLength(32);
+
+    const hosts = season.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
+    expect(hosts.length).toBeGreaterThanOrEqual(1);
+    expect(hosts.length).toBeLessThanOrEqual(4);
+    for (const host of hosts) {
+      expect(wcTeams).toContain(host);
+    }
+
+    const wcStandings = season.standings['competition:fifa-world-cup'];
+    const groups = new Set(wcStandings.map((r) => r.group));
+    expect(groups.size).toBe(8);
+
+    // Every host is seeded into its own group.
+    const hostGroups = new Set(
+      wcStandings.filter((r) => hosts.includes(r.clubId)).map((r) => r.group),
+    );
+    expect(hostGroups.size).toBe(hosts.length);
+
+    // Verify Wiki World Cup draw rules: 4 teams per group, max 1 per non-UEFA confed, max 2 UEFA
+    for (const g of groups) {
+      const members = wcStandings.filter((r) => r.group === g);
+      expect(members).toHaveLength(4);
+      const confCounts = new Map<string, number>();
+      for (const m of members) {
+        const nt = state.nationalTeams![m.clubId];
+        const conf = state.countries[nt.countryId].confederation;
+        confCounts.set(conf, (confCounts.get(conf) ?? 0) + 1);
+      }
+      for (const [conf, count] of confCounts) {
+        if (conf === 'UEFA') expect(count).toBeLessThanOrEqual(2);
+        else expect(count).toBeLessThanOrEqual(1);
+      }
+    }
+
+    for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
+      fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
+      advanceSummerTournamentStages(state, season, offWeek, rng);
+    }
+
+    const wcFixtures = season.fixtures.filter((f: Fixture) => f.competitionId === 'competition:fifa-world-cup');
+    expect(wcFixtures.some((f) => f.stage === 'round_of_16')).toBe(true);
+    expect(wcFixtures.some((f) => f.stage === 'quarter_final')).toBe(true);
+    expect(wcFixtures.some((f) => f.stage === 'semi_final')).toBe(true);
+    expect(wcFixtures.some((f) => f.stage === 'third_place')).toBe(true);
+    expect(wcFixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
+
+    const winners = Object.values(state.nationalTeams!).filter((t) =>
+      t.honors.some((h) => h.competitionId === 'competition:fifa-world-cup' && h.placement === 'winner'),
+    );
+    expect(winners).toHaveLength(1);
+  });
+
+  it('runs U-20 World Cup with 4 groups of 6 teams (24 teams) in summer 2027', () => {
+    const state = makeTournamentState(2026, 160);
+    const season = state.seasons[0];
+    const rng = createRng('u20-2027');
+
+    initializeSummerTournaments(state, season, rng);
+
+    const u20Teams = season.competitionClubs['competition:fifa-u20-world-cup'];
+    expect(u20Teams).toHaveLength(24);
+
+    const u20Standings = season.standings['competition:fifa-u20-world-cup'];
+    const groupCounts = new Map<string, number>();
+    for (const row of u20Standings) {
+      groupCounts.set(row.group!, (groupCounts.get(row.group!) ?? 0) + 1);
+    }
+    expect(groupCounts.size).toBe(4);
+    for (const count of groupCounts.values()) {
+      expect(count).toBe(6);
+    }
+
+    for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
+      fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
+      advanceSummerTournamentStages(state, season, offWeek, rng);
+    }
+
+    const u20Fixtures = season.fixtures.filter((f) => f.competitionId === 'competition:fifa-u20-world-cup');
+    expect(u20Fixtures.some((f) => f.stage === 'quarter_final')).toBe(true);
+    expect(u20Fixtures.some((f) => f.stage === 'semi_final')).toBe(true);
+    expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
+  });
+
+  it('scales down U-20 World Cup cleanly to 12 teams (2 groups of 6) when sparse', () => {
+    const state = makeTournamentState(2026, 14);
+    const season = state.seasons[0];
+    const rng = createRng('u20-sparse');
+
+    initializeSummerTournaments(state, season, rng);
+
+    const u20Teams = season.competitionClubs['competition:fifa-u20-world-cup'];
+    expect(u20Teams).toHaveLength(12);
+    const groupCounts = new Map<string, number>();
+    for (const row of season.standings['competition:fifa-u20-world-cup']) {
+      groupCounts.set(row.group!, (groupCounts.get(row.group!) ?? 0) + 1);
+    }
+    expect(groupCounts.size).toBe(2);
+    for (const count of groupCounts.values()) {
+      expect(count).toBe(6);
+    }
+  });
+
+  it('assigns 1-4 confederation-eligible hosts to continental tournaments', () => {
+    const state = makeTournamentState(2027, 160);
+    const season = state.seasons[0];
+    initializeSummerTournaments(state, season, createRng('hosts-2028'));
+
+    const euroHosts = season.tournamentHosts?.['competition:uefa-euro'] ?? [];
+    expect(euroHosts.length).toBeGreaterThanOrEqual(1);
+    expect(euroHosts.length).toBeLessThanOrEqual(4);
+    const euroTeams = season.competitionClubs['competition:uefa-euro'];
+    for (const host of euroHosts) {
+      expect(euroTeams).toContain(host);
+      expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('UEFA');
+    }
+
+    const copaHosts = season.tournamentHosts?.['competition:conmebol-copa-america'] ?? [];
+    expect(copaHosts.length).toBeGreaterThanOrEqual(1);
+    expect(copaHosts.length).toBeLessThanOrEqual(4);
+    for (const host of copaHosts) {
+      expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('CONMEBOL');
+    }
+
+    const ofcHosts = season.tournamentHosts?.['competition:ofc-nations-cup'] ?? [];
+    expect(ofcHosts.length).toBeGreaterThanOrEqual(1);
+    expect(ofcHosts.length).toBeLessThanOrEqual(4);
+    for (const host of ofcHosts) {
+      expect(state.countries[state.nationalTeams![host].countryId].confederation).toBe('OFC');
+    }
+
+    const asiaState = makeTournamentState(2026, 160);
+    const asiaSeason = asiaState.seasons[0];
+    initializeSummerTournaments(asiaState, asiaSeason, createRng('hosts-2027'));
+
+    const asianHosts = asiaSeason.tournamentHosts?.['competition:afc-asian-cup'] ?? [];
+    expect(asianHosts.length).toBeGreaterThanOrEqual(1);
+    expect(asianHosts.length).toBeLessThanOrEqual(4);
+    for (const host of asianHosts) {
+      expect(asiaState.countries[asiaState.nationalTeams![host].countryId].confederation).toBe('AFC');
+    }
+  });
+});
+
+describe('sim/international/tournaments early draw', () => {
+  const WC = 'competition:fifa-world-cup';
+
+  it('reveals World Cup hosts and groups without creating fixtures', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+
+    revealSummerTournamentDraws(state, season, createRng('reveal-wc'));
+
+    const draw = season.tournamentDraws?.[WC];
+    expect(draw).toBeDefined();
+    expect(draw!.hosts.length).toBeGreaterThanOrEqual(1);
+    expect(draw!.hosts.length).toBeLessThanOrEqual(4);
+    expect(Object.keys(draw!.groups)).toHaveLength(8);
+    expect(Object.values(draw!.groups).flat()).toHaveLength(32);
+    expect(season.fixtures.filter((f) => f.competitionId === WC)).toHaveLength(0);
+  });
+
+  it('does not redraw an already revealed tournament', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+    revealSummerTournamentDraws(state, season, createRng('reveal-once'));
+    const revealed = JSON.stringify(season.tournamentDraws?.[WC]);
+
+    revealSummerTournamentDraws(state, season, createRng('reveal-twice'));
+
+    expect(JSON.stringify(season.tournamentDraws?.[WC])).toBe(revealed);
+  });
+
+  it('uses the revealed groups when the tournament is initialized', () => {
+    const state = makeTournamentState(2025, 160);
+    const season = state.seasons[0];
+    revealSummerTournamentDraws(state, season, createRng('reveal-consumed'));
+    const draw = season.tournamentDraws![WC];
+    const revealed = JSON.stringify(draw);
+
+    initializeSummerTournaments(state, season, createRng('different-draw-rng'));
+
+    expect(JSON.stringify(season.tournamentDraws?.[WC])).toBe(revealed);
+    const groupFixtures = season.fixtures.filter((f) => f.competitionId === WC && f.stage === 'group_stage');
+    expect(groupFixtures.length).toBeGreaterThan(0);
+    for (const fixture of groupFixtures) {
+      const members = draw.groups[fixture.group ?? ''] ?? [];
+      expect(members).toContain(fixture.homeClubId);
+      expect(members).toContain(fixture.awayClubId);
+    }
+  });
+
+  it('skips the draw in a world with too few active teams', () => {
+    const state = makeTournamentState(2025, 3);
+    const season = state.seasons[0];
+
+    expect(() => revealSummerTournamentDraws(state, season, createRng('sparse-draw'))).not.toThrow();
+    expect(season.tournamentDraws?.[WC]).toBeUndefined();
+  });
+});

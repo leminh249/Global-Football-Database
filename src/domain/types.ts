@@ -422,6 +422,11 @@ export interface Transfer {
   salary: number;
 }
 
+export interface TournamentDraw {
+  hosts: NationalTeamId[];
+  groups: Record<string, NationalTeamId[]>;
+}
+
 export interface Season {
   id: SeasonId;
   year: number;
@@ -432,6 +437,8 @@ export interface Season {
   continentalStages: Record<CompetitionId, ContinentalStage>;
   /** Host nations for this season's summer international tournaments. */
   tournamentHosts?: Record<CompetitionId, NationalTeamId[]>;
+  /** Groups drawn before the summer tournaments begin. */
+  tournamentDraws?: Record<CompetitionId, TournamentDraw>;
   fixtures: Fixture[];
   standings: Record<CompetitionId, Standing[]>;
   matches: Record<MatchId, Match>;

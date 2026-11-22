@@ -482,6 +482,10 @@ const seasonSchema = z.object({
   competitionClubs: z.record(z.string(), z.array(idSchema)),
   continentalStages: z.record(z.string(), continentalStageSchema),
   tournamentHosts: z.record(z.string(), z.array(idSchema)).optional(),
+  tournamentDraws: z.record(z.string(), z.object({
+    hosts: z.array(idSchema),
+    groups: z.record(z.string(), z.array(idSchema)),
+  })).optional(),
   fixtures: z.array(fixtureSchema),
   standings: z.record(z.string(), z.array(standingSchema)),
   matches: z.record(z.string(), matchSchema),

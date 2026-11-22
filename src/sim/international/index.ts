@@ -102,6 +102,7 @@ export { scheduleFriendliesForBreakWeek } from './friendlies';
 export {
   initializeSummerTournaments,
   advanceSummerTournamentStages,
+  revealSummerTournamentDraws,
 } from './tournaments';
 export {
   INTERNATIONAL_COMPETITIONS,
