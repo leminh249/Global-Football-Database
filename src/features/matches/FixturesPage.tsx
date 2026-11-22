@@ -8,20 +8,25 @@ import {
   Card,
   Combobox,
   EmptyState,
+  Input,
   PageHeader,
   Select,
 } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import { isNationalTeamId } from '../../domain/teams';
-import type { Fixture, GameState, Match } from '../../domain/types';
+import type { Fixture, FixtureStage, GameState, Match } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
+import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
 import { getFilteredFixtures } from '../queries';
 import { formatMatchScore } from './scoreFormat';
 
 const PAGE_STEP = 100;
 const WEEKS = Array.from({ length: 34 }, (_, index) => index + 1);
+const STAGE_OPTIONS: FixtureStage[] = [
+  'group_stage', 'preliminary', 'round_of_32', 'playoff', 'round_of_16',
+  'quarter_final', 'semi_final', 'third_place', 'final',
+];
 
 function groupByDate(fixtures: Fixture[]): Array<{ date: string; fixtures: Fixture[] }> {
   const groups = new Map<string, Fixture[]>();
@@ -66,6 +71,12 @@ function FixtureRow({
         ) : null}
         <span aria-hidden="true">·</span>
         <span>Week {fixture.week}</span>
+        {fixture.isInternational && getFixtureStageLabel(fixture.stage) ? (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{getFixtureStageLabel(fixture.stage)}</span>
+          </>
+        ) : null}
         {venue ? <span>· {venue}</span> : null}
         <Badge tone={completed ? 'success' : 'neutral'}>
           {completed ? 'Completed' : 'Scheduled'}
@@ -137,6 +148,8 @@ export function FixturesPage() {
   const [competitionId, setCompetitionId] = useState('all');
   const [week, setWeek] = useState<number | 'all' | null>(null);
   const [clubId, setClubId] = useState('all');
+  const [stage, setStage] = useState<FixtureStage | 'all'>('all');
+  const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(PAGE_STEP);
 
   const seasons = useMemo(
@@ -215,13 +228,27 @@ export function FixturesPage() {
         onRemove: () => { setWeek('all'); resetVisible(); },
       });
     }
+    if (stage !== 'all') {
+      list.push({
+        label: `Round: ${getFixtureStageLabel(stage) ?? stage}`,
+        onRemove: () => { setStage('all'); resetVisible(); },
+      });
+    }
+    if (search.trim()) {
+      list.push({
+        label: `Search: ${search.trim()}`,
+        onRemove: () => { setSearch(''); resetVisible(); },
+      });
+    }
     return list;
-  }, [competitionId, clubId, effectiveWeek, game]);
+  }, [competitionId, clubId, effectiveWeek, stage, search, game]);
   const fixtures = getFilteredFixtures(game, {
     seasonId: season.id,
     competitionId: competitionId === 'all' ? undefined : competitionId,
     week: effectiveWeek === 'all' ? undefined : effectiveWeek,
     clubId: clubId === 'all' ? undefined : clubId,
+    stage: stage === 'all' ? undefined : stage,
+    search: search.trim() || undefined,
   });
   const visibleFixtures = fixtures.slice(0, limit);
   const groups = groupByDate(visibleFixtures);
@@ -238,7 +265,7 @@ export function FixturesPage() {
       />
 
       <Card>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
           <Select
             label="Season"
             value={season.id}
@@ -291,6 +318,29 @@ export function FixturesPage() {
               resetVisible();
             }}
           />
+          <Select
+            label="Stage / round"
+            value={stage}
+            onChange={(event) => {
+              setStage(event.target.value as FixtureStage | 'all');
+              resetVisible();
+            }}
+          >
+            <option value="all">All rounds</option>
+            {STAGE_OPTIONS.map((option) => (
+              <option key={option} value={option}>{getFixtureStageLabel(option)}</option>
+            ))}
+          </Select>
+          <Input
+            label="Search fixtures"
+            type="search"
+            value={search}
+            placeholder="Team, competition, or round..."
+            onChange={(event) => {
+              setSearch(event.target.value);
+              resetVisible();
+            }}
+          />
         </div>
 
         {activeFilters.length > 0 && (
@@ -318,6 +368,8 @@ export function FixturesPage() {
                 setCompetitionId('all');
                 setClubId('all');
                 setWeek('all');
+                setStage('all');
+                setSearch('');
                 resetVisible();
               }}
               className="ml-1 text-xs text-[var(--accent)] hover:underline focus:outline-none cursor-pointer"
@@ -334,7 +386,7 @@ export function FixturesPage() {
       {fixtures.length === 0 ? (
         <EmptyState
           title="No fixtures match these filters."
-          description="Try another season, competition, week, or club."
+          description="Try another season, competition, week, club, round, or search term."
         />
       ) : (
         <div className="space-y-5">

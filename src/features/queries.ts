@@ -2,16 +2,19 @@ import type {
   ClubId,
   CompetitionId,
   Fixture,
+  FixtureStage,
   GameState,
   Match,
   MatchEvent,
   MatchId,
+  NationalTeamId,
   PlayerId,
   RefereeId,
   Season,
   SeasonId,
   Standing,
 } from '../domain/types';
+import { getFixtureStageLabel } from './display';
 import { getMatchWinner } from '../sim/match/knockout';
 import { sortStandings } from '../sim/season/standings';
 
@@ -65,6 +68,8 @@ export interface FixtureFilter {
   competitionId?: CompetitionId;
   week?: number;
   clubId?: ClubId;
+  stage?: FixtureStage;
+  search?: string;
 }
 
 export function getCompetitionTable(
@@ -590,6 +595,24 @@ export function getFilteredFixtures(state: GameState, filter: FixtureFilter): Fi
   const season = state.seasons.find((candidate) => candidate.id === filter.seasonId);
   if (!season) return [];
 
+  const search = filter.search?.trim().toLowerCase() ?? '';
+  const matchesSearch = (fixture: Fixture): boolean => {
+    if (!search) return true;
+    const teamNames = [fixture.homeClubId, fixture.awayClubId].flatMap((id) => {
+      const club = state.clubs[id];
+      if (club) return [club.name, club.shortName ?? ''];
+      const nationalTeam = state.nationalTeams?.[id as NationalTeamId];
+      return nationalTeam ? [state.countries[nationalTeam.countryId]?.name ?? ''] : [];
+    });
+    const competition = state.competitions[fixture.competitionId];
+    return [
+      competition?.name ?? '',
+      competition?.shortName ?? '',
+      getFixtureStageLabel(fixture.stage) ?? '',
+      ...teamNames,
+    ].some((value) => value.toLowerCase().includes(search));
+  };
+
   return season.fixtures
     .filter((fixture) => (
       (filter.competitionId === undefined || fixture.competitionId === filter.competitionId)
@@ -597,6 +620,8 @@ export function getFilteredFixtures(state: GameState, filter: FixtureFilter): Fi
       && (filter.clubId === undefined
         || fixture.homeClubId === filter.clubId
         || fixture.awayClubId === filter.clubId)
+      && (filter.stage === undefined || fixture.stage === filter.stage)
+      && matchesSearch(fixture)
     ))
     .sort((a, b) => a.week - b.week || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 }

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -49,6 +49,67 @@ describe('FixturesPage', () => {
     expect(within(list).getByText('Beta')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /2\s*[–-]\s*1|view match/i }))
       .toHaveAttribute('href', '/matches/match:1');
+  });
+
+  it('shows the round label on international cup fixtures', () => {
+    const cup = makeCompetition({
+      id: 'competition:test-cup', name: 'Test Cup', shortName: 'Test Cup',
+      type: 'international_tournament', teamCount: 2,
+    });
+    const koFixture = makeFixture({
+      id: 'fixture:ko', seasonId: 'season:2025-26', competitionId: cup.id,
+      week: 1, date: '2025-08-09', homeClubId: a.id, awayClubId: b.id,
+      stage: 'round_of_16', isInternational: true,
+    });
+    const cupSeason = makeSeason({
+      ...season, competitionClubs: { [cup.id]: [a.id, b.id] }, fixtures: [koFixture], matches: {},
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [cup.id]: cup }, clubs: { [a.id]: a, [b.id]: b },
+        seasons: [cupSeason], currentSeasonId: cupSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+    const list = screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' });
+    expect(within(list).getByText('Round of 16')).toBeInTheDocument();
+  });
+
+  it('filters fixtures by round and free-text search', () => {
+    const groupFixture = makeFixture({
+      id: 'fixture:search-group', seasonId: 'season:2025-26', competitionId: competition.id,
+      week: 1, date: '2025-08-09', homeClubId: a.id, awayClubId: b.id, stage: 'group_stage',
+    });
+    const koFixture = makeFixture({
+      id: 'fixture:search-ko', seasonId: 'season:2025-26', competitionId: competition.id,
+      week: 2, date: '2025-08-16', homeClubId: a.id, awayClubId: b.id, stage: 'round_of_16',
+    });
+    const searchSeason = makeSeason({ ...season, fixtures: [groupFixture, koFixture] });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition }, clubs: { [a.id]: a, [b.id]: b },
+        seasons: [searchSeason], currentSeasonId: searchSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+
+    const stageSelect = screen.getByLabelText('Stage / round');
+    expect(screen.getByRole('option', { name: 'Round of 16' })).toBeInTheDocument();
+
+    fireEvent.change(stageSelect, { target: { value: 'group_stage' } });
+    expect(screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' })).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Fixtures for 16 Aug 2025' })).toBeNull();
+
+    fireEvent.change(stageSelect, { target: { value: 'all' } });
+    fireEvent.change(screen.getByLabelText('Week'), { target: { value: 'all' } });
+    fireEvent.change(screen.getByLabelText('Search fixtures'), { target: { value: 'round of 16' } });
+    expect(screen.queryByRole('list', { name: 'Fixtures for 09 Aug 2025' })).toBeNull();
+    expect(screen.getByRole('list', { name: 'Fixtures for 16 Aug 2025' })).toBeInTheDocument();
   });
 
   it('includes off-season play-off weeks in the week selector and defaults off-season to all weeks', () => {
