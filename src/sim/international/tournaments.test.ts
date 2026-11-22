@@ -148,6 +148,9 @@ describe('sim/international/tournaments', () => {
       wcStandings.filter((r) => hosts.includes(r.clubId)).map((r) => r.group),
     );
     expect(hostGroups.size).toBe(hosts.length);
+    const primaryGroupLetters = ['A', 'B', 'C', 'D'].slice(0, hosts.length);
+    expect(hosts.map((id) => wcStandings.find((r) => r.clubId === id)!.group))
+      .toEqual(primaryGroupLetters);
 
     // Verify Wiki World Cup draw rules: 4 teams per group, max 1 per non-UEFA confed, max 2 UEFA
     for (const g of groups) {

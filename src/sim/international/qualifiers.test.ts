@@ -110,6 +110,36 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
   });
 
+  it('allocates the 2022 confederation slots plus hosts to a 32-team field', () => {
+    const allocations = Object.values(WORLD_CUP_SLOTS);
+    const direct = allocations.reduce((sum, slots) => sum + slots.direct, 0);
+    const playoff = allocations.reduce((sum, slots) => sum + slots.playoff, 0);
+    expect(direct).toBe(29);
+    expect(playoff).toBe(4);
+    expect(direct + playoff / 2 + 1).toBe(32);
+  });
+
+  it('only places nations with a full called-up squad into World Cup qualifying groups', () => {
+    const state = makeQualifiersState(2025);
+    for (const team of Object.values(state.nationalTeams!)) {
+      if (team.active) {
+        team.squadPlayerIds = Array.from({ length: 23 }, (_, i) => `player:${team.id}:${i}`);
+      }
+    }
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('wcq-squads'));
+
+    const groupTeamIds = season.fixtures
+      .filter((f) => f.competitionId.startsWith('competition:wcq-'))
+      .flatMap((f) => [f.homeClubId, f.awayClubId]);
+    expect(groupTeamIds.length).toBeGreaterThan(0);
+    for (const id of new Set(groupTeamIds)) {
+      const team = state.nationalTeams![id];
+      expect(team.active).toBe(true);
+      expect(team.squadPlayerIds.length).toBeGreaterThanOrEqual(21);
+    }
+  });
+
   it('resolves 32 unique qualified active nations including every host', () => {
     const state = makeQualifiersState(2025);
     const season = state.seasons[0];
@@ -135,6 +165,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     const confederation = state.countries[hostTeams[0].countryId].confederation;
     for (const team of hostTeams) {
       expect(team.active).toBe(true);
+      expect(team.fifaRank).toBeLessThanOrEqual(80);
       expect(state.countries[team.countryId].confederation).toBe(confederation);
     }
 
