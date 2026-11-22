@@ -5,6 +5,7 @@ import { EmptyState, buttonClasses } from '../../components/ui';
 import { useCareerStore } from '../../store/careerStore';
 import { ErrorBanner } from './ErrorBanner';
 import { Sidebar } from './Sidebar';
+import { SimulationBar } from './SimulationBar';
 import { TopBar } from './TopBar';
 
 function LoadingCareer() {
@@ -56,6 +57,7 @@ export function AppLayout() {
               <LoadingCareer />
             ) : (
               <div className={status === 'error' || career === null ? 'mt-6' : undefined}>
+                {career ? <SimulationBar /> : null}
                 {career || dataRoute ? (
                   <Outlet />
                 ) : (

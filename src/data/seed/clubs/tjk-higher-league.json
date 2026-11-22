@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tjk-istiklol",
+    "name": "FC Istiklol",
+    "shortName": "Istiklol",
+    "countryId": "country:tjk",
+    "city": "Dushanbe",
+    "stadium": "Republican Central Stadium",
+    "capacity": 20000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-istiklol.svg",
+    "reputation": 60,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-khujand",
+    "name": "FC Khujand",
+    "shortName": "Khujand",
+    "countryId": "country:tjk",
+    "city": "Khujand",
+    "stadium": "Spartak Stadium",
+    "capacity": 5000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-khujand.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-ravshan-kulob",
+    "name": "Ravshan Kulob",
+    "shortName": "Ravshan",
+    "countryId": "country:tjk",
+    "city": "Kulob",
+    "stadium": "Kulob Central Stadium",
+    "capacity": 20000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-ravshan-kulob.png",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-csk-pamir",
+    "name": "CSKA Pamir Dushanbe",
+    "shortName": "CSKA Pamir",
+    "countryId": "country:tjk",
+    "city": "Dushanbe",
+    "stadium": "Central Stadium",
+    "capacity": 20000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-csk-pamir.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-regar-tadaz",
+    "name": "Regar-TadAZ Tursunzoda",
+    "shortName": "Regar-TadAZ",
+    "countryId": "country:tjk",
+    "city": "Tursunzoda",
+    "stadium": "Tursunzoda Stadium",
+    "capacity": 10000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tjk-regar-tadaz.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-istaravshan",
+    "name": "Istaravshan",
+    "shortName": "Istaravshan",
+    "countryId": "country:tjk",
+    "city": "Istaravshan",
+    "stadium": "Istaravshan Arena",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-istaravshan.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-khatlon",
+    "name": "FC Khatlon",
+    "shortName": "Khatlon",
+    "countryId": "country:tjk",
+    "city": "Bokhtar",
+    "stadium": "Bokhtar Central Stadium",
+    "capacity": 10000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-khatlon.png",
+    "reputation": 47,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-eskhata",
+    "name": "Eskhata Khujand",
+    "shortName": "Eskhata",
+    "countryId": "country:tjk",
+    "city": "Khujand",
+    "stadium": "Khujand Stadium",
+    "capacity": 5000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tjk-eskhata.png",
+    "reputation": 46,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:tjk-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

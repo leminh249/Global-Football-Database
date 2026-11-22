@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:den-ac-horsens",
+    "name": "AC Horsens",
+    "shortName": "AC Horsens",
+    "countryId": "country:den",
+    "city": "Horsens",
+    "stadium": "Nordstern Arena",
+    "capacity": 10495,
+    "founded": 1994,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/den-ac-horsens.svg",
+    "reputation": 57,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-b93",
+    "name": "B.93",
+    "shortName": "B.93",
+    "countryId": "country:den",
+    "city": "Copenhagen",
+    "stadium": "Østerbro Stadion",
+    "capacity": 7000,
+    "founded": 1893,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-b93.png",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-esbjerg-fb",
+    "name": "Esbjerg fB",
+    "shortName": "Esbjerg",
+    "countryId": "country:den",
+    "city": "Esbjerg",
+    "stadium": "Blue Water Arena",
+    "capacity": 18000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-esbjerg-fb.png",
+    "reputation": 58,
+    "transferBudget": 2400000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-fc-fredericia",
+    "name": "FC Fredericia",
+    "shortName": "Fredericia",
+    "countryId": "country:den",
+    "city": "Fredericia",
+    "stadium": "Monjasa Park",
+    "capacity": 4000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/den-fc-fredericia.svg",
+    "reputation": 55,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-hb-koge",
+    "name": "HB Køge",
+    "shortName": "HB Køge",
+    "countryId": "country:den",
+    "city": "Køge",
+    "stadium": "Capelli Sport Stadion",
+    "capacity": 4000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-hb-koge.svg",
+    "reputation": 54,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-hillerod",
+    "name": "Hillerød Fodbold",
+    "shortName": "Hillerød",
+    "countryId": "country:den",
+    "city": "Hillerød",
+    "stadium": "Right to Dream Park",
+    "capacity": 10300,
+    "founded": 1937,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/den-hillerod.svg",
+    "reputation": 51,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-hobro-ik",
+    "name": "Hobro IK",
+    "shortName": "Hobro",
+    "countryId": "country:den",
+    "city": "Hobro",
+    "stadium": "DS Arena",
+    "capacity": 7500,
+    "founded": 1913,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/den-hobro-ik.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-kolding-if",
+    "name": "Kolding IF",
+    "shortName": "Kolding",
+    "countryId": "country:den",
+    "city": "Kolding",
+    "stadium": "Autocentralen Park",
+    "capacity": 10000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-kolding-if.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-naestved-bk",
+    "name": "Næstved BK",
+    "shortName": "Næstved",
+    "countryId": "country:den",
+    "city": "Næstved",
+    "stadium": "Næstved Stadion",
+    "capacity": 10000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-naestved-bk.png",
+    "reputation": 51,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:den-vendsyssel-ff",
+    "name": "Vendsyssel FF",
+    "shortName": "Vendsyssel",
+    "countryId": "country:den",
+    "city": "Hjørring",
+    "stadium": "Nord Energi Arena",
+    "capacity": 7500,
+    "founded": 2013,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/den-vendsyssel-ff.svg",
+    "reputation": 54,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:den-1st-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

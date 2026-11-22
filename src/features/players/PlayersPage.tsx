@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { ClubLogo, Flag, PositionBadge } from '../../components/domain';
+import { ClubLogo, Flag, OvrBadge, PositionBadge } from '../../components/domain';
 import {
   Badge,
   Button,
@@ -54,7 +54,7 @@ export function PlayersPage() {
   const [ageMax, setAgeMax] = useState('');
   const [minValue, setMinValue] = useState('');
   const [includeRetired, setIncludeRetired] = useState(false);
-  const [sort, setSort] = useState<PlayerSort>('name');
+  const [sort, setSort] = useState<PlayerSort>('overall');
   const [page, setPage] = useState(1);
 
   const season = useMemo(() => (game ? currentSeason(game) : null), [game]);
@@ -245,7 +245,7 @@ export function PlayersPage() {
     setAgeMax('');
     setMinValue('');
     setIncludeRetired(false);
-    setSort('name');
+    setSort('overall');
     setPage(1);
   }
 
@@ -309,9 +309,9 @@ export function PlayersPage() {
     },
     {
       key: 'overall',
-      header: 'Overall',
+      header: 'OVR',
       align: 'right',
-      render: (player) => <span className="font-semibold text-[var(--text)]">{getOverallRating(player)}</span>,
+      render: (player) => <OvrBadge value={getOverallRating(player)} size="sm" />,
     },
     {
       key: 'value',
@@ -442,10 +442,10 @@ export function PlayersPage() {
               setPage(1);
             }}
           >
-            <option value="name">Name</option>
-            <option value="overall">Overall</option>
+            <option value="overall">Overall (high → low)</option>
             <option value="value">Value</option>
             <option value="age">Age</option>
+            <option value="name">Name</option>
           </Select>
           <div className="flex items-end gap-3">
             <label className="flex h-10 items-center gap-2 text-sm text-[var(--text)]">

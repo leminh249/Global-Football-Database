@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:svn-olimpija-ljubljana",
+    "name": "NK Olimpija Ljubljana",
+    "shortName": "Olimpija",
+    "countryId": "country:svn",
+    "city": "Ljubljana",
+    "stadium": "Stožice Stadium",
+    "capacity": 16038,
+    "founded": 2005,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-olimpija-ljubljana.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-maribor",
+    "name": "NK Maribor",
+    "shortName": "Maribor",
+    "countryId": "country:svn",
+    "city": "Maribor",
+    "stadium": "Ljudski vrt",
+    "capacity": 12394,
+    "founded": 1960,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/svn-maribor.svg",
+    "reputation": 67,
+    "transferBudget": 2800000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-celje",
+    "name": "NK Celje",
+    "shortName": "Celje",
+    "countryId": "country:svn",
+    "city": "Celje",
+    "stadium": "Arena Z'dežele",
+    "capacity": 13059,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svn-celje.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-koper",
+    "name": "FC Koper",
+    "shortName": "Koper",
+    "countryId": "country:svn",
+    "city": "Koper",
+    "stadium": "Bonifika Stadium",
+    "capacity": 4000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svn-koper.svg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-mura",
+    "name": "NŠ Mura",
+    "shortName": "Mura",
+    "countryId": "country:svn",
+    "city": "Murska Sobota",
+    "stadium": "Fazanerija",
+    "capacity": 3725,
+    "founded": 2012,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-mura.svg",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-domzale",
+    "name": "NK Domžale",
+    "shortName": "Domžale",
+    "countryId": "country:svn",
+    "city": "Domžale",
+    "stadium": "Športni park Domžale",
+    "capacity": 3000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svn-domzale.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-bravo",
+    "name": "NK Bravo",
+    "shortName": "Bravo",
+    "countryId": "country:svn",
+    "city": "Ljubljana",
+    "stadium": "Šiška Sports Park",
+    "capacity": 2300,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-bravo.svg",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-radomlje",
+    "name": "NK Radomlje",
+    "shortName": "Radomlje",
+    "countryId": "country:svn",
+    "city": "Radomlje",
+    "stadium": "Športni park Radomlje",
+    "capacity": 700,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/svn-radomlje.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:svn-prvaliga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

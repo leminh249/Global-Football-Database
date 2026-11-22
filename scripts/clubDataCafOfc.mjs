@@ -300,7 +300,7 @@ export const cafOfcLeagues = [
         reputation: 55,
         transferBudget: 350000,
         wageBudget: 1150000,
-        wikiFile: 'SOL_FC_Abobo_logo.svg',
+        wikiFile: 'SOL_FC_Abobo_Logo.jpg',
       },
       {
         slug: 'co-korhogo',
@@ -712,7 +712,7 @@ export const cafOfcLeagues = [
         reputation: 53,
         transferBudget: 250000,
         wageBudget: 850000,
-        wikiFile: 'AS_Simba_Kolwezi_logo.svg',
+        wikiFile: 'Simba_Kolwezi_logo.jpg',
       },
     ],
   },

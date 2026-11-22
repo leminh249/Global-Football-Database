@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sur-robinhood",
+    "name": "S.V. Robinhood",
+    "shortName": "Robinhood",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 1945,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/sur-robinhood.png",
+    "reputation": 53,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-inter-moengotapoe",
+    "name": "Inter Moengotapoe",
+    "shortName": "Inter Moengotapoe",
+    "countryId": "country:sur",
+    "city": "Moengotapoe",
+    "stadium": "Moengotapoe Stadium",
+    "capacity": 3000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sur-inter-moengotapoe.svg",
+    "reputation": 51,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-transvaal",
+    "name": "S.V. Transvaal",
+    "shortName": "Transvaal",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "André Kamperveen Stadion",
+    "capacity": 6000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-transvaal.svg",
+    "reputation": 50,
+    "transferBudget": 400000,
+    "wageBudget": 950000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-leo-victor",
+    "name": "S.V. Leo Victor",
+    "shortName": "Leo Victor",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-leo-victor.svg",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-notch",
+    "name": "S.V. Notch",
+    "shortName": "Notch",
+    "countryId": "country:sur",
+    "city": "Moengo",
+    "stadium": "Notch Stadium",
+    "capacity": 2000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-notch.svg",
+    "reputation": 47,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-voorwaarts",
+    "name": "S.V. Voorwaarts",
+    "shortName": "Voorwaarts",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Voorwaarts Stadium",
+    "capacity": 3000,
+    "founded": 1916,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-voorwaarts.png",
+    "reputation": 46,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-boskamp",
+    "name": "S.V. Boskamp",
+    "shortName": "Boskamp",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Boskamp Stadium",
+    "capacity": 2000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sur-boskamp.svg",
+    "reputation": 45,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-broki",
+    "name": "S.V. Broki",
+    "shortName": "Broki",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Broki Stadium",
+    "capacity": 2000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-broki.png",
+    "reputation": 44,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:sur-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

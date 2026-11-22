@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:lbn-al-ansar",
+    "name": "Al-Ansar SC",
+    "shortName": "Al-Ansar",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Camille Chamoun Sports City Stadium",
+    "capacity": 49500,
+    "founded": 1933,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-al-ansar.png",
+    "reputation": 56,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-al-nejmeh",
+    "name": "Al-Nejmeh SC",
+    "shortName": "Al-Nejmeh",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Camille Chamoun Sports City Stadium",
+    "capacity": 49500,
+    "founded": 1943,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-al-nejmeh.png",
+    "reputation": 55,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-al-ahed",
+    "name": "Al-Ahed SC",
+    "shortName": "Al-Ahed",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Camille Chamoun Sports City Stadium",
+    "capacity": 49500,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lbn-al-ahed.svg",
+    "reputation": 57,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-safa",
+    "name": "Safa SC",
+    "shortName": "Safa",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Safa Stadium",
+    "capacity": 5000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-safa.png",
+    "reputation": 52,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-bourj",
+    "name": "Bourj FC",
+    "shortName": "Bourj",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Bourj Stadium",
+    "capacity": 5000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-bourj.png",
+    "reputation": 50,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-shabab-al-sahel",
+    "name": "Shabab Al-Sahel SC",
+    "shortName": "Shabab Al-Sahel",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Shabab Al-Sahel Stadium",
+    "capacity": 5000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lbn-shabab-al-sahel.png",
+    "reputation": 49,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-tadamon-sour",
+    "name": "Tadamon Sour SC",
+    "shortName": "Tadamon Sour",
+    "countryId": "country:lbn",
+    "city": "Tyre",
+    "stadium": "Sour Stadium",
+    "capacity": 5000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-tadamon-sour.png",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-racing-beirut",
+    "name": "Racing Beirut",
+    "shortName": "Racing Beirut",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Bourj Hammoud Stadium",
+    "capacity": 10000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-racing-beirut.png",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:lbn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

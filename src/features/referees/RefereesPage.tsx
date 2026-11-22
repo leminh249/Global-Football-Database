@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { Flag } from '../../components/domain';
+import { Flag, OvrBadge } from '../../components/domain';
 import { Card, Combobox, DataTable, Input, PageHeader, Select } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
+import { getRefereeOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import type { Referee } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
@@ -11,7 +12,7 @@ import { useCareerStore } from '../../store/careerStore';
 import { getCountryDisplay } from '../display';
 import { getAgeInSeason } from '../season';
 
-type RefereeSort = 'name' | 'matches' | 'cards';
+type RefereeSort = 'overall' | 'name' | 'matches' | 'cards';
 
 function cardsPerMatch(referee: Referee): number {
   if (referee.matches === 0) return 0;
@@ -22,7 +23,7 @@ export function RefereesPage() {
   const game = useCareerStore((state) => state.career);
   const [search, setSearch] = useState('');
   const [nationalityId, setNationalityId] = useState('all');
-  const [sort, setSort] = useState<RefereeSort>('name');
+  const [sort, setSort] = useState<RefereeSort>('overall');
 
   const season = useMemo(() => (game ? currentSeason(game) : null), [game]);
   const countries = useMemo(
@@ -73,6 +74,10 @@ export function RefereesPage() {
         return true;
       })
       .sort((a, b) => {
+        if (sort === 'overall') {
+          return getRefereeOverallRating(b) - getRefereeOverallRating(a)
+            || a.displayName.localeCompare(b.displayName);
+        }
         if (sort === 'matches') return b.matches - a.matches || a.displayName.localeCompare(b.displayName);
         if (sort === 'cards') return cardsPerMatch(b) - cardsPerMatch(a) || a.displayName.localeCompare(b.displayName);
         return a.displayName.localeCompare(b.displayName) || a.id.localeCompare(b.id);
@@ -111,6 +116,12 @@ export function RefereesPage() {
           </span>
         );
       },
+    },
+    {
+      key: 'overall',
+      header: 'OVR',
+      align: 'right',
+      render: (referee) => <OvrBadge value={getRefereeOverallRating(referee)} size="sm" />,
     },
     {
       key: 'age',
@@ -159,9 +170,10 @@ export function RefereesPage() {
             value={sort}
             onChange={(event) => setSort(event.target.value as RefereeSort)}
           >
-            <option value="name">Name</option>
+            <option value="overall">Overall (high → low)</option>
             <option value="matches">Matches</option>
             <option value="cards">Cards per match</option>
+            <option value="name">Name</option>
           </Select>
         </div>
 

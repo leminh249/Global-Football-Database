@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sco-ayr-united",
+    "name": "Ayr United F.C.",
+    "shortName": "Ayr United",
+    "countryId": "country:sco",
+    "city": "Ayr",
+    "stadium": "Somerset Park",
+    "capacity": 10185,
+    "founded": 1910,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-ayr-united.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-dunfermline-athletic",
+    "name": "Dunfermline Athletic F.C.",
+    "shortName": "Dunfermline",
+    "countryId": "country:sco",
+    "city": "Dunfermline",
+    "stadium": "East End Park",
+    "capacity": 11480,
+    "founded": 1885,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-dunfermline-athletic.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-greenock-morton",
+    "name": "Greenock Morton F.C.",
+    "shortName": "Morton",
+    "countryId": "country:sco",
+    "city": "Greenock",
+    "stadium": "Cappielow",
+    "capacity": 11589,
+    "founded": 1874,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-greenock-morton.svg",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-hamilton-academical",
+    "name": "Hamilton Academical F.C.",
+    "shortName": "Hamilton",
+    "countryId": "country:sco",
+    "city": "Hamilton",
+    "stadium": "New Douglas Park",
+    "capacity": 6018,
+    "founded": 1874,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-hamilton-academical.svg",
+    "reputation": 55,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-livingston",
+    "name": "Livingston F.C.",
+    "shortName": "Livingston",
+    "countryId": "country:sco",
+    "city": "Livingston",
+    "stadium": "Almondvale Stadium",
+    "capacity": 9713,
+    "founded": 1943,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sco-livingston.svg",
+    "reputation": 59,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-partick-thistle",
+    "name": "Partick Thistle F.C.",
+    "shortName": "Partick Thistle",
+    "countryId": "country:sco",
+    "city": "Glasgow",
+    "stadium": "Firhill Stadium",
+    "capacity": 10102,
+    "founded": 1876,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFD700"
+    },
+    "logo": "/assets/clubs/sco-partick-thistle.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-queens-park",
+    "name": "Queen's Park F.C.",
+    "shortName": "Queen's Park",
+    "countryId": "country:sco",
+    "city": "Glasgow",
+    "stadium": "Hampden Park",
+    "capacity": 51866,
+    "founded": 1867,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-queens-park.svg",
+    "reputation": 57,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-raith-rovers",
+    "name": "Raith Rovers F.C.",
+    "shortName": "Raith Rovers",
+    "countryId": "country:sco",
+    "city": "Kirkcaldy",
+    "stadium": "Stark's Park",
+    "capacity": 8867,
+    "founded": 1883,
+    "colors": {
+      "primary": "#002F6C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-raith-rovers.svg",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-airdrieonians",
+    "name": "Airdrieonians F.C.",
+    "shortName": "Airdrieonians",
+    "countryId": "country:sco",
+    "city": "Airdrie",
+    "stadium": "Excelsior Stadium",
+    "capacity": 10101,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-airdrieonians.svg",
+    "reputation": 54,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sco-cove-rangers",
+    "name": "Cove Rangers F.C.",
+    "shortName": "Cove Rangers",
+    "countryId": "country:sco",
+    "city": "Aberdeen",
+    "stadium": "Balmoral Stadium",
+    "capacity": 3000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sco-cove-rangers.svg",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:sco-championship",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

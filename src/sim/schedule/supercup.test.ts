@@ -14,21 +14,21 @@ import {
 import { createRng } from '../rng';
 
 describe('Super Cups Scheduling and Simulation', () => {
-  it('loads all 298 competitions with correct type and tier distributions', () => {
+  it('loads all 377 competitions with correct type and tier distributions', () => {
     const competitions = loadCompetitions();
-    expect(competitions).toHaveLength(298);
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(298);
+    expect(competitions).toHaveLength(377);
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(377);
 
     const leagues = competitions.filter((c) => c.type === 'league');
-    expect(leagues).toHaveLength(104);
-    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(82);
-    expect(leagues.filter((c) => c.tier === 2)).toHaveLength(22);
+    expect(leagues).toHaveLength(133);
+    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(107);
+    expect(leagues.filter((c) => c.tier === 2)).toHaveLength(26);
 
     const cups = competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup');
-    expect(cups).toHaveLength(82);
+    expect(cups).toHaveLength(107);
 
     const superCups = competitions.filter((c) => c.type === 'domestic_super_cup');
-    expect(superCups).toHaveLength(82);
+    expect(superCups).toHaveLength(107);
 
     const continental = competitions.filter((c) => c.type === 'continental');
     expect(continental).toHaveLength(18);
@@ -40,11 +40,11 @@ describe('Super Cups Scheduling and Simulation', () => {
     expect(youth).toHaveLength(6);
   });
 
-  it('contains all 82 domestic super cups with valid league and cup mappings', () => {
-    expect(DOMESTIC_SUPER_CUPS).toHaveLength(82);
-    expect(new Set(DOMESTIC_SUPER_CUPS).size).toBe(82);
-    expect(Object.keys(SUPER_CUP_LEAGUES)).toHaveLength(82);
-    expect(Object.keys(SUPER_CUP_CUPS)).toHaveLength(82);
+  it('contains all 107 domestic super cups with valid league and cup mappings', () => {
+    expect(DOMESTIC_SUPER_CUPS).toHaveLength(107);
+    expect(new Set(DOMESTIC_SUPER_CUPS).size).toBe(107);
+    expect(Object.keys(SUPER_CUP_LEAGUES)).toHaveLength(107);
+    expect(Object.keys(SUPER_CUP_CUPS)).toHaveLength(107);
 
     const competitions = new Map(loadCompetitions().map((c) => [c.id, c]));
 
@@ -80,46 +80,30 @@ describe('Super Cups Scheduling and Simulation', () => {
     }
   });
 
-  it('matches real-world inaugural participants in Season 1', () => {
-    const game = createNewGame('supercup-test-seed');
-    const season = currentSeason(game);
+  it('selectively randomizes Season 1 super cup contenders from top-tier clubs across seeds', () => {
+    const pairs = new Set<string>();
+    for (const seed of ['supercup-seed-a', 'supercup-seed-b', 'supercup-seed-c', 'supercup-seed-d', 'supercup-seed-e']) {
+      const game = createNewGame(seed);
+      const season = currentSeason(game);
+      const communityShield = season.fixtures.find((f) => f.competitionId === 'competition:eng-community-shield')!;
+      expect(communityShield).toBeDefined();
+      expect(communityShield.homeClubId).not.toBe(communityShield.awayClubId);
 
-    const communityShield = season.fixtures.find((f) => f.competitionId === 'competition:eng-community-shield')!;
-    expect([communityShield.homeClubId, communityShield.awayClubId].sort()).toEqual([
-      'club:eng-manchester-city',
-      'club:eng-manchester-united',
-    ].sort());
+      const engTop6 = Object.values(game.clubs)
+        .filter((c) => c.countryId === 'country:eng' && c.tier === 1)
+        .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id))
+        .slice(0, 6)
+        .map((c) => c.id);
+      expect(engTop6).toContain(communityShield.homeClubId);
+      expect(engTop6).toContain(communityShield.awayClubId);
+      pairs.add([communityShield.homeClubId, communityShield.awayClubId].sort().join(':'));
 
-    const supercopa = season.fixtures.find((f) => f.competitionId === 'competition:esp-supercopa')!;
-    expect([supercopa.homeClubId, supercopa.awayClubId].sort()).toEqual([
-      'club:esp-athletic-club',
-      'club:esp-real-madrid',
-    ].sort());
-
-    const dfbSupercup = season.fixtures.find((f) => f.competitionId === 'competition:ger-supercup')!;
-    expect([dfbSupercup.homeClubId, dfbSupercup.awayClubId].sort()).toEqual([
-      'club:ger-bayer-leverkusen',
-      'club:ger-vfb-stuttgart',
-    ].sort());
-
-    const supercoppa = season.fixtures.find((f) => f.competitionId === 'competition:ita-supercoppa')!;
-    expect([supercoppa.homeClubId, supercoppa.awayClubId].sort()).toEqual([
-      'club:ita-inter',
-      'club:ita-juventus',
-    ].sort());
-
-    const trophee = season.fixtures.find((f) => f.competitionId === 'competition:fra-trophee-des-champions')!;
-    expect([trophee.homeClubId, trophee.awayClubId].sort()).toEqual([
-      'club:fra-monaco',
-      'club:fra-paris-saint-germain',
-    ].sort());
-
-    const uefaSuperCup = season.fixtures.find((f) => f.competitionId === 'competition:uefa-super-cup')!;
-    expect([uefaSuperCup.homeClubId, uefaSuperCup.awayClubId].sort()).toEqual([
-      'club:esp-real-madrid',
-      'club:ita-atalanta',
-    ].sort());
-  });
+      const uefaSuperCup = season.fixtures.find((f) => f.competitionId === 'competition:uefa-super-cup')!;
+      expect(uefaSuperCup).toBeDefined();
+      expect(uefaSuperCup.homeClubId).not.toBe(uefaSuperCup.awayClubId);
+    }
+    expect(pairs.size).toBeGreaterThan(1);
+  }, 120_000);
 
   it('produces a winner and marks competition complete after week 1 is simulated', () => {
     const game = createNewGame('supercup-sim-seed');

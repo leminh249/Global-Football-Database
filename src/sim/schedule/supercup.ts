@@ -1,11 +1,12 @@
 import type {
+  Club,
   ClubId,
   CompetitionId,
   Fixture,
   GameState,
   Season,
 } from '../../domain/types';
-import type { Rng } from '../rng';
+import { weightedPick, type Rng } from '../rng';
 import { getWeekDate } from './calendar';
 import { CONFEDERATION_PYRAMIDS } from './continental';
 import { getChampion, getCompetitionTable } from '../../features/queries';
@@ -104,6 +105,32 @@ export const DOMESTIC_SUPER_CUPS: readonly CompetitionId[] = [
   // Wave 2 OFC expansion (2)
   'competition:tah-super-cup',
   'competition:png-super-cup',
+  // Wave 3 expansion (25)
+  'competition:wal-super-cup',
+  'competition:aze-super-cup',
+  'competition:svk-super-cup',
+  'competition:svn-super-cup',
+  'competition:irl-presidents-cup',
+  'competition:bih-super-cup',
+  'competition:isl-super-cup',
+  'competition:fin-super-cup',
+  'competition:ken-super-cup',
+  'competition:zam-charity-shield',
+  'competition:uga-super-cup',
+  'competition:bfa-super-cup',
+  'competition:gui-super-cup',
+  'competition:cpv-super-cup',
+  'competition:ind-super-cup',
+  'competition:bhr-super-cup',
+  'competition:tjk-super-cup',
+  'competition:syr-super-cup',
+  'competition:lbn-super-cup',
+  'competition:nca-super-cup',
+  'competition:dom-super-cup',
+  'competition:sur-super-cup',
+  'competition:cub-super-cup',
+  'competition:van-super-cup',
+  'competition:sam-super-cup',
 ] as const;
 
 export const UEFA_SUPER_CUP: CompetitionId = 'competition:uefa-super-cup';
@@ -211,6 +238,32 @@ export const SUPER_CUP_LEAGUES: Record<CompetitionId, CompetitionId> = {
   // Wave 2 OFC expansion (2)
   'competition:tah-super-cup': 'competition:tah-ligue-1',
   'competition:png-super-cup': 'competition:png-national-soccer-league',
+  // Wave 3 expansion (25)
+  'competition:wal-super-cup': 'competition:wal-cymru-premier',
+  'competition:aze-super-cup': 'competition:aze-premier-league',
+  'competition:svk-super-cup': 'competition:svk-nike-liga',
+  'competition:svn-super-cup': 'competition:svn-prvaliga',
+  'competition:irl-presidents-cup': 'competition:irl-premier-division',
+  'competition:bih-super-cup': 'competition:bih-premier-league',
+  'competition:isl-super-cup': 'competition:isl-besta-deild',
+  'competition:fin-super-cup': 'competition:fin-veikkausliiga',
+  'competition:ken-super-cup': 'competition:ken-premier-league',
+  'competition:zam-charity-shield': 'competition:zam-super-league',
+  'competition:uga-super-cup': 'competition:uga-premier-league',
+  'competition:bfa-super-cup': 'competition:bfa-premier-league',
+  'competition:gui-super-cup': 'competition:gui-ligue-1',
+  'competition:cpv-super-cup': 'competition:cpv-national-championship',
+  'competition:ind-super-cup': 'competition:ind-isl',
+  'competition:bhr-super-cup': 'competition:bhr-premier-league',
+  'competition:tjk-super-cup': 'competition:tjk-higher-league',
+  'competition:syr-super-cup': 'competition:syr-premier-league',
+  'competition:lbn-super-cup': 'competition:lbn-premier-league',
+  'competition:nca-super-cup': 'competition:nca-liga-primera',
+  'competition:dom-super-cup': 'competition:dom-liga-dominicana',
+  'competition:sur-super-cup': 'competition:sur-major-league',
+  'competition:cub-super-cup': 'competition:cub-national-championship',
+  'competition:van-super-cup': 'competition:van-national-super-league',
+  'competition:sam-super-cup': 'competition:sam-national-league',
 };
 
 export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
@@ -307,6 +360,32 @@ export const SUPER_CUP_CUPS: Record<CompetitionId, CompetitionId> = {
   // Wave 2 OFC expansion (2)
   'competition:tah-super-cup': 'competition:tah-tahiti-cup',
   'competition:png-super-cup': 'competition:png-fa-cup',
+  // Wave 3 expansion (25)
+  'competition:wal-super-cup': 'competition:wal-welsh-cup',
+  'competition:aze-super-cup': 'competition:aze-azerbaijan-cup',
+  'competition:svk-super-cup': 'competition:svk-slovak-cup',
+  'competition:svn-super-cup': 'competition:svn-slovenian-cup',
+  'competition:irl-presidents-cup': 'competition:irl-fai-cup',
+  'competition:bih-super-cup': 'competition:bih-bosnian-cup',
+  'competition:isl-super-cup': 'competition:isl-icelandic-cup',
+  'competition:fin-super-cup': 'competition:fin-finnish-cup',
+  'competition:ken-super-cup': 'competition:ken-fkf-cup',
+  'competition:zam-charity-shield': 'competition:zam-zambia-cup',
+  'competition:uga-super-cup': 'competition:uga-uganda-cup',
+  'competition:bfa-super-cup': 'competition:bfa-coupe-du-faso',
+  'competition:gui-super-cup': 'competition:gui-coupe-nationale',
+  'competition:cpv-super-cup': 'competition:cpv-taca',
+  'competition:ind-super-cup': 'competition:ind-durand-cup',
+  'competition:bhr-super-cup': 'competition:bhr-kings-cup',
+  'competition:tjk-super-cup': 'competition:tjk-cup',
+  'competition:syr-super-cup': 'competition:syr-cup',
+  'competition:lbn-super-cup': 'competition:lbn-fa-cup',
+  'competition:nca-super-cup': 'competition:nca-copa',
+  'competition:dom-super-cup': 'competition:dom-copa',
+  'competition:sur-super-cup': 'competition:sur-cup',
+  'competition:cub-super-cup': 'competition:cub-copa',
+  'competition:van-super-cup': 'competition:van-fa-cup',
+  'competition:sam-super-cup': 'competition:sam-cup',
 };
 
 export const SEASON_1_SUPER_CUP_PAIRS: Record<CompetitionId, { home: ClubId; away: ClubId }> = {
@@ -340,33 +419,44 @@ function validClubId(state: GameState, clubId: ClubId | null | undefined): ClubI
   return clubId && state.clubs[clubId] ? clubId : null;
 }
 
+function pickWeightedContenderPair(
+  contenders: Club[],
+  rng?: Rng,
+): { homeClubId: ClubId; awayClubId: ClubId } | null {
+  if (contenders.length < 2) return null;
+  if (!rng) {
+    return { homeClubId: contenders[0].id, awayClubId: contenders[1].id };
+  }
+  const minRep = contenders[contenders.length - 1].reputation;
+  const weightOf = (club: Club) => {
+    const delta = Math.max(1, club.reputation - minRep + 10);
+    return delta * delta;
+  };
+  const first = weightedPick(rng, contenders, weightOf);
+  const remaining = contenders.filter((club) => club.id !== first.id);
+  const second = weightedPick(rng, remaining, weightOf);
+  return { homeClubId: first.id, awayClubId: second.id };
+}
+
 function defaultSuperCupPair(
   state: GameState,
   competitionId: CompetitionId,
+  rng?: Rng,
 ): { homeClubId: ClubId; awayClubId: ClubId } | null {
-  const fixed = SEASON_1_SUPER_CUP_PAIRS[competitionId];
-  if (fixed && state.clubs[fixed.home] && state.clubs[fixed.away] && fixed.home !== fixed.away) {
-    return { homeClubId: fixed.home, awayClubId: fixed.away };
-  }
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
   if (conf) {
     const countrySet = new Set(conf.countries);
     const ranked = Object.values(state.clubs)
       .filter((c) => countrySet.has(c.countryId) && c.tier === 1)
       .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
-    if (ranked.length >= 2) {
-      return { homeClubId: ranked[0].id, awayClubId: ranked[1].id };
-    }
-    return null;
+    return pickWeightedContenderPair(ranked.slice(0, 8), rng);
   }
   const comp = state.competitions[competitionId];
   if (comp?.countryId) {
     const ranked = Object.values(state.clubs)
       .filter((c) => c.countryId === comp.countryId && c.tier === 1)
       .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
-    if (ranked.length >= 2) {
-      return { homeClubId: ranked[0].id, awayClubId: ranked[1].id };
-    }
+    return pickWeightedContenderPair(ranked.slice(0, 6), rng);
   }
   return null;
 }
@@ -375,8 +465,9 @@ export function selectSuperCupParticipants(
   state: GameState,
   previousSeason: Season,
   competitionId: CompetitionId,
+  rng?: Rng,
 ): { homeClubId: ClubId; awayClubId: ClubId } | null {
-  const fallback = defaultSuperCupPair(state, competitionId);
+  const fallback = defaultSuperCupPair(state, competitionId, rng);
 
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
   if (conf) {
@@ -447,7 +538,7 @@ export function makeSuperCupFixture(
 
 export function initializeSuperCups(
   state: GameState,
-  _rng: Rng,
+  rng: Rng,
   previousSeason?: Season,
 ): GameState {
   const season = state.seasons.find((s) => s.id === state.currentSeasonId);
@@ -459,9 +550,9 @@ export function initializeSuperCups(
     let participants: { homeClubId: ClubId; awayClubId: ClubId } | null;
 
     if (!previousSeason) {
-      participants = defaultSuperCupPair(state, cupId);
+      participants = defaultSuperCupPair(state, cupId, rng);
     } else {
-      participants = selectSuperCupParticipants(state, previousSeason, cupId);
+      participants = selectSuperCupParticipants(state, previousSeason, cupId, rng);
     }
     if (
       !participants

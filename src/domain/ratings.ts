@@ -1,5 +1,5 @@
 import { POSITION_GROUP } from './constants';
-import type { Player, PlayerAttributes, PlayerSeasonStats, Position } from './types';
+import type { Player, PlayerAttributes, PlayerSeasonStats, Position, Referee, Staff } from './types';
 
 type AttributeKey = keyof Omit<PlayerAttributes, 'potential'>;
 type PositionGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
@@ -59,6 +59,20 @@ export function getPositionRating(player: Player, position: Position, overall?: 
 export function getAverageRating(stats: PlayerSeasonStats): number {
   if (stats.appearances === 0) return 0;
   return Math.round((stats.ratingSum / stats.appearances) * 10) / 10;
+}
+
+export function getStaffOverallRating(staff: Staff): number {
+  const { tactics, motivation, youth, negotiation } = staff.attributes;
+  const raw = staff.role === 'head_coach'
+    ? tactics * 0.4 + motivation * 0.3 + youth * 0.15 + negotiation * 0.15
+    : tactics * 0.3 + motivation * 0.35 + youth * 0.25 + negotiation * 0.1;
+  return Math.round(clampRating(raw, 1, 99));
+}
+
+export function getRefereeOverallRating(referee: Referee): number {
+  const balanceScore = clampRating(100 - Math.abs(referee.strictness - 55) * 1.1, 30, 99);
+  const raw = referee.consistency * 0.78 + balanceScore * 0.22;
+  return Math.round(clampRating(raw, 1, 99));
 }
 
 export interface MatchPlayerRatingInput {

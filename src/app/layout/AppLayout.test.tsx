@@ -24,6 +24,7 @@ describe('AppLayout', () => {
     expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Players' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
+    expect(screen.queryByRole('link', { name: 'Data' })).not.toBeInTheDocument();
     expect(screen.getByText(/create or import a career/i)).toBeInTheDocument();
   });
 

@@ -3,9 +3,10 @@ import { BrowserRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeGameState, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
+import { SimulationBar } from './SimulationBar';
 import { TopBar } from './TopBar';
 
-describe('TopBar multi-week simulation UI', () => {
+describe('TopBar and SimulationBar', () => {
   const simulateWeeksMock = vi.fn();
   const startNextSeasonMock = vi.fn();
 
@@ -21,7 +22,7 @@ describe('TopBar multi-week simulation UI', () => {
     });
   });
 
-  it('renders weeks input and allows typing custom weeks (e.g. 3)', () => {
+  it('keeps TopBar focused on season status, search, and world switcher without simulation controls', () => {
     const season = makeSeason({ currentWeek: 10, phase: 'regular' });
     useCareerStore.setState({
       career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
@@ -34,9 +35,27 @@ describe('TopBar multi-week simulation UI', () => {
       </BrowserRouter>,
     );
 
-    const input = screen.getByLabelText(/weeks/i);
+    expect(screen.getByText(/2025\/26/i)).toBeInTheDocument();
+    expect(screen.getByText(/Week 10/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /switch world/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /simulate/i })).not.toBeInTheDocument();
+  });
+
+  it('renders weeks stepper & input in SimulationBar and simulates custom weeks (e.g. 3)', () => {
+    const season = makeSeason({ currentWeek: 10, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(<SimulationBar />);
+
+    const input = screen.getByLabelText(/^weeks$/i);
     expect(input).toBeInTheDocument();
     expect(input).toHaveValue(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /increase weeks/i }));
+    expect(input).toHaveValue(2);
 
     fireEvent.change(input, { target: { value: '3' } });
     expect(input).toHaveValue(3);
@@ -54,16 +73,12 @@ describe('TopBar multi-week simulation UI', () => {
       status: 'ready',
     });
 
-    render(
-      <BrowserRouter>
-        <TopBar />
-      </BrowserRouter>,
-    );
+    render(<SimulationBar />);
 
     const preset34 = screen.getByRole('button', { name: /through week 34/i });
     fireEvent.click(preset34);
 
-    const input = screen.getByLabelText(/weeks/i);
+    const input = screen.getByLabelText(/^weeks$/i);
     // 34 - 20 + 1 = 15
     expect(input).toHaveValue(15);
   });
@@ -75,16 +90,12 @@ describe('TopBar multi-week simulation UI', () => {
       status: 'ready',
     });
 
-    render(
-      <BrowserRouter>
-        <TopBar />
-      </BrowserRouter>,
-    );
+    render(<SimulationBar />);
 
     const presetFull = screen.getByRole('button', { name: /full season/i });
     fireEvent.click(presetFull);
 
-    const input = screen.getByLabelText(/weeks/i);
+    const input = screen.getByLabelText(/^weeks$/i);
     // (34 - 20 + 1) + 8 = 23
     expect(input).toHaveValue(23);
 
@@ -109,11 +120,7 @@ describe('TopBar multi-week simulation UI', () => {
       },
     });
 
-    render(
-      <BrowserRouter>
-        <TopBar />
-      </BrowserRouter>,
-    );
+    render(<SimulationBar />);
 
     expect(screen.getByText(/Week 16\/34/i)).toBeInTheDocument();
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
@@ -126,11 +133,7 @@ describe('TopBar multi-week simulation UI', () => {
       status: 'ready',
     });
 
-    render(
-      <BrowserRouter>
-        <TopBar />
-      </BrowserRouter>,
-    );
+    render(<SimulationBar />);
 
     const startBtn = screen.getByRole('button', { name: /start next season/i });
     expect(startBtn).toBeInTheDocument();

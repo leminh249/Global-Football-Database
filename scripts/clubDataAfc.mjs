@@ -327,7 +327,7 @@ export const afcLeagues = [
         reputation: 55,
         transferBudget: 500000,
         wageBudget: 1600000,
-        wikiFile: 'Metallurg_Bekabad_logo.svg',
+        wikiFile: 'Metalourg_Bekabad.png',
       },
     ],
   },

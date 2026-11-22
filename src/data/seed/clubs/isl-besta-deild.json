@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:isl-vikingur-reykjavik",
+    "name": "Víkingur Reykjavík",
+    "shortName": "Víkingur",
+    "countryId": "country:isl",
+    "city": "Reykjavík",
+    "stadium": "Víkingsvöllur",
+    "capacity": 2500,
+    "founded": 1908,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-vikingur-reykjavik.svg",
+    "reputation": 64,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-breidablik",
+    "name": "Breiðablik",
+    "shortName": "Breiðablik",
+    "countryId": "country:isl",
+    "city": "Kópavogur",
+    "stadium": "Kópavogsvöllur",
+    "capacity": 3000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-breidablik.png",
+    "reputation": 63,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-kr-reykjavik",
+    "name": "KR Reykjavík",
+    "shortName": "KR",
+    "countryId": "country:isl",
+    "city": "Reykjavík",
+    "stadium": "KR-völlur",
+    "capacity": 2000,
+    "founded": 1899,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-kr-reykjavik.svg",
+    "reputation": 60,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-valur",
+    "name": "Valur",
+    "shortName": "Valur",
+    "countryId": "country:isl",
+    "city": "Reykjavík",
+    "stadium": "Hlíðarendi",
+    "capacity": 1500,
+    "founded": 1911,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-valur.svg",
+    "reputation": 59,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-fh-hafnarfjordur",
+    "name": "FH Hafnarfjörður",
+    "shortName": "FH",
+    "countryId": "country:isl",
+    "city": "Hafnarfjörður",
+    "stadium": "Kaplakriki",
+    "capacity": 6000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-fh-hafnarfjordur.svg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-stjarnan",
+    "name": "Stjarnan",
+    "shortName": "Stjarnan",
+    "countryId": "country:isl",
+    "city": "Garðabær",
+    "stadium": "Samsung völlurinn",
+    "capacity": 1400,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-stjarnan.png",
+    "reputation": 57,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-ia-akranes",
+    "name": "ÍA Akranes",
+    "shortName": "ÍA",
+    "countryId": "country:isl",
+    "city": "Akranes",
+    "stadium": "Akranesvöllur",
+    "capacity": 6000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/isl-ia-akranes.svg",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isl-fram-reykjavik",
+    "name": "Fram Reykjavík",
+    "shortName": "Fram",
+    "countryId": "country:isl",
+    "city": "Reykjavík",
+    "stadium": "Framvöllur",
+    "capacity": 2000,
+    "founded": 1908,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isl-fram-reykjavik.svg",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:isl-besta-deild",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

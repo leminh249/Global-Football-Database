@@ -7,6 +7,7 @@ import { generateSquad } from '../generation/players';
 import { generateReferees } from '../generation/referees';
 import { simulateMatch } from './engine';
 import { getMatchWinner } from './knockout';
+import { isVarEventType } from '../../domain/var';
 
 const clubs = loadClubs();
 const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
@@ -160,5 +161,116 @@ describe('simulateMatch', () => {
       }
     }
     expect(bookedFiveYellows).toEqual({ yellowCards: 5, suspensionMatches: 1 });
+  });
+
+  it('never emits VAR events when varEnabled is false and emits consistent VAR reviews when enabled', () => {
+    const withoutVar = simulateMatch({ ...input('var-off'), varEnabled: false });
+    expect(withoutVar.match.events.some((event) => isVarEventType(event.type))).toBe(false);
+
+    const seenTypes = new Set<string>();
+    for (let i = 0; i < 160; i += 1) {
+      const { match } = simulateMatch({ ...input(`var-sim-${i}`), varEnabled: true });
+      const homeGoals = match.events.filter(
+        (event) => event.clubId === match.homeClubId && ['goal', 'penalty_goal'].includes(event.type),
+      ).length;
+      const awayGoals = match.events.filter(
+        (event) => event.clubId === match.awayClubId && ['goal', 'penalty_goal'].includes(event.type),
+      ).length;
+      expect(homeGoals).toBe(match.homeScore);
+      expect(awayGoals).toBe(match.awayScore);
+
+      for (const event of match.events) {
+        if (isVarEventType(event.type)) {
+          seenTypes.add(event.type);
+        }
+      }
+    }
+
+    expect(seenTypes.has('var_goal_disallowed')).toBe(true);
+    expect(seenTypes.has('var_goal_awarded')).toBe(true);
+    expect(seenTypes.has('var_penalty_awarded')).toBe(true);
+    expect(seenTypes.has('var_penalty_cancelled')).toBe(true);
+    expect(seenTypes.has('var_red_card')).toBe(true);
+    expect(seenTypes.has('var_card_overturned')).toBe(true);
+  });
+
+  it('produces realistic penalty rates, open-play goal dominance, and strong-team consistency', () => {
+    const barca = clubs.find((c) => c.id === 'club:esp-barcelona')!;
+    const weak = clubs.find((c) => c.reputation >= 65 && c.reputation <= 70 && c.tier === 1)!;
+
+    let barcaWins = 0;
+    let totalGoals = 0;
+    let penaltyGoals = 0;
+    let totalPenalties = 0;
+    const matches = 100;
+
+    for (let i = 0; i < matches; i += 1) {
+      const homePlayers = generateSquad({ club: barca, countries, namePools, rng: createRng(`barca-${i}`), seasonYear: 2025 });
+      const awayPlayers = generateSquad({ club: weak, countries, namePools, rng: createRng(`weak-${i}`), seasonYear: 2025 });
+      const homeStaff = generateClubStaff({ club: barca, countries, namePools, rng: createRng(`barca-s-${i}`), seasonYear: 2025 });
+      const awayStaff = generateClubStaff({ club: weak, countries, namePools, rng: createRng(`weak-s-${i}`), seasonYear: 2025 });
+
+      const result = simulateMatch({
+        fixture: makeFixture({ id: `barca-weak-${i}`, competitionId: 'competition:uefa-champions-league', homeClubId: barca.id, awayClubId: weak.id }),
+        home: { club: barca, players: homePlayers, staff: homeStaff },
+        away: { club: weak, players: awayPlayers, staff: awayStaff },
+        referee: referees[i % referees.length],
+        rng: createRng(`bw-match-${i}`),
+        countries,
+        varEnabled: true,
+      });
+      if (result.match.homeScore > result.match.awayScore) barcaWins += 1;
+      totalGoals += result.match.homeScore + result.match.awayScore;
+      for (const e of result.match.events) {
+        if (e.type === 'penalty_goal') {
+          penaltyGoals += 1;
+          totalPenalties += 1;
+        } else if (e.type === 'penalty_miss') {
+          totalPenalties += 1;
+        }
+      }
+    }
+
+    expect(totalPenalties / matches).toBeLessThan(0.6);
+    expect(penaltyGoals / Math.max(1, totalGoals)).toBeLessThan(0.25);
+    expect(barcaWins).toBeGreaterThanOrEqual(70);
+  });
+
+  it('applies continental stamina profiles during matches', () => {
+    const base = input('continental-stamina');
+    const cafHome = {
+      ...base.home,
+      players: base.home.players.map((p) => ({
+        ...p,
+        nationalityId: 'country:sen',
+        fitness: 100,
+        attributes: { ...p.attributes, physical: 75 },
+      })),
+    };
+    const ofcAway = {
+      ...base.away,
+      players: base.away.players.map((p) => ({
+        ...p,
+        nationalityId: 'country:nzl',
+        fitness: 100,
+        attributes: { ...p.attributes, physical: 75 },
+      })),
+    };
+
+    const result = simulateMatch({
+      ...base,
+      home: cafHome,
+      away: ofcAway,
+      countries,
+    });
+
+    const cafStarterFit = result.match.homeLineup.starters
+      .map((id) => result.playerUpdates[id]!.fitness)
+      .reduce((a, b) => a + b, 0) / 11;
+    const ofcStarterFit = result.match.awayLineup.starters
+      .map((id) => result.playerUpdates[id]!.fitness)
+      .reduce((a, b) => a + b, 0) / 11;
+
+    expect(cafStarterFit).toBeGreaterThan(ofcStarterFit);
   });
 });

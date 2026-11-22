@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:wal-the-new-saints",
+    "name": "The New Saints F.C.",
+    "shortName": "The New Saints",
+    "countryId": "country:wal",
+    "city": "Oswestry",
+    "stadium": "Park Hall",
+    "capacity": 2034,
+    "founded": 1959,
+    "colors": {
+      "primary": "#00843D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/wal-the-new-saints.svg",
+    "reputation": 62,
+    "transferBudget": 800000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-connahs-quay-nomads",
+    "name": "Connah's Quay Nomads F.C.",
+    "shortName": "Connah's Quay",
+    "countryId": "country:wal",
+    "city": "Connah's Quay",
+    "stadium": "Deeside Stadium",
+    "capacity": 1500,
+    "founded": 1946,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/wal-connahs-quay-nomads.svg",
+    "reputation": 58,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-penybont",
+    "name": "Penybont F.C.",
+    "shortName": "Penybont",
+    "countryId": "country:wal",
+    "city": "Bridgend",
+    "stadium": "Bryntirion Park",
+    "capacity": 3000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/wal-penybont.svg",
+    "reputation": 56,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-caernarfon-town",
+    "name": "Caernarfon Town F.C.",
+    "shortName": "Caernarfon Town",
+    "countryId": "country:wal",
+    "city": "Caernarfon",
+    "stadium": "The Oval",
+    "capacity": 3000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/wal-caernarfon-town.svg",
+    "reputation": 56,
+    "transferBudget": 380000,
+    "wageBudget": 850000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-haverfordwest-county",
+    "name": "Haverfordwest County A.F.C.",
+    "shortName": "Haverfordwest",
+    "countryId": "country:wal",
+    "city": "Haverfordwest",
+    "stadium": "Bridge Meadow Stadium",
+    "capacity": 2000,
+    "founded": 1899,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/wal-haverfordwest-county.svg",
+    "reputation": 54,
+    "transferBudget": 320000,
+    "wageBudget": 750000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-bala-town",
+    "name": "Bala Town F.C.",
+    "shortName": "Bala Town",
+    "countryId": "country:wal",
+    "city": "Bala",
+    "stadium": "Maes Tegid",
+    "capacity": 3000,
+    "founded": 1880,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/wal-bala-town.svg",
+    "reputation": 54,
+    "transferBudget": 300000,
+    "wageBudget": 700000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-newtown",
+    "name": "Newtown A.F.C.",
+    "shortName": "Newtown",
+    "countryId": "country:wal",
+    "city": "Newtown",
+    "stadium": "Latham Park",
+    "capacity": 5000,
+    "founded": 1875,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/wal-newtown.png",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 600000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:wal-barry-town-united",
+    "name": "Barry Town United F.C.",
+    "shortName": "Barry Town",
+    "countryId": "country:wal",
+    "city": "Barry",
+    "stadium": "Jenner Park",
+    "capacity": 2500,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/wal-barry-town-united.svg",
+    "reputation": 52,
+    "transferBudget": 240000,
+    "wageBudget": 580000,
+    "competitionId": "competition:wal-cymru-premier",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

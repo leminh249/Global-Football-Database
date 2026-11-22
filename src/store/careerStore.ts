@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { GameState, WorldTemplate } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
+import { ensureInternationalState } from '../sim/international';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
 import {
@@ -211,6 +212,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         }
 
         const worldSummary = worlds[0];
+        ensureInternationalState(loaded.career);
         getSimulationClient().syncState(toWorkerState(loaded.career));
         set({
           career: loaded.career,

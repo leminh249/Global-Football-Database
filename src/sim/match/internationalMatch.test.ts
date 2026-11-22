@@ -1,0 +1,285 @@
+import { describe, expect, it } from 'vitest';
+import type {
+  Club,
+  Competition,
+  Country,
+  Fixture,
+  GameState,
+  Lineup,
+  NationalTeam,
+  Player,
+  Position,
+  Referee,
+  Season,
+  Staff,
+} from '../../domain/types';
+import { createRng } from '../rng';
+import { applyMatchResult } from '../season/apply';
+import { simulateMatch } from './engine';
+import { calculateTeamStrength } from './strength';
+
+function makePlayer(id: string, nationalityId: string, position: Position, fitness = 90): Player {
+  return {
+    id,
+    clubId: 'club:x',
+    squad: 'senior',
+    retired: false,
+    firstName: 'P',
+    lastName: id,
+    displayName: `P. ${id}`,
+    fullName: `P ${id}`,
+    birthDate: '2000-01-01',
+    nationalityId,
+    birthCountryId: nationalityId,
+    naturalized: false,
+    position,
+    secondaryPositions: [],
+    foot: 'right',
+    heightCm: 180,
+    weightKg: 75,
+    attributes: {
+      pace: 78, shooting: 78, passing: 78, dribbling: 78, defending: 78, physical: 78,
+      goalkeeping: position === 'GK' ? 78 : 20, potential: 82,
+    },
+    value: 1_000_000,
+    salary: 50_000,
+    contractUntilSeason: 2028,
+    form: 7,
+    morale: 75,
+    fitness,
+    injuryProneness: 10,
+    discipline: 80,
+    injury: null,
+    injuryHistory: [],
+    suspensionMatches: 0,
+    seasonStats: {
+      appearances: 5,
+      goals: 1,
+      assists: 1,
+      yellowCards: 0,
+      redCards: 0,
+      minutes: 450,
+      ratingSum: 35,
+    },
+    clubHistory: [],
+    transferHistory: [],
+  };
+}
+
+function makeSquad(prefix: string, countryId: string, fitness = 90): Player[] {
+  const positions: Position[] = [
+    'GK', 'GK',
+    'CB', 'CB', 'CB', 'LB', 'RB', 'LB',
+    'DM', 'CM', 'CM', 'AM', 'CM',
+    'LW', 'RW', 'ST', 'ST', 'LW',
+  ];
+  return positions.map((pos, i) => makePlayer(`${prefix}:${i}`, countryId, pos, fitness));
+}
+
+function makeStaff(id: string, countryId: string, nationalTeamId: string): Staff {
+  return {
+    id,
+    clubId: null,
+    nationalTeamId,
+    retired: false,
+    role: 'head_coach',
+    firstName: 'Coach',
+    lastName: id,
+    displayName: `C. ${id}`,
+    fullName: `Coach ${id}`,
+    birthDate: '1975-01-01',
+    nationalityId: countryId,
+    attributes: { tactics: 75, motivation: 75, youth: 70, negotiation: 70 },
+    preferredFormation: '4-3-3',
+    style: 'balanced',
+    salary: 100_000,
+    contractUntilSeason: 2028,
+    clubHistory: [],
+  };
+}
+
+describe('international match engine integration', () => {
+  it('applies FIFA strengthTier bonus and disables home advantage on neutral venues', () => {
+    const squad = makeSquad('t', 'country:bra', 90);
+    const players = Object.fromEntries(squad.map((p) => [p.id, p]));
+    const lineup: Lineup = {
+      formation: '4-3-3',
+      starters: squad.slice(0, 11).map((p) => p.id),
+      bench: squad.slice(11, 18).map((p) => p.id),
+      captainId: squad[0].id,
+    };
+    const staff = [makeStaff('staff:bra', 'country:bra', 'nt:senior:country:bra')];
+
+    const strongNeutral = calculateTeamStrength({
+      lineup,
+      players,
+      staff,
+      isHome: true,
+      internationalContext: { strengthTier: 'strong', isNeutralVenue: true },
+    });
+    const avgNeutral = calculateTeamStrength({
+      lineup,
+      players,
+      staff,
+      isHome: true,
+      internationalContext: { strengthTier: 'average', isNeutralVenue: true },
+    });
+    const weakNeutral = calculateTeamStrength({
+      lineup,
+      players,
+      staff,
+      isHome: true,
+      internationalContext: { strengthTier: 'weak', isNeutralVenue: true },
+    });
+    const avgHome = calculateTeamStrength({
+      lineup,
+      players,
+      staff,
+      isHome: true,
+      internationalContext: { strengthTier: 'average', isNeutralVenue: false },
+    });
+
+    expect(strongNeutral.overall).toBeGreaterThan(avgNeutral.overall + 2);
+    expect(avgNeutral.overall).toBeGreaterThan(weakNeutral.overall + 2);
+    expect(avgHome.overall).toBeGreaterThan(avgNeutral.overall);
+  });
+
+  it('isolates club seasonStats and updates international caps, cap-tying, form, and FIFA rankings', () => {
+    const cHome: Country = {
+      id: 'country:bra', name: 'Brazil', code: 'br', flagCode: 'br', confederation: 'CONMEBOL', strength: 5, fifaRank: 5,
+    };
+    const cAway: Country = {
+      id: 'country:vie', name: 'Vietnam', code: 'vn', flagCode: 'vn', confederation: 'AFC', strength: 2, fifaRank: 112,
+    };
+    const homePlayers = makeSquad('bra', 'country:bra', 92);
+    const awayPlayers = makeSquad('vie', 'country:vie', 85);
+    const homeCoach = makeStaff('staff:bra-head', 'country:bra', 'nt:senior:country:bra');
+    const awayCoach = makeStaff('staff:vie-head', 'country:vie', 'nt:senior:country:vie');
+    const referee: Referee = {
+      id: 'ref:1', firstName: 'Ref', lastName: 'One', displayName: 'R. One', fullName: 'Ref One',
+      birthDate: '1980-01-01', nationalityId: 'country:eng', strictness: 50, consistency: 80,
+      matches: 0, yellowCards: 0, redCards: 0, penalties: 0,
+    };
+
+    const ntHome: NationalTeam = {
+      id: 'nt:senior:country:bra', countryId: 'country:bra', tier: 'senior', active: true,
+      fifaPoints: 1750, fifaRank: 5, previousFifaRank: 5, strengthTier: 'strong',
+      headCoachId: homeCoach.id, assistantCoachId: null,
+      squadPlayerIds: homePlayers.map((p) => p.id), form: [], honors: [],
+    };
+    const ntAway: NationalTeam = {
+      id: 'nt:senior:country:vie', countryId: 'country:vie', tier: 'senior', active: true,
+      fifaPoints: 1165, fifaRank: 112, previousFifaRank: 112, strengthTier: 'weak',
+      headCoachId: awayCoach.id, assistantCoachId: null,
+      squadPlayerIds: awayPlayers.map((p) => p.id), form: [], honors: [],
+    };
+
+    const comp: Competition = {
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'World Cup',
+      type: 'international_tournament',
+      countryId: null,
+      tier: 1,
+      logo: null,
+      teamCount: 32,
+      format: 'world_cup_32',
+    };
+
+    const fixture: Fixture = {
+      id: 'fixture:2025-26:wc:1:bra:vie',
+      seasonId: '2025-26',
+      competitionId: comp.id,
+      week: 35,
+      round: 1,
+      date: '2026-06-14',
+      homeClubId: ntHome.id,
+      awayClubId: ntAway.id,
+      status: 'scheduled',
+      homeScore: null,
+      awayScore: null,
+      matchId: null,
+      stage: 'group_stage',
+      leg: null,
+      group: 'A',
+      isInternational: true,
+      isNeutralVenue: true,
+    };
+
+    const season: Season = {
+      id: '2025-26',
+      year: 2025,
+      currentWeek: 34,
+      phase: 'offseason',
+      offseasonWeek: 1,
+      competitionClubs: { [comp.id]: [ntHome.id, ntAway.id] },
+      continentalStages: {},
+      fixtures: [fixture],
+      standings: {
+        [comp.id]: [
+          { competitionId: comp.id, clubId: ntHome.id, group: 'A', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0, form: [] },
+          { competitionId: comp.id, clubId: ntAway.id, group: 'A', played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, points: 0, form: [] },
+        ],
+      },
+      matches: {},
+      transfers: [],
+      freeAgentPlayerIds: [],
+      freeAgentStaffIds: [],
+    };
+
+    const state: GameState = {
+      schemaVersion: 1,
+      seed: 'wc-match-test',
+      createdAt: '2025-08-01T00:00:00Z',
+      updatedAt: '2025-08-01T00:00:00Z',
+      countries: { [cHome.id]: cHome, [cAway.id]: cAway },
+      competitions: { [comp.id]: comp },
+      clubs: {},
+      nationalTeams: { [ntHome.id]: ntHome, [ntAway.id]: ntAway },
+      players: Object.fromEntries([...homePlayers, ...awayPlayers].map((p) => [p.id, p])),
+      staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+      referees: { [referee.id]: referee },
+      seasons: [season],
+      currentSeasonId: season.id,
+    };
+
+    const homePseudoClub: Pick<Club, 'id' | 'countryId' | 'reputation'> = {
+      id: ntHome.id, countryId: cHome.id, reputation: 90,
+    };
+    const awayPseudoClub: Pick<Club, 'id' | 'countryId' | 'reputation'> = {
+      id: ntAway.id, countryId: cAway.id, reputation: 55,
+    };
+
+    const result = simulateMatch({
+      fixture,
+      home: {
+        club: homePseudoClub as Club,
+        players: homePlayers,
+        staff: [homeCoach],
+        internationalContext: { strengthTier: ntHome.strengthTier, isNeutralVenue: true },
+      },
+      away: {
+        club: awayPseudoClub as Club,
+        players: awayPlayers,
+        staff: [awayCoach],
+        internationalContext: { strengthTier: ntAway.strengthTier, isNeutralVenue: true },
+      },
+      referee,
+      rng: createRng('wc-match-rng'),
+      countries: state.countries,
+      isInternational: true,
+    });
+
+    applyMatchResult(state, fixture, result);
+
+    // Club seasonStats untouched!
+    for (const starterId of result.match.homeLineup.starters) {
+      const p = state.players[starterId];
+      expect(p.seasonStats.appearances).toBe(5);
+      expect(p.internationalCaps).toBe(1);
+      expect(p.capTiedCountryId).toBe('country:bra');
+    }
+    expect(state.nationalTeams![ntHome.id].form.length).toBe(1);
+    expect(state.nationalTeams![ntHome.id].fifaPoints).not.toBe(1750);
+  });
+});

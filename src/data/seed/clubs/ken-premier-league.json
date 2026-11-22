@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ken-gor-mahia",
+    "name": "Gor Mahia F.C.",
+    "shortName": "Gor Mahia",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Moi International Sports Centre",
+    "capacity": 60000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-gor-mahia.svg",
+    "reputation": 58,
+    "transferBudget": 700000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-tusker",
+    "name": "Tusker F.C.",
+    "shortName": "Tusker",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Ruaraka Stadium",
+    "capacity": 5000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ken-tusker.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-kenya-police",
+    "name": "Kenya Police F.C.",
+    "shortName": "Kenya Police",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Kasarani Stadium",
+    "capacity": 60000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-kenya-police.jpg",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-bandari",
+    "name": "Bandari F.C.",
+    "shortName": "Bandari",
+    "countryId": "country:ken",
+    "city": "Mombasa",
+    "stadium": "Mombasa County Stadium",
+    "capacity": 10000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-bandari.jpg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-afc-leopards",
+    "name": "AFC Leopards",
+    "shortName": "AFC Leopards",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Nyayo National Stadium",
+    "capacity": 30000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-afc-leopards.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-kcb",
+    "name": "KCB F.C.",
+    "shortName": "KCB",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "KCB Sports Club",
+    "capacity": 5000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-kcb.svg",
+    "reputation": 51,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-kakamega-homeboyz",
+    "name": "Kakamega Homeboyz F.C.",
+    "shortName": "Kakamega Homeboyz",
+    "countryId": "country:ken",
+    "city": "Kakamega",
+    "stadium": "Bukhungu Stadium",
+    "capacity": 10000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ken-kakamega-homeboyz.jpg",
+    "reputation": 50,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-sofapaka",
+    "name": "Sofapaka F.C.",
+    "shortName": "Sofapaka",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Dandora Stadium",
+    "capacity": 5000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-sofapaka.png",
+    "reputation": 49,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

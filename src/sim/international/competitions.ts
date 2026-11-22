@@ -1,0 +1,440 @@
+import type { Competition, CompetitionId, Confederation, CountryId } from '../../domain/types';
+import type { Rng } from '../rng';
+
+export type RegionalZone = 'aff' | 'waff' | 'saff' | 'eaff' | 'cafa';
+
+export const REGIONAL_MEMBERSHIP: Record<RegionalZone, readonly CountryId[]> = {
+  aff: [
+    'country:vie', 'country:tha', 'country:idn', 'country:mas', 'country:sgp',
+    'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru',
+    'country:tls', 'country:aus',
+  ],
+  waff: [
+    'country:ksa', 'country:qat', 'country:uae', 'country:irq', 'country:jor',
+    'country:oma', 'country:bhr', 'country:kuw', 'country:syr', 'country:lbn',
+    'country:ple', 'country:yem',
+  ],
+  saff: [
+    'country:ind', 'country:ban', 'country:nep', 'country:mdv', 'country:pak',
+    'country:sri', 'country:bhu',
+  ],
+  eaff: [
+    'country:jpn', 'country:kor', 'country:chn', 'country:prk', 'country:hkg',
+    'country:tpe', 'country:mng', 'country:mac', 'country:gum',
+  ],
+  cafa: [
+    'country:irn', 'country:uzb', 'country:tjk', 'country:kgz', 'country:tkm',
+    'country:afg',
+  ],
+};
+
+export const WCQ_COMPETITION_BY_CONFEDERATION: Record<Confederation, CompetitionId> = {
+  UEFA: 'competition:wcq-uefa',
+  CONMEBOL: 'competition:wcq-conmebol',
+  CONCACAF: 'competition:wcq-concacaf',
+  CAF: 'competition:wcq-caf',
+  AFC: 'competition:wcq-afc',
+  OFC: 'competition:wcq-ofc',
+};
+
+export const WORLD_CUP_SLOTS: Record<Confederation, { direct: number; playoff: number }> = {
+  UEFA: { direct: 13, playoff: 0 },
+  CAF: { direct: 5, playoff: 0 },
+  AFC: { direct: 4, playoff: 1 },
+  CONMEBOL: { direct: 4, playoff: 1 },
+  CONCACAF: { direct: 3, playoff: 1 },
+  OFC: { direct: 0, playoff: 1 },
+};
+
+export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
+  {
+    id: 'competition:fifa-world-cup',
+    name: 'FIFA World Cup',
+    shortName: 'World Cup',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 32,
+    format: 'world_cup_32',
+  },
+  {
+    id: 'competition:fifa-u20-world-cup',
+    name: 'FIFA U-20 World Cup',
+    shortName: 'U-20 WC',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-u20-world-cup.png',
+    teamCount: 24,
+    format: 'u20_groups_of_6',
+  },
+  {
+    id: 'competition:uefa-euro',
+    name: 'UEFA European Championship',
+    shortName: 'UEFA Euro',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/uefa-euro.svg',
+    teamCount: 24,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:afc-asian-cup',
+    name: 'AFC Asian Cup',
+    shortName: 'Asian Cup',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/afc-asian-cup.png',
+    teamCount: 24,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:conmebol-copa-america',
+    name: 'CONMEBOL Copa América',
+    shortName: 'Copa América',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/conmebol-copa-america.svg',
+    teamCount: 16,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:caf-afcon',
+    name: 'Africa Cup of Nations',
+    shortName: 'AFCON',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/caf-afcon.png',
+    teamCount: 24,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:concacaf-gold-cup',
+    name: 'CONCACAF Gold Cup',
+    shortName: 'Gold Cup',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/concacaf-gold-cup.svg',
+    teamCount: 16,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:ofc-nations-cup',
+    name: 'OFC Nations Cup',
+    shortName: 'OFC Cup',
+    type: 'international_tournament',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/ofc-nations-cup.jpg',
+    teamCount: 8,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:aff-championship',
+    name: 'AFF Championship',
+    shortName: 'AFF Cup',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/aff-championship.svg',
+    teamCount: 10,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:waff-championship',
+    name: 'WAFF Championship',
+    shortName: 'WAFF Cup',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/waff-championship.png',
+    teamCount: 12,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:saff-championship',
+    name: 'SAFF Championship',
+    shortName: 'SAFF Cup',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/saff-championship.jpg',
+    teamCount: 8,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:eaff-e1-championship',
+    name: 'EAFF E-1 Championship',
+    shortName: 'EAFF E-1',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/eaff-e1-championship.png',
+    teamCount: 4,
+    format: 'round_robin',
+  },
+  {
+    id: 'competition:cafa-nations-cup',
+    name: 'CAFA Nations Cup',
+    shortName: 'CAFA Cup',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/cafa-nations-cup.jpg',
+    teamCount: 6,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:wcq-uefa',
+    name: 'World Cup Qualifiers (UEFA)',
+    shortName: 'WCQ UEFA',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 55,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-conmebol',
+    name: 'World Cup Qualifiers (CONMEBOL)',
+    shortName: 'WCQ CONMEBOL',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 10,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-concacaf',
+    name: 'World Cup Qualifiers (CONCACAF)',
+    shortName: 'WCQ CONCACAF',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 35,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-caf',
+    name: 'World Cup Qualifiers (CAF)',
+    shortName: 'WCQ CAF',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 54,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-afc',
+    name: 'World Cup Qualifiers (AFC)',
+    shortName: 'WCQ AFC',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 46,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-ofc',
+    name: 'World Cup Qualifiers (OFC)',
+    shortName: 'WCQ OFC',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 11,
+    format: 'wc_qualifier',
+  },
+  {
+    id: 'competition:wcq-intercontinental-playoff',
+    name: 'World Cup Intercontinental Play-offs',
+    shortName: 'WC Play-offs',
+    type: 'international_qualifier',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/fifa-world-cup.svg',
+    teamCount: 4,
+    format: 'single_elimination',
+  },
+  {
+    id: 'competition:international-friendlies',
+    name: 'International Friendlies',
+    shortName: 'Friendlies',
+    type: 'international_friendly',
+    countryId: null,
+    tier: null,
+    logo: '/assets/competitions/fifa-international.svg',
+    teamCount: 211,
+    format: 'international_friendly',
+  },
+];
+
+/** Most tournaments have one host; co-hosting stays rare (1-4 hosts). */
+export function pickHostCount(rng: Rng): number {
+  const roll = rng.next();
+  if (roll < 0.55) return 1;
+  if (roll < 0.85) return 2;
+  if (roll < 0.96) return 3;
+  return 4;
+}
+
+export interface SummerTournamentSpec {
+  competitionId: CompetitionId;
+  kind: 'world_cup' | 'continental' | 'regional' | 'u20_world_cup';
+  confederation?: Confederation;
+  regionalZone?: RegionalZone;
+  targetTeams: number;
+  groupSize: number;
+  twoLeggedKnockout?: boolean;
+  roundRobinOnly?: boolean;
+  hasThirdPlace?: boolean;
+  allowGuestsFrom?: Confederation;
+}
+
+export function getSummerTournamentsForYear(summerYear: number): SummerTournamentSpec[] {
+  const specs: SummerTournamentSpec[] = [];
+
+  if (summerYear % 4 === 2) {
+    specs.push({
+      competitionId: 'competition:fifa-world-cup',
+      kind: 'world_cup',
+      targetTeams: 32,
+      groupSize: 4,
+      hasThirdPlace: true,
+    });
+  }
+
+  if (summerYear % 4 === 0) {
+    specs.push(
+      {
+        competitionId: 'competition:uefa-euro',
+        kind: 'continental',
+        confederation: 'UEFA',
+        targetTeams: 24,
+        groupSize: 4,
+      },
+      {
+        competitionId: 'competition:conmebol-copa-america',
+        kind: 'continental',
+        confederation: 'CONMEBOL',
+        allowGuestsFrom: 'CONCACAF',
+        targetTeams: 16,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:ofc-nations-cup',
+        kind: 'continental',
+        confederation: 'OFC',
+        targetTeams: 8,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+    );
+  }
+
+  if (summerYear % 4 === 3) {
+    specs.push({
+      competitionId: 'competition:afc-asian-cup',
+      kind: 'continental',
+      confederation: 'AFC',
+      targetTeams: 24,
+      groupSize: 4,
+    });
+  }
+
+  if (summerYear % 2 === 1) {
+    specs.push(
+      {
+        competitionId: 'competition:caf-afcon',
+        kind: 'continental',
+        confederation: 'CAF',
+        targetTeams: 24,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:concacaf-gold-cup',
+        kind: 'continental',
+        confederation: 'CONCACAF',
+        targetTeams: 16,
+        groupSize: 4,
+      },
+      {
+        competitionId: 'competition:fifa-u20-world-cup',
+        kind: 'u20_world_cup',
+        targetTeams: 24,
+        groupSize: 6,
+        hasThirdPlace: true,
+      },
+    );
+  }
+
+  // Regional AFC sub-confederation cups run on even years to avoid clashing with AFC Asian Cup
+  if (summerYear % 2 === 0) {
+    specs.push(
+      {
+        competitionId: 'competition:aff-championship',
+        kind: 'regional',
+        regionalZone: 'aff',
+        targetTeams: 10,
+        groupSize: 5,
+        twoLeggedKnockout: true,
+      },
+      {
+        competitionId: 'competition:waff-championship',
+        kind: 'regional',
+        regionalZone: 'waff',
+        targetTeams: 12,
+        groupSize: 4,
+      },
+      {
+        competitionId: 'competition:saff-championship',
+        kind: 'regional',
+        regionalZone: 'saff',
+        targetTeams: 8,
+        groupSize: 4,
+      },
+      {
+        competitionId: 'competition:eaff-e1-championship',
+        kind: 'regional',
+        regionalZone: 'eaff',
+        targetTeams: 4,
+        groupSize: 4,
+        roundRobinOnly: true,
+      },
+      {
+        competitionId: 'competition:cafa-nations-cup',
+        kind: 'regional',
+        regionalZone: 'cafa',
+        targetTeams: 6,
+        groupSize: 3,
+        hasThirdPlace: true,
+      },
+    );
+  }
+
+  return specs;
+}
+
+export function isInternationalCompetition(competition: Pick<Competition, 'type'> | undefined): boolean {
+  if (!competition) return false;
+  return (
+    competition.type === 'international_tournament' ||
+    competition.type === 'international_qualifier' ||
+    competition.type === 'international_regional' ||
+    competition.type === 'international_friendly' ||
+    competition.type === 'international_u20'
+  );
+}

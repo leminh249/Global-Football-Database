@@ -1,8 +1,21 @@
-import { ArrowLeftRight, Goal, HeartPulse, Square, StickyNote } from 'lucide-react';
 import type { ComponentType } from 'react';
+import {
+  InjuryCrossIcon,
+  OwnGoalIcon,
+  PenaltyGoalIcon,
+  PenaltyMissIcon,
+  RedCardIcon,
+  SecondYellowCardIcon,
+  SoccerBallIcon,
+  SubstitutionIcon,
+  VarMonitorIcon,
+  WhistleIcon,
+  YellowCardIcon,
+} from '../../components/domain';
 import { EmptyState } from '../../components/ui';
-import type { GameState, Match, MatchEvent } from '../../domain/types';
 import { cn } from '../../domain/format';
+import type { GameState, Match, MatchEvent } from '../../domain/types';
+import { isVarEventType } from '../../domain/var';
 import { getMatchEventLabel } from '../queries';
 
 const NEUTRAL_EVENTS = new Set<MatchEvent['type']>([
@@ -13,29 +26,57 @@ const NEUTRAL_EVENTS = new Set<MatchEvent['type']>([
   'penalty_shootout_end',
 ]);
 
-interface EventIcon {
+interface EventIconConfig {
   Icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
   className: string;
 }
 
-function getEventIcon(type: MatchEvent['type']): EventIcon {
+function getEventIcon(type: MatchEvent['type']): EventIconConfig {
   switch (type) {
     case 'goal':
+      return { Icon: SoccerBallIcon, className: 'text-[var(--accent)]' };
     case 'own_goal':
+      return { Icon: OwnGoalIcon, className: 'text-rose-400' };
     case 'penalty_goal':
     case 'penalty_shootout_goal':
-      return { Icon: Goal, className: 'text-[var(--accent)]' };
+      return { Icon: PenaltyGoalIcon, className: 'text-[var(--accent)]' };
+    case 'penalty_miss':
+    case 'penalty_shootout_miss':
+      return { Icon: PenaltyMissIcon, className: 'text-rose-400' };
     case 'yellow_card':
-      return { Icon: Square, className: 'fill-amber-400 text-amber-400' };
+      return { Icon: YellowCardIcon, className: '' };
     case 'second_yellow':
+      return { Icon: SecondYellowCardIcon, className: '' };
     case 'red_card':
-      return { Icon: Square, className: 'fill-red-500 text-red-500' };
+      return { Icon: RedCardIcon, className: '' };
     case 'substitution':
-      return { Icon: ArrowLeftRight, className: 'text-sky-400' };
+      return { Icon: SubstitutionIcon, className: '' };
     case 'injury':
-      return { Icon: HeartPulse, className: 'text-rose-400' };
+      return { Icon: InjuryCrossIcon, className: 'text-rose-400' };
+    case 'var_goal_awarded':
+    case 'var_penalty_awarded':
+      return { Icon: VarMonitorIcon, className: 'text-emerald-400' };
+    case 'var_goal_disallowed':
+    case 'var_red_card':
+      return { Icon: VarMonitorIcon, className: 'text-rose-400' };
+    case 'var_penalty_cancelled':
+    case 'var_card_overturned':
+      return { Icon: VarMonitorIcon, className: 'text-amber-400' };
     default:
-      return { Icon: StickyNote, className: 'text-[var(--muted)]' };
+      return { Icon: WhistleIcon, className: 'text-[var(--muted)]' };
+  }
+}
+
+function getVarBadgeTone(type: MatchEvent['type']): string {
+  switch (type) {
+    case 'var_goal_awarded':
+    case 'var_penalty_awarded':
+      return 'bg-emerald-400/15 text-emerald-300 border-emerald-400/25';
+    case 'var_goal_disallowed':
+    case 'var_red_card':
+      return 'bg-rose-400/15 text-rose-300 border-rose-400/25';
+    default:
+      return 'bg-amber-400/15 text-amber-300 border-amber-400/25';
   }
 }
 
@@ -55,7 +96,7 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
   }
 
   return (
-    <ol aria-label="Match timeline" className="space-y-1">
+    <ol aria-label="Match timeline" className="space-y-1.5">
       {events.map((event) => {
         const label = getMatchEventLabel(event, state);
 
@@ -77,13 +118,36 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
         }
 
         const { Icon, className } = getEventIcon(event.type);
+        const isVar = isVarEventType(event.type);
+        const displayLabel = isVar && label.startsWith('VAR: ') ? label.slice(5) : label;
+
         return (
-          <li key={event.id} className="flex items-start gap-3 py-2.5">
+          <li
+            key={event.id}
+            className={cn(
+              'flex items-start gap-3 rounded-lg px-2 py-2',
+              isVar && 'border border-sky-400/20 bg-sky-400/[0.05] px-2.5',
+            )}
+          >
             <span className="mt-0.5 inline-flex w-9 shrink-0 justify-center rounded bg-[var(--surface-2)] px-1 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--muted)]">
               {event.minute}&apos;
             </span>
-            <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', className)} aria-hidden="true" />
-            <span className="min-w-0 flex-1 text-sm leading-6 text-[var(--text)]">{label}</span>
+            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center">
+              <Icon className={cn('h-[18px] w-[18px]', className)} aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1 text-sm leading-6 text-[var(--text)]">
+              {isVar ? (
+                <span
+                  className={cn(
+                    'mr-2 inline-flex items-center rounded border px-1.5 py-0.5 align-middle text-[10px] font-bold uppercase tracking-[0.08em]',
+                    getVarBadgeTone(event.type),
+                  )}
+                >
+                  VAR
+                </span>
+              ) : null}
+              <span>{displayLabel}</span>
+            </span>
           </li>
         );
       })}

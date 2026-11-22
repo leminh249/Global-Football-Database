@@ -89,6 +89,54 @@ function PlayerAttributesCard({ player }: { player: Player }) {
   );
 }
 
+function PlayerInternationalStatsCard({ game, player }: { game: GameState; player: Player }) {
+  const caps = player.internationalCaps ?? 0;
+  const goals = player.internationalGoals ?? 0;
+  const assists = player.internationalAssists ?? 0;
+  const u20Caps = player.u20Caps ?? 0;
+  const u20Goals = player.u20Goals ?? 0;
+  const capTied = player.capTiedCountryId ? getCountryDisplay(game, player.capTiedCountryId) : null;
+
+  return (
+    <Card title="International career">
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div>
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Senior Caps</dt>
+          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{caps}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Goals</dt>
+          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{goals}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Assists</dt>
+          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{assists}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">U20 Caps</dt>
+          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{u20Caps}</dd>
+        </div>
+        <div>
+          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">U20 Goals</dt>
+          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{u20Goals}</dd>
+        </div>
+      </dl>
+      {capTied ? (
+        <div className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
+          <span>Cap-tied to</span>
+          <Flag country={capTied} width={20} />
+          <Link
+            to={`/national-teams/nt:senior:${capTied.id}`}
+            className="font-medium text-[var(--accent)] hover:underline"
+          >
+            {capTied.name}
+          </Link>
+        </div>
+      ) : null}
+    </Card>
+  );
+}
+
 function PlayerSeasonStatsCard({ player }: { player: Player }) {
   const stats = player.seasonStats;
   const items: Array<{ label: string; value: string | number }> = [
@@ -450,6 +498,7 @@ export function PlayerPage() {
         <PlayerAttributesCard player={player} />
         <div className="space-y-5">
           <PlayerSeasonStatsCard player={player} />
+          <PlayerInternationalStatsCard game={game} player={player} />
           <RecentForm game={game} player={player} />
         </div>
       </div>

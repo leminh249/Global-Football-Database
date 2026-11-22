@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:fin-hjk-helsinki",
+    "name": "HJK Helsinki",
+    "shortName": "HJK",
+    "countryId": "country:fin",
+    "city": "Helsinki",
+    "stadium": "Bolt Arena",
+    "capacity": 10770,
+    "founded": 1907,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-hjk-helsinki.svg",
+    "reputation": 68,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-kups-kuopio",
+    "name": "KuPS Kuopio",
+    "shortName": "KuPS",
+    "countryId": "country:fin",
+    "city": "Kuopio",
+    "stadium": "Kuopio Football Stadium",
+    "capacity": 4700,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fin-kups-kuopio.svg",
+    "reputation": 66,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ilves",
+    "name": "Ilves Tampere",
+    "shortName": "Ilves",
+    "countryId": "country:fin",
+    "city": "Tampere",
+    "stadium": "Tammela Stadium",
+    "capacity": 8000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/fin-ilves.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-sjk",
+    "name": "SJK Seinäjoki",
+    "shortName": "SJK",
+    "countryId": "country:fin",
+    "city": "Seinäjoki",
+    "stadium": "OmaSp Stadion",
+    "capacity": 6000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-sjk.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-inter-turku",
+    "name": "FC Inter Turku",
+    "shortName": "Inter Turku",
+    "countryId": "country:fin",
+    "city": "Turku",
+    "stadium": "Veritas Stadion",
+    "capacity": 9400,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-inter-turku.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-haka",
+    "name": "FC Haka",
+    "shortName": "Haka",
+    "countryId": "country:fin",
+    "city": "Valkeakoski",
+    "stadium": "Tehtaan kenttä",
+    "capacity": 3200,
+    "founded": 1934,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-haka.svg",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-honka",
+    "name": "FC Honka",
+    "shortName": "Honka",
+    "countryId": "country:fin",
+    "city": "Espoo",
+    "stadium": "Tapiolan urheilupuisto",
+    "capacity": 6000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fin-honka.svg",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-vps",
+    "name": "VPS Vaasa",
+    "shortName": "VPS",
+    "countryId": "country:fin",
+    "city": "Vaasa",
+    "stadium": "Hietalahti Stadium",
+    "capacity": 6000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-vps.svg",
+    "reputation": 56,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:fin-veikkausliiga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

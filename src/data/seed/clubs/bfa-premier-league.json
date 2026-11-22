@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bfa-asfa-yennenga",
+    "name": "ASFA Yennenga",
+    "shortName": "ASFA",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade du 4 Août",
+    "capacity": 35000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/bfa-asfa-yennenga.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-etoile-filante",
+    "name": "Étoile Filante de Ouagadougou",
+    "shortName": "Étoile Filante",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade du 4 Août",
+    "capacity": 35000,
+    "founded": 1955,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-etoile-filante.png",
+    "reputation": 53,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-rc-kadiogo",
+    "name": "RC Kadiogo",
+    "shortName": "RC Kadiogo",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade Municipal de Koudougou",
+    "capacity": 15000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-rc-kadiogo.png",
+    "reputation": 52,
+    "transferBudget": 400000,
+    "wageBudget": 950000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-as-sonabel",
+    "name": "AS SONABEL",
+    "shortName": "SONABEL",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade de la SONABEL",
+    "capacity": 5000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bfa-as-sonabel.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-usfa",
+    "name": "USFA",
+    "shortName": "USFA",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade de l'USFA",
+    "capacity": 5000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-usfa.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-salitas",
+    "name": "Salitas FC",
+    "shortName": "Salitas",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade du 4 Août",
+    "capacity": 35000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-salitas.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-asec-koudougou",
+    "name": "ASEC Koudougou",
+    "shortName": "ASEC Koudougou",
+    "countryId": "country:bfa",
+    "city": "Koudougou",
+    "stadium": "Stade Municipal de Koudougou",
+    "capacity": 15000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-asec-koudougou.jpg",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-asf-bobo",
+    "name": "ASF Bobo-Dioulasso",
+    "shortName": "ASF Bobo",
+    "countryId": "country:bfa",
+    "city": "Bobo-Dioulasso",
+    "stadium": "Stade Wobi",
+    "capacity": 10000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-asf-bobo.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:bfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -159,7 +159,7 @@ describe('continental progression', () => {
     expect(season8.fixtures.filter((f) => f.competitionId === 'competition:ofc-champions-league' && f.stage === 'semi_final')).toHaveLength(4);
   });
 
-  it('resolves two-legged qualification (preliminary) ties at Week 2 with C1 losers dropping to C2 and C2 losers dropping to C3', () => {
+  it('resolves two-legged qualification (preliminary) ties at Week 2 with C1 losers dropping to C2, C2 losers dropping to C3, and C3 losers eliminated', () => {
     const ofcC1 = 'competition:ofc-champions-league';
     const ofcC2 = 'competition:ofc-development-league';
     const ofcC3 = 'competition:ofc-pacific-cup';
@@ -167,7 +167,8 @@ describe('continental progression', () => {
     const c1Qual = ['club:ofc-c1-q1-seed', 'club:ofc-c1-q1-unseed', 'club:ofc-c1-q2-seed', 'club:ofc-c1-q2-unseed'];
     const c2Direct = Array.from({ length: 4 }, (_, i) => `club:ofc-c2-dir-${i + 1}`);
     const c2Qual = ['club:ofc-c2-q1-seed', 'club:ofc-c2-q1-unseed', 'club:ofc-c2-q2-seed', 'club:ofc-c2-q2-unseed'];
-    const c3Direct = Array.from({ length: 6 }, (_, i) => `club:ofc-c3-dir-${i + 1}`);
+    const c3Direct = Array.from({ length: 4 }, (_, i) => `club:ofc-c3-dir-${i + 1}`);
+    const c3Qual = ['club:ofc-c3-q1-seed', 'club:ofc-c3-q1-unseed', 'club:ofc-c3-q2-seed', 'club:ofc-c3-q2-unseed'];
 
     const prelimSeason = makeSeason({
       id: 'season:2025-26',
@@ -181,16 +182,18 @@ describe('continental progression', () => {
       competitionClubs: {
         [ofcC1]: [...c1Direct, ...c1Qual],
         [ofcC2]: [...c2Direct, ...c2Qual],
-        [ofcC3]: [...c3Direct],
+        [ofcC3]: [...c3Direct, ...c3Qual],
       },
     });
 
-    // Add 2 completed two-legged ties for C1 and 2 for C2
+    // Add 2 completed two-legged ties for C1, 2 for C2, and 2 for C3
     const ties = [
       { comp: ofcC1, round: 1, seed: c1Qual[0], unseed: c1Qual[1] },
       { comp: ofcC1, round: 2, seed: c1Qual[2], unseed: c1Qual[3] },
       { comp: ofcC2, round: 1, seed: c2Qual[0], unseed: c2Qual[1] },
       { comp: ofcC2, round: 2, seed: c2Qual[2], unseed: c2Qual[3] },
+      { comp: ofcC3, round: 1, seed: c3Qual[0], unseed: c3Qual[1] },
+      { comp: ofcC3, round: 2, seed: c3Qual[2], unseed: c3Qual[3] },
     ];
     for (const t of ties) {
       const f1 = makeFixture({
@@ -254,10 +257,15 @@ describe('continental progression', () => {
     expect(prelimSeason.continentalStages[ofcC2]).toBe('league_phase');
     expect(prelimSeason.continentalStages[ofcC3]).toBe('league_phase');
 
-    // Winners (c1Qual[0], c1Qual[2]) stay in C1; Losers (c1Qual[1], c1Qual[3]) drop to C2
+    // C1 winners stay in C1; C1 losers drop to C2; C2 winners stay in C2; C2 losers drop to C3;
+    // C3 winners enter C3; C3 losers (c3Qual[1], c3Qual[3]) are eliminated!
     expect(prelimSeason.competitionClubs[ofcC1]).toEqual([...c1Direct, c1Qual[0], c1Qual[2]]);
     expect(prelimSeason.competitionClubs[ofcC2]).toEqual([...c2Direct, c1Qual[1], c1Qual[3], c2Qual[0], c2Qual[2]]);
-    expect(prelimSeason.competitionClubs[ofcC3]).toEqual([...c3Direct, c2Qual[1], c2Qual[3]]);
+    expect(prelimSeason.competitionClubs[ofcC3]).toEqual([...c3Direct, c2Qual[1], c2Qual[3], c3Qual[0], c3Qual[2]]);
+    expect(prelimSeason.competitionClubs[ofcC3]).not.toContain(c3Qual[1]);
+    expect(prelimSeason.competitionClubs[ofcC3]).not.toContain(c3Qual[3]);
+    expect(prelimSeason.standings[ofcC3].map((row) => row.clubId)).not.toContain(c3Qual[1]);
+    expect(prelimSeason.standings[ofcC3].map((row) => row.clubId)).not.toContain(c3Qual[3]);
     expect(prelimSeason.standings[ofcC1]).toHaveLength(8);
     expect(prelimSeason.standings[ofcC2]).toHaveLength(8);
     expect(prelimSeason.standings[ofcC3]).toHaveLength(8);

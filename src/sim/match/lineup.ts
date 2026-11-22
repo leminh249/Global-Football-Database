@@ -10,6 +10,7 @@ export interface LineupSelectionInput {
   staff: Staff[];
   formation?: Formation;
   rng: Rng;
+  isInternational?: boolean;
 }
 
 const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
@@ -82,11 +83,15 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
   let hasAvailableGoalkeeper = false;
   let hasSeniorGoalkeeper = false;
 
+  const isIntl = Boolean(input.isInternational);
   for (const player of input.players) {
-    if (player.clubId !== input.club.id || player.retired) continue;
+    if ((!isIntl && player.clubId !== input.club.id) || player.retired) continue;
     if (player.position === 'GK') hasSeniorGoalkeeper = true;
 
-    if (player.injury === null && player.suspensionMatches === 0 && player.fitness >= 25) {
+    const suspended = isIntl
+      ? (player.internationalSuspensionMatches ?? 0) > 0
+      : player.suspensionMatches > 0;
+    if (player.injury === null && !suspended && player.fitness >= 25) {
       available.push(player);
       if (player.position === 'GK') hasAvailableGoalkeeper = true;
     } else {
@@ -95,7 +100,7 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
   }
 
   if (available.length < 11) throw new Error(`Not enough available players for ${input.club.id}`);
-  if (!hasAvailableGoalkeeper && !hasSeniorGoalkeeper) {
+  if (!isIntl && !hasAvailableGoalkeeper && !hasSeniorGoalkeeper) {
     throw new Error(`No available goalkeeper for ${input.club.id}`);
   }
 

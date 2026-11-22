@@ -12,10 +12,11 @@ import {
   PageHeader,
   ProgressBar,
   Select,
+  Tabs,
   buttonClasses,
 } from '../../components/ui';
 import { currentSeason } from '../../domain/selectors';
-import type { ClubId, Competition, CompetitionId, GameState, Season } from '../../domain/types';
+import type { ClubId, Competition, CompetitionId, Country, CountryId, GameState, Season } from '../../domain/types';
 import { getMatchWinner } from '../../sim/match/knockout';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay } from '../display';
@@ -25,6 +26,7 @@ import {
   matchesCategory,
   type CompetitionCategory,
 } from './competitionFilters';
+import { ConfederationRankingsTable } from './ConfederationRankingsTable';
 
 interface CompetitionSummary {
   played: number;
@@ -33,6 +35,75 @@ interface CompetitionSummary {
 }
 
 const EMPTY_SUMMARY: CompetitionSummary = { played: 0, total: 0, championId: null };
+
+const CONTINENTAL_PRESTIGE: Record<string, number> = {
+  'competition:uefa-champions-league': 1000,
+  'competition:uefa-europa-league': 960,
+  'competition:conmebol-libertadores': 950,
+  'competition:uefa-conference-league': 920,
+  'competition:uefa-super-cup': 910,
+  'competition:conmebol-sudamericana': 890,
+  'competition:afc-champions-league-elite': 870,
+  'competition:concacaf-champions-cup': 860,
+  'competition:caf-champions-league': 850,
+  'competition:conmebol-recopa': 830,
+  'competition:caf-african-football-league': 820,
+  'competition:afc-champions-league-two': 780,
+  'competition:caf-confederation-cup': 770,
+  'competition:concacaf-league': 760,
+  'competition:conmebol-copa-conmebol': 750,
+  'competition:afc-super-cup': 740,
+  'competition:caf-super-cup': 730,
+  'competition:concacaf-super-cup': 720,
+  'competition:ofc-champions-league': 680,
+  'competition:uefa-youth-league': 850,
+  'competition:conmebol-youth-league': 800,
+};
+
+const TOP_COUNTRY_BONUS: Record<string, number> = {
+  'country:eng': 120,
+  'country:esp': 115,
+  'country:ita': 110,
+  'country:ger': 105,
+  'country:fra': 100,
+  'country:bra': 95,
+  'country:arg': 92,
+  'country:por': 88,
+  'country:ned': 85,
+  'country:bel': 70,
+  'country:usa': 65,
+  'country:mex': 62,
+  'country:jpn': 60,
+  'country:kor': 58,
+  'country:tur': 55,
+  'country:sco': 52,
+};
+
+function competitionPrestige(
+  competition: Competition,
+  countries: Record<CountryId, Country>,
+): number {
+  const continentalScore = CONTINENTAL_PRESTIGE[competition.id];
+  if (continentalScore !== undefined) return continentalScore;
+
+  const activeBonus = competition.teamCount > 0 ? 500 : 0;
+  const country = competition.countryId ? countries[competition.countryId] : null;
+  const strengthScore = (country?.strength ?? 0) * 100;
+  const topBonus = competition.countryId ? (TOP_COUNTRY_BONUS[competition.countryId] ?? 0) : 0;
+  const rankBonus = country?.fifaRank ? Math.max(0, 60 - Math.min(country.fifaRank, 60)) : 0;
+  return activeBonus + strengthScore + topBonus + rankBonus;
+}
+
+function sortByPrestige(
+  list: Competition[],
+  countries: Record<CountryId, Country>,
+): Competition[] {
+  return [...list].sort(
+    (a, b) =>
+      competitionPrestige(b, countries) - competitionPrestige(a, countries)
+      || a.name.localeCompare(b.name),
+  );
+}
 
 function CompetitionCard({
   game,
@@ -204,6 +275,7 @@ export function CompetitionsPage() {
         super_cups: 'Super cups',
         continental: 'Continental',
         youth: 'Youth competitions',
+        international: 'International',
       };
       list.push({
         label: `Category: ${categoryLabels[category] ?? category}`,
@@ -225,52 +297,67 @@ export function CompetitionsPage() {
 
   const topDivisions = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'top'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'top')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const secondDivisions = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'second'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'second')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const thirdDivisions = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'third'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'third')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const domesticCups = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'domestic_cups'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'domestic_cups')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const superCups = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'super_cups'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'super_cups')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const continental = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'continental'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'continental')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
   const youthCompetitions = useMemo(
     () =>
-      filtered
-        .filter((competition) => matchesCategory(competition, 'youth'))
-        .sort((a, b) => a.name.localeCompare(b.name)),
-    [filtered],
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'youth')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
+  );
+  const internationalCompetitions = useMemo(
+    () =>
+      sortByPrestige(
+        filtered.filter((competition) => matchesCategory(competition, 'international')),
+        game?.countries ?? {},
+      ),
+    [filtered, game?.countries],
   );
 
   const season = useMemo(() => (game ? currentSeason(game) : null), [game]);
@@ -320,19 +407,8 @@ export function CompetitionsPage() {
 
   if (!game || !season) return null;
 
-  return (
+  const competitionsPanel = (
     <div className="space-y-8">
-      <PageHeader
-        title="Competitions"
-        description="Domestic leagues, national cups, super cups, continental pyramids, and youth leagues across all 6 confederations."
-        actions={
-          <Link to="/fixtures" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-            <CalendarDays className="h-4 w-4" aria-hidden="true" />
-            Fixtures
-          </Link>
-        }
-      />
-
       <Card>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <Input
@@ -385,6 +461,7 @@ export function CompetitionsPage() {
             <option value="super_cups">Super cups</option>
             <option value="continental">Continental</option>
             <option value="youth">Youth competitions</option>
+            <option value="international">International</option>
           </Select>
         </div>
 
@@ -497,6 +574,14 @@ export function CompetitionsPage() {
             season={season}
             summaries={summaries}
           />
+          <CompetitionGroup
+            title={`International (${internationalCompetitions.length})`}
+            description="FIFA World Cup, U-20 World Cup, Continental & Regional Cups, World Cup Qualifiers, and International Friendlies."
+            competitions={internationalCompetitions}
+            game={game}
+            season={season}
+            summaries={summaries}
+          />
         </div>
       )}
 
@@ -504,6 +589,37 @@ export function CompetitionsPage() {
         <Badge tone="info">New</Badge>
         Knockout ties are decided without away goals: extra time, then penalties.
       </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="Competitions"
+        description="Domestic leagues, national cups, super cups, continental pyramids, and youth leagues across all 6 confederations."
+        actions={
+          <Link to="/fixtures" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
+            <CalendarDays className="h-4 w-4" aria-hidden="true" />
+            Fixtures
+          </Link>
+        }
+      />
+
+      <Tabs
+        ariaLabel="Competitions view"
+        items={[
+          {
+            value: 'competitions',
+            label: 'Competitions',
+            panel: competitionsPanel,
+          },
+          {
+            value: 'rankings',
+            label: 'League rankings',
+            panel: <ConfederationRankingsTable game={game} />,
+          },
+        ]}
+      />
     </div>
   );
 }

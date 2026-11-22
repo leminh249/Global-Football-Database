@@ -1,13 +1,14 @@
-import { ArrowRight, ChevronDown, Globe, Trophy } from 'lucide-react';
+import { ArrowRight, Globe, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClubLogo, Flag } from '../../components/domain';
-import { Badge, Button, Card, PageHeader, ProgressBar } from '../../components/ui';
+import { Badge, Button, Card, Combobox, PageHeader, ProgressBar } from '../../components/ui';
 import { cn, formatDate, formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, Match, Season, Standing, Transfer } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
+import { formatMatchScore } from '../matches/scoreFormat';
 import { getTransferClubName, getTransferPerson } from '../transfers/transferDisplay';
 import {
   buildDashboardModel,
@@ -172,11 +173,14 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
             >
               {leadMatch ? `${leadMatch.homeScore}–${leadMatch.awayScore}` : 'v'}
             </span>
-            {leadMatch && leadMatch.homePenaltyScore !== null && leadMatch.awayPenaltyScore !== null ? (
-              <span className="mt-1 text-xs tabular-nums text-[var(--muted)]">
-                {leadMatch.homePenaltyScore}–{leadMatch.awayPenaltyScore} pens
-              </span>
-            ) : null}
+            {leadMatch ? (() => {
+              const formatted = formatMatchScore(leadMatch);
+              return formatted.suffix ? (
+                <span className="mt-1 text-xs font-semibold tabular-nums text-[var(--muted)]">
+                  {formatted.suffix}
+                </span>
+              ) : null;
+            })() : null}
           </div>
 
           <div className="flex min-w-0 flex-col items-center gap-2 text-center">
@@ -242,9 +246,21 @@ function LastResults({ game, week, results }: { game: GameState; week: number | 
                     <ClubLogo club={home} size={20} />
                   </div>
                   <div className="flex flex-col items-center">
-                    <span className="text-sm font-semibold tabular-nums text-[var(--text)]">
-                      {match.homeScore}–{match.awayScore}
-                    </span>
+                    {(() => {
+                      const formatted = formatMatchScore(match);
+                      return (
+                        <>
+                          <span className="text-sm font-semibold tabular-nums text-[var(--text)]">
+                            {formatted.score}
+                          </span>
+                          {formatted.suffix ? (
+                            <span className="text-[10px] font-semibold tabular-nums text-[var(--accent)]">
+                              {formatted.suffix}
+                            </span>
+                          ) : null}
+                        </>
+                      );
+                    })()}
                     <span className="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
                       {competition?.shortName ?? 'FT'}
                     </span>
@@ -298,12 +314,14 @@ function NextUp({ game, upcoming }: { game: GameState; upcoming: Season['fixture
                   className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
                 >
                   <div className="min-w-0">
-                    <p className="flex min-w-0 items-center gap-1 text-sm font-medium text-[var(--text)]">
+                    <p className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-[var(--text)]">
+                      <ClubLogo club={home} size={18} />
                       <span className="truncate" title={home.name}>{home.name}</span>
-                      <span className="shrink-0 text-[var(--muted)]">v</span>
+                      <span className="shrink-0 text-xs text-[var(--muted)]">v</span>
+                      <ClubLogo club={away} size={18} />
                       <span className="truncate" title={away.name}>{away.name}</span>
                     </p>
-                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                    <p className="mt-1 text-xs text-[var(--muted)]">
                       {competition?.shortName ?? 'Fixture'} · Week {fixture.week}
                     </p>
                   </div>
@@ -482,6 +500,20 @@ export function DashboardPage() {
   const [storedFocus, setStoredFocus] = useState(() => readStoredFocusLeague());
   const model = useMemo(() => (game ? buildDashboardModel(game, storedFocus) : null), [game, storedFocus]);
 
+  const leagueOptions = useMemo(() => {
+    if (!game || !model) return [];
+    return model.leagues.map((competition) => {
+      const country = competition.countryId ? game.countries[competition.countryId] : null;
+      return {
+        value: competition.id,
+        label: competition.name,
+        sublabel: country?.name,
+        icon: country ? <Flag country={country} width={20} /> : undefined,
+        keywords: [competition.shortName, country?.name ?? ''].filter(Boolean),
+      };
+    });
+  }, [game, model]);
+
   if (!game || !model) return null;
 
   const season = currentSeason(game);
@@ -497,25 +529,21 @@ export function DashboardPage() {
         eyebrow={formatSeasonLabel(season.year)}
         description={phaseDescription}
         actions={
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-end justify-end gap-2">
             {model.leagues.length > 0 ? (
-              <label className="relative inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] py-2 pl-3 pr-8 text-xs focus-within:ring-2 focus-within:ring-[var(--accent)]/40">
-                <span className="font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Following</span>
-                <select
-                  aria-label="Focus league"
+              <div className="w-60 sm:w-64">
+                <Combobox
+                  label="Focus league"
                   value={model.focusCompetition?.id ?? ''}
-                  onChange={(event) => {
-                    setStoredFocus(event.target.value);
-                    writeStoredFocusLeague(event.target.value);
+                  placeholder="Search league..."
+                  options={leagueOptions}
+                  onChange={(nextId) => {
+                    if (!nextId) return;
+                    setStoredFocus(nextId);
+                    writeStoredFocusLeague(nextId);
                   }}
-                  className="max-w-44 appearance-none truncate bg-transparent text-xs font-semibold text-[var(--text)] outline-none"
-                >
-                  {model.leagues.map((competition) => (
-                    <option key={competition.id} value={competition.id}>{competition.name}</option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
-              </label>
+                />
+              </div>
             ) : null}
             {currentWorldName ? (
               <Badge tone="neutral" className="hidden text-xs sm:inline-flex">{currentWorldName}</Badge>

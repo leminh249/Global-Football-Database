@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:syr-al-karamah",
+    "name": "Al-Karamah SC",
+    "shortName": "Al-Karamah",
+    "countryId": "country:syr",
+    "city": "Homs",
+    "stadium": "Khaled Ibn Al-Walid Stadium",
+    "capacity": 20000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-karamah.png",
+    "reputation": 56,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-ittihad-aleppo",
+    "name": "Al-Ittihad SC Aleppo",
+    "shortName": "Al-Ittihad Aleppo",
+    "countryId": "country:syr",
+    "city": "Aleppo",
+    "stadium": "Aleppo International Stadium",
+    "capacity": 75000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-ittihad-aleppo.png",
+    "reputation": 55,
+    "transferBudget": 480000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-jaish",
+    "name": "Al-Jaish SC",
+    "shortName": "Al-Jaish",
+    "countryId": "country:syr",
+    "city": "Damascus",
+    "stadium": "Abbasiyyin Stadium",
+    "capacity": 30000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-jaish.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-wahda",
+    "name": "Al-Wahda SC",
+    "shortName": "Al-Wahda",
+    "countryId": "country:syr",
+    "city": "Damascus",
+    "stadium": "Abbasiyyin Stadium",
+    "capacity": 30000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-wahda.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-shorta",
+    "name": "Al-Shorta SC",
+    "shortName": "Al-Shorta",
+    "countryId": "country:syr",
+    "city": "Damascus",
+    "stadium": "Al-Jalaa Stadium",
+    "capacity": 10000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-shorta.png",
+    "reputation": 52,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-tishreen",
+    "name": "Tishreen SC",
+    "shortName": "Tishreen",
+    "countryId": "country:syr",
+    "city": "Latakia",
+    "stadium": "Latakia Sports City Stadium",
+    "capacity": 30000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/syr-tishreen.png",
+    "reputation": 51,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-fotuwa",
+    "name": "Al-Fotuwa SC",
+    "shortName": "Al-Fotuwa",
+    "countryId": "country:syr",
+    "city": "Deir ez-Zor",
+    "stadium": "Deir ez-Zor Municipal Stadium",
+    "capacity": 10000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-fotuwa.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-hutteen",
+    "name": "Hutteen SC",
+    "shortName": "Hutteen",
+    "countryId": "country:syr",
+    "city": "Latakia",
+    "stadium": "Latakia Sports City Stadium",
+    "capacity": 30000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-hutteen.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:syr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

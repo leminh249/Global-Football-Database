@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:uru-montevideo-city-torque",
+    "name": "Montevideo City Torque",
+    "shortName": "Montevideo City",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Centenario",
+    "capacity": 60000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#00AEEF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uru-montevideo-city-torque.svg",
+    "reputation": 55,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-deportivo-maldonado",
+    "name": "Deportivo Maldonado",
+    "shortName": "Deportivo Maldonado",
+    "countryId": "country:uru",
+    "city": "Maldonado",
+    "stadium": "Estadio Domingo Burgueño",
+    "capacity": 22000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/uru-deportivo-maldonado.svg",
+    "reputation": 53,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-rampla-juniors",
+    "name": "Rampla Juniors",
+    "shortName": "Rampla Juniors",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Olímpico Pedro Arispe",
+    "capacity": 6000,
+    "founded": 1914,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/uru-rampla-juniors.png",
+    "reputation": 50,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-rentistas",
+    "name": "CA Rentistas",
+    "shortName": "Rentistas",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Complejo Rentistas",
+    "capacity": 3000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-rentistas.svg",
+    "reputation": 49,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-cerrito",
+    "name": "CS Cerrito",
+    "shortName": "Cerrito",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Parque Maracaná",
+    "capacity": 3000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-cerrito.svg",
+    "reputation": 48,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-villa-espanola",
+    "name": "CA Villa Española",
+    "shortName": "Villa Española",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Obdulio Varela",
+    "capacity": 8000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/uru-villa-espanola.png",
+    "reputation": 46,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-albion",
+    "name": "Albion FC",
+    "shortName": "Albion",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Parque Palermo",
+    "capacity": 5000,
+    "founded": 1891,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-albion.svg",
+    "reputation": 45,
+    "transferBudget": 500000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uru-uruguay-montevideo",
+    "name": "Uruguay Montevideo FC",
+    "shortName": "Uruguay Montevideo",
+    "countryId": "country:uru",
+    "city": "Montevideo",
+    "stadium": "Estadio Parque Palermo",
+    "capacity": 5000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uru-uruguay-montevideo.png",
+    "reputation": 44,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:uru-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

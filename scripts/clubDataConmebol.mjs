@@ -327,7 +327,7 @@ export const conmebolLeagues = [
         reputation: 60,
         transferBudget: 800000,
         wageBudget: 2200000,
-        wikiFile: 'General_Caballero_JLM_logo.svg',
+        wikiFile: 'General_Caballero_JLM.png',
       },
     ],
   },

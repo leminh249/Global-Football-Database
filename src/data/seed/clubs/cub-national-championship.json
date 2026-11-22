@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cub-villa-clara",
+    "name": "Villa Clara",
+    "shortName": "Villa Clara",
+    "countryId": "country:cub",
+    "city": "Santa Clara",
+    "stadium": "Estadio Augusto César Sandino",
+    "capacity": 15000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cub-villa-clara.png",
+    "reputation": 48,
+    "transferBudget": 250000,
+    "wageBudget": 650000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-cienfuegos",
+    "name": "Cienfuegos",
+    "shortName": "Cienfuegos",
+    "countryId": "country:cub",
+    "city": "Cienfuegos",
+    "stadium": "Estadio Luis Pérez Lozano",
+    "capacity": 10000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cub-cienfuegos.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-camaguey",
+    "name": "Camagüey",
+    "shortName": "Camagüey",
+    "countryId": "country:cub",
+    "city": "Camagüey",
+    "stadium": "Estadio Cándido González",
+    "capacity": 15000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cub-camaguey.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-holguin",
+    "name": "Holguín",
+    "shortName": "Holguín",
+    "countryId": "country:cub",
+    "city": "Holguín",
+    "stadium": "Estadio Mayor General Calixto García",
+    "capacity": 20000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cub-holguin.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 580000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-santiago-de-cuba",
+    "name": "Santiago de Cuba",
+    "shortName": "Santiago de Cuba",
+    "countryId": "country:cub",
+    "city": "Santiago de Cuba",
+    "stadium": "Estadio Antonio Maceo",
+    "capacity": 20000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cub-santiago-de-cuba.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-la-habana",
+    "name": "La Habana",
+    "shortName": "La Habana",
+    "countryId": "country:cub",
+    "city": "Havana",
+    "stadium": "Estadio Pedro Marrero",
+    "capacity": 30000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cub-la-habana.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 580000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-pinar-del-rio",
+    "name": "Pinar del Río",
+    "shortName": "Pinar del Río",
+    "countryId": "country:cub",
+    "city": "Pinar del Río",
+    "stadium": "Estadio Capitán San Luis",
+    "capacity": 8000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cub-pinar-del-rio.png",
+    "reputation": 45,
+    "transferBudget": 200000,
+    "wageBudget": 540000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cub-granma",
+    "name": "Granma",
+    "shortName": "Granma",
+    "countryId": "country:cub",
+    "city": "Bayamo",
+    "stadium": "Estadio Mártires de Barbados",
+    "capacity": 10000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cub-granma.svg",
+    "reputation": 44,
+    "transferBudget": 190000,
+    "wageBudget": 520000,
+    "competitionId": "competition:cub-national-championship",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]
