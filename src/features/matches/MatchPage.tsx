@@ -10,27 +10,13 @@ import {
 } from '../../components/ui';
 import { formatDate } from '../../domain/format';
 import { isNationalTeamId } from '../../domain/teams';
-import type { FixtureStage } from '../../domain/types';
 import { isVarCompetition, isVarEventType } from '../../domain/var';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
+import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
 import { findMatch } from '../queries';
 import { MatchLineups } from './MatchLineups';
 import { MatchStats } from './MatchStats';
 import { MatchTimeline } from './MatchTimeline';
-
-const STAGE_LABELS: Record<FixtureStage, string> = {
-  preliminary: 'Preliminary round',
-  round_of_32: 'Round of 32',
-  league_phase: 'League phase',
-  group_stage: 'Group stage',
-  playoff: 'Play-off',
-  round_of_16: 'Round of 16',
-  quarter_final: 'Quarter-final',
-  semi_final: 'Semi-final',
-  third_place: 'Third-place play-off',
-  final: 'Final',
-};
 
 export function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
@@ -58,7 +44,7 @@ export function MatchPage() {
   const referee = game.referees[match.refereeId];
   const homeCoach = game.staff[match.homeCoachId];
   const awayCoach = game.staff[match.awayCoachId];
-  const stage = fixture?.stage ? STAGE_LABELS[fixture.stage] : null;
+  const stage = getFixtureStageLabel(fixture?.stage ?? null);
   const hasPenalties = match.homePenaltyScore !== null && match.awayPenaltyScore !== null;
   const venue = fixture ? getFixtureVenueLabel(game, fixture) : null;
   const hasVar = isVarCompetition(competition, competitionCountry)
