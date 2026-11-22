@@ -18,6 +18,7 @@ import type {
 } from '../../domain/types';
 import { createRng } from '../rng';
 import { seedFifaPoints } from './rankings';
+import { deriveNationalTeamVenue } from './venues';
 
 type PosGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
 
@@ -138,6 +139,7 @@ function createEmptyNationalTeam(
   tier: NationalTeamTier,
   initialRank: number,
   points: number,
+  venue: { stadium: string; city: string },
 ): NationalTeam {
   return {
     id: nationalTeamIdFor(countryId, tier),
@@ -153,6 +155,8 @@ function createEmptyNationalTeam(
     squadPlayerIds: [],
     form: [],
     honors: [],
+    stadium: venue.stadium,
+    city: venue.city,
   };
 }
 
@@ -178,10 +182,11 @@ export function bootstrapNationalTeams(state: GameState, onDate: string): void {
     const country = countries[index];
     const rank = ranks[index];
     const points = seedFifaPoints(rank);
+    const venue = deriveNationalTeamVenue(state, country.id);
     for (const tier of ['senior', 'u20'] as const) {
       const id = nationalTeamIdFor(country.id, tier);
       if (!state.nationalTeams[id]) {
-        state.nationalTeams[id] = createEmptyNationalTeam(country.id, tier, rank, points);
+        state.nationalTeams[id] = createEmptyNationalTeam(country.id, tier, rank, points, venue);
       }
     }
   }

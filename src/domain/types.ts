@@ -1,6 +1,8 @@
 export type CountryId = string;
 export type CompetitionId = string;
 export type ClubId = string;
+export type NationalTeamId = string;
+export type TeamId = ClubId | NationalTeamId;
 export type PlayerId = string;
 export type StaffId = string;
 export type RefereeId = string;
@@ -10,6 +12,8 @@ export type MatchId = string;
 export type TransferId = string;
 
 export type Confederation = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'CAF' | 'AFC' | 'OFC';
+export type NationalTeamTier = 'senior' | 'u20';
+export type NationalTeamStrengthTier = 'strong' | 'average' | 'weak';
 export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'DM' | 'CM' | 'AM' | 'LW' | 'RW' | 'ST';
 export type Formation = '4-3-3' | '4-2-3-1' | '4-4-2' | '3-5-2' | '5-3-2' | '4-1-4-1';
 export type Foot = 'left' | 'right' | 'both';
@@ -20,7 +24,12 @@ export type CompetitionType =
   | 'domestic_super_cup'
   | 'continental'
   | 'continental_super_cup'
-  | 'youth';
+  | 'youth'
+  | 'international_tournament'
+  | 'international_qualifier'
+  | 'international_regional'
+  | 'international_friendly'
+  | 'international_u20';
 export type CompetitionTier = 1 | 2 | 3;
 export type ClubStrength = 'strong' | 'average' | 'weak';
 export type CompetitionFormat =
@@ -30,7 +39,12 @@ export type CompetitionFormat =
   | 'round_robin'
   | 'domestic_knockout'
   | 'single_match_final'
-  | 'youth_knockout';
+  | 'youth_knockout'
+  | 'world_cup_32'
+  | 'group_knockout'
+  | 'u20_groups_of_6'
+  | 'wc_qualifier'
+  | 'international_friendly';
 export type SeasonPhase = 'regular' | 'offseason';
 export type FixtureStatus = 'scheduled' | 'completed';
 export type FixtureStage =
@@ -42,6 +56,7 @@ export type FixtureStage =
   | 'round_of_16'
   | 'quarter_final'
   | 'semi_final'
+  | 'third_place'
   | 'final';
 export type ContinentalStage = FixtureStage | 'complete';
 export type TransferType = 'player' | 'staff';
@@ -50,6 +65,9 @@ export type FormResult = 'W' | 'D' | 'L';
 export type MatchEventType =
   | 'goal' | 'own_goal' | 'penalty_goal' | 'penalty_miss'
   | 'yellow_card' | 'second_yellow' | 'red_card'
+  | 'var_goal_disallowed' | 'var_goal_awarded'
+  | 'var_penalty_awarded' | 'var_penalty_cancelled'
+  | 'var_red_card' | 'var_card_overturned'
   | 'injury' | 'substitution' | 'note'
   | 'half_time' | 'full_time' | 'extra_time_start' | 'extra_time_end'
   | 'penalty_shootout_goal' | 'penalty_shootout_miss' | 'penalty_shootout_end';
@@ -194,6 +212,13 @@ export interface Player {
   injury: Injury | null;
   injuryHistory: Injury[];
   suspensionMatches: number;
+  internationalSuspensionMatches?: number;
+  internationalCaps?: number;
+  internationalGoals?: number;
+  internationalAssists?: number;
+  u20Caps?: number;
+  u20Goals?: number;
+  capTiedCountryId?: CountryId | null;
   seasonStats: PlayerSeasonStats;
   clubHistory: PlayerClubHistory[];
   transferHistory: PlayerTransferHistory[];
@@ -212,9 +237,16 @@ export interface StaffClubHistory {
   role: 'head_coach' | 'assistant';
 }
 
+export interface StaffNationalTeamHistory {
+  seasonId: SeasonId;
+  nationalTeamId: NationalTeamId;
+  role: 'head_coach' | 'assistant';
+}
+
 export interface Staff {
   id: StaffId;
   clubId: ClubId | null;
+  nationalTeamId?: NationalTeamId | null;
   retired: boolean;
   role: 'head_coach' | 'assistant';
   firstName: string;
@@ -229,6 +261,46 @@ export interface Staff {
   salary: number;
   contractUntilSeason: number;
   clubHistory: StaffClubHistory[];
+  nationalTeamHistory?: StaffNationalTeamHistory[];
+}
+
+export interface NationalTeamHonor {
+  seasonId: SeasonId;
+  year: number;
+  competitionId: CompetitionId;
+  competitionName: string;
+  placement: 'winner' | 'runner_up' | 'third_place';
+}
+
+export interface NationalTeam {
+  id: NationalTeamId;
+  countryId: CountryId;
+  tier: NationalTeamTier;
+  active: boolean;
+  fifaPoints: number;
+  fifaRank: number;
+  previousFifaRank: number;
+  strengthTier: NationalTeamStrengthTier;
+  headCoachId: StaffId | null;
+  assistantCoachId: StaffId | null;
+  squadPlayerIds: PlayerId[];
+  form: FormResult[];
+  honors: NationalTeamHonor[];
+  stadium?: string;
+  city?: string;
+}
+
+export interface InternationalCycleState {
+  targetWorldCupYear: number;
+  worldCupHostId: NationalTeamId | null;
+  /** Co-hosts for the current World Cup; `worldCupHostId` remains the primary host. */
+  worldCupHostIds?: NationalTeamId[];
+  lastHostConfederationIndex: number;
+  qualifierStandings: Record<CompetitionId, Standing[]>;
+  qualifierGroups: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  playoffParticipants: NationalTeamId[];
+  playoffWinners: NationalTeamId[];
+  completedTournaments: Record<string, NationalTeamId>;
 }
 
 export interface Referee {
@@ -277,6 +349,8 @@ export interface Fixture {
   stage: FixtureStage | null;
   leg: 1 | 2 | null;
   group?: string;
+  isInternational?: boolean;
+  isNeutralVenue?: boolean;
 }
 
 export interface Lineup {
@@ -356,6 +430,8 @@ export interface Season {
   offseasonWeek: number;
   competitionClubs: Record<CompetitionId, ClubId[]>;
   continentalStages: Record<CompetitionId, ContinentalStage>;
+  /** Host nations for this season's summer international tournaments. */
+  tournamentHosts?: Record<CompetitionId, NationalTeamId[]>;
   fixtures: Fixture[];
   standings: Record<CompetitionId, Standing[]>;
   matches: Record<MatchId, Match>;
@@ -380,6 +456,8 @@ export interface GameState {
   countries: Record<CountryId, Country>;
   competitions: Record<CompetitionId, Competition>;
   clubs: Record<ClubId, Club>;
+  nationalTeams?: Record<NationalTeamId, NationalTeam>;
+  internationalCycle?: InternationalCycleState;
   players: Record<PlayerId, Player>;
   staff: Record<StaffId, Staff>;
   referees: Record<RefereeId, Referee>;
