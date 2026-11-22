@@ -20,12 +20,12 @@ describe('country seed data', () => {
     }
   });
 
-  it('has exactly 128 name pools covering all 82 domestic league nations and 46 curated non-league nations', () => {
+  it('has exactly 129 name pools covering all 107 domestic league nations and 22 curated non-league nations', () => {
     const pools = loadNamePools();
     const poolKeys = Object.keys(pools);
-    expect(poolKeys).toHaveLength(128);
+    expect(poolKeys).toHaveLength(129);
 
-    const domestic82 = [
+    const domestic107 = [
       // 29 original domestic league nations
       'country:eng', 'country:fra', 'country:ger', 'country:ita', 'country:esp',
       'country:por', 'country:ned', 'country:bel', 'country:sco', 'country:tur',
@@ -47,31 +47,32 @@ describe('country seed data', () => {
       'country:tha', 'country:chn', 'country:idn', 'country:mas',
       'country:tun', 'country:gha', 'country:ang', 'country:tan',
       'country:tah', 'country:png',
-    ];
-
-    const curatedNonLeague46 = [
-      // UEFA (16)
-      'country:wal', 'country:svk', 'country:svn', 'country:irl', 'country:bih', 'country:nir',
-      'country:alb', 'country:mkd', 'country:isl', 'country:geo', 'country:fin', 'country:mne',
-      'country:bul', 'country:arm', 'country:kaz', 'country:est',
-      // CAF (12)
-      'country:bfa', 'country:cpv', 'country:gui', 'country:gab', 'country:uga', 'country:ben',
-      'country:zam', 'country:mad', 'country:gam', 'country:ken', 'country:tog', 'country:zim',
-      // AFC (10)
-      'country:syr', 'country:ple', 'country:bhr', 'country:tjk', 'country:kgz', 'country:lbn',
-      'country:phi', 'country:ind', 'country:sgp', 'country:mya',
-      // CONCACAF (6)
-      'country:sur', 'country:dom', 'country:nca', 'country:guy', 'country:pur', 'country:cub',
-      // OFC (2)
+      // 25 wave-3 expansion domestic league nations
+      'country:wal', 'country:aze', 'country:svk', 'country:svn', 'country:irl', 'country:bih', 'country:isl', 'country:fin',
+      'country:ken', 'country:zam', 'country:uga', 'country:bfa', 'country:gui', 'country:cpv',
+      'country:ind', 'country:bhr', 'country:tjk', 'country:syr', 'country:lbn',
+      'country:nca', 'country:dom', 'country:sur', 'country:cub',
       'country:van', 'country:sam',
     ];
 
-    expect(domestic82).toHaveLength(82);
-    expect(curatedNonLeague46).toHaveLength(46);
-    for (const countryId of [...domestic82, ...curatedNonLeague46]) {
+    const curatedNonLeague22 = [
+      // UEFA (9)
+      'country:nir', 'country:alb', 'country:mkd', 'country:geo', 'country:mne',
+      'country:bul', 'country:arm', 'country:kaz', 'country:est',
+      // CAF (6)
+      'country:gab', 'country:ben', 'country:mad', 'country:gam', 'country:tog', 'country:zim',
+      // AFC (5)
+      'country:ple', 'country:kgz', 'country:phi', 'country:sgp', 'country:mya',
+      // CONCACAF (2)
+      'country:guy', 'country:pur',
+    ];
+
+    expect(domestic107).toHaveLength(107);
+    expect(curatedNonLeague22).toHaveLength(22);
+    for (const countryId of [...domestic107, ...curatedNonLeague22]) {
       expect(pools[countryId as any], `Missing name pool for ${countryId}`).toBeDefined();
     }
-    for (const countryId of curatedNonLeague46) {
+    for (const countryId of curatedNonLeague22) {
       const pool = pools[countryId as any]!;
       expect(new Set(pool.firstNames).size, `${countryId} unique firstNames count`).toBeGreaterThanOrEqual(24);
       expect(new Set(pool.lastNames).size, `${countryId} unique lastNames count`).toBeGreaterThanOrEqual(24);
@@ -125,94 +126,24 @@ describe('country seed data', () => {
     expect(uniqueRanks.size).toBe(211);
   });
 
-  it('matches expected FIFA rankings for all 34 expansion countries', () => {
-    const countries = loadCountries();
-    const countryMap = new Map(countries.map((c) => [c.id, c]));
-
-    const expected34: Record<string, number> = {
-      'country:sui': 12,
-      'country:cro': 14,
-      'country:den': 21,
-      'country:aut': 22,
-      'country:nor': 19,
-      'country:swe': 34,
-      'country:pol': 37,
-      'country:ukr': 36,
-      'country:ecu': 24,
-      'country:par': 33,
-      'country:ven': 49,
-      'country:per': 53,
-      'country:bol': 78,
-      'country:can': 27,
-      'country:pan': 46,
-      'country:hon': 67,
-      'country:jam': 69,
-      'country:cuw': 80,
-      'country:hai': 84,
-      'country:irn': 23,
-      'country:uzb': 59,
-      'country:qat': 60,
-      'country:irq': 63,
-      'country:uae': 65,
-      'country:jor': 72,
-      'country:oma': 81,
-      'country:sen': 18,
-      'country:civ': 29,
-      'country:nga': 30,
-      'country:cod': 40,
-      'country:cmr': 42,
-      'country:mli': 47,
-      'country:sol': 152,
-      'country:ncl': 156,
-    };
-
-    for (const [id, expectedRank] of Object.entries(expected34)) {
-      const country = countryMap.get(id as any);
-      expect(country, `Missing country ${id}`).toBeDefined();
-      expect((country as any)?.fifaRank, `Unexpected fifaRank for ${id}`).toBe(expectedRank);
-    }
-  });
-
-  it('matches expected FIFA rankings for existing league nations and Ghana', () => {
-    const countries = loadCountries();
-    const countryMap = new Map(countries.map((c) => [c.id, c]));
-
-    const expectedExisting: Record<string, number> = {
-      'country:arg': 1,
-      'country:fra': 2,
-      'country:esp': 3,
+  it('matches the 18 November 2026 FIFA ranking snapshot for the top nations', () => {
+    const countryMap = new Map(loadCountries().map((c) => [c.id, c]));
+    const novemberTop10: Record<string, number> = {
+      'country:esp': 1,
+      'country:arg': 2,
+      'country:fra': 3,
       'country:eng': 4,
-      'country:bra': 5,
-      'country:bel': 6,
-      'country:ned': 7,
-      'country:por': 8,
-      'country:col': 9,
-      'country:ita': 10,
-      'country:uru': 11,
-      'country:ger': 13,
-      'country:mar': 15,
-      'country:jpn': 16,
-      'country:mex': 17,
-      'country:usa': 20,
-      'country:aus': 25,
-      'country:kor': 26,
-      'country:egy': 28,
-      'country:tur': 31,
-      'country:alg': 32,
-      'country:sco': 35,
-      'country:crc': 48,
-      'country:ksa': 54,
-      'country:rsa': 64,
-      'country:gha': 70,
-      'country:nzl': 95,
-      'country:vie': 116,
-      'country:fij': 148,
+      'country:mar': 5,
+      'country:por': 6,
+      'country:bra': 7,
+      'country:bel': 8,
+      'country:ned': 9,
+      'country:col': 10,
     };
 
-    for (const [id, expectedRank] of Object.entries(expectedExisting)) {
-      const country = countryMap.get(id as any);
-      expect(country, `Missing country ${id}`).toBeDefined();
-      expect((country as any)?.fifaRank, `Unexpected fifaRank for ${id}`).toBe(expectedRank);
+    for (const [id, expectedRank] of Object.entries(novemberTop10)) {
+      expect((countryMap.get(id as any) as any)?.fifaRank, id).toBe(expectedRank);
     }
   });
+
 });

@@ -5,7 +5,7 @@ import {
   refreshNationalTeamSquads,
   selectNationalSquad,
 } from './squads';
-import { seedFifaPoints } from './rankings';
+import { recalculateAllFifaRanks, seedFifaPoints } from './rankings';
 import type { Country, GameState, Player, Position } from '../../domain/types';
 
 function makePlayer(
@@ -306,23 +306,23 @@ describe('sim/international/squads', () => {
   });
 });
 
-describe('sim/international/squads per-world FIFA seed', () => {
-  function makeRankedState(seed: string): GameState {
-    const countries = Object.fromEntries(
-      Array.from({ length: 24 }, (_, index) => {
-        const id = `country:n${index}`;
-        const country: Country = {
-          id,
-          name: `Nation ${index}`,
-          code: `n${index}`,
-          flagCode: 'na',
-          confederation: 'UEFA',
-          strength: 3,
-          fifaRank: index + 1,
-        };
-        return [id, country];
-      }),
-    );
+describe('sim/international/squads November FIFA snapshot', () => {
+  function makeRankedState(seed: string, ranks: Record<string, number> = {}): GameState {
+    const ids = Object.keys(ranks).length > 0
+      ? Object.keys(ranks)
+      : Array.from({ length: 24 }, (_, index) => `country:n${index}`);
+    const countries = Object.fromEntries(ids.map((id, index) => {
+      const country: Country = {
+        id,
+        name: id,
+        code: id.slice(-2),
+        flagCode: id.slice(-2),
+        confederation: 'UEFA',
+        strength: 3,
+        fifaRank: ranks[id] ?? index + 1,
+      };
+      return [id, country];
+    }));
     return { seed, countries, players: {}, clubs: {} } as unknown as GameState;
   }
 
@@ -334,27 +334,32 @@ describe('sim/international/squads per-world FIFA seed', () => {
     );
   }
 
-  it('gives different FIFA starting orders to different world seeds', () => {
-    const first = makeRankedState('world-1');
-    const second = makeRankedState('world-2');
+  it('starts every world from the November snapshot rank, so strong nations stay strong', () => {
+    const state = makeRankedState('world-1', {
+      'country:esp': 1,
+      'country:arg': 2,
+      'country:bra': 7,
+    });
+    bootstrapNationalTeams(state, '2025-09-01');
+
+    expect(rankMap(state)).toEqual({ 'country:esp': 1, 'country:arg': 2, 'country:bra': 7 });
+    expect(state.nationalTeams!['nt:senior:country:bra'].strengthTier).toBe('strong');
+  });
+
+  it('keeps worlds independent as soon as results change a ranking', () => {
+    const first = makeRankedState('same-start');
+    const second = makeRankedState('same-start');
     bootstrapNationalTeams(first, '2025-09-01');
     bootstrapNationalTeams(second, '2025-09-01');
+    expect(rankMap(first)).toEqual(rankMap(second));
+
+    first.nationalTeams!['nt:senior:country:n0'].fifaPoints = 0;
+    recalculateAllFifaRanks(first);
 
     expect(rankMap(first)).not.toEqual(rankMap(second));
   });
 
-  it('reproduces the same order for the same seed and ranks form a permutation', () => {
-    const first = makeRankedState('same-world');
-    const second = makeRankedState('same-world');
-    bootstrapNationalTeams(first, '2025-09-01');
-    bootstrapNationalTeams(second, '2025-09-01');
-
-    expect(rankMap(first)).toEqual(rankMap(second));
-    expect(Object.values(rankMap(first)).sort((a, b) => a - b))
-      .toEqual(Array.from({ length: 24 }, (_, index) => index + 1));
-  });
-
-  it('keeps national team points consistent with their shuffled rank', () => {
+  it('keeps national team points consistent with the snapshot rank', () => {
     const state = makeRankedState('consistency-world');
     bootstrapNationalTeams(state, '2025-09-01');
 
@@ -375,7 +380,7 @@ describe('sim/international/squads per-world FIFA seed', () => {
     )).toEqual(before);
   });
 
-  it('does not reshuffle an existing world on a second bootstrap', () => {
+  it('does not reset an existing world on a second bootstrap', () => {
     const state = makeRankedState('idempotent-world');
     bootstrapNationalTeams(state, '2025-09-01');
     const ranks = rankMap(state);

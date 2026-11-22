@@ -16,7 +16,6 @@ import type {
   Player,
   PlayerId,
 } from '../../domain/types';
-import { createRng } from '../rng';
 import { seedFifaPoints } from './rankings';
 import { deriveNationalTeamVenue } from './venues';
 
@@ -172,15 +171,11 @@ export function bootstrapNationalTeams(state: GameState, onDate: string): void {
     return a.id.localeCompare(b.id);
   });
 
-  // Each world gets its own starting order, derived from its seed. Country
-  // metadata stays untouched: player/staff generation reads country.fifaRank.
-  const ranks = state.seed
-    ? createRng(`${state.seed}:fifa-seed`).shuffle(countries.map((_, index) => index + 1))
-    : countries.map((_, index) => index + 1);
-
+  // The starting table is the FIFA ranking snapshot shipped in countries.json
+  // (18 November 2026). Only match results diverge per world after creation.
   for (let index = 0; index < countries.length; index += 1) {
     const country = countries[index];
-    const rank = ranks[index];
+    const rank = country.fifaRank ?? index + 1;
     const points = seedFifaPoints(rank);
     const venue = deriveNationalTeamVenue(state, country.id);
     for (const tier of ['senior', 'u20'] as const) {
