@@ -7,3 +7,7 @@ export * from './PositionBadge';
 export * from './RatingBadge';
 export * from './SeasonSelector';
 export * from './ProjectLogo';
+export * from './MatchEventIcons';
+export * from './OvrBadge';
+export * from './NationalTeamLogo';
+export * from './StrengthTierBadge';

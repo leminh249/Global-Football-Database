@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ind-mohun-bagan",
+    "name": "Mohun Bagan Super Giant",
+    "shortName": "Mohun Bagan",
+    "countryId": "country:ind",
+    "city": "Kolkata",
+    "stadium": "Salt Lake Stadium",
+    "capacity": 66000,
+    "founded": 1889,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-mohun-bagan.svg",
+    "reputation": 64,
+    "transferBudget": 2500000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-east-bengal",
+    "name": "East Bengal FC",
+    "shortName": "East Bengal",
+    "countryId": "country:ind",
+    "city": "Kolkata",
+    "stadium": "Salt Lake Stadium",
+    "capacity": 66000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ind-east-bengal.svg",
+    "reputation": 61,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-bengaluru",
+    "name": "Bengaluru FC",
+    "shortName": "Bengaluru",
+    "countryId": "country:ind",
+    "city": "Bengaluru",
+    "stadium": "Sree Kanteerava Stadium",
+    "capacity": 25000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-bengaluru.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-mumbai-city",
+    "name": "Mumbai City FC",
+    "shortName": "Mumbai City",
+    "countryId": "country:ind",
+    "city": "Mumbai",
+    "stadium": "Mumbai Football Arena",
+    "capacity": 6500,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-mumbai-city.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-kerala-blasters",
+    "name": "Kerala Blasters FC",
+    "shortName": "Kerala Blasters",
+    "countryId": "country:ind",
+    "city": "Kochi",
+    "stadium": "Jawaharlal Nehru Stadium",
+    "capacity": 60000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ind-kerala-blasters.svg",
+    "reputation": 60,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-chennaiyin",
+    "name": "Chennaiyin FC",
+    "shortName": "Chennaiyin",
+    "countryId": "country:ind",
+    "city": "Chennai",
+    "stadium": "Jawaharlal Nehru Stadium",
+    "capacity": 40000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ind-chennaiyin.svg",
+    "reputation": 58,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-jamshedpur",
+    "name": "Jamshedpur FC",
+    "shortName": "Jamshedpur",
+    "countryId": "country:ind",
+    "city": "Jamshedpur",
+    "stadium": "JRD Tata Sports Complex",
+    "capacity": 24000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-jamshedpur.svg",
+    "reputation": 57,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-goa",
+    "name": "FC Goa",
+    "shortName": "FC Goa",
+    "countryId": "country:ind",
+    "city": "Margao",
+    "stadium": "Fatorda Stadium",
+    "capacity": 19000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ind-goa.svg",
+    "reputation": 59,
+    "transferBudget": 1400000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

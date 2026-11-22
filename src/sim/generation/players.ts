@@ -15,6 +15,7 @@ import type {
   Position,
 } from '../../domain/types';
 import type { Rng } from '../rng';
+import { getCountryAttributeBias } from '../match/profiles';
 import { foreignOriginChoices, getRecruitmentTier, type RecruitmentTier } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
@@ -224,13 +225,15 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
     const group = POSITION_GROUP[position];
     const age = rng.int(18, 36);
     const target = targetAbility(club, rng);
-    const current = buildAttributes(target, group, rng);
+    const nationalityCountry = countries[nationalityId];
+    const current = buildAttributes(target, group, rng, nationalityCountry);
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
       potential: potentialFor(overall, age, rng),
     };
     const physique = PHYSIQUE[position];
+    const disciplineBias = getCountryAttributeBias(nationalityCountry).discipline;
 
     const player: Player = {
       id: nextId(),
@@ -259,7 +262,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       morale: rng.int(60, 90),
       fitness: rng.int(85, 100),
       injuryProneness: rng.int(20, 80),
-      discipline: rng.int(40, 85),
+      discipline: clamp(rng.int(40, 85) + disciplineBias, 25, 95),
       injury: null,
       injuryHistory: [],
       suspensionMatches: 0,
@@ -375,13 +378,15 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
     const group = POSITION_GROUP[position];
     const age = rng.int(15, 19);
     const target = Math.max(35, targetAbility(club, rng) - rng.int(10, 16));
-    const current = buildAttributes(target, group, rng);
+    const nationalityCountry = countries[nationalityId];
+    const current = buildAttributes(target, group, rng, nationalityCountry);
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
       potential: clamp(overall + rng.int(10, 24), Math.max(overall, 65), 94),
     };
     const physique = PHYSIQUE[position];
+    const disciplineBias = getCountryAttributeBias(nationalityCountry).discipline;
 
     const player: Player = {
       id: nextId(),
@@ -410,7 +415,7 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
       morale: rng.int(65, 90),
       fitness: rng.int(90, 100),
       injuryProneness: rng.int(20, 70),
-      discipline: rng.int(50, 85),
+      discipline: clamp(rng.int(50, 85) + disciplineBias, 30, 95),
       injury: null,
       injuryHistory: [],
       suspensionMatches: 0,
@@ -579,8 +584,9 @@ function targetAbility(club: Club, rng: Rng): number {
   return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 30, 90);
 }
 
-function buildAttributes(target: number, group: Group, rng: Rng): AttributeValues {
+function buildAttributes(target: number, group: Group, rng: Rng, country?: Country): AttributeValues {
   const profile = ATTRIBUTE_PROFILES[group];
+  const bias = getCountryAttributeBias(country);
   const attributes = {} as AttributeValues;
   for (const key of attributeKeys()) {
     if (key === 'goalkeeping' && group !== 'GK') {
@@ -588,7 +594,8 @@ function buildAttributes(target: number, group: Group, rng: Rng): AttributeValue
       attributes[key] = rng.int(30, 45);
       continue;
     }
-    attributes[key] = clamp(target + profile[key] + rng.int(-4, 4), 25, 95);
+    const nationalOffset = key === 'goalkeeping' ? 0 : bias[key];
+    attributes[key] = clamp(target + profile[key] + nationalOffset + rng.int(-4, 4), 25, 95);
   }
   return attributes;
 }

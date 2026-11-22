@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import {
   makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
 } from '../../test/fixtures';
+import type { NationalTeam } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { CompetitionPage } from './CompetitionPage';
 
@@ -332,5 +333,59 @@ describe('CompetitionPage', () => {
 
     expect(screen.getByText(/Two-legged Qualification ties in Weeks 1–2/i)).toBeInTheDocument();
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+  });
+
+  it('links national teams in international competitions and labels the World Cup as World', () => {
+    const arg = makeCountry({
+      id: 'country:arg', name: 'Argentina', code: 'ARG', flagCode: 'ar', confederation: 'CONMEBOL',
+    });
+    const bra = makeCountry({
+      id: 'country:bra', name: 'Brazil', code: 'BRA', flagCode: 'br', confederation: 'CONMEBOL',
+    });
+    const wc = makeCompetition({
+      id: 'competition:fifa-world-cup', name: 'FIFA World Cup', shortName: 'World Cup',
+      type: 'international_tournament', countryId: null, teamCount: 2,
+    });
+    const argTeam: NationalTeam = {
+      id: 'nt:senior:country:arg', countryId: arg.id, tier: 'senior', active: true,
+      fifaPoints: 1860, fifaRank: 1, previousFifaRank: 1, strengthTier: 'strong',
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const braTeam: NationalTeam = {
+      ...argTeam, id: 'nt:senior:country:bra', countryId: bra.id, fifaRank: 5,
+    };
+    const wcSeason = makeSeason({
+      id: 'season:2025-26', year: 2025,
+      competitionClubs: { [wc.id]: [argTeam.id, braTeam.id] },
+      tournamentHosts: { [wc.id]: [argTeam.id] },
+      standings: {},
+      fixtures: [],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [arg.id]: arg, [bra.id]: bra },
+        competitions: { [wc.id]: wc },
+        clubs: {},
+        nationalTeams: { [argTeam.id]: argTeam, [braTeam.id]: braTeam },
+        players: {},
+        seasons: [wcSeason], currentSeasonId: wcSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-world-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/Host: Argentina/)).toBeInTheDocument();
+    expect(screen.getByText(/World · International tournament/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Clubs' }));
+    expect(screen.getByRole('link', { name: /Argentina/ }))
+      .toHaveAttribute('href', '/national-teams/nt:senior:country:arg');
+    expect(screen.getByRole('link', { name: /Brazil/ }))
+      .toHaveAttribute('href', '/national-teams/nt:senior:country:bra');
   });
 });

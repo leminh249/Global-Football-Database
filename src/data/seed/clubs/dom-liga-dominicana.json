@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:dom-cibao",
+    "name": "Cibao FC",
+    "shortName": "Cibao",
+    "countryId": "country:dom",
+    "city": "Santiago de los Caballeros",
+    "stadium": "Estadio Cibao FC",
+    "capacity": 8000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/dom-cibao.png",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-moca",
+    "name": "Moca FC",
+    "shortName": "Moca",
+    "countryId": "country:dom",
+    "city": "Moca",
+    "stadium": "Estadio Bragaña García",
+    "capacity": 5000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-moca.png",
+    "reputation": 53,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-atlantico",
+    "name": "Atlántico FC",
+    "shortName": "Atlántico",
+    "countryId": "country:dom",
+    "city": "Puerto Plata",
+    "stadium": "Estadio Leonel Plácido",
+    "capacity": 3000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dom-atlantico.png",
+    "reputation": 51,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-universidad-om",
+    "name": "Universidad O&M FC",
+    "shortName": "Universidad O&M",
+    "countryId": "country:dom",
+    "city": "Santo Domingo",
+    "stadium": "Estadio Olímpico Félix Sánchez",
+    "capacity": 27000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-universidad-om.png",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-pantoja",
+    "name": "Deportivo Pantoja",
+    "shortName": "Pantoja",
+    "countryId": "country:dom",
+    "city": "Santo Domingo",
+    "stadium": "Estadio Olímpico Félix Sánchez",
+    "capacity": 27000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-pantoja.png",
+    "reputation": 49,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-jarabacoa",
+    "name": "Jarabacoa FC",
+    "shortName": "Jarabacoa",
+    "countryId": "country:dom",
+    "city": "Jarabacoa",
+    "stadium": "Estadio Olímpico de Jarabacoa",
+    "capacity": 3000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-jarabacoa.png",
+    "reputation": 48,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-delfines-del-este",
+    "name": "Delfines del Este FC",
+    "shortName": "Delfines del Este",
+    "countryId": "country:dom",
+    "city": "La Romana",
+    "stadium": "Estadio La Romana",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-delfines-del-este.svg",
+    "reputation": 47,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dom-san-cristobal",
+    "name": "San Cristóbal FC",
+    "shortName": "San Cristóbal",
+    "countryId": "country:dom",
+    "city": "San Cristóbal",
+    "stadium": "Estadio de San Cristóbal",
+    "capacity": 3000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dom-san-cristobal.png",
+    "reputation": 46,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:dom-liga-dominicana",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

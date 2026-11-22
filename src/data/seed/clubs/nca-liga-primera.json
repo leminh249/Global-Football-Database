@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:nca-real-esteli",
+    "name": "Real Estelí FC",
+    "shortName": "Real Estelí",
+    "countryId": "country:nca",
+    "city": "Estelí",
+    "stadium": "Estadio Independencia",
+    "capacity": 5000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nca-real-esteli.png",
+    "reputation": 56,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-diriangen",
+    "name": "Diriangén FC",
+    "shortName": "Diriangén",
+    "countryId": "country:nca",
+    "city": "Diriamba",
+    "stadium": "Estadio Cacique Diriangén",
+    "capacity": 8000,
+    "founded": 1917,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-diriangen.png",
+    "reputation": 55,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-managua",
+    "name": "Managua FC",
+    "shortName": "Managua",
+    "countryId": "country:nca",
+    "city": "Managua",
+    "stadium": "Estadio Nacional Dennis Martínez",
+    "capacity": 15000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/nca-managua.png",
+    "reputation": 53,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-walter-ferretti",
+    "name": "Walter Ferretti",
+    "shortName": "Walter Ferretti",
+    "countryId": "country:nca",
+    "city": "Managua",
+    "stadium": "Estadio Nacional Dennis Martínez",
+    "capacity": 15000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-walter-ferretti.png",
+    "reputation": 52,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-ocotal",
+    "name": "Deportivo Ocotal",
+    "shortName": "Ocotal",
+    "countryId": "country:nca",
+    "city": "Ocotal",
+    "stadium": "Estadio Roy Fernando Bermúdez",
+    "capacity": 5000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nca-ocotal.png",
+    "reputation": 48,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-unan-managua",
+    "name": "UNAN Managua",
+    "shortName": "UNAN Managua",
+    "countryId": "country:nca",
+    "city": "Managua",
+    "stadium": "Estadio Nacional Dennis Martínez",
+    "capacity": 15000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-unan-managua.png",
+    "reputation": 47,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-jalapa",
+    "name": "Deportivo Jalapa",
+    "shortName": "Jalapa",
+    "countryId": "country:nca",
+    "city": "Jalapa",
+    "stadium": "Estadio Alejandro Ramos Turcio",
+    "capacity": 5000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-jalapa.svg",
+    "reputation": 46,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-matagalpa",
+    "name": "Deportivo Matagalpa",
+    "shortName": "Matagalpa",
+    "countryId": "country:nca",
+    "city": "Matagalpa",
+    "stadium": "Estadio Carlos Fonseca Amador",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nca-matagalpa.svg",
+    "reputation": 45,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:nca-liga-primera",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

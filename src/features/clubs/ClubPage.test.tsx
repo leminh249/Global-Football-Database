@@ -133,6 +133,19 @@ describe('ClubPage', () => {
     expect(screen.queryByRole('link', { name: /G\. Keeper/ })).not.toBeInTheDocument();
   });
 
+  it('redirects national-team ids to the national-team page', () => {
+    render(
+      <MemoryRouter initialEntries={['/clubs/nt:senior:country:eng']}>
+        <Routes>
+          <Route path="/clubs/:clubId" element={<ClubPage />} />
+          <Route path="/national-teams/:teamId" element={<div>National team page</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('National team page')).toBeInTheDocument();
+  });
+
   it('displays strength badge, league tier, reputation, and pending move when nextCompetitionId is set', () => {
     const nextComp = makeCompetition({
       id: 'competition:second',

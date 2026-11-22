@@ -9,10 +9,12 @@ const countSchema = z.number().int().min(0);
 const amountSchema = z.number().min(0);
 const attributeSchema = z.number().min(1).max(99);
 const ratingSchema = z.number().min(0).max(10);
-const weekSchema = z.number().int().min(1).max(40);
+const weekSchema = z.number().int().min(1).max(42);
 const seasonWeekSchema = z.number().int().min(1).max(34);
 
 const confederationSchema = z.enum(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC']);
+const nationalTeamTierSchema = z.enum(['senior', 'u20']);
+const nationalTeamStrengthTierSchema = z.enum(['strong', 'average', 'weak']);
 const positionSchema = z.enum(['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST']);
 const formationSchema = z.enum(['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '4-1-4-1']);
 const footSchema = z.enum(['left', 'right', 'both']);
@@ -24,6 +26,11 @@ const competitionTypeSchema = z.enum([
   'continental',
   'continental_super_cup',
   'youth',
+  'international_tournament',
+  'international_qualifier',
+  'international_regional',
+  'international_friendly',
+  'international_u20',
 ]);
 export const competitionTierSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 export const clubStrengthSchema = z.enum(['strong', 'average', 'weak']);
@@ -35,11 +42,16 @@ const competitionFormatSchema = z.enum([
   'domestic_knockout',
   'single_match_final',
   'youth_knockout',
+  'world_cup_32',
+  'group_knockout',
+  'u20_groups_of_6',
+  'wc_qualifier',
+  'international_friendly',
 ]);
 const seasonPhaseSchema = z.enum(['regular', 'offseason']);
 const fixtureStatusSchema = z.enum(['scheduled', 'completed']);
 const fixtureStageSchema = z.enum([
-  'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'final',
+  'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
 ]);
 const continentalStageSchema = z.union([fixtureStageSchema, z.literal('complete')]);
 const transferTypeSchema = z.enum(['player', 'staff']);
@@ -48,6 +60,9 @@ const formResultSchema = z.enum(['W', 'D', 'L']);
 const matchEventTypeSchema = z.enum([
   'goal', 'own_goal', 'penalty_goal', 'penalty_miss',
   'yellow_card', 'second_yellow', 'red_card',
+  'var_goal_disallowed', 'var_goal_awarded',
+  'var_penalty_awarded', 'var_penalty_cancelled',
+  'var_red_card', 'var_card_overturned',
   'injury', 'substitution', 'note',
   'half_time', 'full_time', 'extra_time_start', 'extra_time_end',
   'penalty_shootout_goal', 'penalty_shootout_miss', 'penalty_shootout_end',
@@ -138,7 +153,7 @@ const playerAttributesSchema = z.object({
 const injurySchema = z.object({
   type: z.string().min(1),
   weeksOut: z.number().int().min(0),
-  occurredWeek: z.number().int().min(0).max(40),
+  occurredWeek: z.number().int().min(0).max(42),
 });
 
 const playerSeasonStatsSchema = z.object({
@@ -199,6 +214,13 @@ const playerSchema = z.object({
   injury: injurySchema.nullable(),
   injuryHistory: z.array(injurySchema),
   suspensionMatches: countSchema,
+  internationalSuspensionMatches: countSchema.optional(),
+  internationalCaps: countSchema.optional(),
+  internationalGoals: countSchema.optional(),
+  internationalAssists: countSchema.optional(),
+  u20Caps: countSchema.optional(),
+  u20Goals: countSchema.optional(),
+  capTiedCountryId: idSchema.nullable().optional(),
   seasonStats: playerSeasonStatsSchema,
   clubHistory: z.array(playerClubHistorySchema),
   transferHistory: z.array(playerTransferHistorySchema),
@@ -217,9 +239,16 @@ const staffClubHistorySchema = z.object({
   role: staffRoleSchema,
 });
 
+const staffNationalTeamHistorySchema = z.object({
+  seasonId: idSchema,
+  nationalTeamId: idSchema,
+  role: staffRoleSchema,
+});
+
 const staffSchema = z.object({
   id: idSchema,
   clubId: idSchema.nullable(),
+  nationalTeamId: idSchema.nullable().optional(),
   retired: z.boolean(),
   role: staffRoleSchema,
   firstName: z.string().min(1),
@@ -234,6 +263,33 @@ const staffSchema = z.object({
   salary: amountSchema,
   contractUntilSeason: z.number().int().min(1900).max(2200),
   clubHistory: z.array(staffClubHistorySchema),
+  nationalTeamHistory: z.array(staffNationalTeamHistorySchema).optional(),
+});
+
+const nationalTeamHonorSchema = z.object({
+  seasonId: idSchema,
+  year: z.number().int().min(2000).max(2200),
+  competitionId: idSchema,
+  competitionName: z.string().min(1),
+  placement: z.enum(['winner', 'runner_up', 'third_place']),
+});
+
+const nationalTeamSchema = z.object({
+  id: idSchema,
+  countryId: idSchema,
+  tier: nationalTeamTierSchema,
+  active: z.boolean(),
+  fifaPoints: z.number().min(0),
+  fifaRank: z.number().int().min(1).max(300),
+  previousFifaRank: z.number().int().min(1).max(300),
+  strengthTier: nationalTeamStrengthTierSchema,
+  headCoachId: idSchema.nullable(),
+  assistantCoachId: idSchema.nullable(),
+  squadPlayerIds: uniqueIdArraySchema,
+  form: z.array(formResultSchema),
+  honors: z.array(nationalTeamHonorSchema),
+  stadium: z.string().optional(),
+  city: z.string().optional(),
 });
 
 const refereeSchema = z.object({
@@ -282,6 +338,9 @@ const fixtureSchema = z.object({
   stage: fixtureStageSchema.nullable(),
   leg: z.union([z.literal(1), z.literal(2)]).nullable(),
   group: z.string().optional(),
+  isInternational: z.boolean().optional(),
+  isNeutralVenue: z.boolean().optional(),
+  venueHostId: idSchema.optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
     ctx.addIssue({
@@ -423,6 +482,11 @@ const seasonSchema = z.object({
   offseasonWeek: z.number().int().min(0).max(8),
   competitionClubs: z.record(z.string(), z.array(idSchema)),
   continentalStages: z.record(z.string(), continentalStageSchema),
+  tournamentHosts: z.record(z.string(), z.array(idSchema)).optional(),
+  tournamentDraws: z.record(z.string(), z.object({
+    hosts: z.array(idSchema),
+    groups: z.record(z.string(), z.array(idSchema)),
+  })).optional(),
   fixtures: z.array(fixtureSchema),
   standings: z.record(z.string(), z.array(standingSchema)),
   matches: z.record(z.string(), matchSchema),
@@ -463,6 +527,18 @@ export const worldTemplateSchema = z.object({
   clubs: z.record(z.string(), clubSchema),
 });
 
+const internationalCycleSchema = z.object({
+  targetWorldCupYear: z.number().int().min(2026).max(2300),
+  worldCupHostId: idSchema.nullable(),
+  worldCupHostIds: z.array(idSchema).optional(),
+  lastHostConfederationIndex: z.number().int().min(-1).max(10),
+  qualifierStandings: z.record(z.string(), z.array(standingSchema)),
+  qualifierGroups: z.record(z.string(), z.record(z.string(), z.array(idSchema))),
+  playoffParticipants: z.array(idSchema),
+  playoffWinners: z.array(idSchema),
+  completedTournaments: z.record(z.string(), idSchema),
+});
+
 const gameStateObjectSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   seed: z.string().min(1),
@@ -471,6 +547,8 @@ const gameStateObjectSchema = z.object({
   countries: z.record(z.string(), countrySchema),
   competitions: z.record(z.string(), competitionSchema),
   clubs: z.record(z.string(), clubSchema),
+  nationalTeams: z.record(z.string(), nationalTeamSchema).optional(),
+  internationalCycle: internationalCycleSchema.optional(),
   players: z.record(z.string(), playerSchema),
   staff: z.record(z.string(), staffSchema),
   referees: z.record(z.string(), refereeSchema),
@@ -584,6 +662,8 @@ export function assertReferentialIntegrity(state: GameState): void {
   const countryIds = new Set(Object.keys(state.countries));
   const competitionIds = new Set(Object.keys(state.competitions));
   const clubIds = new Set(Object.keys(state.clubs));
+  const nationalTeamIds = new Set(Object.keys(state.nationalTeams ?? {}));
+  const teamIds = new Set<string>([...clubIds, ...nationalTeamIds]);
   const playerIds = new Set(Object.keys(state.players));
   const staffIds = new Set(Object.keys(state.staff));
   const refereeIds = new Set(Object.keys(state.referees));
@@ -597,6 +677,9 @@ export function assertReferentialIntegrity(state: GameState): void {
   checkMapKeys('countries', state.countries);
   checkMapKeys('competitions', state.competitions);
   checkMapKeys('clubs', state.clubs);
+  if (state.nationalTeams) {
+    checkMapKeys('nationalTeams', state.nationalTeams);
+  }
   checkMapKeys('players', state.players);
   checkMapKeys('staff', state.staff);
   checkMapKeys('referees', state.referees);
@@ -723,7 +806,7 @@ export function assertReferentialIntegrity(state: GameState): void {
           add(`seasons.${season.id}.competitionClubs.${competitionId}: duplicate club ${clubId}`);
         }
         seenClubs.add(clubId);
-        if (!clubIds.has(clubId)) {
+        if (!teamIds.has(clubId)) {
           add(`seasons.${season.id}.competitionClubs.${competitionId}: club ${clubId} does not exist`);
           continue;
         }
@@ -794,10 +877,10 @@ export function assertReferentialIntegrity(state: GameState): void {
       if (!competitionIds.has(fixture.competitionId)) {
         add(`fixtures.${fixture.id}.competitionId: ${fixture.competitionId} does not exist`);
       }
-      if (!clubIds.has(fixture.homeClubId)) {
+      if (!teamIds.has(fixture.homeClubId)) {
         add(`fixtures.${fixture.id}.homeClubId: ${fixture.homeClubId} does not exist`);
       }
-      if (!clubIds.has(fixture.awayClubId)) {
+      if (!teamIds.has(fixture.awayClubId)) {
         add(`fixtures.${fixture.id}.awayClubId: ${fixture.awayClubId} does not exist`);
       }
       if (fixture.status === 'completed') {
@@ -820,7 +903,7 @@ export function assertReferentialIntegrity(state: GameState): void {
         if (row.competitionId !== competitionId) {
           add(`standings.${competitionId}.${row.clubId}.competitionId: ${row.competitionId} does not match`);
         }
-        if (!clubIds.has(row.clubId)) {
+        if (!teamIds.has(row.clubId)) {
           add(`standings.${competitionId}.${row.clubId}: club does not exist`);
         }
         if (seenClubs.has(row.clubId)) {
@@ -859,8 +942,8 @@ export function assertReferentialIntegrity(state: GameState): void {
       if (!competitionIds.has(match.competitionId)) {
         add(`matches.${match.id}.competitionId: ${match.competitionId} does not exist`);
       }
-      if (!clubIds.has(match.homeClubId)) add(`matches.${match.id}.homeClubId: club does not exist`);
-      if (!clubIds.has(match.awayClubId)) add(`matches.${match.id}.awayClubId: club does not exist`);
+      if (!teamIds.has(match.homeClubId)) add(`matches.${match.id}.homeClubId: club does not exist`);
+      if (!teamIds.has(match.awayClubId)) add(`matches.${match.id}.awayClubId: club does not exist`);
       if (!refereeIds.has(match.refereeId)) add(`matches.${match.id}.refereeId: referee does not exist`);
       if (!staffIds.has(match.homeCoachId)) add(`matches.${match.id}.homeCoachId: staff does not exist`);
       if (!staffIds.has(match.awayCoachId)) add(`matches.${match.id}.awayCoachId: staff does not exist`);
@@ -869,7 +952,7 @@ export function assertReferentialIntegrity(state: GameState): void {
       checkLineup(match.awayLineup, `matches.${match.id}.awayLineup`);
 
       for (const event of match.events) {
-        if (event.clubId && !clubIds.has(event.clubId)) {
+        if (event.clubId && !teamIds.has(event.clubId)) {
           add(`matches.${match.id}.events.${event.id}.clubId: club does not exist`);
         }
         if (event.playerId && !playerIds.has(event.playerId)) {

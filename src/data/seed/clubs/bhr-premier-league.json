@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bhr-al-khaldiya",
+    "name": "Al-Khaldiya SC",
+    "shortName": "Al-Khaldiya",
+    "countryId": "country:bhr",
+    "city": "Riffa",
+    "stadium": "Bahrain National Stadium",
+    "capacity": 24000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bhr-al-khaldiya.png",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-riffa",
+    "name": "Al-Riffa SC",
+    "shortName": "Al-Riffa",
+    "countryId": "country:bhr",
+    "city": "Riffa",
+    "stadium": "Bahrain National Stadium",
+    "capacity": 24000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-al-riffa.png",
+    "reputation": 56,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-muharraq",
+    "name": "Muharraq Club",
+    "shortName": "Muharraq",
+    "countryId": "country:bhr",
+    "city": "Muharraq",
+    "stadium": "Muharraq Stadium",
+    "capacity": 10000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-muharraq.png",
+    "reputation": 55,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-najma",
+    "name": "Al-Najma SC",
+    "shortName": "Al-Najma",
+    "countryId": "country:bhr",
+    "city": "Madinat Isa",
+    "stadium": "Madinat Isa Stadium",
+    "capacity": 10000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-al-najma.png",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-manama",
+    "name": "Manama Club",
+    "shortName": "Manama",
+    "countryId": "country:bhr",
+    "city": "Manama",
+    "stadium": "Bahrain National Stadium",
+    "capacity": 24000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bhr-manama.png",
+    "reputation": 51,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-hidd",
+    "name": "Al-Hidd SCC",
+    "shortName": "Al-Hidd",
+    "countryId": "country:bhr",
+    "city": "Al Hidd",
+    "stadium": "Al-Hidd Stadium",
+    "capacity": 5000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-al-hidd.png",
+    "reputation": 50,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-east-riffa",
+    "name": "East Riffa Club",
+    "shortName": "East Riffa",
+    "countryId": "country:bhr",
+    "city": "Riffa",
+    "stadium": "Bahrain National Stadium",
+    "capacity": 24000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-east-riffa.jpg",
+    "reputation": 49,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-ahli",
+    "name": "Al-Ahli Club",
+    "shortName": "Al-Ahli",
+    "countryId": "country:bhr",
+    "city": "Manama",
+    "stadium": "Al-Ahli Stadium",
+    "capacity": 5000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-al-ahli.svg",
+    "reputation": 48,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:bhr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

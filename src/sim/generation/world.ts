@@ -20,6 +20,7 @@ import { initializeDomesticCups } from '../schedule/cup';
 import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
+import { ensureInternationalState } from '../international';
 import { assertTemplateReadyForNewGame } from '../worldTemplate';
 import { getLeagueCountryIds } from './foreignOrigins';
 import { seedPreCareerHistory } from './history';
@@ -196,6 +197,7 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
   initializeDomesticCups(game, createRng(`${seed}:cups`));
   initializeSuperCups(game, createRng(`${seed}:supercups`));
   initializeYouthLeague(game, createRng(`${seed}:youth-league`));
+  ensureInternationalState(game);
   return game;
 }
 

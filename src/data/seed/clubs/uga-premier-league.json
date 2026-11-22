@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:uga-vipers",
+    "name": "Vipers SC",
+    "shortName": "Vipers",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "St. Mary's Stadium Kitende",
+    "capacity": 25000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-vipers.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-kcca",
+    "name": "KCCA FC",
+    "shortName": "KCCA",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "MTN Omondi Stadium",
+    "capacity": 10000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uga-kcca.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-express",
+    "name": "Express FC",
+    "shortName": "Express",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Muteesa II Stadium",
+    "capacity": 20000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-express.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-villa",
+    "name": "SC Villa",
+    "shortName": "SC Villa",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Muteesa II Stadium",
+    "capacity": 20000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-villa.png",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-ura",
+    "name": "URA FC",
+    "shortName": "URA",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Mehta Stadium",
+    "capacity": 5000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/uga-ura.png",
+    "reputation": 52,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-bul-jinja",
+    "name": "BUL Jinja FC",
+    "shortName": "BUL",
+    "countryId": "country:uga",
+    "city": "Jinja",
+    "stadium": "Kakindu Stadium",
+    "capacity": 10000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uga-bul-jinja.svg",
+    "reputation": 51,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-kitara",
+    "name": "Kitara FC",
+    "shortName": "Kitara",
+    "countryId": "country:uga",
+    "city": "Hoima",
+    "stadium": "Royal Park Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-kitara.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-maroons",
+    "name": "Maroons FC",
+    "shortName": "Maroons",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Luzira Maximum Prison Stadium",
+    "capacity": 5000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uga-maroons.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 850000,
+    "competitionId": "competition:uga-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

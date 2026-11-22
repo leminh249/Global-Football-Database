@@ -107,6 +107,32 @@ export const DOMESTIC_CUPS: readonly CompetitionId[] = [
   // Wave 2 OFC expansion (2)
   'competition:tah-tahiti-cup',
   'competition:png-fa-cup',
+  // Wave 3 expansion (25)
+  'competition:wal-welsh-cup',
+  'competition:aze-azerbaijan-cup',
+  'competition:svk-slovak-cup',
+  'competition:svn-slovenian-cup',
+  'competition:irl-fai-cup',
+  'competition:bih-bosnian-cup',
+  'competition:isl-icelandic-cup',
+  'competition:fin-finnish-cup',
+  'competition:ken-fkf-cup',
+  'competition:zam-zambia-cup',
+  'competition:uga-uganda-cup',
+  'competition:bfa-coupe-du-faso',
+  'competition:gui-coupe-nationale',
+  'competition:cpv-taca',
+  'competition:ind-durand-cup',
+  'competition:bhr-kings-cup',
+  'competition:tjk-cup',
+  'competition:syr-cup',
+  'competition:lbn-fa-cup',
+  'competition:nca-copa',
+  'competition:dom-copa',
+  'competition:sur-cup',
+  'competition:cub-copa',
+  'competition:van-fa-cup',
+  'competition:sam-cup',
 ] as const;
 
 export const CUP_STAGE_WEEKS = {

@@ -1,4 +1,6 @@
+import { isNationalTeamId } from '../../domain/teams';
 import type { Fixture, FormResult, GameState } from '../../domain/types';
+import { updateFifaRankingsForMatch } from '../international/rankings';
 import type { MatchSimulationResult } from '../match/engine';
 
 export function applyMatchResult(state: GameState, fixture: Fixture, result: MatchSimulationResult): void {
@@ -47,4 +49,81 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
     state.players[id] = result.playerUpdates[id];
   }
   state.referees[result.refereeUpdate.id] = result.refereeUpdate;
+
+  const isIntl = Boolean(fixture.isInternational || isNationalTeamId(fixture.homeClubId));
+  if (isIntl && state.nationalTeams) {
+    const comp = state.competitions[fixture.competitionId];
+    const compType = comp?.type ?? 'international_friendly';
+    const isU20 = compType === 'international_u20' || state.nationalTeams[fixture.homeClubId]?.tier === 'u20';
+    const isCompetitiveSenior = !isU20 && compType !== 'international_friendly';
+    const isWorldCup = comp?.format === 'world_cup_32' || fixture.competitionId === 'competition:fifa-world-cup';
+
+    const homeNt = state.nationalTeams[fixture.homeClubId];
+    const awayNt = state.nationalTeams[fixture.awayClubId];
+
+    // Record caps, goals, assists, and cap-tying
+    const goalsByPlayer = new Map<string, number>();
+    const assistsByPlayer = new Map<string, number>();
+    for (const ev of match.events) {
+      if ((ev.type === 'goal' || ev.type === 'penalty_goal') && ev.playerId) {
+        goalsByPlayer.set(ev.playerId, (goalsByPlayer.get(ev.playerId) ?? 0) + 1);
+        if (ev.relatedPlayerId) {
+          assistsByPlayer.set(ev.relatedPlayerId, (assistsByPlayer.get(ev.relatedPlayerId) ?? 0) + 1);
+        }
+      }
+    }
+
+    const sidePairs: Array<{ nt: typeof homeNt; lineup: typeof match.homeLineup }> = [
+      { nt: homeNt, lineup: match.homeLineup },
+      { nt: awayNt, lineup: match.awayLineup },
+    ];
+
+    for (const { nt, lineup } of sidePairs) {
+      if (!nt) continue;
+      for (const pid of [...lineup.starters, ...lineup.bench]) {
+        if (!(pid in match.playerRatings)) continue;
+        const p = state.players[pid];
+        if (!p) continue;
+        if (isU20) {
+          p.u20Caps = (p.u20Caps ?? 0) + 1;
+          p.u20Goals = (p.u20Goals ?? 0) + (goalsByPlayer.get(pid) ?? 0);
+        } else {
+          p.internationalCaps = (p.internationalCaps ?? 0) + 1;
+          p.internationalGoals = (p.internationalGoals ?? 0) + (goalsByPlayer.get(pid) ?? 0);
+          p.internationalAssists = (p.internationalAssists ?? 0) + (assistsByPlayer.get(pid) ?? 0);
+          if (isCompetitiveSenior && !p.capTiedCountryId) {
+            p.capTiedCountryId = nt.countryId;
+          }
+        }
+      }
+    }
+
+    // Update NT form
+    const homeOutcome: FormResult =
+      match.homeScore > match.awayScore ? 'W' : match.homeScore === match.awayScore ? 'D' : 'L';
+    const awayOutcome: FormResult =
+      match.awayScore > match.homeScore ? 'W' : match.awayScore === match.homeScore ? 'D' : 'L';
+    if (homeNt) {
+      homeNt.form = homeNt.form.length >= 5 ? [...homeNt.form.slice(-4), homeOutcome] : [...homeNt.form, homeOutcome];
+    }
+    if (awayNt) {
+      awayNt.form = awayNt.form.length >= 5 ? [...awayNt.form.slice(-4), awayOutcome] : [...awayNt.form, awayOutcome];
+    }
+
+    // Update live FIFA Rankings for senior matches
+    if (!isU20) {
+      updateFifaRankingsForMatch(
+        state,
+        fixture.homeClubId,
+        fixture.awayClubId,
+        match.homeScore,
+        match.awayScore,
+        match.homePenaltyScore,
+        match.awayPenaltyScore,
+        compType,
+        fixture.stage,
+        isWorldCup,
+      );
+    }
+  }
 }

@@ -312,6 +312,23 @@ export function getTieLoser(
   return fixture.homeClubId === winner ? fixture.awayClubId : fixture.homeClubId;
 }
 
+function resolvePreliminaryTies(
+  season: Season,
+  competitionId: CompetitionId,
+  tieCount: number,
+): { winners: ClubId[]; losers: ClubId[] } | null {
+  const winners: ClubId[] = [];
+  const losers: ClubId[] = [];
+  for (let round = 1; round <= tieCount; round += 1) {
+    const winner = getTieWinner(season, competitionId, 'preliminary', round);
+    const loser = getTieLoser(season, competitionId, 'preliminary', round);
+    if (!winner || !loser) return null;
+    winners.push(winner);
+    losers.push(loser);
+  }
+  return { winners, losers };
+}
+
 function advanceQualificationToLeaguePhase(
   state: GameState,
   season: Season,
@@ -321,58 +338,43 @@ function advanceQualificationToLeaguePhase(
     if (
       season.continentalStages[config.c1] !== 'preliminary'
       || season.continentalStages[config.c2] !== 'preliminary'
+      || season.continentalStages[config.c3] !== 'preliminary'
     ) {
       continue;
     }
 
-    const q1 = config.qualifyingTies.c1;
-    const q2 = config.qualifyingTies.c2;
+    const c1Result = resolvePreliminaryTies(season, config.c1, config.qualifyingTies.c1);
+    if (!c1Result) continue;
 
-    const c1Winners: ClubId[] = [];
-    const c1Losers: ClubId[] = [];
-    let c1Ready = true;
-    for (let round = 1; round <= q1; round += 1) {
-      const winner = getTieWinner(season, config.c1, 'preliminary', round);
-      const loser = getTieLoser(season, config.c1, 'preliminary', round);
-      if (!winner || !loser) {
-        c1Ready = false;
-        break;
-      }
-      c1Winners.push(winner);
-      c1Losers.push(loser);
-    }
-    if (!c1Ready) continue;
+    const c2Result = resolvePreliminaryTies(season, config.c2, config.qualifyingTies.c2);
+    if (!c2Result) continue;
 
-    const c2Winners: ClubId[] = [];
-    const c2Losers: ClubId[] = [];
-    let c2Ready = true;
-    for (let round = 1; round <= q2; round += 1) {
-      const winner = getTieWinner(season, config.c2, 'preliminary', round);
-      const loser = getTieLoser(season, config.c2, 'preliminary', round);
-      if (!winner || !loser) {
-        c2Ready = false;
-        break;
-      }
-      c2Winners.push(winner);
-      c2Losers.push(loser);
-    }
-    if (!c2Ready) continue;
+    const hasC3Prelim = season.fixtures.some(
+      (f) => f.competitionId === config.c3 && f.stage === 'preliminary',
+    );
+    const c3Result = hasC3Prelim
+      ? resolvePreliminaryTies(season, config.c3, config.qualifyingTies.c3)
+      : { winners: [], losers: [] };
+    if (!c3Result) continue;
 
-    const c1QualSet = new Set<ClubId>([...c1Winners, ...c1Losers]);
-    const c2QualSet = new Set<ClubId>([...c2Winners, ...c2Losers]);
+    const c1QualSet = new Set<ClubId>([...c1Result.winners, ...c1Result.losers]);
+    const c2QualSet = new Set<ClubId>([...c2Result.winners, ...c2Result.losers]);
+    const c3QualSet = new Set<ClubId>([...c3Result.winners, ...c3Result.losers]);
 
     const c1Direct = (season.competitionClubs[config.c1] ?? []).filter((id) => !c1QualSet.has(id));
     const c2Direct = (season.competitionClubs[config.c2] ?? []).filter((id) => !c2QualSet.has(id));
-    const c3Direct = [...(season.competitionClubs[config.c3] ?? [])];
+    const c3Direct = (season.competitionClubs[config.c3] ?? []).filter((id) => !c3QualSet.has(id));
 
-    const finalC1 = [...c1Direct, ...c1Winners];
-    const finalC2 = [...c2Direct, ...c1Losers, ...c2Winners];
-    const finalC3 = [...c3Direct, ...c2Losers];
+    // C1 losers drop to C2, C2 losers drop to C3, and C3 losers are eliminated.
+    const finalC1 = [...c1Direct, ...c1Result.winners];
+    const finalC2 = [...c2Direct, ...c1Result.losers, ...c2Result.winners];
+    const finalC3 = [...c3Direct, ...c2Result.losers, ...c3Result.winners];
 
     if (
       finalC1.length !== config.clubCount
       || finalC2.length !== config.clubCount
       || finalC3.length !== config.clubCount
+      || new Set([...finalC1, ...finalC2, ...finalC3]).size !== config.clubCount * 3
     ) {
       continue;
     }

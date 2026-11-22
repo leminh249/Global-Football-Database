@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bih-zrinjski",
+    "name": "HŠK Zrinjski Mostar",
+    "shortName": "Zrinjski",
+    "countryId": "country:bih",
+    "city": "Mostar",
+    "stadium": "Stadion pod Bijelim Brijegom",
+    "capacity": 9000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-zrinjski.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-borac-banja-luka",
+    "name": "FK Borac Banja Luka",
+    "shortName": "Borac",
+    "countryId": "country:bih",
+    "city": "Banja Luka",
+    "stadium": "Gradski stadion Banja Luka",
+    "capacity": 10200,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bih-borac-banja-luka.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-sarajevo",
+    "name": "FK Sarajevo",
+    "shortName": "Sarajevo",
+    "countryId": "country:bih",
+    "city": "Sarajevo",
+    "stadium": "Koševo City Stadium",
+    "capacity": 34250,
+    "founded": 1946,
+    "colors": {
+      "primary": "#7B1113",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-sarajevo.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-zeljeznicar",
+    "name": "FK Željezničar Sarajevo",
+    "shortName": "Željezničar",
+    "countryId": "country:bih",
+    "city": "Sarajevo",
+    "stadium": "Grbavica Stadium",
+    "capacity": 13449,
+    "founded": 1921,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-zeljeznicar.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-velez-mostar",
+    "name": "FK Velež Mostar",
+    "shortName": "Velež",
+    "countryId": "country:bih",
+    "city": "Mostar",
+    "stadium": "Rođeni Stadium",
+    "capacity": 7000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-velez-mostar.svg",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-siroki-brijeg",
+    "name": "NK Široki Brijeg",
+    "shortName": "Široki Brijeg",
+    "countryId": "country:bih",
+    "city": "Široki Brijeg",
+    "stadium": "Stadion Pecara",
+    "capacity": 7000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-siroki-brijeg.png",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-sloga-doboj",
+    "name": "FK Sloga Doboj",
+    "shortName": "Sloga Doboj",
+    "countryId": "country:bih",
+    "city": "Doboj",
+    "stadium": "Luke Stadium",
+    "capacity": 2000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bih-sloga-doboj.svg",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-radnik-bijeljina",
+    "name": "FK Radnik Bijeljina",
+    "shortName": "Radnik",
+    "countryId": "country:bih",
+    "city": "Bijeljina",
+    "stadium": "Gradski stadion Bijeljina",
+    "capacity": 6000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-radnik-bijeljina.svg",
+    "reputation": 51,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:bih-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,6 +1,6 @@
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import {
   Badge,
   Card,
@@ -13,14 +13,16 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { ClubLogo, Flag, PositionBadge } from '../../components/domain';
+import { ClubLogo, Flag, OvrBadge, PositionBadge } from '../../components/domain';
 import { POSITION_GROUP } from '../../domain/constants';
 import {
+  cn,
   formatDate,
   formatMoney,
   formatSeasonLabel,
 } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
+import { isNationalTeamId } from '../../domain/teams';
 import {
   currentSeason,
   getClubPayroll,
@@ -42,6 +44,11 @@ import {
   getClubSeasonHistory,
 } from '../queries';
 import { getAgeInSeason } from '../season';
+import {
+  formatMatchScore,
+  getClubFixtureOutcome,
+  getClubScoreBadgeClasses,
+} from '../matches/scoreFormat';
 import { ClubStrengthBadge } from './ClubStrengthBadge';
 
 const POSITION_GROUPS: Array<{ key: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
@@ -137,11 +144,9 @@ function SquadPanel({
           },
           {
             key: 'overall',
-            header: 'Overall',
+            header: 'OVR',
             align: 'right',
-            render: (player) => (
-              <span className="font-semibold text-[var(--text)]">{getOverallRating(player)}</span>
-            ),
+            render: (player) => <OvrBadge value={getOverallRating(player)} size="sm" />,
           },
           {
             key: 'potential',
@@ -228,11 +233,28 @@ function ClubFixtures({
       key: 'score',
       header: 'Score',
       align: 'center',
-      render: (fixture) => (
-        fixture.status === 'completed'
-          ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}`
-          : 'Scheduled'
-      ),
+      render: (fixture) => {
+        if (fixture.status !== 'completed') {
+          return <span className="text-xs text-[var(--muted)]">Scheduled</span>;
+        }
+        const match = fixture.matchId ? season.matches[fixture.matchId] : null;
+        const formatted = formatMatchScore(match, fixture);
+        const outcome = getClubFixtureOutcome(club.id, fixture, match);
+
+        return (
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ring-1 ring-inset',
+              outcome ? getClubScoreBadgeClasses(outcome) : 'bg-[var(--surface-2)] text-[var(--text)] ring-[var(--border)]',
+            )}
+          >
+            <span>{formatted.score}</span>
+            {formatted.suffix ? (
+              <span className="text-[10px] font-semibold opacity-90">{formatted.suffix}</span>
+            ) : null}
+          </span>
+        );
+      },
     },
     {
       key: 'match',
@@ -438,6 +460,10 @@ export function ClubPage() {
   const club = game && clubId ? game.clubs[clubId] ?? null : null;
 
   if (!game) return null;
+
+  if (clubId && isNationalTeamId(clubId)) {
+    return <Navigate to={`/national-teams/${clubId}`} replace />;
+  }
 
   if (!club) {
     return (

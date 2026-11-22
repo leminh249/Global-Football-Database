@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:aze-qarabag",
+    "name": "Qarabağ FK",
+    "shortName": "Qarabağ",
+    "countryId": "country:aze",
+    "city": "Baku",
+    "stadium": "Azersun Arena",
+    "capacity": 5800,
+    "founded": 1951,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-qarabag.svg",
+    "reputation": 72,
+    "transferBudget": 6000000,
+    "wageBudget": 13000000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-neftchi-baku",
+    "name": "Neftçi PFK",
+    "shortName": "Neftçi",
+    "countryId": "country:aze",
+    "city": "Baku",
+    "stadium": "Bakcell Arena",
+    "capacity": 11000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-neftchi-baku.svg",
+    "reputation": 64,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-zira",
+    "name": "Zira FK",
+    "shortName": "Zira",
+    "countryId": "country:aze",
+    "city": "Baku",
+    "stadium": "Zira Olympic Sport Complex Stadium",
+    "capacity": 1500,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-zira.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-sabah",
+    "name": "Sabah FC",
+    "shortName": "Sabah",
+    "countryId": "country:aze",
+    "city": "Masazır",
+    "stadium": "Bank Respublika Arena",
+    "capacity": 13000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-sabah.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-sumgayit",
+    "name": "Sumgayit FK",
+    "shortName": "Sumgayit",
+    "countryId": "country:aze",
+    "city": "Sumgait",
+    "stadium": "Kapital Bank Arena",
+    "capacity": 1500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-sumgayit.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-gabala",
+    "name": "Gabala FK",
+    "shortName": "Gabala",
+    "countryId": "country:aze",
+    "city": "Gabala",
+    "stadium": "Gabala City Stadium",
+    "capacity": 4500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aze-gabala.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-shamakhi",
+    "name": "Shamakhi FK",
+    "shortName": "Shamakhi",
+    "countryId": "country:aze",
+    "city": "Shamakhi",
+    "stadium": "Shamakhi City Stadium",
+    "capacity": 2200,
+    "founded": 1997,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/aze-shamakhi.svg",
+    "reputation": 55,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aze-araz-naxcivan",
+    "name": "Araz-Naxçıvan PFK",
+    "shortName": "Araz-Naxçıvan",
+    "countryId": "country:aze",
+    "city": "Nakhchivan",
+    "stadium": "Nakhchivan City Stadium",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/aze-araz-naxcivan.svg",
+    "reputation": 54,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:aze-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

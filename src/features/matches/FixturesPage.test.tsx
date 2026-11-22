@@ -2,8 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makeSeason,
+  makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makeSeason,
 } from '../../test/fixtures';
+import type { NationalTeam } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { FixturesPage } from './FixturesPage';
 
@@ -75,5 +76,54 @@ describe('FixturesPage', () => {
     expect(screen.getByRole('option', { name: 'Week 35' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Fixtures for 04 Apr 2026' })).toBeInTheDocument();
+  });
+
+  it('links national-team fixtures to the national-team page', () => {
+    const arg = makeCountry({
+      id: 'country:arg', name: 'Argentina', code: 'ARG', flagCode: 'ar', confederation: 'CONMEBOL',
+    });
+    const bra = makeCountry({
+      id: 'country:bra', name: 'Brazil', code: 'BRA', flagCode: 'br', confederation: 'CONMEBOL',
+    });
+    const argTeam: NationalTeam = {
+      id: 'nt:senior:country:arg', countryId: arg.id, tier: 'senior', active: true,
+      fifaPoints: 1860, fifaRank: 1, previousFifaRank: 1, strengthTier: 'strong',
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const braTeam: NationalTeam = {
+      ...argTeam, id: 'nt:senior:country:bra', countryId: bra.id, fifaRank: 5,
+    };
+    const friendly = makeCompetition({
+      id: 'competition:international-friendlies', name: 'International Friendlies',
+      shortName: 'Friendlies', type: 'international_friendly', countryId: null, teamCount: 2,
+    });
+    const ntFixture = makeFixture({
+      id: 'fixture:nt', seasonId: 'season:2025-26', competitionId: friendly.id,
+      week: 1, date: '2025-08-09', homeClubId: argTeam.id, awayClubId: braTeam.id,
+      isInternational: true,
+    });
+    const ntSeason = makeSeason({
+      ...season,
+      competitionClubs: { [friendly.id]: [argTeam.id, braTeam.id] },
+      fixtures: [ntFixture],
+      matches: {},
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [arg.id]: arg, [bra.id]: bra },
+        competitions: { [friendly.id]: friendly },
+        clubs: {},
+        nationalTeams: { [argTeam.id]: argTeam, [braTeam.id]: braTeam },
+        seasons: [ntSeason], currentSeasonId: ntSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+
+    expect(screen.getByRole('link', { name: 'Argentina' }))
+      .toHaveAttribute('href', '/national-teams/nt:senior:country:arg');
+    expect(screen.getByRole('link', { name: 'Brazil' }))
+      .toHaveAttribute('href', '/national-teams/nt:senior:country:bra');
   });
 });

@@ -9,7 +9,8 @@ export type CompetitionCategory =
   | 'domestic_cups'
   | 'super_cups'
   | 'continental'
-  | 'youth';
+  | 'youth'
+  | 'international';
 
 export interface CompetitionFilterCriteria {
   search?: string;
@@ -70,7 +71,15 @@ export function matchesCategory(competition: Competition, category: CompetitionC
     case 'continental':
       return competition.type === 'continental';
     case 'youth':
-      return competition.type === 'youth';
+      return competition.type === 'youth' || competition.type === 'international_u20';
+    case 'international':
+      return (
+        competition.type === 'international_tournament'
+        || competition.type === 'international_qualifier'
+        || competition.type === 'international_regional'
+        || competition.type === 'international_friendly'
+        || competition.type === 'international_u20'
+      );
     case 'all':
     default:
       return true;

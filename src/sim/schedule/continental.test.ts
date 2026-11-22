@@ -179,7 +179,7 @@ describe('generateContinentalLeaguePhase', () => {
 });
 
 describe('initializeContinentalCompetitions', () => {
-  it('initializes two-legged C1 and C2 qualification (preliminary) rounds for Weeks 1 and 2 across all 6 confederations', () => {
+  it('initializes two-legged C1, C2, and C3 qualification (preliminary) rounds for Weeks 1 and 2 across all 6 confederations', () => {
     const game = makeGameState({
       clubs: Object.fromEntries(clubs.map((club) => [club.id, club])),
       competitions: Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
@@ -189,28 +189,51 @@ describe('initializeContinentalCompetitions', () => {
     const current = game.seasons[0];
     initializeContinentalCompetitions(game, createRng('continental-init'));
 
-    for (const competitionId of [UCL, UEL, UECL]) {
-      expect(current.continentalStages[competitionId]).toBe('preliminary');
+    for (const config of CONFEDERATION_PYRAMIDS) {
+      for (const competitionId of [config.c1, config.c2, config.c3]) {
+        expect(current.continentalStages[competitionId]).toBe('preliminary');
+      }
+      const c1Prelim = current.fixtures.filter((f) => f.competitionId === config.c1 && f.stage === 'preliminary');
+      const c2Prelim = current.fixtures.filter((f) => f.competitionId === config.c2 && f.stage === 'preliminary');
+      const c3Prelim = current.fixtures.filter((f) => f.competitionId === config.c3 && f.stage === 'preliminary');
+      expect(c1Prelim).toHaveLength(config.qualifyingTies.c1 * 2);
+      expect(c2Prelim).toHaveLength(config.qualifyingTies.c2 * 2);
+      expect(c3Prelim).toHaveLength(config.qualifyingTies.c3 * 2);
+      expect(c3Prelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(config.qualifyingTies.c3);
+      expect(c3Prelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(config.qualifyingTies.c3);
+
+      const allConfClubs = [
+        ...current.competitionClubs[config.c1],
+        ...current.competitionClubs[config.c2],
+        ...current.competitionClubs[config.c3],
+      ];
+      expect(new Set(allConfClubs).size).toBe(config.clubCount * 3 + config.qualifyingTies.c3);
     }
 
-    // UEFA: 29 direct + 14 qualifying (7 ties) = 43 in UCL; 21 direct + 16 qualifying (8 ties) = 37 in UEL; 28 direct in UECL (total = 108 disjoint)
+    // UEFA: 29 direct + 14 qualifying (7 ties) = 43 in UCL;
+    //       21 direct + 16 qualifying (8 ties) = 37 in UEL;
+    //       20 direct + 16 qualifying (8 ties) = 36 in UECL (total = 116 disjoint)
     expect(current.competitionClubs[UCL]).toHaveLength(43);
     expect(current.competitionClubs[UEL]).toHaveLength(37);
-    expect(current.competitionClubs[UECL]).toHaveLength(28);
+    expect(current.competitionClubs[UECL]).toHaveLength(36);
     expect(new Set([
       ...current.competitionClubs[UCL],
       ...current.competitionClubs[UEL],
       ...current.competitionClubs[UECL],
-    ]).size).toBe(108);
+    ]).size).toBe(116);
 
     const uclPrelim = current.fixtures.filter((fixture) => fixture.competitionId === UCL && fixture.stage === 'preliminary');
     const uelPrelim = current.fixtures.filter((fixture) => fixture.competitionId === UEL && fixture.stage === 'preliminary');
+    const ueclPrelim = current.fixtures.filter((fixture) => fixture.competitionId === UECL && fixture.stage === 'preliminary');
     expect(uclPrelim).toHaveLength(14);
     expect(uelPrelim).toHaveLength(16);
+    expect(ueclPrelim).toHaveLength(16);
     expect(uclPrelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(7);
     expect(uclPrelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(7);
     expect(uelPrelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(8);
     expect(uelPrelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(8);
+    expect(ueclPrelim.filter((f) => f.leg === 1 && f.week === 1)).toHaveLength(8);
+    expect(ueclPrelim.filter((f) => f.leg === 2 && f.week === 2)).toHaveLength(8);
   });
 
   it('skips a confederation when it lacks clubCount * 3 existing clubs without throwing', () => {
@@ -346,21 +369,21 @@ describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
   });
 });
 
-describe('CONFEDERATION_PYRAMIDS 82-nation expansion and slot redistribution', () => {
-  it('contains all 82 countries across the 6 confederation pyramids', () => {
+describe('CONFEDERATION_PYRAMIDS 107-nation expansion and slot redistribution', () => {
+  it('contains all 107 countries across the 6 confederation pyramids', () => {
     const expectedCounts: Record<string, number> = {
-      UEFA: 24,
+      UEFA: 32,
       CONMEBOL: 10,
-      CONCACAF: 12,
-      AFC: 16,
-      CAF: 14,
-      OFC: 6,
+      CONCACAF: 16,
+      AFC: 21,
+      CAF: 20,
+      OFC: 8,
     };
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       expect(pyramid.countries).toHaveLength(expectedCounts[pyramid.confederation]);
     }
     const totalCountries = CONFEDERATION_PYRAMIDS.reduce((acc, p) => acc + p.countries.length, 0);
-    expect(totalCountries).toBe(82);
+    expect(totalCountries).toBe(107);
   });
 
   it('balances C1 and C2 slot sums to exact clubCount for all 6 confederations', () => {
@@ -417,6 +440,78 @@ describe('CONFEDERATION_PYRAMIDS 82-nation expansion and slot redistribution', (
     const c3ClubCountryIds = new Set(c3.map((id) => mockClubs.find((c) => c.id === id)!.countryId));
     for (const countryId of uefaConfig.countries) {
       expect(c3ClubCountryIds.has(countryId)).toBe(true);
+    }
+  });
+
+  it('selects C1, C2, and C3 strictly from Tier 1 leagues using previous-season Tier 1 standings and excludes newly promoted Tier 2 clubs', () => {
+    const afcConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'AFC')!;
+    const testClubs = structuredClone(clubs);
+    const testSeason = structuredClone(season);
+
+    // Simulate Phù Đổng Ninh Bình (rep 58) winning V.League 2 and being promoted to V.League 1,
+    // replacing SHB Đà Nẵng (relegated to V.League 2).
+    const ninhBinh = testClubs.find((c) => c.id === 'club:vie-phu-dong-ninh-binh')!;
+    const daNang = testClubs.find((c) => c.id === 'club:vie-shb-da-nang')!;
+    ninhBinh.tier = 1;
+    ninhBinh.competitionId = 'competition:vie-v-league-1';
+    ninhBinh.promotionHistory = [
+      { seasonId: 'season:2024-25', fromCompetitionId: 'competition:vie-v-league-2', toCompetitionId: 'competition:vie-v-league-1', type: 'promoted' },
+    ];
+    daNang.tier = 2;
+    daNang.competitionId = 'competition:vie-v-league-2';
+    daNang.promotionHistory = [
+      { seasonId: 'season:2024-25', fromCompetitionId: 'competition:vie-v-league-1', toCompetitionId: 'competition:vie-v-league-2', type: 'relegated' },
+    ];
+
+    const vLeague1PreviousClubs = testSeason.competitionClubs['competition:vie-v-league-1'];
+    testSeason.competitionClubs['competition:vie-v-league-1'] = [
+      ...vLeague1PreviousClubs.filter((id) => id !== daNang.id),
+      ninhBinh.id,
+    ];
+    testSeason.competitionClubs['competition:vie-v-league-2'] = [
+      ...testSeason.competitionClubs['competition:vie-v-league-2'].filter((id) => id !== ninhBinh.id),
+      daNang.id,
+    ];
+
+    // Previous season V.League 1 standings: Thể Công - Viettel (rep 52) won the league (1st place)!
+    const orderedPrevVLeague = [
+      'club:vie-the-cong-viettel',
+      ...vLeague1PreviousClubs.filter((id) => id !== 'club:vie-the-cong-viettel'),
+    ];
+    const previousSeason = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      standings: {
+        'competition:vie-v-league-1': orderedPrevVLeague.map((clubId, index) => makeStanding({
+          competitionId: 'competition:vie-v-league-1',
+          clubId,
+          points: 70 - index * 3,
+        })),
+      },
+    });
+
+    // Give Vietnam 0 C1/C2 slots (as if ranked 15th-16th in AFC) so its champion enters C3
+    const slotTableOverride = {
+      ...afcConfig.slots,
+      'competition:vie-v-league-1': { c1: 0, c2: 0 },
+      'competition:oma-professional-league': { c1: 1, c2: 1 },
+    };
+
+    const { c1, c2, c3, c3Extras } = selectConfederationClubs(afcConfig, {
+      clubs: testClubs,
+      season: testSeason,
+      previousSeason,
+      slotTableOverride,
+    });
+
+    // V.League 1 champion Viettel MUST enter AFC Challenge League (C3), NOT newly promoted Ninh Bình
+    expect(c3).toContain('club:vie-the-cong-viettel');
+    expect([...c1, ...c2, ...c3, ...c3Extras]).not.toContain(ninhBinh.id);
+
+    // Every club selected for C1, C2, C3, and C3 qualification must be Tier 1
+    const byId = new Map(testClubs.map((c) => [c.id, c]));
+    for (const id of [...c1, ...c2, ...c3, ...c3Extras]) {
+      expect(byId.get(id)?.tier).toBe(1);
     }
   });
 });

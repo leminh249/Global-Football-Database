@@ -17,10 +17,10 @@ describe('asset URLs', () => {
     expect(getCompetitionLogoSrc({ logo: null })).toBeNull();
   });
 
-  it('verifies official logos exist for all 298 competitions across 6 confederations', () => {
+  it('verifies official logos exist for all 377 competitions across 6 confederations', () => {
     const allCompetitions = loadCompetitions();
-    expect(allCompetitions).toHaveLength(298);
-    expect(new Set(allCompetitions.map((c) => c.logo)).size).toBe(298);
+    expect(allCompetitions).toHaveLength(377);
+    expect(new Set(allCompetitions.map((c) => c.logo)).size).toBe(377);
 
     const manifestCompetitions = (manifest as { competitions: Record<string, string> }).competitions;
 

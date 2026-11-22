@@ -2,6 +2,8 @@ import { POSITION_GROUP } from '../../domain/constants';
 import { calculateMatchPlayerRating, getOverallRating } from '../../domain/ratings';
 import type {
   Club,
+  Country,
+  CountryId,
   Fixture,
   Lineup,
   Match,
@@ -15,7 +17,12 @@ import type {
 } from '../../domain/types';
 import { weightedPick, type Rng } from '../rng';
 import { selectLineup } from './lineup';
-import { calculateTeamStrength } from './strength';
+import {
+  getPlayerStaminaDrain,
+  getTeamPlaystyleProfile,
+  type PlaystyleProfile,
+} from './profiles';
+import { calculateTeamStrength, type InternationalStrengthContext } from './strength';
 import {
   shouldPlayExtraTime,
   simulatePenaltyShootout,
@@ -27,6 +34,7 @@ export interface MatchTeamInput {
   players: Player[];
   youthPlayers?: Player[];
   staff: Staff[];
+  internationalContext?: InternationalStrengthContext;
 }
 
 export interface MatchSimulationInput {
@@ -35,7 +43,10 @@ export interface MatchSimulationInput {
   away: MatchTeamInput;
   referee: Referee;
   rng: Rng;
+  countries?: Record<CountryId, Country>;
   knockout?: KnockoutContext;
+  varEnabled?: boolean;
+  isInternational?: boolean;
 }
 
 export interface MatchSimulationResult {
@@ -47,6 +58,9 @@ export interface MatchSimulationResult {
 interface SideState {
   club: Club;
   lineup: Lineup;
+  coachStyle: Staff['style'];
+  profile: PlaystyleProfile;
+  initialAvgFitness: number;
   active: Player[];
   activeMins: number[];
   activeDrain: number[];
@@ -75,6 +89,12 @@ const POSITION_SHOT_WEIGHT: Record<Position, number> = {
 
 const INJURY_TYPES = ['Hamstring', 'Ankle', 'Knee', 'Groin', 'Calf', 'Shoulder'];
 const MAX_SUBSTITUTIONS = 5;
+const VAR_DISALLOW_REASONS = ['Offside', 'Foul in build-up', 'Handball'];
+const VAR_GOAL_CONFIRM_REASONS = ['Offside check — goal stands', 'Build-up check — goal stands'];
+const VAR_PENALTY_CANCEL_REASONS = ['No foul', 'Simulation', 'Offside in build-up'];
+const VAR_PENALTY_AWARD_REASONS = ['Foul in the box', 'Handball in the box'];
+const VAR_RED_UPGRADE_REASONS = ['Serious foul play', 'Reckless challenge'];
+const VAR_RED_VIOLENT_REASONS = ['Violent conduct', 'Serious foul play'];
 
 function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(Math.max(value, minimum), maximum);
@@ -102,16 +122,32 @@ function clonePlayer(player: Player): Player {
   };
 }
 
-function startSide(club: Club, lineup: Lineup, players: Record<PlayerId, Player>): SideState {
+function averageFitness(players: readonly Player[]): number {
+  if (players.length === 0) return 0;
+  let sum = 0;
+  for (let i = 0; i < players.length; i += 1) sum += players[i].fitness;
+  return sum / players.length;
+}
+
+function startSide(
+  club: Club,
+  lineup: Lineup,
+  players: Record<PlayerId, Player>,
+  coachStyle: Staff['style'],
+  countries?: Record<CountryId, Country>,
+): SideState {
   const active = lineup.starters
     .map((id) => players[id])
     .filter((candidate): candidate is Player => candidate !== undefined);
   return {
     club,
     lineup,
+    coachStyle,
+    profile: getTeamPlaystyleProfile(club, active, countries),
+    initialAvgFitness: Math.max(25, averageFitness(active)),
     active,
     activeMins: active.map(() => 0),
-    activeDrain: active.map(() => 0.25),
+    activeDrain: active.map((candidate) => getPlayerStaminaDrain(candidate, countries, coachStyle, false)),
     bench: lineup.bench.map((id) => players[id]).filter((candidate): candidate is Player => candidate !== undefined),
     substitutions: 0,
     goals: 0,
@@ -125,12 +161,15 @@ function startSide(club: Club, lineup: Lineup, players: Record<PlayerId, Player>
 
 export function simulateMatch(input: MatchSimulationInput): MatchSimulationResult {
   const { fixture, rng } = input;
+  const isInternational = Boolean(input.isInternational || fixture.isInternational);
+  const varEnabled = input.varEnabled ?? false;
   const homeLineup = selectLineup({
     club: input.home.club,
     players: input.home.players,
     youthPlayers: input.home.youthPlayers,
     staff: input.home.staff,
     rng,
+    isInternational,
   });
   const awayLineup = selectLineup({
     club: input.away.club,
@@ -138,6 +177,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     youthPlayers: input.away.youthPlayers,
     staff: input.away.staff,
     rng,
+    isInternational,
   });
 
   const homeCoach = input.home.staff.find((member) => member.role === 'head_coach');
@@ -173,16 +213,18 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     players: playerUpdates,
     staff: input.home.staff,
     isHome: true,
+    internationalContext: input.home.internationalContext,
   });
   const awayStrength = calculateTeamStrength({
     lineup: awayLineup,
     players: playerUpdates,
     staff: input.away.staff,
     isHome: false,
+    internationalContext: input.away.internationalContext,
   });
 
-  const home = startSide(input.home.club, homeLineup, playerUpdates);
-  const away = startSide(input.away.club, awayLineup, playerUpdates);
+  const home = startSide(input.home.club, homeLineup, playerUpdates, homeCoach.style, input.countries);
+  const away = startSide(input.away.club, awayLineup, playerUpdates, awayCoach.style, input.countries);
   const sides = [home, away];
 
   const events: MatchEvent[] = [];
@@ -260,6 +302,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       side.activeDrain.splice(idx, 1);
     }
     side.injured.delete(playerId);
+    side.profile = getTeamPlaystyleProfile(side.club, side.active, input.countries);
     if (removed?.position === 'GK' || side.emergencyKeeperId === playerId) {
       handleKeeperLoss(side, minute);
     }
@@ -268,7 +311,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const pickShooter = (side: SideState): Player => weightedPick(
     rng,
     side.active,
-    (candidate) => POSITION_SHOT_WEIGHT[candidate.position],
+    (candidate) => POSITION_SHOT_WEIGHT[candidate.position] * (0.6 + candidate.attributes.shooting / 125),
   );
 
   const pickAssister = (side: SideState, scorerId: PlayerId): Player | null => {
@@ -295,10 +338,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     minute: number,
   ): void => {
     side.goals += 1;
-    scorer.seasonStats.goals += 1;
+    if (!isInternational) {
+      scorer.seasonStats.goals += 1;
+    }
     matchGoals.set(scorer.id, (matchGoals.get(scorer.id) ?? 0) + 1);
     if (assister) {
-      assister.seasonStats.assists += 1;
+      if (!isInternational) {
+        assister.seasonStats.assists += 1;
+      }
       matchAssists.set(assister.id, (matchAssists.get(assister.id) ?? 0) + 1);
     }
     pushEvent({
@@ -334,23 +381,55 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     });
   };
 
-  const takeShot = (attacking: SideState, defending: SideState, minute: number): void => {
+  const takeShot = (attacking: SideState, defending: SideState, minute: number, attDefDiff: number): void => {
     if (attacking.active.length === 0) return;
     attacking.stats.shots += 1;
     const shooter = pickShooter(attacking);
     const keeper = keeperOf(defending);
     const keeperSkill = keeper?.attributes.goalkeeping ?? 30;
-    attacking.stats.xg += 0.05 + shooter.attributes.shooting / 600;
+    const onTargetChance = clamp(0.32 + shooter.attributes.shooting / 320 + attacking.profile.finishingBias, 0.22, 0.72);
+    const goalChance = clamp(
+      0.21 + (shooter.attributes.shooting - keeperSkill) / 280 + attDefDiff / 400 + attacking.profile.finishingBias,
+      0.05,
+      0.60,
+    );
+    attacking.stats.xg += onTargetChance * goalChance;
 
-    if (!rng.chance(0.32 + shooter.attributes.shooting / 400)) {
+    if (!rng.chance(onTargetChance)) {
       if (rng.chance(0.3)) attacking.stats.corners += 1;
       return;
     }
     attacking.stats.shotsOnTarget += 1;
 
-    const goalChance = clamp(0.10 + (shooter.attributes.shooting - keeperSkill) / 450, 0.03, 0.55);
     if (!rng.chance(goalChance)) {
       if (rng.chance(0.3)) attacking.stats.corners += 1;
+      return;
+    }
+
+    if (varEnabled && rng.chance(0.07)) {
+      if (rng.chance(0.6)) {
+        const reason = rng.pick(VAR_DISALLOW_REASONS);
+        if (reason === 'Offside') attacking.stats.offsides += 1;
+        pushEvent({
+          minute,
+          type: 'var_goal_disallowed',
+          clubId: attacking.club.id,
+          playerId: shooter.id,
+          detail: reason,
+          scoreAfter: scoreAfter(),
+        });
+        return;
+      }
+      const assister = pickAssister(attacking, shooter.id);
+      recordGoal(attacking, shooter, assister, false, minute);
+      pushEvent({
+        minute,
+        type: 'var_goal_awarded',
+        clubId: attacking.club.id,
+        playerId: shooter.id,
+        detail: rng.pick(VAR_GOAL_CONFIRM_REASONS),
+        scoreAfter: scoreAfter(),
+      });
       return;
     }
 
@@ -360,8 +439,12 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
   const sendOff = (side: SideState, offender: Player, minute: number): void => {
     side.stats.redCards += 1;
-    offender.seasonStats.redCards += 1;
-    offender.suspensionMatches = 1;
+    if (isInternational) {
+      offender.internationalSuspensionMatches = 1;
+    } else {
+      offender.seasonStats.redCards += 1;
+      offender.suspensionMatches = 1;
+    }
     matchRedCards.set(offender.id, (matchRedCards.get(offender.id) ?? 0) + 1);
     removeFromActive(side, offender.id, minute);
     pushEvent({
@@ -375,13 +458,19 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   const bookPlayer = (side: SideState, offender: Player, minute: number): void => {
     const yellows = (matchYellowCards.get(offender.id) ?? 0) + 1;
     matchYellowCards.set(offender.id, yellows);
-    offender.seasonStats.yellowCards += 1;
+    if (!isInternational) {
+      offender.seasonStats.yellowCards += 1;
+    }
     side.stats.yellowCards += 1;
 
     if (yellows >= 2) {
       side.stats.redCards += 1;
-      offender.seasonStats.redCards += 1;
-      offender.suspensionMatches = 1;
+      if (isInternational) {
+        offender.internationalSuspensionMatches = 1;
+      } else {
+        offender.seasonStats.redCards += 1;
+        offender.suspensionMatches = 1;
+      }
       matchRedCards.set(offender.id, (matchRedCards.get(offender.id) ?? 0) + 1);
       removeFromActive(side, offender.id, minute);
       pushEvent({
@@ -393,7 +482,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       return;
     }
 
-    if (offender.seasonStats.yellowCards % 5 === 0) {
+    if (!isInternational && offender.seasonStats.yellowCards % 5 === 0) {
       offender.suspensionMatches = Math.max(offender.suspensionMatches, 1);
     }
 
@@ -416,9 +505,80 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     const strictness = input.referee.strictness / 60;
     const yellow = rng.chance(0.12 * strictness);
     const red = rng.chance(0.008 * strictness);
-    if (yellow) bookPlayer(defending, offender, minute);
-    if (red && defending.active.some((candidate) => candidate.id === offender.id)) sendOff(defending, offender, minute);
-    if (rng.chance(0.1) && attacking.active.length > 0) {
+
+    if (varEnabled && red) {
+      if (rng.chance(0.18)) {
+        pushEvent({
+          minute,
+          type: 'var_card_overturned',
+          clubId: defending.club.id,
+          playerId: offender.id,
+          detail: 'Red card downgraded to yellow',
+        });
+        bookPlayer(defending, offender, minute);
+      } else {
+        if (yellow) bookPlayer(defending, offender, minute);
+        if (defending.active.some((candidate) => candidate.id === offender.id)) {
+          sendOff(defending, offender, minute);
+        }
+      }
+    } else if (varEnabled && yellow) {
+      if (rng.chance(0.015)) {
+        pushEvent({
+          minute,
+          type: 'var_red_card',
+          clubId: defending.club.id,
+          playerId: offender.id,
+          detail: `Yellow upgraded to red — ${rng.pick(VAR_RED_UPGRADE_REASONS)}`,
+        });
+        sendOff(defending, offender, minute);
+      } else {
+        bookPlayer(defending, offender, minute);
+      }
+    } else if (varEnabled && !yellow && !red) {
+      if (rng.chance(0.0015)) {
+        pushEvent({
+          minute,
+          type: 'var_red_card',
+          clubId: defending.club.id,
+          playerId: offender.id,
+          detail: rng.pick(VAR_RED_VIOLENT_REASONS),
+        });
+        sendOff(defending, offender, minute);
+      }
+    } else {
+      if (yellow) bookPlayer(defending, offender, minute);
+      if (red && defending.active.some((candidate) => candidate.id === offender.id)) sendOff(defending, offender, minute);
+    }
+
+    if (rng.chance(0.013) && attacking.active.length > 0) {
+      if (varEnabled && rng.chance(0.24)) {
+        if (rng.chance(0.5)) {
+          pushEvent({
+            minute,
+            type: 'var_penalty_cancelled',
+            clubId: attacking.club.id,
+            detail: rng.pick(VAR_PENALTY_CANCEL_REASONS),
+          });
+        } else {
+          pushEvent({
+            minute,
+            type: 'var_penalty_awarded',
+            clubId: attacking.club.id,
+            detail: 'Penalty confirmed',
+          });
+          takePenalty(attacking, defending, minute);
+        }
+      } else {
+        takePenalty(attacking, defending, minute);
+      }
+    } else if (varEnabled && attacking.active.length > 0 && rng.chance(0.0025)) {
+      pushEvent({
+        minute,
+        type: 'var_penalty_awarded',
+        clubId: attacking.club.id,
+        detail: rng.pick(VAR_PENALTY_AWARD_REASONS),
+      });
       takePenalty(attacking, defending, minute);
     }
   };
@@ -451,11 +611,12 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     minutesByPlayer.set(offId, (minutesByPlayer.get(offId) ?? 0) + side.activeMins[activeIdx]);
     side.active[activeIdx] = incoming;
     side.activeMins[activeIdx] = 0;
-    side.activeDrain[activeIdx] = 0.15;
+    side.activeDrain[activeIdx] = getPlayerStaminaDrain(incoming, input.countries, side.coachStyle, true);
     side.bench.splice(benchIdx, 1);
     side.substitutions += 1;
     side.enteredAsSub.add(onId);
     side.injured.delete(offId);
+    side.profile = getTeamPlaystyleProfile(side.club, side.active, input.countries);
     if (incoming.position === 'GK') side.emergencyKeeperId = null;
     pushEvent({
       minute,
@@ -558,6 +719,14 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     replacePlayer(side, off.id, on.id, minute);
   };
 
+  const liveEffectiveness = (side: SideState): number => {
+    const currentAvgFit = averageFitness(side.active);
+    const fatigueFactor = clamp(0.86 + 0.14 * (currentAvgFit / side.initialAvgFitness), 0.84, 1.03);
+    const missingPlayers = Math.max(0, 11 - side.active.length);
+    const manpowerFactor = Math.max(0.55, 1 - missingPlayers * 0.085);
+    return fatigueFactor * manpowerFactor;
+  };
+
   const simulateMinute = (minute: number): void => {
     for (let s = 0; s < 2; s += 1) {
       const side = sides[s];
@@ -571,7 +740,15 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       }
     }
 
-    const homeChance = clamp(0.5 + (homeStrength.midfield - awayStrength.midfield) / 200, 0.25, 0.75);
+    const homeLive = liveEffectiveness(home);
+    const awayLive = liveEffectiveness(away);
+    const effHomeMid = homeStrength.midfield * homeLive;
+    const effAwayMid = awayStrength.midfield * awayLive;
+    const homeChance = clamp(
+      0.5 + (effHomeMid - effAwayMid) / 95 + (home.profile.possessionBias - away.profile.possessionBias),
+      0.22,
+      0.78,
+    );
     const homeAttacks = rng.chance(homeChance);
     const attacking = homeAttacks ? home : away;
     const defending = homeAttacks ? away : home;
@@ -587,14 +764,17 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
     const attackingStrength = homeAttacks ? homeStrength : awayStrength;
     const defendingStrength = homeAttacks ? awayStrength : homeStrength;
+    const effAtt = attackingStrength.attack * (homeAttacks ? homeLive : awayLive);
+    const effDef = defendingStrength.defense * (homeAttacks ? awayLive : homeLive);
+    const attDefDiff = effAtt - effDef;
     const shotChance = clamp(
-      0.14 + (attackingStrength.attack - defendingStrength.defense) / 700,
-      0.06,
-      0.26,
+      0.22 + attDefDiff / 250 + attacking.profile.shotTempoBias - defending.profile.defensiveStructureBias,
+      0.05,
+      0.42,
     );
-    if (rng.chance(shotChance)) takeShot(attacking, defending, minute);
+    if (rng.chance(shotChance)) takeShot(attacking, defending, minute, attDefDiff);
 
-    const foulChance = 0.22 * (input.referee.strictness / 60);
+    const foulChance = 0.21 * (input.referee.strictness / 60) * defending.profile.foulIntensity;
     if (rng.chance(foulChance)) commitFoul(defending, attacking, minute);
 
     injurePlayer(home, minute);
@@ -697,9 +877,11 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
         isKeeperInMatch: current.position === 'GK' || side.emergencyKeeperId === id,
       });
       playerRatings[id] = rating;
-      current.seasonStats.appearances += 1;
-      current.seasonStats.minutes += minutesPlayed;
-      current.seasonStats.ratingSum += rating;
+      if (!isInternational) {
+        current.seasonStats.appearances += 1;
+        current.seasonStats.minutes += minutesPlayed;
+        current.seasonStats.ratingSum += rating;
+      }
     }
   }
 

@@ -1,4 +1,5 @@
 import { currentSeason } from '../../domain/selectors';
+import { createRng } from '../../sim/rng';
 import type {
   ClubId,
   Competition,
@@ -14,7 +15,6 @@ import type {
 import {
   getChampion,
   getCompetitionTable,
-  getFeaturedFixtures,
   getOffseasonProgress,
   getTopScorers,
   getTransferWindowStatus,
@@ -49,7 +49,90 @@ export function getLeagueOptions(game: GameState, season: Season): Competition[]
         && competition.teamCount > 0
         && (season.competitionClubs[competition.id]?.length ?? 0) > 0,
     )
-    .sort((a, b) => (a.tier ?? 99) - (b.tier ?? 99) || a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      const aStrength = a.countryId ? (game.countries[a.countryId]?.strength ?? 0) : 0;
+      const bStrength = b.countryId ? (game.countries[b.countryId]?.strength ?? 0) : 0;
+      return (a.tier ?? 99) - (b.tier ?? 99)
+        || bStrength - aStrength
+        || a.name.localeCompare(b.name);
+    });
+}
+
+function fixtureMarqueeScore(game: GameState, fixture: Fixture): number {
+  const homeRep = game.clubs[fixture.homeClubId]?.reputation ?? 0;
+  const awayRep = game.clubs[fixture.awayClubId]?.reputation ?? 0;
+  const competition = game.competitions[fixture.competitionId];
+  const country = competition?.countryId ? game.countries[competition.countryId] : null;
+  let compBonus = 0;
+  if (competition?.type === 'continental' || competition?.type === 'continental_super_cup') {
+    compBonus = 36;
+  } else if (competition?.type === 'league' && competition.tier === 1) {
+    compBonus = (country?.strength ?? 1) * 7;
+  } else if (competition?.type === 'cup' || competition?.type === 'domestic_cup' || competition?.type === 'domestic_super_cup') {
+    compBonus = (country?.strength ?? 1) * 5;
+  }
+  return homeRep + awayRep + Math.min(homeRep, awayRep) * 0.5 + compBonus;
+}
+
+/**
+ * Picks up to `limit` featured upcoming fixtures between strong teams across
+ * major competitions, selectively randomized per world/season/week.
+ */
+export function getFeaturedUpcomingMatches(
+  game: GameState,
+  season: Season,
+  week: number,
+  limit = 6,
+): Fixture[] {
+  let candidates = season.fixtures.filter(
+    (fixture) => fixture.status === 'scheduled' && fixture.week === week,
+  );
+  let targetWeek = week;
+  if (candidates.length === 0) {
+    const futureWeeks = season.fixtures
+      .filter((fixture) => fixture.status === 'scheduled' && fixture.week >= week)
+      .map((fixture) => fixture.week);
+    if (futureWeeks.length === 0) return [];
+    targetWeek = Math.min(...futureWeeks);
+    candidates = season.fixtures.filter(
+      (fixture) => fixture.status === 'scheduled' && fixture.week === targetWeek,
+    );
+  }
+
+  const ranked = [...candidates].sort(
+    (a, b) =>
+      fixtureMarqueeScore(game, b) - fixtureMarqueeScore(game, a)
+      || a.date.localeCompare(b.date)
+      || a.id.localeCompare(b.id),
+  );
+
+  if (ranked.length <= limit) return ranked;
+
+  const poolSize = Math.min(ranked.length, Math.max(limit * 3, 18));
+  const pool = ranked.slice(0, poolSize);
+  const rng = createRng(`${game.seed}:${season.id}:next-up:${targetWeek}`);
+  const shuffled = rng.shuffle(pool);
+
+  const picked: Fixture[] = [];
+  const usedCompetitions = new Set<CompetitionId>();
+  const pickedIds = new Set<string>();
+
+  for (const fixture of shuffled) {
+    if (picked.length >= limit) break;
+    if (usedCompetitions.has(fixture.competitionId)) continue;
+    picked.push(fixture);
+    usedCompetitions.add(fixture.competitionId);
+    pickedIds.add(fixture.id);
+  }
+
+  for (const fixture of shuffled) {
+    if (picked.length >= limit) break;
+    if (pickedIds.has(fixture.id)) continue;
+    picked.push(fixture);
+    pickedIds.add(fixture.id);
+  }
+
+  return picked;
 }
 
 export function resolveFocusLeagueId(
@@ -150,9 +233,9 @@ export function buildDashboardModel(game: GameState, storedFocusId: string | nul
     ? []
     : getWeekResults(game, season, latestWeek, leadMatch?.id ?? null, 4);
 
-  const featured = getFeaturedFixtures(game, season, season.currentWeek, 4);
+  const featured = getFeaturedUpcomingMatches(game, season, season.currentWeek, 7);
   const leadFixture = leadMatch ? null : featured[0] ?? null;
-  const upcoming = leadMatch ? featured.slice(0, 3) : featured.slice(1, 4);
+  const upcoming = leadMatch ? featured.slice(0, 6) : featured.slice(1, 7);
 
   const leagues = getLeagueOptions(game, season);
   const focusId = resolveFocusLeagueId(game, season, storedFocusId);

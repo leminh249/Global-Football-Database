@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:svk-slovan-bratislava",
+    "name": "ŠK Slovan Bratislava",
+    "shortName": "Slovan Bratislava",
+    "countryId": "country:svk",
+    "city": "Bratislava",
+    "stadium": "Tehelné pole",
+    "capacity": 22500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#00AEEF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-slovan-bratislava.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-spartak-trnava",
+    "name": "FC Spartak Trnava",
+    "shortName": "Spartak Trnava",
+    "countryId": "country:svk",
+    "city": "Trnava",
+    "stadium": "Štadión Antona Malatinského",
+    "capacity": 19200,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/svk-spartak-trnava.svg",
+    "reputation": 66,
+    "transferBudget": 2500000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-zilina",
+    "name": "MŠK Žilina",
+    "shortName": "Žilina",
+    "countryId": "country:svk",
+    "city": "Žilina",
+    "stadium": "Štadión pod Dubňom",
+    "capacity": 11258,
+    "founded": 1908,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/svk-zilina.svg",
+    "reputation": 64,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-dac-dunajska-streda",
+    "name": "FC DAC 1904 Dunajská Streda",
+    "shortName": "DAC 1904",
+    "countryId": "country:svk",
+    "city": "Dunajská Streda",
+    "stadium": "MOL Aréna",
+    "capacity": 12700,
+    "founded": 1904,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svk-dac-dunajska-streda.svg",
+    "reputation": 64,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-ruzomberok",
+    "name": "MFK Ružomberok",
+    "shortName": "Ružomberok",
+    "countryId": "country:svk",
+    "city": "Ružomberok",
+    "stadium": "Štadión pod Čebraťom",
+    "capacity": 4817,
+    "founded": 1906,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-ruzomberok.svg",
+    "reputation": 60,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-trencin",
+    "name": "AS Trenčín",
+    "shortName": "Trenčín",
+    "countryId": "country:svk",
+    "city": "Trenčín",
+    "stadium": "Štadión na Sihoti",
+    "capacity": 10000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-trencin.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-podbrezova",
+    "name": "FK Železiarne Podbrezová",
+    "shortName": "Podbrezová",
+    "countryId": "country:svk",
+    "city": "Podbrezová",
+    "stadium": "ZELPO Aréna",
+    "capacity": 4000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-podbrezova.svg",
+    "reputation": 57,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-kosice",
+    "name": "FC Košice",
+    "shortName": "Košice",
+    "countryId": "country:svk",
+    "city": "Košice",
+    "stadium": "Košická futbalová aréna",
+    "capacity": 5836,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svk-kosice.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:svk-nike-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

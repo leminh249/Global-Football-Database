@@ -1,4 +1,4 @@
-import { OFFSEASON_WEEKS, POSITION_GROUP, SQUAD_POSITION_QUOTA } from '../../domain/constants';
+import { OFFSEASON_WEEKS, POSITION_GROUP, SEASON_WEEKS, SQUAD_POSITION_QUOTA } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
@@ -13,6 +13,16 @@ import type {
   Transfer,
 } from '../../domain/types';
 import { assertWorldReadyForNextSeason } from '../editor';
+import {
+  advanceSummerTournamentStages,
+  buildSummerTargetSquadSizes,
+  ensureNationalTeamStaff,
+  initializeSummerTournaments,
+  initializeWorldCupQualifiersForSeason,
+  processNationalStaffContracts,
+  refreshNationalTeamSquads,
+  syncQualifierStandingsToCycle,
+} from '../international';
 import { createRng } from '../rng';
 import { initializeContinentalCompetitions } from '../schedule/continental';
 import { initializeDomesticCups } from '../schedule/cup';
@@ -20,6 +30,8 @@ import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
 import { runStaffMarket, runTransferWeek } from '../transfers/ai';
+import { applyMatchResult } from './apply';
+import { buildClubRosterBuckets, simulateFixture } from './advance';
 import { createStandings } from './standings';
 import {
   developPlayers,
@@ -94,6 +106,13 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
     // fixtures are not duplicated, so a resumed career can safely re-enter here.
     simulatePromotionPlayoffs(state, createRng(`${state.seed}:${season.id}:playoffs`));
     finalizeSeasonHistory(state);
+    if (state.nationalTeams) {
+      const summerYear = season.year + 1;
+      const targetSizes = buildSummerTargetSquadSizes(state, summerYear);
+      refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes);
+      ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:summer-nt-staff`), season.year);
+      initializeSummerTournaments(state, season, createRng(`${state.seed}:${season.id}:summer-tournaments`));
+    }
   }
 
   const week = season.offseasonWeek + 1;
@@ -103,6 +122,31 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
   healInjuries(state);
   season.offseasonWeek = week;
   const rng = createRng(`${state.seed}:${season.id}:offseason:${week}`);
+
+  // Simulate any summer international tournament fixtures scheduled for this offseason week
+  const offFixtureWeek = SEASON_WEEKS + week;
+  const intlFixtures = season.fixtures
+    .filter((f) => f.week === offFixtureWeek && f.status === 'scheduled')
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  if (intlFixtures.length > 0) {
+    const buckets = buildClubRosterBuckets(state);
+    const playedIds = new Set<PlayerId>();
+    for (const fixture of intlFixtures) {
+      const result = simulateFixture(state, fixture, createRng(`${state.seed}:${fixture.id}`), buckets);
+      applyMatchResult(state, fixture, result);
+      for (const pid in result.match.playerRatings) playedIds.add(pid);
+    }
+    for (const id in state.players) {
+      const p = state.players[id];
+      if (p.retired) continue;
+      p.fitness = Math.min(100, p.fitness + (playedIds.has(id) ? 26 : 12));
+      if ((p.internationalSuspensionMatches ?? 0) > 0 && !playedIds.has(id)) {
+        p.internationalSuspensionMatches = Math.max(0, (p.internationalSuspensionMatches ?? 0) - 1);
+      }
+    }
+    advanceSummerTournamentStages(state, season, week, createRng(`${state.seed}:${season.id}:summer-stage:${week}`));
+  }
+
   const transfers = [
     ...runTransferWeek({ state, window: 'offseason', week, rng }),
     ...runStaffMarket(state, rng, 'offseason', week),
@@ -196,7 +240,7 @@ export function collectFreeAgents(state: GameState, season: Season): void {
     .filter((player) => player.clubId === null && !player.retired)
     .map((player) => player.id))].sort();
   season.freeAgentStaffIds = [...new Set(Object.values(state.staff)
-    .filter((member) => member.clubId === null && !member.retired)
+    .filter((member) => member.clubId === null && !member.nationalTeamId && !member.retired)
     .map((member) => member.id))].sort();
 }
 
@@ -328,6 +372,16 @@ export function startNextSeason(state: GameState): Season {
     createRng(`${state.seed}:${nextSeasonId}:youth-league`),
     oldSeason,
   );
+  if (state.nationalTeams) {
+    syncQualifierStandingsToCycle(state, oldSeason);
+    refreshNationalTeamSquads(state, `${nextYear}-09-01`);
+    processNationalStaffContracts(state, createRng(`${rolloverSeed}:nt-staff`), nextYear);
+    initializeWorldCupQualifiersForSeason(
+      state,
+      nextSeason,
+      createRng(`${state.seed}:${nextSeasonId}:wcq`),
+    );
+  }
   state.updatedAt = new Date().toISOString();
   return nextSeason;
 }

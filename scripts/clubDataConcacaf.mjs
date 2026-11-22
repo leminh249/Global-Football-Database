@@ -731,7 +731,7 @@ export const concacafLeagues = [
         reputation: 48,
         transferBudget: 350000,
         wageBudget: 1000000,
-        wikiFile: 'Arcahaie_FC_logo.svg',
+        wikiFile: 'Arcahaie_FC_logo.png',
       },
       {
         slug: 'as-capoise',

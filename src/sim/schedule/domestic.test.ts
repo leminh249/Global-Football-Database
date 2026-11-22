@@ -45,20 +45,20 @@ describe('generateDomesticFixtures', () => {
     }
   });
 
-  it('puts the required number of rounds on Wednesdays', () => {
+  it('puts the required number of rounds on Wednesdays while respecting FIFA break weeks', () => {
     const premier = makeFixtures('competition:eng-premier-league');
-    expect(premier.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 3)).toHaveLength(40);
-    expect(premier.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 6)).toHaveLength(340);
+    expect(premier.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 3)).toHaveLength(80);
+    expect(premier.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 6)).toHaveLength(300);
     const championship = makeFixtures('competition:eng-championship');
-    expect(championship.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 3)).toHaveLength(144);
-    expect(makeFixtures('competition:ger-bundesliga').every((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 6)).toBe(true);
+    expect(championship.filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 3)).toHaveLength(192);
+    expect(makeFixtures('competition:ger-bundesliga').filter((f) => new Date(`${f.date}T00:00:00Z`).getUTCDay() === 6)).toHaveLength(270);
   });
 
   it('builds unique, complete schedules inside the 34-week season', () => {
     const all = competitions
       .filter((competition) => competition.type === 'league')
       .flatMap((competition) => makeFixtures(competition.id));
-    expect(all).toHaveLength(14610);
+    expect(all).toHaveLength(16336);
     expect(new Set(all.map((fixture) => fixture.id)).size).toBe(all.length);
 
     for (const fixture of all) {
@@ -73,10 +73,11 @@ describe('generateDomesticFixtures', () => {
     }
 
     const premier = makeFixtures('competition:eng-premier-league');
-    const weekFour = premier.filter((fixture) => fixture.week === 4);
-    expect([...new Set(weekFour.map((fixture) => fixture.round))]).toHaveLength(2);
-    expect(new Date(`${weekFour[0].date}T00:00:00Z`).getUTCDay()).toBe(3);
-    expect(new Date(`${weekFour.at(-1)!.date}T00:00:00Z`).getUTCDay()).toBe(6);
+    const weekTwelve = premier.filter((fixture) => fixture.week === 12);
+    expect([...new Set(weekTwelve.map((fixture) => fixture.round))]).toHaveLength(2);
+    expect(new Date(`${weekTwelve[0].date}T00:00:00Z`).getUTCDay()).toBe(3);
+    expect(new Date(`${weekTwelve.at(-1)!.date}T00:00:00Z`).getUTCDay()).toBe(6);
+    expect(premier.filter((fixture) => fixture.week === 4)).toHaveLength(0);
 
     const competition = competitions.find((entry) => entry.id === 'competition:eng-premier-league')!;
     const clubIds = clubs.filter((club) => club.competitionId === competition.id).map((club) => club.id);
@@ -92,11 +93,11 @@ describe('generateDomesticFixtures', () => {
   it('supports 22-round (12-team) and 30-round (16-team) domestic schedules within 34 weeks', () => {
     const slots22 = buildDomesticSlots('competition:sco-premiership', 2025, 22);
     expect(slots22).toHaveLength(22);
-    expect(slots22.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 22)).toBe(true);
+    expect(slots22.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 34)).toBe(true);
 
     const slots30 = buildDomesticSlots('competition:bel-pro-league', 2025, 30);
     expect(slots30).toHaveLength(30);
-    expect(slots30.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 30)).toBe(true);
+    expect(slots30.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 34)).toBe(true);
 
     const slots38 = buildDomesticSlots('competition:bra-serie-a', 2025, 38);
     expect(slots38).toHaveLength(38);
@@ -105,28 +106,30 @@ describe('generateDomesticFixtures', () => {
   it('supports 3 to 24 club schedules (6 to 46 rounds) within 34 weeks and handles 18-club resize', () => {
     const slots6 = buildDomesticSlots('competition:custom:three', 2025, 6);
     expect(slots6).toHaveLength(6);
-    expect(slots6.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 6)).toBe(true);
+    expect(slots6.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 34)).toBe(true);
 
     const slots19 = buildDomesticSlots('competition:custom:nineteen', 2025, 38);
     expect(slots19).toHaveLength(38);
     expect(slots19.every((s) => s.week >= 1 && s.week <= 34)).toBe(true);
-    expect(slots19.filter((s) => s.slot === 'midweek')).toHaveLength(4);
-    expect(slots19.filter((s) => s.slot === 'weekend')).toHaveLength(34);
+    expect(slots19.filter((s) => s.slot === 'midweek')).toHaveLength(8);
+    expect(slots19.filter((s) => s.slot === 'weekend')).toHaveLength(30);
 
     const slots20Custom = buildDomesticSlots('competition:custom:twenty', 2025, 38);
     expect(slots20Custom).toHaveLength(38);
     expect(slots20Custom.every((s) => s.week >= 1 && s.week <= 34)).toBe(true);
-    expect(slots20Custom.filter((s) => s.slot === 'midweek')).toHaveLength(4);
-    expect(slots20Custom.filter((s) => s.slot === 'weekend')).toHaveLength(34);
+    expect(slots20Custom.filter((s) => s.slot === 'midweek')).toHaveLength(8);
+    expect(slots20Custom.filter((s) => s.slot === 'weekend')).toHaveLength(30);
 
     const slots24 = buildDomesticSlots('competition:custom:twentyfour', 2025, 46);
     expect(slots24).toHaveLength(46);
     expect(slots24.every((s) => s.week >= 1 && s.week <= 34)).toBe(true);
-    expect(slots24.filter((s) => s.slot === 'midweek')).toHaveLength(12);
-    expect(slots24.filter((s) => s.slot === 'weekend')).toHaveLength(34);
+    expect(slots24.filter((s) => s.slot === 'midweek')).toHaveLength(16);
+    expect(slots24.filter((s) => s.slot === 'weekend')).toHaveLength(30);
 
     const slots18Resize = buildDomesticSlots('competition:eng-premier-league', 2025, 34);
     expect(slots18Resize).toHaveLength(34);
-    expect(slots18Resize.every((s) => s.slot === 'weekend' && s.week >= 1 && s.week <= 34)).toBe(true);
+    expect(slots18Resize.every((s) => s.week >= 1 && s.week <= 34)).toBe(true);
+    expect(slots18Resize.filter((s) => s.slot === 'midweek')).toHaveLength(4);
+    expect(slots18Resize.filter((s) => s.slot === 'weekend')).toHaveLength(30);
   });
 });

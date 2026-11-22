@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gui-horoya",
+    "name": "Horoya AC",
+    "shortName": "Horoya",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade du 28 Septembre",
+    "capacity": 25000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-horoya.png",
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-as-kaloum",
+    "name": "AS Kaloum",
+    "shortName": "AS Kaloum",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade de la Mission",
+    "capacity": 5000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-as-kaloum.png",
+    "reputation": 54,
+    "transferBudget": 480000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-hafia",
+    "name": "Hafia FC",
+    "shortName": "Hafia",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade du 28 Septembre",
+    "capacity": 25000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-hafia.png",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-etoile-guinee",
+    "name": "Étoile de Guinée",
+    "shortName": "Étoile de Guinée",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade Petit Sory",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gui-etoile-guinee.svg",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-ci-kamsar",
+    "name": "CI Kamsar",
+    "shortName": "CI Kamsar",
+    "countryId": "country:gui",
+    "city": "Kamsar",
+    "stadium": "Stade de Kamsar",
+    "capacity": 5000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-ci-kamsar.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 850000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-wakriya",
+    "name": "Wakriya AC",
+    "shortName": "Wakriya",
+    "countryId": "country:gui",
+    "city": "Boké",
+    "stadium": "Stade de Boké",
+    "capacity": 5000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-wakriya.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-ashanti-golden-boys",
+    "name": "AS Ashanti Golden Boys",
+    "shortName": "Ashanti GB",
+    "countryId": "country:gui",
+    "city": "Siguiri",
+    "stadium": "Stade de Siguiri",
+    "capacity": 5000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/gui-ashanti-golden-boys.svg",
+    "reputation": 47,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-santoba",
+    "name": "Santoba FC",
+    "shortName": "Santoba",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade de Conakry",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-santoba.svg",
+    "reputation": 46,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:gui-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

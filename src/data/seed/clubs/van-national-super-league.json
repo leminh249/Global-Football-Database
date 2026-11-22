@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:van-ifira-black-bird",
+    "name": "Ifira Black Bird FC",
+    "shortName": "Ifira Black Bird",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Korman Stadium",
+    "capacity": 6500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/van-ifira-black-bird.png",
+    "reputation": 45,
+    "transferBudget": 120000,
+    "wageBudget": 300000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-galaxy",
+    "name": "Galaxy FC",
+    "shortName": "Galaxy",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Korman Stadium",
+    "capacity": 6500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/van-galaxy.svg",
+    "reputation": 44,
+    "transferBudget": 110000,
+    "wageBudget": 280000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-erakor-golden-star",
+    "name": "Erakor Golden Star FC",
+    "shortName": "Erakor Golden Star",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Korman Stadium",
+    "capacity": 6500,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/van-erakor-golden-star.png",
+    "reputation": 43,
+    "transferBudget": 100000,
+    "wageBudget": 260000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-tafea",
+    "name": "Tafea FC",
+    "shortName": "Tafea",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Korman Stadium",
+    "capacity": 6500,
+    "founded": 1971,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/van-tafea.png",
+    "reputation": 44,
+    "transferBudget": 110000,
+    "wageBudget": 280000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-amicale",
+    "name": "Amicale FC",
+    "shortName": "Amicale",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Korman Stadium",
+    "capacity": 6500,
+    "founded": 2007,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/van-amicale.png",
+    "reputation": 43,
+    "transferBudget": 100000,
+    "wageBudget": 260000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-vaipuna",
+    "name": "Vaipuna SC",
+    "shortName": "Vaipuna",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Port Vila Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/van-vaipuna.png",
+    "reputation": 42,
+    "transferBudget": 90000,
+    "wageBudget": 240000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-yatel",
+    "name": "Yatel FC",
+    "shortName": "Yatel",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Port Vila Stadium",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/van-yatel.svg",
+    "reputation": 41,
+    "transferBudget": 80000,
+    "wageBudget": 220000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:van-mauriki",
+    "name": "Mauriki FC",
+    "shortName": "Mauriki",
+    "countryId": "country:van",
+    "city": "Port Vila",
+    "stadium": "Port Vila Stadium",
+    "capacity": 5000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/van-mauriki.svg",
+    "reputation": 40,
+    "transferBudget": 75000,
+    "wageBudget": 200000,
+    "competitionId": "competition:van-national-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

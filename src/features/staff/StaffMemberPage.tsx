@@ -62,6 +62,8 @@ export function StaffMemberPage() {
   const season = currentSeason(game);
   const country = getCountryDisplay(game, member.nationalityId);
   const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
+  const nationalTeam = member.nationalTeamId ? game.nationalTeams?.[member.nationalTeamId] ?? null : null;
+  const nationalTeamDisplay = member.nationalTeamId ? getClubDisplay(game, member.nationalTeamId) : null;
   const history: Array<StaffClubHistory & { isCurrent?: boolean }> = [...member.clubHistory]
     .sort((a, b) => {
       const aYear = seasonYear(game, a.seasonId) ?? 0;
@@ -122,7 +124,7 @@ export function StaffMemberPage() {
                 {country.name}
               </span>
               {member.retired ? <Badge tone="neutral">Retired</Badge> : null}
-              {!member.retired && !member.clubId ? <Badge tone="warning">Free agent</Badge> : null}
+              {!member.retired && !member.clubId && !member.nationalTeamId ? <Badge tone="warning">Free agent</Badge> : null}
               {club && member.clubId ? (
                 <>
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
@@ -132,6 +134,18 @@ export function StaffMemberPage() {
                   >
                     <ClubLogo club={club} size={18} />
                     {club.name}
+                  </Link>
+                </>
+              ) : null}
+              {nationalTeam && nationalTeamDisplay ? (
+                <>
+                  <span aria-hidden="true" className="hidden sm:inline">·</span>
+                  <Link
+                    to={`/national-teams/${nationalTeam.id}`}
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
+                  >
+                    <Flag country={getCountryDisplay(game, nationalTeam.countryId)} width={20} />
+                    {nationalTeamDisplay.name}
                   </Link>
                 </>
               ) : null}

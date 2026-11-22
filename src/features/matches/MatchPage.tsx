@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { ClubLogo, CompetitionLogo, Flag } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo, VarMonitorIcon } from '../../components/domain';
 import {
   Card,
   EmptyState,
@@ -9,9 +9,11 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import { formatDate } from '../../domain/format';
+import { isNationalTeamId } from '../../domain/teams';
 import type { FixtureStage } from '../../domain/types';
+import { isVarCompetition, isVarEventType } from '../../domain/var';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
 import { findMatch } from '../queries';
 import { MatchLineups } from './MatchLineups';
 import { MatchStats } from './MatchStats';
@@ -26,6 +28,7 @@ const STAGE_LABELS: Record<FixtureStage, string> = {
   round_of_16: 'Round of 16',
   quarter_final: 'Quarter-final',
   semi_final: 'Semi-final',
+  third_place: 'Third-place play-off',
   final: 'Final',
 };
 
@@ -49,6 +52,7 @@ export function MatchPage() {
   const { season, match } = result;
   const fixture = season.fixtures.find((candidate) => candidate.id === match.fixtureId);
   const competition = game.competitions[match.competitionId];
+  const competitionCountry = competition?.countryId ? game.countries[competition.countryId] : null;
   const home = getClubDisplay(game, match.homeClubId);
   const away = getClubDisplay(game, match.awayClubId);
   const referee = game.referees[match.refereeId];
@@ -56,6 +60,9 @@ export function MatchPage() {
   const awayCoach = game.staff[match.awayCoachId];
   const stage = fixture?.stage ? STAGE_LABELS[fixture.stage] : null;
   const hasPenalties = match.homePenaltyScore !== null && match.awayPenaltyScore !== null;
+  const venue = fixture ? getFixtureVenueLabel(game, fixture) : null;
+  const hasVar = isVarCompetition(competition, competitionCountry)
+    || match.events.some((event) => isVarEventType(event.type));
 
   return (
     <div className="space-y-6">
@@ -98,6 +105,18 @@ export function MatchPage() {
                 'Unknown referee'
               )}
             </span>
+            {hasVar ? (
+              <>
+                <span aria-hidden="true" className="hidden sm:inline">·</span>
+                <span
+                  title="Video Assistant Referee active for this competition"
+                  className="inline-flex items-center gap-1 rounded border border-sky-400/25 bg-sky-400/10 px-1.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-sky-300"
+                >
+                  <VarMonitorIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                  VAR
+                </span>
+              </>
+            ) : null}
           </span>
         }
         actions={
@@ -111,10 +130,18 @@ export function MatchPage() {
       <Card>
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-8">
           <Link
-            to={`/clubs/${match.homeClubId}`}
+            to={getTeamHref(match.homeClubId)}
             className="flex min-w-0 flex-col items-center gap-2 text-center transition-colors hover:text-[var(--accent)]"
           >
-            <ClubLogo club={home} size={56} />
+            {isNationalTeamId(match.homeClubId) && game.nationalTeams?.[match.homeClubId] ? (
+              <NationalTeamLogo
+                country={getCountryDisplay(game, game.nationalTeams[match.homeClubId].countryId)}
+                tier={game.nationalTeams[match.homeClubId].tier}
+                size={56}
+              />
+            ) : (
+              <ClubLogo club={home} size={56} />
+            )}
             <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
               {home.name}
             </span>
@@ -131,12 +158,25 @@ export function MatchPage() {
             {match.duration === 120 ? (
               <p className="mt-1 text-xs font-medium text-[var(--muted)]">After extra time</p>
             ) : null}
+            {venue ? (
+              <p className="mt-1 text-[11px] font-medium text-[var(--muted)]">{venue}</p>
+            ) : fixture?.isNeutralVenue ? (
+              <p className="mt-1 text-[11px] font-medium text-[var(--muted)]">Neutral venue</p>
+            ) : null}
           </div>
           <Link
-            to={`/clubs/${match.awayClubId}`}
+            to={getTeamHref(match.awayClubId)}
             className="flex min-w-0 flex-col items-center gap-2 text-center transition-colors hover:text-[var(--accent)]"
           >
-            <ClubLogo club={away} size={56} />
+            {isNationalTeamId(match.awayClubId) && game.nationalTeams?.[match.awayClubId] ? (
+              <NationalTeamLogo
+                country={getCountryDisplay(game, game.nationalTeams[match.awayClubId].countryId)}
+                tier={game.nationalTeams[match.awayClubId].tier}
+                size={56}
+              />
+            ) : (
+              <ClubLogo club={away} size={56} />
+            )}
             <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
               {away.name}
             </span>

@@ -117,7 +117,7 @@
       "primary": "#E30613",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/nzl-onehunga-mangere.svg",
+    "logo": "/assets/clubs/nzl-onehunga-mangere.png",
     "reputation": 45,
     "transferBudget": 140000,
     "wageBudget": 350000,
@@ -138,7 +138,7 @@
       "primary": "#FDB913",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/nzl-takapuna-afc.svg",
+    "logo": "/assets/clubs/nzl-takapuna-afc.jpg",
     "reputation": 45,
     "transferBudget": 140000,
     "wageBudget": 350000,
@@ -159,7 +159,7 @@
       "primary": "#E30613",
       "secondary": "#FDB913"
     },
-    "logo": "/assets/clubs/nzl-ellerslie-afc.svg",
+    "logo": "/assets/clubs/nzl-ellerslie-afc.png",
     "reputation": 44,
     "transferBudget": 130000,
     "wageBudget": 320000,

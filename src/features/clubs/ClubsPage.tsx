@@ -12,9 +12,10 @@ import {
   Select,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
+import { getClubStrength } from '../../domain/clubs';
 import { formatSeasonLabel } from '../../domain/format';
 import { normalizeText } from '../../lib/normalize';
-import type { Club, ClubId } from '../../domain/types';
+import type { Club, ClubId, ClubStrength, Country, CountryId } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getSeasonStartDate } from '../season';
 import { ClubStrengthBadge } from './ClubStrengthBadge';
@@ -26,10 +27,29 @@ interface ClubRow {
   squadSize: number;
 }
 
-type ClubSort = 'name' | 'reputation' | 'squad';
+type ClubSort = 'strength' | 'reputation' | 'name' | 'squad';
 
-function sortClubs(rows: ClubRow[], sort: ClubSort): ClubRow[] {
+const STRENGTH_RANK: Record<ClubStrength, number> = {
+  strong: 3,
+  average: 2,
+  weak: 1,
+};
+
+function sortClubs(
+  rows: ClubRow[],
+  sort: ClubSort,
+  countries: Record<CountryId, Country>,
+): ClubRow[] {
   return [...rows].sort((a, b) => {
+    if (sort === 'strength') {
+      const strengthDiff = STRENGTH_RANK[getClubStrength(b.club)] - STRENGTH_RANK[getClubStrength(a.club)];
+      if (strengthDiff !== 0) return strengthDiff;
+      const repDiff = b.club.reputation - a.club.reputation;
+      if (repDiff !== 0) return repDiff;
+      const countryDiff = (countries[b.club.countryId]?.strength ?? 0) - (countries[a.club.countryId]?.strength ?? 0);
+      if (countryDiff !== 0) return countryDiff;
+      return a.club.name.localeCompare(b.club.name);
+    }
     if (sort === 'reputation') return b.club.reputation - a.club.reputation || a.club.name.localeCompare(b.club.name);
     if (sort === 'squad') return b.squadSize - a.squadSize || a.club.name.localeCompare(b.club.name);
     return a.club.name.localeCompare(b.club.name);
@@ -40,7 +60,7 @@ export function ClubsPage() {
   const game = useCareerStore((state) => state.career);
   const [search, setSearch] = useState('');
   const [competitionId, setCompetitionId] = useState('all');
-  const [sort, setSort] = useState<ClubSort>('name');
+  const [sort, setSort] = useState<ClubSort>('strength');
   const [page, setPage] = useState(1);
 
   const competitions = useMemo(
@@ -108,6 +128,7 @@ export function ClubsPage() {
       return queryTokens.every((token) => haystack.includes(token));
     }),
     sort,
+    game.countries,
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -209,8 +230,9 @@ export function ClubsPage() {
               setPage(1);
             }}
           >
-            <option value="name">Name</option>
+            <option value="strength">Strength (strong → weak)</option>
             <option value="reputation">Reputation</option>
+            <option value="name">Name</option>
             <option value="squad">Squad size</option>
           </Select>
         </div>

@@ -1,0 +1,111 @@
+import { MAJOR_NT_SQUAD, STANDARD_NT_SQUAD } from '../../domain/constants';
+import { currentSeason } from '../../domain/selectors';
+import type { Club, GameState, NationalTeam, NationalTeamId } from '../../domain/types';
+import { createRng } from '../rng';
+import {
+  getSummerTournamentsForYear,
+  INTERNATIONAL_COMPETITIONS,
+} from './competitions';
+import { initializeWorldCupQualifiersForSeason } from './qualifiers';
+import { bootstrapNationalTeams } from './squads';
+import { ensureNationalTeamStaff } from './staff';
+
+export function registerInternationalCompetitions(state: GameState): void {
+  for (const comp of INTERNATIONAL_COMPETITIONS) {
+    if (!state.competitions[comp.id]) {
+      state.competitions[comp.id] = { ...comp };
+    } else if (!state.competitions[comp.id].logo && comp.logo) {
+      state.competitions[comp.id].logo = comp.logo;
+    }
+  }
+}
+
+export function ensureInternationalState(state: GameState): void {
+  registerInternationalCompetitions(state);
+  const season = currentSeason(state);
+  const onDate = `${season.year}-09-01`;
+
+  const needsBootstrap = !state.nationalTeams || Object.keys(state.nationalTeams).length === 0;
+  if (needsBootstrap) {
+    bootstrapNationalTeams(state, onDate);
+    ensureNationalTeamStaff(state, createRng(`${state.seed}:nt-staff:bootstrap`), season.year);
+    initializeWorldCupQualifiersForSeason(
+      state,
+      season,
+      createRng(`${state.seed}:${season.id}:wcq`),
+    );
+  }
+}
+
+export function buildNationalTeamClubAdapter(
+  state: GameState,
+  nt: NationalTeam,
+): Club {
+  const country = state.countries[nt.countryId];
+  const rep =
+    nt.strengthTier === 'strong' ? 88 : nt.strengthTier === 'average' ? 70 : 52;
+  const code = (country?.code ?? nt.countryId.replace('country:', '')).toUpperCase();
+  const name = nt.tier === 'u20' ? `${country?.name ?? nt.countryId} U20` : (country?.name ?? nt.countryId);
+
+  return {
+    id: nt.id,
+    name,
+    shortName: nt.tier === 'u20' ? `${code} U20` : code,
+    countryId: nt.countryId,
+    city: nt.city ?? country?.name ?? '',
+    stadium: nt.stadium ?? `${country?.name ?? ''} National Stadium`,
+    capacity: 50000,
+    founded: 1900,
+    colors: { primary: '#1d4ed8', secondary: '#ffffff' },
+    logo: null,
+    reputation: rep,
+    transferBudget: 0,
+    wageBudget: 0,
+    competitionId: 'competition:fifa-world-cup',
+    tier: 1,
+    promotionHistory: [],
+  };
+}
+
+export function buildSummerTargetSquadSizes(
+  state: GameState,
+  summerYear: number,
+): Record<NationalTeamId, number> {
+  const sizes: Record<NationalTeamId, number> = {};
+  if (!state.nationalTeams) return sizes;
+  const specs = getSummerTournamentsForYear(summerYear);
+  const hasMajor = specs.some((s) => s.kind === 'world_cup' || s.kind === 'continental');
+  if (!hasMajor) return sizes;
+
+  for (const nt of Object.values(state.nationalTeams)) {
+    if (nt.tier === 'senior' && nt.active) {
+      sizes[nt.id] = MAJOR_NT_SQUAD;
+    } else if (nt.tier === 'u20' && nt.active) {
+      sizes[nt.id] = STANDARD_NT_SQUAD;
+    }
+  }
+  return sizes;
+}
+
+export {
+  bootstrapNationalTeams,
+  refreshNationalTeamSquads,
+} from './squads';
+export { ensureNationalTeamStaff, processNationalStaffContracts } from './staff';
+export {
+  initializeWorldCupQualifiersForSeason,
+  scheduleIntercontinentalPlayoffs,
+  resolveWorldCupQualifiedTeams,
+  syncQualifierStandingsToCycle,
+} from './qualifiers';
+export { scheduleFriendliesForBreakWeek } from './friendlies';
+export {
+  initializeSummerTournaments,
+  advanceSummerTournamentStages,
+  revealSummerTournamentDraws,
+} from './tournaments';
+export {
+  INTERNATIONAL_COMPETITIONS,
+  isInternationalCompetition,
+  getSummerTournamentsForYear,
+} from './competitions';

@@ -20,7 +20,7 @@ describe('domestic cups', () => {
       'competition:fra-coupe-de-france': { teams: 36, prelimMatches: 4 },
     };
 
-    expect(DOMESTIC_CUPS).toHaveLength(82);
+    expect(DOMESTIC_CUPS).toHaveLength(107);
 
     for (const [cupId, expected] of Object.entries(expectedCounts)) {
       const cup = game.competitions[cupId];

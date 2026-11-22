@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ClubLogo } from '../../components/domain';
 import { Badge } from '../../components/ui';
@@ -122,15 +124,15 @@ function ClubRow({
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-3 rounded-md px-2 py-1.5',
+        'flex items-center justify-between gap-3 rounded-lg px-3 py-2',
         winner && 'bg-emerald-500/10',
       )}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        <ClubLogo club={club} size={18} />
+      <div className="flex min-w-0 items-center gap-3">
+        <ClubLogo club={club} size={24} />
         <span
           className={cn(
-            'truncate text-sm',
+            'truncate text-base',
             winner ? 'font-semibold text-[var(--text)]' : 'text-[var(--muted)]',
           )}
         >
@@ -139,7 +141,7 @@ function ClubRow({
       </div>
       <span
         className={cn(
-          'shrink-0 text-sm tabular-nums',
+          'shrink-0 text-base tabular-nums',
           winner ? 'font-semibold text-[var(--text)]' : 'text-[var(--muted)]',
         )}
         title={singleLeg ? 'Score' : 'Aggregate'}
@@ -159,14 +161,14 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
     : '';
 
   return (
-    <div className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted)]">
+    <div className="flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
       <span>
         {fixture.leg === null ? (fixture.stage === 'final' ? 'Final' : 'Single leg') : `Leg ${fixture.leg}`}
         {' · '}
         {formatDate(fixture.date)}
       </span>
       {match ? (
-        <span className="flex items-center gap-2">
+        <span className="flex items-center gap-3">
           <span className="tabular-nums">
             {match.homeScore}–{match.awayScore}{penalty}
           </span>
@@ -197,15 +199,15 @@ function TieCard({
   const awayScore = tie.scores?.[1] ?? null;
 
   return (
-    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
-      <header className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
+      <header className="mb-3 flex items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
           {tieLabel(tie)}
         </span>
         {tie.winner ? <Badge tone="success">Winner</Badge> : <Badge>Pending</Badge>}
       </header>
 
-      <div className="space-y-0.5">
+      <div className="space-y-1">
         {tie.homeClubId ? (
           <ClubRow
             game={game}
@@ -226,7 +228,7 @@ function TieCard({
         ) : null}
       </div>
 
-      <div className="mt-2 space-y-1 border-t border-[var(--border)]/60 pt-2">
+      <div className="mt-3 space-y-1.5 border-t border-[var(--border)]/60 pt-3">
         {tie.legs.map((fixture) => (
           <LegRow key={fixture.id} season={season} fixture={fixture} />
         ))}
@@ -250,18 +252,24 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
 
   const stages = STAGES.map(({ stage, label }) => {
     const stageFixtures = knockoutFixtures.filter((fixture) => fixture.stage === stage);
-    const rounds = [...new Set(stageFixtures.map((fixture) => fixture.round))]
-      .sort((a, b) => a - b)
-      .map((round) => buildTie(
-        season,
-        stageFixtures.filter((fixture) => fixture.round === round),
-      ));
+    return {
+      key: stage,
+      label,
+      ties: [...new Set(stageFixtures.map((fixture) => fixture.round))]
+        .sort((a, b) => a - b)
+        .map((round) => buildTie(season, stageFixtures.filter((fixture) => fixture.round === round))),
+    };
+  }).filter((group) => group.ties.length > 0);
 
-    return { stage, label, rounds };
-  }).filter((group) => group.rounds.length > 0);
+  const [activeIndex, setActiveIndex] = useState(() => stages.reduce(
+    (latest, stage, index) => stage.ties.some((tie) => tie.scores !== null) ? index : latest,
+    0,
+  ));
+  const currentIndex = Math.min(activeIndex, Math.max(0, stages.length - 1));
+  const active = stages[currentIndex];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <p className="text-xs leading-5 text-[var(--muted)]">
         Aggregate level after 180 minutes: extra time, then penalties.
       </p>
@@ -271,23 +279,58 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
           Knockout fixtures appear after the league phase.
         </p>
       ) : (
-        stages.map((group) => (
-          <section key={group.stage} className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-              {group.label}
-            </h3>
-            <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
-              {group.rounds.map((tie) => (
-                <TieCard
-                  key={`${group.stage}-${tie.round}`}
-                  game={game}
-                  season={season}
-                  tie={tie}
-                />
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Knockout stages">
+              <button
+                type="button"
+                aria-label="Previous stage"
+                disabled={currentIndex === 0}
+                onClick={() => setActiveIndex((index) => Math.max(0, index - 1))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              {stages.map((stage, index) => (
+                <button
+                  key={stage.key}
+                  type="button"
+                  aria-current={index === currentIndex ? 'step' : undefined}
+                  onClick={() => setActiveIndex(index)}
+                  className={cn(
+                    'rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
+                    index === currentIndex
+                      ? 'border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--text)]'
+                      : 'border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)]/50 hover:text-[var(--text)]',
+                  )}
+                >
+                  {stage.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-label="Next stage"
+                disabled={currentIndex === stages.length - 1}
+                onClick={() => setActiveIndex((index) => Math.min(stages.length - 1, index + 1))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <span className="text-xs tabular-nums text-[var(--muted)]">
+              Stage {currentIndex + 1} of {stages.length}
+            </span>
+          </div>
+
+          <section className="space-y-3" aria-label={active.label}>
+            <h3 className="text-sm font-semibold text-[var(--text)]">{active.label}</h3>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {active.ties.map((tie) => (
+                <TieCard key={tie.round} game={game} season={season} tie={tie} />
               ))}
             </div>
           </section>
-        ))
+        </>
       )}
     </div>
   );

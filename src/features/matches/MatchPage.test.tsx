@@ -114,4 +114,51 @@ describe('MatchPage', () => {
     expect(screen.getByText('Possession')).toBeInTheDocument();
     expect(screen.getByText('55%')).toBeInTheDocument();
   });
+
+  it('renders VAR badge and football event timeline entries including penalties and VAR reviews', () => {
+    const varMatch = makeMatch({
+      ...match,
+      id: 'match:var',
+      events: [
+        { id: 'ev:1', minute: 14, type: 'penalty_miss', clubId: home.id, playerId: homePlayers[1].id },
+        { id: 'ev:2', minute: 29, type: 'own_goal', clubId: away.id, playerId: awayPlayers[2].id, scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:3', minute: 41, type: 'var_goal_disallowed', clubId: away.id, playerId: awayPlayers[1].id, detail: 'Offside', scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:4', minute: 58, type: 'var_penalty_awarded', clubId: home.id, detail: 'Handball in the box' },
+        { id: 'ev:5', minute: 59, type: 'penalty_goal', clubId: home.id, playerId: homePlayers[1].id, scoreAfter: { home: 2, away: 0 } },
+        { id: 'ev:6', minute: 72, type: 'second_yellow', clubId: away.id, playerId: awayPlayers[2].id },
+        { id: 'ev:7', minute: 80, type: 'injury', clubId: home.id, playerId: homePlayers[2].id, detail: 'Hamstring' },
+        { id: 'ev:8', minute: 90, type: 'full_time', scoreAfter: { home: 2, away: 0 } },
+      ],
+    });
+    const varSeason = makeSeason({
+      ...season,
+      matches: { [varMatch.id]: varMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players,
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [varSeason],
+        currentSeasonId: varSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:var']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByText('VAR').length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText(/misses a penalty/i)).toBeInTheDocument();
+    expect(screen.getByText(/scores an own goal/i)).toBeInTheDocument();
+    expect(screen.getByText(/Goal by Away 1 disallowed \(Offside\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Penalty awarded to Alpha \(Handball in the box\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/scores from the penalty spot/i)).toBeInTheDocument();
+    expect(screen.getByText(/sent off for a second yellow card/i)).toBeInTheDocument();
+    expect(screen.getByText(/is injured \(Hamstring\)/i)).toBeInTheDocument();
+  });
 });

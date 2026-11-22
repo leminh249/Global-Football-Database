@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sam-lupe-o-le-soaga",
+    "name": "Lupe o le Soaga SC",
+    "shortName": "Lupe o le Soaga",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-lupe-o-le-soaga.png",
+    "reputation": 42,
+    "transferBudget": 90000,
+    "wageBudget": 240000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-kiwi",
+    "name": "Kiwi FC",
+    "shortName": "Kiwi",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1978,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-kiwi.jpg",
+    "reputation": 40,
+    "transferBudget": 80000,
+    "wageBudget": 220000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-vaivase-tai",
+    "name": "Vaivase-Tai FC",
+    "shortName": "Vaivase-Tai",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1979,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sam-vaivase-tai.png",
+    "reputation": 39,
+    "transferBudget": 75000,
+    "wageBudget": 200000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-lepea",
+    "name": "Lepea FC",
+    "shortName": "Lepea",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-lepea.png",
+    "reputation": 38,
+    "transferBudget": 70000,
+    "wageBudget": 190000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-moataa",
+    "name": "Moata'a FC",
+    "shortName": "Moata'a",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1985,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-moataa.png",
+    "reputation": 38,
+    "transferBudget": 70000,
+    "wageBudget": 190000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-vaimoso",
+    "name": "Vaimoso FC",
+    "shortName": "Vaimoso",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1982,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-vaimoso.png",
+    "reputation": 37,
+    "transferBudget": 65000,
+    "wageBudget": 180000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-fc-samoa",
+    "name": "FC Samoa",
+    "shortName": "FC Samoa",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 2015,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-fc-samoa.png",
+    "reputation": 36,
+    "transferBudget": 60000,
+    "wageBudget": 170000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-sogi",
+    "name": "Sogi SC",
+    "shortName": "Sogi",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "Toleafoa J.S. Blatter Complex",
+    "capacity": 3500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sam-sogi.png",
+    "reputation": 36,
+    "transferBudget": 60000,
+    "wageBudget": 170000,
+    "competitionId": "competition:sam-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

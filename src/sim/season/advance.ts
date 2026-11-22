@@ -1,6 +1,17 @@
-import { MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
+import { INTERNATIONAL_BREAK_WEEKS, MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
 import { currentSeason, getClubPlayers, getClubYouthPlayers, getClubStaff } from '../../domain/selectors';
-import type { ClubId, Fixture, GameState, PlayerId } from '../../domain/types';
+import { isNationalTeamId } from '../../domain/teams';
+import type { ClubId, Fixture, GameState, Player, PlayerId, Staff } from '../../domain/types';
+import { isVarCompetition } from '../../domain/var';
+import {
+  buildNationalTeamClubAdapter,
+  ensureNationalTeamStaff,
+  refreshNationalTeamSquads,
+  revealSummerTournamentDraws,
+  scheduleFriendliesForBreakWeek,
+  scheduleIntercontinentalPlayoffs,
+} from '../international';
+import { getInternationalBreakDate } from '../schedule/calendar';
 import { simulateMatch, type MatchSimulationResult } from '../match/engine';
 import { aggregateBeforeSecondLeg, type KnockoutContext } from '../match/knockout';
 import { selectReferee } from '../match/referee';
@@ -81,12 +92,89 @@ export function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
   };
 }
 
+function simulateInternationalFixture(
+  state: GameState,
+  fixture: Fixture,
+  rng: Rng,
+  buckets?: ClubRosterBuckets,
+): MatchSimulationResult {
+  const homeNt = state.nationalTeams?.[fixture.homeClubId];
+  const awayNt = state.nationalTeams?.[fixture.awayClubId];
+  if (!homeNt) throw new Error(`Unknown home national team ${fixture.homeClubId}`);
+  if (!awayNt) throw new Error(`Unknown away national team ${fixture.awayClubId}`);
+
+  const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
+  const knockout = knockoutContext(state, fixture);
+
+  const resolveNtPlayers = (nt: typeof homeNt): Player[] => {
+    const called = nt.squadPlayerIds
+      .map((id) => state.players[id])
+      .filter((p): p is Player => Boolean(p && !p.retired));
+    const healthyCount = called.filter(
+      (p) => p.injury === null && (p.internationalSuspensionMatches ?? 0) === 0 && p.fitness >= 25,
+    ).length;
+    if (healthyCount >= 11) return called;
+    // Emergency backfill if injuries/suspensions depleted the called-up squad
+    const seen = new Set(called.map((p) => p.id));
+    for (const p of Object.values(state.players)) {
+      if (p.retired || seen.has(p.id)) continue;
+      if (p.nationalityId !== nt.countryId && p.secondNationalityId !== nt.countryId) continue;
+      if (p.injury !== null || (p.internationalSuspensionMatches ?? 0) > 0) continue;
+      called.push(p);
+      seen.add(p.id);
+      if (called.length >= 23) break;
+    }
+    return called;
+  };
+
+  const resolveNtStaff = (nt: typeof homeNt): Staff[] => {
+    const staff: Staff[] = [];
+    if (nt.headCoachId && state.staff[nt.headCoachId]) staff.push(state.staff[nt.headCoachId]);
+    if (nt.assistantCoachId && state.staff[nt.assistantCoachId]) staff.push(state.staff[nt.assistantCoachId]);
+    return staff;
+  };
+
+  return simulateMatch({
+    fixture,
+    home: {
+      club: buildNationalTeamClubAdapter(state, homeNt),
+      players: resolveNtPlayers(homeNt),
+      staff: resolveNtStaff(homeNt),
+      internationalContext: {
+        strengthTier: homeNt.strengthTier,
+        isNeutralVenue: Boolean(fixture.isNeutralVenue),
+        isVenueHost: fixture.venueHostId === homeNt.id,
+      },
+    },
+    away: {
+      club: buildNationalTeamClubAdapter(state, awayNt),
+      players: resolveNtPlayers(awayNt),
+      staff: resolveNtStaff(awayNt),
+      internationalContext: {
+        strengthTier: awayNt.strengthTier,
+        isNeutralVenue: Boolean(fixture.isNeutralVenue),
+        isVenueHost: fixture.venueHostId === awayNt.id,
+      },
+    },
+    referee,
+    rng,
+    countries: state.countries,
+    ...(knockout ? { knockout } : {}),
+    varEnabled: true,
+    isInternational: true,
+  });
+}
+
 export function simulateFixture(
   state: GameState,
   fixture: Fixture,
   rng: Rng,
   buckets?: ClubRosterBuckets,
 ): MatchSimulationResult {
+  if (fixture.isInternational || isNationalTeamId(fixture.homeClubId)) {
+    return simulateInternationalFixture(state, fixture, rng, buckets);
+  }
+
   const homeClub = state.clubs[fixture.homeClubId];
   const awayClub = state.clubs[fixture.awayClubId];
   if (!homeClub) throw new Error(`Unknown home club ${fixture.homeClubId}`);
@@ -94,9 +182,12 @@ export function simulateFixture(
 
   const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
   const knockout = knockoutContext(state, fixture);
+  const competition = state.competitions[fixture.competitionId];
+  const competitionCountry = competition?.countryId ? state.countries[competition.countryId] : null;
   const isYouth =
-    state.competitions[fixture.competitionId]?.type === 'youth'
+    competition?.type === 'youth'
     || ALL_YOUTH_LEAGUES.includes(fixture.competitionId);
+  const varEnabled = isVarCompetition(competition, competitionCountry);
 
   const homeSenior = buckets ? (buckets.senior.get(homeClub.id) ?? []) : getClubPlayers(state.players, homeClub.id);
   const homeYouth = buckets ? (buckets.youth.get(homeClub.id) ?? []) : getClubYouthPlayers(state.players, homeClub.id);
@@ -122,7 +213,9 @@ export function simulateFixture(
     },
     referee,
     rng,
+    countries: state.countries,
     ...(knockout ? { knockout } : {}),
+    varEnabled,
   });
 }
 
@@ -170,6 +263,27 @@ export function advanceWeek(state: GameState): void {
   if (season.phase !== 'regular' || season.currentWeek < 1 || season.currentWeek > 34) return;
 
   const week = season.currentWeek;
+  const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(week);
+  if (isBreakWeek && state.nationalTeams) {
+    const breakDate = getInternationalBreakDate(season.year, week, 1);
+    refreshNationalTeamSquads(state, breakDate);
+    ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:nt-staff:w${week}`), season.year);
+    if (week === 25) {
+      scheduleIntercontinentalPlayoffs(
+        state,
+        season,
+        week,
+        createRng(`${state.seed}:${season.id}:wcq-playoff`),
+      );
+    }
+    scheduleFriendliesForBreakWeek(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:friendlies:w${week}`),
+    );
+  }
+
   const fixtures: Fixture[] = [];
   const clubsWithFixture = new Set<ClubId>();
   for (const fixture of season.fixtures) {
@@ -188,6 +302,11 @@ export function advanceWeek(state: GameState): void {
     for (const playerId in result.match.playerRatings) {
       playedPlayerIds.add(playerId);
     }
+  }
+
+  if (week === 25 && state.nationalTeams) {
+    // March qualifiers are complete: reveal this summer's draw before the off-season.
+    revealSummerTournamentDraws(state, season, createRng(`${state.seed}:${season.id}:summer-draws`));
   }
 
   recoverPlayers(state, week, playedPlayerIds, clubsWithFixture);

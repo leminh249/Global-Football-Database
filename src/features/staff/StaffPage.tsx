@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { ClubLogo, Flag } from '../../components/domain';
+import { ClubLogo, Flag, OvrBadge } from '../../components/domain';
 import {
   Card,
   Combobox,
@@ -13,6 +13,7 @@ import {
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import { formatMoney } from '../../domain/format';
+import { getStaffOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import type { Staff } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
@@ -118,7 +119,12 @@ export function StaffPage() {
         }
         return true;
       })
-      .sort((a, b) => a.displayName.localeCompare(b.displayName) || a.id.localeCompare(b.id));
+      .sort(
+        (a, b) =>
+          getStaffOverallRating(b) - getStaffOverallRating(a)
+          || a.displayName.localeCompare(b.displayName)
+          || a.id.localeCompare(b.id),
+      );
   }, [clubId, game, nationalityId, role, search]);
 
   if (!game || !season) return null;
@@ -181,6 +187,12 @@ export function StaffPage() {
           </span>
         );
       },
+    },
+    {
+      key: 'overall',
+      header: 'OVR',
+      align: 'right',
+      render: (member) => <OvrBadge value={getStaffOverallRating(member)} size="sm" />,
     },
     {
       key: 'age',

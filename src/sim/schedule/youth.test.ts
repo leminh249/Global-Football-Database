@@ -237,7 +237,7 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
 });
 
 describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
-  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 82 leagues', () => {
+  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 107 leagues', () => {
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       const leagueIds = Object.keys(pyramid.slots);
       const totalYouthSlots = leagueIds.reduce(

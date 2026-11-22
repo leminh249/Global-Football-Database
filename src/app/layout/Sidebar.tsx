@@ -1,8 +1,8 @@
 import {
   ArrowLeftRight,
   CalendarDays,
-  Database,
   Gavel,
+  Globe,
   LayoutDashboard,
   Shield,
   Trophy,
@@ -21,56 +21,70 @@ interface NavItem {
   end?: boolean;
 }
 
-const NAV_ITEMS: NavItem[] = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/competitions', label: 'Competitions', icon: Trophy },
-  { to: '/clubs', label: 'Clubs', icon: Shield },
-  { to: '/players', label: 'Players', icon: Users },
-  { to: '/staff', label: 'Staff', icon: UserCog },
-  { to: '/referees', label: 'Referees', icon: Gavel },
-  { to: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
-  { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
-  { to: '/data', label: 'Data', icon: Database },
+const NAV_GROUPS: NavItem[][] = [
+  [{ to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true }],
+  [
+    { to: '/competitions', label: 'Competitions', icon: Trophy },
+    { to: '/national-teams', label: 'National Teams', icon: Globe },
+    { to: '/clubs', label: 'Clubs', icon: Shield },
+    { to: '/players', label: 'Players', icon: Users },
+    { to: '/staff', label: 'Staff', icon: UserCog },
+    { to: '/referees', label: 'Referees', icon: Gavel },
+  ],
+  [
+    { to: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
+    { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
+  ],
 ];
 
 export function Sidebar() {
   return (
     <aside className="border-b border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:row-span-2 md:flex md:h-screen md:flex-col md:border-b-0 md:border-r">
-      <div className="hidden items-center px-5 py-6 md:flex">
-        <ProjectLogo size={36} showText={true} />
+      <div className="flex items-center justify-between px-4 pb-2 pt-3 md:px-5 md:py-6">
+        <ProjectLogo size={34} showText={true} />
       </div>
 
       <nav
         aria-label="Primary"
-        className="flex gap-1 overflow-x-auto px-2 py-2 md:flex-1 md:flex-col md:overflow-visible md:px-3"
+        className="flex items-center gap-1.5 overflow-x-auto px-3 pb-3 pt-1 md:flex-1 md:flex-col md:items-stretch md:gap-0 md:overflow-y-auto md:pb-4"
       >
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={({ isActive }) =>
-              cn(
-                'group flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-inset',
-                isActive
-                  ? 'bg-[var(--surface-2)] text-[var(--text)]'
-                  : 'text-[var(--muted)] hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]',
-              )
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <Icon
-                  className={cn(
-                    'h-4 w-4 shrink-0',
-                    isActive ? 'text-[var(--accent)]' : 'text-[var(--muted)] group-hover:text-[var(--text)]',
-                  )}
-                  aria-hidden="true"
-                />
-                <span className="whitespace-nowrap">{label}</span>
-              </>
+        {NAV_GROUPS.map((group, groupIndex) => (
+          <div
+            key={group[0].to}
+            className={cn(
+              'contents md:block md:space-y-1',
+              groupIndex > 0 && 'md:mt-3 md:border-t md:border-[var(--border)]/70 md:pt-3',
             )}
-          </NavLink>
+          >
+            {group.map(({ to, label, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  cn(
+                    'group inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-inset md:flex md:min-h-0 md:gap-3 md:py-2.5',
+                    isActive
+                      ? 'bg-[var(--surface-2)] text-[var(--text)] ring-1 ring-inset ring-[var(--accent)]/25'
+                      : 'text-[var(--muted)] hover:bg-[var(--surface-2)]/60 hover:text-[var(--text)]',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={cn(
+                        'h-4 w-4 shrink-0 transition-colors',
+                        isActive ? 'text-[var(--accent)]' : 'text-[var(--muted)] group-hover:text-[var(--text)]',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="whitespace-nowrap">{label}</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </div>
         ))}
       </nav>
 

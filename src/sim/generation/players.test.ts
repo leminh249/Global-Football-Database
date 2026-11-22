@@ -362,4 +362,45 @@ describe('generateSquad', () => {
     const youthSquad = generateYouthSquad({ club: rakiraki, countries: countryMap, namePools, rng: createRng('youth-rakiraki'), seasonYear: 2025 });
     expect(youthSquad.every((p) => p.salary <= 2_000)).toBe(true);
   });
+
+  it('applies continental and national attribute tendencies while preserving club target OVR', () => {
+    const baseClub = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+    const braClub: Club = { ...baseClub, id: 'club:test-bra', countryId: 'country:bra', reputation: 75 };
+    const ngaClub: Club = { ...baseClub, id: 'club:test-nga', countryId: 'country:nga', reputation: 75 };
+    const jpnClub: Club = { ...baseClub, id: 'club:test-jpn', countryId: 'country:jpn', reputation: 75 };
+
+    let braDrib = 0, ngaPhys = 0, jpnDisc = 0, braDisc = 0, ngaDrib = 0, jpnPhys = 0;
+    let braCount = 0, ngaCount = 0, jpnCount = 0;
+    for (let i = 0; i < 15; i += 1) {
+      const braSquad = generateSquad({ club: braClub, countries: countryMap, namePools, rng: createRng(`nat-bra-${i}`), seasonYear: 2025 });
+      const ngaSquad = generateSquad({ club: ngaClub, countries: countryMap, namePools, rng: createRng(`nat-nga-${i}`), seasonYear: 2025 });
+      const jpnSquad = generateSquad({ club: jpnClub, countries: countryMap, namePools, rng: createRng(`nat-jpn-${i}`), seasonYear: 2025 });
+
+      for (const p of braSquad) {
+        if (p.nationalityId === 'country:bra' && p.position !== 'GK') {
+          braDrib += p.attributes.dribbling;
+          braDisc += p.discipline;
+          braCount += 1;
+        }
+      }
+      for (const p of ngaSquad) {
+        if (p.nationalityId === 'country:nga' && p.position !== 'GK') {
+          ngaPhys += p.attributes.physical;
+          ngaDrib += p.attributes.dribbling;
+          ngaCount += 1;
+        }
+      }
+      for (const p of jpnSquad) {
+        if (p.nationalityId === 'country:jpn' && p.position !== 'GK') {
+          jpnPhys += p.attributes.physical;
+          jpnDisc += p.discipline;
+          jpnCount += 1;
+        }
+      }
+    }
+
+    expect(braDrib / braCount).toBeGreaterThan(ngaDrib / ngaCount + 2);
+    expect(ngaPhys / ngaCount).toBeGreaterThan(jpnPhys / jpnCount + 2);
+    expect(jpnDisc / jpnCount).toBeGreaterThan(braDisc / braCount + 2);
+  });
 });

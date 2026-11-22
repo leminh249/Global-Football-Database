@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sui-aarau",
+    "name": "FC Aarau",
+    "shortName": "Aarau",
+    "countryId": "country:sui",
+    "city": "Aarau",
+    "stadium": "Stadion Brügglifeld",
+    "capacity": 9249,
+    "founded": 1902,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-aarau.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-bellinzona",
+    "name": "AC Bellinzona",
+    "shortName": "Bellinzona",
+    "countryId": "country:sui",
+    "city": "Bellinzona",
+    "stadium": "Stadio Comunale",
+    "capacity": 6000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-bellinzona.png",
+    "reputation": 55,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-etoile-carouge",
+    "name": "Étoile Carouge FC",
+    "shortName": "Étoile Carouge",
+    "countryId": "country:sui",
+    "city": "Carouge",
+    "stadium": "Stade de la Fontenette",
+    "capacity": 3000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sui-etoile-carouge.svg",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-lausanne-ouchy",
+    "name": "FC Stade Lausanne Ouchy",
+    "shortName": "Lausanne-Ouchy",
+    "countryId": "country:sui",
+    "city": "Lausanne",
+    "stadium": "Stade Olympique de la Pontaise",
+    "capacity": 15850,
+    "founded": 1895,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-lausanne-ouchy.svg",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-neuchatel-xamax",
+    "name": "Neuchâtel Xamax FCS",
+    "shortName": "Xamax",
+    "countryId": "country:sui",
+    "city": "Neuchâtel",
+    "stadium": "Stade de la Maladière",
+    "capacity": 12000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sui-neuchatel-xamax.svg",
+    "reputation": 57,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-schaffhausen",
+    "name": "FC Schaffhausen",
+    "shortName": "Schaffhausen",
+    "countryId": "country:sui",
+    "city": "Schaffhausen",
+    "stadium": "FCS Arena",
+    "capacity": 8000,
+    "founded": 1896,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFD700"
+    },
+    "logo": "/assets/clubs/sui-schaffhausen.svg",
+    "reputation": 55,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-stade-nyonnais",
+    "name": "FC Stade Nyonnais",
+    "shortName": "Stade Nyonnais",
+    "countryId": "country:sui",
+    "city": "Nyon",
+    "stadium": "Colovray Sports Centre",
+    "capacity": 5000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-stade-nyonnais.svg",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-thun",
+    "name": "FC Thun",
+    "shortName": "Thun",
+    "countryId": "country:sui",
+    "city": "Thun",
+    "stadium": "Stockhorn Arena",
+    "capacity": 10000,
+    "founded": 1898,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-thun.svg",
+    "reputation": 59,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-wil",
+    "name": "FC Wil",
+    "shortName": "Wil",
+    "countryId": "country:sui",
+    "city": "Wil",
+    "stadium": "Bergholz",
+    "capacity": 6000,
+    "founded": 1900,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-wil.svg",
+    "reputation": 54,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sui-rapperswil-jona",
+    "name": "FC Rapperswil-Jona",
+    "shortName": "Rapperswil-Jona",
+    "countryId": "country:sui",
+    "city": "Rapperswil-Jona",
+    "stadium": "Grünfeld Stadion",
+    "capacity": 5500,
+    "founded": 1928,
+    "colors": {
+      "primary": "#0066B3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sui-rapperswil-jona.svg",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:sui-challenge-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

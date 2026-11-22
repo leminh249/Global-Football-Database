@@ -1,14 +1,26 @@
-import { ArrowDownLeft, ArrowUpRight, CircleDot, HeartPulse } from 'lucide-react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ClubLogo, Flag, RatingBadge } from '../../components/domain';
+import {
+  ClubLogo,
+  Flag,
+  InjuryCrossIcon,
+  NationalTeamLogo,
+  RatingBadge,
+  RedCardIcon,
+  SecondYellowCardIcon,
+  SoccerBallIcon,
+  YellowCardIcon,
+} from '../../components/domain';
 import { Badge, Card } from '../../components/ui';
+import { isNationalTeamId } from '../../domain/teams';
 import type { GameState, Lineup, Match, MatchEvent } from '../../domain/types';
-import { getClubDisplay, getCountryDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay, getTeamHref } from '../display';
 
 interface PlayerMatchEventsSummary {
   goals: number;
   assists: number;
   yellowCards: number;
+  secondYellow: boolean;
   redCard: boolean;
   subInMinute: number | null;
   subOutMinute: number | null;
@@ -19,6 +31,7 @@ function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMa
   let goals = 0;
   let assists = 0;
   let yellowCards = 0;
+  let secondYellow = false;
   let redCard = false;
   let subInMinute: number | null = null;
   let subOutMinute: number | null = null;
@@ -36,6 +49,7 @@ function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMa
     }
     if (event.type === 'second_yellow' && event.playerId === playerId) {
       yellowCards += 1;
+      secondYellow = true;
       redCard = true;
     }
     if (event.type === 'red_card' && event.playerId === playerId) {
@@ -50,7 +64,7 @@ function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMa
     }
   }
 
-  return { goals, assists, yellowCards, redCard, subInMinute, subOutMinute, injured };
+  return { goals, assists, yellowCards, secondYellow, redCard, subInMinute, subOutMinute, injured };
 }
 
 interface PlayerRowProps {
@@ -91,9 +105,9 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
           <span
             aria-label={`Substituted on ${summary.subInMinute}'`}
             title={`Substituted on ${summary.subInMinute}'`}
-            className="inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-sky-400"
+            className="inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-emerald-400"
           >
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            <ArrowUp className="h-3 w-3" aria-hidden="true" />
             {summary.subInMinute}&apos;
           </span>
         ) : null}
@@ -103,7 +117,7 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
             title={`Substituted off ${summary.subOutMinute}'`}
             className="inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums text-rose-400"
           >
-            <ArrowDownLeft className="h-3 w-3" aria-hidden="true" />
+            <ArrowDown className="h-3 w-3" aria-hidden="true" />
             {summary.subOutMinute}&apos;
           </span>
         ) : null}
@@ -113,7 +127,7 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
             title="Injured"
             className="inline-flex items-center text-rose-400"
           >
-            <HeartPulse className="h-3.5 w-3.5" aria-hidden="true" />
+            <InjuryCrossIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         ) : null}
         {summary.goals > 0 ? (
@@ -122,7 +136,7 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
             title={summary.goals === 1 ? '1 goal' : `${summary.goals} goals`}
             className="inline-flex items-center gap-0.5 rounded bg-emerald-500/15 px-1 py-0.5 text-[11px] font-semibold tabular-nums text-emerald-300"
           >
-            <CircleDot className="h-3 w-3" aria-hidden="true" />
+            <SoccerBallIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {summary.goals > 1 ? summary.goals : null}
           </span>
         ) : null}
@@ -135,20 +149,36 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
             A{summary.assists > 1 ? summary.assists : null}
           </span>
         ) : null}
-        {summary.yellowCards > 0 ? (
+        {summary.secondYellow ? (
           <span
-            aria-label="Yellow card"
-            title="Yellow card"
-            className="inline-block h-3.5 w-2.5 rounded-[2px] bg-amber-400"
-          />
-        ) : null}
-        {summary.redCard ? (
-          <span
-            aria-label="Red card"
-            title="Red card"
-            className="inline-block h-3.5 w-2.5 rounded-[2px] bg-rose-500"
-          />
-        ) : null}
+            aria-label="Second yellow card"
+            title="Second yellow card"
+            className="inline-flex items-center"
+          >
+            <SecondYellowCardIcon className="h-4 w-4" aria-hidden="true" />
+          </span>
+        ) : (
+          <>
+            {summary.yellowCards > 0 ? (
+              <span
+                aria-label="Yellow card"
+                title="Yellow card"
+                className="inline-flex items-center"
+              >
+                <YellowCardIcon className="h-4 w-4" aria-hidden="true" />
+              </span>
+            ) : null}
+            {summary.redCard ? (
+              <span
+                aria-label="Red card"
+                title="Red card"
+                className="inline-flex items-center"
+              >
+                <RedCardIcon className="h-4 w-4" aria-hidden="true" />
+              </span>
+            ) : null}
+          </>
+        )}
         {rating !== undefined ? (
           <RatingBadge rating={rating} />
         ) : (
@@ -177,16 +207,25 @@ function TeamLineup({
   side: 'Home' | 'Away';
 }) {
   const club = getClubDisplay(state, clubId);
+  const nt = isNationalTeamId(clubId) ? state.nationalTeams?.[clubId] : undefined;
   const coach = state.staff[coachId];
   const coachCountry = coach ? getCountryDisplay(state, coach.nationalityId) : null;
 
   return (
     <Card>
       <div className="flex items-center gap-3">
-        <ClubLogo club={club} size={40} />
+        {nt ? (
+          <NationalTeamLogo
+            country={getCountryDisplay(state, nt.countryId)}
+            tier={nt.tier}
+            size={40}
+          />
+        ) : (
+          <ClubLogo club={club} size={40} />
+        )}
         <div className="min-w-0 flex-1">
           <Link
-            to={`/clubs/${clubId}`}
+            to={getTeamHref(clubId)}
             className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
             {club.name}

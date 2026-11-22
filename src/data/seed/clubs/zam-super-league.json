@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:zam-zesco-united",
+    "name": "ZESCO United F.C.",
+    "shortName": "ZESCO United",
+    "countryId": "country:zam",
+    "city": "Ndola",
+    "stadium": "Levy Mwanawasa Stadium",
+    "capacity": 49800,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-zesco-united.png",
+    "reputation": 57,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-power-dynamos",
+    "name": "Power Dynamos F.C.",
+    "shortName": "Power Dynamos",
+    "countryId": "country:zam",
+    "city": "Kitwe",
+    "stadium": "Arthur Davies Stadium",
+    "capacity": 15000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/zam-power-dynamos.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-zanaco",
+    "name": "Zanaco F.C.",
+    "shortName": "Zanaco",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "Sunset Stadium",
+    "capacity": 10000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-zanaco.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-green-buffaloes",
+    "name": "Green Buffaloes F.C.",
+    "shortName": "Green Buffaloes",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "Independence Stadium",
+    "capacity": 30000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-green-buffaloes.jpg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-red-arrows",
+    "name": "Red Arrows F.C.",
+    "shortName": "Red Arrows",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "Nkoloma Stadium",
+    "capacity": 10000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-red-arrows.jpg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-nkana",
+    "name": "Nkana F.C.",
+    "shortName": "Nkana",
+    "countryId": "country:zam",
+    "city": "Kitwe",
+    "stadium": "Nkana Stadium",
+    "capacity": 15000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-nkana.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-napsa-stars",
+    "name": "NAPSA Stars F.C.",
+    "shortName": "NAPSA Stars",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "Woodlands Stadium",
+    "capacity": 10000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-napsa-stars.png",
+    "reputation": 51,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-green-eagles",
+    "name": "Green Eagles F.C.",
+    "shortName": "Green Eagles",
+    "countryId": "country:zam",
+    "city": "Choma",
+    "stadium": "Choma Independence Stadium",
+    "capacity": 10000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-green-eagles.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
+    "competitionId": "competition:zam-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

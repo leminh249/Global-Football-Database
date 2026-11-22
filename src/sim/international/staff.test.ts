@@ -1,0 +1,223 @@
+import { describe, expect, it } from 'vitest';
+import { loadCountries } from '../../data/seedData';
+import type { Club, GameState, NationalTeam, Season, Staff } from '../../domain/types';
+import { createRng } from '../rng';
+import {
+  ensureNationalTeamStaff,
+  foreignNationalCoachChance,
+  processNationalStaffContracts,
+} from './staff';
+
+function makeMinimalState(): GameState {
+  const countryList = loadCountries();
+  const countries = Object.fromEntries(countryList.map((c) => [c.id, c]));
+  const club: Club = {
+    id: 'club:test-fc',
+    name: 'Test FC',
+    shortName: 'TFC',
+    countryId: 'country:eng',
+    city: 'London',
+    stadium: 'Test Park',
+    capacity: 30000,
+    founded: 1900,
+    colors: { primary: '#111111', secondary: '#ffffff' },
+    logo: null,
+    reputation: 75,
+    transferBudget: 10_000_000,
+    wageBudget: 5_000_000,
+    competitionId: 'competition:eng-premier-league',
+    tier: 1,
+    promotionHistory: [],
+  };
+
+  const clubCoach: Staff = {
+    id: 'staff:club-coach-1',
+    clubId: club.id,
+    nationalTeamId: null,
+    retired: false,
+    role: 'head_coach',
+    firstName: 'John',
+    lastName: 'Smith',
+    displayName: 'J. Smith',
+    fullName: 'John Smith',
+    birthDate: '1978-04-10',
+    nationalityId: 'country:eng',
+    attributes: { tactics: 80, motivation: 78, youth: 72, negotiation: 70 },
+    preferredFormation: '4-3-3',
+    style: 'attacking',
+    salary: 200_000,
+    contractUntilSeason: 2028,
+    clubHistory: [{ seasonId: '2025-26', clubId: club.id, role: 'head_coach' }],
+  };
+
+  const clubAssistant: Staff = {
+    ...clubCoach,
+    id: 'staff:club-asst-1',
+    role: 'assistant',
+    firstName: 'Paul',
+    lastName: 'Jones',
+    displayName: 'P. Jones',
+    fullName: 'Paul Jones',
+    clubHistory: [{ seasonId: '2025-26', clubId: club.id, role: 'assistant' }],
+  };
+
+  const nationalTeams: Record<string, NationalTeam> = {};
+  const activeCountryIds = [
+    'country:eng', 'country:fra', 'country:bra', 'country:arg', 'country:jpn',
+    'country:vie', 'country:tha', 'country:idn', 'country:mar', 'country:usa',
+    'country:mex', 'country:aus', 'country:kor', 'country:ger', 'country:esp',
+    'country:ita', 'country:por', 'country:ned', 'country:bel', 'country:cro',
+  ];
+
+  for (const cid of activeCountryIds) {
+    const c = countries[cid];
+    nationalTeams[`nt:senior:${cid}`] = {
+      id: `nt:senior:${cid}`,
+      countryId: cid,
+      tier: 'senior',
+      active: true,
+      fifaPoints: 1500,
+      fifaRank: c.fifaRank ?? 50,
+      previousFifaRank: c.fifaRank ?? 50,
+      strengthTier: (c.fifaRank ?? 50) <= 30 ? 'strong' : (c.fifaRank ?? 50) <= 100 ? 'average' : 'weak',
+      headCoachId: null,
+      assistantCoachId: null,
+      squadPlayerIds: [],
+      form: [],
+      honors: [],
+    };
+  }
+
+  nationalTeams['nt:senior:country:smr'] = {
+    id: 'nt:senior:country:smr',
+    countryId: 'country:smr',
+    tier: 'senior',
+    active: false,
+    fifaPoints: 810,
+    fifaRank: 210,
+    previousFifaRank: 210,
+    strengthTier: 'weak',
+    headCoachId: null,
+    assistantCoachId: null,
+    squadPlayerIds: [],
+    form: [],
+    honors: [],
+  };
+
+  const season: Season = {
+    id: '2025-26',
+    year: 2025,
+    currentWeek: 1,
+    phase: 'regular',
+    offseasonWeek: 0,
+    competitionClubs: {},
+    continentalStages: {},
+    fixtures: [],
+    standings: {},
+    matches: {},
+    transfers: [],
+    freeAgentPlayerIds: [],
+    freeAgentStaffIds: [],
+  };
+
+  return {
+    schemaVersion: 1,
+    seed: 'nt-staff-test',
+    createdAt: '2025-08-01T00:00:00Z',
+    updatedAt: '2025-08-01T00:00:00Z',
+    countries,
+    competitions: {},
+    clubs: { [club.id]: club },
+    nationalTeams,
+    players: {},
+    staff: { [clubCoach.id]: clubCoach, [clubAssistant.id]: clubAssistant },
+    referees: {},
+    seasons: [season],
+    currentSeasonId: season.id,
+  };
+}
+
+describe('sim/international/staff', () => {
+  it('assigns head coach and assistant to every active NT and skips inactive NTs', () => {
+    const state = makeMinimalState();
+    ensureNationalTeamStaff(state, createRng('staff-seed-1'), 2025);
+
+    expect(foreignNationalCoachChance(10)).toBe(0.25);
+    expect(foreignNationalCoachChance(50)).toBe(0.5);
+    expect(foreignNationalCoachChance(120)).toBe(0.6);
+
+    const activeTeams = Object.values(state.nationalTeams!).filter((t) => t.active);
+    let domesticCount = 0;
+    let foreignCount = 0;
+
+    for (const team of activeTeams) {
+      expect(team.headCoachId).toBeTruthy();
+      expect(team.assistantCoachId).toBeTruthy();
+      const head = state.staff[team.headCoachId!];
+      const assistant = state.staff[team.assistantCoachId!];
+      expect(head.clubId).toBeNull();
+      expect(head.nationalTeamId).toBe(team.id);
+      expect(assistant.clubId).toBeNull();
+      expect(assistant.nationalTeamId).toBe(team.id);
+      if (head.nationalityId === team.countryId) domesticCount += 1;
+      else foreignCount += 1;
+    }
+
+    // Both domestic and foreign coaches exist across active teams
+    expect(domesticCount).toBeGreaterThan(0);
+    expect(foreignCount).toBeGreaterThan(0);
+
+    // Inactive team remains unstaffed
+    expect(state.nationalTeams!['nt:senior:country:smr'].headCoachId).toBeNull();
+  });
+
+  it('does not appoint lower-tier coaching nations to elite national teams', () => {
+    const lowerTier = ['country:kor', 'country:vie', 'country:tha', 'country:idn'];
+    for (let seed = 0; seed < 12; seed += 1) {
+      const state = makeMinimalState();
+      ensureNationalTeamStaff(state, createRng(`elite-coach-${seed}`), 2025);
+      for (const teamId of [
+        'nt:senior:country:bra',
+        'nt:senior:country:arg',
+        'nt:senior:country:fra',
+      ]) {
+        const team = state.nationalTeams![teamId];
+        const coach = state.staff[team.headCoachId!];
+        expect(lowerTier).not.toContain(coach.nationalityId);
+      }
+    }
+  });
+
+  it('maintains club-poaching invariant: no staff holds both clubId and nationalTeamId, and club gets replacement', () => {
+    const state = makeMinimalState();
+    ensureNationalTeamStaff(state, createRng('staff-poach-seed'), 2025);
+
+    for (const member of Object.values(state.staff)) {
+      if (member.nationalTeamId) {
+        expect(member.clubId).toBeNull();
+      }
+    }
+
+    // Club still has a head coach even if its original coach was poached
+    const clubHeadCoaches = Object.values(state.staff).filter(
+      (s) => s.clubId === 'club:test-fc' && s.role === 'head_coach' && !s.retired,
+    );
+    expect(clubHeadCoaches.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('replaces retired or expired national team coaches during contract processing', () => {
+    const state = makeMinimalState();
+    ensureNationalTeamStaff(state, createRng('staff-seed-2'), 2025);
+
+    const engTeam = state.nationalTeams!['nt:senior:country:eng'];
+    const oldCoachId = engTeam.headCoachId!;
+    state.staff[oldCoachId].contractUntilSeason = 2025;
+    state.staff[oldCoachId].retired = true;
+
+    processNationalStaffContracts(state, createRng('staff-seed-3'), 2026);
+
+    expect(engTeam.headCoachId).toBeTruthy();
+    expect(engTeam.headCoachId).not.toBe(oldCoachId);
+    expect(state.staff[engTeam.headCoachId!].nationalTeamId).toBe(engTeam.id);
+  });
+});

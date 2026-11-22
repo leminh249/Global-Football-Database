@@ -633,6 +633,33 @@ export function getMatchEventLabel(event: MatchEvent, state: GameState): string 
       return `${player} is sent off for a second yellow card`;
     case 'red_card':
       return `${player} is sent off`;
+    case 'var_goal_disallowed': {
+      const reason = event.detail ? ` (${event.detail})` : '';
+      return `VAR: Goal by ${player} disallowed${reason}${eventScore(event)}`;
+    }
+    case 'var_goal_awarded': {
+      const detail = event.detail ? ` (${event.detail})` : '';
+      return `VAR: Goal by ${player} confirmed${detail}${eventScore(event)}`;
+    }
+    case 'var_penalty_awarded': {
+      const club = event.clubId ? state.clubs[event.clubId]?.name : null;
+      const detail = event.detail ? ` (${event.detail})` : '';
+      return club
+        ? `VAR: Penalty awarded to ${club}${detail}`
+        : `VAR: Penalty awarded${detail}`;
+    }
+    case 'var_penalty_cancelled': {
+      const detail = event.detail ? ` (${event.detail})` : '';
+      return `VAR: Penalty overturned${detail}`;
+    }
+    case 'var_red_card': {
+      const detail = event.detail ? ` (${event.detail})` : '';
+      return `VAR: Red card for ${player}${detail}`;
+    }
+    case 'var_card_overturned': {
+      const detail = event.detail ? ` (${event.detail})` : '';
+      return `VAR: Card review for ${player}${detail}`;
+    }
     case 'substitution': {
       const replacement = eventPlayerName(state, event.relatedPlayerId);
       return `${replacement} replaces ${player}`;
