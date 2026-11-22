@@ -270,6 +270,59 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(pairs).toEqual(['AFC-CONMEBOL', 'CONCACAF-OFC']);
   });
 
+  it('moves the intercontinental playoff berth down when a confederation hosts', () => {
+    const state = makeQualifiersState(2025);
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('wcq-host-shift'));
+    const cycle = state.internationalCycle!;
+    const confOf = (teamId: string) => state.countries[state.nationalTeams![teamId].countryId].confederation;
+    const activeByConf = (conf: string) => Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && confOf(t.id) === conf)
+      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
+
+    const host = activeByConf('AFC')[0];
+    cycle.worldCupHostId = host.id;
+    cycle.worldCupHostIds = [host.id];
+
+    const setStandings = (
+      conf: 'AFC' | 'CONMEBOL' | 'CONCACAF' | 'OFC',
+      excluded: Set<string> = new Set(),
+    ) => {
+      const compId = WCQ_COMPETITION_BY_CONFEDERATION[conf];
+      const teams = activeByConf(conf)
+        .filter((team) => !excluded.has(team.id))
+        .slice(0, WORLD_CUP_SLOTS[conf].direct + 1);
+      season.standings[compId] = teams.map((team, index) => makeStanding({
+        competitionId: compId, clubId: team.id, group: 'A', points: teams.length - index,
+      }));
+      return teams;
+    };
+
+    const afcCandidates = setStandings('AFC', new Set([host.id]));
+    setStandings('CONMEBOL');
+    setStandings('CONCACAF');
+    setStandings('OFC');
+
+    scheduleIntercontinentalPlayoffs(state, season, 25, createRng('playoff-host-shift'));
+    const fixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:wcq-intercontinental-playoff',
+    );
+    const afcFixture = fixtures.find(
+      (f) => confOf(f.homeClubId) === 'AFC' || confOf(f.awayClubId) === 'AFC',
+    )!;
+    const afcCandidate = confOf(afcFixture.homeClubId) === 'AFC'
+      ? afcFixture.homeClubId
+      : afcFixture.awayClubId;
+    const direct = WORLD_CUP_SLOTS.AFC.direct;
+
+    expect(afcCandidate).toBe(afcCandidates[direct - 1].id);
+    expect(afcCandidate).not.toBe(afcCandidates[direct].id);
+    const pairs = fixtures
+      .map((f) => [confOf(f.homeClubId), confOf(f.awayClubId)].sort().join('-'))
+      .sort();
+    expect(pairs).toEqual(['AFC-CONMEBOL', 'CONCACAF-OFC']);
+  });
+
   it('records both intercontinental playoff winners in the international cycle', () => {
     const { state, season, cycle, fixtures } = stagePlayoffs();
 
