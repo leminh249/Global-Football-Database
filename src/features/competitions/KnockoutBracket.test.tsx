@@ -98,6 +98,21 @@ describe('KnockoutBracket', () => {
     expect(screen.queryByText('Alpha FC')).toBeNull();
   });
 
+  it('shows AET on a single-leg tie decided in extra time', () => {
+    const { game, season } = makeBracketState(true);
+    const final = season.fixtures.find((f) => f.stage === 'final')!;
+    final.status = 'completed';
+    season.matches[final.matchId!].duration = 120;
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/AET/)).toBeTruthy();
+  });
+
   it('keeps the hint copy and shows the empty state without fixtures', () => {
     const { game, season } = makeBracketState(false);
     season.fixtures = [];

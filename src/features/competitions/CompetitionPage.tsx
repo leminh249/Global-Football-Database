@@ -20,6 +20,7 @@ import type {
   ContinentalStage,
   Fixture,
   GameState,
+  Match,
   Season,
   Standing,
 } from '../../domain/types';
@@ -35,6 +36,7 @@ import {
   getTopScorers,
 } from '../queries';
 import type { ScorerRow } from '../queries';
+import { formatMatchScore } from '../matches/scoreFormat';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
 import { TournamentDrawPanel } from './TournamentDrawPanel';
@@ -447,10 +449,11 @@ function TablePanel({
   );
 }
 
-function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
+function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixture; match?: Match | null }) {
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
   const completed = fixture.status === 'completed';
+  const formatted = formatMatchScore(match, fixture);
   const venue = getFixtureVenueLabel(game, fixture);
 
   const content = (
@@ -465,8 +468,11 @@ function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
           <ClubLogo club={home} size={20} />
           <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
         </div>
-        <span className="min-w-12 text-center text-sm font-semibold tabular-nums text-[var(--text)]">
-          {completed ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}` : 'vs'}
+        <span className="inline-flex min-w-12 flex-col items-center text-center">
+          <span className="text-sm font-semibold tabular-nums text-[var(--text)]">{formatted.score}</span>
+          {formatted.suffix ? (
+            <span className="text-[10px] font-semibold tabular-nums text-[var(--muted)]">{formatted.suffix}</span>
+          ) : null}
         </span>
         <div className="flex min-w-0 items-center justify-end gap-2 text-right">
           <span className="truncate text-sm font-medium text-[var(--text)]">{away.name}</span>
@@ -548,7 +554,12 @@ function FixturesPanel({
             </h2>
             <div className="space-y-2">
               {grouped.get(weekNumber)?.map((fixture) => (
-                <FixtureRow key={fixture.id} game={game} fixture={fixture} />
+                <FixtureRow
+                  key={fixture.id}
+                  game={game}
+                  fixture={fixture}
+                  match={fixture.matchId ? season.matches[fixture.matchId] : null}
+                />
               ))}
             </div>
           </section>

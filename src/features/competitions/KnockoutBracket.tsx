@@ -159,6 +159,7 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
     && match.awayPenaltyScore !== null
     ? ` (${match.homePenaltyScore}–${match.awayPenaltyScore} pens)`
     : '';
+  const extraTime = match?.duration === 120 && !penalty ? ' AET' : '';
 
   return (
     <div className="flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
@@ -170,7 +171,7 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
       {match ? (
         <span className="flex items-center gap-3">
           <span className="tabular-nums">
-            {match.homeScore}–{match.awayScore}{penalty}
+            {match.homeScore}–{match.awayScore}{penalty}{extraTime}
           </span>
           <Link
             to={`/matches/${match.id}`}

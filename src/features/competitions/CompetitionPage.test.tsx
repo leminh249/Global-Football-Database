@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
+  makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
 } from '../../test/fixtures';
 import type { NationalTeam } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
@@ -72,6 +72,79 @@ describe('CompetitionPage', () => {
 
     fireEvent.click(screen.getByRole('tab', { name: 'Clubs' }));
     expect(screen.getByRole('link', { name: /Alpha/ })).toBeInTheDocument();
+  });
+
+  it('shows AET on a drawn knockout fixture decided in extra time', () => {
+    const cup = makeCompetition({
+      id: 'competition:fifa-world-cup', name: 'FIFA World Cup', shortName: 'World Cup',
+      type: 'international_tournament', teamCount: 32,
+    });
+    const final = makeFixture({
+      id: 'fixture:wc-final', competitionId: cup.id, stage: 'final', leg: null,
+      homeClubId: a.id, awayClubId: b.id, status: 'completed',
+      homeScore: 2, awayScore: 2, matchId: 'match:wc-final',
+    });
+    const finalMatch = makeMatch({
+      id: 'match:wc-final', fixtureId: final.id, competitionId: cup.id,
+      homeClubId: a.id, awayClubId: b.id, homeScore: 2, awayScore: 2, duration: 120,
+    });
+    const cupSeason = makeSeason({
+      id: 'season:2025-26', fixtures: [final], matches: { [finalMatch.id]: finalMatch },
+      competitionClubs: { [cup.id]: [a.id, b.id] },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [cup.id]: cup }, clubs: { [a.id]: a, [b.id]: b },
+        seasons: [cupSeason], currentSeasonId: cupSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-world-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Fixtures' }));
+
+    expect(screen.getByText('AET')).toBeInTheDocument();
+  });
+
+  it('shows the shootout score on a knockout fixture decided by penalties', () => {
+    const cup = makeCompetition({
+      id: 'competition:test-cup', name: 'Test Cup', shortName: 'Test Cup',
+      type: 'international_tournament', teamCount: 2,
+    });
+    const final = makeFixture({
+      id: 'fixture:cup-final', competitionId: cup.id, stage: 'final', leg: null,
+      homeClubId: a.id, awayClubId: b.id, status: 'completed',
+      homeScore: 1, awayScore: 1, matchId: 'match:cup-final',
+    });
+    const finalMatch = makeMatch({
+      id: 'match:cup-final', fixtureId: final.id, competitionId: cup.id,
+      homeClubId: a.id, awayClubId: b.id, homeScore: 1, awayScore: 1,
+      duration: 120, homePenaltyScore: 4, awayPenaltyScore: 3,
+    });
+    const cupSeason = makeSeason({
+      id: 'season:2025-26', fixtures: [final], matches: { [finalMatch.id]: finalMatch },
+      competitionClubs: { [cup.id]: [a.id, b.id] },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [cup.id]: cup }, clubs: { [a.id]: a, [b.id]: b },
+        seasons: [cupSeason], currentSeasonId: cupSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:test-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Fixtures' }));
+
+    expect(screen.getByText('4–3 pens')).toBeInTheDocument();
   });
 
   it('shows group tables and knockout bracket for youth competitions', () => {
