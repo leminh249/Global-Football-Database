@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { loadCountries } from '../../data/seedData';
 import type { GameState, NationalTeam, Season } from '../../domain/types';
+import { makeMatch, makeStanding } from '../../test/fixtures';
 import { createRng } from '../rng';
-import { INTERNATIONAL_COMPETITIONS } from './competitions';
+import {
+  INTERNATIONAL_COMPETITIONS, WCQ_COMPETITION_BY_CONFEDERATION, WORLD_CUP_SLOTS,
+} from './competitions';
 import { scheduleFriendliesForBreakWeek } from './friendlies';
 import {
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
   resolveWorldCupQualifiedTeams,
+  scheduleIntercontinentalPlayoffs,
 } from './qualifiers';
 import { seedFifaPoints } from './rankings';
 
@@ -193,6 +197,67 @@ describe('sim/international/qualifiers & friendlies', () => {
       );
       expect(roundsInSeason.size).toBe(6);
     }
+  });
+
+  function stagePlayoffs() {
+    const state = makeQualifiersState(2025);
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('wcq-pairing'));
+    const cycle = state.internationalCycle!;
+    cycle.worldCupHostIds = [];
+    cycle.worldCupHostId = null;
+
+    const confOf = (teamId: string) => state.countries[state.nationalTeams![teamId].countryId].confederation;
+    for (const conf of ['AFC', 'CONMEBOL', 'CONCACAF', 'OFC']) {
+      const confKey = conf as keyof typeof WORLD_CUP_SLOTS;
+      const compId = WCQ_COMPETITION_BY_CONFEDERATION[conf as keyof typeof WCQ_COMPETITION_BY_CONFEDERATION];
+      const teams = Object.values(state.nationalTeams!)
+        .filter((t) => t.tier === 'senior' && t.active && confOf(t.id) === conf)
+        .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
+      const direct = WORLD_CUP_SLOTS[confKey].direct;
+      season.standings[compId] = teams.slice(0, direct + 1).map((team) => (
+        makeStanding({ competitionId: compId, clubId: team.id, group: 'A' })
+      ));
+    }
+
+    scheduleIntercontinentalPlayoffs(state, season, 25, createRng('playoff-pairing'));
+    const fixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:wcq-intercontinental-playoff',
+    );
+    return { state, season, cycle, fixtures, confOf };
+  }
+
+  it('pairs intercontinental playoffs by the 2022 confederation matchups as single legs', () => {
+    const { fixtures, confOf } = stagePlayoffs();
+
+    expect(fixtures).toHaveLength(2);
+    expect(fixtures.every((f) => f.leg === null && f.stage === 'playoff')).toBe(true);
+    expect(fixtures.map((f) => f.round).sort()).toEqual([1, 2]);
+    const pairs = fixtures
+      .map((f) => [confOf(f.homeClubId), confOf(f.awayClubId)].sort().join('-'))
+      .sort();
+    expect(pairs).toEqual(['AFC-CONMEBOL', 'CONCACAF-OFC']);
+  });
+
+  it('records both intercontinental playoff winners in the international cycle', () => {
+    const { state, season, cycle, fixtures } = stagePlayoffs();
+
+    for (const fixture of fixtures) {
+      const match = makeMatch({
+        id: `match:${fixture.id}`, fixtureId: fixture.id, competitionId: fixture.competitionId,
+        homeClubId: fixture.homeClubId, awayClubId: fixture.awayClubId,
+        homeScore: 1, awayScore: 0, duration: 90,
+      });
+      season.matches[match.id] = match;
+      fixture.status = 'completed';
+      fixture.matchId = match.id;
+      fixture.homeScore = 1;
+      fixture.awayScore = 0;
+    }
+
+    const qualified = resolveWorldCupQualifiedTeams(state, season);
+    expect([...cycle.playoffWinners].sort()).toEqual(fixtures.map((f) => f.homeClubId).sort());
+    for (const fixture of fixtures) expect(qualified).toContain(fixture.homeClubId);
   });
 
   it('schedules intra- and inter-continental friendlies for idle active nations without double-booking', () => {
