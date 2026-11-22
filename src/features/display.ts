@@ -1,4 +1,6 @@
-import type { Club, ClubId, Country, GameState } from '../domain/types';
+import { isNationalTeamId } from '../domain/teams';
+import type { Club, ClubId, Country, Fixture, GameState, TeamId } from '../domain/types';
+import { getFlagUrl } from '../lib/assets';
 
 export type ClubDisplay = Pick<Club, 'name' | 'shortName' | 'logo' | 'colors'>;
 
@@ -9,8 +11,35 @@ const UNKNOWN_CLUB: ClubDisplay = {
   colors: { primary: '#334155', secondary: '#f8fafc' },
 };
 
+export function getTeamHref(teamId: TeamId): string {
+  return isNationalTeamId(teamId) ? `/national-teams/${teamId}` : `/clubs/${teamId}`;
+}
+
 export function getClubDisplay(state: GameState, clubId: ClubId): ClubDisplay {
-  return state.clubs[clubId] ?? UNKNOWN_CLUB;
+  const club = state.clubs[clubId];
+  if (club) return club;
+
+  const nt = state.nationalTeams?.[clubId];
+  if (nt) {
+    const country = state.countries[nt.countryId];
+    const baseName = country?.name ?? nt.countryId;
+    const code = (country?.code ?? nt.countryId.replace('country:', '')).toUpperCase();
+    return {
+      name: nt.tier === 'u20' ? `${baseName} U20` : baseName,
+      shortName: nt.tier === 'u20' ? `${code} U20` : code,
+      logo: country?.flagCode ? getFlagUrl(country.flagCode, 80) : null,
+      colors: { primary: '#1d4ed8', secondary: '#ffffff' },
+    };
+  }
+
+  return UNKNOWN_CLUB;
+}
+
+export function getFixtureVenueLabel(game: GameState, fixture: Fixture): string | null {
+  if (!fixture.venueHostId) return null;
+  const host = game.nationalTeams?.[fixture.venueHostId];
+  if (!host?.stadium) return null;
+  return host.city ? `${host.stadium} · ${host.city}` : host.stadium;
 }
 
 const UNKNOWN_COUNTRY: Omit<Country, 'id'> = {

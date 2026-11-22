@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { ClubLogo, CompetitionLogo, Flag } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo } from '../../components/domain';
 import {
   Badge,
   Button,
@@ -13,10 +13,12 @@ import {
 } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
-import type { Fixture, GameState } from '../../domain/types';
+import { isNationalTeamId } from '../../domain/teams';
+import type { Fixture, GameState, Match } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
 import { getFilteredFixtures } from '../queries';
+import { formatMatchScore } from './scoreFormat';
 
 const PAGE_STEP = 100;
 const WEEKS = Array.from({ length: 34 }, (_, index) => index + 1);
@@ -31,14 +33,27 @@ function groupByDate(fixtures: Fixture[]): Array<{ date: string; fixtures: Fixtu
   return [...groups].map(([date, rows]) => ({ date, fixtures: rows }));
 }
 
-function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
+function FixtureRow({
+  game,
+  fixture,
+  match,
+}: {
+  game: GameState;
+  fixture: Fixture;
+  match?: Match | null;
+}) {
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
+  const homeNt = isNationalTeamId(fixture.homeClubId)
+    ? game.nationalTeams?.[fixture.homeClubId]
+    : undefined;
+  const awayNt = isNationalTeamId(fixture.awayClubId)
+    ? game.nationalTeams?.[fixture.awayClubId]
+    : undefined;
   const competition = game.competitions[fixture.competitionId];
   const completed = fixture.status === 'completed';
-  const score = fixture.homeScore !== null && fixture.awayScore !== null
-    ? `${fixture.homeScore}–${fixture.awayScore}`
-    : 'vs';
+  const formatted = formatMatchScore(match, fixture);
+  const venue = getFixtureVenueLabel(game, fixture);
 
   return (
     <li className="px-4 py-3">
@@ -51,6 +66,7 @@ function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
         ) : null}
         <span aria-hidden="true">·</span>
         <span>Week {fixture.week}</span>
+        {venue ? <span>· {venue}</span> : null}
         <Badge tone={completed ? 'success' : 'neutral'}>
           {completed ? 'Completed' : 'Scheduled'}
         </Badge>
@@ -58,30 +74,53 @@ function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
         <div className="flex min-w-0 items-center justify-end gap-2 text-right">
           <Link
-            to={`/clubs/${fixture.homeClubId}`}
+            to={getTeamHref(fixture.homeClubId)}
             className="line-clamp-2 text-sm font-medium leading-5 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
             {home.name}
           </Link>
-          <ClubLogo club={home} size={22} />
+          {homeNt ? (
+            <NationalTeamLogo
+              country={getCountryDisplay(game, homeNt.countryId)}
+              tier={homeNt.tier}
+              size={20}
+            />
+          ) : (
+            <ClubLogo club={home} size={22} />
+          )}
         </div>
         {completed && fixture.matchId ? (
           <Link
             to={`/matches/${fixture.matchId}`}
-            aria-label={`View match: ${home.name} ${score} ${away.name}`}
-            className="inline-flex min-w-14 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-sm font-semibold tabular-nums text-[var(--text)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            aria-label={`View match: ${home.name} ${formatted.display} ${away.name}`}
+            className="inline-flex min-w-14 flex-col items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-center transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            {score}
+            <span className="text-sm font-semibold leading-tight tabular-nums text-[var(--text)]">
+              {formatted.score}
+            </span>
+            {formatted.suffix ? (
+              <span className="mt-0.5 text-[10px] font-semibold leading-none tabular-nums text-[var(--muted)]">
+                {formatted.suffix}
+              </span>
+            ) : null}
           </Link>
         ) : (
           <span className="inline-flex min-w-14 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-            {score}
+            {formatted.score}
           </span>
         )}
         <div className="flex min-w-0 items-center gap-2">
-          <ClubLogo club={away} size={22} />
+          {awayNt ? (
+            <NationalTeamLogo
+              country={getCountryDisplay(game, awayNt.countryId)}
+              tier={awayNt.tier}
+              size={20}
+            />
+          ) : (
+            <ClubLogo club={away} size={22} />
+          )}
           <Link
-            to={`/clubs/${fixture.awayClubId}`}
+            to={getTeamHref(fixture.awayClubId)}
             className="line-clamp-2 text-sm font-medium leading-5 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
             {away.name}
@@ -309,7 +348,12 @@ export function FixturesPage() {
                 className="divide-y divide-[var(--border)]/60 rounded-xl border border-[var(--border)] bg-[var(--surface)]"
               >
                 {group.fixtures.map((fixture) => (
-                  <FixtureRow key={fixture.id} game={game} fixture={fixture} />
+                  <FixtureRow
+                    key={fixture.id}
+                    game={game}
+                    fixture={fixture}
+                    match={fixture.matchId ? season.matches[fixture.matchId] : null}
+                  />
                 ))}
               </ul>
             </section>

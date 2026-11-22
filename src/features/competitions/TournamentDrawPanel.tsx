@@ -1,0 +1,90 @@
+import { Link } from 'react-router-dom';
+import { ClubLogo, NationalTeamLogo } from '../../components/domain';
+import type { Competition, GameState, Season } from '../../domain/types';
+import { getClubDisplay, getCountryDisplay, getTeamHref } from '../display';
+
+export interface TournamentDrawPanelProps {
+  game: GameState;
+  season: Season;
+  competition: Competition;
+}
+
+export function TournamentDrawPanel({ game, season, competition }: TournamentDrawPanelProps) {
+  const draw = season.tournamentDraws?.[competition.id];
+
+  if (!draw) {
+    return (
+      <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
+        Draw will be revealed after the March international break.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-8">
+      <section className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+          Hosts
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {draw.hosts.map((hostId) => {
+            const host = game.nationalTeams?.[hostId];
+            if (!host) return null;
+            const country = getCountryDisplay(game, host.countryId);
+            return (
+              <div
+                key={hostId}
+                className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+              >
+                <NationalTeamLogo country={country} tier={host.tier} size={40} />
+                <div className="min-w-0">
+                  <Link
+                    to={getTeamHref(hostId)}
+                    className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    {country.name}
+                  </Link>
+                  <p className="truncate text-xs text-[var(--muted)]">
+                    {[host.stadium, host.city].filter(Boolean).join(' · ')}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+          Groups
+        </h3>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {Object.entries(draw.groups).map(([groupName, members]) => (
+            <div
+              key={groupName}
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+            >
+              <h4 className="mb-3 text-sm font-semibold text-[var(--text)]">Group {groupName}</h4>
+              <ul className="space-y-1">
+                {members.map((teamId) => {
+                  const display = getClubDisplay(game, teamId);
+                  return (
+                    <li key={teamId}>
+                      <Link
+                        to={getTeamHref(teamId)}
+                        className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                      >
+                        <ClubLogo club={display} size={22} />
+                        <span className="truncate">{display.name}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
