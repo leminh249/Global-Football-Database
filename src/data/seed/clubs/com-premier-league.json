@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:com-us-zilimadjou",
+    "name": "US Zilimadjou",
+    "shortName": "Zilimadjou",
+    "countryId": "country:com",
+    "city": "Moroni",
+    "stadium": "Stade Said Mohamed Cheikh",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-us-zilimadjou.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-fomboni",
+    "name": "Fomboni FC",
+    "shortName": "Fomboni",
+    "countryId": "country:com",
+    "city": "Fomboni",
+    "stadium": "Stade Said Mohamed Cheikh",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-fomboni.jpg",
+    "reputation": 59,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-volcan-club-de-moroni",
+    "name": "Volcan Club de Moroni",
+    "shortName": "Volcan Club",
+    "countryId": "country:com",
+    "city": "Moroni",
+    "stadium": "Stade de Moroni",
+    "capacity": 3000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/com-volcan-club-de-moroni.png",
+    "reputation": 58,
+    "transferBudget": 1150000,
+    "wageBudget": 2875000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-coin-nord",
+    "name": "Coin Nord de Mitsamiouli",
+    "shortName": "Coin Nord",
+    "countryId": "country:com",
+    "city": "Mitsamiouli",
+    "stadium": "Stade Said Mohamed Cheikh",
+    "capacity": 4000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-coin-nord.png",
+    "reputation": 57,
+    "transferBudget": 1050000,
+    "wageBudget": 2625000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-elan-club-de-mitsoudje",
+    "name": "Élan Club de Mitsoudjé",
+    "shortName": "Élan Club",
+    "countryId": "country:com",
+    "city": "Mitsoudjé",
+    "stadium": "Stade de Moroni",
+    "capacity": 3000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-elan-club-de-mitsoudje.png",
+    "reputation": 56,
+    "transferBudget": 980000,
+    "wageBudget": 2450000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-djabal-club-diconi",
+    "name": "Djabal Club d'Iconi",
+    "shortName": "Djabal",
+    "countryId": "country:com",
+    "city": "Iconi",
+    "stadium": "Stade de Moroni",
+    "capacity": 3000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-djabal-club-diconi.webp",
+    "reputation": 55,
+    "transferBudget": 920000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-ngaya-club-de-mde",
+    "name": "Ngaya Club de Mdé",
+    "shortName": "Ngaya Club",
+    "countryId": "country:com",
+    "city": "Mdé",
+    "stadium": "Stade de Mdé",
+    "capacity": 2000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-ngaya-club-de-mde.png",
+    "reputation": 54,
+    "transferBudget": 860000,
+    "wageBudget": 2150000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-komorozine-de-domoni",
+    "name": "AS Komorozine de Domoni",
+    "shortName": "Komorozine",
+    "countryId": "country:com",
+    "city": "Domoni",
+    "stadium": "Stade de Domoni",
+    "capacity": 2000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-komorozine-de-domoni.png",
+    "reputation": 53,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-etoile-dor-mirontsy",
+    "name": "Etoile d'Or Mirontsy FC",
+    "shortName": "Etoile d'Or",
+    "countryId": "country:com",
+    "city": "Mirontsy",
+    "stadium": "Stade de Moroni",
+    "capacity": 3000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/com-etoile-dor-mirontsy.svg",
+    "reputation": 52,
+    "transferBudget": 750000,
+    "wageBudget": 1875000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-apache-club",
+    "name": "Apache Club de Mitsamiouli",
+    "shortName": "Apache Club",
+    "countryId": "country:com",
+    "city": "Mitsamiouli",
+    "stadium": "Stade Said Mohamed Cheikh",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-apache-club.png",
+    "reputation": 51,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-ajs-mutsamudu",
+    "name": "AJS Mutsamudu",
+    "shortName": "AJSM",
+    "countryId": "country:com",
+    "city": "Mutsamudu",
+    "stadium": "Stade de Mutsamudu",
+    "capacity": 2000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-ajs-mutsamudu.jpg",
+    "reputation": 50,
+    "transferBudget": 650000,
+    "wageBudget": 1625000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:com-ngazi-sport",
+    "name": "Ngazi Sport de Mirontsi",
+    "shortName": "Ngazi Sport",
+    "countryId": "country:com",
+    "city": "Mirontsi",
+    "stadium": "Stade de Moroni",
+    "capacity": 3000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/com-ngazi-sport.png",
+    "reputation": 50,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:com-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

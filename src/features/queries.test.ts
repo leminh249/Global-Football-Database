@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer,
-  makeReferee, makeSeason, makeStanding,
+  makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer,
+  makeReferee, makeSeason, makeStaff, makeStanding,
 } from '../test/fixtures';
 import {
   findMatch, getClubHonors, getClubSeasonHistory, getCompetitionProgress,
   getCompetitionTable, getFeaturedFixtures, getFilteredFixtures,
-  getMatchEventLabel, getPlayerRecentRatings, getRefereeStats, getTopAssists,
+  getMatchEventLabel, getPlayerInternationalHistory, getPlayerNationalHonors,
+  getPlayerNationalTeamIds, getPlayerRecentRatings, getRefereeStats,
+  getStaffNationalHonors, getStaffNationalTeamIds, getTopAssists,
   getTopScorers, getTransferWindowStatus, getUpcomingFixtures,
 } from './queries';
 
@@ -444,5 +446,267 @@ describe('match and fixture read models', () => {
 
     expect(label).toContain('Sam Scorer');
     expect(label).toMatch(/1[–-]0/);
+  });
+});
+
+describe('international history and honors read models', () => {
+  const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
+  const france = makeCountry({ id: 'country:fra', name: 'France', code: 'FRA', flagCode: 'fr' });
+  const worldCup = makeCompetition({
+    id: 'competition:fifa-world-cup',
+    name: 'FIFA World Cup',
+    shortName: 'WC',
+    type: 'international_tournament',
+    countryId: null,
+    tier: null,
+    format: 'world_cup_32',
+  });
+  const u20Cup = makeCompetition({
+    id: 'competition:fifa-u20-world-cup',
+    name: 'FIFA U-20 World Cup',
+    shortName: 'U20 WC',
+    type: 'international_u20',
+    countryId: null,
+    tier: null,
+    format: 'u20_groups_of_6',
+  });
+
+  const star = makePlayer({
+    id: 'player:star',
+    displayName: 'Star Player',
+    nationalityId: england.id,
+    capTiedCountryId: england.id,
+  });
+  const teammate = makePlayer({
+    id: 'player:mate',
+    displayName: 'Mate Player',
+    nationalityId: england.id,
+  });
+  const unusedBench = makePlayer({
+    id: 'player:bench',
+    displayName: 'Unused Bench',
+    nationalityId: england.id,
+  });
+  const headCoach = makeStaff({
+    id: 'staff:nt-head',
+    clubId: null,
+    nationalTeamId: 'nt:senior:country:eng',
+    role: 'head_coach',
+    nationalTeamHistory: [
+      { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+    ],
+  });
+  const assistantCoach = makeStaff({
+    id: 'staff:nt-asst',
+    clubId: null,
+    nationalTeamId: 'nt:senior:country:eng',
+    role: 'assistant',
+    nationalTeamHistory: [
+      { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'assistant' },
+    ],
+  });
+
+  const seniorMatch2025 = makeMatch({
+    id: 'match:intl-2025',
+    fixtureId: 'fixture:intl-2025',
+    competitionId: worldCup.id,
+    date: '2025-10-12',
+    homeClubId: 'nt:senior:country:eng',
+    awayClubId: 'nt:senior:country:fra',
+    homeScore: 2,
+    awayScore: 1,
+    homeCoachId: headCoach.id,
+    awayCoachId: 'staff:fra-head',
+    homeLineup: { formation: '4-3-3', starters: [star.id, teammate.id], bench: [unusedBench.id], captainId: star.id },
+    awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+    playerRatings: { [star.id]: 8.4, [teammate.id]: 7.2 },
+    events: [
+      { id: 'e1', minute: 15, type: 'goal', clubId: 'nt:senior:country:eng', playerId: star.id, relatedPlayerId: teammate.id },
+      { id: 'e2', minute: 60, type: 'penalty_goal', clubId: 'nt:senior:country:eng', playerId: star.id },
+    ],
+  });
+
+  const seniorMatch2026 = makeMatch({
+    id: 'match:intl-2026',
+    fixtureId: 'fixture:intl-2026',
+    competitionId: worldCup.id,
+    date: '2026-06-20',
+    homeClubId: 'nt:senior:country:fra',
+    awayClubId: 'nt:senior:country:eng',
+    homeScore: 0,
+    awayScore: 1,
+    homeCoachId: 'staff:fra-head',
+    awayCoachId: headCoach.id,
+    homeLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+    awayLineup: { formation: '4-3-3', starters: [star.id, teammate.id], bench: [], captainId: star.id },
+    playerRatings: { [star.id]: 7.8, [teammate.id]: 7.6 },
+    events: [
+      { id: 'e3', minute: 77, type: 'goal', clubId: 'nt:senior:country:eng', playerId: teammate.id, relatedPlayerId: star.id },
+    ],
+  });
+
+  const u20Match2025 = makeMatch({
+    id: 'match:u20-2025',
+    fixtureId: 'fixture:u20-2025',
+    competitionId: u20Cup.id,
+    date: '2025-09-05',
+    homeClubId: 'nt:u20:country:eng',
+    awayClubId: 'nt:u20:country:fra',
+    homeScore: 1,
+    awayScore: 0,
+    homeCoachId: 'staff:u20-head',
+    awayCoachId: 'staff:fra-u20',
+    homeLineup: { formation: '4-3-3', starters: [star.id], bench: [], captainId: star.id },
+    awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+    playerRatings: { [star.id]: 8.0 },
+    events: [
+      { id: 'e4', minute: 30, type: 'goal', clubId: 'nt:u20:country:eng', playerId: star.id },
+    ],
+  });
+
+  const intlSeason = makeSeason({
+    id: 'season:2025-26',
+    year: 2025,
+    matches: {
+      [seniorMatch2025.id]: seniorMatch2025,
+      [seniorMatch2026.id]: seniorMatch2026,
+      [u20Match2025.id]: u20Match2025,
+    },
+  });
+
+  const intlState = makeGameState({
+    countries: { [england.id]: england, [france.id]: france },
+    competitions: { [worldCup.id]: worldCup, [u20Cup.id]: u20Cup },
+    nationalTeams: {
+      'nt:senior:country:eng': {
+        id: 'nt:senior:country:eng',
+        countryId: england.id,
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1800,
+        fifaRank: 4,
+        previousFifaRank: 5,
+        strengthTier: 'strong',
+        headCoachId: headCoach.id,
+        assistantCoachId: assistantCoach.id,
+        squadPlayerIds: [star.id, teammate.id, unusedBench.id],
+        form: ['W', 'W'],
+        honors: [
+          {
+            seasonId: 'season:2025-26',
+            year: 2026,
+            competitionId: worldCup.id,
+            competitionName: worldCup.name,
+            placement: 'winner',
+          },
+        ],
+      },
+      'nt:u20:country:eng': {
+        id: 'nt:u20:country:eng',
+        countryId: england.id,
+        tier: 'u20',
+        active: true,
+        fifaPoints: 1500,
+        fifaRank: 6,
+        previousFifaRank: 6,
+        strengthTier: 'strong',
+        headCoachId: 'staff:u20-head',
+        assistantCoachId: null,
+        squadPlayerIds: [star.id],
+        form: ['W'],
+        honors: [
+          {
+            seasonId: 'season:2025-26',
+            year: 2025,
+            competitionId: u20Cup.id,
+            competitionName: u20Cup.name,
+            placement: 'third_place',
+          },
+        ],
+      },
+    },
+    players: { [star.id]: star, [teammate.id]: teammate, [unusedBench.id]: unusedBench },
+    staff: { [headCoach.id]: headCoach, [assistantCoach.id]: assistantCoach },
+    seasons: [intlSeason],
+    currentSeasonId: intlSeason.id,
+  });
+
+  it('aggregates player international history by calendar year and team tier', () => {
+    expect(getPlayerInternationalHistory(intlState, star.id)).toEqual([
+      {
+        year: 2026,
+        nationalTeamId: 'nt:senior:country:eng',
+        tier: 'senior',
+        appearances: 1,
+        goals: 0,
+        assists: 1,
+        ratingSum: 7.8,
+      },
+      {
+        year: 2025,
+        nationalTeamId: 'nt:senior:country:eng',
+        tier: 'senior',
+        appearances: 1,
+        goals: 2,
+        assists: 0,
+        ratingSum: 8.4,
+      },
+      {
+        year: 2025,
+        nationalTeamId: 'nt:u20:country:eng',
+        tier: 'u20',
+        appearances: 1,
+        goals: 1,
+        assists: 0,
+        ratingSum: 8.0,
+      },
+    ]);
+    // Unused bench player (not in playerRatings) has no appearances
+    expect(getPlayerInternationalHistory(intlState, unusedBench.id)).toEqual([]);
+  });
+
+  it('attributes national team honors only to players who appeared in the tournament', () => {
+    expect(getPlayerNationalHonors(intlState, star.id)).toEqual([
+      {
+        seasonId: 'season:2025-26',
+        year: 2026,
+        competitionId: worldCup.id,
+        competitionName: worldCup.name,
+        placement: 'winner',
+        nationalTeamId: 'nt:senior:country:eng',
+      },
+      {
+        seasonId: 'season:2025-26',
+        year: 2025,
+        competitionId: u20Cup.id,
+        competitionName: u20Cup.name,
+        placement: 'third_place',
+        nationalTeamId: 'nt:u20:country:eng',
+      },
+    ]);
+    expect(getPlayerNationalHonors(intlState, unusedBench.id)).toEqual([]);
+  });
+
+  it('attributes national team honors to both head coach and assistant coach without duplicating', () => {
+    const expected = [
+      {
+        seasonId: 'season:2025-26',
+        year: 2026,
+        competitionId: worldCup.id,
+        competitionName: worldCup.name,
+        placement: 'winner',
+        nationalTeamId: 'nt:senior:country:eng',
+      },
+    ];
+    expect(getStaffNationalHonors(intlState, headCoach.id)).toEqual(expected);
+    expect(getStaffNationalHonors(intlState, assistantCoach.id)).toEqual(expected);
+  });
+
+  it('resolves national team IDs for players and staff', () => {
+    expect(getPlayerNationalTeamIds(intlState, star.id)).toEqual([
+      'nt:senior:country:eng',
+      'nt:u20:country:eng',
+    ]);
+    expect(getStaffNationalTeamIds(intlState, headCoach.id)).toEqual(['nt:senior:country:eng']);
   });
 });

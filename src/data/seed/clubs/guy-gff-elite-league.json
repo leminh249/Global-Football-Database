@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:guy-slingerz",
+    "name": "Slingerz FC",
+    "shortName": "Slingerz",
+    "countryId": "country:guy",
+    "city": "Vergenoegen",
+    "stadium": "Synthetic Track and Field Facility",
+    "capacity": 3000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-slingerz.png",
+    "reputation": 58,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-guyana-defence-force",
+    "name": "Guyana Defence Force FC",
+    "shortName": "Defence Force",
+    "countryId": "country:guy",
+    "city": "Georgetown",
+    "stadium": "Guyana Defence Force Ground",
+    "capacity": 2000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/guy-guyana-defence-force.svg",
+    "reputation": 57,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-fruta-conquerors",
+    "name": "Fruta Conquerors FC",
+    "shortName": "Fruta Conquerors",
+    "countryId": "country:guy",
+    "city": "Georgetown",
+    "stadium": "Georgetown Football Stadium",
+    "capacity": 2000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-fruta-conquerors.png",
+    "reputation": 53,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-western-tigers",
+    "name": "Western Tigers FC",
+    "shortName": "Western Tigers",
+    "countryId": "country:guy",
+    "city": "Georgetown",
+    "stadium": "Georgetown Football Stadium",
+    "capacity": 2000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/guy-western-tigers.png",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-buxton-united",
+    "name": "Buxton United FC",
+    "shortName": "Buxton United",
+    "countryId": "country:guy",
+    "city": "Buxton",
+    "stadium": "Buxton Community Ground",
+    "capacity": 2000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-buxton-united.png",
+    "reputation": 49,
+    "transferBudget": 270000,
+    "wageBudget": 680000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-den-amstel",
+    "name": "Den Amstel FC",
+    "shortName": "Den Amstel",
+    "countryId": "country:guy",
+    "city": "Uitvlugt",
+    "stadium": "Uitvlugt Community Centre Ground",
+    "capacity": 1000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-den-amstel.png",
+    "reputation": 48,
+    "transferBudget": 250000,
+    "wageBudget": 650000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-milerock",
+    "name": "Milerock FC",
+    "shortName": "Milerock",
+    "countryId": "country:guy",
+    "city": "Linden",
+    "stadium": "Mackenzie Sports Club",
+    "capacity": 1000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/guy-milerock.svg",
+    "reputation": 48,
+    "transferBudget": 250000,
+    "wageBudget": 640000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-santos-guyana",
+    "name": "Santos FC (Guyana)",
+    "shortName": "Santos",
+    "countryId": "country:guy",
+    "city": "Georgetown",
+    "stadium": "Georgetown Football Stadium",
+    "capacity": 2000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-santos-guyana.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-victoria-kings",
+    "name": "Victoria Kings FC",
+    "shortName": "Victoria Kings",
+    "countryId": "country:guy",
+    "city": "Victoria",
+    "stadium": "Georgetown Football Stadium",
+    "capacity": 2000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-victoria-kings.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 600000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:guy-guyana-police-force",
+    "name": "Police F.C. (Guyana)",
+    "shortName": "Guyana Police Force",
+    "countryId": "country:guy",
+    "city": "Georgetown",
+    "stadium": "Georgetown Football Stadium",
+    "capacity": 2000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/guy-guyana-police-force.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 600000,
+    "competitionId": "competition:guy-gff-elite-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

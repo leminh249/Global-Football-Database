@@ -183,7 +183,7 @@ describe('sim/international/tournaments', () => {
     expect(winners).toHaveLength(1);
   });
 
-  it('runs U-20 World Cup with 4 groups of 6 teams (24 teams) in summer 2027', () => {
+  it('runs U-20 World Cup with 6 groups of 4 teams (24 teams -> R16 -> QF -> SF -> 3rd & Final) in summer 2027', () => {
     const state = makeTournamentState(2026, 160);
     const season = state.seasons[0];
     const rng = createRng('u20-2027');
@@ -198,10 +198,23 @@ describe('sim/international/tournaments', () => {
     for (const row of u20Standings) {
       groupCounts.set(row.group!, (groupCounts.get(row.group!) ?? 0) + 1);
     }
-    expect(groupCounts.size).toBe(4);
+    expect(groupCounts.size).toBe(6);
     for (const count of groupCounts.values()) {
-      expect(count).toBe(6);
+      expect(count).toBe(4);
     }
+
+    // Confederation quotas: UEFA 5, CONMEBOL 4, CONCACAF 4, CAF 4, AFC 4, OFC 2 (+1 host = 24)
+    const confCounts = new Map<string, number>();
+    for (const id of u20Teams) {
+      const conf = state.countries[state.nationalTeams![id].countryId].confederation;
+      confCounts.set(conf, (confCounts.get(conf) ?? 0) + 1);
+    }
+    expect(confCounts.get('UEFA')).toBeGreaterThanOrEqual(5);
+    expect(confCounts.get('CONMEBOL')).toBeGreaterThanOrEqual(4);
+    expect(confCounts.get('CONCACAF')).toBeGreaterThanOrEqual(4);
+    expect(confCounts.get('CAF')).toBeGreaterThanOrEqual(4);
+    expect(confCounts.get('AFC')).toBeGreaterThanOrEqual(4);
+    expect(confCounts.get('OFC')).toBeGreaterThanOrEqual(2);
 
     for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
       fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
@@ -209,12 +222,14 @@ describe('sim/international/tournaments', () => {
     }
 
     const u20Fixtures = season.fixtures.filter((f) => f.competitionId === 'competition:fifa-u20-world-cup');
+    expect(u20Fixtures.filter((f) => f.stage === 'round_of_16')).toHaveLength(8);
     expect(u20Fixtures.some((f) => f.stage === 'quarter_final')).toBe(true);
     expect(u20Fixtures.some((f) => f.stage === 'semi_final')).toBe(true);
+    expect(u20Fixtures.some((f) => f.stage === 'third_place')).toBe(true);
     expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
   });
 
-  it('scales down U-20 World Cup cleanly to 12 teams (2 groups of 6) when sparse', () => {
+  it('scales down U-20 World Cup cleanly to 12 teams (3 groups of 4) when sparse', () => {
     const state = makeTournamentState(2026, 14);
     const season = state.seasons[0];
     const rng = createRng('u20-sparse');
@@ -227,10 +242,64 @@ describe('sim/international/tournaments', () => {
     for (const row of season.standings['competition:fifa-u20-world-cup']) {
       groupCounts.set(row.group!, (groupCounts.get(row.group!) ?? 0) + 1);
     }
-    expect(groupCounts.size).toBe(2);
+    expect(groupCounts.size).toBe(3);
     for (const count of groupCounts.values()) {
-      expect(count).toBe(6);
+      expect(count).toBe(4);
     }
+  });
+
+  it('runs continental U-19/U-20 championships in even years and qualifies winners into next odd-year U-20 World Cup', () => {
+    const state = makeTournamentState(2025, 180); // summer 2026
+    const season2025 = state.seasons[0];
+    const rng2026 = createRng('u20-qualifiers-2026');
+
+    initializeSummerTournaments(state, season2025, rng2026);
+    const continentalU20Ids = [
+      'competition:uefa-u19-championship',
+      'competition:afc-u20-asian-cup',
+      'competition:conmebol-u20-championship',
+      'competition:caf-u20-afcon',
+      'competition:concacaf-u20-championship',
+      'competition:ofc-u19-championship',
+    ];
+    for (const compId of continentalU20Ids) {
+      expect(season2025.competitionClubs[compId]?.length ?? 0).toBeGreaterThanOrEqual(4);
+    }
+
+    for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
+      fakeCompleteWeek(season2025, SEASON_WEEKS + offWeek);
+      advanceSummerTournamentStages(state, season2025, offWeek, rng2026);
+    }
+
+    for (const conf of ['UEFA', 'AFC', 'CONMEBOL', 'CAF', 'CONCACAF', 'OFC']) {
+      expect(state.internationalCycle?.u20Qualifiers?.[`${conf}:2027`]?.length ?? 0).toBeGreaterThanOrEqual(2);
+    }
+
+    // Advance to season 2026-27 (summer 2027 U-20 World Cup) and verify qualifiers flow into the 24-team field.
+    const season2026: Season = {
+      id: '2026-27',
+      year: 2026,
+      currentWeek: SEASON_WEEKS,
+      phase: 'offseason',
+      offseasonWeek: 0,
+      competitionClubs: {},
+      continentalStages: {},
+      fixtures: [],
+      standings: {},
+      matches: {},
+      transfers: [],
+      freeAgentPlayerIds: [],
+      freeAgentStaffIds: [],
+    };
+    state.seasons.push(season2026);
+    state.currentSeasonId = season2026.id;
+
+    initializeSummerTournaments(state, season2026, createRng('u20-wc-2027'));
+    const u20Field = season2026.competitionClubs['competition:fifa-u20-world-cup'];
+    expect(u20Field).toHaveLength(24);
+    // Champions of UEFA U-19 and OFC U-19 must be in the 2027 FIFA U-20 World Cup
+    expect(u20Field).toContain(state.internationalCycle!.u20Qualifiers!['UEFA:2027'][0]);
+    expect(u20Field).toContain(state.internationalCycle!.u20Qualifiers!['OFC:2027'][0]);
   });
 
   it('assigns hosts only to the World Cup and Euro, not other tournaments', () => {
@@ -345,5 +414,93 @@ describe('sim/international/tournaments early draw', () => {
     expect(season.fixtures.some(
       (f) => f.competitionId === WC && (f.homeClubId === deactivated || f.awayClubId === deactivated),
     )).toBe(false);
+  });
+
+  it('selects AFC Asian Cup and biennial AFCON/Gold Cup participants from WCQ continentalQualifiers', () => {
+    // Summer 2027 (seasonYear = 2026): AFC Asian Cup, CAF AFCON, CONCACAF Gold Cup
+    const state = makeTournamentState(2026, 211);
+    const allAfc = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'AFC')
+      .sort((a, b) => b.fifaRank - a.fifaRank) // reverse FIFA order so we prove WCQ overrides FIFA rank
+      .map((t) => t.id);
+    const allCaf = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'CAF')
+      .sort((a, b) => b.fifaRank - a.fifaRank)
+      .map((t) => t.id);
+
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: null,
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      continentalQualifiers: {
+        AFC: allAfc.slice(0, 24),
+        CAF: allCaf.slice(0, 24),
+      },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    const season2026 = state.seasons[0];
+    initializeSummerTournaments(state, season2026, createRng('continental-2027'));
+
+    expect(new Set(season2026.competitionClubs['competition:afc-asian-cup'])).toEqual(
+      new Set(allAfc.slice(0, 24)),
+    );
+    expect(new Set(season2026.competitionClubs['competition:caf-afcon'])).toEqual(
+      new Set(allCaf.slice(0, 24)),
+    );
+
+    // Biennial second AFCON in summer 2029 (seasonYear = 2028) reuses the same WCQ continentalQualifiers
+    const season2028: Season = {
+      ...season2026,
+      id: '2028-29',
+      year: 2028,
+      competitionClubs: {},
+      continentalStages: {},
+      fixtures: [],
+      standings: {},
+      matches: {},
+    };
+    state.seasons.push(season2028);
+    state.currentSeasonId = season2028.id;
+    initializeSummerTournaments(state, season2028, createRng('continental-2029'));
+
+    expect(new Set(season2028.competitionClubs['competition:caf-afcon'])).toEqual(
+      new Set(allCaf.slice(0, 24)),
+    );
+  });
+
+  it('fills Copa America CONCACAF guests from continentalQualifiers.CONCACAF first', () => {
+    // Summer 2028 (seasonYear = 2027): Copa America
+    const state = makeTournamentState(2027, 211);
+    const reverseConcacaf = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'CONCACAF')
+      .sort((a, b) => b.fifaRank - a.fifaRank)
+      .map((t) => t.id);
+
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: null,
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      continentalQualifiers: {
+        CONCACAF: reverseConcacaf.slice(0, 16),
+      },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    const season = state.seasons[0];
+    initializeSummerTournaments(state, season, createRng('copa-guests-2028'));
+    const copaTeams = season.competitionClubs['competition:conmebol-copa-america'] ?? [];
+    expect(copaTeams).toHaveLength(16);
+    for (const guest of reverseConcacaf.slice(0, 6)) {
+      expect(copaTeams).toContain(guest);
+    }
   });
 });

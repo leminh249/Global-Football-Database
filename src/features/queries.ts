@@ -1,3 +1,4 @@
+import { isNationalTeamId, nationalTeamIdFor } from '../domain/teams';
 import type {
   ClubId,
   CompetitionId,
@@ -6,10 +7,14 @@ import type {
   Match,
   MatchEvent,
   MatchId,
+  NationalTeamHonor,
+  NationalTeamId,
+  NationalTeamTier,
   PlayerId,
   RefereeId,
   Season,
   SeasonId,
+  StaffId,
   Standing,
 } from '../domain/types';
 import { getMatchWinner } from '../sim/match/knockout';
@@ -683,4 +688,343 @@ export function getMatchEventLabel(event: MatchEvent, state: GameState): string 
     case 'penalty_shootout_end':
       return event.detail ?? 'Penalty shootout ends';
   }
+}
+
+export interface PlayerInternationalYearRow {
+  year: number;
+  nationalTeamId: NationalTeamId;
+  tier: NationalTeamTier;
+  appearances: number;
+  goals: number;
+  assists: number;
+  ratingSum: number;
+}
+
+export interface NationalTeamHonorWithTeam extends NationalTeamHonor {
+  nationalTeamId: NationalTeamId;
+}
+
+interface InternationalIndex {
+  playerYears: Map<PlayerId, PlayerInternationalYearRow[]>;
+  playerHonors: Map<PlayerId, NationalTeamHonorWithTeam[]>;
+  staffHonors: Map<StaffId, NationalTeamHonorWithTeam[]>;
+  playerTeamIds: Map<PlayerId, NationalTeamId[]>;
+  staffTeamIds: Map<StaffId, NationalTeamId[]>;
+}
+
+const internationalIndexCache = new WeakMap<GameState, { key: string; index: InternationalIndex }>();
+
+const PLACEMENT_ORDER: Record<NationalTeamHonor['placement'], number> = {
+  winner: 0,
+  runner_up: 1,
+  third_place: 2,
+};
+
+function compareHonors(a: NationalTeamHonorWithTeam, b: NationalTeamHonorWithTeam): number {
+  return b.year - a.year
+    || PLACEMENT_ORDER[a.placement] - PLACEMENT_ORDER[b.placement]
+    || a.competitionName.localeCompare(b.competitionName)
+    || a.nationalTeamId.localeCompare(b.nationalTeamId);
+}
+
+function tierForNationalTeam(state: GameState, nationalTeamId: NationalTeamId): NationalTeamTier {
+  const nt = state.nationalTeams?.[nationalTeamId];
+  if (nt) return nt.tier;
+  return nationalTeamId.startsWith('nt:u20:') ? 'u20' : 'senior';
+}
+
+function cacheKeyFor(state: GameState): string {
+  let matchCount = 0;
+  for (const s of state.seasons) {
+    matchCount += Object.keys(s.matches).length;
+  }
+  let honorCount = 0;
+  if (state.nationalTeams) {
+    for (const id in state.nationalTeams) {
+      honorCount += state.nationalTeams[id].honors.length;
+    }
+  }
+  return `${state.updatedAt}|${state.seasons.length}|${matchCount}|${honorCount}`;
+}
+
+function buildInternationalIndex(state: GameState): InternationalIndex {
+  const yearBuckets = new Map<PlayerId, Map<string, PlayerInternationalYearRow>>();
+  const playerTournaments = new Map<PlayerId, Set<string>>();
+  const staffTournaments = new Map<StaffId, Set<string>>();
+  const playerTeamSets = new Map<PlayerId, Set<NationalTeamId>>();
+  const staffTeamSets = new Map<StaffId, Set<NationalTeamId>>();
+
+  const addPlayerTeam = (playerId: PlayerId, ntId: NationalTeamId) => {
+    let set = playerTeamSets.get(playerId);
+    if (!set) {
+      set = new Set();
+      playerTeamSets.set(playerId, set);
+    }
+    set.add(ntId);
+  };
+
+  const addStaffTeam = (staffId: StaffId, ntId: NationalTeamId) => {
+    let set = staffTeamSets.get(staffId);
+    if (!set) {
+      set = new Set();
+      staffTeamSets.set(staffId, set);
+    }
+    set.add(ntId);
+  };
+
+  for (const season of state.seasons) {
+    for (const match of Object.values(season.matches)) {
+      const homeIsNt = isNationalTeamId(match.homeClubId);
+      const awayIsNt = isNationalTeamId(match.awayClubId);
+      if (!homeIsNt && !awayIsNt) continue;
+
+      const parsedYear = Number(match.date.slice(0, 4));
+      const calendarYear = Number.isFinite(parsedYear) && parsedYear > 0 ? parsedYear : season.year;
+
+      const goalsByPlayer = new Map<PlayerId, number>();
+      const assistsByPlayer = new Map<PlayerId, number>();
+      for (const event of match.events) {
+        if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
+        if (event.playerId) {
+          goalsByPlayer.set(event.playerId, (goalsByPlayer.get(event.playerId) ?? 0) + 1);
+        }
+        if (event.relatedPlayerId) {
+          assistsByPlayer.set(event.relatedPlayerId, (assistsByPlayer.get(event.relatedPlayerId) ?? 0) + 1);
+        }
+      }
+
+      const sides: Array<{ ntId: NationalTeamId; lineup: Match['homeLineup']; coachId: StaffId }> = [];
+      if (homeIsNt) sides.push({ ntId: match.homeClubId, lineup: match.homeLineup, coachId: match.homeCoachId });
+      if (awayIsNt) sides.push({ ntId: match.awayClubId, lineup: match.awayLineup, coachId: match.awayCoachId });
+
+      for (const { ntId, lineup, coachId } of sides) {
+        const tier = tierForNationalTeam(state, ntId);
+        const tournamentKey = `${season.id}|${match.competitionId}|${ntId}`;
+
+        if (coachId) {
+          let set = staffTournaments.get(coachId);
+          if (!set) {
+            set = new Set();
+            staffTournaments.set(coachId, set);
+          }
+          set.add(tournamentKey);
+          addStaffTeam(coachId, ntId);
+        }
+
+        const seenInSide = new Set<PlayerId>();
+        for (const playerId of [...lineup.starters, ...lineup.bench]) {
+          if (seenInSide.has(playerId)) continue;
+          seenInSide.add(playerId);
+          const rating = match.playerRatings[playerId];
+          if (typeof rating !== 'number') continue;
+
+          addPlayerTeam(playerId, ntId);
+
+          let tSet = playerTournaments.get(playerId);
+          if (!tSet) {
+            tSet = new Set();
+            playerTournaments.set(playerId, tSet);
+          }
+          tSet.add(tournamentKey);
+
+          let byYear = yearBuckets.get(playerId);
+          if (!byYear) {
+            byYear = new Map();
+            yearBuckets.set(playerId, byYear);
+          }
+          const bucketKey = `${calendarYear}|${ntId}`;
+          const existing = byYear.get(bucketKey);
+          const goals = goalsByPlayer.get(playerId) ?? 0;
+          const assists = assistsByPlayer.get(playerId) ?? 0;
+          if (existing) {
+            existing.appearances += 1;
+            existing.goals += goals;
+            existing.assists += assists;
+            existing.ratingSum = Math.round((existing.ratingSum + rating) * 10) / 10;
+          } else {
+            byYear.set(bucketKey, {
+              year: calendarYear,
+              nationalTeamId: ntId,
+              tier,
+              appearances: 1,
+              goals,
+              assists,
+              ratingSum: Math.round(rating * 10) / 10,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  // Include active squad membership and cap-tied teams for players
+  if (state.nationalTeams) {
+    for (const team of Object.values(state.nationalTeams)) {
+      for (const playerId of team.squadPlayerIds) {
+        addPlayerTeam(playerId, team.id);
+      }
+      if (team.headCoachId) addStaffTeam(team.headCoachId, team.id);
+      if (team.assistantCoachId) addStaffTeam(team.assistantCoachId, team.id);
+    }
+  }
+  for (const player of Object.values(state.players)) {
+    if (player.capTiedCountryId) {
+      const seniorId = nationalTeamIdFor(player.capTiedCountryId, 'senior');
+      if (state.nationalTeams?.[seniorId]) {
+        addPlayerTeam(player.id, seniorId);
+      }
+    }
+  }
+
+  // Include nationalTeamId & nationalTeamHistory for staff
+  const staffSeasonTeamSets = new Map<StaffId, Set<string>>();
+  for (const member of Object.values(state.staff)) {
+    if (member.nationalTeamId) {
+      addStaffTeam(member.id, member.nationalTeamId);
+    }
+    for (const entry of member.nationalTeamHistory ?? []) {
+      addStaffTeam(member.id, entry.nationalTeamId);
+      let set = staffSeasonTeamSets.get(member.id);
+      if (!set) {
+        set = new Set();
+        staffSeasonTeamSets.set(member.id, set);
+      }
+      set.add(`${entry.seasonId}|${entry.nationalTeamId}`);
+    }
+  }
+
+  // Resolve honors for players and staff from nationalTeams[].honors
+  const playerHonors = new Map<PlayerId, NationalTeamHonorWithTeam[]>();
+  const staffHonors = new Map<StaffId, NationalTeamHonorWithTeam[]>();
+
+  if (state.nationalTeams) {
+    const teamHonorsList: NationalTeamHonorWithTeam[] = [];
+    for (const team of Object.values(state.nationalTeams)) {
+      for (const honor of team.honors) {
+        teamHonorsList.push({ ...honor, nationalTeamId: team.id });
+      }
+    }
+
+    if (teamHonorsList.length > 0) {
+      for (const [playerId, participated] of playerTournaments) {
+        const matched: NationalTeamHonorWithTeam[] = [];
+        const seen = new Set<string>();
+        for (const honor of teamHonorsList) {
+          const tKey = `${honor.seasonId}|${honor.competitionId}|${honor.nationalTeamId}`;
+          if (!participated.has(tKey)) continue;
+          const dedupKey = `${tKey}|${honor.placement}`;
+          if (seen.has(dedupKey)) continue;
+          seen.add(dedupKey);
+          matched.push(honor);
+        }
+        if (matched.length > 0) {
+          matched.sort(compareHonors);
+          playerHonors.set(playerId, matched);
+        }
+      }
+
+      const staffCandidates = new Set<StaffId>([
+        ...staffTournaments.keys(),
+        ...staffSeasonTeamSets.keys(),
+      ]);
+      for (const staffId of staffCandidates) {
+        const coachedMatches = staffTournaments.get(staffId);
+        const seasonTeams = staffSeasonTeamSets.get(staffId);
+        const matched: NationalTeamHonorWithTeam[] = [];
+        const seen = new Set<string>();
+        for (const honor of teamHonorsList) {
+          const tKey = `${honor.seasonId}|${honor.competitionId}|${honor.nationalTeamId}`;
+          const stKey = `${honor.seasonId}|${honor.nationalTeamId}`;
+          if (!coachedMatches?.has(tKey) && !seasonTeams?.has(stKey)) continue;
+          const dedupKey = `${tKey}|${honor.placement}`;
+          if (seen.has(dedupKey)) continue;
+          seen.add(dedupKey);
+          matched.push(honor);
+        }
+        if (matched.length > 0) {
+          matched.sort(compareHonors);
+          staffHonors.set(staffId, matched);
+        }
+      }
+    }
+  }
+
+  const playerYears = new Map<PlayerId, PlayerInternationalYearRow[]>();
+  for (const [playerId, byYear] of yearBuckets) {
+    const rows = [...byYear.values()].sort((a, b) => (
+      b.year - a.year
+      || (a.tier === b.tier ? 0 : a.tier === 'senior' ? -1 : 1)
+      || a.nationalTeamId.localeCompare(b.nationalTeamId)
+    ));
+    playerYears.set(playerId, rows);
+  }
+
+  const sortTeamIds = (set: Set<NationalTeamId>): NationalTeamId[] => (
+    [...set].sort((a, b) => {
+      const tierA = tierForNationalTeam(state, a);
+      const tierB = tierForNationalTeam(state, b);
+      if (tierA !== tierB) return tierA === 'senior' ? -1 : 1;
+      return a.localeCompare(b);
+    })
+  );
+
+  const playerTeamIds = new Map<PlayerId, NationalTeamId[]>();
+  for (const [playerId, set] of playerTeamSets) {
+    playerTeamIds.set(playerId, sortTeamIds(set));
+  }
+
+  const staffTeamIds = new Map<StaffId, NationalTeamId[]>();
+  for (const [staffId, set] of staffTeamSets) {
+    staffTeamIds.set(staffId, sortTeamIds(set));
+  }
+
+  return { playerYears, playerHonors, staffHonors, playerTeamIds, staffTeamIds };
+}
+
+function getInternationalIndex(state: GameState): InternationalIndex {
+  const key = cacheKeyFor(state);
+  const cached = internationalIndexCache.get(state);
+  if (cached && cached.key === key) return cached.index;
+  const index = buildInternationalIndex(state);
+  internationalIndexCache.set(state, { key, index });
+  return index;
+}
+
+const EMPTY_YEAR_ROWS: PlayerInternationalYearRow[] = [];
+const EMPTY_HONORS: NationalTeamHonorWithTeam[] = [];
+const EMPTY_TEAM_IDS: NationalTeamId[] = [];
+
+export function getPlayerInternationalHistory(
+  state: GameState,
+  playerId: PlayerId,
+): PlayerInternationalYearRow[] {
+  return getInternationalIndex(state).playerYears.get(playerId) ?? EMPTY_YEAR_ROWS;
+}
+
+export function getPlayerNationalHonors(
+  state: GameState,
+  playerId: PlayerId,
+): NationalTeamHonorWithTeam[] {
+  return getInternationalIndex(state).playerHonors.get(playerId) ?? EMPTY_HONORS;
+}
+
+export function getStaffNationalHonors(
+  state: GameState,
+  staffId: StaffId,
+): NationalTeamHonorWithTeam[] {
+  return getInternationalIndex(state).staffHonors.get(staffId) ?? EMPTY_HONORS;
+}
+
+export function getPlayerNationalTeamIds(
+  state: GameState,
+  playerId: PlayerId,
+): NationalTeamId[] {
+  return getInternationalIndex(state).playerTeamIds.get(playerId) ?? EMPTY_TEAM_IDS;
+}
+
+export function getStaffNationalTeamIds(
+  state: GameState,
+  staffId: StaffId,
+): NationalTeamId[] {
+  return getInternationalIndex(state).staffTeamIds.get(staffId) ?? EMPTY_TEAM_IDS;
 }

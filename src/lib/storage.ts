@@ -229,16 +229,23 @@ export async function saveWorld(
       tx.objectStore('worlds').getKey(id),
       scalarsStore.get(id),
     ]);
+    // A rollover delta patches the outgoing season but leaves the world in the
+    // incoming one: its scalars describe the new player set, so subsequent
+    // weekly deltas must see the new season id in the scalar metadata.
+    const rolloverSeasonId = delta.rollover?.newSeason.id;
     if (
       baseKey !== undefined
       && existingMeta
-      && existingMeta.baseSeasonId === delta.seasonId
-      && existingMeta.playerCount === delta.playerCount
-      && existingMeta.playerOrderHash === delta.playerOrderHash
+      && (rolloverSeasonId || (
+        existingMeta.baseSeasonId === delta.seasonId
+        && existingMeta.playerCount === delta.playerCount
+        && existingMeta.playerOrderHash === delta.playerOrderHash
+      ))
     ) {
       const lastCursor = await deltasStore.openKeyCursor(worldDeltaRange(id), 'prev');
       const nextSeq = lastCursor ? lastCursor.key[1] + 1 : 1;
       const { stored, scalars } = stripPlayerScalars({ ...delta, updatedAt: now });
+      scalars.baseSeasonId = rolloverSeasonId ?? delta.seasonId;
       await deltasStore.put(stored, [id, nextSeq]);
       await scalarsStore.put(scalars, id);
       savedIncrementally = true;

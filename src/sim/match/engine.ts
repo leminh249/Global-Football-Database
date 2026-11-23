@@ -7,6 +7,7 @@ import type {
   Fixture,
   Lineup,
   Match,
+  MatchAddedTime,
   MatchEvent,
   MatchStats,
   Player,
@@ -229,12 +230,58 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
   const events: MatchEvent[] = [];
   let eventSequence = 0;
+  let currentStoppageMinute: number | undefined;
+  let halfStoppageScore = 0;
+
   const pushEvent = (event: Omit<MatchEvent, 'id'>): void => {
+    const withStoppage: Omit<MatchEvent, 'id'> =
+      currentStoppageMinute !== undefined && event.stoppageMinute === undefined
+        ? { ...event, stoppageMinute: currentStoppageMinute }
+        : event;
     events.push({
       id: `event:${fixture.id}:${String(eventSequence).padStart(4, '0')}`,
-      ...event,
+      ...withStoppage,
     });
     eventSequence += 1;
+
+    if (currentStoppageMinute === undefined) {
+      switch (event.type) {
+        case 'goal':
+        case 'penalty_goal':
+        case 'own_goal':
+        case 'substitution':
+          halfStoppageScore += 0.5;
+          break;
+        case 'red_card':
+        case 'second_yellow':
+          halfStoppageScore += 1;
+          break;
+        case 'injury':
+          halfStoppageScore += 1.5;
+          break;
+        case 'var_goal_disallowed':
+        case 'var_goal_awarded':
+        case 'var_penalty_awarded':
+        case 'var_penalty_cancelled':
+        case 'var_red_card':
+        case 'var_card_overturned':
+          halfStoppageScore += 2;
+          break;
+        default:
+          break;
+      }
+    }
+  };
+
+  const computeAddedTime = (half: 'h1' | 'h2' | 'et1' | 'et2'): number => {
+    const base = half === 'h2'
+      ? rng.int(2, 5) + Math.round(halfStoppageScore * 0.7)
+      : half === 'h1'
+        ? rng.int(1, 3) + Math.round(halfStoppageScore * 0.6)
+        : rng.int(1, 3) + Math.round(halfStoppageScore * 0.6);
+    const spikeChance = half === 'h2' ? 0.08 : half === 'h1' ? 0.05 : 0.04;
+    const spike = rng.chance(spikeChance) ? rng.int(2, 7) : 0;
+    return clamp(base + spike, 1, 15);
   };
 
   const minutesByPlayer = new Map<PlayerId, number>();
@@ -719,8 +766,8 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     replacePlayer(side, off.id, on.id, minute);
   };
 
-  const liveEffectiveness = (side: SideState): number => {
-    const currentAvgFit = averageFitness(side.active);
+  const liveEffectiveness = (side: SideState, fitnessSum: number): number => {
+    const currentAvgFit = fitnessSum / side.active.length;
     const fatigueFactor = clamp(0.86 + 0.14 * (currentAvgFit / side.initialAvgFitness), 0.84, 1.03);
     const missingPlayers = Math.max(0, 11 - side.active.length);
     const manpowerFactor = Math.max(0.55, 1 - missingPlayers * 0.085);
@@ -728,20 +775,26 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   };
 
   const simulateMinute = (minute: number): void => {
+    let homeFitnessSum = 0;
+    let awayFitnessSum = 0;
     for (let s = 0; s < 2; s += 1) {
       const side = sides[s];
       const active = side.active;
       const mins = side.activeMins;
       const drain = side.activeDrain;
+      let fitnessSum = 0;
       for (let i = 0, len = active.length; i < len; i += 1) {
         mins[i] += 1;
         const nextFit = active[i].fitness - drain[i];
         active[i].fitness = nextFit > 0 ? nextFit : 0;
+        fitnessSum += active[i].fitness;
       }
+      if (s === 0) homeFitnessSum = fitnessSum;
+      else awayFitnessSum = fitnessSum;
     }
 
-    const homeLive = liveEffectiveness(home);
-    const awayLive = liveEffectiveness(away);
+    const homeLive = liveEffectiveness(home, homeFitnessSum);
+    const awayLive = liveEffectiveness(away, awayFitnessSum);
     const effHomeMid = homeStrength.midfield * homeLive;
     const effAwayMid = awayStrength.midfield * awayLive;
     const homeChance = clamp(
@@ -781,16 +834,37 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     injurePlayer(away, minute);
   };
 
-  for (let minute = 1; minute <= 90; minute += 1) {
-    simulateMinute(minute);
-    if (minute === 45) {
-      pushEvent({ minute, type: 'half_time', scoreAfter: scoreAfter() });
+  const runStoppageTime = (baseMinute: number, addedMinutes: number): void => {
+    for (let s = 1; s <= addedMinutes; s += 1) {
+      currentStoppageMinute = s;
+      simulateMinute(baseMinute);
     }
+    currentStoppageMinute = undefined;
+  };
+
+  for (let minute = 1; minute <= 45; minute += 1) {
+    simulateMinute(minute);
+  }
+  const firstHalfAdded = computeAddedTime('h1');
+  runStoppageTime(45, firstHalfAdded);
+  pushEvent({ minute: 45, type: 'half_time', scoreAfter: scoreAfter() });
+  halfStoppageScore = 0;
+
+  for (let minute = 46; minute <= 90; minute += 1) {
+    simulateMinute(minute);
     if (minute === 60 || minute === 70 || minute === 80 || minute === 85) {
       substitute(home, minute);
       substitute(away, minute);
     }
   }
+  const secondHalfAdded = computeAddedTime('h2');
+  runStoppageTime(90, secondHalfAdded);
+  halfStoppageScore = 0;
+
+  const addedTime: MatchAddedTime = {
+    firstHalf: firstHalfAdded,
+    secondHalf: secondHalfAdded,
+  };
 
   let duration: 90 | 120 = 90;
   let homePenaltyScore: number | null = null;
@@ -806,7 +880,18 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
       duration = 120;
       pushEvent({ minute: 90, type: 'note', detail: 'End of 90 minutes' });
       pushEvent({ minute: 90, type: 'extra_time_start' });
-      for (let minute = 91; minute <= 120; minute += 1) simulateMinute(minute);
+      halfStoppageScore = 0;
+      for (let minute = 91; minute <= 105; minute += 1) simulateMinute(minute);
+      const extraFirstHalfAdded = computeAddedTime('et1');
+      runStoppageTime(105, extraFirstHalfAdded);
+      addedTime.extraFirstHalf = extraFirstHalfAdded;
+
+      halfStoppageScore = 0;
+      for (let minute = 106; minute <= 120; minute += 1) simulateMinute(minute);
+      const extraSecondHalfAdded = computeAddedTime('et2');
+      runStoppageTime(120, extraSecondHalfAdded);
+      addedTime.extraSecondHalf = extraSecondHalfAdded;
+
       pushEvent({ minute: 120, type: 'extra_time_end', scoreAfter: scoreAfter() });
 
       const aggregateAfterExtraTime = {
@@ -912,9 +997,10 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     homeCoachId: homeCoach.id,
     awayCoachId: awayCoach.id,
     refereeId: input.referee.id,
-    events: [...events].sort((a, b) => a.minute - b.minute),
+    events: [...events],
     stats: { home: home.stats, away: away.stats },
     playerRatings,
+    addedTime,
   };
 
   return { match, playerUpdates, refereeUpdate };

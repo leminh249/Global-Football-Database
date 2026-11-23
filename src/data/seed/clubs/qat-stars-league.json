@@ -208,5 +208,47 @@
     "competitionId": "competition:qat-stars-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:qat-qat-al-sailiya",
+    "name": "Al-Sailiya SC",
+    "shortName": "Al-Sailiya",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Hamad bin Khalifa Stadium",
+    "capacity": 12000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#0000FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-qat-al-sailiya.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-qat-al-shahaniya",
+    "name": "Al-Shahaniya SC",
+    "shortName": "Al-Shahaniya",
+    "countryId": "country:qat",
+    "city": "Al Shahaniya",
+    "stadium": "Grand Hamad Stadium",
+    "capacity": 13000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#0042FF",
+      "secondary": "#FF0000"
+    },
+    "logo": "/assets/clubs/qat-qat-al-shahaniya.svg",
+    "reputation": 62,
+    "transferBudget": 1200000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:qat-stars-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

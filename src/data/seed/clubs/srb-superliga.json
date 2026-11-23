@@ -166,5 +166,173 @@
     "competitionId": "competition:srb-superliga",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:srb-zeleznicar-pancevo",
+    "name": "FK Železničar Pančevo",
+    "shortName": "Železničar Pančevo",
+    "countryId": "country:srb",
+    "city": "Pančevo",
+    "stadium": "SC Mladost Stadium",
+    "capacity": 2967,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000060"
+    },
+    "logo": "/assets/clubs/srb-zeleznicar-pancevo.svg",
+    "reputation": 67,
+    "transferBudget": 2600000,
+    "wageBudget": 5700000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-novi-pazar",
+    "name": "FK Novi Pazar",
+    "shortName": "Novi Pazar",
+    "countryId": "country:srb",
+    "city": "Novi Pazar",
+    "stadium": "Novi Pazar City Stadium",
+    "capacity": 10000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-novi-pazar.svg",
+    "reputation": 66,
+    "transferBudget": 2400000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-ofk-beograd",
+    "name": "OFK Beograd",
+    "shortName": "OFK Beograd",
+    "countryId": "country:srb",
+    "city": "Belgrade",
+    "stadium": "Omladinski Stadium",
+    "capacity": 10600,
+    "founded": 1911,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-ofk-beograd.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-radnik-surdulica",
+    "name": "FK Radnik Surdulica",
+    "shortName": "Radnik Surdulica",
+    "countryId": "country:srb",
+    "city": "Surdulica",
+    "stadium": "Surdulica City Stadium",
+    "capacity": 3312,
+    "founded": 1926,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#800000"
+    },
+    "logo": "/assets/clubs/srb-radnik-surdulica.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4400000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-radnicki-1923",
+    "name": "FK Radnički 1923",
+    "shortName": "Radnički 1923",
+    "countryId": "country:srb",
+    "city": "Kragujevac",
+    "stadium": "Čika Dača Stadium",
+    "capacity": 15100,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/srb-radnicki-1923.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 3900000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-imt",
+    "name": "FK IMT",
+    "shortName": "IMT",
+    "countryId": "country:srb",
+    "city": "New Belgrade",
+    "stadium": "Lagator Stadium",
+    "capacity": 8030,
+    "founded": 1953,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/srb-imt.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-mladost-lucani",
+    "name": "FK Mladost Lučani",
+    "shortName": "Mladost Lučani",
+    "countryId": "country:srb",
+    "city": "Lučani",
+    "stadium": "SRC Mr Radoš Milovanović",
+    "capacity": 6000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-mladost-lucani.svg",
+    "reputation": 63,
+    "transferBudget": 1650000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-javor-ivanjica",
+    "name": "FK Javor Ivanjica",
+    "shortName": "Javor Ivanjica",
+    "countryId": "country:srb",
+    "city": "Ivanjica",
+    "stadium": "Javor Stadium",
+    "capacity": 5000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/srb-javor-ivanjica.svg",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:srb-superliga",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

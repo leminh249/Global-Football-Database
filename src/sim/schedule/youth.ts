@@ -1,6 +1,7 @@
 import type {
   ClubId,
   CompetitionId,
+  Confederation,
   Fixture,
   FixtureStage,
   GameState,
@@ -10,6 +11,7 @@ import type {
 import { getMatchWinner } from '../match/knockout';
 import type { Rng } from '../rng';
 import { getWeekDate } from './calendar';
+import { computeConfederationCoefficientTable } from './coefficients';
 import { CONFEDERATION_PYRAMIDS, type ConfederationPyramidConfig } from './continental';
 
 export const YOUTH_LEAGUE_ID: CompetitionId = 'competition:uefa-youth-league';
@@ -211,13 +213,15 @@ export const CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
   'competition:ang-girabola': 1,
   'competition:tan-premier-league': 1,
 
-  // OFC (16 slots across 6 nations)
-  'competition:nzl-national-league': 4,
-  'competition:fij-premier-league': 4,
-  'competition:sol-telekom-s-league': 2,
-  'competition:ncl-super-ligue': 2,
-  'competition:tah-ligue-1': 2,
-  'competition:png-national-soccer-league': 2,
+  // OFC (32 slots across 8 nations)
+  'competition:nzl-national-league': 6,
+  'competition:fij-premier-league': 6,
+  'competition:sol-telekom-s-league': 4,
+  'competition:ncl-super-ligue': 4,
+  'competition:tah-ligue-1': 3,
+  'competition:png-national-soccer-league': 3,
+  'competition:van-national-super-league': 3,
+  'competition:sam-national-league': 3,
 };
 
 export const EXISTING_CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> = {
@@ -253,10 +257,60 @@ export const EXISTING_CONFEDERATION_YOUTH_SLOTS: Record<CompetitionId, number> =
   'competition:mar-botola-pro': 9,
   'competition:rsa-premiership': 7,
   'competition:alg-ligue-1': 7,
-  // OFC (16 slots)
-  'competition:nzl-national-league': 8,
-  'competition:fij-premier-league': 8,
+  // OFC (32 slots)
+  'competition:nzl-national-league': 16,
+  'competition:fij-premier-league': 16,
 };
+
+/**
+ * Ranked youth slot packages per confederation (each sums to 32 clubs = 8 groups of 4).
+ * Assigned dynamically by confederation league coefficient ranking rather than fixed league IDs.
+ */
+export const CONFEDERATION_YOUTH_SLOT_PACKAGES: Record<Confederation, readonly number[]> = {
+  UEFA: [2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  CONMEBOL: [6, 6, 4, 3, 3, 3, 2, 2, 2, 1],
+  CONCACAF: [7, 7, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1],
+  AFC: [5, 5, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1],
+  CAF: [5, 5, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1],
+  OFC: [6, 6, 4, 4, 3, 3, 3, 3],
+};
+
+/**
+ * Distributes a confederation's youth club slots across domestic top-tier leagues
+ * ordered by confederation league coefficient rankings.
+ */
+export function buildRankedYouthSlotTable(
+  config: ConfederationPyramidConfig,
+  rankedLeagueIds: readonly CompetitionId[],
+  leagueClubCounts?: ReadonlyMap<CompetitionId, number>,
+): Record<CompetitionId, number> {
+  const packages = CONFEDERATION_YOUTH_SLOT_PACKAGES[config.confederation];
+  const slotTable: Record<CompetitionId, number> = {};
+  const capacity = (leagueId: CompetitionId) => (
+    leagueClubCounts ? (leagueClubCounts.get(leagueId) ?? 0) : Infinity
+  );
+
+  rankedLeagueIds.forEach((leagueId, index) => {
+    const base = packages[index] ?? 0;
+    slotTable[leagueId] = Math.min(base, capacity(leagueId));
+  });
+
+  // Redistribute unallocated slots (e.g. smaller worlds or leagues with fewer clubs)
+  // across ranked leagues that still have available clubs.
+  let remaining = config.youthClubCount
+    - rankedLeagueIds.reduce((sum, id) => sum + (slotTable[id] ?? 0), 0);
+  while (remaining > 0) {
+    const eligible = rankedLeagueIds.filter((id) => (slotTable[id] ?? 0) < capacity(id));
+    if (eligible.length === 0) break;
+    for (const leagueId of eligible) {
+      if (remaining === 0) break;
+      slotTable[leagueId] = (slotTable[leagueId] ?? 0) + 1;
+      remaining -= 1;
+    }
+  }
+
+  return slotTable;
+}
 
 export function selectConfederationYouthClubs(
   config: ConfederationPyramidConfig,
@@ -268,19 +322,26 @@ export function selectConfederationYouthClubs(
   const selected: ClubId[] = [];
   const selectedSet = new Set<ClubId>();
 
-  // Determine domestic leagues in this confederation
-  const leagueIds = Object.keys(config.slots) as CompetitionId[];
+  // Rank confederation top-tier domestic leagues by 5-year coefficient table.
+  const coefficientRows = computeConfederationCoefficientTable(config, {
+    countries: state.countries,
+    competitions: state.competitions,
+    clubs: state.clubs,
+    seasons: state.seasons,
+    currentYear: season.year,
+  });
 
-  const hasExpandedLeagues = leagueIds.some(
-    (leagueId) => !(leagueId in EXISTING_CONFEDERATION_YOUTH_SLOTS)
-      && Boolean(season.competitionClubs[leagueId]?.length),
+  const rankedLeagueIds = coefficientRows
+    .map((row) => row.competitionId)
+    .filter((leagueId) => (season.competitionClubs[leagueId]?.length ?? 0) > 0);
+
+  const leagueClubCounts = new Map<CompetitionId, number>(
+    rankedLeagueIds.map((leagueId) => [leagueId, (season.competitionClubs[leagueId] ?? []).length]),
   );
 
-  const slotsTable = hasExpandedLeagues
-    ? CONFEDERATION_YOUTH_SLOTS
-    : EXISTING_CONFEDERATION_YOUTH_SLOTS;
+  const slotsTable = buildRankedYouthSlotTable(config, rankedLeagueIds, leagueClubCounts);
 
-  for (const leagueId of leagueIds) {
+  for (const leagueId of rankedLeagueIds) {
     const slots = slotsTable[leagueId] ?? 0;
     if (slots <= 0) continue;
 

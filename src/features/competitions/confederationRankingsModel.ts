@@ -40,7 +40,7 @@ export function getConfederationTierMeta(
   }> = [
     { tier: 'c1', code: 'C1', compId: config?.c1, qualifyingTies: config?.qualifyingTies.c1 ?? 0 },
     { tier: 'c2', code: 'C2', compId: config?.c2, qualifyingTies: config?.qualifyingTies.c2 ?? 0 },
-    { tier: 'c3', code: 'C3', compId: config?.c3, qualifyingTies: 0 },
+    { tier: 'c3', code: 'C3', compId: config?.c3, qualifyingTies: config?.qualifyingTies.c3 ?? 0 },
   ];
 
   return entries.map(({ tier, code, compId, qualifyingTies }) => {

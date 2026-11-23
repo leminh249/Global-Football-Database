@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:mlt-hamrun-spartans",
+    "name": "Ħamrun Spartans F.C.",
+    "shortName": "Ħamrun Spartans",
+    "countryId": "country:mlt",
+    "city": "Ħamrun",
+    "stadium": "Victor Tedesco Stadium",
+    "capacity": 1962,
+    "founded": 1907,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mlt-hamrun-spartans.svg",
+    "reputation": 65,
+    "transferBudget": 900000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-floriana",
+    "name": "Floriana F.C.",
+    "shortName": "Floriana",
+    "countryId": "country:mlt",
+    "city": "Floriana",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1894,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-floriana.png",
+    "reputation": 64,
+    "transferBudget": 850000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-valletta",
+    "name": "Valletta F.C.",
+    "shortName": "Valletta",
+    "countryId": "country:mlt",
+    "city": "Valletta",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1903,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-valletta.png",
+    "reputation": 62,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-birkirkara",
+    "name": "Birkirkara F.C.",
+    "shortName": "Birkirkara",
+    "countryId": "country:mlt",
+    "city": "Birkirkara",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-birkirkara.png",
+    "reputation": 62,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-hibernians",
+    "name": "Hibernians F.C.",
+    "shortName": "Hibernians",
+    "countryId": "country:mlt",
+    "city": "Paola",
+    "stadium": "Hibernians Stadium",
+    "capacity": 2968,
+    "founded": 1935,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-hibernians.png",
+    "reputation": 61,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-marsaxlokk",
+    "name": "Marsaxlokk F.C.",
+    "shortName": "Marsaxlokk",
+    "countryId": "country:mlt",
+    "city": "Marsaxlokk",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1949,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-marsaxlokk.png",
+    "reputation": 59,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-sliema-wanderers",
+    "name": "Sliema Wanderers F.C.",
+    "shortName": "Sliema Wanderers",
+    "countryId": "country:mlt",
+    "city": "Sliema",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1909,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-sliema-wanderers.png",
+    "reputation": 59,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-gzira-united",
+    "name": "Gżira United F.C.",
+    "shortName": "Gżira United",
+    "countryId": "country:mlt",
+    "city": "Gżira",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1953,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-gzira-united.jpg",
+    "reputation": 56,
+    "transferBudget": 450000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-mosta",
+    "name": "Mosta F.C.",
+    "shortName": "Mosta",
+    "countryId": "country:mlt",
+    "city": "Mosta",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1935,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-mosta.png",
+    "reputation": 55,
+    "transferBudget": 420000,
+    "wageBudget": 950000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-balzan",
+    "name": "Balzan F.C.",
+    "shortName": "Balzan",
+    "countryId": "country:mlt",
+    "city": "Balzan",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-balzan.jpg",
+    "reputation": 54,
+    "transferBudget": 380000,
+    "wageBudget": 850000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-zabbar-st-patrick",
+    "name": "Żabbar St. Patrick F.C.",
+    "shortName": "Żabbar St. Patrick",
+    "countryId": "country:mlt",
+    "city": "Żabbar",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-zabbar-st-patrick.png",
+    "reputation": 53,
+    "transferBudget": 350000,
+    "wageBudget": 800000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mlt-birzebbuga-st-peters",
+    "name": "Birżebbuġa St. Peter's F.C.",
+    "shortName": "Birżebbuġa",
+    "countryId": "country:mlt",
+    "city": "Birżebbuġa",
+    "stadium": "Ta' Qali National Stadium",
+    "capacity": 16997,
+    "founded": 2007,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mlt-birzebbuga-st-peters.png",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 700000,
+    "competitionId": "competition:mlt-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

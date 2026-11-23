@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:smr-tre-fiori",
+    "name": "Tre Fiori FC",
+    "shortName": "Tre Fiori",
+    "countryId": "country:smr",
+    "city": "Fiorentino",
+    "stadium": "Campo Sportivo di Fiorentino",
+    "capacity": 700,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-tre-fiori.png",
+    "reputation": 65,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-virtus",
+    "name": "AC Virtus",
+    "shortName": "Virtus",
+    "countryId": "country:smr",
+    "city": "Acquaviva",
+    "stadium": "Campo Sportivo di Acquaviva",
+    "capacity": 2000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-virtus.svg",
+    "reputation": 64,
+    "transferBudget": 380000,
+    "wageBudget": 850000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-tre-penne",
+    "name": "SP Tre Penne",
+    "shortName": "Tre Penne",
+    "countryId": "country:smr",
+    "city": "San Marino",
+    "stadium": "Campo Sportivo di Fonte dell'Ovo",
+    "capacity": 500,
+    "founded": 1958,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-tre-penne.png",
+    "reputation": 63,
+    "transferBudget": 350000,
+    "wageBudget": 800000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-la-fiorita",
+    "name": "SP La Fiorita",
+    "shortName": "La Fiorita",
+    "countryId": "country:smr",
+    "city": "Montegiardino",
+    "stadium": "Campo Sportivo di Montegiardino",
+    "capacity": 500,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-la-fiorita.png",
+    "reputation": 62,
+    "transferBudget": 330000,
+    "wageBudget": 750000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-folgore-falciano",
+    "name": "SS Folgore Falciano Calcio",
+    "shortName": "Folgore",
+    "countryId": "country:smr",
+    "city": "Falciano",
+    "stadium": "Campo Sportivo di Serravalle B",
+    "capacity": 1200,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-folgore-falciano.png",
+    "reputation": 61,
+    "transferBudget": 300000,
+    "wageBudget": 700000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-domagnano",
+    "name": "FC Domagnano",
+    "shortName": "Domagnano",
+    "countryId": "country:smr",
+    "city": "Domagnano",
+    "stadium": "Campo Sportivo di Domagnano",
+    "capacity": 1000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-domagnano.png",
+    "reputation": 59,
+    "transferBudget": 250000,
+    "wageBudget": 600000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-fiorentino",
+    "name": "FC Fiorentino",
+    "shortName": "Fiorentino",
+    "countryId": "country:smr",
+    "city": "Fiorentino",
+    "stadium": "Campo Sportivo di Fiorentino",
+    "capacity": 700,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-fiorentino.png",
+    "reputation": 57,
+    "transferBudget": 220000,
+    "wageBudget": 500000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-cosmos",
+    "name": "S.S. Cosmos",
+    "shortName": "Cosmos",
+    "countryId": "country:smr",
+    "city": "Serravalle",
+    "stadium": "San Marino Stadium",
+    "capacity": 6664,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-cosmos.png",
+    "reputation": 56,
+    "transferBudget": 200000,
+    "wageBudget": 480000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-juvenes-dogana",
+    "name": "AC Juvenes/Dogana",
+    "shortName": "Juvenes/Dogana",
+    "countryId": "country:smr",
+    "city": "Dogana",
+    "stadium": "Campo Sportivo di Dogana",
+    "capacity": 500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-juvenes-dogana.png",
+    "reputation": 55,
+    "transferBudget": 190000,
+    "wageBudget": 450000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-libertas",
+    "name": "AC Libertas",
+    "shortName": "Libertas",
+    "countryId": "country:smr",
+    "city": "Borgo Maggiore",
+    "stadium": "Campo Sportivo di Borgo Maggiore",
+    "capacity": 1000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-libertas.png",
+    "reputation": 54,
+    "transferBudget": 170000,
+    "wageBudget": 400000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-pennarossa",
+    "name": "SS Pennarossa",
+    "shortName": "Pennarossa",
+    "countryId": "country:smr",
+    "city": "Chiesanuova",
+    "stadium": "Campo Sportivo di Chiesanuova",
+    "capacity": 300,
+    "founded": 1964,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-pennarossa.png",
+    "reputation": 53,
+    "transferBudget": 160000,
+    "wageBudget": 380000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-san-giovanni",
+    "name": "AS San Giovanni",
+    "shortName": "San Giovanni",
+    "countryId": "country:smr",
+    "city": "San Giovanni sotto le Penne",
+    "stadium": "Campo Sportivo di San Giovanni",
+    "capacity": 300,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-san-giovanni.png",
+    "reputation": 52,
+    "transferBudget": 150000,
+    "wageBudget": 350000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-faetano",
+    "name": "SC Faetano",
+    "shortName": "Faetano",
+    "countryId": "country:smr",
+    "city": "Faetano",
+    "stadium": "Campo Sportivo di Faetano",
+    "capacity": 500,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-faetano.png",
+    "reputation": 51,
+    "transferBudget": 140000,
+    "wageBudget": 330000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:smr-cailungo",
+    "name": "SP Cailungo",
+    "shortName": "Cailungo",
+    "countryId": "country:smr",
+    "city": "Cailungo",
+    "stadium": "Campo Sportivo di Fonte dell'Ovo",
+    "capacity": 500,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/smr-cailungo.png",
+    "reputation": 50,
+    "transferBudget": 130000,
+    "wageBudget": 300000,
+    "competitionId": "competition:smr-campionato",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

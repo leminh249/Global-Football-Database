@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:atg-grenades",
+    "name": "Grenades F.C.",
+    "shortName": "Grenades",
+    "countryId": "country:atg",
+    "city": "St. John's",
+    "stadium": "Antigua Recreation Ground",
+    "capacity": 9000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-grenades.jpg",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-all-saints-united",
+    "name": "All Saints United F.C.",
+    "shortName": "All Saints United",
+    "countryId": "country:atg",
+    "city": "Piggotts",
+    "stadium": "Sir Vivian Richards Stadium",
+    "capacity": 10000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-all-saints-united.jpg",
+    "reputation": 57,
+    "transferBudget": 550000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-old-road",
+    "name": "Old Road F.C.",
+    "shortName": "Old Road",
+    "countryId": "country:atg",
+    "city": "Old Road",
+    "stadium": "Antigua Recreation Ground",
+    "capacity": 9000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-old-road.png",
+    "reputation": 54,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-hoppers",
+    "name": "Hoppers F.C.",
+    "shortName": "Hoppers",
+    "countryId": "country:atg",
+    "city": "St. John's",
+    "stadium": "Antigua Recreation Ground",
+    "capacity": 9000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/atg-hoppers.svg",
+    "reputation": 53,
+    "transferBudget": 430000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-pigotts-bullets",
+    "name": "Pigotts Bullets F.C.",
+    "shortName": "Pigotts Bullets",
+    "countryId": "country:atg",
+    "city": "Piggotts",
+    "stadium": "Piggotts Sports Ground",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-pigotts-bullets.svg",
+    "reputation": 51,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-green-city",
+    "name": "Green City F.C.",
+    "shortName": "Green City",
+    "countryId": "country:atg",
+    "city": "Bendals",
+    "stadium": "Antigua State College Football Field",
+    "capacity": 200,
+    "founded": 2005,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-green-city.png",
+    "reputation": 50,
+    "transferBudget": 340000,
+    "wageBudget": 850000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-parham",
+    "name": "Parham F.C.",
+    "shortName": "Parham",
+    "countryId": "country:atg",
+    "city": "Parham",
+    "stadium": "Parham Field",
+    "capacity": 1000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-parham.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-five-islands",
+    "name": "Five Islands F.C.",
+    "shortName": "Five Islands",
+    "countryId": "country:atg",
+    "city": "Five Islands",
+    "stadium": "Five Islands School Ground",
+    "capacity": 200,
+    "founded": 1977,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-five-islands.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-sap",
+    "name": "SAP F.C.",
+    "shortName": "SAP",
+    "countryId": "country:atg",
+    "city": "Bolans",
+    "stadium": "Antigua Recreation Ground",
+    "capacity": 9000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/atg-sap.svg",
+    "reputation": 47,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:atg-ottos-rangers",
+    "name": "Ottos Rangers FC",
+    "shortName": "Ottos Rangers",
+    "countryId": "country:atg",
+    "city": "Piggotts",
+    "stadium": "ABFA Technical Centre",
+    "capacity": 1300,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/atg-ottos-rangers.png",
+    "reputation": 46,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:atg-antigua-barbuda-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

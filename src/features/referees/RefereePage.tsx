@@ -1,6 +1,6 @@
-import { ArrowLeft } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  BackButton,
   Card,
   DataTable,
   EmptyState,
@@ -141,10 +141,7 @@ export function RefereePage() {
             </span>
           }
           actions={
-            <Link to="/referees" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to referees
-            </Link>
+            <BackButton fallbackTo="/referees" fallbackLabel="Back to referees" />
           }
         />
       </div>

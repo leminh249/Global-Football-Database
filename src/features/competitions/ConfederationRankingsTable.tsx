@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { CompetitionLogo, Flag } from '../../components/domain';
 import { Card } from '../../components/ui';
-import { cn } from '../../domain/format';
+import { cn, formatSeasonLabel } from '../../domain/format';
 import type { Confederation, GameState } from '../../domain/types';
 import { computeAllConfederationRankings } from '../../sim/schedule/coefficients';
 import {
@@ -96,6 +96,8 @@ export function ConfederationRankingsTable({ game }: { game: GameState }) {
     [rankingsByConf, selectedConf],
   );
   const years = rows[0]?.seasonPoints.map((entry) => entry.year) ?? [];
+  const currentYear = game.seasons.find((season) => season.id === game.currentSeasonId)?.year
+    ?? game.seasons.at(-1)?.year ?? 2025;
 
   const tierMeta = useMemo(
     () => getConfederationTierMeta(selectedConf, game.competitions),
@@ -121,7 +123,8 @@ export function ConfederationRankingsTable({ game }: { game: GameState }) {
   return (
     <Card title="Confederation league rankings">
       <p className="mb-4 text-xs leading-5 text-[var(--muted)]">
-        5-year rolling coefficient table determining direct League Phase (LP) and Qualification Phase (QP) slots across all 6 confederations.
+        Projected entries for {formatSeasonLabel(currentYear + 1)}. Slots are confirmed at the end of this season using the 5-year coefficient total.
+        {' '}LP = direct League Phase entry; QP = Qualification Phase entry.
       </p>
 
       <div
@@ -169,7 +172,7 @@ export function ConfederationRankingsTable({ game }: { game: GameState }) {
           const styles = TIER_STYLES[meta.tier];
           const detailText =
             meta.tier === 'c3'
-              ? `${meta.clubCount} clubs · C2 QP losers drop in`
+              ? `${meta.clubCount} clubs · ${meta.qualifyingTies} qual. ties · C2 QP losers drop in`
               : `${meta.clubCount} clubs · ${meta.qualifyingTies} qual. ties`;
 
           return (

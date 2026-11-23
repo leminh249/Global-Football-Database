@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:mtn-fc-nouadhibou",
+    "name": "FC Nouadhibou",
+    "shortName": "Nouadhibou",
+    "countryId": "country:mtn",
+    "city": "Nouadhibou",
+    "stadium": "Nouadhibou Municipal Stadium",
+    "capacity": 10000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-fc-nouadhibou.png",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-fc-tevragh-zeina",
+    "name": "FC Tevragh-Zeina",
+    "shortName": "Tevragh-Zeina",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mtn-fc-tevragh-zeina.png",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-as-douanes-mauritania",
+    "name": "AS Douanes (Mauritania)",
+    "shortName": "AS Douanes",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Cheikha Ould Boïdiya Stadium",
+    "capacity": 8200,
+    "founded": 1985,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-as-douanes-mauritania.png",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-asac-concorde",
+    "name": "ASAC Concorde",
+    "shortName": "ASAC Concorde",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-asac-concorde.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-asc-snim",
+    "name": "ASC Snim",
+    "shortName": "ASC Snim",
+    "countryId": "country:mtn",
+    "city": "Nouadhibou",
+    "stadium": "Nouadhibou Municipal Stadium",
+    "capacity": 10000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-asc-snim.jpg",
+    "reputation": 57,
+    "transferBudget": 1020000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-as-garde-nationale",
+    "name": "AS Garde Nationale",
+    "shortName": "Garde Nationale",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-as-garde-nationale.png",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2375000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-nouakchott-kings",
+    "name": "Nouakchott Kings",
+    "shortName": "Nouakchott Kings",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-nouakchott-kings.png",
+    "reputation": 55,
+    "transferBudget": 890000,
+    "wageBudget": 2225000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-acs-ksar",
+    "name": "ACS Ksar",
+    "shortName": "ACS Ksar",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-acs-ksar.png",
+    "reputation": 54,
+    "transferBudget": 830000,
+    "wageBudget": 2075000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-asc-police",
+    "name": "ASC Police",
+    "shortName": "ASC Police",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Cheikha Ould Boïdiya Stadium",
+    "capacity": 8200,
+    "founded": 1981,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-asc-police.svg",
+    "reputation": 53,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-chemal",
+    "name": "Chemal FC",
+    "shortName": "Chemal",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-chemal.jpg",
+    "reputation": 52,
+    "transferBudget": 730000,
+    "wageBudget": 1825000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-adk-moderne-kaedi",
+    "name": "ADK Moderne Kaédi",
+    "shortName": "Kaédi FC",
+    "countryId": "country:mtn",
+    "city": "Kaédi",
+    "stadium": "Kaédi Stadium",
+    "capacity": 5000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mtn-adk-moderne-kaedi.jpg",
+    "reputation": 51,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mtn-asc-mauritel-mobile",
+    "name": "ASC Mauritel Mobile FC",
+    "shortName": "Mauritel",
+    "countryId": "country:mtn",
+    "city": "Nouakchott",
+    "stadium": "Nouakchott Olympic Stadium",
+    "capacity": 20000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mtn-asc-mauritel-mobile.png",
+    "reputation": 50,
+    "transferBudget": 630000,
+    "wageBudget": 1575000,
+    "competitionId": "competition:mtn-super-d1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

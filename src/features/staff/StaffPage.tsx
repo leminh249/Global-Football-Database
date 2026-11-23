@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { Trophy, X } from 'lucide-react';
 import { ClubLogo, Flag, OvrBadge } from '../../components/domain';
 import {
   Card,
@@ -19,6 +19,7 @@ import type { Staff } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
+import { getStaffNationalHonors, getStaffNationalTeamIds } from '../queries';
 import { getAgeInSeason } from '../season';
 
 const PAGE_SIZE = 50;
@@ -31,6 +32,7 @@ export function StaffPage() {
   const game = useCareerStore((state) => state.career);
   const [search, setSearch] = useState('');
   const [clubId, setClubId] = useState('all');
+  const [nationalTeamId, setNationalTeamId] = useState('all');
   const [role, setRole] = useState('all');
   const [nationalityId, setNationalityId] = useState('all');
   const [page, setPage] = useState(1);
@@ -43,6 +45,16 @@ export function StaffPage() {
   const countries = useMemo(
     () => Object.values(game?.countries ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
     [game?.countries],
+  );
+  const nationalTeams = useMemo(
+    () => Object.values(game?.nationalTeams ?? {})
+      .filter((team) => team.active)
+      .sort((a, b) => {
+        const nameA = game ? getClubDisplay(game, a.id).name : a.id;
+        const nameB = game ? getClubDisplay(game, b.id).name : b.id;
+        return nameA.localeCompare(nameB);
+      }),
+    [game],
   );
 
   const clubOptions = useMemo(
@@ -58,6 +70,22 @@ export function StaffPage() {
         };
       }),
     [clubs, game?.competitions],
+  );
+
+  const nationalTeamOptions = useMemo(
+    () =>
+      nationalTeams.map((team) => {
+        const country = game ? getCountryDisplay(game, team.countryId) : null;
+        const display = game ? getClubDisplay(game, team.id) : { name: team.id, shortName: team.id };
+        return {
+          value: team.id,
+          label: display.name,
+          sublabel: team.tier === 'u20' ? 'U20' : country?.code,
+          icon: country ? <Flag country={country} width={20} /> : undefined,
+          keywords: [display.shortName, country?.name ?? '', team.tier].filter(Boolean),
+        };
+      }),
+    [nationalTeams, game],
   );
 
   const nationalityOptions = useMemo(
@@ -84,6 +112,13 @@ export function StaffPage() {
         onRemove: () => { setClubId('all'); setPage(1); },
       });
     }
+    if (nationalTeamId !== 'all') {
+      const ntDisplay = game ? getClubDisplay(game, nationalTeamId) : null;
+      list.push({
+        label: `National team: ${ntDisplay?.name ?? nationalTeamId}`,
+        onRemove: () => { setNationalTeamId('all'); setPage(1); },
+      });
+    }
     if (role !== 'all') {
       list.push({
         label: `Role: ${role === 'head_coach' ? 'Head coach' : 'Assistant'}`,
@@ -98,7 +133,7 @@ export function StaffPage() {
       });
     }
     return list;
-  }, [search, clubId, role, nationalityId, game]);
+  }, [search, clubId, nationalTeamId, role, nationalityId, game]);
 
   const rows = useMemo<Staff[]>(() => {
     if (!game) return [];
@@ -109,12 +144,18 @@ export function StaffPage() {
       .filter((member) => {
         if (member.retired) return false;
         if (clubId !== 'all' && member.clubId !== clubId) return false;
+        if (nationalTeamId !== 'all' && !getStaffNationalTeamIds(game, member.id).includes(nationalTeamId)) {
+          return false;
+        }
         if (role !== 'all' && member.role !== role) return false;
         if (nationalityId !== 'all' && member.nationalityId !== nationalityId) return false;
         if (queryTokens.length > 0) {
           const club = member.clubId ? game.clubs[member.clubId] : null;
           const country = member.nationalityId ? game.countries[member.nationalityId] : null;
-          const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)} ${club ? normalizeText(club.name) : ''} ${country ? normalizeText(country.name) : ''} ${roleLabel(member.role).toLowerCase()}`;
+          const ntNames = getStaffNationalTeamIds(game, member.id)
+            .map((ntId) => normalizeText(getClubDisplay(game, ntId).name))
+            .join(' ');
+          const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)} ${club ? normalizeText(club.name) : ''} ${ntNames} ${country ? normalizeText(country.name) : ''} ${roleLabel(member.role).toLowerCase()}`;
           if (!queryTokens.every((token) => haystack.includes(token))) return false;
         }
         return true;
@@ -125,7 +166,7 @@ export function StaffPage() {
           || a.displayName.localeCompare(b.displayName)
           || a.id.localeCompare(b.id),
       );
-  }, [clubId, game, nationalityId, role, search]);
+  }, [clubId, game, nationalTeamId, nationalityId, role, search]);
 
   if (!game || !season) return null;
 
@@ -160,8 +201,22 @@ export function StaffPage() {
     },
     {
       key: 'club',
-      header: 'Club',
+      header: 'Team',
       render: (member) => {
+        if (member.nationalTeamId) {
+          const nt = game.nationalTeams?.[member.nationalTeamId];
+          const ntDisplay = getClubDisplay(game, member.nationalTeamId);
+          const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+          return (
+            <Link
+              to={`/national-teams/${member.nationalTeamId}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+              <span>{ntDisplay.name}</span>
+            </Link>
+          );
+        }
         if (!member.clubId) return <span className="text-[var(--muted)]">Free agent</span>;
         const club = getClubDisplay(game, member.clubId);
         return (
@@ -172,6 +227,26 @@ export function StaffPage() {
             <ClubLogo club={club} size={20} />
             <span>{club.name}</span>
           </Link>
+        );
+      },
+    },
+    {
+      key: 'honors',
+      header: 'Honors',
+      align: 'right',
+      render: (member) => {
+        const honors = getStaffNationalHonors(game, member.id);
+        if (honors.length === 0) return <span className="text-[var(--muted)]">—</span>;
+        const honorLabel = `${honors.length} international ${honors.length === 1 ? 'honor' : 'honors'}`;
+        return (
+          <span
+            aria-label={honorLabel}
+            title={honors.map((h) => `${h.competitionName} ${h.year}`).join(', ')}
+            className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-xs font-semibold tabular-nums text-amber-300"
+          >
+            <Trophy className="h-3 w-3" aria-hidden="true" />
+            {honors.length}
+          </span>
         );
       },
     },
@@ -222,12 +297,12 @@ export function StaffPage() {
       />
 
       <Card>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           <Input
             label="Search staff"
             type="search"
             value={search}
-            placeholder="Name, club, nationality, or role"
+            placeholder="Name, club, national team, or role"
             onChange={(event) => {
               setSearch(event.target.value);
               setPage(1);
@@ -241,6 +316,17 @@ export function StaffPage() {
             options={clubOptions}
             onChange={(val) => {
               setClubId(val);
+              setPage(1);
+            }}
+          />
+          <Combobox
+            label="National team"
+            value={nationalTeamId}
+            allOptionLabel="All national teams"
+            placeholder="Search national team..."
+            options={nationalTeamOptions}
+            onChange={(val) => {
+              setNationalTeamId(val);
               setPage(1);
             }}
           />
@@ -293,6 +379,7 @@ export function StaffPage() {
               onClick={() => {
                 setSearch('');
                 setClubId('all');
+                setNationalTeamId('all');
                 setRole('all');
                 setNationalityId('all');
                 setPage(1);

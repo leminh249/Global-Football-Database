@@ -166,5 +166,215 @@
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-bhayangkara-presisi",
+    "name": "Bhayangkara Presisi Lampung F.C.",
+    "shortName": "Bhayangkara",
+    "countryId": "country:idn",
+    "city": "Bandar Lampung",
+    "stadium": "Sumpah Pemuda Stadium",
+    "capacity": 7159,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FFC000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/idn-idn-bhayangkara-presisi.svg",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-dewa-united",
+    "name": "Dewa United Banten F.C.",
+    "shortName": "Dewa United",
+    "countryId": "country:idn",
+    "city": "Serang",
+    "stadium": "Banten International Stadium",
+    "capacity": 30000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-dewa-united.svg",
+    "reputation": 62,
+    "transferBudget": 1450000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-java-united",
+    "name": "Java United F.C.",
+    "shortName": "Java United",
+    "countryId": "country:idn",
+    "city": "Semarang",
+    "stadium": "Jatidiri Stadium",
+    "capacity": 18000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#CC0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-java-united.png",
+    "reputation": 62,
+    "transferBudget": 1450000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-persijap-jepara",
+    "name": "Persijap Jepara",
+    "shortName": "Persijap",
+    "countryId": "country:idn",
+    "city": "Jepara",
+    "stadium": "Gelora Bumi Kartini Stadium",
+    "capacity": 8500,
+    "founded": 1954,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-persijap-jepara.png",
+    "reputation": 59,
+    "transferBudget": 1100000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-persik-kediri",
+    "name": "Persik Kediri",
+    "shortName": "Persik Kediri",
+    "countryId": "country:idn",
+    "city": "Kediri",
+    "stadium": "Brawijaya Stadium",
+    "capacity": 10000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#4B1297",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-persik-kediri.svg",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-persis-solo",
+    "name": "Persis Solo",
+    "shortName": "Persis Solo",
+    "countryId": "country:idn",
+    "city": "Surakarta",
+    "stadium": "Manahan Stadium",
+    "capacity": 20000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#BD0835",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-persis-solo.svg",
+    "reputation": 59,
+    "transferBudget": 1150000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-persita-tangerang",
+    "name": "Persita Tangerang",
+    "shortName": "Persita",
+    "countryId": "country:idn",
+    "city": "Tangerang",
+    "stadium": "Indomilk Arena",
+    "capacity": 15000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#006699",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-persita-tangerang.svg",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-psbs-biak",
+    "name": "PSBS Biak",
+    "shortName": "PSBS Biak",
+    "countryId": "country:idn",
+    "city": "Biak Numfor",
+    "stadium": "Cendrawasih Stadium",
+    "capacity": 15000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#006400"
+    },
+    "logo": "/assets/clubs/idn-idn-psbs-biak.jpg",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-psim-yogyakarta",
+    "name": "PSIM Yogyakarta",
+    "shortName": "PSIM",
+    "countryId": "country:idn",
+    "city": "Yogyakarta",
+    "stadium": "Sultan Agung Stadium",
+    "capacity": 30000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#0000FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-idn-psim-yogyakarta.png",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 2900000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-idn-semen-padang",
+    "name": "Semen Padang F.C.",
+    "shortName": "Semen Padang",
+    "countryId": "country:idn",
+    "city": "Padang",
+    "stadium": "Gelora Haji Agus Salim Stadium",
+    "capacity": 11000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFF00"
+    },
+    "logo": "/assets/clubs/idn-idn-semen-padang.svg",
+    "reputation": 59,
+    "transferBudget": 1100000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:idn-liga-1",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

@@ -13,9 +13,10 @@ import type {
   Player,
   PlayerAttributes,
   Position,
+  SquadType,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { getCountryAttributeBias } from '../match/profiles';
+import { getCountryAttributeBias, getCountryPlaystyleProfile } from '../match/profiles';
 import { foreignOriginChoices, getRecruitmentTier, type RecruitmentTier } from './foreignOrigins';
 import { generatePersonName, type GeneratedName } from './names';
 
@@ -33,6 +34,8 @@ export interface PlayerGenerationInput {
 export interface YouthPlayerGenerationInput extends PlayerGenerationInput {
   /** Forces the youth player's position; used to guarantee goalkeeper cover. */
   position?: Position;
+  /** Target squad ('senior' by default, or 'u19' for academy U19 intake). */
+  squad?: SquadType;
 }
 
 type OutfieldGroup = 'DEF' | 'MID' | 'FWD';
@@ -43,6 +46,9 @@ type AttributeKey = keyof AttributeValues;
 const NAME_ATTEMPTS = 25;
 const SQUAD_WAGE_SHARE = 0.65;
 export const MIN_VALUE = 25_000;
+
+// Only used when a custom country has no FIFA rank.
+const FALLBACK_RANK: Record<Country['strength'], number> = { 1: 180, 2: 120, 3: 70, 4: 30, 5: 8 };
 
 interface NaturalizedSpec {
   chance: number;
@@ -226,7 +232,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
     const age = rng.int(18, 36);
     const target = targetAbility(club, rng);
     const nationalityCountry = countries[nationalityId];
-    const current = buildAttributes(target, group, rng, nationalityCountry);
+    const current = capAttributes(buildAttributes(target, group, rng, nationalityCountry), group, countryAbilityCeiling(clubCountry));
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
@@ -379,7 +385,7 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
     const age = rng.int(15, 19);
     const target = Math.max(35, targetAbility(club, rng) - rng.int(10, 16));
     const nationalityCountry = countries[nationalityId];
-    const current = buildAttributes(target, group, rng, nationalityCountry);
+    const current = capAttributes(buildAttributes(target, group, rng, nationalityCountry), group, countryAbilityCeiling(clubCountry));
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
@@ -448,19 +454,23 @@ export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
     ? POSITION_GROUP[input.position]
     : chooseYouthGroup(input.existingPlayers, rng);
   const position = input.position ?? rng.pick(GROUP_SLOTS[group]);
-  const age = rng.int(16, 18);
-  const current = buildYouthAttributes(group, rng);
+  const isU19 = input.squad === 'u19';
+  const age = isU19 ? rng.int(15, 17) : rng.int(16, 18);
+  const current = capAttributes(buildYouthAttributes(group, rng), group, countryAbilityCeiling(clubCountry));
   const overall = calculateOverall(current, group);
   const potential = Math.max(overall, rng.int(70, 95));
   const attributes: PlayerAttributes = { ...current, potential };
   const physique = PHYSIQUE[position];
   const name = takeUniqueName(clubCountry, clubPool, rng, false, usedNames);
-  const nextId = createIdSequence(`player:${clubSlug(club)}-youth`, usedIds);
-  const youthSalary = Math.max(10_000, Math.min(Math.round(club.wageBudget * 0.01 / 1000) * 1000, club.wageBudget));
+  const nextId = createIdSequence(`player:${clubSlug(club)}-${isU19 ? 'u19-intake' : 'youth'}`, usedIds);
+  const youthSalary = isU19
+    ? Math.max(1_000, Math.min(rng.int(5_000, 25_000), Math.max(1_000, Math.round((club.wageBudget * 0.01) / 1000) * 1000)))
+    : Math.max(10_000, Math.min(Math.round(club.wageBudget * 0.01 / 1000) * 1000, club.wageBudget));
 
   return {
     id: nextId(),
     clubId: club.id,
+    ...(isU19 ? { squad: 'u19' as const } : {}),
     retired: false,
     firstName: name.firstName,
     lastName: name.lastName,
@@ -582,6 +592,24 @@ function targetAbility(club: Club, rng: Rng): number {
   const reputationBase = 26 + club.reputation * 0.53;
   const tierPenalty = club.tier === 2 ? 6 : 0;
   return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 30, 90);
+}
+
+// The club's league quality caps ability; a high FIFA rank never raises a weak club.
+function countryAbilityCeiling(country: Country | undefined): number {
+  const rank = country?.fifaRank ?? (country ? FALLBACK_RANK[country.strength] : 211);
+  const rankCeiling = clamp(Math.round(92 - (rank - 1) * 0.26), 40, 92);
+  const stamina = country ? getCountryPlaystyleProfile(country).staminaDrainMultiplier : 1;
+  return clamp(rankCeiling + Math.round((1 - stamina) * 20), 35, 95);
+}
+
+function capAttributes(attributes: AttributeValues, group: Group, ceiling: number): AttributeValues {
+  const excess = calculateOverall(attributes, group) - ceiling;
+  if (excess <= 0) return attributes;
+  const capped = {} as AttributeValues;
+  for (const key of attributeKeys()) {
+    capped[key] = clamp(attributes[key] - excess, 25, 95);
+  }
+  return capped;
 }
 
 function buildAttributes(target: number, group: Group, rng: Rng, country?: Country): AttributeValues {

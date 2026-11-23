@@ -1,9 +1,10 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
-  makeClub, makeCompetition, makeGameState, makeSeason, makeStaff,
+  makeClub, makeCompetition, makeCountry, makeGameState, makeSeason, makeStaff,
 } from '../../test/fixtures';
 import { StaffMemberPage } from './StaffMemberPage';
 import { StaffPage } from './StaffPage';
@@ -55,5 +56,161 @@ describe('StaffPage', () => {
     );
     expect(screen.getByRole('heading', { name: 'Active Coach' })).toBeInTheDocument();
     expect(screen.queryByText(/Known as/)).not.toBeInTheDocument();
+  });
+
+  it('shows national team history and honors on StaffMemberPage', () => {
+    const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
+    const ntCoach = makeStaff({
+      id: 'staff:nt-head',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      displayName: 'Gareth Manager',
+      fullName: 'Gareth Manager',
+      nationalityId: england.id,
+      clubHistory: [
+        { seasonId: 'season:2023-24', clubId: club.id, role: 'head_coach' },
+      ],
+      nationalTeamHistory: [
+        { seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+        { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [competition.id]: competition },
+        clubs: { [club.id]: club },
+        nationalTeams: {
+          'nt:senior:country:eng': {
+            id: 'nt:senior:country:eng',
+            countryId: england.id,
+            tier: 'senior',
+            active: true,
+            fifaPoints: 1850,
+            fifaRank: 3,
+            previousFifaRank: 4,
+            strengthTier: 'strong',
+            headCoachId: ntCoach.id,
+            assistantCoachId: null,
+            squadPlayerIds: [],
+            form: ['W'],
+            honors: [
+              {
+                seasonId: 'season:2025-26',
+                year: 2026,
+                competitionId: 'competition:uefa-euro',
+                competitionName: 'UEFA Euro',
+                placement: 'winner',
+              },
+            ],
+          },
+        },
+        staff: { [ntCoach.id]: ntCoach },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/staff/staff:nt-head']}>
+        <Routes>
+          <Route path="/staff/:staffId" element={<StaffMemberPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('UEFA Euro')).toBeInTheDocument();
+    expect(screen.getByText('Winner')).toBeInTheDocument();
+    expect(screen.getByText('Alpha FC')).toBeInTheDocument();
+    expect(screen.getByText('Current')).toBeInTheDocument();
+    const ntLinks = screen.getAllByRole('link', { name: /England/i });
+    expect(ntLinks.some((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:eng')).toBe(true);
+  });
+
+  it('shows national team instead of Free agent on StaffPage, displays honors, and filters by national team', async () => {
+    const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
+    const ntCoach = makeStaff({
+      id: 'staff:nt-head',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      displayName: 'Gareth Manager',
+      fullName: 'Gareth Manager',
+      nationalityId: england.id,
+      nationalTeamHistory: [
+        { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const freeCoach = makeStaff({
+      id: 'staff:free',
+      clubId: null,
+      nationalTeamId: null,
+      role: 'assistant',
+      displayName: 'Free Assistant',
+      fullName: 'Free Assistant',
+      nationalityId: england.id,
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [competition.id]: competition },
+        clubs: { [club.id]: club },
+        nationalTeams: {
+          'nt:senior:country:eng': {
+            id: 'nt:senior:country:eng',
+            countryId: england.id,
+            tier: 'senior',
+            active: true,
+            fifaPoints: 1850,
+            fifaRank: 3,
+            previousFifaRank: 4,
+            strengthTier: 'strong',
+            headCoachId: ntCoach.id,
+            assistantCoachId: null,
+            squadPlayerIds: [],
+            form: ['W'],
+            honors: [
+              {
+                seasonId: 'season:2025-26',
+                year: 2026,
+                competitionId: 'competition:uefa-euro',
+                competitionName: 'UEFA Euro',
+                placement: 'winner',
+              },
+            ],
+          },
+        },
+        staff: {
+          [activeCoach.id]: activeCoach,
+          [ntCoach.id]: ntCoach,
+          [freeCoach.id]: freeCoach,
+        },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+    });
+
+    const user = userEvent.setup();
+    render(<MemoryRouter><StaffPage /></MemoryRouter>);
+
+    // Only the true free agent shows "Free agent"
+    expect(screen.getAllByText('Free agent')).toHaveLength(1);
+    const ntLinks = screen.getAllByRole('link', { name: /England/i });
+    expect(ntLinks.some((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:eng')).toBe(true);
+    expect(screen.getByLabelText(/1 international honor/i)).toBeInTheDocument();
+
+    // Filter by National team combobox
+    const ntInput = screen.getByLabelText('National team');
+    await user.click(ntInput);
+    await user.type(ntInput, 'England');
+    await user.click(screen.getByRole('option', { name: /England/i }));
+
+    expect(screen.getByText('National team: England')).toBeInTheDocument();
+    expect(screen.getByText('Gareth Manager')).toBeInTheDocument();
+    expect(screen.queryByText('Active Coach')).not.toBeInTheDocument();
+    expect(screen.queryByText('Free Assistant')).not.toBeInTheDocument();
   });
 });

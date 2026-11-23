@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:nir-linfield",
+    "name": "Linfield F.C.",
+    "shortName": "Linfield",
+    "countryId": "country:nir",
+    "city": "Belfast",
+    "stadium": "Windsor Park",
+    "capacity": 18434,
+    "founded": 1886,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-linfield.svg",
+    "reputation": 74,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-coleraine",
+    "name": "Coleraine F.C.",
+    "shortName": "Coleraine",
+    "countryId": "country:nir",
+    "city": "Coleraine",
+    "stadium": "Coleraine Showgrounds",
+    "capacity": 4843,
+    "founded": 1927,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-coleraine.svg",
+    "reputation": 71,
+    "transferBudget": 1500000,
+    "wageBudget": 3400000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-larne",
+    "name": "Larne F.C.",
+    "shortName": "Larne",
+    "countryId": "country:nir",
+    "city": "Larne",
+    "stadium": "Inver Park",
+    "capacity": 2732,
+    "founded": 1889,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-larne.svg",
+    "reputation": 70,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-glentoran",
+    "name": "Glentoran F.C.",
+    "shortName": "Glentoran",
+    "countryId": "country:nir",
+    "city": "Belfast",
+    "stadium": "The Oval (Belfast)",
+    "capacity": 6054,
+    "founded": 1882,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-glentoran.svg",
+    "reputation": 69,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-cliftonville",
+    "name": "Cliftonville F.C.",
+    "shortName": "Cliftonville",
+    "countryId": "country:nir",
+    "city": "Belfast",
+    "stadium": "Solitude (football ground)",
+    "capacity": 3054,
+    "founded": 1879,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-cliftonville.svg",
+    "reputation": 66,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-crusaders",
+    "name": "Crusaders F.C.",
+    "shortName": "Crusaders",
+    "countryId": "country:nir",
+    "city": "Belfast",
+    "stadium": "Seaview (football ground)",
+    "capacity": 3208,
+    "founded": 1896,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-crusaders.svg",
+    "reputation": 66,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-dungannon-swifts",
+    "name": "Dungannon Swifts F.C.",
+    "shortName": "Dungannon Swifts",
+    "countryId": "country:nir",
+    "city": "Dungannon",
+    "stadium": "Stangmore Park",
+    "capacity": 2000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-dungannon-swifts.svg",
+    "reputation": 64,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-carrick-rangers",
+    "name": "Carrick Rangers F.C.",
+    "shortName": "Carrick Rangers",
+    "countryId": "country:nir",
+    "city": "Carrickfergus",
+    "stadium": "Taylors Avenue",
+    "capacity": 2100,
+    "founded": 1939,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-carrick-rangers.svg",
+    "reputation": 62,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-ballymena-united",
+    "name": "Ballymena United F.C.",
+    "shortName": "Ballymena United",
+    "countryId": "country:nir",
+    "city": "Ballymena",
+    "stadium": "Ballymena Showgrounds",
+    "capacity": 3824,
+    "founded": 1928,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nir-ballymena-united.svg",
+    "reputation": 61,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-portadown",
+    "name": "Portadown F.C.",
+    "shortName": "Portadown",
+    "countryId": "country:nir",
+    "city": "Portadown",
+    "stadium": "Shamrock Park",
+    "capacity": 3940,
+    "founded": 1887,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-portadown.svg",
+    "reputation": 60,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-bangor",
+    "name": "Bangor F.C.",
+    "shortName": "Bangor",
+    "countryId": "country:nir",
+    "city": "Bangor",
+    "stadium": "Clandeboye Park",
+    "capacity": 1895,
+    "founded": 1918,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-bangor.svg",
+    "reputation": 60,
+    "transferBudget": 620000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nir-limavady-united",
+    "name": "Limavady United F.C.",
+    "shortName": "Limavady United",
+    "countryId": "country:nir",
+    "city": "Limavady",
+    "stadium": "The Showgrounds (Limavady)",
+    "capacity": 1500,
+    "founded": 1885,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nir-limavady-united.svg",
+    "reputation": 60,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:nir-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

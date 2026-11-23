@@ -57,4 +57,23 @@ describe('selectors', () => {
     expect(getStaffMember(game, 'staff:missing')).toBeNull();
     expect(getReferee(game, 'referee:missing')).toBeNull();
   });
+
+  it('excludes overage U19 players when an eligibility date is provided', () => {
+    const players = {
+      'player:u19-ok': makePlayer({
+        id: 'player:u19-ok',
+        clubId: 'club:eng-arsenal',
+        squad: 'u19',
+        birthDate: '2007-06-01',
+      }),
+      'player:u19-overage': makePlayer({
+        id: 'player:u19-overage',
+        clubId: 'club:eng-arsenal',
+        squad: 'u19',
+        birthDate: '2005-01-01',
+      }),
+    };
+    const eligible = getClubYouthPlayers(players, 'club:eng-arsenal', '2026-09-01');
+    expect(eligible.map((p) => p.id)).toEqual(['player:u19-ok']);
+  });
 });

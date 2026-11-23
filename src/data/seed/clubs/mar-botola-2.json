@@ -96,7 +96,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mar-kac-kenitra.jpg",
+    "logo": "/assets/clubs/mar-kac-kenitra.svg",
     "reputation": 61,
     "transferBudget": 950000,
     "wageBudget": 2200000,
@@ -117,7 +117,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mar-raja-beni-mellal.jpg",
+    "logo": "/assets/clubs/mar-raja-beni-mellal.svg",
     "reputation": 60,
     "transferBudget": 850000,
     "wageBudget": 2000000,

@@ -3,8 +3,9 @@ import {
   MIN_NT_SQUAD,
   POSITION_GROUP,
   STANDARD_NT_SQUAD,
+  U20_MIN_GK,
+  U20_NT_SQUAD,
 } from '../../domain/constants';
-import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { getStrengthTierFromRank, nationalTeamIdFor } from '../../domain/teams';
 import type {
@@ -21,6 +22,59 @@ import { deriveNationalTeamVenue } from './venues';
 
 type PosGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
 
+export interface U20EligibilityWindow {
+  editionYear: number;
+  minBirthDate: string;
+  maxBirthDate: string;
+  squadSize: number;
+  minGoalkeepers: number;
+}
+
+/**
+ * Matches FIFA U-20 World Cup squad regulations (e.g. 2025 edition:
+ * born 2005-01-01 to 2009-12-31, 21 players, at least 3 goalkeepers).
+ */
+export function getU20EligibilityWindow(editionYear: number): U20EligibilityWindow {
+  return {
+    editionYear,
+    minBirthDate: `${editionYear - 20}-01-01`,
+    maxBirthDate: `${editionYear - 16}-12-31`,
+    squadSize: U20_NT_SQUAD,
+    minGoalkeepers: U20_MIN_GK,
+  };
+}
+
+export function resolveU20EditionYear(onDate: string, u20EditionYear?: number): number {
+  return u20EditionYear ?? Number(onDate.slice(0, 4));
+}
+
+export function isPlayerEligibleForNationalTeam(
+  player: Player,
+  tier: NationalTeamTier,
+  countryId: CountryId,
+  onDate: string,
+  u20EditionYear?: number,
+): boolean {
+  if (player.retired) return false;
+
+  if (tier === 'u20') {
+    const window = getU20EligibilityWindow(resolveU20EditionYear(onDate, u20EditionYear));
+    if (player.birthDate < window.minBirthDate || player.birthDate > window.maxBirthDate) {
+      return false;
+    }
+    if (player.nationalityId === countryId) return true;
+    return !player.naturalized && player.secondNationalityId === countryId;
+  }
+
+  if (player.capTiedCountryId) {
+    return player.capTiedCountryId === countryId;
+  }
+  if (player.naturalized) {
+    return player.nationalityId === countryId;
+  }
+  return player.nationalityId === countryId || player.secondNationalityId === countryId;
+}
+
 export function computeCallUpScore(player: Player): number {
   const ovr = getOverallRating(player);
   const formScore = Math.min(10, Math.max(0, player.form)) * 10;
@@ -33,6 +87,7 @@ export function buildEligiblePlayerBuckets(
   players: Record<PlayerId, Player>,
   tier: NationalTeamTier,
   onDate: string,
+  u20EditionYear?: number,
 ): Map<CountryId, Player[]> {
   const buckets = new Map<CountryId, Player[]>();
   const add = (countryId: CountryId, player: Player) => {
@@ -40,13 +95,18 @@ export function buildEligiblePlayerBuckets(
     if (list) list.push(player);
     else buckets.set(countryId, [player]);
   };
+  const u20Window = tier === 'u20'
+    ? getU20EligibilityWindow(resolveU20EditionYear(onDate, u20EditionYear))
+    : null;
 
   for (const id in players) {
     const player = players[id];
     if (player.retired) continue;
 
-    if (tier === 'u20') {
-      if (getAge(player.birthDate, onDate) > 20) continue;
+    if (tier === 'u20' && u20Window) {
+      if (player.birthDate < u20Window.minBirthDate || player.birthDate > u20Window.maxBirthDate) {
+        continue;
+      }
       add(player.nationalityId, player);
       if (
         !player.naturalized
@@ -193,11 +253,13 @@ export function refreshNationalTeamSquads(
   state: GameState,
   onDate: string,
   targetSizeByTeam?: Record<NationalTeamId, number>,
+  u20EditionYear?: number,
 ): void {
   if (!state.nationalTeams) return;
 
+  const u20Window = getU20EligibilityWindow(resolveU20EditionYear(onDate, u20EditionYear));
   const seniorBuckets = buildEligiblePlayerBuckets(state.players, 'senior', onDate);
-  const u20Buckets = buildEligiblePlayerBuckets(state.players, 'u20', onDate);
+  const u20Buckets = buildEligiblePlayerBuckets(state.players, 'u20', onDate, u20Window.editionYear);
 
   const allTeams = Object.values(state.nationalTeams);
   const seniorTeams = allTeams
@@ -211,27 +273,16 @@ export function refreshNationalTeamSquads(
 
   for (const team of seniorTeams) {
     const pool = seniorBuckets.get(team.countryId) ?? [];
-    const availableUnclaimed = pool.filter((p) => !claimedSenior.has(p.id));
-    const hasKeeper = availableUnclaimed.some((p) => p.position === 'GK');
-    if (availableUnclaimed.length < MIN_NT_SQUAD || !hasKeeper) {
+    const availableHealthy = pool.filter((p) => !claimedSenior.has(p.id) && p.injury === null);
+    const hasKeeper = availableHealthy.some((p) => p.position === 'GK');
+    if (availableHealthy.length < MIN_NT_SQUAD || !hasKeeper) {
       team.active = false;
       team.squadPlayerIds = [];
       continue;
     }
 
     const target = targetSizeByTeam?.[team.id] ?? STANDARD_NT_SQUAD;
-    let squad = selectNationalSquad(availableUnclaimed, target, claimedSenior);
-    // Fallback if injuries temporarily pushed healthy count below MIN_NT_SQUAD while total pool >= 21
-    if (squad.length < MIN_NT_SQUAD) {
-      const picked = new Set(squad);
-      for (const p of availableUnclaimed) {
-        if (squad.length >= MIN_NT_SQUAD) break;
-        if (!picked.has(p.id)) {
-          picked.add(p.id);
-          squad.push(p.id);
-        }
-      }
-    }
+    const squad = selectNationalSquad(availableHealthy, target, claimedSenior);
     team.active = squad.length >= MIN_NT_SQUAD;
     team.squadPlayerIds = team.active ? squad : [];
     for (const id of team.squadPlayerIds) claimedSenior.add(id);
@@ -241,27 +292,18 @@ export function refreshNationalTeamSquads(
 
   for (const team of u20Teams) {
     const pool = u20Buckets.get(team.countryId) ?? [];
-    const availableUnclaimed = pool.filter((p) => !claimedU20.has(p.id));
-    const hasKeeper = availableUnclaimed.some((p) => p.position === 'GK');
-    if (availableUnclaimed.length < MIN_NT_SQUAD || !hasKeeper) {
+    const availableHealthy = pool.filter((p) => !claimedU20.has(p.id) && p.injury === null);
+    const healthyGkCount = availableHealthy.filter((p) => p.position === 'GK').length;
+    if (availableHealthy.length < u20Window.squadSize || healthyGkCount < u20Window.minGoalkeepers) {
       team.active = false;
       team.squadPlayerIds = [];
       continue;
     }
 
-    const target = targetSizeByTeam?.[team.id] ?? STANDARD_NT_SQUAD;
-    let squad = selectNationalSquad(availableUnclaimed, target, claimedU20);
-    if (squad.length < MIN_NT_SQUAD) {
-      const picked = new Set(squad);
-      for (const p of availableUnclaimed) {
-        if (squad.length >= MIN_NT_SQUAD) break;
-        if (!picked.has(p.id)) {
-          picked.add(p.id);
-          squad.push(p.id);
-        }
-      }
-    }
-    team.active = squad.length >= MIN_NT_SQUAD;
+    const target = targetSizeByTeam?.[team.id] ?? u20Window.squadSize;
+    const squad = selectNationalSquad(availableHealthy, target, claimedU20);
+    const squadGkCount = squad.filter((id) => state.players[id]?.position === 'GK').length;
+    team.active = squad.length >= u20Window.squadSize && squadGkCount >= u20Window.minGoalkeepers;
     team.squadPlayerIds = team.active ? squad : [];
     for (const id of team.squadPlayerIds) claimedU20.add(id);
   }

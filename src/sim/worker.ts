@@ -41,8 +41,25 @@ export function createSimulationHandler(
           const state = request.state ?? heldState;
           if (!state) return { id: request.id, ok: false, error: 'No simulation state loaded' };
           heldState = state;
-          startNextSeason(state);
-          return { id: request.id, ok: true, state };
+          const checkpoint = captureStateCheckpoint(state);
+          const newSeason = startNextSeason(state);
+          // Build the delta against the outgoing season so it can be applied to
+          // the client's copy; the new season travels as part of the rollover.
+          const rolledSeasonId = state.currentSeasonId;
+          state.currentSeasonId = checkpoint.seasonId;
+          const rollover = {
+            newSeason,
+            countries: state.countries,
+            competitions: state.competitions,
+            clubs: state.clubs,
+            staff: state.staff,
+            referees: state.referees,
+            nationalTeams: state.nationalTeams,
+            internationalCycle: state.internationalCycle,
+          };
+          const delta = buildSimulationDelta(state, checkpoint, rollover);
+          state.currentSeasonId = rolledSeasonId;
+          return delta ? { id: request.id, ok: true, state, delta } : { id: request.id, ok: true, state };
         }
         case 'simulate-weeks': {
           const state = request.state ?? heldState;
@@ -146,6 +163,17 @@ export function createWorkerWireHandler(
     }
 
     heldState = response.state;
+    if (response.delta) {
+      return {
+        message: {
+          id: response.id,
+          ok: true,
+          delta: response.delta,
+          ...(response.transfers ? { transfers: response.transfers } : {}),
+        },
+        transfer: [response.delta.playerFloats.buffer, response.delta.playerInts.buffer],
+      };
+    }
     if (checkpoint) {
       const delta = buildSimulationDelta(response.state, checkpoint);
       if (delta) {

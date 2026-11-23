@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { INTERNATIONAL_BREAK_WEEKS } from '../../domain/constants';
 import { currentSeason } from '../../domain/selectors';
 import { getChampion, getClubHonors } from '../../features/queries';
 import { makeClub, makeCompetition, makeGameState, makeMatch, makeSeason } from '../../test/fixtures';
 import { createNewGame } from '../generation/world';
 import { createRng } from '../rng';
 import { advanceWeek } from '../season/advance';
-import { advanceDomesticCups, DOMESTIC_CUPS, initializeDomesticCups } from './cup';
+import { advanceDomesticCups, CUP_STAGE_WEEKS, DOMESTIC_CUPS, initializeDomesticCups } from './cup';
 
 describe('domestic cups', () => {
   it('initializes all 5 domestic cups with all Tier 1 + Tier 2 clubs and preliminary fixtures in week 2', () => {
@@ -20,7 +21,7 @@ describe('domestic cups', () => {
       'competition:fra-coupe-de-france': { teams: 36, prelimMatches: 4 },
     };
 
-    expect(DOMESTIC_CUPS).toHaveLength(107);
+    expect(DOMESTIC_CUPS).toHaveLength(166);
 
     for (const [cupId, expected] of Object.entries(expectedCounts)) {
       const cup = game.competitions[cupId];
@@ -73,7 +74,10 @@ describe('domestic cups', () => {
     }
   }, 300_000);
 
-  it('starts a 16-club domestic cup directly at round_of_16 in week 14 and advances a 12-club cup from preliminary to quarter_final', () => {
+  it('starts a 16-club domestic cup directly at round_of_16 in week 10 (outside international breaks) and advances a 12-club cup from preliminary to quarter_final', () => {
+    for (const stageWeek of Object.values(CUP_STAGE_WEEKS)) {
+      expect((INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(stageWeek)).toBe(false);
+    }
     const clubs16 = Object.fromEntries(
       Array.from({ length: 16 }, (_, i) => {
         const id = `club:bel-${i + 1}`;
@@ -113,11 +117,11 @@ describe('domestic cups', () => {
 
     initializeDomesticCups(state, createRng('small-cups'));
 
-    // 16-club cup starts directly at round_of_16 in week 14
+    // 16-club cup starts directly at round_of_16 in week 10
     expect(season.continentalStages['competition:bel-croky-cup']).toBe('round_of_16');
     const belFixtures = season.fixtures.filter((f) => f.competitionId === 'competition:bel-croky-cup');
     expect(belFixtures).toHaveLength(8);
-    expect(belFixtures.every((f) => f.stage === 'round_of_16' && f.week === 14)).toBe(true);
+    expect(belFixtures.every((f) => f.stage === 'round_of_16' && f.week === 10)).toBe(true);
 
     // 12-club cup plays 4 preliminary ties in week 2, then advances to quarter_final (8 clubs) in week 24
     expect(season.continentalStages['competition:sco-scottish-cup']).toBe('preliminary');

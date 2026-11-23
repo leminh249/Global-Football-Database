@@ -41,6 +41,7 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 export function foreignNationalCoachChance(fifaRank: number): number {
+  if (fifaRank <= 10) return 0.1;
   if (fifaRank <= 25) return 0.25;
   if (fifaRank <= 90) return 0.5;
   return 0.6;
@@ -83,15 +84,13 @@ function pickForeignNationality(
     add(country.id, 6 + Math.max(0, 20 - (country.fifaRank ?? 200)) * 0.1);
   }
 
-  // Elite coaching nations are credible anywhere; mid-tier football nations
-  // only enter the pool for teams outside the world's top 20.
+  // Elite teams strongly prefer regional coaches; cross-region appointments
+  // remain possible, with established coaching nations favored over outsiders.
   for (const countryId of ELITE_COACHING_NATIONS) {
-    add(countryId, isEliteTeam ? 5 : 4);
+    add(countryId, isEliteTeam ? 0.15 : 4);
   }
-  if (!isEliteTeam) {
-    for (const countryId of STRONG_COACHING_NATIONS) {
-      add(countryId, isAverageTeam ? 2 : 3);
-    }
+  for (const countryId of STRONG_COACHING_NATIONS) {
+    add(countryId, isEliteTeam ? 0.002 : isAverageTeam ? 2 : 3);
   }
 
   if (candidates.length === 0) {

@@ -166,5 +166,173 @@
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-changchun-yatai",
+    "name": "Changchun Yatai F.C.",
+    "shortName": "Changchun Yatai",
+    "countryId": "country:chn",
+    "city": "Changchun",
+    "stadium": "Changchun Stadium",
+    "capacity": 41638,
+    "founded": 1996,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-changchun-yatai.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 5600000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-qingdao-west-coast",
+    "name": "Qingdao West Coast F.C.",
+    "shortName": "Qingdao West Coast",
+    "countryId": "country:chn",
+    "city": "Qingdao",
+    "stadium": "Qingdao West Coast University City Sports Center",
+    "capacity": 20000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#FFDD00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chn-chn-qingdao-west-coast.svg",
+    "reputation": 63,
+    "transferBudget": 2200000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-wuhan-three-towns",
+    "name": "Wuhan Three Towns F.C.",
+    "shortName": "Wuhan Three Towns",
+    "countryId": "country:chn",
+    "city": "Wuhan",
+    "stadium": "Wuhan Sports Center",
+    "capacity": 54000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#000066",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-wuhan-three-towns.svg",
+    "reputation": 65,
+    "transferBudget": 2600000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-qingdao-hainiu",
+    "name": "Qingdao Hainiu F.C.",
+    "shortName": "Qingdao Hainiu",
+    "countryId": "country:chn",
+    "city": "Qingdao",
+    "stadium": "Qingdao Youth Football Stadium",
+    "capacity": 50000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FF7D00",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-qingdao-hainiu.svg",
+    "reputation": 64,
+    "transferBudget": 2400000,
+    "wageBudget": 5600000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-shenzhen-peng-city",
+    "name": "Shenzhen Peng City F.C.",
+    "shortName": "Shenzhen Peng City",
+    "countryId": "country:chn",
+    "city": "Shenzhen",
+    "stadium": "Shenzhen Sports Center Stadium",
+    "capacity": 45000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#77BBFF",
+      "secondary": "#FFFF00"
+    },
+    "logo": "/assets/clubs/chn-chn-shenzhen-peng-city.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-yunnan-yukun",
+    "name": "Yunnan Yukun F.C.",
+    "shortName": "Yunnan Yukun",
+    "countryId": "country:chn",
+    "city": "Yuxi",
+    "stadium": "Yuxi Plateau Sports Center Stadium",
+    "capacity": 30300,
+    "founded": 2021,
+    "colors": {
+      "primary": "#FF8200",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-yunnan-yukun.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4700000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-dalian-yingbo",
+    "name": "Dalian Yingbo F.C.",
+    "shortName": "Dalian Yingbo",
+    "countryId": "country:chn",
+    "city": "Dalian",
+    "stadium": "Dalian Suoyuwan Football Stadium",
+    "capacity": 63677,
+    "founded": 2021,
+    "colors": {
+      "primary": "#6FC3F6",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-dalian-yingbo.svg",
+    "reputation": 62,
+    "transferBudget": 2000000,
+    "wageBudget": 4700000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-chn-meizhou-hakka",
+    "name": "Meizhou Hakka F.C.",
+    "shortName": "Meizhou Hakka",
+    "countryId": "country:chn",
+    "city": "Wuhua",
+    "stadium": "Huitang Stadium",
+    "capacity": 27000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-chn-meizhou-hakka.svg",
+    "reputation": 61,
+    "transferBudget": 1800000,
+    "wageBudget": 4400000,
+    "competitionId": "competition:chn-super-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo, VarMonitorIcon } from '../../components/domain';
 import {
+  BackButton,
   Card,
   EmptyState,
   PageHeader,
@@ -32,11 +32,23 @@ const STAGE_LABELS: Record<FixtureStage, string> = {
   final: 'Final',
 };
 
+const MATCH_TABS = new Set(['timeline', 'lineups', 'statistics']);
+
 export function MatchPage() {
   const { matchId } = useParams<{ matchId: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const game = useCareerStore((state) => state.career);
 
   if (!game) return null;
+
+  const rawTab = searchParams.get('tab');
+  const activeTab = rawTab && MATCH_TABS.has(rawTab) ? rawTab : 'timeline';
+  const changeTab = (nextTab: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTab === 'timeline') next.delete('tab');
+    else next.set('tab', nextTab);
+    setSearchParams(next, { replace: true });
+  };
 
   const result = matchId ? findMatch(game, matchId) : null;
   if (!result) {
@@ -73,7 +85,9 @@ export function MatchPage() {
           <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
             {competition ? (
               <Link
-                to={`/competitions/${competition.id}`}
+                to={season.id === game.currentSeasonId
+                  ? `/competitions/${competition.id}`
+                  : `/competitions/${competition.id}?season=${encodeURIComponent(season.id)}`}
                 className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
               >
                 <CompetitionLogo competition={competition} size={18} />
@@ -120,10 +134,7 @@ export function MatchPage() {
           </span>
         }
         actions={
-          <Link to="/fixtures" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to fixtures
-          </Link>
+          <BackButton fallbackTo="/fixtures" fallbackLabel="Back to fixtures" />
         }
       />
 
@@ -216,6 +227,8 @@ export function MatchPage() {
       </Card>
 
       <Tabs
+        value={activeTab}
+        onChange={changeTab}
         ariaLabel="Match details"
         items={[
           {

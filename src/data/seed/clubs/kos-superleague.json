@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:kos-prishtina",
+    "name": "FC Prishtina",
+    "shortName": "Prishtina",
+    "countryId": "country:kos",
+    "city": "Pristina",
+    "stadium": "Fadil Vokrri Stadium",
+    "capacity": 13000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-prishtina.svg",
+    "reputation": 68,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-ballkani",
+    "name": "FC Ballkani",
+    "shortName": "Ballkani",
+    "countryId": "country:kos",
+    "city": "Suva Reka",
+    "stadium": "Suva Reka City Stadium",
+    "capacity": 1500,
+    "founded": 1947,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-ballkani.svg",
+    "reputation": 68,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-drita",
+    "name": "FC Drita",
+    "shortName": "Drita",
+    "countryId": "country:kos",
+    "city": "Gjilan",
+    "stadium": "Gjilan Synthetic Grass Stadium",
+    "capacity": 1500,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-drita.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-gjilani",
+    "name": "SC Gjilani",
+    "shortName": "Gjilani",
+    "countryId": "country:kos",
+    "city": "Gjilan",
+    "stadium": "Gjilan Synthetic Grass Stadium",
+    "capacity": 1500,
+    "founded": 1946,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-gjilani.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-llapi",
+    "name": "KF Llapi",
+    "shortName": "Llapi",
+    "countryId": "country:kos",
+    "city": "Podujevë",
+    "stadium": "Zahir Pajaziti Stadium",
+    "capacity": 8000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kos-llapi.svg",
+    "reputation": 63,
+    "transferBudget": 3600000,
+    "wageBudget": 7900000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-feronikeli",
+    "name": "FC Feronikeli 74",
+    "shortName": "Feronikeli",
+    "countryId": "country:kos",
+    "city": "Drenas",
+    "stadium": "Rexhep Rexhepi Stadium",
+    "capacity": 6500,
+    "founded": 1974,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-feronikeli.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-dukagjini",
+    "name": "KF Dukagjini",
+    "shortName": "Dukagjini",
+    "countryId": "country:kos",
+    "city": "Klinë",
+    "stadium": "18 June Stadium",
+    "capacity": 3000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-dukagjini.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-malisheva",
+    "name": "KF Malisheva",
+    "shortName": "Malisheva",
+    "countryId": "country:kos",
+    "city": "Malishevë",
+    "stadium": "Liman Gegaj Stadium",
+    "capacity": 2000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-malisheva.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-drenica",
+    "name": "KF Drenica",
+    "shortName": "Drenica",
+    "countryId": "country:kos",
+    "city": "Skenderaj",
+    "stadium": "Bajram Aliu Stadium",
+    "capacity": 3000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-drenica.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kos-vushtrria",
+    "name": "FC Vushtrria",
+    "shortName": "Vushtrria",
+    "countryId": "country:kos",
+    "city": "Vushtrri",
+    "stadium": "Ferki Aliu Stadium",
+    "capacity": 3000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kos-vushtrria.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:kos-superleague",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

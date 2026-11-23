@@ -72,7 +72,49 @@ describe('sim/international end-to-end integration', () => {
     // Rollover into 2026/27 cleanly
     const nextSeason = startNextSeason(state);
     expect(nextSeason.year).toBe(2026);
-  }, 150000);
+
+    // Verify all 6 continental youth championships ran in summer 2026 and recorded 2027 U-20 qualifiers
+    for (const conf of ['UEFA', 'AFC', 'CONMEBOL', 'CAF', 'CONCACAF', 'OFC']) {
+      expect(state.internationalCycle?.u20Qualifiers?.[`${conf}:2027`]?.length ?? 0).toBeGreaterThanOrEqual(2);
+    }
+
+    // Verify U19 graduation & replenishment kept every club's U19 squad playable (>= 18 players, >= 2 GKs)
+    const u19ByClub = new Map<string, number>();
+    for (const p of Object.values(state.players)) {
+      if (!p.clubId || p.retired || p.squad !== 'u19') continue;
+      u19ByClub.set(p.clubId, (u19ByClub.get(p.clubId) ?? 0) + 1);
+    }
+    for (const clubId of Object.keys(state.clubs)) {
+      expect(u19ByClub.get(clubId) ?? 0, `U19 depth for ${clubId}`).toBeGreaterThanOrEqual(18);
+    }
+
+    // Verify no active national team has an injured player called up
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (!nt.active) continue;
+      for (const pid of nt.squadPlayerIds) {
+        expect(state.players[pid]?.injury, `${nt.id} called up injured ${pid}`).toBeNull();
+      }
+    }
+
+    // Advance season 2 (2026-27) through regular season & summer 2027 FIFA U-20 World Cup
+    for (let w = 1; w <= SEASON_WEEKS; w += 1) {
+      advanceWeek(state);
+    }
+    for (let ow = 1; ow <= 8; ow += 1) {
+      advanceOffseasonWeek(state);
+    }
+
+    const u20Standings = nextSeason.standings['competition:fifa-u20-world-cup'] ?? [];
+    const u20Groups = new Set(u20Standings.map((r) => r.group));
+    expect(u20Standings).toHaveLength(24);
+    expect(u20Groups.size).toBe(6);
+
+    const u20Fixtures = nextSeason.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-u20-world-cup',
+    );
+    expect(u20Fixtures.filter((f) => f.stage === 'round_of_16')).toHaveLength(8);
+    expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
+  }, 300000);
 
   it('migrates a legacy GameState missing nationalTeams cleanly via ensureInternationalState', () => {
     const state = createNewGame('intl-legacy');

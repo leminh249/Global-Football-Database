@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mda-sheriff-tiraspol",
+    "name": "FC Sheriff Tiraspol",
+    "shortName": "Sheriff",
+    "countryId": "country:mda",
+    "city": "Tiraspol",
+    "stadium": "Sheriff Arena",
+    "capacity": 12746,
+    "founded": 1997,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-sheriff-tiraspol.svg",
+    "reputation": 65,
+    "transferBudget": 900000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-petrocub-hincesti",
+    "name": "FC Petrocub Hîncești",
+    "shortName": "Petrocub",
+    "countryId": "country:mda",
+    "city": "Hîncești",
+    "stadium": "Hîncești Municipal Stadium",
+    "capacity": 1633,
+    "founded": 1999,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-petrocub-hincesti.svg",
+    "reputation": 63,
+    "transferBudget": 750000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-zimbru-chisinau",
+    "name": "FC Zimbru Chișinău",
+    "shortName": "Zimbru",
+    "countryId": "country:mda",
+    "city": "Chișinău",
+    "stadium": "Zimbru Stadium",
+    "capacity": 10104,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/mda-zimbru-chisinau.svg",
+    "reputation": 61,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-milsami-orhei",
+    "name": "FC Milsami Orhei",
+    "shortName": "Milsami",
+    "countryId": "country:mda",
+    "city": "Orhei",
+    "stadium": "CSR Orhei",
+    "capacity": 3000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-milsami-orhei.svg",
+    "reputation": 58,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-dacia-buiucani",
+    "name": "FC Dacia Buiucani",
+    "shortName": "Dacia Buiucani",
+    "countryId": "country:mda",
+    "city": "Chișinău",
+    "stadium": "Nisporeni Central Stadium",
+    "capacity": 5200,
+    "founded": 1999,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-dacia-buiucani.svg",
+    "reputation": 57,
+    "transferBudget": 450000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-politehnica-utm",
+    "name": "FC Politehnica UTM Chișinău",
+    "shortName": "Politehnica UTM",
+    "countryId": "country:mda",
+    "city": "Chișinău",
+    "stadium": "UTM Stadium",
+    "capacity": 2000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-politehnica-utm.svg",
+    "reputation": 55,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-real-sireti",
+    "name": "FC Real Sireți",
+    "shortName": "Real Sireți",
+    "countryId": "country:mda",
+    "city": "Sireți",
+    "stadium": "Nisporeni Central Stadium",
+    "capacity": 5200,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-real-sireti.png",
+    "reputation": 53,
+    "transferBudget": 350000,
+    "wageBudget": 800000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-balti",
+    "name": "FC Bălți",
+    "shortName": "Bălți",
+    "countryId": "country:mda",
+    "city": "Bălți",
+    "stadium": "Bălți Stadium",
+    "capacity": 5200,
+    "founded": 1984,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-balti.svg",
+    "reputation": 52,
+    "transferBudget": 320000,
+    "wageBudget": 750000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-speranta-nisporeni",
+    "name": "FC Speranța Nisporeni",
+    "shortName": "Speranța",
+    "countryId": "country:mda",
+    "city": "Nisporeni",
+    "stadium": "Nisporeni Central Stadium",
+    "capacity": 5200,
+    "founded": 1993,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-speranta-nisporeni.png",
+    "reputation": 51,
+    "transferBudget": 280000,
+    "wageBudget": 650000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mda-dinamo-auto",
+    "name": "FC Dinamo Auto Tiraspol",
+    "shortName": "Dinamo-Auto",
+    "countryId": "country:mda",
+    "city": "Tiraspol",
+    "stadium": "Sheriff Arena",
+    "capacity": 12746,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mda-dinamo-auto.png",
+    "reputation": 50,
+    "transferBudget": 260000,
+    "wageBudget": 600000,
+    "competitionId": "competition:mda-super-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

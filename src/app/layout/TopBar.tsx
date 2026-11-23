@@ -60,6 +60,12 @@ export function TopBar() {
               <span className="text-sm text-[var(--muted)]">{phaseLabel(season)}</span>
               {transferWindowOpen ? <Badge tone="info">Transfer window</Badge> : null}
             </div>
+          ) : status === 'loading' ? (
+            <div className="flex items-center gap-2.5" aria-busy="true">
+              <span className="skeleton-shimmer h-4 w-24 rounded" aria-hidden="true" />
+              <span className="skeleton-shimmer h-3.5 w-16 rounded opacity-75" aria-hidden="true" />
+              <span className="sr-only">Loading career status</span>
+            </div>
           ) : (
             <div className="flex flex-wrap items-baseline gap-2">
               <span className="text-sm font-semibold text-[var(--text)]">No career loaded</span>
@@ -107,6 +113,11 @@ export function TopBar() {
               <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
               <span>Switch world</span>
             </Button>
+          ) : status === 'loading' ? (
+            <div
+              className="skeleton-shimmer h-9 w-28 rounded-lg"
+              aria-hidden="true"
+            />
           ) : (
             <Link to="/" className={buttonClasses({ size: 'sm' })}>
               <Plus className="h-4 w-4" aria-hidden="true" />

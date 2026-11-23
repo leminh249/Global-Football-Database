@@ -109,7 +109,9 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
     if (state.nationalTeams) {
       const summerYear = season.year + 1;
       const targetSizes = buildSummerTargetSquadSizes(state, summerYear);
-      refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes);
+      // Even-year continental U-19/U-20 championships qualify for the next odd-year U-20 World Cup.
+      const u20EditionYear = summerYear % 2 === 0 ? summerYear + 1 : summerYear;
+      refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes, u20EditionYear);
       ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:summer-nt-staff`), season.year);
       initializeSummerTournaments(state, season, createRng(`${state.seed}:${season.id}:summer-tournaments`));
     }
@@ -127,7 +129,10 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
   const offFixtureWeek = SEASON_WEEKS + week;
   const intlFixtures = season.fixtures
     .filter((f) => f.week === offFixtureWeek && f.status === 'scheduled')
-    .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    .sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
   if (intlFixtures.length > 0) {
     const buckets = buildClubRosterBuckets(state);
     const playedIds = new Set<PlayerId>();
@@ -162,6 +167,10 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     .filter((player) => player.clubId === null && !player.retired)
     .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
   const signed = new Set<PlayerId>();
+  const freeAgentsByGroup: Record<PositionGroup, Player[]> = { GK: [], DEF: [], MID: [], FWD: [] };
+  const groupPointers: Record<PositionGroup, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+  for (const player of freeAgents) freeAgentsByGroup[POSITION_GROUP[player.position]].push(player);
+  let anyPointer = 0;
   const seniorByClub = new Map<ClubId, Player[]>();
   for (const player of Object.values(state.players)) {
     if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
@@ -177,9 +186,17 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
 
     while (squad.length < MIN_SQUAD) {
       const group = deficitGroup(squad);
-      const player = freeAgents.find((candidate) => (
-        !signed.has(candidate.id) && POSITION_GROUP[candidate.position] === group
-      )) ?? freeAgents.find((candidate) => !signed.has(candidate.id));
+      const groupList = freeAgentsByGroup[group];
+      while (groupPointers[group] < groupList.length && signed.has(groupList[groupPointers[group]].id)) {
+        groupPointers[group] += 1;
+      }
+      let player = groupList[groupPointers[group]] ?? null;
+      if (!player) {
+        while (anyPointer < freeAgents.length && signed.has(freeAgents[anyPointer].id)) {
+          anyPointer += 1;
+        }
+        player = freeAgents[anyPointer] ?? null;
+      }
       if (!player) break;
 
       signed.add(player.id);

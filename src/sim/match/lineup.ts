@@ -1,6 +1,6 @@
 import { FORMATION_SLOTS, POSITION_GROUP } from '../../domain/constants';
 import { getOverallRating } from '../../domain/ratings';
-import type { Club, Formation, Lineup, Player, Position, Staff } from '../../domain/types';
+import type { Club, Formation, Lineup, LineupAbsence, Player, Position, Staff } from '../../domain/types';
 import type { Rng } from '../rng';
 
 export interface LineupSelectionInput {
@@ -225,10 +225,42 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
     }
   }
 
+  const absences: LineupAbsence[] = seniorUnavailable
+    .filter((p) => {
+      const suspended = isIntl
+        ? (p.internationalSuspensionMatches ?? 0) > 0
+        : p.suspensionMatches > 0;
+      return p.injury !== null || suspended;
+    })
+    .sort((a, b) => {
+      const aInj = a.injury !== null ? 0 : 1;
+      const bInj = b.injury !== null ? 0 : 1;
+      if (aInj !== bInj) return aInj - bInj;
+      return overallOf(b) - overallOf(a) || a.id.localeCompare(b.id);
+    })
+    .map((p): LineupAbsence => {
+      const banCount = isIntl ? (p.internationalSuspensionMatches ?? 0) : p.suspensionMatches;
+      const banLabel = isIntl ? `Intl ban (${banCount}m)` : `Suspended (${banCount}m)`;
+      if (p.injury !== null) {
+        const injDetail = `${p.injury.type} · ${p.injury.weeksOut}w`;
+        return {
+          playerId: p.id,
+          reason: 'injured',
+          detail: banCount > 0 ? `${injDetail}, ${banLabel}` : injDetail,
+        };
+      }
+      return {
+        playerId: p.id,
+        reason: 'suspended',
+        detail: banLabel,
+      };
+    });
+
   return {
     formation,
     starters: starterIds,
     bench: benchIds,
     captainId: captain.id,
+    ...(absences.length > 0 ? { absences } : {}),
   };
 }

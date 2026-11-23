@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:mwi-nyasa-big-bullets",
+    "name": "Nyasa Big Bullets FC",
+    "shortName": "Big Bullets",
+    "countryId": "country:mwi",
+    "city": "Blantyre",
+    "stadium": "Kamuzu Stadium",
+    "capacity": 65000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-nyasa-big-bullets.png",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-mighty-wanderers",
+    "name": "Mighty Wanderers FC",
+    "shortName": "Mighty Wanderers",
+    "countryId": "country:mwi",
+    "city": "Blantyre",
+    "stadium": "Kamuzu Stadium",
+    "capacity": 65000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-mighty-wanderers.png",
+    "reputation": 59,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-silver-strikers",
+    "name": "Silver Strikers FC",
+    "shortName": "Silver Strikers",
+    "countryId": "country:mwi",
+    "city": "Lilongwe",
+    "stadium": "Bingu National Stadium",
+    "capacity": 41100,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mwi-silver-strikers.svg",
+    "reputation": 58,
+    "transferBudget": 1150000,
+    "wageBudget": 2875000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-blue-eagles",
+    "name": "Blue Eagles FC",
+    "shortName": "Blue Eagles",
+    "countryId": "country:mwi",
+    "city": "Lilongwe",
+    "stadium": "Nankhaka Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-blue-eagles.jpg",
+    "reputation": 56,
+    "transferBudget": 1050000,
+    "wageBudget": 2625000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-kamuzu-barracks",
+    "name": "Kamuzu Barracks FC",
+    "shortName": "Kamuzu Barracks",
+    "countryId": "country:mwi",
+    "city": "Lilongwe",
+    "stadium": "Civo Stadium",
+    "capacity": 25000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-kamuzu-barracks.svg",
+    "reputation": 55,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-moyale-barracks",
+    "name": "Moyale Barracks FC",
+    "shortName": "Moyale Barracks",
+    "countryId": "country:mwi",
+    "city": "Mzuzu",
+    "stadium": "Mzuzu Stadium",
+    "capacity": 15000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-moyale-barracks.png",
+    "reputation": 53,
+    "transferBudget": 920000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-civil-service-united",
+    "name": "Civil Service United FC",
+    "shortName": "Civil Service",
+    "countryId": "country:mwi",
+    "city": "Lilongwe",
+    "stadium": "Civo Stadium",
+    "capacity": 25000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-civil-service-united.svg",
+    "reputation": 52,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-chitipa-united",
+    "name": "Chitipa United",
+    "shortName": "Chitipa United",
+    "countryId": "country:mwi",
+    "city": "Karonga",
+    "stadium": "Karonga Stadium",
+    "capacity": 20000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-chitipa-united.jpg",
+    "reputation": 50,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-mighty-tigers",
+    "name": "Mighty Tigers FC",
+    "shortName": "Mighty Tigers",
+    "countryId": "country:mwi",
+    "city": "Nchalo",
+    "stadium": "Kalulu Stadium",
+    "capacity": 3000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mwi-mighty-tigers.jpg",
+    "reputation": 49,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-mafco",
+    "name": "Malawi Armed Forces College FC",
+    "shortName": "MAFCO",
+    "countryId": "country:mwi",
+    "city": "Nkhotakota",
+    "stadium": "Chitowe Stadium",
+    "capacity": 1000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-mafco.svg",
+    "reputation": 48,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-red-lions",
+    "name": "Red Lions FC (Malawi)",
+    "shortName": "Red Lions",
+    "countryId": "country:mwi",
+    "city": "Blantyre",
+    "stadium": "Kamuzu Stadium",
+    "capacity": 65000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mwi-red-lions.svg",
+    "reputation": 46,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mwi-escom-united",
+    "name": "ESCOM United FC",
+    "shortName": "ESCOM United",
+    "countryId": "country:mwi",
+    "city": "Blantyre",
+    "stadium": "Kamuzu Stadium",
+    "capacity": 65000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mwi-escom-united.png",
+    "reputation": 46,
+    "transferBudget": 650000,
+    "wageBudget": 1625000,
+    "competitionId": "competition:mwi-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

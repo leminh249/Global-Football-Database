@@ -290,6 +290,8 @@ export interface NationalTeam {
   city?: string;
 }
 
+export type WcqStage = 'round1' | 'round2' | 'playoff' | 'complete';
+
 export interface InternationalCycleState {
   targetWorldCupYear: number;
   worldCupHostId: NationalTeamId | null;
@@ -298,9 +300,25 @@ export interface InternationalCycleState {
   lastHostConfederationIndex: number;
   qualifierStandings: Record<CompetitionId, Standing[]>;
   qualifierGroups: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  /** Current stage of each confederation's WCQ competition in this cycle. */
+  qualifierStage?: Record<CompetitionId, WcqStage>;
+  /** Archived Round 1 groups & standings once a confederation advances to Round 2. */
+  qualifierRound1Groups?: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  qualifierRound1Standings?: Record<CompetitionId, Standing[]>;
+  /** Round 2 group-stage groups & standings (for AFC / CONCACAF). */
+  qualifierRound2Groups?: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  qualifierRound2Standings?: Record<CompetitionId, Standing[]>;
+  /** Direct World Cup qualifiers locked in by each confederation upon completion. */
+  qualifierDirectQualified?: Partial<Record<Confederation, NationalTeamId[]>>;
+  /** Intercontinental play-off representative locked in by each confederation. */
+  qualifierPlayoffCandidate?: Partial<Record<Confederation, NationalTeamId>>;
+  /** Ordered continental cup qualifiers per confederation from the latest WCQ cycle. */
+  continentalQualifiers?: Partial<Record<Confederation, NationalTeamId[]>>;
   playoffParticipants: NationalTeamId[];
   playoffWinners: NationalTeamId[];
   completedTournaments: Record<string, NationalTeamId>;
+  /** Ordered U-20 World Cup qualifiers per `${confederation}:${u20Year}` from continental youth championships. */
+  u20Qualifiers?: Record<string, NationalTeamId[]>;
 }
 
 export interface Referee {
@@ -351,8 +369,16 @@ export interface Fixture {
   group?: string;
   isInternational?: boolean;
   isNeutralVenue?: boolean;
+  /** Which WCQ round this fixture belongs to (1 = opening round, 2 = final/play-off round). */
+  wcqRound?: 1 | 2;
   /** National team whose stadium hosts this fixture (Euro / World Cup only). */
   venueHostId?: NationalTeamId;
+}
+
+export interface LineupAbsence {
+  playerId: PlayerId;
+  reason: 'injured' | 'suspended';
+  detail: string;
 }
 
 export interface Lineup {
@@ -360,6 +386,7 @@ export interface Lineup {
   starters: PlayerId[];
   bench: PlayerId[];
   captainId: PlayerId;
+  absences?: LineupAbsence[];
 }
 
 export interface MatchStats {
@@ -377,6 +404,7 @@ export interface MatchStats {
 export interface MatchEvent {
   id: string;
   minute: number;
+  stoppageMinute?: number;
   type: MatchEventType;
   clubId?: ClubId;
   playerId?: PlayerId;
@@ -384,6 +412,13 @@ export interface MatchEvent {
   detail?: string;
   scoreAfter?: { home: number; away: number };
   shootoutKick?: number;
+}
+
+export interface MatchAddedTime {
+  firstHalf: number;
+  secondHalf: number;
+  extraFirstHalf?: number;
+  extraSecondHalf?: number;
 }
 
 export interface Match {
@@ -408,6 +443,7 @@ export interface Match {
   events: MatchEvent[];
   stats: { home: MatchStats; away: MatchStats };
   playerRatings: Record<PlayerId, number>;
+  addedTime?: MatchAddedTime;
 }
 
 export interface Transfer {

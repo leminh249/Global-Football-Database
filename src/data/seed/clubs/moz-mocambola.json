@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:moz-ud-songo",
+    "name": "UD Songo",
+    "shortName": "UD Songo",
+    "countryId": "country:moz",
+    "city": "Songo",
+    "stadium": "Estádio Municipal de Songo",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-ud-songo.png",
+    "reputation": 65,
+    "transferBudget": 1650000,
+    "wageBudget": 4125000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-associacao-black-bulls",
+    "name": "Associação Black Bulls",
+    "shortName": "Black Bulls",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Zimpeto",
+    "capacity": 42000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-associacao-black-bulls.png",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-ferroviario-maputo",
+    "name": "Clube Ferroviário de Maputo",
+    "shortName": "Ferroviário Maputo",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Maxaquene",
+    "capacity": 35000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-ferroviario-maputo.png",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-cd-costa-do-sol",
+    "name": "CD Costa do Sol",
+    "shortName": "Costa do Sol",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Costa do Sol",
+    "capacity": 10000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-cd-costa-do-sol.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-ferroviario-beira",
+    "name": "Clube Ferroviário da Beira (football)",
+    "shortName": "Ferroviário Beira",
+    "countryId": "country:moz",
+    "city": "Beira",
+    "stadium": "Estádio do Ferroviário da Beira",
+    "capacity": 10000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-ferroviario-beira.png",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-liga-desportiva-maputo",
+    "name": "Liga Desportiva de Maputo",
+    "shortName": "Liga Desportiva",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Maxaquene",
+    "capacity": 35000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-liga-desportiva-maputo.svg",
+    "reputation": 58,
+    "transferBudget": 1120000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-gd-maputo",
+    "name": "GD Maputo",
+    "shortName": "Desportivo Maputo",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Maxaquene",
+    "capacity": 35000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-gd-maputo.png",
+    "reputation": 57,
+    "transferBudget": 1040000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-cd-maxaquene",
+    "name": "CD Maxaquene",
+    "shortName": "Maxaquene",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Maxaquene",
+    "capacity": 35000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-cd-maxaquene.png",
+    "reputation": 56,
+    "transferBudget": 960000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-ferroviario-nampula",
+    "name": "Clube Ferroviário de Nampula",
+    "shortName": "Ferroviário Nampula",
+    "countryId": "country:moz",
+    "city": "Nampula",
+    "stadium": "Estádio de Nampula",
+    "capacity": 10000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-ferroviario-nampula.png",
+    "reputation": 55,
+    "transferBudget": 890000,
+    "wageBudget": 2225000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-ferroviario-nacala",
+    "name": "Clube Ferroviário de Nacala",
+    "shortName": "Ferroviário Nacala",
+    "countryId": "country:moz",
+    "city": "Nacala",
+    "stadium": "Estádio de Nacala",
+    "capacity": 8000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-ferroviario-nacala.jpg",
+    "reputation": 54,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-matchedje-maputo",
+    "name": "CD Matchedje de Maputo",
+    "shortName": "Matchedje",
+    "countryId": "country:moz",
+    "city": "Maputo",
+    "stadium": "Estádio do Maxaquene",
+    "capacity": 35000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-matchedje-maputo.svg",
+    "reputation": 52,
+    "transferBudget": 750000,
+    "wageBudget": 1875000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:moz-incomati-xinavane",
+    "name": "Incomati Xinavane",
+    "shortName": "Incomati",
+    "countryId": "country:moz",
+    "city": "Xinavane",
+    "stadium": "Estádio de Xinavane",
+    "capacity": 3000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/moz-incomati-xinavane.jpg",
+    "reputation": 50,
+    "transferBudget": 690000,
+    "wageBudget": 1725000,
+    "competitionId": "competition:moz-mocambola",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

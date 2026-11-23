@@ -4,20 +4,10 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { EmptyState, buttonClasses } from '../../components/ui';
 import { useCareerStore } from '../../store/careerStore';
 import { ErrorBanner } from './ErrorBanner';
+import { LoadingCareer } from './LoadingCareer';
 import { Sidebar } from './Sidebar';
 import { SimulationBar } from './SimulationBar';
 import { TopBar } from './TopBar';
-
-function LoadingCareer() {
-  return (
-    <div className="mx-auto max-w-2xl space-y-4 py-20" aria-busy="true" aria-live="polite">
-      <p className="text-sm text-[var(--muted)]">Loading career…</p>
-      <div className="h-2 w-full animate-pulse rounded-full bg-[var(--surface-2)]" />
-      <div className="h-2 w-4/5 animate-pulse rounded-full bg-[var(--surface-2)]" />
-      <div className="h-2 w-2/3 animate-pulse rounded-full bg-[var(--surface-2)]" />
-    </div>
-  );
-}
 
 export function AppLayout() {
   const career = useCareerStore((state) => state.career);

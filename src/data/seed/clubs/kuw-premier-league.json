@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:kuw-kuwait-sc",
+    "name": "Kuwait SC",
+    "shortName": "Kuwait",
+    "countryId": "country:kuw",
+    "city": "Kuwait City",
+    "stadium": "Al-Sadaqua Walsalam Stadium",
+    "capacity": 21500,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-kuwait-sc.png",
+    "reputation": 68,
+    "transferBudget": 1900000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-qadsia",
+    "name": "Qadsia SC",
+    "shortName": "Qadsia",
+    "countryId": "country:kuw",
+    "city": "Hawalli",
+    "stadium": "Mohammed Al-Hamad Stadium",
+    "capacity": 22000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kuw-qadsia.svg",
+    "reputation": 62,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-arabi-kuwait",
+    "name": "Al-Arabi SC (Kuwait)",
+    "shortName": "Al-Arabi",
+    "countryId": "country:kuw",
+    "city": "Kuwait City",
+    "stadium": "Sabah Al-Salem Stadium",
+    "capacity": 15000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-arabi-kuwait.png",
+    "reputation": 62,
+    "transferBudget": 1250000,
+    "wageBudget": 2900000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-kazma",
+    "name": "Al Kazma Kuwait",
+    "shortName": "Kazma",
+    "countryId": "country:kuw",
+    "city": "Kuwait City",
+    "stadium": "Al-Sadaqua Walsalam Stadium",
+    "capacity": 21500,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-kazma.png",
+    "reputation": 61,
+    "transferBudget": 1150000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-salmiya",
+    "name": "Al Salmiya Club",
+    "shortName": "Al-Salmiya",
+    "countryId": "country:kuw",
+    "city": "Salmiya",
+    "stadium": "Sabah Al-Salem Stadium",
+    "capacity": 15000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-salmiya.png",
+    "reputation": 60,
+    "transferBudget": 1050000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-jahra",
+    "name": "Al Jahra (football club)",
+    "shortName": "Al-Jahra",
+    "countryId": "country:kuw",
+    "city": "Al Jahra",
+    "stadium": "Mohammed Al-Hamad Stadium",
+    "capacity": 22000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-jahra.png",
+    "reputation": 59,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-fahaheel",
+    "name": "Al-Fahaheel SC",
+    "shortName": "Fahaheel",
+    "countryId": "country:kuw",
+    "city": "Fahaheel",
+    "stadium": "Sabah Al-Salem Stadium",
+    "capacity": 15000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kuw-al-fahaheel.png",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-nasr-kuwait",
+    "name": "Al-Nasr SC (Kuwait)",
+    "shortName": "Al-Nasr",
+    "countryId": "country:kuw",
+    "city": "Ardiya",
+    "stadium": "Al-Sadaqua Walsalam Stadium",
+    "capacity": 21500,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-nasr-kuwait.png",
+    "reputation": 57,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-sahel-kuwait",
+    "name": "Sahel (Kuwaiti football club)",
+    "shortName": "Al-Sahel",
+    "countryId": "country:kuw",
+    "city": "Abu Halifa",
+    "stadium": "Sabah Al-Salem Stadium",
+    "capacity": 15000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-sahel-kuwait.png",
+    "reputation": 56,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-shabab-kuwait",
+    "name": "Al-Shabab (Kuwait)",
+    "shortName": "Al-Shabab",
+    "countryId": "country:kuw",
+    "city": "Al Ahmadi",
+    "stadium": "Mohammed Al-Hamad Stadium",
+    "capacity": 22000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-shabab-kuwait.png",
+    "reputation": 54,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-sulaibikhat",
+    "name": "Al-Sulaibikhat SC",
+    "shortName": "Sulaibikhat",
+    "countryId": "country:kuw",
+    "city": "Sulaibikhat",
+    "stadium": "Al-Sadaqua Walsalam Stadium",
+    "capacity": 21500,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/kuw-al-sulaibikhat.png",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kuw-al-tadhamon",
+    "name": "Al Tadhamon SC",
+    "shortName": "Al-Tadhamon",
+    "countryId": "country:kuw",
+    "city": "Farwaniya",
+    "stadium": "Sabah Al-Salem Stadium",
+    "capacity": 15000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kuw-al-tadhamon.png",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:kuw-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

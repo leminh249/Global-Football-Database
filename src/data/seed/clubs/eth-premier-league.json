@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:eth-saint-george",
+    "name": "Saint George S.C.",
+    "shortName": "Saint George",
+    "countryId": "country:eth",
+    "city": "Addis Ababa",
+    "stadium": "Addis Ababa Stadium",
+    "capacity": 35000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-saint-george.svg",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-ethiopian-coffee",
+    "name": "Ethiopian Coffee S.C.",
+    "shortName": "Ethiopian Coffee",
+    "countryId": "country:eth",
+    "city": "Addis Ababa",
+    "stadium": "Addis Ababa Stadium",
+    "capacity": 35000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-ethiopian-coffee.svg",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-defence-force",
+    "name": "Defence Force S.C.",
+    "shortName": "Mekelakeya",
+    "countryId": "country:eth",
+    "city": "Addis Ababa",
+    "stadium": "Addis Ababa Stadium",
+    "capacity": 35000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-defence-force.png",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-ethio-electric",
+    "name": "Ethio Electric S.C.",
+    "shortName": "Ethio Electric",
+    "countryId": "country:eth",
+    "city": "Addis Ababa",
+    "stadium": "Addis Ababa Stadium",
+    "capacity": 5000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/eth-ethio-electric.svg",
+    "reputation": 57,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-ethiopian-insurance",
+    "name": "Ethiopian Insurance F.C.",
+    "shortName": "Ethiopian Insurance",
+    "countryId": "country:eth",
+    "city": "Addis Ababa",
+    "stadium": "Addis Ababa Stadium",
+    "capacity": 15000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-ethiopian-insurance.svg",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-hawassa-city",
+    "name": "Hawassa City S.C.",
+    "shortName": "Hawassa City",
+    "countryId": "country:eth",
+    "city": "Hawassa",
+    "stadium": "Hawassa Kenema Stadium",
+    "capacity": 15000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-hawassa-city.svg",
+    "reputation": 55,
+    "transferBudget": 950000,
+    "wageBudget": 2375000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-fasil-kenema",
+    "name": "Fasil Kenema S.C.",
+    "shortName": "Fasil Kenema",
+    "countryId": "country:eth",
+    "city": "Gondar",
+    "stadium": "Fasiledes Stadium",
+    "capacity": 20000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-fasil-kenema.png",
+    "reputation": 53,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-sidama-coffee",
+    "name": "Sidama Coffee S.C.",
+    "shortName": "Sidama Coffee",
+    "countryId": "country:eth",
+    "city": "Hawassa",
+    "stadium": "Awassa Kenema Stadium",
+    "capacity": 25000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-sidama-coffee.png",
+    "reputation": 52,
+    "transferBudget": 840000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-adama-city",
+    "name": "Adama City F.C.",
+    "shortName": "Adama City",
+    "countryId": "country:eth",
+    "city": "Adama",
+    "stadium": "Abebe Bikila Stadium",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-adama-city.jpg",
+    "reputation": 50,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-wolaitta-dicha",
+    "name": "Wolaitta Dicha S.C.",
+    "shortName": "Wolaitta Dicha",
+    "countryId": "country:eth",
+    "city": "Wolaita Sodo",
+    "stadium": "Sodo Stadium",
+    "capacity": 30000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/eth-wolaitta-dicha.jpg",
+    "reputation": 49,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-bahir-dar-kenema",
+    "name": "Bahir Dar Kenema F.C.",
+    "shortName": "Bahir Dar Kenema",
+    "countryId": "country:eth",
+    "city": "Bahir Dar",
+    "stadium": "Bahir Dar Stadium",
+    "capacity": 60000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-bahir-dar-kenema.png",
+    "reputation": 47,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eth-dire-dawa-city",
+    "name": "Dire Dawa City",
+    "shortName": "Dire Dawa City",
+    "countryId": "country:eth",
+    "city": "Dire Dawa",
+    "stadium": "Dire Dawa Stadium",
+    "capacity": 18000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eth-dire-dawa-city.jpg",
+    "reputation": 46,
+    "transferBudget": 640000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:eth-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

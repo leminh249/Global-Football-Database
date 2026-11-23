@@ -2,11 +2,14 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
+  makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
 } from '../../test/fixtures';
 import type { NationalTeam } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
+import { MatchPage } from '../matches/MatchPage';
+import { PlayerPage } from '../players/PlayerPage';
 import { CompetitionPage } from './CompetitionPage';
+import { CompetitionsPage } from './CompetitionsPage';
 
 const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
 const competition = makeCompetition({
@@ -382,10 +385,634 @@ describe('CompetitionPage', () => {
     expect(screen.getByText(/Host: Argentina/)).toBeInTheDocument();
     expect(screen.getByText(/World · International tournament/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Clubs' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Teams' }));
     expect(screen.getByRole('link', { name: /Argentina/ }))
       .toHaveAttribute('href', '/national-teams/nt:senior:country:arg');
     expect(screen.getByRole('link', { name: /Brazil/ }))
       .toHaveAttribute('href', '/national-teams/nt:senior:country:bra');
+  });
+
+  it('links national teams in Stats tab to /national-teams/ and renders accurate WCQ status without an empty knockout bracket', () => {
+    const nzl = makeCountry({ id: 'country:nzl', name: 'New Zealand', code: 'NZL', flagCode: 'nz', confederation: 'OFC' });
+    const fij = makeCountry({ id: 'country:fij', name: 'Fiji', code: 'FIJ', flagCode: 'fj', confederation: 'OFC' });
+    const wcqOfc = makeCompetition({
+      id: 'competition:wcq-ofc', name: 'World Cup Qualifiers (OFC)', shortName: 'WCQ OFC',
+      type: 'international_qualifier', countryId: null, teamCount: 2, format: 'wc_qualifier',
+    });
+    const nzlTeam: NationalTeam = {
+      id: 'nt:senior:country:nzl', countryId: nzl.id, tier: 'senior', active: true,
+      fifaPoints: 1300, fifaRank: 80, previousFifaRank: 80, strengthTier: 'average',
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const fijTeam: NationalTeam = {
+      ...nzlTeam, id: 'nt:senior:country:fij', countryId: fij.id, fifaRank: 150,
+    };
+    const nzStriker = makePlayer({
+      id: 'player:nz1', clubId: null, displayName: 'C. Wood', nationalityId: nzl.id,
+    });
+    const wcqMatch = makeMatch({
+      id: 'match:ofc-1', fixtureId: 'fixture:ofc-1', competitionId: wcqOfc.id,
+      homeClubId: nzlTeam.id, awayClubId: fijTeam.id, homeScore: 2, awayScore: 0,
+      homeLineup: { formation: '4-3-3', starters: [nzStriker.id], bench: [], captainId: nzStriker.id },
+      events: [
+        { id: 'ev:nz1', minute: 15, type: 'goal', clubId: nzlTeam.id, playerId: nzStriker.id, scoreAfter: { home: 1, away: 0 } },
+      ],
+      playerRatings: { [nzStriker.id]: 8.0 },
+    });
+    const ofcSeason = makeSeason({
+      id: 'season:2025-26', year: 2025,
+      competitionClubs: { [wcqOfc.id]: [nzlTeam.id, fijTeam.id] },
+      standings: {
+        [wcqOfc.id]: [
+          makeStanding({ competitionId: wcqOfc.id, clubId: nzlTeam.id, group: 'A', points: 3, played: 1, goalsFor: 2, goalsAgainst: 0 }),
+          makeStanding({ competitionId: wcqOfc.id, clubId: fijTeam.id, group: 'A', points: 0, played: 1, goalsFor: 0, goalsAgainst: 2 }),
+        ],
+      },
+      matches: { [wcqMatch.id]: wcqMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [nzl.id]: nzl, [fij.id]: fij },
+        competitions: { [wcqOfc.id]: wcqOfc },
+        clubs: {},
+        nationalTeams: { [nzlTeam.id]: nzlTeam, [fijTeam.id]: fijTeam },
+        players: { [nzStriker.id]: nzStriker },
+        seasons: [ofcSeason],
+        currentSeasonId: ofcSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-ofc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // OFC has 0 direct slots and 1 play-off slot -> 1st shows Play-off, not Qualified
+    expect(screen.getByText('Play-off')).toBeInTheDocument();
+    expect(screen.queryByText('Qualified')).not.toBeInTheDocument();
+    // Confederation qualifiers do not show an empty Knockout bracket card
+    expect(screen.queryByText('Knockout bracket')).not.toBeInTheDocument();
+
+    // Stats tab links to /national-teams/... (not /clubs/...)
+    fireEvent.click(screen.getByRole('tab', { name: 'Stats' }));
+    const teamLinks = screen.getAllByRole('link', { name: /NZL/i });
+    expect(teamLinks.some((el) => el.getAttribute('href') === '/national-teams/nt:senior:country:nzl')).toBe(true);
+  });
+
+  it('renders Intercontinental Play-offs without an empty group-table state', () => {
+    const playoffComp = makeCompetition({
+      id: 'competition:wcq-intercontinental-playoff',
+      name: 'World Cup Intercontinental Play-offs',
+      shortName: 'WC Play-offs',
+      type: 'international_qualifier',
+      countryId: null,
+      teamCount: 4,
+      format: 'single_elimination',
+    });
+    const playoffSeason = makeSeason({
+      id: 'season:2025-26', year: 2025,
+      competitionClubs: {},
+      standings: {},
+      fixtures: [],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [playoffComp.id]: playoffComp },
+        clubs: {},
+        seasons: [playoffSeason],
+        currentSeasonId: playoffSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-intercontinental-playoff']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText('No table data for this season.')).not.toBeInTheDocument();
+    expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+  });
+
+  it('preserves competition, tab, match lineup tab, and filters when navigating back from Player -> Match -> World Cup -> Competitions', () => {
+    const wc = makeCompetition({
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'World Cup',
+      type: 'international_tournament',
+      countryId: null,
+      teamCount: 2,
+      format: 'world_cup_32',
+    });
+    const wcFixture = makeFixture({
+      id: 'fixture:wc-1',
+      competitionId: wc.id,
+      week: 3,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      status: 'completed',
+      homeScore: 2,
+      awayScore: 1,
+      matchId: 'match:wc-1',
+    });
+    const wcMatch = makeMatch({
+      id: 'match:wc-1',
+      fixtureId: wcFixture.id,
+      competitionId: wc.id,
+      week: 3,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      homeScore: 2,
+      awayScore: 1,
+      homeLineup: { formation: '4-3-3', starters: [scorer.id], bench: [], captainId: scorer.id },
+      awayLineup: { formation: '4-4-2', starters: [], bench: [], captainId: '' },
+      playerRatings: { [scorer.id]: 8.4 },
+    });
+    const wcSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [wc.id]: [a.id, b.id], [competition.id]: [a.id, b.id] },
+      fixtures: [wcFixture],
+      matches: { [wcMatch.id]: wcMatch },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [wc.id]: wc, [competition.id]: competition },
+        clubs: { [a.id]: a, [b.id]: b },
+        players: { [scorer.id]: scorer },
+        seasons: [wcSeason],
+        currentSeasonId: wcSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions']}>
+        <Routes>
+          <Route path="/competitions" element={<CompetitionsPage />} />
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+          <Route path="/matches/:matchId" element={<MatchPage />} />
+          <Route path="/players/:playerId" element={<PlayerPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    // 1. Filter CompetitionsPage to International and open FIFA World Cup
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'international' } });
+    fireEvent.click(screen.getByRole('link', { name: /FIFA World Cup/i }));
+    expect(screen.getByRole('heading', { name: 'FIFA World Cup' })).toBeInTheDocument();
+
+    // 2. Switch to Fixtures tab, filter to Week 3, and open match details
+    fireEvent.click(screen.getByRole('tab', { name: 'Fixtures' }));
+    fireEvent.change(screen.getByLabelText('Week'), { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('link', { name: /Alpha.*2–1.*Beta/i }));
+    expect(screen.getByRole('heading', { name: 'Alpha vs Beta' })).toBeInTheDocument();
+
+    // 3. Switch to Lineups tab and open player profile
+    fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
+    fireEvent.click(screen.getByRole('link', { name: /Star Striker/i }));
+    expect(screen.getByRole('heading', { name: 'Star Striker' })).toBeInTheDocument();
+
+    // 4. Back from Player -> returns to MatchPage on Lineups tab
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('heading', { name: 'Alpha vs Beta' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Lineups' })).toHaveAttribute('aria-selected', 'true');
+
+    // 5. Back from Match -> returns to FIFA World Cup on Fixtures tab with Week 3 still selected
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('heading', { name: 'FIFA World Cup' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Fixtures' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByLabelText('Week')).toHaveValue('3');
+
+    // 6. Back from World Cup -> returns to CompetitionsPage with International filter still active
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('heading', { name: 'Competitions' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Category')).toHaveValue('international');
+  });
+
+  it('preserves selected KnockoutBracket stage when returning from a knockout match', () => {
+    const ucl = makeCompetition({
+      id: 'competition:uefa-champions-league',
+      name: 'UEFA Champions League',
+      shortName: 'UCL',
+      type: 'continental',
+      countryId: null,
+      teamCount: 2,
+    });
+    const semiFixture = makeFixture({
+      id: 'fixture:ucl-sf',
+      competitionId: ucl.id,
+      stage: 'semi_final',
+      round: 1,
+      leg: null,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      status: 'completed',
+      homeScore: 1,
+      awayScore: 0,
+      matchId: 'match:ucl-sf',
+    });
+    const finalFixture = makeFixture({
+      id: 'fixture:ucl-f',
+      competitionId: ucl.id,
+      stage: 'final',
+      round: 1,
+      leg: null,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      status: 'completed',
+      homeScore: 3,
+      awayScore: 2,
+      matchId: 'match:ucl-f',
+    });
+    const sfMatch = makeMatch({
+      id: 'match:ucl-sf',
+      fixtureId: semiFixture.id,
+      competitionId: ucl.id,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      homeScore: 1,
+      awayScore: 0,
+    });
+    const fMatch = makeMatch({
+      id: 'match:ucl-f',
+      fixtureId: finalFixture.id,
+      competitionId: ucl.id,
+      homeClubId: a.id,
+      awayClubId: b.id,
+      homeScore: 3,
+      awayScore: 2,
+    });
+    const uclSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [ucl.id]: [a.id, b.id] },
+      standings: {
+        [ucl.id]: [
+          makeStanding({ competitionId: ucl.id, clubId: a.id, points: 3, played: 1 }),
+          makeStanding({ competitionId: ucl.id, clubId: b.id, points: 0, played: 1 }),
+        ],
+      },
+      fixtures: [semiFixture, finalFixture],
+      matches: { [sfMatch.id]: sfMatch, [fMatch.id]: fMatch },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [ucl.id]: ucl },
+        clubs: { [a.id]: a, [b.id]: b },
+        seasons: [uclSeason],
+        currentSeasonId: uclSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-champions-league']}>
+        <Routes>
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+          <Route path="/matches/:matchId" element={<MatchPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    // Defaults to Final (latest completed stage), switch to Semi-finals
+    fireEvent.click(screen.getByRole('button', { name: 'Semi-finals' }));
+    expect(screen.getByRole('button', { name: 'Semi-finals' })).toHaveAttribute('aria-current', 'step');
+
+    // Open the semi-final match, then click Back
+    fireEvent.click(screen.getByRole('link', { name: 'Match' }));
+    expect(screen.getByRole('heading', { name: 'Alpha vs Beta' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('heading', { name: 'UEFA Champions League' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Semi-finals' })).toHaveAttribute('aria-current', 'step');
+  });
+
+  it('shows explicit C1, C2, and C3 zones even for 8-club Tier 1 leagues instead of generic Continental places or dashes', () => {
+    const uefaCodes = [
+      'eng', 'esp', 'ita', 'ger', 'fra', 'por', 'ned', 'bel', 'sco', 'tur',
+      'sui', 'cro', 'den', 'aut', 'nor', 'swe', 'pol', 'ukr', 'hun', 'gre', 'srb', 'cze', 'rou',
+    ];
+    const countries = Object.fromEntries(
+      uefaCodes.map((code, idx) => [
+        `country:${code}`,
+        makeCountry({
+          id: `country:${code}`,
+          name: code === 'cze' ? 'Czech Republic' : `Nation ${code.toUpperCase()}`,
+          confederation: 'UEFA',
+          strength: idx < 5 ? 5 : idx < 10 ? 4 : 3,
+        }),
+      ]),
+    );
+    const competitions = Object.fromEntries(
+      uefaCodes.map((code) => [
+        code === 'cze' ? 'competition:cze-first-league' : `competition:${code}-league`,
+        makeCompetition({
+          id: code === 'cze' ? 'competition:cze-first-league' : `competition:${code}-league`,
+          name: code === 'cze' ? 'Czech First League' : `${code.toUpperCase()} League`,
+          shortName: code === 'cze' ? 'CFL' : code.toUpperCase(),
+          type: 'league',
+          tier: 1,
+          countryId: `country:${code}`,
+          teamCount: code === 'cze' ? 8 : 16,
+        }),
+      ]),
+    );
+    const czeLeague = competitions['competition:cze-first-league'];
+    const czeClubs = Array.from({ length: 8 }, (_, i) =>
+      makeClub({
+        id: `club:cze-${i}`,
+        name: `Czech Club ${i + 1}`,
+        competitionId: czeLeague.id,
+        countryId: 'country:cze',
+      }),
+    );
+    const allClubs = [
+      ...czeClubs,
+      ...Object.values(competitions).filter((comp) => comp.id !== czeLeague.id).flatMap((comp) =>
+        Array.from({ length: comp.teamCount }, (_, index) => makeClub({
+          id: `club:${comp.id}:${index}`, competitionId: comp.id, countryId: comp.countryId!,
+        }))),
+    ];
+    const season = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 14,
+      competitionClubs: Object.fromEntries(Object.values(competitions).map((comp) => [
+        comp.id, allClubs.filter((club) => club.competitionId === comp.id).map((club) => club.id),
+      ])),
+      standings: {
+        [czeLeague.id]: czeClubs.map((c, idx) =>
+          makeStanding({ competitionId: czeLeague.id, clubId: c.id, played: 14, points: 30 - idx * 2 }),
+        ),
+      },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions,
+        clubs: Object.fromEntries(allClubs.map((c) => [c.id, c])),
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${czeLeague.id}`]}>
+        <Routes>
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText('Continental places')).not.toBeInTheDocument();
+    expect(screen.getAllByText(/^C1(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/^C2(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/^C3(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('shows Best third-placed teams table and marks top 4 3rd-place teams as Qualified in FIFA U-20 World Cup', () => {
+    const u20Comp = makeCompetition({
+      id: 'competition:fifa-u20-world-cup',
+      name: 'FIFA U-20 World Cup',
+      shortName: 'U-20 WC',
+      type: 'international_u20',
+      countryId: null,
+      tier: 1,
+      teamCount: 24,
+      format: 'group_knockout',
+    });
+    const groups = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const thirdPts = [6, 5, 4, 4, 2, 1];
+    const countries: Record<string, ReturnType<typeof makeCountry>> = {};
+    const nationalTeams: Record<string, NationalTeam> = {};
+    const standings = [];
+
+    for (let gi = 0; gi < groups.length; gi += 1) {
+      const g = groups[gi];
+      for (let pos = 0; pos < 4; pos += 1) {
+        const code = `${g}${pos + 1}`;
+        const cid = `country:${code.toLowerCase()}`;
+        const ntid = `nt:u20:${cid}`;
+        countries[cid] = makeCountry({ id: cid, name: `Nation ${code}`, code, flagCode: 'gb' });
+        nationalTeams[ntid] = {
+          id: ntid,
+          countryId: cid,
+          tier: 'u20',
+          active: true,
+          fifaPoints: 1500,
+          fifaRank: gi * 4 + pos + 1,
+          previousFifaRank: gi * 4 + pos + 1,
+          strengthTier: 'average',
+          headCoachId: null,
+          assistantCoachId: null,
+          squadPlayerIds: [],
+          form: [],
+          honors: [],
+        };
+        const pts = pos === 0 ? 9 : pos === 1 ? 6 : pos === 2 ? thirdPts[gi] : 0;
+        standings.push(
+          makeStanding({
+            competitionId: u20Comp.id,
+            clubId: ntid,
+            group: g,
+            played: 3,
+            won: Math.floor(pts / 3),
+            drawn: pts % 3,
+            lost: 3 - Math.floor(pts / 3) - (pts % 3),
+            goalsFor: pts + 1,
+            goalsAgainst: 3,
+            points: pts,
+          }),
+        );
+      }
+    }
+
+    const u20Season = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      competitionClubs: { [u20Comp.id]: Object.keys(nationalTeams) },
+      continentalStages: { [u20Comp.id]: 'group_stage' },
+      standings: { [u20Comp.id]: standings },
+      fixtures: [],
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions: { [u20Comp.id]: u20Comp },
+        clubs: {},
+        nationalTeams,
+        seasons: [u20Season],
+        currentSeasonId: u20Season.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-u20-world-cup']}>
+        <Routes>
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Best third-placed teams')).toBeInTheDocument();
+    // 12 top-2 teams + 4 best 3rd-place teams in group tables (16) + 4 Qualified badges in the Best 3rd table = 20
+    expect(screen.getAllByText('Qualified')).toHaveLength(20);
+  });
+
+  it('shows Round 1 / Round 2 toggle, Best runners-up table, Asian Cup badges, and play-off bracket on WCQ AFC', () => {
+    const wcqAfc = makeCompetition({
+      id: 'competition:wcq-afc',
+      name: 'World Cup Qualifiers (AFC)',
+      shortName: 'WCQ AFC',
+      type: 'international_qualifier',
+      countryId: null,
+      tier: 1,
+      teamCount: 46,
+      format: 'wc_qualifier',
+    });
+
+    const countries: Record<string, ReturnType<typeof makeCountry>> = {};
+    const nationalTeams: Record<string, NationalTeam> = {};
+    const r1Groups: Record<string, string[]> = { A: [], B: [], C: [], D: [] };
+    const r1Standings = [];
+    const groupNames = ['A', 'B', 'C', 'D'];
+
+    for (let gi = 0; gi < 4; gi += 1) {
+      const g = groupNames[gi];
+      for (let pos = 0; pos < 5; pos += 1) {
+        const idx = gi * 5 + pos + 1;
+        const cid = `country:afc${idx}`;
+        const ntid = `nt:senior:${cid}`;
+        countries[cid] = makeCountry({ id: cid, name: `Asia ${idx}`, code: `A${idx}`, flagCode: 'jp', confederation: 'AFC' });
+        nationalTeams[ntid] = {
+          id: ntid,
+          countryId: cid,
+          tier: 'senior',
+          active: true,
+          fifaPoints: 1600 - idx * 10,
+          fifaRank: idx,
+          previousFifaRank: idx,
+          strengthTier: 'average',
+          headCoachId: null,
+          assistantCoachId: null,
+          squadPlayerIds: [],
+          form: [],
+          honors: [],
+        };
+        r1Groups[g].push(ntid);
+        r1Standings.push(
+          makeStanding({
+            competitionId: wcqAfc.id,
+            clubId: ntid,
+            group: g,
+            played: 8,
+            points: 20 - pos * 4,
+            goalsFor: 15 - pos * 2,
+            goalsAgainst: 5 + pos,
+          }),
+        );
+      }
+    }
+
+    const r2A = [r1Groups.A[0], r1Groups.B[0], r1Groups.C[0], r1Groups.D[0]];
+    const r2B = [r1Groups.A[1], r1Groups.B[1], r1Groups.C[1], r1Groups.D[1]];
+    const r2Standings = [
+      ...r2A.map((id, i) => makeStanding({ competitionId: wcqAfc.id, clubId: id, group: 'A', played: 6, points: 14 - i * 3 })),
+      ...r2B.map((id, i) => makeStanding({ competitionId: wcqAfc.id, clubId: id, group: 'B', played: 6, points: 14 - i * 3 })),
+    ];
+
+    const playoffFixture = makeFixture({
+      id: 'fixture:afc-po',
+      competitionId: wcqAfc.id,
+      homeClubId: r2A[2],
+      awayClubId: r2B[2],
+      stage: 'playoff',
+      wcqRound: 2,
+      week: 14,
+      round: 1,
+      isInternational: true,
+    });
+
+    const wcqSeason = makeSeason({
+      id: 'season:2029-30',
+      year: 2029,
+      competitionClubs: { [wcqAfc.id]: [...r2A, ...r2B] },
+      standings: { [wcqAfc.id]: r2Standings },
+      fixtures: [playoffFixture],
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions: { [wcqAfc.id]: wcqAfc },
+        clubs: {},
+        nationalTeams,
+        seasons: [wcqSeason],
+        currentSeasonId: wcqSeason.id,
+        internationalCycle: {
+          targetWorldCupYear: 2030,
+          worldCupHostId: null,
+          lastHostConfederationIndex: 0,
+          qualifierStandings: { [wcqAfc.id]: r2Standings },
+          qualifierGroups: { [wcqAfc.id]: r1Groups },
+          qualifierStage: { [wcqAfc.id]: 'playoff' },
+          qualifierRound1Groups: { [wcqAfc.id]: r1Groups },
+          qualifierRound1Standings: { [wcqAfc.id]: r1Standings },
+          qualifierRound2Groups: { [wcqAfc.id]: { A: r2A, B: r2B } },
+          qualifierRound2Standings: { [wcqAfc.id]: r2Standings },
+          continentalQualifiers: { AFC: Object.keys(nationalTeams) },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
+        <Routes>
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    // Defaults to Round 2 when Round 2 exists, and shows play-off bracket
+    expect(screen.getByRole('button', { name: 'Round 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Round 2' })).toBeInTheDocument();
+    expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+
+    // Switch to Round 1 -> shows Best runners-up table and Asian Cup qualification badges
+    fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
+    expect(screen.getByText('Best runners-up (Round 2 qualification)')).toBeInTheDocument();
+    expect(screen.getAllByText('Asian Cup').length).toBeGreaterThanOrEqual(1);
   });
 });

@@ -66,7 +66,7 @@ describe('getConfederationTierMeta', () => {
       name: 'UEFA Conference League',
       shortName: 'Conference League',
       clubCount: 36,
-      qualifyingTies: 0,
+      qualifyingTies: 8,
     });
   });
 
@@ -101,7 +101,7 @@ describe('getConfederationTierMeta', () => {
         shortName: 'C3',
         competition: null,
         clubCount: 24,
-        qualifyingTies: 0,
+        qualifyingTies: 4,
       },
     ]);
   });

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mkd-vardar",
+    "name": "FK Vardar",
+    "shortName": "Vardar",
+    "countryId": "country:mkd",
+    "city": "Skopje",
+    "stadium": "Toše Proeski Arena",
+    "capacity": 33011,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mkd-vardar.png",
+    "reputation": 72,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-shkendija",
+    "name": "KF Shkëndija",
+    "shortName": "Shkëndija",
+    "countryId": "country:mkd",
+    "city": "Tetovo",
+    "stadium": "Ecolog Stadium",
+    "capacity": 15000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mkd-shkendija.svg",
+    "reputation": 71,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-struga",
+    "name": "FC Struga",
+    "shortName": "Struga",
+    "countryId": "country:mkd",
+    "city": "Struga",
+    "stadium": "Gradska Plaža Stadium",
+    "capacity": 2000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-struga.png",
+    "reputation": 70,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-tikvesh",
+    "name": "GFK Tikvesh",
+    "shortName": "Tikvesh",
+    "countryId": "country:mkd",
+    "city": "Kavadarci",
+    "stadium": "Kavadarci City Stadium",
+    "capacity": 7500,
+    "founded": 1959,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-tikvesh.png",
+    "reputation": 66,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-sileks",
+    "name": "FK Sileks",
+    "shortName": "Sileks",
+    "countryId": "country:mkd",
+    "city": "Kratovo",
+    "stadium": "Gradski stadion Kratovo",
+    "capacity": 1800,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-sileks.svg",
+    "reputation": 64,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-bregalnica-stip",
+    "name": "FK Bregalnica Štip",
+    "shortName": "Bregalnica",
+    "countryId": "country:mkd",
+    "city": "Štip",
+    "stadium": "Gradski stadion Štip",
+    "capacity": 8000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-bregalnica-stip.png",
+    "reputation": 62,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-shkendija-77",
+    "name": "KF Shkëndija Haraçinë",
+    "shortName": "Shkëndija 77",
+    "countryId": "country:mkd",
+    "city": "Haraçinë",
+    "stadium": "Čair Stadium (North Macedonia)",
+    "capacity": 4500,
+    "founded": 1977,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-shkendija-77.png",
+    "reputation": 60,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-bashkimi-1947",
+    "name": "KF Bashkimi 1947",
+    "shortName": "Bashkimi",
+    "countryId": "country:mkd",
+    "city": "Skopje",
+    "stadium": "KF Bashkimi Stadium",
+    "capacity": 3500,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-bashkimi-1947.svg",
+    "reputation": 60,
+    "transferBudget": 680000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-arsimi",
+    "name": "KF Arsimi",
+    "shortName": "Arsimi",
+    "countryId": "country:mkd",
+    "city": "Gostivar",
+    "stadium": "City Stadium Gostivar",
+    "capacity": 4000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-arsimi.svg",
+    "reputation": 60,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mkd-skopje",
+    "name": "FK Skopje",
+    "shortName": "Skopje",
+    "countryId": "country:mkd",
+    "city": "Skopje",
+    "stadium": "Petar Miloševski Training Centre",
+    "capacity": 2500,
+    "founded": 1961,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mkd-skopje.jpg",
+    "reputation": 60,
+    "transferBudget": 620000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:mkd-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

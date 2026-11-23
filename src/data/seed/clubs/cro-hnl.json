@@ -54,7 +54,7 @@
       "primary": "#FFFFFF",
       "secondary": "#0080FF"
     },
-    "logo": "/assets/clubs/cro-rijeka.jpg",
+    "logo": "/assets/clubs/cro-rijeka.webp",
     "reputation": 74,
     "transferBudget": 6500000,
     "wageBudget": 13000000,
@@ -117,7 +117,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/cro-varazdin.jpg",
+    "logo": "/assets/clubs/cro-varazdin.svg",
     "reputation": 64,
     "transferBudget": 1500000,
     "wageBudget": 3500000,

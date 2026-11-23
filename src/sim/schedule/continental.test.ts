@@ -357,13 +357,9 @@ describe('combined calendar', () => {
 });
 
 describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
-  it('allocates 32 youth clubs for 5 confederations and 16 youth clubs for OFC', () => {
-    const ofc = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'OFC')!;
-    expect(ofc.youthClubCount).toBe(16);
-
-    const nonOfc = CONFEDERATION_PYRAMIDS.filter((p) => p.confederation !== 'OFC');
-    expect(nonOfc).toHaveLength(5);
-    for (const pyramid of nonOfc) {
+  it('allocates 32 youth clubs (8 groups of 4) for all 6 confederations including OFC', () => {
+    expect(CONFEDERATION_PYRAMIDS).toHaveLength(6);
+    for (const pyramid of CONFEDERATION_PYRAMIDS) {
       expect(pyramid.youthClubCount).toBe(32);
     }
   });
@@ -372,18 +368,18 @@ describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
 describe('CONFEDERATION_PYRAMIDS 107-nation expansion and slot redistribution', () => {
   it('contains all 107 countries across the 6 confederation pyramids', () => {
     const expectedCounts: Record<string, number> = {
-      UEFA: 32,
+      UEFA: 51,
       CONMEBOL: 10,
-      CONCACAF: 16,
-      AFC: 21,
-      CAF: 20,
+      CONCACAF: 24,
+      AFC: 34,
+      CAF: 38,
       OFC: 8,
     };
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       expect(pyramid.countries).toHaveLength(expectedCounts[pyramid.confederation]);
     }
     const totalCountries = CONFEDERATION_PYRAMIDS.reduce((acc, p) => acc + p.countries.length, 0);
-    expect(totalCountries).toBe(107);
+    expect(totalCountries).toBe(165);
   });
 
   it('balances C1 and C2 slot sums to exact clubCount for all 6 confederations', () => {
@@ -438,7 +434,9 @@ describe('CONFEDERATION_PYRAMIDS 107-nation expansion and slot redistribution', 
     expect(new Set([...c1, ...c2, ...c3]).size).toBe(108);
 
     const c3ClubCountryIds = new Set(c3.map((id) => mockClubs.find((c) => c.id === id)!.countryId));
-    for (const countryId of uefaConfig.countries) {
+    // Only countries with a configured league have mock candidates here.
+    const countriesWithCandidates = new Set(mockClubs.map((club) => club.countryId));
+    for (const countryId of countriesWithCandidates) {
       expect(c3ClubCountryIds.has(countryId)).toBe(true);
     }
   });

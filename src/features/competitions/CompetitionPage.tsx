@@ -1,8 +1,9 @@
 import { CalendarDays } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ClubLogo, CompetitionLogo, Flag, FormBadge, NationalTeamLogo, SeasonSelector } from '../../components/domain';
 import {
+  BackButton,
   Badge,
   Card,
   DataTable,
@@ -25,7 +26,14 @@ import type {
 } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { isNationalTeamId } from '../../domain/teams';
-import { isInternationalCompetition } from '../../sim/international';
+import {
+  getBestRankedTierRows,
+  getQualifierDetailedStatuses,
+  getWcqBestRankedSpec,
+  getWorldCupHostIds,
+  isInternationalCompetition,
+  type BestRankedRow,
+} from '../../sim/international';
 import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
 import {
   getCompetitionFixtures,
@@ -37,8 +45,14 @@ import {
 import type { ScorerRow } from '../queries';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
+import { hasQualificationPathway, QualificationPathwayPanel } from './QualificationPathwayPanel';
 import { TournamentDrawPanel } from './TournamentDrawPanel';
 import { getActivePromotionPairs, type ActivePromotionPair } from '../../sim/season/promotion';
+import {
+  computeConfederationCoefficientTable,
+  type LeagueSlotAllocation,
+} from '../../sim/schedule/coefficients';
+import { CONFEDERATION_PYRAMIDS } from '../../sim/schedule/continental';
 
 type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
 
@@ -97,20 +111,54 @@ function confederationLabel(competitionId: string): string {
   return 'UEFA';
 }
 
+function getContinentalSlotsForLeague(
+  game: GameState,
+  season: Season,
+  competition: Competition,
+): LeagueSlotAllocation | null {
+  if (
+    competition.type !== 'league'
+    || competition.tier !== 1
+    || competition.createdSeasonId
+    || !competition.countryId
+  ) {
+    return null;
+  }
+  const pyramid = CONFEDERATION_PYRAMIDS.find((p) => p.countries.includes(competition.countryId!));
+  if (!pyramid) return null;
+  const rows = computeConfederationCoefficientTable(pyramid, {
+    countries: game.countries,
+    competitions: game.competitions,
+    clubs: game.clubs,
+    seasons: game.seasons,
+    currentYear: season.year,
+  });
+  return rows.find((row) => row.competitionId === competition.id)?.slots ?? null;
+}
+
 function zoneFor(
   competition: Competition,
   index: number,
   total: number,
   promotionPair: ActivePromotionPair | null,
   relegationPair: ActivePromotionPair | null,
+  continentalSlots: LeagueSlotAllocation | null,
 ): Zone | null {
   if (competition.tier === 1) {
-    if (!competition.createdSeasonId && total >= 12) {
-      const continentalCutoff = total >= 20 ? 8 : total >= 18 ? 7 : total >= 16 ? 5 : 4;
-      if (index < continentalCutoff) return { label: 'Continental places', tone: 'info' };
-    }
     if (relegationPair && index >= total - relegationPair.slots) {
       return { label: 'Relegation', tone: 'danger' };
+    }
+    if (!competition.createdSeasonId && continentalSlots) {
+      const c1End = continentalSlots.c1Direct + continentalSlots.c1Qual;
+      const c2End = c1End + continentalSlots.c2Direct + continentalSlots.c2Qual;
+      const c3End = c2End + continentalSlots.c3Direct + continentalSlots.c3Qual;
+
+      if (index < continentalSlots.c1Direct) return { label: 'C1', tone: 'info' };
+      if (index < c1End) return { label: 'C1 (Qual)', tone: 'info' };
+      if (index < c1End + continentalSlots.c2Direct) return { label: 'C2', tone: 'warning' };
+      if (index < c2End) return { label: 'C2 (Qual)', tone: 'warning' };
+      if (index < c2End + continentalSlots.c3Direct) return { label: 'C3', tone: 'success' };
+      if (index < c3End) return { label: 'C3 (Qual)', tone: 'success' };
     }
     return null;
   }
@@ -161,15 +209,146 @@ function buildLeagueMovementHints(
   return hints;
 }
 
+const SIX_GROUP_BEST_THIRD_COMPETITIONS = new Set([
+  'competition:fifa-u20-world-cup',
+  'competition:uefa-euro',
+  'competition:afc-asian-cup',
+  'competition:caf-afcon',
+]);
+
+function BestRankedTableCard({
+  game,
+  title,
+  rows,
+  qualificationLabel,
+}: {
+  game: GameState;
+  title: string;
+  rows: BestRankedRow[];
+  qualificationLabel: string;
+}) {
+  if (rows.length === 0) return null;
+  const hasUnequalPlayed = new Set(rows.map((r) => r.played)).size > 1;
+  const hostSet = new Set(getWorldCupHostIds(game));
+
+  const columns: Array<DataTableColumn<BestRankedRow>> = [
+    {
+      key: 'position',
+      header: 'Pos',
+      align: 'right',
+      width: '2.5rem',
+      render: (_row, index) => (
+        <span className="text-xs tabular-nums text-[var(--muted)]">{index + 1}</span>
+      ),
+    },
+    {
+      key: 'club',
+      header: 'Nation',
+      render: (row) => {
+        const team = getClubDisplay(game, row.clubId);
+        const nt = isNationalTeamId(row.clubId) ? game.nationalTeams?.[row.clubId] : undefined;
+        return (
+          <Link
+            to={getTeamHref(row.clubId)}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            {nt ? (
+              <NationalTeamLogo
+                country={getCountryDisplay(game, nt.countryId)}
+                tier={nt.tier}
+                size={24}
+              />
+            ) : (
+              <ClubLogo club={team} size={20} />
+            )}
+            <span className="whitespace-nowrap">{team.name}</span>
+          </Link>
+        );
+      },
+    },
+    {
+      key: 'group',
+      header: 'Grp',
+      align: 'right',
+      render: (row) => <span className="text-xs font-medium text-[var(--muted)]">{row.group}</span>,
+    },
+    { key: 'played', header: 'P', align: 'right', render: (row) => row.played },
+    { key: 'won', header: 'W', align: 'right', render: (row) => row.won },
+    { key: 'drawn', header: 'D', align: 'right', render: (row) => row.drawn },
+    { key: 'lost', header: 'L', align: 'right', render: (row) => row.lost },
+    {
+      key: 'goalDifference',
+      header: 'GD',
+      align: 'right',
+      render: (row) => {
+        const diff = row.goalsFor - row.goalsAgainst;
+        return diff > 0 ? `+${diff}` : diff;
+      },
+    },
+    {
+      key: 'points',
+      header: 'Pts',
+      align: 'right',
+      render: (row) => <span className="font-semibold text-[var(--text)]">{row.points}</span>,
+    },
+    ...(hasUnequalPlayed
+      ? [
+          {
+            key: 'ppg',
+            header: 'PPG',
+            align: 'right' as const,
+            render: (row: BestRankedRow) => (
+              <span className="text-xs tabular-nums text-[var(--muted)]">{row.ppg.toFixed(2)}</span>
+            ),
+          },
+        ]
+      : []),
+    {
+      key: 'status',
+      header: 'Status',
+      render: (row) => {
+        if (row.excluded) {
+          return hostSet.has(row.clubId)
+            ? <Badge tone="info">Host</Badge>
+            : <Badge tone="success">Group Winner</Badge>;
+        }
+        if (row.qualified) return <Badge tone="success">{qualificationLabel}</Badge>;
+        return <span className="text-xs text-[var(--muted)]">—</span>;
+      },
+    },
+  ];
+
+  return (
+    <Card title={title}>
+      <DataTable
+        caption={`${title} table`}
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => row.clubId}
+      />
+    </Card>
+  );
+}
+
 function TablePanel({
   game,
   season,
   competition,
+  activeStage,
+  onStageChange,
 }: {
   game: GameState;
   season: Season;
   competition: Competition;
+  activeStage?: string | null;
+  onStageChange?: (stage: string) => void;
 }) {
+  const [wcqRoundChoice, setWcqRoundChoice] = useState<1 | 2 | null>(null);
+  const continentalSlots = useMemo(
+    () => getContinentalSlotsForLeague(game, season, competition),
+    [game, season, competition],
+  );
+
   if (competition.type === 'cup') {
     return (
       <div className="space-y-4">
@@ -178,7 +357,14 @@ function TablePanel({
           {' '}Single-leg knockout across all Tier 1 and Tier 2 clubs in the country.
         </p>
         <Card title="Knockout bracket">
-          <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
+          <KnockoutBracket
+            key={season.id}
+            game={game}
+            season={season}
+            competitionId={competition.id}
+            activeStage={activeStage}
+            onStageChange={onStageChange}
+          />
         </Card>
       </div>
     );
@@ -186,7 +372,28 @@ function TablePanel({
 
   if (competition.type === 'youth' || isInternationalCompetition(competition)) {
     const isIntl = isInternationalCompetition(competition);
-    const allStandings = season.standings[competition.id] ?? [];
+    const isSingleElimPlayoff = competition.format === 'single_elimination';
+    const isConfedQualifier = competition.format === 'wc_qualifier';
+
+    const cycle = game.internationalCycle;
+    const r2Standings = isConfedQualifier
+      ? (cycle?.qualifierRound2Standings?.[competition.id] ?? [])
+      : [];
+    const hasRound2Groups = isConfedQualifier && r2Standings.length > 0;
+    const r1Standings = isConfedQualifier
+      ? (hasRound2Groups
+          ? (cycle?.qualifierRound1Standings?.[competition.id] ?? [])
+          : (season.standings[competition.id] ?? cycle?.qualifierRound1Standings?.[competition.id] ?? []))
+      : [];
+    const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? (wcqRoundChoice ?? 2) : 1;
+
+    const qualifierDetailedStatuses = isConfedQualifier
+      ? getQualifierDetailedStatuses(game, season, competition.id, activeWcqRound)
+      : null;
+
+    const allStandings = isConfedQualifier
+      ? (activeWcqRound === 2 && hasRound2Groups ? r2Standings : r1Standings)
+      : (season.standings[competition.id] ?? []);
     const byGroup = new Map<string, Standing[]>();
     for (const row of allStandings) {
       const g = row.group ?? 'A';
@@ -196,6 +403,71 @@ function TablePanel({
     }
     const groupKeys = [...byGroup.keys()].sort();
     const firstGroupSize = groupKeys.length > 0 ? (byGroup.get(groupKeys[0])?.length ?? 4) : 4;
+
+    const showBestThirdTable =
+      !isConfedQualifier
+      && groupKeys.length === 6
+      && SIX_GROUP_BEST_THIRD_COMPETITIONS.has(competition.id);
+    const bestThirdRows = showBestThirdTable
+      ? getBestRankedTierRows(allStandings, 2, 4)
+      : [];
+    const bestThirdQualifiedSet = new Set(
+      bestThirdRows.filter((row) => row.qualified).map((row) => row.clubId),
+    );
+
+    const wcqBestSpec = isConfedQualifier
+      ? getWcqBestRankedSpec(game, competition.id, activeWcqRound)
+      : null;
+    const wcqBestRows = wcqBestSpec
+      ? getBestRankedTierRows(
+          allStandings,
+          wcqBestSpec.tierIndex,
+          wcqBestSpec.qualifyingCount,
+          wcqBestSpec.excludedTeamIds,
+        )
+      : [];
+
+    const wcqBracketSeason: Season = (() => {
+      if (!isConfedQualifier || !cycle) return season;
+      const firstYear = cycle.targetWorldCupYear - 3;
+      const cycleSeasons = game.seasons.filter(
+        (s) => s.year >= firstYear && s.year < cycle.targetWorldCupYear,
+      );
+      if (cycleSeasons.length <= 1) return season;
+      const mergedFixtures: Fixture[] = [];
+      const mergedMatches = { ...season.matches };
+      const seenFixtureIds = new Set<string>();
+      for (const s of cycleSeasons) {
+        for (const f of s.fixtures) {
+          if (
+            f.competitionId === competition.id
+            && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff')
+            && !seenFixtureIds.has(f.id)
+          ) {
+            seenFixtureIds.add(f.id);
+            mergedFixtures.push(f);
+            if (f.matchId && s.matches[f.matchId]) {
+              mergedMatches[f.matchId] = s.matches[f.matchId];
+            }
+          }
+        }
+      }
+      if (mergedFixtures.length === 0) return season;
+      return {
+        ...season,
+        fixtures: [
+          ...season.fixtures.filter((f) => !seenFixtureIds.has(f.id)),
+          ...mergedFixtures,
+        ],
+        matches: mergedMatches,
+      };
+    })();
+
+    const hasWcqKnockoutFixtures = isConfedQualifier && wcqBracketSeason.fixtures.some(
+      (f) =>
+        f.competitionId === competition.id
+        && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff'),
+    );
 
     const groupColumns: Array<DataTableColumn<Standing>> = [
       {
@@ -256,26 +528,83 @@ function TablePanel({
       {
         key: 'zone',
         header: 'Status',
-        render: (_row, index) => (
-          index < 2 ? <Badge tone="success">Qualified</Badge> : <span className="text-xs text-[var(--muted)]">—</span>
-        ),
+        render: (row, index) => {
+          if (qualifierDetailedStatuses) {
+            const detail = qualifierDetailedStatuses.get(row.clubId);
+            if (!detail) return <span className="text-xs text-[var(--muted)]">—</span>;
+            const badges = [];
+            if (detail.wcStatus === 'host') {
+              badges.push(<Badge key="wc" tone="info">Host</Badge>);
+            } else if (detail.wcStatus === 'qualified') {
+              badges.push(<Badge key="wc" tone="success">Qualified</Badge>);
+            } else if (detail.wcStatus === 'round2') {
+              badges.push(<Badge key="wc" tone="success">Round 2</Badge>);
+            } else if (detail.wcStatus === 'playoff') {
+              badges.push(<Badge key="wc" tone="warning">Play-off</Badge>);
+            }
+            if (activeWcqRound === 1 && detail.continentalQualified && detail.continentalLabel) {
+              badges.push(
+                <Badge key="cont" tone="info">{detail.continentalLabel}</Badge>,
+              );
+            }
+            if (badges.length === 0) {
+              return <span className="text-xs text-[var(--muted)]">—</span>;
+            }
+            return <div className="flex flex-wrap items-center gap-1">{badges}</div>;
+          }
+          if (index < 2 || bestThirdQualifiedSet.has(row.clubId)) {
+            return <Badge tone="success">Qualified</Badge>;
+          }
+          return <span className="text-xs text-[var(--muted)]">—</span>;
+        },
       },
     ];
 
+    const hasRevealedDraw = Boolean(season.tournamentDraws?.[competition.id]);
     const subtitleText =
-      competition.format === 'world_cup_32'
-        ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
-        : competition.format === 'u20_groups_of_6'
-          ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group advance to the knockout stage.`
-          : competition.type === 'international_friendly'
-            ? 'FIFA Days international friendlies across and within confederations.'
-            : isIntl
-              ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
-              : `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
+      isSingleElimPlayoff
+        ? 'Single-match intercontinental play-offs. Winners qualify for the FIFA World Cup.'
+        : competition.format === 'world_cup_32'
+          ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
+          : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
+            ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
+            : competition.type === 'international_friendly'
+              ? 'FIFA Days international friendlies across and within confederations.'
+              : isConfedQualifier
+                ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                : isIntl
+                  ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                  : `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
 
     return (
       <div className="space-y-6">
-        <p className="text-xs leading-5 text-[var(--muted)]">{subtitleText}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs leading-5 text-[var(--muted)]">{subtitleText}</p>
+          {hasRound2Groups ? (
+            <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1">
+              <button
+                type="button"
+                onClick={() => setWcqRoundChoice(1)}
+                className={buttonClasses({
+                  variant: activeWcqRound === 1 ? 'primary' : 'ghost',
+                  size: 'sm',
+                })}
+              >
+                Round 1
+              </button>
+              <button
+                type="button"
+                onClick={() => setWcqRoundChoice(2)}
+                className={buttonClasses({
+                  variant: activeWcqRound === 2 ? 'primary' : 'ghost',
+                  size: 'sm',
+                })}
+              >
+                Round 2
+              </button>
+            </div>
+          ) : null}
+        </div>
 
         {groupKeys.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -287,7 +616,7 @@ function TablePanel({
                 || a.clubId.localeCompare(b.clubId)
               ));
               return (
-                <Card key={group} title={`Group ${group}`}>
+                <Card key={`${activeWcqRound}-${group}`} title={`Group ${group}`}>
                   <DataTable
                     caption={`Group ${group} table`}
                     columns={groupColumns}
@@ -298,16 +627,47 @@ function TablePanel({
               );
             })}
           </div>
-        ) : competition.type === 'international_friendly' ? null : (
+        ) : competition.type === 'international_friendly' || isSingleElimPlayoff ? null : (
           <EmptyState
             title="No table data for this season."
-            description="Group tables appear once the tournament draw has taken place."
+            description={
+              hasRevealedDraw
+                ? 'The draw has taken place. Group tables appear when the tournament kicks off in the off-season.'
+                : 'Group tables appear once the tournament draw has taken place.'
+            }
           />
         )}
 
-        {competition.type !== 'international_friendly' && competition.format !== 'round_robin' ? (
+        {showBestThirdTable && bestThirdRows.length > 0 ? (
+          <BestRankedTableCard
+            game={game}
+            title="Best third-placed teams"
+            rows={bestThirdRows}
+            qualificationLabel="Qualified"
+          />
+        ) : null}
+
+        {wcqBestSpec && wcqBestRows.length > 0 ? (
+          <BestRankedTableCard
+            game={game}
+            title={wcqBestSpec.title}
+            rows={wcqBestRows}
+            qualificationLabel={wcqBestSpec.qualificationLabel}
+          />
+        ) : null}
+
+        {competition.type !== 'international_friendly'
+        && competition.format !== 'round_robin'
+        && (!isConfedQualifier || hasWcqKnockoutFixtures) ? (
           <Card title="Knockout bracket">
-            <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
+            <KnockoutBracket
+              key={season.id}
+              game={game}
+              season={wcqBracketSeason}
+              competitionId={competition.id}
+              activeStage={activeStage}
+              onStageChange={onStageChange}
+            />
           </Card>
         ) : null}
       </div>
@@ -404,7 +764,14 @@ function TablePanel({
       key: 'zone',
       header: 'Zone',
       render: (_row, index) => {
-        const zone = zoneFor(competition, index, rows.length, promotionPair, relegationPair);
+        const zone = zoneFor(
+          competition,
+          index,
+          rows.length,
+          promotionPair,
+          relegationPair,
+          continentalSlots,
+        );
         return zone ? (
           <Badge tone={zone.tone}>{zone.label}</Badge>
         ) : (
@@ -444,7 +811,14 @@ function TablePanel({
 
       {competition.type === 'continental' ? (
         <Card title="Knockout bracket">
-          <KnockoutBracket key={season.id} game={game} season={season} competitionId={competition.id} />
+          <KnockoutBracket
+            key={season.id}
+            game={game}
+            season={season}
+            competitionId={competition.id}
+            activeStage={activeStage}
+            onStageChange={onStageChange}
+          />
         </Card>
       ) : null}
 
@@ -508,12 +882,15 @@ function FixturesPanel({
   game,
   season,
   competition,
+  week,
+  onWeekChange,
 }: {
   game: GameState;
   season: Season;
   competition: Competition;
+  week: string;
+  onWeekChange: (nextWeek: string) => void;
 }) {
-  const [week, setWeek] = useState('all');
   const allFixtures = getCompetitionFixtures(season, competition.id);
   const weekOptions = [...new Set([
     ...Array.from({ length: 34 }, (_, index) => index + 1),
@@ -535,7 +912,7 @@ function FixturesPanel({
   return (
     <div className="space-y-5">
       <div className="max-w-56">
-        <Select label="Week" value={week} onChange={(event) => setWeek(event.target.value)}>
+        <Select label="Week" value={week} onChange={(event) => onWeekChange(event.target.value)}>
           <option value="all">All weeks</option>
           {weekOptions.map((weekNumber) => (
             <option key={weekNumber} value={weekNumber}>
@@ -603,7 +980,7 @@ function ScorerTable({
         const club = getClubDisplay(game, row.clubId);
         return (
           <Link
-            to={`/clubs/${row.clubId}`}
+            to={getTeamHref(row.clubId)}
             className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
             <ClubLogo club={club} size={20} />
@@ -681,9 +1058,10 @@ function ClubsPanel({
   const clubIds = season.competitionClubs[competition.id] ?? [];
 
   if (clubIds.length === 0) {
+    const isIntl = isInternationalCompetition(competition);
     return (
       <EmptyState
-        title="No clubs for this season."
+        title={isIntl ? 'No teams for this season.' : 'No clubs for this season.'}
         description="The competition line-up appears when the season begins."
       />
     );
@@ -776,16 +1154,61 @@ export function CompetitionPage() {
                     : competition.type === 'international_friendly'
                       ? 'International friendlies'
                       : `Tier ${competition.tier ?? '—'}`;
-  const hostNames = (season.tournamentHosts?.[competition.id] ?? [])
+  const seasonHosts = season.tournamentHosts?.[competition.id] ?? [];
+  const effectiveHosts = seasonHosts.length > 0
+    ? seasonHosts
+    : competition.id === 'competition:fifa-world-cup'
+      && season.year + 1 === game.internationalCycle?.targetWorldCupYear
+      ? getWorldCupHostIds(game)
+      : [];
+  const hostNames = effectiveHosts
     .map((hostId) => getClubDisplay(game, hostId).name);
   const hostLabel = hostNames.length > 0
     ? ` · Host${hostNames.length > 1 ? 's' : ''}: ${hostNames.join(', ')}`
     : '';
-  const teamNoun = isInternationalCompetition(competition) ? 'teams' : 'clubs';
+  const isIntl = isInternationalCompetition(competition);
+  const teamNoun = isIntl ? 'teams' : 'clubs';
 
   const changeSeason = (seasonId: string) => {
     const next = new URLSearchParams(searchParams);
     next.set('season', seasonId);
+    next.delete('stage');
+    next.delete('week');
+    setSearchParams(next, { replace: true });
+  };
+
+  const hasDrawTab = competition.id === 'competition:fifa-world-cup' || competition.id === 'competition:uefa-euro';
+  const hasPathwayTab = hasQualificationPathway(competition.id);
+  const validTabs = new Set([
+    'table',
+    'fixtures',
+    'stats',
+    'clubs',
+    ...(hasDrawTab ? ['draw'] : []),
+    ...(hasPathwayTab ? ['pathway'] : []),
+  ]);
+  const rawTab = searchParams.get('tab');
+  const activeTab = rawTab && validTabs.has(rawTab) ? rawTab : 'table';
+  const activeStage = searchParams.get('stage');
+  const activeWeek = searchParams.get('week') ?? 'all';
+
+  const changeTab = (nextTab: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTab === 'table') next.delete('tab');
+    else next.set('tab', nextTab);
+    setSearchParams(next, { replace: true });
+  };
+
+  const changeStage = (nextStage: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('stage', nextStage);
+    setSearchParams(next, { replace: true });
+  };
+
+  const changeWeek = (nextWeek: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextWeek === 'all') next.delete('week');
+    else next.set('week', nextWeek);
     setSearchParams(next, { replace: true });
   };
 
@@ -800,6 +1223,7 @@ export function CompetitionPage() {
           description={`${countryName} · ${competitionKind} · ${competition.teamCount} ${teamNoun}${hostLabel} · ${progress.played}/${progress.total} fixtures played`}
           actions={
             <>
+              <BackButton fallbackTo="/competitions" fallbackLabel="Back to competitions" />
               <SeasonSelector
                 seasons={game.seasons}
                 value={season.id}
@@ -819,25 +1243,49 @@ export function CompetitionPage() {
       </div>
 
       <Tabs
-        defaultValue="table"
+        value={activeTab}
+        onChange={changeTab}
         ariaLabel="Competition sections"
         items={[
           {
             value: 'table',
             label: 'Table',
-            panel: <TablePanel game={game} season={season} competition={competition} />,
+            panel: (
+              <TablePanel
+                game={game}
+                season={season}
+                competition={competition}
+                activeStage={activeStage}
+                onStageChange={changeStage}
+              />
+            ),
           },
-          ...(competition.id === 'competition:fifa-world-cup' || competition.id === 'competition:uefa-euro'
+          ...(hasDrawTab
             ? [{
               value: 'draw',
               label: 'Draw',
               panel: <TournamentDrawPanel game={game} season={season} competition={competition} />,
             }]
             : []),
+          ...(hasPathwayTab
+            ? [{
+              value: 'pathway',
+              label: 'Qualification',
+              panel: <QualificationPathwayPanel game={game} season={season} competition={competition} />,
+            }]
+            : []),
           {
             value: 'fixtures',
             label: 'Fixtures',
-            panel: <FixturesPanel game={game} season={season} competition={competition} />,
+            panel: (
+              <FixturesPanel
+                game={game}
+                season={season}
+                competition={competition}
+                week={activeWeek}
+                onWeekChange={changeWeek}
+              />
+            ),
           },
           {
             value: 'stats',
@@ -846,7 +1294,7 @@ export function CompetitionPage() {
           },
           {
             value: 'clubs',
-            label: 'Clubs',
+            label: isIntl ? 'Teams' : 'Clubs',
             panel: <ClubsPanel game={game} season={season} competition={competition} />,
           },
         ]}

@@ -142,7 +142,8 @@ describe('sim/international/staff', () => {
     const state = makeMinimalState();
     ensureNationalTeamStaff(state, createRng('staff-seed-1'), 2025);
 
-    expect(foreignNationalCoachChance(10)).toBe(0.25);
+    expect(foreignNationalCoachChance(10)).toBe(0.1);
+    expect(foreignNationalCoachChance(11)).toBe(0.25);
     expect(foreignNationalCoachChance(50)).toBe(0.5);
     expect(foreignNationalCoachChance(120)).toBe(0.6);
 
@@ -171,21 +172,48 @@ describe('sim/international/staff', () => {
     expect(state.nationalTeams!['nt:senior:country:smr'].headCoachId).toBeNull();
   });
 
-  it('does not appoint lower-tier coaching nations to elite national teams', () => {
-    const lowerTier = ['country:kor', 'country:vie', 'country:tha', 'country:idn'];
-    for (let seed = 0; seed < 12; seed += 1) {
+  it.each(['senior', 'u20'] as const)('strongly favors domestic and regional coaches for Brazil and Argentina %s across seeds', (tier) => {
+    const counts = { domestic: 0, regional: 0, european: 0, other: 0 };
+    const draws = 2000;
+    for (let seed = 0; seed < draws; seed += 1) {
       const state = makeMinimalState();
+      state.nationalTeams = Object.fromEntries(Object.entries(state.nationalTeams!).filter(
+        ([, team]) => ['country:bra', 'country:arg'].includes(team.countryId),
+      ));
+      for (const team of Object.values(state.nationalTeams)) team.tier = tier;
       ensureNationalTeamStaff(state, createRng(`elite-coach-${seed}`), 2025);
-      for (const teamId of [
-        'nt:senior:country:bra',
-        'nt:senior:country:arg',
-        'nt:senior:country:fra',
-      ]) {
-        const team = state.nationalTeams![teamId];
-        const coach = state.staff[team.headCoachId!];
-        expect(lowerTier).not.toContain(coach.nationalityId);
+      for (const team of Object.values(state.nationalTeams)) {
+        for (const id of [team.headCoachId!, team.assistantCoachId!]) {
+          const nationality = state.staff[id].nationalityId;
+          const confederation = state.countries[nationality].confederation;
+          if (nationality === team.countryId) counts.domestic += 1;
+          else if (confederation === 'CONMEBOL') counts.regional += 1;
+          else if (confederation === 'UEFA') counts.european += 1;
+          else counts.other += 1;
+        }
       }
     }
+
+    const total = draws * 4;
+    expect(counts.domestic / total).toBeGreaterThan(0.85);
+    expect(counts.regional).toBeGreaterThan(counts.european * 3);
+    expect(counts.european).toBeGreaterThan(0);
+    expect(counts.european / total).toBeLessThan(0.03);
+    expect(counts.other).toBeGreaterThan(0);
+    expect(counts.other / total).toBeLessThan(0.005);
+  });
+
+  it('keeps appointments deterministic and preserves existing coaches when called again', () => {
+    const first = makeMinimalState();
+    const second = makeMinimalState();
+    ensureNationalTeamStaff(first, createRng('repeatable-staff'), 2025);
+    ensureNationalTeamStaff(second, createRng('repeatable-staff'), 2025);
+    expect(first.staff).toEqual(second.staff);
+    expect(first.nationalTeams).toEqual(second.nationalTeams);
+
+    ensureNationalTeamStaff(first, createRng('different-staff'), 2025);
+    expect(first.staff).toEqual(second.staff);
+    expect(first.nationalTeams).toEqual(second.nationalTeams);
   });
 
   it('maintains club-poaching invariant: no staff holds both clubId and nationalTeamId, and club gets replacement', () => {

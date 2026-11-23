@@ -76,7 +76,7 @@ describe('worldTemplate operations', () => {
   it('builds a clean default template from seed data with zero readiness issues', () => {
     const template = createDefaultWorldTemplate();
     expect(Object.keys(template.countries).length).toBeGreaterThan(50);
-    expect(Object.keys(template.clubs)).toHaveLength(1448);
+    expect(Object.keys(template.clubs)).toHaveLength(2217);
     expect(getTemplateReadiness(template)).toEqual([]);
 
     // Mutating returned template does not pollute subsequent calls

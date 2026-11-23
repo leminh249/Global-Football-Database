@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:phi-kaya-iloilo",
+    "name": "Kaya F.C.–Iloilo",
+    "shortName": "Kaya–Iloilo",
+    "countryId": "country:phi",
+    "city": "Iloilo City",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-kaya-iloilo.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-manila-digger",
+    "name": "Manila Digger F.C.",
+    "shortName": "Manila Digger",
+    "countryId": "country:phi",
+    "city": "Taguig",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-manila-digger.png",
+    "reputation": 57,
+    "transferBudget": 1050000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-dynamic-herb-cebu",
+    "name": "Dynamic Herb Cebu",
+    "shortName": "Dynamic Herb Cebu",
+    "countryId": "country:phi",
+    "city": "Talisay",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2021,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/phi-dynamic-herb-cebu.png",
+    "reputation": 55,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-stallion-laguna",
+    "name": "Stallion Laguna F.C.",
+    "shortName": "Stallion Laguna",
+    "countryId": "country:phi",
+    "city": "Biñan",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2002,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-stallion-laguna.png",
+    "reputation": 54,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-aguilas-umak",
+    "name": "Aguilas–UMak F.C.",
+    "shortName": "Aguilas–UMak",
+    "countryId": "country:phi",
+    "city": "Makati",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2017,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-aguilas-umak.png",
+    "reputation": 53,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-maharlika",
+    "name": "Maharlika F.C.",
+    "shortName": "Maharlika",
+    "countryId": "country:phi",
+    "city": "Taguig",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2020,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/phi-maharlika.png",
+    "reputation": 51,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-azkals-development",
+    "name": "Azkals Development Club",
+    "shortName": "Azkals Dev",
+    "countryId": "country:phi",
+    "city": "Carmona",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2020,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-azkals-development.png",
+    "reputation": 50,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-mendiola-1991",
+    "name": "Mendiola F.C. 1991",
+    "shortName": "Mendiola 1991",
+    "countryId": "country:phi",
+    "city": "Valenzuela",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 1991,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/phi-mendiola-1991.png",
+    "reputation": 48,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-tuloy",
+    "name": "Tuloy F.C.",
+    "shortName": "Tuloy",
+    "countryId": "country:phi",
+    "city": "Muntinlupa",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 2023,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/phi-tuloy.png",
+    "reputation": 47,
+    "transferBudget": 460000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:phi-philippine-army",
+    "name": "Philippine Army F.C.",
+    "shortName": "Philippine Army",
+    "countryId": "country:phi",
+    "city": "Taguig",
+    "stadium": "Rizal Memorial Stadium",
+    "capacity": 12873,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/phi-philippine-army.png",
+    "reputation": 46,
+    "transferBudget": 440000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:phi-pfl",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

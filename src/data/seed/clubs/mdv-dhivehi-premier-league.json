@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mdv-maziya",
+    "name": "Maziya S&RC",
+    "shortName": "Maziya",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-maziya.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-new-radiant",
+    "name": "New Radiant S.C.",
+    "shortName": "New Radiant",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-new-radiant.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-tc-sports",
+    "name": "T.C. Sports Club",
+    "shortName": "TC Sports",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-tc-sports.png",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-club-eagles",
+    "name": "Club Eagles",
+    "shortName": "Eagles",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-club-eagles.png",
+    "reputation": 55,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-odi-sports",
+    "name": "Odi Sports Club",
+    "shortName": "Odi Sports",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-odi-sports.png",
+    "reputation": 54,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-victory-sc",
+    "name": "Victory Sports Club",
+    "shortName": "Victory",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-victory-sc.png",
+    "reputation": 53,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-buru-sports",
+    "name": "Buru Sports Club",
+    "shortName": "Buru",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-buru-sports.png",
+    "reputation": 52,
+    "transferBudget": 720000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-dhidhdhoo-sports",
+    "name": "Dhidhdhoo Sports",
+    "shortName": "Dhidhdhoo",
+    "countryId": "country:mdv",
+    "city": "Dhidhdhoo",
+    "stadium": "Dhidhdhoo Football Stadium",
+    "capacity": 1000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-dhidhdhoo-sports.png",
+    "reputation": 51,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-biss-buru-sports",
+    "name": "Biss Buru Sports Club",
+    "shortName": "Biss Buru",
+    "countryId": "country:mdv",
+    "city": "Malé",
+    "stadium": "National Football Stadium",
+    "capacity": 4000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mdv-biss-buru-sports.svg",
+    "reputation": 48,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mdv-gadhdhoo-recreation",
+    "name": "Gadhdhoo Recreation Club",
+    "shortName": "Gadhdhoo RC",
+    "countryId": "country:mdv",
+    "city": "Gadhdhoo",
+    "stadium": "Gadhdhoo Football Stadium",
+    "capacity": 1000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mdv-gadhdhoo-recreation.png",
+    "reputation": 46,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:mdv-dhivehi-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

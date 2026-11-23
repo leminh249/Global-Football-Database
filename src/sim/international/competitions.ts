@@ -46,6 +46,19 @@ export const WORLD_CUP_SLOTS: Record<Confederation, { direct: number; playoff: n
   OFC: { direct: 0, playoff: 1 },
 };
 
+/**
+ * Confederation berths for the 24-team FIFA U-20 World Cup (23 + 1 host = 24),
+ * matching the 2025 FIFA U-20 World Cup qualification allocation.
+ */
+export const U20_WORLD_CUP_SLOTS: Record<Confederation, number> = {
+  UEFA: 5,
+  CONMEBOL: 4,
+  CONCACAF: 4,
+  CAF: 4,
+  AFC: 4,
+  OFC: 2,
+};
+
 export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
   {
     id: 'competition:fifa-world-cup',
@@ -67,7 +80,73 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     tier: 1,
     logo: '/assets/competitions/fifa-u20-world-cup.png',
     teamCount: 24,
-    format: 'u20_groups_of_6',
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:uefa-u19-championship',
+    name: 'UEFA European Under-19 Championship',
+    shortName: 'UEFA U-19',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/uefa-euro.svg',
+    teamCount: 8,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:afc-u20-asian-cup',
+    name: 'AFC U-20 Asian Cup',
+    shortName: 'AFC U-20',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/afc-asian-cup.png',
+    teamCount: 16,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:conmebol-u20-championship',
+    name: 'South American U-20 Championship',
+    shortName: 'CONMEBOL U-20',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/conmebol-copa-america.svg',
+    teamCount: 10,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:caf-u20-afcon',
+    name: 'U-20 Africa Cup of Nations',
+    shortName: 'CAF U-20',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/caf-afcon.png',
+    teamCount: 12,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:concacaf-u20-championship',
+    name: 'CONCACAF U-20 Championship',
+    shortName: 'CONCACAF U-20',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/concacaf-gold-cup.svg',
+    teamCount: 12,
+    format: 'group_knockout',
+  },
+  {
+    id: 'competition:ofc-u19-championship',
+    name: "OFC U-19 Men's Championship",
+    shortName: 'OFC U-19',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/ofc-nations-cup.jpg',
+    teamCount: 8,
+    format: 'group_knockout',
   },
   {
     id: 'competition:uefa-euro',
@@ -291,7 +370,7 @@ export function pickHostCount(rng: Rng): number {
 
 export interface SummerTournamentSpec {
   competitionId: CompetitionId;
-  kind: 'world_cup' | 'continental' | 'regional' | 'u20_world_cup';
+  kind: 'world_cup' | 'continental' | 'regional' | 'u20_world_cup' | 'u20_continental';
   confederation?: Confederation;
   regionalZone?: RegionalZone;
   targetTeams: number;
@@ -375,15 +454,64 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
         competitionId: 'competition:fifa-u20-world-cup',
         kind: 'u20_world_cup',
         targetTeams: 24,
-        groupSize: 6,
+        groupSize: 4,
         hasThirdPlace: true,
       },
     );
   }
 
-  // Regional AFC sub-confederation cups run on even years to avoid clashing with AFC Asian Cup
+  // Regional AFC sub-confederation cups and continental youth U-19/U-20 championships
+  // (which serve as qualifiers for the next odd-year FIFA U-20 World Cup) run on even years.
   if (summerYear % 2 === 0) {
     specs.push(
+      {
+        competitionId: 'competition:uefa-u19-championship',
+        kind: 'u20_continental',
+        confederation: 'UEFA',
+        targetTeams: 8,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:afc-u20-asian-cup',
+        kind: 'u20_continental',
+        confederation: 'AFC',
+        targetTeams: 16,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:conmebol-u20-championship',
+        kind: 'u20_continental',
+        confederation: 'CONMEBOL',
+        targetTeams: 10,
+        groupSize: 5,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:caf-u20-afcon',
+        kind: 'u20_continental',
+        confederation: 'CAF',
+        targetTeams: 12,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:concacaf-u20-championship',
+        kind: 'u20_continental',
+        confederation: 'CONCACAF',
+        targetTeams: 12,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
+      {
+        competitionId: 'competition:ofc-u19-championship',
+        kind: 'u20_continental',
+        confederation: 'OFC',
+        targetTeams: 8,
+        groupSize: 4,
+        hasThirdPlace: true,
+      },
       {
         competitionId: 'competition:aff-championship',
         kind: 'regional',

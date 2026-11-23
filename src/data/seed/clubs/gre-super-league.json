@@ -166,5 +166,131 @@
     "competitionId": "competition:gre-super-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:gre-ael-larissa",
+    "name": "Athlitiki Enosi Larissa F.C.",
+    "shortName": "AEL Larissa",
+    "countryId": "country:gre",
+    "city": "Larissa",
+    "stadium": "AEL FC Arena",
+    "capacity": 17118,
+    "founded": 1964,
+    "colors": {
+      "primary": "#DC143C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-ael-larissa.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-panetolikos",
+    "name": "Panetolikos F.C.",
+    "shortName": "Panetolikos",
+    "countryId": "country:gre",
+    "city": "Agrinio",
+    "stadium": "Panetolikos Stadium",
+    "capacity": 7321,
+    "founded": 1926,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/gre-panetolikos.svg",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-levadiakos",
+    "name": "Levadiakos F.C.",
+    "shortName": "Levadiakos",
+    "countryId": "country:gre",
+    "city": "Livadeia",
+    "stadium": "Levadia Municipal Stadium",
+    "capacity": 5915,
+    "founded": 1961,
+    "colors": {
+      "primary": "#005754",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-levadiakos.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-panserraikos",
+    "name": "Panserraikos F.C.",
+    "shortName": "Panserraikos",
+    "countryId": "country:gre",
+    "city": "Serres",
+    "stadium": "Serres Municipal Stadium",
+    "capacity": 9500,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-panserraikos.png",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-volos",
+    "name": "Volos F.C.",
+    "shortName": "Volos",
+    "countryId": "country:gre",
+    "city": "Volos",
+    "stadium": "Panthessaliko Stadium",
+    "capacity": 22700,
+    "founded": 2017,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gre-volos.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3100000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-kifisia",
+    "name": "A.E. Kifisia F.C.",
+    "shortName": "Kifisia",
+    "countryId": "country:gre",
+    "city": "Kifissia",
+    "stadium": "Neapoli Stadium",
+    "capacity": 5500,
+    "founded": 2012,
+    "colors": {
+      "primary": "#002147",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-kifisia.svg",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 2900000,
+    "competitionId": "competition:gre-super-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

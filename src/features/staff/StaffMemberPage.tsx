@@ -1,6 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  BackButton,
   Badge,
   Card,
   DataTable,
@@ -12,11 +13,12 @@ import {
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import { ClubLogo, Flag } from '../../components/domain';
-import { formatMoney, formatSeasonLabel } from '../../domain/format';
+import { cn, formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
-import type { GameState, StaffAttributes, StaffClubHistory } from '../../domain/types';
+import type { GameState, StaffAttributes, TeamId } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay, getHonorPlacementMeta } from '../display';
+import { getStaffNationalHonors } from '../queries';
 import { getAgeInSeason } from '../season';
 
 const ATTRIBUTE_ROWS: Array<{ key: keyof StaffAttributes; label: string }> = [
@@ -42,6 +44,14 @@ function seasonLabel(game: GameState, seasonId: string): string {
   return year ? formatSeasonLabel(year) : seasonId;
 }
 
+interface StaffHistoryRow {
+  seasonId: string;
+  teamId: TeamId;
+  kind: 'club' | 'national_team';
+  role: 'head_coach' | 'assistant';
+  isCurrent?: boolean;
+}
+
 export function StaffMemberPage() {
   const { staffId } = useParams<{ staffId: string }>();
   const game = useCareerStore((state) => state.career);
@@ -64,18 +74,48 @@ export function StaffMemberPage() {
   const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
   const nationalTeam = member.nationalTeamId ? game.nationalTeams?.[member.nationalTeamId] ?? null : null;
   const nationalTeamDisplay = member.nationalTeamId ? getClubDisplay(game, member.nationalTeamId) : null;
-  const history: Array<StaffClubHistory & { isCurrent?: boolean }> = [...member.clubHistory]
-    .sort((a, b) => {
-      const aYear = seasonYear(game, a.seasonId) ?? 0;
-      const bYear = seasonYear(game, b.seasonId) ?? 0;
-      return bYear - aYear || b.seasonId.localeCompare(a.seasonId);
-    })
-    .map((row) => ({
-      ...row,
-      isCurrent: row.seasonId === season.id && row.clubId === member.clubId,
-    }));
+  const nationalHonors = getStaffNationalHonors(game, member.id);
 
-  const historyColumns: Array<DataTableColumn<StaffClubHistory & { isCurrent?: boolean }>> = [
+  const rawHistory: StaffHistoryRow[] = [
+    ...member.clubHistory.map((row): StaffHistoryRow => ({
+      seasonId: row.seasonId,
+      teamId: row.clubId,
+      kind: 'club',
+      role: row.role,
+      isCurrent: row.seasonId === season.id && row.clubId === member.clubId,
+    })),
+    ...(member.nationalTeamHistory ?? []).map((row): StaffHistoryRow => ({
+      seasonId: row.seasonId,
+      teamId: row.nationalTeamId,
+      kind: 'national_team',
+      role: row.role,
+      isCurrent: row.seasonId === season.id && row.nationalTeamId === member.nationalTeamId,
+    })),
+  ];
+
+  if (
+    member.nationalTeamId
+    && !rawHistory.some((row) => row.seasonId === season.id && row.teamId === member.nationalTeamId)
+  ) {
+    rawHistory.push({
+      seasonId: season.id,
+      teamId: member.nationalTeamId,
+      kind: 'national_team',
+      role: member.role,
+      isCurrent: true,
+    });
+  }
+
+  const history = rawHistory.sort((a, b) => {
+    const aYear = seasonYear(game, a.seasonId) ?? 0;
+    const bYear = seasonYear(game, b.seasonId) ?? 0;
+    return bYear - aYear
+      || b.seasonId.localeCompare(a.seasonId)
+      || (a.kind === b.kind ? 0 : a.kind === 'national_team' ? -1 : 1)
+      || a.teamId.localeCompare(b.teamId);
+  });
+
+  const historyColumns: Array<DataTableColumn<StaffHistoryRow>> = [
     {
       key: 'season',
       header: 'Season',
@@ -87,13 +127,28 @@ export function StaffMemberPage() {
       ),
     },
     {
-      key: 'club',
-      header: 'Club',
+      key: 'team',
+      header: 'Team',
       render: (row) => {
-        const rowClub = getClubDisplay(game, row.clubId);
+        if (row.kind === 'national_team') {
+          const nt = game.nationalTeams?.[row.teamId];
+          const ntDisplay = getClubDisplay(game, row.teamId);
+          const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+          return (
+            <Link
+              to={`/national-teams/${row.teamId}`}
+              className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+            >
+              {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+              <span className="whitespace-nowrap">{ntDisplay.name}</span>
+              <Badge tone="neutral">National team</Badge>
+            </Link>
+          );
+        }
+        const rowClub = getClubDisplay(game, row.teamId);
         return (
           <Link
-            to={`/clubs/${row.clubId}`}
+            to={`/clubs/${row.teamId}`}
             className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
             <ClubLogo club={rowClub} size={20} />
@@ -152,10 +207,7 @@ export function StaffMemberPage() {
             </span>
           }
           actions={
-            <Link to="/staff" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to staff
-            </Link>
+            <BackButton fallbackTo="/staff" fallbackLabel="Back to staff" />
           }
         />
       </div>
@@ -185,12 +237,52 @@ export function StaffMemberPage() {
         </div>
       </Card>
 
+      {nationalHonors.length > 0 ? (
+        <Card title="International honors">
+          <ul className="divide-y divide-[var(--border)]/60">
+            {nationalHonors.map((honor, idx) => {
+              const meta = getHonorPlacementMeta(honor.placement);
+              const nt = game.nationalTeams?.[honor.nationalTeamId];
+              const ntDisplay = getClubDisplay(game, honor.nationalTeamId);
+              const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+              return (
+                <li
+                  key={`${honor.nationalTeamId}-${honor.competitionId}-${honor.year}-${idx}`}
+                  className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
+                >
+                  <span className="inline-flex flex-wrap items-center gap-2 text-[var(--text)]">
+                    <Trophy className={cn('h-4 w-4 shrink-0', meta.iconClass)} aria-hidden="true" />
+                    <span className="font-medium">{honor.competitionName}</span>
+                    <span className="text-xs tabular-nums text-[var(--muted)]">({honor.year})</span>
+                    <Link
+                      to={`/national-teams/${honor.nationalTeamId}`}
+                      className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+                      <span>{ntDisplay.name}</span>
+                    </Link>
+                  </span>
+                  <span
+                    className={cn(
+                      'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold',
+                      meta.pillClass,
+                    )}
+                  >
+                    {meta.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Card>
+      ) : null}
+
       <Card title="History">
         <DataTable
           caption={`${member.displayName} staff history`}
           columns={historyColumns}
           rows={history}
-          getRowKey={(row) => `${row.seasonId}-${row.clubId}-${row.role}`}
+          getRowKey={(row) => `${row.seasonId}-${row.kind}-${row.teamId}-${row.role}`}
           emptyMessage="No staff history recorded."
         />
       </Card>

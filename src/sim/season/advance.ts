@@ -1,15 +1,21 @@
 import { INTERNATIONAL_BREAK_WEEKS, MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
+import { getAge } from '../../domain/format';
 import { currentSeason, getClubPlayers, getClubYouthPlayers, getClubStaff } from '../../domain/selectors';
 import { isNationalTeamId } from '../../domain/teams';
 import type { ClubId, Fixture, GameState, Player, PlayerId, Staff } from '../../domain/types';
 import { isVarCompetition } from '../../domain/var';
 import {
+  advanceWorldCupQualifiers,
   buildNationalTeamClubAdapter,
+  computeCallUpScore,
   ensureNationalTeamStaff,
+  isPlayerEligibleForNationalTeam,
+  recordIntercontinentalPlayoffWinners,
   refreshNationalTeamSquads,
   revealSummerTournamentDraws,
   scheduleFriendliesForBreakWeek,
   scheduleIntercontinentalPlayoffs,
+  syncQualifierStandingsToCycle,
 } from '../international';
 import { getInternationalBreakDate } from '../schedule/calendar';
 import { simulateMatch, type MatchSimulationResult } from '../match/engine';
@@ -107,22 +113,53 @@ function simulateInternationalFixture(
   const knockout = knockoutContext(state, fixture);
 
   const resolveNtPlayers = (nt: typeof homeNt): Player[] => {
+    const isFit = (p: Player) =>
+      p.injury === null
+      && (p.internationalSuspensionMatches ?? 0) === 0
+      && p.fitness >= 25;
+
     const called = nt.squadPlayerIds
       .map((id) => state.players[id])
       .filter((p): p is Player => Boolean(p && !p.retired));
-    const healthyCount = called.filter(
-      (p) => p.injury === null && (p.internationalSuspensionMatches ?? 0) === 0 && p.fitness >= 25,
-    ).length;
-    if (healthyCount >= 11) return called;
-    // Emergency backfill if injuries/suspensions depleted the called-up squad
+    let fitCount = called.filter(isFit).length;
+    let hasFitGk = called.some((p) => isFit(p) && p.position === 'GK');
+    if (fitCount >= 11 && hasFitGk) return called;
+
+    // Emergency backfill if injuries/suspensions depleted fit players in the called-up squad.
     const seen = new Set(called.map((p) => p.id));
-    for (const p of Object.values(state.players)) {
-      if (p.retired || seen.has(p.id)) continue;
-      if (p.nationalityId !== nt.countryId && p.secondNationalityId !== nt.countryId) continue;
-      if (p.injury !== null || (p.internationalSuspensionMatches ?? 0) > 0) continue;
+    const claimedByOtherNt = new Set<PlayerId>();
+    if (state.nationalTeams) {
+      for (const other of Object.values(state.nationalTeams)) {
+        if (other.id === nt.id || !other.active) continue;
+        for (const pid of other.squadPlayerIds) claimedByOtherNt.add(pid);
+      }
+    }
+
+    const candidates = Object.values(state.players)
+      .filter((p) => (
+        !seen.has(p.id)
+        && !claimedByOtherNt.has(p.id)
+        && isFit(p)
+        && isPlayerEligibleForNationalTeam(p, nt.tier, nt.countryId, fixture.date)
+      ))
+      .sort((a, b) => computeCallUpScore(b) - computeCallUpScore(a) || a.id.localeCompare(b.id));
+
+    if (!hasFitGk) {
+      const gk = candidates.find((p) => p.position === 'GK');
+      if (gk) {
+        called.push(gk);
+        seen.add(gk.id);
+        fitCount += 1;
+        hasFitGk = true;
+      }
+    }
+
+    for (const p of candidates) {
+      if (fitCount >= 18) break;
+      if (seen.has(p.id)) continue;
       called.push(p);
       seen.add(p.id);
-      if (called.length >= 23) break;
+      fitCount += 1;
     }
     return called;
   };
@@ -189,12 +226,42 @@ export function simulateFixture(
     || ALL_YOUTH_LEAGUES.includes(fixture.competitionId);
   const varEnabled = isVarCompetition(competition, competitionCountry);
 
-  const homeSenior = buckets ? (buckets.senior.get(homeClub.id) ?? []) : getClubPlayers(state.players, homeClub.id);
-  const homeYouth = buckets ? (buckets.youth.get(homeClub.id) ?? []) : getClubYouthPlayers(state.players, homeClub.id);
+  const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(fixture.week);
+  let calledUpIds: Set<PlayerId> | null = null;
+  if (isBreakWeek && state.nationalTeams) {
+    calledUpIds = new Set<PlayerId>();
+    for (const nt of Object.values(state.nationalTeams)) {
+      if (!nt.active) continue;
+      for (const pid of nt.squadPlayerIds) calledUpIds.add(pid);
+    }
+  }
+
+  const filterCalledUp = (roster: Player[]): Player[] => {
+    if (!calledUpIds || calledUpIds.size === 0) return roster;
+    const isClubFit = (p: Player) =>
+      p.injury === null && p.suspensionMatches === 0 && p.fitness >= 25;
+    const remaining = roster.filter((p) => !calledUpIds.has(p.id));
+    const remainingFit = remaining.filter(isClubFit);
+    const hasFitGk = remainingFit.some((p) => p.position === 'GK');
+    return remainingFit.length >= 11 && hasFitGk ? remaining : roster;
+  };
+
+  const homeSenior = filterCalledUp(
+    buckets ? (buckets.senior.get(homeClub.id) ?? []) : getClubPlayers(state.players, homeClub.id),
+  );
+  const homeYouthRaw = buckets
+    ? (buckets.youth.get(homeClub.id) ?? []).filter((p) => getAge(p.birthDate, fixture.date) <= 19)
+    : getClubYouthPlayers(state.players, homeClub.id, fixture.date);
+  const homeYouth = filterCalledUp(homeYouthRaw);
   const homeStaff = buckets ? (buckets.staff.get(homeClub.id) ?? []) : getClubStaff(state.staff, homeClub.id);
 
-  const awaySenior = buckets ? (buckets.senior.get(awayClub.id) ?? []) : getClubPlayers(state.players, awayClub.id);
-  const awayYouth = buckets ? (buckets.youth.get(awayClub.id) ?? []) : getClubYouthPlayers(state.players, awayClub.id);
+  const awaySenior = filterCalledUp(
+    buckets ? (buckets.senior.get(awayClub.id) ?? []) : getClubPlayers(state.players, awayClub.id),
+  );
+  const awayYouthRaw = buckets
+    ? (buckets.youth.get(awayClub.id) ?? []).filter((p) => getAge(p.birthDate, fixture.date) <= 19)
+    : getClubYouthPlayers(state.players, awayClub.id, fixture.date);
+  const awayYouth = filterCalledUp(awayYouthRaw);
   const awayStaff = buckets ? (buckets.staff.get(awayClub.id) ?? []) : getClubStaff(state.staff, awayClub.id);
 
   return simulateMatch({
@@ -225,6 +292,18 @@ function recoverPlayers(
   playedPlayerIds: Set<PlayerId>,
   clubsWithFixture: Set<ClubId>,
 ): void {
+  const playersInPlayingNationalTeams = new Set<PlayerId>();
+  if (state.nationalTeams) {
+    for (const teamId of clubsWithFixture) {
+      if (!isNationalTeamId(teamId)) continue;
+      const nt = state.nationalTeams[teamId];
+      if (!nt) continue;
+      for (const pid of nt.squadPlayerIds) {
+        playersInPlayingNationalTeams.add(pid);
+      }
+    }
+  }
+
   for (const id in state.players) {
     const player = state.players[id];
     if (player.retired) continue;
@@ -248,6 +327,17 @@ function recoverPlayers(
       && clubsWithFixture.has(player.clubId)
     ) {
       player.suspensionMatches -= 1;
+    }
+
+    if (
+      (player.internationalSuspensionMatches ?? 0) > 0
+      && !playedPlayerIds.has(player.id)
+      && playersInPlayingNationalTeams.has(player.id)
+    ) {
+      player.internationalSuspensionMatches = Math.max(
+        0,
+        (player.internationalSuspensionMatches ?? 0) - 1,
+      );
     }
 
     // Form is on a 0-10 scale (see the design appendix); morale is 0-100.
@@ -292,7 +382,10 @@ export function advanceWeek(state: GameState): void {
     clubsWithFixture.add(fixture.awayClubId);
     if (fixture.status === 'scheduled') fixtures.push(fixture);
   }
-  fixtures.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  fixtures.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
 
   const playedPlayerIds = new Set<PlayerId>();
   const buckets = buildClubRosterBuckets(state);
@@ -304,8 +397,19 @@ export function advanceWeek(state: GameState): void {
     }
   }
 
+  if (isBreakWeek && state.nationalTeams) {
+    syncQualifierStandingsToCycle(state, season);
+    advanceWorldCupQualifiers(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:wcq-advance:w${week}`),
+    );
+  }
+
   if (week === 25 && state.nationalTeams) {
-    // March qualifiers are complete: reveal this summer's draw before the off-season.
+    // March qualifiers & play-offs are complete: record play-off winners and reveal summer draws.
+    recordIntercontinentalPlayoffWinners(state, season);
     revealSummerTournamentDraws(state, season, createRng(`${state.seed}:${season.id}:summer-draws`));
   }
 

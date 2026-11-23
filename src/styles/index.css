@@ -42,6 +42,42 @@ html {
   scrollbar-color: var(--border) var(--bg);
 }
 
+@keyframes gfd-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes gfd-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(180%) scaleX(0.35);
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    #1c3127 48%,
+    var(--surface-2) 100%
+  );
+  background-size: 220% 100%;
+  animation: gfd-shimmer 1.8s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.loading-indeterminate {
+  animation: gfd-indeterminate 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

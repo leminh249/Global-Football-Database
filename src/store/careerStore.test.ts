@@ -406,7 +406,7 @@ describe('initWelcome and global world template', () => {
     expect(ok).toBe(true);
     expect(deleteWorldTemplate).toHaveBeenCalledTimes(1);
     expect(useCareerStore.getState().hasCustomTemplate).toBe(false);
-    expect(Object.keys(useCareerStore.getState().worldTemplate?.clubs ?? {})).toHaveLength(1448);
+    expect(Object.keys(useCareerStore.getState().worldTemplate?.clubs ?? {})).toHaveLength(2217);
   });
 
   it('createNamedCareer passes the saved global world template to new-game when customized', async () => {

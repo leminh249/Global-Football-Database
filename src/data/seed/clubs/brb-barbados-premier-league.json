@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:brb-weymouth-wales",
+    "name": "Weymouth Wales FC",
+    "shortName": "Weymouth Wales",
+    "countryId": "country:brb",
+    "city": "Carrington",
+    "stadium": "Wildey Turf",
+    "capacity": 2000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-weymouth-wales.png",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-uwi-blackbirds",
+    "name": "UWI Blackbirds FC",
+    "shortName": "UWI Blackbirds",
+    "countryId": "country:brb",
+    "city": "Cave Hill",
+    "stadium": "Usain Bolt Sports Complex",
+    "capacity": 950,
+    "founded": 1970,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/brb-uwi-blackbirds.png",
+    "reputation": 53,
+    "transferBudget": 420000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-brittons-hill-united",
+    "name": "Britton's Hill United FC",
+    "shortName": "Britton's Hill",
+    "countryId": "country:brb",
+    "city": "Bridgetown",
+    "stadium": "Barbados Valery Pasture",
+    "capacity": 1000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-brittons-hill-united.png",
+    "reputation": 52,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-paradise-barbados",
+    "name": "Paradise FC (Barbados)",
+    "shortName": "Paradise",
+    "countryId": "country:brb",
+    "city": "Dover",
+    "stadium": "Christ Church Playing Field",
+    "capacity": 2000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-paradise-barbados.png",
+    "reputation": 51,
+    "transferBudget": 370000,
+    "wageBudget": 925000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-kickstart-rush",
+    "name": "Kickstart Rush FC",
+    "shortName": "Kickstart Rush",
+    "countryId": "country:brb",
+    "city": "Bridgetown",
+    "stadium": "Wildey Turf",
+    "capacity": 2000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/brb-kickstart-rush.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 875000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-ellerton",
+    "name": "Ellerton FC",
+    "shortName": "Ellerton",
+    "countryId": "country:brb",
+    "city": "Ellerton",
+    "stadium": "Ellerton Playing Field",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-ellerton.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-pride-of-gall-hill",
+    "name": "Pride of Gall Hill FC",
+    "shortName": "Pride of Gall Hill",
+    "countryId": "country:brb",
+    "city": "Gall Hill",
+    "stadium": "Gall Hill Playing Field",
+    "capacity": 1000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/brb-pride-of-gall-hill.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-parish-land",
+    "name": "Parish Land FC",
+    "shortName": "Parish Land",
+    "countryId": "country:brb",
+    "city": "Parish Land",
+    "stadium": "Parish Land Playing Field",
+    "capacity": 1000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-parish-land.png",
+    "reputation": 47,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-bagatelle",
+    "name": "Bagatelle FC",
+    "shortName": "Bagatelle",
+    "countryId": "country:brb",
+    "city": "Bagatelle",
+    "stadium": "Bagatelle Playing Field",
+    "capacity": 1000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/brb-bagatelle.png",
+    "reputation": 46,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:brb-notre-dame-barbados",
+    "name": "Notre Dame SC",
+    "shortName": "Notre Dame",
+    "countryId": "country:brb",
+    "city": "Bayville",
+    "stadium": "Bayville Playing Field",
+    "capacity": 1000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/brb-notre-dame-barbados.svg",
+    "reputation": 45,
+    "transferBudget": 240000,
+    "wageBudget": 600000,
+    "competitionId": "competition:brb-barbados-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:kaz-kairat",
+    "name": "FC Kairat",
+    "shortName": "Kairat",
+    "countryId": "country:kaz",
+    "city": "Almaty",
+    "stadium": "Almaty Central Stadium",
+    "capacity": 23804,
+    "founded": 1954,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kaz-kairat.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-astana",
+    "name": "FC Astana",
+    "shortName": "Astana",
+    "countryId": "country:kaz",
+    "city": "Astana",
+    "stadium": "Astana Arena",
+    "capacity": 30200,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFCC00"
+    },
+    "logo": "/assets/clubs/kaz-astana.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-ordabasy",
+    "name": "FC Ordabasy",
+    "shortName": "Ordabasy",
+    "countryId": "country:kaz",
+    "city": "Shymkent",
+    "stadium": "Kazhymukan Munaitpasov Stadium",
+    "capacity": 20000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-ordabasy.svg",
+    "reputation": 68,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-tobol",
+    "name": "FC Tobol",
+    "shortName": "Tobol",
+    "countryId": "country:kaz",
+    "city": "Kostanay",
+    "stadium": "Kostanay Central Stadium",
+    "capacity": 9500,
+    "founded": 1967,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kaz-tobol.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-aktobe",
+    "name": "FC Aktobe",
+    "shortName": "Aktobe",
+    "countryId": "country:kaz",
+    "city": "Aktobe",
+    "stadium": "Central Stadium",
+    "capacity": 12729,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-aktobe.svg",
+    "reputation": 65,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-zhenis",
+    "name": "FC Zhenis",
+    "shortName": "Zhenis",
+    "countryId": "country:kaz",
+    "city": "Astana",
+    "stadium": "Astana Arena",
+    "capacity": 30200,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-zhenis.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-elimai",
+    "name": "FC Elimai",
+    "shortName": "Elimai",
+    "countryId": "country:kaz",
+    "city": "Semey",
+    "stadium": "Spartak Stadium",
+    "capacity": 8000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-elimai.png",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-irtysh",
+    "name": "FC Irtysh Pavlodar",
+    "shortName": "Irtysh",
+    "countryId": "country:kaz",
+    "city": "Pavlodar",
+    "stadium": "Pavlodar Central Stadium",
+    "capacity": 12000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-irtysh.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-okzhetpes",
+    "name": "FC Okzhetpes",
+    "shortName": "Okzhetpes",
+    "countryId": "country:kaz",
+    "city": "Kokshetau",
+    "stadium": "Okzhetpes Stadium",
+    "capacity": 4100,
+    "founded": 1957,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-okzhetpes.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-kyzylzhar",
+    "name": "FC Kyzylzhar",
+    "shortName": "Kyzylzhar",
+    "countryId": "country:kaz",
+    "city": "Petropavl",
+    "stadium": "Karasai Stadium",
+    "capacity": 11000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-kyzylzhar.svg",
+    "reputation": 59,
+    "transferBudget": 3400000,
+    "wageBudget": 7400000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-atyrau",
+    "name": "FC Atyrau",
+    "shortName": "Atyrau",
+    "countryId": "country:kaz",
+    "city": "Atyrau",
+    "stadium": "Munaishy Stadium",
+    "capacity": 8900,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-atyrau.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-zhetysu",
+    "name": "FC Zhetysu",
+    "shortName": "Zhetysu",
+    "countryId": "country:kaz",
+    "city": "Taldykorgan",
+    "stadium": "Zhetysu Stadium",
+    "capacity": 4000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-zhetysu.svg",
+    "reputation": 57,
+    "transferBudget": 3300000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-caspiy",
+    "name": "FC Caspiy",
+    "shortName": "Caspiy",
+    "countryId": "country:kaz",
+    "city": "Aktau",
+    "stadium": "Zhastar Stadium",
+    "capacity": 5000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kaz-caspiy.png",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kaz-ulytau",
+    "name": "FC Ulytau",
+    "shortName": "Ulytau",
+    "countryId": "country:kaz",
+    "city": "Jezkazgan",
+    "stadium": "Metallurg Stadium",
+    "capacity": 2500,
+    "founded": 2023,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kaz-ulytau.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:kaz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

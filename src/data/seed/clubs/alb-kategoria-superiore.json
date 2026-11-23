@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:alb-egnatia",
+    "name": "KF Egnatia",
+    "shortName": "Egnatia",
+    "countryId": "country:alb",
+    "city": "Rrogozhinë",
+    "stadium": "Egnatia Stadium",
+    "capacity": 4000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/alb-egnatia.svg",
+    "reputation": 74,
+    "transferBudget": 4200000,
+    "wageBudget": 9200000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-tirana",
+    "name": "KF Tirana",
+    "shortName": "Tirana",
+    "countryId": "country:alb",
+    "city": "Tirana",
+    "stadium": "Selman Stërmasi Stadium",
+    "capacity": 9600,
+    "founded": 1920,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-tirana.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-partizani",
+    "name": "FK Partizani Tirana",
+    "shortName": "Partizani",
+    "countryId": "country:alb",
+    "city": "Tirana",
+    "stadium": "Partizani Stadium",
+    "capacity": 3500,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-partizani.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-vllaznia",
+    "name": "KF Vllaznia Shkodër",
+    "shortName": "Vllaznia",
+    "countryId": "country:alb",
+    "city": "Shkodër",
+    "stadium": "Loro Boriçi Stadium",
+    "capacity": 16022,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/alb-vllaznia.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-skenderbeu",
+    "name": "KF Skënderbeu Korçë",
+    "shortName": "Skënderbeu",
+    "countryId": "country:alb",
+    "city": "Korçë",
+    "stadium": "Skënderbeu Stadium",
+    "capacity": 12000,
+    "founded": 1909,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-skenderbeu.svg",
+    "reputation": 68,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-dinamo-city",
+    "name": "FC Dinamo City",
+    "shortName": "Dinamo City",
+    "countryId": "country:alb",
+    "city": "Tirana",
+    "stadium": "Dinamo Stadium",
+    "capacity": 2000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-dinamo-city.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-teuta",
+    "name": "KF Teuta Durrës",
+    "shortName": "Teuta",
+    "countryId": "country:alb",
+    "city": "Durrës",
+    "stadium": "Niko Dovana Stadium",
+    "capacity": 12040,
+    "founded": 1920,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-teuta.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-laci",
+    "name": "KF Laçi",
+    "shortName": "Laçi",
+    "countryId": "country:alb",
+    "city": "Laç",
+    "stadium": "Laçi Stadium",
+    "capacity": 5000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/alb-laci.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-elbasani",
+    "name": "AF Elbasani",
+    "shortName": "Elbasani",
+    "countryId": "country:alb",
+    "city": "Elbasan",
+    "stadium": "Elbasan Arena",
+    "capacity": 12800,
+    "founded": 1913,
+    "colors": {
+      "primary": "#FF8C00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/alb-elbasani.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alb-vora",
+    "name": "FK Vora",
+    "shortName": "Vora",
+    "countryId": "country:alb",
+    "city": "Vora",
+    "stadium": "Vora Stadium",
+    "capacity": 1000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alb-vora.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:alb-kategoria-superiore",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

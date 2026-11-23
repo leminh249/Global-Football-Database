@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
-  makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason,
+  makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason,
 } from '../../test/fixtures';
 import { PlayerPage } from './PlayerPage';
 import { PlayersPage } from './PlayersPage';
@@ -129,5 +129,137 @@ describe('PlayersPage', () => {
     expect(screen.getByText(/Suspended \(2m\)/i)).toBeInTheDocument();
     expect(screen.getAllByLabelText('Alpha FC badge').length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText('7.3')).toBeInTheDocument();
+  });
+
+  it('displays international caps/goals and honors on PlayersPage and filters by national team', async () => {
+    const worldCup = makeCompetition({
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'WC',
+      type: 'international_tournament',
+      countryId: null,
+      tier: null,
+      format: 'world_cup_32',
+    });
+    const wcMatch = makeMatch({
+      id: 'match:wc-1',
+      fixtureId: 'fixture:wc-1',
+      competitionId: worldCup.id,
+      date: '2026-06-15',
+      homeClubId: 'nt:senior:country:eng',
+      awayClubId: 'nt:senior:country:bra',
+      homeScore: 2,
+      awayScore: 1,
+      homeLineup: { formation: '4-3-3', starters: [alice.id], bench: [], captainId: alice.id },
+      awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+      playerRatings: { [alice.id]: 8.1 },
+      events: [],
+    });
+    const intlSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [competition.id]: [club.id] },
+      matches: { [wcMatch.id]: wcMatch },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england, [brazil.id]: brazil },
+        competitions: { [competition.id]: competition, [worldCup.id]: worldCup },
+        clubs: { [club.id]: club },
+        nationalTeams: {
+          'nt:senior:country:eng': {
+            id: 'nt:senior:country:eng',
+            countryId: england.id,
+            tier: 'senior',
+            active: true,
+            fifaPoints: 1850,
+            fifaRank: 3,
+            previousFifaRank: 4,
+            strengthTier: 'strong',
+            headCoachId: null,
+            assistantCoachId: null,
+            squadPlayerIds: [alice.id],
+            form: ['W'],
+            honors: [
+              {
+                seasonId: 'season:2025-26',
+                year: 2026,
+                competitionId: worldCup.id,
+                competitionName: 'FIFA World Cup',
+                placement: 'winner',
+              },
+            ],
+          },
+          'nt:senior:country:bra': {
+            id: 'nt:senior:country:bra',
+            countryId: brazil.id,
+            tier: 'senior',
+            active: true,
+            fifaPoints: 1820,
+            fifaRank: 5,
+            previousFifaRank: 5,
+            strengthTier: 'strong',
+            headCoachId: null,
+            assistantCoachId: null,
+            squadPlayerIds: [],
+            form: ['L'],
+            honors: [],
+          },
+        },
+        players: {
+          [alice.id]: {
+            ...alice,
+            internationalCaps: 5,
+            internationalGoals: 2,
+            capTiedCountryId: england.id,
+          },
+          [bob.id]: bob,
+        },
+        seasons: [intlSeason],
+        currentSeasonId: intlSeason.id,
+      }),
+    });
+
+    const user = userEvent.setup();
+    render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+
+    // International caps/goals and honors badge shown for Alice
+    expect(screen.getByText('5 (2)')).toBeInTheDocument();
+    expect(screen.getByLabelText(/1 international honor/i)).toBeInTheDocument();
+
+    // Filter by National team combobox
+    const ntInput = screen.getByLabelText('National team');
+    await user.click(ntInput);
+    await user.type(ntInput, 'England');
+    await user.click(screen.getByRole('option', { name: /England/i }));
+
+    expect(screen.getByText('National team: England')).toBeInTheDocument();
+    expect(screen.getByText('Alice Smith')).toBeInTheDocument();
+    expect(screen.queryByText('Bob Jones')).not.toBeInTheDocument();
+
+    await user.click(screen.getByLabelText('Remove filter: National team: England'));
+    expect(screen.getByText('Bob Jones')).toBeInTheDocument();
+  });
+
+  it('displays injury and suspension badges in the Status column', () => {
+    const injuredBob = {
+      ...bob,
+      injury: { type: 'Ankle', weeksOut: 2, occurredWeek: 1 },
+    };
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england, [brazil.id]: brazil },
+        competitions: { [competition.id]: competition },
+        clubs: { [club.id]: club },
+        players: { [alice.id]: alice, [injuredBob.id]: injuredBob },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+    });
+
+    render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+    expect(screen.getByText(/Suspended \(2m\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Injured \(2w\)/i)).toBeInTheDocument();
   });
 });

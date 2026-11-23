@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:rus-zenit",
+    "name": "FC Zenit Saint Petersburg",
+    "shortName": "Zenit",
+    "countryId": "country:rus",
+    "city": "Saint Petersburg",
+    "stadium": "Krestovsky Stadium",
+    "capacity": 60177,
+    "founded": 1925,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-zenit.svg",
+    "reputation": 76,
+    "transferBudget": 30000000,
+    "wageBudget": 70000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-spartak-moscow",
+    "name": "FC Spartak Moscow",
+    "shortName": "Spartak Moscow",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "Lukoil Arena",
+    "capacity": 44897,
+    "founded": 1922,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-spartak-moscow.svg",
+    "reputation": 74,
+    "transferBudget": 22000000,
+    "wageBudget": 50000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-cska-moscow",
+    "name": "PFC CSKA Moscow",
+    "shortName": "CSKA Moscow",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "VEB Arena",
+    "capacity": 29071,
+    "founded": 1911,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rus-cska-moscow.svg",
+    "reputation": 73,
+    "transferBudget": 20000000,
+    "wageBudget": 45000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-krasnodar",
+    "name": "FC Krasnodar",
+    "shortName": "Krasnodar",
+    "countryId": "country:rus",
+    "city": "Krasnodar",
+    "stadium": "Krasnodar Stadium",
+    "capacity": 33395,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-krasnodar.svg",
+    "reputation": 73,
+    "transferBudget": 20000000,
+    "wageBudget": 45000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-dynamo-moscow",
+    "name": "FC Dynamo Moscow",
+    "shortName": "Dynamo Moscow",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "VTB Arena",
+    "capacity": 25716,
+    "founded": 1923,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-dynamo-moscow.svg",
+    "reputation": 71,
+    "transferBudget": 15000000,
+    "wageBudget": 35000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-lokomotiv-moscow",
+    "name": "FC Lokomotiv Moscow",
+    "shortName": "Lokomotiv",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "RZD Arena",
+    "capacity": 27084,
+    "founded": 1922,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-lokomotiv-moscow.svg",
+    "reputation": 70,
+    "transferBudget": 14000000,
+    "wageBudget": 32000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-rostov",
+    "name": "FC Rostov",
+    "shortName": "Rostov",
+    "countryId": "country:rus",
+    "city": "Rostov-on-Don",
+    "stadium": "Rostov Arena",
+    "capacity": 45415,
+    "founded": 1930,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-rostov.svg",
+    "reputation": 69,
+    "transferBudget": 12000000,
+    "wageBudget": 28000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-rubin-kazan",
+    "name": "FC Rubin Kazan",
+    "shortName": "Rubin Kazan",
+    "countryId": "country:rus",
+    "city": "Kazan",
+    "stadium": "Kazan Arena",
+    "capacity": 43284,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-rubin-kazan.svg",
+    "reputation": 68,
+    "transferBudget": 11000000,
+    "wageBudget": 25000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-akhmat-grozny",
+    "name": "FC Akhmat Grozny",
+    "shortName": "Akhmat",
+    "countryId": "country:rus",
+    "city": "Grozny",
+    "stadium": "Akhmat-Arena",
+    "capacity": 30000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-akhmat-grozny.png",
+    "reputation": 67,
+    "transferBudget": 10000000,
+    "wageBudget": 23000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-krylia-sovetov",
+    "name": "PFC Krylia Sovetov Samara",
+    "shortName": "Krylia Sovetov",
+    "countryId": "country:rus",
+    "city": "Samara",
+    "stadium": "Solidarnost Arena",
+    "capacity": 42389,
+    "founded": 1942,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-krylia-sovetov.svg",
+    "reputation": 66,
+    "transferBudget": 9000000,
+    "wageBudget": 21000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-baltika",
+    "name": "FC Baltika Kaliningrad",
+    "shortName": "Baltika",
+    "countryId": "country:rus",
+    "city": "Kaliningrad",
+    "stadium": "Kaliningrad Stadium",
+    "capacity": 33399,
+    "founded": 1954,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-baltika.png",
+    "reputation": 65,
+    "transferBudget": 8000000,
+    "wageBudget": 19000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-orenburg",
+    "name": "FC Orenburg",
+    "shortName": "Orenburg",
+    "countryId": "country:rus",
+    "city": "Orenburg",
+    "stadium": "Gazovik Stadium (Orenburg)",
+    "capacity": 10046,
+    "founded": 1976,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-orenburg.svg",
+    "reputation": 64,
+    "transferBudget": 7000000,
+    "wageBudget": 17000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-akron-tolyatti",
+    "name": "FC Akron Tolyatti",
+    "shortName": "Akron",
+    "countryId": "country:rus",
+    "city": "Tolyatti",
+    "stadium": "Anzhi Arena",
+    "capacity": 26364,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-akron-tolyatti.svg",
+    "reputation": 64,
+    "transferBudget": 6500000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-dynamo-makhachkala",
+    "name": "FC Dynamo Makhachkala",
+    "shortName": "Dynamo Makhachkala",
+    "countryId": "country:rus",
+    "city": "Makhachkala",
+    "stadium": "Anzhi Arena",
+    "capacity": 26364,
+    "founded": 1927,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-dynamo-makhachkala.svg",
+    "reputation": 64,
+    "transferBudget": 6500000,
+    "wageBudget": 16000000,
+    "competitionId": "competition:rus-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

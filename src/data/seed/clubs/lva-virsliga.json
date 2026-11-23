@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:lva-rfs",
+    "name": "FK RFS",
+    "shortName": "RFS",
+    "countryId": "country:lva",
+    "city": "Riga",
+    "stadium": "LNK Sporta parks",
+    "capacity": 1500,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-rfs.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-riga-fc",
+    "name": "Riga FC",
+    "shortName": "Riga FC",
+    "countryId": "country:lva",
+    "city": "Riga",
+    "stadium": "Skonto Stadium",
+    "capacity": 8500,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-riga-fc.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-liepaja",
+    "name": "FK Liepāja",
+    "shortName": "Liepāja",
+    "countryId": "country:lva",
+    "city": "Liepāja",
+    "stadium": "Daugava Stadium",
+    "capacity": 5028,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-liepaja.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-auda",
+    "name": "FK Auda",
+    "shortName": "Auda",
+    "countryId": "country:lva",
+    "city": "Riga",
+    "stadium": "Slokas Stadium",
+    "capacity": 2500,
+    "founded": 1969,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-auda.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-daugavpils",
+    "name": "BFC Daugavpils",
+    "shortName": "Daugavpils",
+    "countryId": "country:lva",
+    "city": "Daugavpils",
+    "stadium": "Daugava Stadium",
+    "capacity": 3000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-daugavpils.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-super-nova",
+    "name": "SK Super Nova",
+    "shortName": "Super Nova",
+    "countryId": "country:lva",
+    "city": "Riga",
+    "stadium": "LNK Sporta parks",
+    "capacity": 1500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-super-nova.svg",
+    "reputation": 54,
+    "transferBudget": 3100000,
+    "wageBudget": 6700000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-jelgava",
+    "name": "FS Jelgava",
+    "shortName": "Jelgava",
+    "countryId": "country:lva",
+    "city": "Jelgava",
+    "stadium": "Zemgale Olympic Center Stadium",
+    "capacity": 1700,
+    "founded": 2017,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-jelgava.svg",
+    "reputation": 54,
+    "transferBudget": 3100000,
+    "wageBudget": 6700000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-tukums",
+    "name": "FK Tukums 2000",
+    "shortName": "Tukums 2000",
+    "countryId": "country:lva",
+    "city": "Tukums",
+    "stadium": "Tukums Stadium",
+    "capacity": 1000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lva-tukums.svg",
+    "reputation": 53,
+    "transferBudget": 3000000,
+    "wageBudget": 6600000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-ogre-united",
+    "name": "Ogre United",
+    "shortName": "Ogre United",
+    "countryId": "country:lva",
+    "city": "Ogre",
+    "stadium": "Ogre Stadium",
+    "capacity": 1500,
+    "founded": 2022,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-ogre-united.svg",
+    "reputation": 52,
+    "transferBudget": 2900000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lva-grobinas",
+    "name": "Grobiņas SC",
+    "shortName": "Grobiņa",
+    "countryId": "country:lva",
+    "city": "Grobiņa",
+    "stadium": "Grobiņa Stadium",
+    "capacity": 1000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lva-grobinas.svg",
+    "reputation": 51,
+    "transferBudget": 2900000,
+    "wageBudget": 6400000,
+    "competitionId": "competition:lva-virsliga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:mad-fosa-juniors",
+    "name": "Fosa Juniors FC",
+    "shortName": "Fosa Juniors",
+    "countryId": "country:mad",
+    "city": "Mahajanga",
+    "stadium": "Stade Municipal de Mahajanga",
+    "capacity": 8000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-fosa-juniors.jpg",
+    "reputation": 62,
+    "transferBudget": 1350000,
+    "wageBudget": 3375000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-assm-elgeco-plus",
+    "name": "ASSM Elgeco Plus",
+    "shortName": "Elgeco Plus",
+    "countryId": "country:mad",
+    "city": "Antananarivo",
+    "stadium": "Stade Municipal de Mahamasina",
+    "capacity": 22000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-assm-elgeco-plus.jpg",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-disciples",
+    "name": "Disciples FC",
+    "shortName": "Disciples",
+    "countryId": "country:mad",
+    "city": "Antsirabe",
+    "stadium": "Stade Municipal d’Antsirabe",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-disciples.svg",
+    "reputation": 59,
+    "transferBudget": 1150000,
+    "wageBudget": 2875000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-as-adema",
+    "name": "AS Adema",
+    "shortName": "AS Adema",
+    "countryId": "country:mad",
+    "city": "Antananarivo",
+    "stadium": "Stade Municipal de Mahamasina",
+    "capacity": 22000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-as-adema.svg",
+    "reputation": 58,
+    "transferBudget": 1060000,
+    "wageBudget": 2650000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-cnaps-sport",
+    "name": "CNaPS Sport",
+    "shortName": "CNaPS Sport",
+    "countryId": "country:mad",
+    "city": "Miarinarivo",
+    "stadium": "Stade Municipal de Miarinarivo",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mad-cnaps-sport.png",
+    "reputation": 57,
+    "transferBudget": 990000,
+    "wageBudget": 2475000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-usca-foot",
+    "name": "USCA Foot",
+    "shortName": "USCA Foot",
+    "countryId": "country:mad",
+    "city": "Antananarivo",
+    "stadium": "Stade Municipal de Mahamasina",
+    "capacity": 22000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-usca-foot.jpg",
+    "reputation": 56,
+    "transferBudget": 930000,
+    "wageBudget": 2325000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-ajesaia",
+    "name": "Ajesaia",
+    "shortName": "AJESAIA",
+    "countryId": "country:mad",
+    "city": "Itaosy",
+    "stadium": "Stade Municipal d’Itaosy",
+    "capacity": 3000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-ajesaia.jpg",
+    "reputation": 55,
+    "transferBudget": 870000,
+    "wageBudget": 2175000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-jet-kintana",
+    "name": "JET Kintana",
+    "shortName": "JET Kintana",
+    "countryId": "country:mad",
+    "city": "Antananarivo",
+    "stadium": "Stade Municipal de Mahamasina",
+    "capacity": 22000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/mad-jet-kintana.png",
+    "reputation": 54,
+    "transferBudget": 810000,
+    "wageBudget": 2025000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-asjfc-capricorne",
+    "name": "ASJFC Capricorne",
+    "shortName": "Capricorne",
+    "countryId": "country:mad",
+    "city": "Toliara",
+    "stadium": "Stade Municipal de Toliara",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-asjfc-capricorne.png",
+    "reputation": 53,
+    "transferBudget": 760000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-3fb-toliara",
+    "name": "3FB Toliara",
+    "shortName": "3FB Toliara",
+    "countryId": "country:mad",
+    "city": "Toliara",
+    "stadium": "Stade Municipal de Toliara",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-3fb-toliara.png",
+    "reputation": 52,
+    "transferBudget": 710000,
+    "wageBudget": 1775000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-zanakala",
+    "name": "Zanakala FC",
+    "shortName": "Zanakala",
+    "countryId": "country:mad",
+    "city": "Fianarantsoa",
+    "stadium": "Stade Municipal de Fianarantsoa",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mad-zanakala.png",
+    "reputation": 51,
+    "transferBudget": 660000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mad-cffa",
+    "name": "CFFA",
+    "shortName": "CFFA",
+    "countryId": "country:mad",
+    "city": "Andoharanofotsy",
+    "stadium": "Stade Municipal de Mahamasina",
+    "capacity": 22000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mad-cffa.jpg",
+    "reputation": 50,
+    "transferBudget": 620000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:mad-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

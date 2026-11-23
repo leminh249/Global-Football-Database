@@ -110,4 +110,49 @@ describe('KnockoutBracket', () => {
     expect(screen.getByText('Aggregate level after 180 minutes: extra time, then penalties.')).toBeTruthy();
     expect(screen.getByText('Knockout fixtures appear after the league phase.')).toBeTruthy();
   });
+
+  it('renders the third-place play-off stage when present', () => {
+    const { game, season } = makeBracketState(false);
+    season.fixtures.push(
+      makeFixture({
+        id: 'fixture:third-place',
+        competitionId: COMPETITION_ID,
+        stage: 'third_place',
+        round: 1,
+        homeClubId: 'club:beta',
+        awayClubId: 'club:delta',
+      }),
+    );
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    const thirdPlaceBtn = screen.getByRole('button', { name: 'Third-place play-off' });
+    fireEvent.click(thirdPlaceBtn);
+    expect(screen.getByText('Beta FC')).toBeTruthy();
+    expect(screen.getByText('Delta FC')).toBeTruthy();
+  });
+
+  it('uses single-match 90-minute copy for World Cup intercontinental play-offs', () => {
+    const { game, season } = makeBracketState(false);
+    game.competitions[COMPETITION_ID] = makeCompetition({
+      id: COMPETITION_ID,
+      name: 'World Cup Intercontinental Play-offs',
+      type: 'international_qualifier',
+      format: 'single_elimination',
+    });
+    season.fixtures = [];
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Single match; level after 90 minutes goes to extra time and penalties.')).toBeTruthy();
+    expect(screen.getByText('Play-off fixtures appear after the confederation qualifiers conclude.')).toBeTruthy();
+  });
 });

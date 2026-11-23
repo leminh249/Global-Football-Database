@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
-import { ClubLogo, Flag, OvrBadge, PositionBadge } from '../../components/domain';
+import { Trophy, X } from 'lucide-react';
+import {
+  ClubLogo,
+  Flag,
+  OvrBadge,
+  PlayerAvailabilityBadges,
+  PositionBadge,
+  hasPlayerAvailabilityIssue,
+} from '../../components/domain';
 import {
   Badge,
   Button,
@@ -22,6 +29,7 @@ import { normalizeText } from '../../lib/normalize';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
+import { getPlayerNationalHonors, getPlayerNationalTeamIds } from '../queries';
 import { getAgeInSeason } from '../season';
 
 const PAGE_SIZE = 50;
@@ -48,6 +56,7 @@ export function PlayersPage() {
   const debouncedSearch = useDebouncedValue(search, 250);
   const [competitionId, setCompetitionId] = useState('all');
   const [clubId, setClubId] = useState('all');
+  const [nationalTeamId, setNationalTeamId] = useState('all');
   const [position, setPosition] = useState('all');
   const [nationalityId, setNationalityId] = useState('all');
   const [ageMin, setAgeMin] = useState('');
@@ -73,6 +82,16 @@ export function PlayersPage() {
   const countries = useMemo(
     () => Object.values(game?.countries ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
     [game?.countries],
+  );
+  const nationalTeams = useMemo(
+    () => Object.values(game?.nationalTeams ?? {})
+      .filter((team) => team.active)
+      .sort((a, b) => {
+        const nameA = game ? getClubDisplay(game, a.id).name : a.id;
+        const nameB = game ? getClubDisplay(game, b.id).name : b.id;
+        return nameA.localeCompare(nameB);
+      }),
+    [game],
   );
 
   const competitionOptions = useMemo(
@@ -128,6 +147,22 @@ export function PlayersPage() {
     [countries],
   );
 
+  const nationalTeamOptions = useMemo(
+    () =>
+      nationalTeams.map((team) => {
+        const country = game ? getCountryDisplay(game, team.countryId) : null;
+        const display = game ? getClubDisplay(game, team.id) : { name: team.id, shortName: team.id };
+        return {
+          value: team.id,
+          label: display.name,
+          sublabel: team.tier === 'u20' ? 'U20' : country?.code,
+          icon: country ? <Flag country={country} width={20} /> : undefined,
+          keywords: [display.shortName, country?.name ?? '', team.tier].filter(Boolean),
+        };
+      }),
+    [nationalTeams, game],
+  );
+
   const rows = useMemo<Player[]>(() => {
     if (!game || !season) return [];
     const query = normalizeText(debouncedSearch.trim());
@@ -139,6 +174,9 @@ export function PlayersPage() {
     const filtered = Object.values(game.players).filter((player) => {
       if (!includeRetired && player.retired) return false;
       if (clubId !== 'all' && player.clubId !== clubId) return false;
+      if (nationalTeamId !== 'all' && !getPlayerNationalTeamIds(game, player.id).includes(nationalTeamId)) {
+        return false;
+      }
       if (competitionId !== 'all') {
         const club = player.clubId ? game.clubs[player.clubId] : null;
         if (!club || club.competitionId !== competitionId) return false;
@@ -155,7 +193,10 @@ export function PlayersPage() {
         const club = player.clubId ? game.clubs[player.clubId] : null;
         const country = player.nationalityId ? game.countries[player.nationalityId] : null;
         const comp = club?.competitionId ? game.competitions[club.competitionId] : null;
-        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)} ${club ? normalizeText(club.name) : ''} ${country ? normalizeText(country.name) : ''} ${comp ? normalizeText(comp.name) : ''} ${player.position.toLowerCase()} ${POSITION_LABELS[player.position]?.toLowerCase() ?? ''}`;
+        const ntNames = getPlayerNationalTeamIds(game, player.id)
+          .map((ntId) => normalizeText(getClubDisplay(game, ntId).name))
+          .join(' ');
+        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)} ${club ? normalizeText(club.name) : ''} ${country ? normalizeText(country.name) : ''} ${ntNames} ${comp ? normalizeText(comp.name) : ''} ${player.position.toLowerCase()} ${POSITION_LABELS[player.position]?.toLowerCase() ?? ''}`;
         if (!queryTokens.every((token) => haystack.includes(token))) return false;
       }
 
@@ -173,15 +214,8 @@ export function PlayersPage() {
     });
   }, [
     ageMax, ageMin, clubId, competitionId, debouncedSearch, game, includeRetired,
-    minValue, nationalityId, position, season, sort,
+    minValue, nationalTeamId, nationalityId, position, season, sort,
   ]);
-
-  if (!game || !season) return null;
-
-  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const safePage = Math.min(page, pageCount);
-  const pageRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const activeCount = Object.values(game.players).filter((player) => !player.retired).length;
 
   const activeFilters = useMemo(() => {
     const list: Array<{ label: string; onRemove: () => void }> = [];
@@ -200,6 +234,13 @@ export function PlayersPage() {
       list.push({
         label: `Club: ${c?.name ?? clubId}`,
         onRemove: () => { setClubId('all'); setPage(1); },
+      });
+    }
+    if (nationalTeamId !== 'all') {
+      const ntDisplay = game ? getClubDisplay(game, nationalTeamId) : null;
+      list.push({
+        label: `National team: ${ntDisplay?.name ?? nationalTeamId}`,
+        onRemove: () => { setNationalTeamId('all'); setPage(1); },
       });
     }
     if (position !== 'all') {
@@ -228,7 +269,14 @@ export function PlayersPage() {
       list.push({ label: 'Include retired', onRemove: () => { setIncludeRetired(false); setPage(1); } });
     }
     return list;
-  }, [search, competitionId, clubId, position, nationalityId, ageMin, ageMax, minValue, includeRetired, game]);
+  }, [search, competitionId, clubId, nationalTeamId, position, nationalityId, ageMin, ageMax, minValue, includeRetired, game]);
+
+  if (!game || !season) return null;
+
+  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pageRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const activeCount = Object.values(game.players).filter((player) => !player.retired).length;
 
   function changePage(nextPage: number) {
     setPage(nextPage);
@@ -239,6 +287,7 @@ export function PlayersPage() {
     setSearch('');
     setCompetitionId('all');
     setClubId('all');
+    setNationalTeamId('all');
     setPosition('all');
     setNationalityId('all');
     setAgeMin('');
@@ -314,6 +363,41 @@ export function PlayersPage() {
       render: (player) => <OvrBadge value={getOverallRating(player)} size="sm" />,
     },
     {
+      key: 'intl',
+      header: 'Intl',
+      align: 'right',
+      render: (player) => {
+        const caps = player.internationalCaps ?? 0;
+        const goals = player.internationalGoals ?? 0;
+        const u20Caps = player.u20Caps ?? 0;
+        const u20Goals = player.u20Goals ?? 0;
+        const honors = getPlayerNationalHonors(game, player.id);
+
+        if (caps === 0 && u20Caps === 0 && honors.length === 0) {
+          return <span className="text-[var(--muted)]">—</span>;
+        }
+
+        const statLabel = caps > 0 ? `${caps} (${goals})` : `U20 ${u20Caps} (${u20Goals})`;
+        const honorLabel = `${honors.length} international ${honors.length === 1 ? 'honor' : 'honors'}`;
+
+        return (
+          <span className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap tabular-nums">
+            <span className="text-[var(--text)]">{statLabel}</span>
+            {honors.length > 0 ? (
+              <span
+                aria-label={honorLabel}
+                title={honors.map((h) => `${h.competitionName} ${h.year}`).join(', ')}
+                className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+              >
+                <Trophy className="h-3 w-3" aria-hidden="true" />
+                {honors.length}
+              </span>
+            ) : null}
+          </span>
+        );
+      },
+    },
+    {
       key: 'value',
       header: 'Value',
       align: 'right',
@@ -328,11 +412,15 @@ export function PlayersPage() {
     {
       key: 'status',
       header: 'Status',
-      render: (player) => (
-        <Badge tone={player.retired ? 'neutral' : 'success'}>
-          {player.retired ? 'Retired' : 'Active'}
-        </Badge>
-      ),
+      render: (player) => {
+        if (player.retired) {
+          return <Badge tone="neutral">Retired</Badge>;
+        }
+        if (hasPlayerAvailabilityIssue(player, 'all')) {
+          return <PlayerAvailabilityBadges player={player} scope="all" compact />;
+        }
+        return <Badge tone="success">Active</Badge>;
+      },
     },
   ];
 
@@ -397,6 +485,17 @@ export function PlayersPage() {
             options={nationalityOptions}
             onChange={(val) => {
               setNationalityId(val);
+              setPage(1);
+            }}
+          />
+          <Combobox
+            label="National team"
+            value={nationalTeamId}
+            allOptionLabel="All national teams"
+            placeholder="Search national team..."
+            options={nationalTeamOptions}
+            onChange={(val) => {
+              setNationalTeamId(val);
               setPage(1);
             }}
           />

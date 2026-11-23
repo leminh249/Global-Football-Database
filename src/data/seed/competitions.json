@@ -1338,7 +1338,7 @@
     "countryId": null,
     "tier": null,
     "logo": "/assets/competitions/ofc-youth-league.svg",
-    "teamCount": 16,
+    "teamCount": 32,
     "format": "youth_knockout"
   },
   {
@@ -1392,7 +1392,7 @@
     "type": "cup",
     "countryId": "country:cro",
     "tier": null,
-    "logo": "/assets/competitions/cro-croatian-cup.jpg",
+    "logo": "/assets/competitions/cro-croatian-cup.png",
     "teamCount": 10,
     "format": "single_elimination"
   },
@@ -1458,7 +1458,7 @@
     "type": "cup",
     "countryId": "country:aut",
     "tier": null,
-    "logo": "/assets/competitions/aut-austrian-cup.jpg",
+    "logo": "/assets/competitions/aut-austrian-cup.png",
     "teamCount": 12,
     "format": "single_elimination"
   },
@@ -1557,7 +1557,7 @@
     "type": "cup",
     "countryId": "country:pol",
     "tier": null,
-    "logo": "/assets/competitions/pol-polish-cup.jpg",
+    "logo": "/assets/competitions/pol-polish-cup.png",
     "teamCount": 12,
     "format": "single_elimination"
   },
@@ -1778,7 +1778,7 @@
     "countryId": "country:can",
     "tier": 1,
     "logo": "/assets/competitions/can-canadian-premier-league.svg",
-    "teamCount": 8,
+    "teamCount": 10,
     "format": "double_round_robin"
   },
   {
@@ -2009,7 +2009,7 @@
     "countryId": "country:uzb",
     "tier": 1,
     "logo": "/assets/competitions/uzb-super-league.png",
-    "teamCount": 10,
+    "teamCount": 14,
     "format": "double_round_robin"
   },
   {
@@ -2042,7 +2042,7 @@
     "countryId": "country:qat",
     "tier": 1,
     "logo": "/assets/competitions/qat-stars-league.png",
-    "teamCount": 10,
+    "teamCount": 12,
     "format": "double_round_robin"
   },
   {
@@ -2108,7 +2108,7 @@
     "countryId": "country:uae",
     "tier": 1,
     "logo": "/assets/competitions/uae-pro-league.svg",
-    "teamCount": 10,
+    "teamCount": 14,
     "format": "double_round_robin"
   },
   {
@@ -2141,7 +2141,7 @@
     "countryId": "country:jor",
     "tier": 1,
     "logo": "/assets/competitions/jor-pro-league.png",
-    "teamCount": 10,
+    "teamCount": 12,
     "format": "double_round_robin"
   },
   {
@@ -2504,7 +2504,7 @@
     "countryId": "country:gre",
     "tier": 1,
     "logo": "/assets/competitions/gre-super-league.svg",
-    "teamCount": 8,
+    "teamCount": 14,
     "format": "double_round_robin"
   },
   {
@@ -2537,7 +2537,7 @@
     "countryId": "country:srb",
     "tier": 1,
     "logo": "/assets/competitions/srb-superliga.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "double_round_robin"
   },
   {
@@ -2569,8 +2569,8 @@
     "type": "league",
     "countryId": "country:cze",
     "tier": 1,
-    "logo": "/assets/competitions/cze-first-league.jpg",
-    "teamCount": 8,
+    "logo": "/assets/competitions/cze-first-league.png",
+    "teamCount": 16,
     "format": "double_round_robin"
   },
   {
@@ -2603,7 +2603,7 @@
     "countryId": "country:rou",
     "tier": 1,
     "logo": "/assets/competitions/rou-liga-i.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "double_round_robin"
   },
   {
@@ -2635,7 +2635,7 @@
     "type": "league",
     "countryId": "country:cyp",
     "tier": 1,
-    "logo": "/assets/competitions/cyp-first-division.svg",
+    "logo": "/assets/competitions/cyp-first-division.png",
     "teamCount": 8,
     "format": "double_round_robin"
   },
@@ -2768,7 +2768,7 @@
     "countryId": "country:tha",
     "tier": 1,
     "logo": "/assets/competitions/tha-thai-league-1.png",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "double_round_robin"
   },
   {
@@ -2801,7 +2801,7 @@
     "countryId": "country:chn",
     "tier": 1,
     "logo": "/assets/competitions/chn-super-league.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "double_round_robin"
   },
   {
@@ -2834,7 +2834,7 @@
     "countryId": "country:idn",
     "tier": 1,
     "logo": "/assets/competitions/idn-liga-1.svg",
-    "teamCount": 8,
+    "teamCount": 18,
     "format": "double_round_robin"
   },
   {
@@ -2867,7 +2867,7 @@
     "countryId": "country:mas",
     "tier": 1,
     "logo": "/assets/competitions/mas-super-league.png",
-    "teamCount": 8,
+    "teamCount": 14,
     "format": "double_round_robin"
   },
   {
@@ -2933,7 +2933,7 @@
     "countryId": "country:gha",
     "tier": 1,
     "logo": "/assets/competitions/gha-premier-league.svg",
-    "teamCount": 8,
+    "teamCount": 18,
     "format": "double_round_robin"
   },
   {
@@ -3042,7 +3042,7 @@
     "type": "cup",
     "countryId": "country:tah",
     "tier": null,
-    "logo": "/assets/competitions/tah-tahiti-cup.jpg",
+    "logo": "/assets/competitions/tah-tahiti-cup.svg",
     "teamCount": 8,
     "format": "single_elimination"
   },
@@ -3394,7 +3394,7 @@
     "type": "cup",
     "countryId": "country:svk",
     "tier": null,
-    "logo": "/assets/competitions/svk-slovak-cup.jpg",
+    "logo": "/assets/competitions/svk-slovak-cup.png",
     "teamCount": 8,
     "format": "single_elimination"
   },
@@ -3582,7 +3582,7 @@
     "countryId": "country:ken",
     "tier": 1,
     "logo": "/assets/competitions/ken-premier-league.png",
-    "teamCount": 8,
+    "teamCount": 18,
     "format": "double_round_robin"
   },
   {
@@ -3780,7 +3780,7 @@
     "countryId": "country:ind",
     "tier": 1,
     "logo": "/assets/competitions/ind-isl.svg",
-    "teamCount": 8,
+    "teamCount": 13,
     "format": "double_round_robin"
   },
   {
@@ -4145,5 +4145,1303 @@
     "logo": "/assets/competitions/uru-segunda-division.png",
     "teamCount": 8,
     "format": "double_round_robin"
+  },
+  {
+    "id": "competition:alb-kategoria-superiore",
+    "name": "Kategoria Superiore",
+    "shortName": "Abissnet Superiore",
+    "type": "league",
+    "countryId": "country:alb",
+    "tier": 1,
+    "logo": "/assets/competitions/alb-kategoria-superiore.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:alb-albanian-cup",
+    "name": "Albanian Cup",
+    "shortName": "Albanian Cup",
+    "type": "cup",
+    "countryId": "country:alb",
+    "tier": null,
+    "logo": "/assets/competitions/alb-albanian-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:arm-premier-league",
+    "name": "Armenian Premier League",
+    "shortName": "Fastex Premier League",
+    "type": "league",
+    "countryId": "country:arm",
+    "tier": 1,
+    "logo": "/assets/competitions/arm-premier-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:arm-armenian-cup",
+    "name": "Armenian Cup",
+    "shortName": "Armenian Cup",
+    "type": "cup",
+    "countryId": "country:arm",
+    "tier": null,
+    "logo": "/assets/competitions/arm-armenian-cup.jpg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:blr-premier-league",
+    "name": "Belarusian Premier League",
+    "shortName": "Vyšejšaja Liha",
+    "type": "league",
+    "countryId": "country:blr",
+    "tier": 1,
+    "logo": "/assets/competitions/blr-premier-league.svg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:blr-belarusian-cup",
+    "name": "Belarusian Cup",
+    "shortName": "Belarusian Cup",
+    "type": "cup",
+    "countryId": "country:blr",
+    "tier": null,
+    "logo": "/assets/competitions/blr-belarusian-cup.svg",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:bul-first-league",
+    "name": "First Professional Football League",
+    "shortName": "efbet League",
+    "type": "league",
+    "countryId": "country:bul",
+    "tier": 1,
+    "logo": "/assets/competitions/bul-first-league.png",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:bul-bulgarian-cup",
+    "name": "Bulgarian Cup",
+    "shortName": "Bulgarian Cup",
+    "type": "cup",
+    "countryId": "country:bul",
+    "tier": null,
+    "logo": "/assets/competitions/bul-bulgarian-cup.png",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:est-meistriliiga",
+    "name": "Meistriliiga",
+    "shortName": "Premium Liiga",
+    "type": "league",
+    "countryId": "country:est",
+    "tier": 1,
+    "logo": "/assets/competitions/est-meistriliiga.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:est-estonian-cup",
+    "name": "Estonian Cup",
+    "shortName": "Estonian Cup",
+    "type": "cup",
+    "countryId": "country:est",
+    "tier": null,
+    "logo": "/assets/competitions/est-estonian-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:geo-erovnuli-liga",
+    "name": "Erovnuli Liga",
+    "shortName": "Erovnuli Liga",
+    "type": "league",
+    "countryId": "country:geo",
+    "tier": 1,
+    "logo": "/assets/competitions/geo-erovnuli-liga.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:geo-georgian-cup",
+    "name": "Georgian Cup",
+    "shortName": "Georgian Cup",
+    "type": "cup",
+    "countryId": "country:geo",
+    "tier": null,
+    "logo": "/assets/competitions/geo-georgian-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:isr-premier-league",
+    "name": "Israeli Premier League",
+    "shortName": "Ligat HaAl",
+    "type": "league",
+    "countryId": "country:isr",
+    "tier": 1,
+    "logo": "/assets/competitions/isr-premier-league.png",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:isr-state-cup",
+    "name": "Israel State Cup",
+    "shortName": "Israel State Cup",
+    "type": "cup",
+    "countryId": "country:isr",
+    "tier": null,
+    "logo": "/assets/competitions/isr-state-cup.png",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:kaz-premier-league",
+    "name": "Kazakhstan Premier League",
+    "shortName": "Premier League",
+    "type": "league",
+    "countryId": "country:kaz",
+    "tier": 1,
+    "logo": "/assets/competitions/kaz-premier-league.svg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:kaz-kazakhstan-cup",
+    "name": "Kazakhstan Cup",
+    "shortName": "Kazakhstan Cup",
+    "type": "cup",
+    "countryId": "country:kaz",
+    "tier": null,
+    "logo": "/assets/competitions/kaz-kazakhstan-cup.svg",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:kos-superleague",
+    "name": "Football Superleague of Kosovo",
+    "shortName": "Kosovo Superleague",
+    "type": "league",
+    "countryId": "country:kos",
+    "tier": 1,
+    "logo": "/assets/competitions/kos-superleague.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:kos-cup",
+    "name": "Kosovar Cup",
+    "shortName": "Kosovar Cup",
+    "type": "cup",
+    "countryId": "country:kos",
+    "tier": null,
+    "logo": "/assets/competitions/kos-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:lva-virsliga",
+    "name": "Latvian Higher League",
+    "shortName": "Virslīga",
+    "type": "league",
+    "countryId": "country:lva",
+    "tier": 1,
+    "logo": "/assets/competitions/lva-virsliga.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:lva-cup",
+    "name": "Latvian Football Cup",
+    "shortName": "Latvian Cup",
+    "type": "cup",
+    "countryId": "country:lva",
+    "tier": null,
+    "logo": "/assets/competitions/lva-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ltu-a-lyga",
+    "name": "A Lyga",
+    "shortName": "Toplyga",
+    "type": "league",
+    "countryId": "country:ltu",
+    "tier": 1,
+    "logo": "/assets/competitions/ltu-a-lyga.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ltu-lithuanian-cup",
+    "name": "Lithuanian Cup",
+    "shortName": "Lithuanian Cup",
+    "type": "cup",
+    "countryId": "country:ltu",
+    "tier": null,
+    "logo": "/assets/competitions/ltu-lithuanian-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:lux-national-division",
+    "name": "Luxembourg National Division",
+    "shortName": "BGL Ligue",
+    "type": "league",
+    "countryId": "country:lux",
+    "tier": 1,
+    "logo": "/assets/competitions/lux-national-division.jpg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:lux-luxembourg-cup",
+    "name": "Luxembourg Cup",
+    "shortName": "Luxembourg Cup",
+    "type": "cup",
+    "countryId": "country:lux",
+    "tier": null,
+    "logo": "/assets/competitions/lux-luxembourg-cup.svg",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mlt-premier-league",
+    "name": "Maltese Premier League",
+    "shortName": "Malta Premier",
+    "type": "league",
+    "countryId": "country:mlt",
+    "tier": 1,
+    "logo": "/assets/competitions/mlt-premier-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mlt-fa-trophy",
+    "name": "Maltese FA Trophy",
+    "shortName": "FA Trophy",
+    "type": "cup",
+    "countryId": "country:mlt",
+    "tier": null,
+    "logo": "/assets/competitions/mlt-fa-trophy.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mda-super-liga",
+    "name": "Super Liga",
+    "shortName": "Moldovan Super Liga",
+    "type": "league",
+    "countryId": "country:mda",
+    "tier": 1,
+    "logo": "/assets/competitions/mda-super-liga.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mda-moldovan-cup",
+    "name": "Moldovan Cup",
+    "shortName": "Moldovan Cup",
+    "type": "cup",
+    "countryId": "country:mda",
+    "tier": null,
+    "logo": "/assets/competitions/mda-moldovan-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mne-first-league",
+    "name": "Montenegrin First League",
+    "shortName": "Prva CFL",
+    "type": "league",
+    "countryId": "country:mne",
+    "tier": 1,
+    "logo": "/assets/competitions/mne-first-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mne-montenegrin-cup",
+    "name": "Montenegrin Cup",
+    "shortName": "Montenegrin Cup",
+    "type": "cup",
+    "countryId": "country:mne",
+    "tier": null,
+    "logo": "/assets/competitions/mne-montenegrin-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mkd-first-league",
+    "name": "Macedonian First Football League",
+    "shortName": "Macedonian First League",
+    "type": "league",
+    "countryId": "country:mkd",
+    "tier": 1,
+    "logo": "/assets/competitions/mkd-first-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mkd-macedonian-cup",
+    "name": "Macedonian Cup",
+    "shortName": "Macedonian Cup",
+    "type": "cup",
+    "countryId": "country:mkd",
+    "tier": null,
+    "logo": "/assets/competitions/mkd-macedonian-cup.jpg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:nir-premiership",
+    "name": "NIFL Premiership",
+    "shortName": "NIFL Premiership",
+    "type": "league",
+    "countryId": "country:nir",
+    "tier": 1,
+    "logo": "/assets/competitions/nir-premiership.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nir-irish-cup",
+    "name": "Irish Cup",
+    "shortName": "Irish Cup",
+    "type": "cup",
+    "countryId": "country:nir",
+    "tier": null,
+    "logo": "/assets/competitions/nir-irish-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:rus-premier-league",
+    "name": "Russian Premier League",
+    "shortName": "RPL",
+    "type": "league",
+    "countryId": "country:rus",
+    "tier": 1,
+    "logo": "/assets/competitions/rus-premier-league.svg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:rus-russian-cup",
+    "name": "Russian Cup",
+    "shortName": "Russian Cup",
+    "type": "cup",
+    "countryId": "country:rus",
+    "tier": null,
+    "logo": "/assets/competitions/rus-russian-cup.svg",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:smr-campionato",
+    "name": "Campionato Sammarinese di Calcio",
+    "shortName": "Campionato Sammarinese",
+    "type": "league",
+    "countryId": "country:smr",
+    "tier": 1,
+    "logo": "/assets/competitions/smr-campionato.jpg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:smr-coppa-titano",
+    "name": "Coppa Titano",
+    "shortName": "Coppa Titano",
+    "type": "cup",
+    "countryId": "country:smr",
+    "tier": null,
+    "logo": "/assets/competitions/smr-coppa-titano.png",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:fro-premier-league",
+    "name": "Faroe Islands Premier League",
+    "shortName": "Betrideildin",
+    "type": "league",
+    "countryId": "country:fro",
+    "tier": 1,
+    "logo": "/assets/competitions/fro-premier-league.jpg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:fro-faroe-islands-cup",
+    "name": "Faroe Islands Cup",
+    "shortName": "Faroe Islands Cup",
+    "type": "cup",
+    "countryId": "country:fro",
+    "tier": null,
+    "logo": "/assets/competitions/fro-faroe-islands-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:bot-premier-league",
+    "name": "Botswana Premier League",
+    "shortName": "Botswana Premier League",
+    "type": "league",
+    "countryId": "country:bot",
+    "tier": 1,
+    "logo": "/assets/competitions/bot-premier-league.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:bot-fa-cup",
+    "name": "FA Challenge Cup",
+    "shortName": "FA Challenge Cup",
+    "type": "cup",
+    "countryId": "country:bot",
+    "tier": null,
+    "logo": "/assets/competitions/bot-fa-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:eth-premier-league",
+    "name": "Ethiopian Premier League",
+    "shortName": "CBE Ethiopian Premier League",
+    "type": "league",
+    "countryId": "country:eth",
+    "tier": 1,
+    "logo": "/assets/competitions/eth-premier-league.jpg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:eth-cup",
+    "name": "Ethiopian Cup",
+    "shortName": "Ethiopian Cup",
+    "type": "cup",
+    "countryId": "country:eth",
+    "tier": null,
+    "logo": "/assets/competitions/eth-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:gab-championnat-national-d1",
+    "name": "Gabon Championnat National D1",
+    "shortName": "National Foot 1",
+    "type": "league",
+    "countryId": "country:gab",
+    "tier": 1,
+    "logo": "/assets/competitions/gab-championnat-national-d1.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:gab-coupe-interclubs",
+    "name": "Coupe du Gabon Interclubs",
+    "shortName": "Coupe du Gabon",
+    "type": "cup",
+    "countryId": "country:gab",
+    "tier": null,
+    "logo": "/assets/competitions/gab-coupe-interclubs.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:gam-first-division",
+    "name": "GFA League First Division",
+    "shortName": "GFF First Division",
+    "type": "league",
+    "countryId": "country:gam",
+    "tier": 1,
+    "logo": "/assets/competitions/gam-first-division.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:gam-cup",
+    "name": "Gambian Cup",
+    "shortName": "Gambian Cup",
+    "type": "cup",
+    "countryId": "country:gam",
+    "tier": null,
+    "logo": "/assets/competitions/gam-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mwi-super-league",
+    "name": "Super League of Malawi",
+    "shortName": "FDH Bank Premiership",
+    "type": "league",
+    "countryId": "country:mwi",
+    "tier": 1,
+    "logo": "/assets/competitions/mwi-super-league.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mwi-fisd-challenge-cup",
+    "name": "FISD Challenge Cup",
+    "shortName": "FISD Challenge Cup",
+    "type": "cup",
+    "countryId": "country:mwi",
+    "tier": null,
+    "logo": "/assets/competitions/mwi-fisd-challenge-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:nam-premiership",
+    "name": "Namibia Premier Football League",
+    "shortName": "Namibia Premiership",
+    "type": "league",
+    "countryId": "country:nam",
+    "tier": 1,
+    "logo": "/assets/competitions/nam-premiership.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nam-fa-cup",
+    "name": "Namibia FA Cup",
+    "shortName": "Namibia FA Cup",
+    "type": "cup",
+    "countryId": "country:nam",
+    "tier": null,
+    "logo": "/assets/competitions/nam-fa-cup.jpg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:rwa-premier-league",
+    "name": "Rwanda Premier League",
+    "shortName": "RPL",
+    "type": "league",
+    "countryId": "country:rwa",
+    "tier": 1,
+    "logo": "/assets/competitions/rwa-premier-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:rwa-cup",
+    "name": "Rwandan Cup",
+    "shortName": "Rwandan Cup",
+    "type": "cup",
+    "countryId": "country:rwa",
+    "tier": null,
+    "logo": "/assets/competitions/rwa-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:zim-premier-soccer-league",
+    "name": "Zimbabwe Premier Soccer League",
+    "shortName": "Castle Lager PSL",
+    "type": "league",
+    "countryId": "country:zim",
+    "tier": 1,
+    "logo": "/assets/competitions/zim-premier-soccer-league.jpg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:zim-cup",
+    "name": "Cup of Zimbabwe",
+    "shortName": "Zimbabwe Cup",
+    "type": "cup",
+    "countryId": "country:zim",
+    "tier": null,
+    "logo": "/assets/competitions/zim-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ban-bfl",
+    "name": "Bangladesh Football League",
+    "shortName": "BFL",
+    "type": "league",
+    "countryId": "country:ban",
+    "tier": 1,
+    "logo": "/assets/competitions/ban-bfl.png",
+    "teamCount": 13,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ban-federation-cup",
+    "name": "Bangladesh Federation Cup",
+    "shortName": "Federation Cup",
+    "type": "cup",
+    "countryId": "country:ban",
+    "tier": null,
+    "logo": "/assets/competitions/ban-federation-cup.svg",
+    "teamCount": 13,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:hkg-premier-league",
+    "name": "Hong Kong Premier League",
+    "shortName": "HKPL",
+    "type": "league",
+    "countryId": "country:hkg",
+    "tier": 1,
+    "logo": "/assets/competitions/hkg-premier-league.svg",
+    "teamCount": 11,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:hkg-fa-cup",
+    "name": "Hong Kong FA Cup",
+    "shortName": "HKFA Cup",
+    "type": "cup",
+    "countryId": "country:hkg",
+    "tier": null,
+    "logo": "/assets/competitions/hkg-fa-cup.png",
+    "teamCount": 11,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:phi-pfl",
+    "name": "Philippines Football League",
+    "shortName": "PFL",
+    "type": "league",
+    "countryId": "country:phi",
+    "tier": 1,
+    "logo": "/assets/competitions/phi-pfl.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:phi-copa-paulino-alcantara",
+    "name": "Copa Paulino Alcantara",
+    "shortName": "Copa Paulino Alcantara",
+    "type": "cup",
+    "countryId": "country:phi",
+    "tier": null,
+    "logo": "/assets/competitions/phi-copa-paulino-alcantara.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:sgp-premier-league",
+    "name": "Singapore Premier League",
+    "shortName": "SPL",
+    "type": "league",
+    "countryId": "country:sgp",
+    "tier": 1,
+    "logo": "/assets/competitions/sgp-premier-league.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:sgp-cup",
+    "name": "Singapore Cup",
+    "shortName": "Singapore Cup",
+    "type": "cup",
+    "countryId": "country:sgp",
+    "tier": null,
+    "logo": "/assets/competitions/sgp-cup.webp",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:tkm-yokary-liga",
+    "name": "Ýokary Liga",
+    "shortName": "Ýokary Liga",
+    "type": "league",
+    "countryId": "country:tkm",
+    "tier": 1,
+    "logo": "/assets/competitions/tkm-yokary-liga.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:tkm-cup",
+    "name": "Turkmenistan Cup",
+    "shortName": "Turkmenistan Cup",
+    "type": "cup",
+    "countryId": "country:tkm",
+    "tier": null,
+    "logo": "/assets/competitions/tkm-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:guy-gff-elite-league",
+    "name": "GFF Elite League",
+    "shortName": "Elite League",
+    "type": "league",
+    "countryId": "country:guy",
+    "tier": 1,
+    "logo": "/assets/competitions/guy-gff-elite-league.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:guy-mayors-cup",
+    "name": "Guyana Mayors Cup",
+    "shortName": "Mayors Cup",
+    "type": "cup",
+    "countryId": "country:guy",
+    "tier": null,
+    "logo": "/assets/competitions/guy-mayors-cup.jpg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:pur-liga-puerto-rico",
+    "name": "Liga Puerto Rico",
+    "shortName": "LPR",
+    "type": "league",
+    "countryId": "country:pur",
+    "tier": 1,
+    "logo": "/assets/competitions/pur-liga-puerto-rico.svg",
+    "teamCount": 9,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:pur-copa",
+    "name": "Supercopa LPR PRO",
+    "shortName": "Supercopa",
+    "type": "cup",
+    "countryId": "country:pur",
+    "tier": null,
+    "logo": "/assets/competitions/pur-copa.svg",
+    "teamCount": 9,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:kuw-premier-league",
+    "name": "Kuwait Premier League",
+    "shortName": "KPL",
+    "type": "league",
+    "countryId": "country:kuw",
+    "tier": 1,
+    "logo": "/assets/competitions/kuw-premier-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:kuw-emir-cup",
+    "name": "Kuwait Emir Cup",
+    "shortName": "Emir Cup",
+    "type": "cup",
+    "countryId": "country:kuw",
+    "tier": null,
+    "logo": "/assets/competitions/kuw-emir-cup.jpg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:kgz-higher-league",
+    "name": "Kyrgyz Higher League",
+    "shortName": "KPL",
+    "type": "league",
+    "countryId": "country:kgz",
+    "tier": 1,
+    "logo": "/assets/competitions/kgz-higher-league.svg",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:kgz-cup",
+    "name": "Kyrgyzstan Cup",
+    "shortName": "Kyrgyzstan Cup",
+    "type": "cup",
+    "countryId": "country:kgz",
+    "tier": null,
+    "logo": "/assets/competitions/kgz-cup.png",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ple-west-bank-premier-league",
+    "name": "West Bank Premier League",
+    "shortName": "WBPL",
+    "type": "league",
+    "countryId": "country:ple",
+    "tier": 1,
+    "logo": "/assets/competitions/ple-west-bank-premier-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ple-palestine-cup",
+    "name": "Palestine Cup",
+    "shortName": "Palestine Cup",
+    "type": "cup",
+    "countryId": "country:ple",
+    "tier": null,
+    "logo": "/assets/competitions/ple-palestine-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:prk-premier-football-league",
+    "name": "DPR Korea Premier Football League",
+    "shortName": "DPRK Premier League",
+    "type": "league",
+    "countryId": "country:prk",
+    "tier": 1,
+    "logo": "/assets/competitions/prk-premier-football-league.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:prk-hwaebul-cup",
+    "name": "Hwaebul Cup",
+    "shortName": "Hwaebul Cup",
+    "type": "cup",
+    "countryId": "country:prk",
+    "tier": null,
+    "logo": "/assets/competitions/prk-hwaebul-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mya-m-league",
+    "name": "Myanmar National League",
+    "shortName": "MNL",
+    "type": "league",
+    "countryId": "country:mya",
+    "tier": 1,
+    "logo": "/assets/competitions/mya-m-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mya-national-league-cup",
+    "name": "Myanmar National League Cup",
+    "shortName": "MNL Cup",
+    "type": "cup",
+    "countryId": "country:mya",
+    "tier": null,
+    "logo": "/assets/competitions/mya-national-league-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:nep-a-division-league",
+    "name": "Martyr's Memorial A-Division League",
+    "shortName": "A-Division League",
+    "type": "league",
+    "countryId": "country:nep",
+    "tier": 1,
+    "logo": "/assets/competitions/nep-a-division-league.png",
+    "teamCount": 14,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nep-anfa-cup",
+    "name": "ANFA Cup",
+    "shortName": "ANFA Cup",
+    "type": "cup",
+    "countryId": "country:nep",
+    "tier": null,
+    "logo": "/assets/competitions/nep-anfa-cup.png",
+    "teamCount": 14,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:afg-champions-league",
+    "name": "Afghanistan Champions League",
+    "shortName": "ACL",
+    "type": "league",
+    "countryId": "country:afg",
+    "tier": 1,
+    "logo": "/assets/competitions/afg-champions-league.webp",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:afg-cup",
+    "name": "Afghanistan Football Federation Cup",
+    "shortName": "AFF Cup",
+    "type": "cup",
+    "countryId": "country:afg",
+    "tier": null,
+    "logo": "/assets/competitions/afg-cup.png",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mdv-dhivehi-premier-league",
+    "name": "Dhivehi Premier League",
+    "shortName": "DPL",
+    "type": "league",
+    "countryId": "country:mdv",
+    "tier": 1,
+    "logo": "/assets/competitions/mdv-dhivehi-premier-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mdv-fa-cup",
+    "name": "Maldives FA Cup",
+    "shortName": "FA Cup",
+    "type": "cup",
+    "countryId": "country:mdv",
+    "tier": null,
+    "logo": "/assets/competitions/mdv-fa-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ben-premier-league",
+    "name": "Benin Premier League",
+    "shortName": "Benin Premier League",
+    "type": "league",
+    "countryId": "country:ben",
+    "tier": 1,
+    "logo": "/assets/competitions/ben-premier-league.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ben-cup",
+    "name": "Benin Cup",
+    "shortName": "Benin Cup",
+    "type": "cup",
+    "countryId": "country:ben",
+    "tier": null,
+    "logo": "/assets/competitions/ben-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:com-premier-league",
+    "name": "Comoros Premier League",
+    "shortName": "Comoros Premier League",
+    "type": "league",
+    "countryId": "country:com",
+    "tier": 1,
+    "logo": "/assets/competitions/com-premier-league.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:com-cup",
+    "name": "Comoros Cup",
+    "shortName": "Comoros Cup",
+    "type": "cup",
+    "countryId": "country:com",
+    "tier": null,
+    "logo": "/assets/competitions/com-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:cgo-ligue-1",
+    "name": "Congo Ligue 1",
+    "shortName": "Championnat National MTN",
+    "type": "league",
+    "countryId": "country:cgo",
+    "tier": 1,
+    "logo": "/assets/competitions/cgo-ligue-1.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:cgo-cup",
+    "name": "Coupe du Congo",
+    "shortName": "Coupe du Congo",
+    "type": "cup",
+    "countryId": "country:cgo",
+    "tier": null,
+    "logo": "/assets/competitions/cgo-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:eqg-primera-division",
+    "name": "Equatorial Guinea Primera División",
+    "shortName": "LIFGE",
+    "type": "league",
+    "countryId": "country:eqg",
+    "tier": 1,
+    "logo": "/assets/competitions/eqg-primera-division.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:eqg-cup",
+    "name": "Equatoguinean Cup",
+    "shortName": "Equatoguinean Cup",
+    "type": "cup",
+    "countryId": "country:eqg",
+    "tier": null,
+    "logo": "/assets/competitions/eqg-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:lby-premier-league",
+    "name": "Libyan Premier League",
+    "shortName": "Libyan Premier League",
+    "type": "league",
+    "countryId": "country:lby",
+    "tier": 1,
+    "logo": "/assets/competitions/lby-premier-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:lby-cup",
+    "name": "Libyan Cup",
+    "shortName": "Libyan Cup",
+    "type": "cup",
+    "countryId": "country:lby",
+    "tier": null,
+    "logo": "/assets/competitions/lby-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mad-pro-league",
+    "name": "Malagasy Pro League",
+    "shortName": "Malagasy Pro League",
+    "type": "league",
+    "countryId": "country:mad",
+    "tier": 1,
+    "logo": "/assets/competitions/mad-pro-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mad-cup",
+    "name": "Coupe de Madagascar",
+    "shortName": "Coupe de Madagascar",
+    "type": "cup",
+    "countryId": "country:mad",
+    "tier": null,
+    "logo": "/assets/competitions/mad-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:mtn-super-d1",
+    "name": "Mauritanian Premier League",
+    "shortName": "Super D1",
+    "type": "league",
+    "countryId": "country:mtn",
+    "tier": 1,
+    "logo": "/assets/competitions/mtn-super-d1.svg",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:mtn-cup",
+    "name": "Mauritanian President's Cup",
+    "shortName": "President's Cup",
+    "type": "cup",
+    "countryId": "country:mtn",
+    "tier": null,
+    "logo": "/assets/competitions/mtn-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:moz-mocambola",
+    "name": "Moçambola",
+    "shortName": "Moçambola",
+    "type": "league",
+    "countryId": "country:moz",
+    "tier": 1,
+    "logo": "/assets/competitions/moz-mocambola.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:moz-cup",
+    "name": "Taça de Moçambique",
+    "shortName": "Taça de Moçambique",
+    "type": "cup",
+    "countryId": "country:moz",
+    "tier": null,
+    "logo": "/assets/competitions/moz-cup.png",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:nig-super-ligue",
+    "name": "Niger Super Ligue",
+    "shortName": "Super Ligue",
+    "type": "league",
+    "countryId": "country:nig",
+    "tier": 1,
+    "logo": "/assets/competitions/nig-super-ligue.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nig-cup",
+    "name": "Niger Cup",
+    "shortName": "Niger Cup",
+    "type": "cup",
+    "countryId": "country:nig",
+    "tier": null,
+    "logo": "/assets/competitions/nig-cup.jpg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ssd-premier-league",
+    "name": "South Sudan Premier League",
+    "shortName": "SSPL",
+    "type": "league",
+    "countryId": "country:ssd",
+    "tier": 1,
+    "logo": "/assets/competitions/ssd-premier-league.png",
+    "teamCount": 12,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ssd-cup",
+    "name": "South Sudan National Cup",
+    "shortName": "South Sudan National Cup",
+    "type": "cup",
+    "countryId": "country:ssd",
+    "tier": null,
+    "logo": "/assets/competitions/ssd-cup.svg",
+    "teamCount": 12,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:atg-antigua-barbuda-premier-division",
+    "name": "Antigua and Barbuda Premier Division",
+    "shortName": "ABFA Premier League",
+    "type": "league",
+    "countryId": "country:atg",
+    "tier": 1,
+    "logo": "/assets/competitions/atg-antigua-barbuda-premier-division.svg",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:atg-fa-cup",
+    "name": "Antigua and Barbuda FA Cup",
+    "shortName": "FA Cup",
+    "type": "cup",
+    "countryId": "country:atg",
+    "tier": null,
+    "logo": "/assets/competitions/atg-fa-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:brb-barbados-premier-league",
+    "name": "Barbados Premier League",
+    "shortName": "Premier League",
+    "type": "league",
+    "countryId": "country:brb",
+    "tier": 1,
+    "logo": "/assets/competitions/brb-barbados-premier-league.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:brb-fa-cup",
+    "name": "Barbados FA Cup",
+    "shortName": "FA Cup",
+    "type": "cup",
+    "countryId": "country:brb",
+    "tier": null,
+    "logo": "/assets/competitions/brb-fa-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:blz-premier-league-of-belize",
+    "name": "Premier League of Belize",
+    "shortName": "PLB",
+    "type": "league",
+    "countryId": "country:blz",
+    "tier": 1,
+    "logo": "/assets/competitions/blz-premier-league-of-belize.svg",
+    "teamCount": 9,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:blz-cup",
+    "name": "Belize Cup",
+    "shortName": "Cup",
+    "type": "cup",
+    "countryId": "country:blz",
+    "tier": null,
+    "logo": "/assets/competitions/blz-cup.svg",
+    "teamCount": 9,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:ber-bermudian-premier-division",
+    "name": "Bermudian Premier Division",
+    "shortName": "Premier Division",
+    "type": "league",
+    "countryId": "country:ber",
+    "tier": 1,
+    "logo": "/assets/competitions/ber-bermudian-premier-division.png",
+    "teamCount": 10,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ber-fa-cup",
+    "name": "Bermuda FA Cup",
+    "shortName": "FA Cup",
+    "type": "cup",
+    "countryId": "country:ber",
+    "tier": null,
+    "logo": "/assets/competitions/ber-fa-cup.svg",
+    "teamCount": 10,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:grn-gfa-premier-league",
+    "name": "GFA Premier League",
+    "shortName": "GFA Premier League",
+    "type": "league",
+    "countryId": "country:grn",
+    "tier": 1,
+    "logo": "/assets/competitions/grn-gfa-premier-league.svg",
+    "teamCount": 9,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:grn-super-knockout-cup",
+    "name": "GFA Super Knockout Cup",
+    "shortName": "Super Knockout Cup",
+    "type": "cup",
+    "countryId": "country:grn",
+    "tier": null,
+    "logo": "/assets/competitions/grn-super-knockout-cup.svg",
+    "teamCount": 9,
+    "format": "single_elimination"
+  },
+  {
+    "id": "competition:skn-sknfa-premier-league",
+    "name": "SKNFA Premier League",
+    "shortName": "SKNFA Premier League",
+    "type": "league",
+    "countryId": "country:skn",
+    "tier": 1,
+    "logo": "/assets/competitions/skn-sknfa-premier-league.svg",
+    "teamCount": 9,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:skn-national-cup",
+    "name": "Saint Kitts and Nevis National Cup",
+    "shortName": "National Cup",
+    "type": "cup",
+    "countryId": "country:skn",
+    "tier": null,
+    "logo": "/assets/competitions/skn-national-cup.svg",
+    "teamCount": 9,
+    "format": "single_elimination"
   }
 ]

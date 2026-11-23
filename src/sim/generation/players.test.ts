@@ -404,3 +404,44 @@ describe('generateSquad', () => {
     expect(jpnDisc / jpnCount).toBeGreaterThan(braDisc / braCount + 2);
   });
 });
+
+describe('FIFA-rank OVR cap', () => {
+  const jdt = clubs.find((c) => c.id === 'club:mas-johor-darul-tazim')!;
+  const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+
+  function averageOvr(squad: ReturnType<typeof generateSquad>): number {
+    return squad.reduce((sum, p) => sum + getOverallRating(p), 0) / squad.length;
+  }
+
+  it('caps a Malaysian club by its FIFA rank without erasing club strength', () => {
+    const weakMalaysia: Club = { ...jdt, id: 'club:test-mas-weak', reputation: 25 };
+    const strong = generateSquad({ club: jdt, countries: countryMap, namePools, rng: createRng('mas-cap-strong'), seasonYear: 2025 });
+    const weak = generateSquad({ club: weakMalaysia, countries: countryMap, namePools, rng: createRng('mas-cap-weak'), seasonYear: 2025 });
+
+    expect(strong.every((p) => getOverallRating(p) <= 60)).toBe(true);
+    expect(averageOvr(weak)).toBeLessThan(averageOvr(strong));
+    expect(averageOvr(weak)).toBeLessThanOrEqual(50);
+  });
+
+  it('keeps a weak Brazilian club weak despite Brazil being top-ranked', () => {
+    const weakBrazil: Club = { ...arsenal, id: 'club:test-bra-weak', countryId: 'country:bra', reputation: 25 };
+    const strongBrazil: Club = { ...arsenal, id: 'club:test-bra-strong', countryId: 'country:bra', reputation: 95 };
+    const weak = generateSquad({ club: weakBrazil, countries: countryMap, namePools, rng: createRng('bra-weak'), seasonYear: 2025 });
+    const strong = generateSquad({ club: strongBrazil, countries: countryMap, namePools, rng: createRng('bra-strong'), seasonYear: 2025 });
+
+    expect(averageOvr(weak)).toBeLessThanOrEqual(48);
+    expect(averageOvr(strong)).toBeGreaterThan(averageOvr(weak));
+  });
+
+  it('raises the cap for higher-endurance confederations at the same FIFA rank', () => {
+    const ofcCountries = {
+      ...countryMap,
+      'country:mas': { ...countryMap['country:mas'], confederation: 'OFC' as const },
+    };
+    const afc = generateSquad({ club: jdt, countries: countryMap, namePools, rng: createRng('afc-stamina'), seasonYear: 2025 });
+    const ofc = generateSquad({ club: jdt, countries: ofcCountries, namePools, rng: createRng('afc-stamina'), seasonYear: 2025 });
+
+    expect(Math.max(...afc.map(getOverallRating))).toBeGreaterThan(Math.max(...ofc.map(getOverallRating)));
+    expect(Math.max(...ofc.map(getOverallRating))).toBeLessThanOrEqual(57);
+  });
+});

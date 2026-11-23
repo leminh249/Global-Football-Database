@@ -304,6 +304,86 @@ describe('sim/international/squads', () => {
     expect(jpnSquad).toContain(naturalizedJapanStar.id);
     expect(sweSquad).not.toContain(naturalizedJapanStar.id);
   });
+
+  it('never calls up injured players even when healthy pool drops below 21', () => {
+    const cTest: Country = {
+      id: 'country:inj',
+      name: 'Injuryland',
+      code: 'ij',
+      flagCode: 'ij',
+      confederation: 'UEFA',
+      strength: 3,
+      fifaRank: 40,
+    };
+    const pool = makePool('country:inj', 22);
+    // 20 healthy + 2 injured = 22 total, so fallback must NOT drag injured players in
+    pool[20].injury = { type: 'ACL', weeksOut: 6, occurredWeek: 2 };
+    pool[21].injury = { type: 'Hamstring', weeksOut: 3, occurredWeek: 2 };
+
+    const state = {
+      countries: { [cTest.id]: cTest },
+      players: Object.fromEntries(pool.map((p) => [p.id, p])),
+    } as unknown as GameState;
+
+    bootstrapNationalTeams(state, '2025-09-01');
+    const team = state.nationalTeams!['nt:senior:country:inj'];
+    expect(team.active).toBe(false);
+    expect(team.squadPlayerIds).toEqual([]);
+    expect(team.squadPlayerIds).not.toContain(pool[20].id);
+    expect(team.squadPlayerIds).not.toContain(pool[21].id);
+  });
+
+  it('enforces 2025 FIFA U-20 World Cup birth-date window (2005-01-01 to 2009-12-31), 21-man squad, and >= 3 GKs', () => {
+    const cChi: Country = {
+      id: 'country:chi',
+      name: 'Chile',
+      code: 'cl',
+      flagCode: 'cl',
+      confederation: 'CONMEBOL',
+      strength: 4,
+      fifaRank: 30,
+    };
+    const eligiblePool = makePool('country:chi', 26, '2006-06-15');
+    const tooOld = makePlayer('player:chi:too-old', 'country:chi', 'ST', {
+      birthDate: '2004-12-31',
+      form: 10,
+      fitness: 100,
+      attributes: {
+        pace: 95, shooting: 95, passing: 95, dribbling: 95, defending: 60, physical: 90, goalkeeping: 20, potential: 98,
+      },
+    });
+    const tooYoung = makePlayer('player:chi:too-young', 'country:chi', 'ST', {
+      birthDate: '2010-01-01',
+      form: 10,
+      fitness: 100,
+      attributes: {
+        pace: 95, shooting: 95, passing: 95, dribbling: 95, defending: 60, physical: 90, goalkeeping: 20, potential: 98,
+      },
+    });
+    const seniorPool = makePool('country:chi', 24, '1998-04-01').map((p, i) => ({
+      ...p,
+      id: `player:chi:sr:${i}`,
+      attributes: {
+        ...p.attributes,
+        pace: 85, shooting: 85, passing: 85, dribbling: 85, defending: 85, physical: 85,
+        goalkeeping: p.position === 'GK' ? 85 : 20,
+      },
+    }));
+
+    const state = {
+      countries: { [cChi.id]: cChi },
+      players: Object.fromEntries([...seniorPool, ...eligiblePool, tooOld, tooYoung].map((p) => [p.id, p])),
+    } as unknown as GameState;
+
+    bootstrapNationalTeams(state, '2025-09-01');
+    const u20 = state.nationalTeams!['nt:u20:country:chi'];
+    expect(u20.active).toBe(true);
+    expect(u20.squadPlayerIds).toHaveLength(21);
+    expect(u20.squadPlayerIds).not.toContain(tooOld.id);
+    expect(u20.squadPlayerIds).not.toContain(tooYoung.id);
+    const gkCount = u20.squadPlayerIds.filter((id) => state.players[id].position === 'GK').length;
+    expect(gkCount).toBeGreaterThanOrEqual(3);
+  });
 });
 
 describe('sim/international/squads November FIFA snapshot', () => {

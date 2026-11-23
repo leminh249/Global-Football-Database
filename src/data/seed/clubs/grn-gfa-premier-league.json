@@ -1,0 +1,191 @@
+[
+  {
+    "id": "club:grn-st-johns-grenada",
+    "name": "St. John's SC",
+    "shortName": "St. John's",
+    "countryId": "country:grn",
+    "city": "Gouyave",
+    "stadium": "Cuthbert Peters Park",
+    "capacity": 1000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-st-johns-grenada.png",
+    "reputation": 56,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-paradise-fci",
+    "name": "Paradise FC International",
+    "shortName": "Paradise",
+    "countryId": "country:grn",
+    "city": "Paradise",
+    "stadium": "Progress Park",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/grn-paradise-fci.png",
+    "reputation": 55,
+    "transferBudget": 450000,
+    "wageBudget": 1125000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-hurricanes-grenada",
+    "name": "Hurricanes SC",
+    "shortName": "Hurricanes",
+    "countryId": "country:grn",
+    "city": "Victoria",
+    "stadium": "Alston George Park",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/grn-hurricanes-grenada.png",
+    "reputation": 53,
+    "transferBudget": 390000,
+    "wageBudget": 975000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-hard-rock",
+    "name": "Hard Rock FC",
+    "shortName": "Hard Rock",
+    "countryId": "country:grn",
+    "city": "Sauteurs",
+    "stadium": "Fond Recreation Ground",
+    "capacity": 1000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-hard-rock.png",
+    "reputation": 52,
+    "transferBudget": 360000,
+    "wageBudget": 900000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-camerhogne",
+    "name": "FC Camerhogne",
+    "shortName": "Camerhogne",
+    "countryId": "country:grn",
+    "city": "St. George's",
+    "stadium": "Kirani James Athletic Stadium",
+    "capacity": 8000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-camerhogne.png",
+    "reputation": 51,
+    "transferBudget": 330000,
+    "wageBudget": 825000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-qpr-grenada",
+    "name": "Queens Park Rangers SC",
+    "shortName": "QPR",
+    "countryId": "country:grn",
+    "city": "Gouyave",
+    "stadium": "Cuthbert Peters Park",
+    "capacity": 1000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-qpr-grenada.png",
+    "reputation": 50,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-fontenoy-united",
+    "name": "Fontenoy United FC",
+    "shortName": "Fontenoy United",
+    "countryId": "country:grn",
+    "city": "St. George's",
+    "stadium": "Kirani James Athletic Stadium",
+    "capacity": 8000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-fontenoy-united.svg",
+    "reputation": 48,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-shamrock-grenada",
+    "name": "Shamrock F.C.",
+    "shortName": "Shamrock",
+    "countryId": "country:grn",
+    "city": "Rose Hill",
+    "stadium": "Plains Recreation Ground",
+    "capacity": 1000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/grn-shamrock-grenada.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 600000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:grn-eagles-super-strikers",
+    "name": "Eagles Super Strikers FC",
+    "shortName": "Eagles",
+    "countryId": "country:grn",
+    "city": "Sauteurs",
+    "stadium": "Fond Recreation Ground",
+    "capacity": 1000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/grn-eagles-super-strikers.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 550000,
+    "competitionId": "competition:grn-gfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

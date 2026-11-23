@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:isr-maccabi-tel-aviv",
+    "name": "Maccabi Tel Aviv F.C.",
+    "shortName": "Maccabi Tel Aviv",
+    "countryId": "country:isr",
+    "city": "Tel Aviv",
+    "stadium": "Bloomfield Stadium",
+    "capacity": 29400,
+    "founded": 1906,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/isr-maccabi-tel-aviv.svg",
+    "reputation": 76,
+    "transferBudget": 4300000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-maccabi-haifa",
+    "name": "Maccabi Haifa F.C.",
+    "shortName": "Maccabi Haifa",
+    "countryId": "country:isr",
+    "city": "Haifa",
+    "stadium": "Sammy Ofer Stadium",
+    "capacity": 30820,
+    "founded": 1913,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-maccabi-haifa.svg",
+    "reputation": 74,
+    "transferBudget": 4200000,
+    "wageBudget": 9200000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-beer-sheva",
+    "name": "Hapoel Be'er Sheva F.C.",
+    "shortName": "Hapoel Be'er Sheva",
+    "countryId": "country:isr",
+    "city": "Be'er Sheva",
+    "stadium": "Turner Stadium",
+    "capacity": 16126,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-beer-sheva.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-tel-aviv",
+    "name": "Hapoel Tel Aviv F.C.",
+    "shortName": "Hapoel Tel Aviv",
+    "countryId": "country:isr",
+    "city": "Tel Aviv",
+    "stadium": "Bloomfield Stadium",
+    "capacity": 29400,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-tel-aviv.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-beitar-jerusalem",
+    "name": "Beitar Jerusalem F.C.",
+    "shortName": "Beitar Jerusalem",
+    "countryId": "country:isr",
+    "city": "Jerusalem",
+    "stadium": "Teddy Stadium",
+    "capacity": 31800,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/isr-beitar-jerusalem.svg",
+    "reputation": 69,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-maccabi-netanya",
+    "name": "Maccabi Netanya F.C.",
+    "shortName": "Maccabi Netanya",
+    "countryId": "country:isr",
+    "city": "Netanya",
+    "stadium": "Netanya Stadium",
+    "capacity": 13800,
+    "founded": 1934,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFCC00"
+    },
+    "logo": "/assets/clubs/isr-maccabi-netanya.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-haifa",
+    "name": "Hapoel Haifa F.C.",
+    "shortName": "Hapoel Haifa",
+    "countryId": "country:isr",
+    "city": "Haifa",
+    "stadium": "Sammy Ofer Stadium",
+    "capacity": 30820,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-haifa.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-fc-ashdod",
+    "name": "F.C. Ashdod",
+    "shortName": "Ashdod",
+    "countryId": "country:isr",
+    "city": "Ashdod",
+    "stadium": "Yud-Alef Stadium",
+    "capacity": 7800,
+    "founded": 1999,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFCC00"
+    },
+    "logo": "/assets/clubs/isr-fc-ashdod.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-bnei-sakhnin",
+    "name": "Bnei Sakhnin F.C.",
+    "shortName": "Bnei Sakhnin",
+    "countryId": "country:isr",
+    "city": "Sakhnin",
+    "stadium": "Doha Stadium",
+    "capacity": 8500,
+    "founded": 1991,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-bnei-sakhnin.svg",
+    "reputation": 61,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-ironi-kiryat-shmona",
+    "name": "Hapoel Ironi Kiryat Shmona F.C.",
+    "shortName": "Kiryat Shmona",
+    "countryId": "country:isr",
+    "city": "Kiryat Shmona",
+    "stadium": "Kiryat Shmona Stadium",
+    "capacity": 5300,
+    "founded": 1984,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-ironi-kiryat-shmona.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-jerusalem",
+    "name": "Hapoel Jerusalem F.C.",
+    "shortName": "Hapoel Jerusalem",
+    "countryId": "country:isr",
+    "city": "Jerusalem",
+    "stadium": "Teddy Stadium",
+    "capacity": 31800,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-jerusalem.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-petah-tikva",
+    "name": "Hapoel Petah Tikva F.C.",
+    "shortName": "Hapoel Petah Tikva",
+    "countryId": "country:isr",
+    "city": "Petah Tikva",
+    "stadium": "HaMoshava Stadium",
+    "capacity": 11500,
+    "founded": 1926,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-petah-tikva.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-maccabi-bnei-reineh",
+    "name": "Maccabi Bnei Reineh F.C.",
+    "shortName": "Bnei Reineh",
+    "countryId": "country:isr",
+    "city": "Reineh",
+    "stadium": "Kiryat Shmona Stadium",
+    "capacity": 5300,
+    "founded": 2015,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-maccabi-bnei-reineh.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-ironi-tiberias",
+    "name": "Ironi Tiberias F.C.",
+    "shortName": "Ironi Tiberias",
+    "countryId": "country:isr",
+    "city": "Tiberias",
+    "stadium": "Tiberias Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-ironi-tiberias.svg",
+    "reputation": 57,
+    "transferBudget": 3300000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:isr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -12,7 +12,7 @@
       "primary": "#9E0B0F",
       "secondary": "#D4AF37"
     },
-    "logo": "/assets/clubs/vie-phu-dong-ninh-binh.jpg",
+    "logo": "/assets/clubs/vie-phu-dong-ninh-binh.png",
     "reputation": 58,
     "transferBudget": 850000,
     "wageBudget": 2000000,
@@ -33,7 +33,7 @@
       "primary": "#007A33",
       "secondary": "#FDB913"
     },
-    "logo": "/assets/clubs/vie-binh-phuoc.jpg",
+    "logo": "/assets/clubs/vie-binh-phuoc.png",
     "reputation": 57,
     "transferBudget": 750000,
     "wageBudget": 1800000,

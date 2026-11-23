@@ -112,12 +112,35 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     }
   });
 
-  it('selects 16 clubs for OFC youth league', () => {
+  it('selects 32 clubs (8 groups of 4) for OFC youth league', () => {
     const game = createNewGame('youth-ofc-seed');
     const season = currentSeason(game);
     const ofcConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'OFC')!;
     const ofcClubs = selectConfederationYouthClubs(ofcConfig, game, season);
-    expect(ofcClubs).toHaveLength(16);
+    expect(ofcClubs).toHaveLength(32);
+    const ofcGroups = new Set(season.standings[ofcConfig.youthLeague].map((s) => s.group));
+    expect(ofcGroups.size).toBe(8);
+  });
+
+  it('allocates youth club slots dynamically from league coefficient rankings (including newly rising leagues like Wales)', () => {
+    const game = createNewGame('youth-ranking-slots-seed');
+    const season = currentSeason(game);
+    const uefaConfig = CONFEDERATION_PYRAMIDS.find((p) => p.confederation === 'UEFA')!;
+    const walLeagueId = 'competition:wal-cymru-premier';
+    const walClubs = season.competitionClubs[walLeagueId] ?? [];
+    expect(walClubs.length).toBeGreaterThanOrEqual(2);
+
+    // Boost Wales league's baseline strength & club reputations so it ranks #1 in UEFA coefficients
+    game.countries['country:wal'].strength = 5;
+    game.countries['country:wal'].fifaRank = 1;
+    for (const clubId of walClubs) {
+      game.clubs[clubId].reputation = 99;
+    }
+
+    const selected = selectConfederationYouthClubs(uefaConfig, game, season);
+    expect(selected).toHaveLength(32);
+    const walSelected = selected.filter((clubId) => game.clubs[clubId].countryId === 'country:wal');
+    expect(walSelected).toHaveLength(2);
   });
 
   it('progresses from group stage to 2-legged knockouts and single-leg final', () => {
@@ -237,7 +260,7 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
 });
 
 describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
-  it('sums to exact youthClubCount (32 for 5 confederations, 16 for OFC) and covers all 107 leagues', () => {
+  it('sums to exact youthClubCount (32 for all 6 confederations including OFC)', () => {
     for (const pyramid of CONFEDERATION_PYRAMIDS) {
       const leagueIds = Object.keys(pyramid.slots);
       const totalYouthSlots = leagueIds.reduce(
@@ -248,19 +271,21 @@ describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {
     }
   });
 
-  it('allocates expected youth slots for new domestic leagues', () => {
+  it('allocates expected youth slots for domestic leagues', () => {
     expect(CONFEDERATION_YOUTH_SLOTS['competition:sui-super-league']).toBe(1);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:cro-hnl']).toBe(1);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:ecu-ligapro']).toBe(3);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:can-canadian-premier-league']).toBe(3);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:irn-persian-gulf-pro-league']).toBe(2);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:sen-ligue-1']).toBe(2);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:sol-telekom-s-league']).toBe(2);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:ncl-super-ligue']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sol-telekom-s-league']).toBe(4);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:ncl-super-ligue']).toBe(4);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:hun-nb-i']).toBe(1);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:tha-thai-league-1']).toBe(2);
     expect(CONFEDERATION_YOUTH_SLOTS['competition:tun-ligue-1']).toBe(2);
-    expect(CONFEDERATION_YOUTH_SLOTS['competition:tah-ligue-1']).toBe(2);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:tah-ligue-1']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:van-national-super-league']).toBe(3);
+    expect(CONFEDERATION_YOUTH_SLOTS['competition:sam-national-league']).toBe(3);
   });
 });
 

@@ -17,6 +17,7 @@ const STAGES: Array<{ stage: KnockoutStage; label: string }> = [
   { stage: 'round_of_16', label: 'Round of 16' },
   { stage: 'quarter_final', label: 'Quarter-finals' },
   { stage: 'semi_final', label: 'Semi-finals' },
+  { stage: 'third_place', label: 'Third-place play-off' },
   { stage: 'final', label: 'Final' },
 ];
 
@@ -103,7 +104,9 @@ function buildTie(season: Season, fixtures: Fixture[]): Tie {
 }
 
 function tieLabel(tie: Tie): string {
-  return tie.singleLeg && tie.legs[0]?.stage === 'final' ? 'Final' : `Tie ${tie.round}`;
+  if (tie.singleLeg && tie.legs[0]?.stage === 'final') return 'Final';
+  if (tie.singleLeg && tie.legs[0]?.stage === 'third_place') return 'Third-place play-off';
+  return `Tie ${tie.round}`;
 }
 
 function ClubRow({
@@ -241,9 +244,17 @@ export interface KnockoutBracketProps {
   game: GameState;
   season: Season;
   competitionId: CompetitionId;
+  activeStage?: string | null;
+  onStageChange?: (stage: string) => void;
 }
 
-export function KnockoutBracket({ game, season, competitionId }: KnockoutBracketProps) {
+export function KnockoutBracket({
+  game,
+  season,
+  competitionId,
+  activeStage,
+  onStageChange,
+}: KnockoutBracketProps) {
   const knockoutFixtures = season.fixtures.filter((fixture) => (
     fixture.competitionId === competitionId
     && fixture.stage !== null
@@ -265,18 +276,47 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
     (latest, stage, index) => stage.ties.some((tie) => tie.scores !== null) ? index : latest,
     0,
   ));
-  const currentIndex = Math.min(activeIndex, Math.max(0, stages.length - 1));
+  const controlledIndex = activeStage
+    ? stages.findIndex((stage) => stage.key === activeStage)
+    : -1;
+  const currentIndex = controlledIndex >= 0
+    ? controlledIndex
+    : Math.min(activeIndex, Math.max(0, stages.length - 1));
   const active = stages[currentIndex];
+
+  const selectIndex = (nextIndex: number) => {
+    setActiveIndex(nextIndex);
+    const nextStage = stages[nextIndex];
+    if (nextStage) onStageChange?.(nextStage.key);
+  };
+
+  const competition = game.competitions[competitionId];
+  const isPlayoffComp = competition?.format === 'single_elimination';
+  const isSingleLegTournament =
+    isPlayoffComp
+    || competition?.format === 'world_cup_32'
+    || competition?.type === 'cup'
+    || competition?.type === 'domestic_cup'
+    || competition?.type === 'international_tournament'
+    || competition?.type === 'international_u20';
+  const ruleCopy = isSingleLegTournament
+    ? 'Single match; level after 90 minutes goes to extra time and penalties.'
+    : 'Aggregate level after 180 minutes: extra time, then penalties.';
+  const emptyCopy = isPlayoffComp
+    ? 'Play-off fixtures appear after the confederation qualifiers conclude.'
+    : competition?.type === 'international_tournament' || competition?.type === 'international_u20'
+      ? 'Knockout fixtures appear after the group stage.'
+      : 'Knockout fixtures appear after the league phase.';
 
   return (
     <div className="space-y-4">
       <p className="text-xs leading-5 text-[var(--muted)]">
-        Aggregate level after 180 minutes: extra time, then penalties.
+        {ruleCopy}
       </p>
 
       {stages.length === 0 ? (
         <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-sm text-[var(--muted)]">
-          Knockout fixtures appear after the league phase.
+          {emptyCopy}
         </p>
       ) : (
         <>
@@ -286,7 +326,7 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
                 type="button"
                 aria-label="Previous stage"
                 disabled={currentIndex === 0}
-                onClick={() => setActiveIndex((index) => Math.max(0, index - 1))}
+                onClick={() => selectIndex(Math.max(0, currentIndex - 1))}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
@@ -296,7 +336,7 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
                   key={stage.key}
                   type="button"
                   aria-current={index === currentIndex ? 'step' : undefined}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => selectIndex(index)}
                   className={cn(
                     'rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
                     index === currentIndex
@@ -311,7 +351,7 @@ export function KnockoutBracket({ game, season, competitionId }: KnockoutBracket
                 type="button"
                 aria-label="Next stage"
                 disabled={currentIndex === stages.length - 1}
-                onClick={() => setActiveIndex((index) => Math.min(stages.length - 1, index + 1))}
+                onClick={() => selectIndex(Math.min(stages.length - 1, currentIndex + 1))}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { MAJOR_NT_SQUAD, STANDARD_NT_SQUAD } from '../../domain/constants';
+import { MAJOR_NT_SQUAD, U20_NT_SQUAD } from '../../domain/constants';
 import { currentSeason } from '../../domain/selectors';
 import type { Club, GameState, NationalTeam, NationalTeamId } from '../../domain/types';
 import { createRng } from '../rng';
@@ -74,14 +74,14 @@ export function buildSummerTargetSquadSizes(
   const sizes: Record<NationalTeamId, number> = {};
   if (!state.nationalTeams) return sizes;
   const specs = getSummerTournamentsForYear(summerYear);
-  const hasMajor = specs.some((s) => s.kind === 'world_cup' || s.kind === 'continental');
-  if (!hasMajor) return sizes;
+  const hasSeniorMajor = specs.some((s) => s.kind === 'world_cup' || s.kind === 'continental');
+  const hasU20Tournament = specs.some((s) => s.kind === 'u20_world_cup' || s.kind === 'u20_continental');
 
   for (const nt of Object.values(state.nationalTeams)) {
-    if (nt.tier === 'senior' && nt.active) {
+    if (nt.tier === 'senior' && nt.active && hasSeniorMajor) {
       sizes[nt.id] = MAJOR_NT_SQUAD;
-    } else if (nt.tier === 'u20' && nt.active) {
-      sizes[nt.id] = STANDARD_NT_SQUAD;
+    } else if (nt.tier === 'u20' && nt.active && hasU20Tournament) {
+      sizes[nt.id] = U20_NT_SQUAD;
     }
   }
   return sizes;
@@ -89,15 +89,36 @@ export function buildSummerTargetSquadSizes(
 
 export {
   bootstrapNationalTeams,
+  computeCallUpScore,
+  getU20EligibilityWindow,
+  isPlayerEligibleForNationalTeam,
   refreshNationalTeamSquads,
 } from './squads';
 export { ensureNationalTeamStaff, processNationalStaffContracts } from './staff';
 export {
+  advanceWorldCupQualifiers,
+  areConfederationQualifiersComplete,
+  CONTINENTAL_CUP_QUOTA,
+  getConfederationDirectSlots,
+  getQualifierDetailedStatuses,
+  getQualifierTeamStatuses,
+  getWcqBestRankedSpec,
+  getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
+  isWorldCupQualificationComplete,
+  recordIntercontinentalPlayoffWinners,
   scheduleIntercontinentalPlayoffs,
   resolveWorldCupQualifiedTeams,
   syncQualifierStandingsToCycle,
+  type QualifierStatusDetail,
+  type WcqBestRankedSpec,
 } from './qualifiers';
+export {
+  getBestRankedTierRows,
+  rankTeamsByGroupTier,
+  sortCrossGroupStandings,
+  type BestRankedRow,
+} from './crossGroup';
 export { scheduleFriendliesForBreakWeek } from './friendlies';
 export {
   initializeSummerTournaments,
@@ -108,4 +129,6 @@ export {
   INTERNATIONAL_COMPETITIONS,
   isInternationalCompetition,
   getSummerTournamentsForYear,
+  WCQ_COMPETITION_BY_CONFEDERATION,
+  WORLD_CUP_SLOTS,
 } from './competitions';

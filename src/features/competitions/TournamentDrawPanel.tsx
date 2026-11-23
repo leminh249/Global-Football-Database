@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ClubLogo, NationalTeamLogo } from '../../components/domain';
 import type { Competition, GameState, Season } from '../../domain/types';
+import { getSummerTournamentsForYear } from '../../sim/international';
 import { getClubDisplay, getCountryDisplay, getTeamHref } from '../display';
 
 export interface TournamentDrawPanelProps {
@@ -13,9 +14,15 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
   const draw = season.tournamentDraws?.[competition.id];
 
   if (!draw) {
+    const summerYear = season.year + 1;
+    const isScheduledThisSummer = getSummerTournamentsForYear(summerYear).some(
+      (spec) => spec.competitionId === competition.id,
+    );
     return (
       <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
-        Draw will be revealed after the March international break.
+        {isScheduledThisSummer
+          ? 'Draw will be revealed after the March international break.'
+          : `No ${competition.name} is scheduled for summer ${summerYear}. The draw takes place in a tournament season after the March international break.`}
       </p>
     );
   }

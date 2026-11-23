@@ -80,4 +80,20 @@ describe('AppLayout', () => {
     expect(screen.queryByRole('navigation', { name: /primary/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('banner', { name: 'Career status' })).not.toBeInTheDocument();
   });
+
+  it('renders the career loading workspace and suppresses empty-career copy in TopBar while loading', () => {
+    useCareerStore.setState({
+      career: null,
+      status: 'loading',
+      currentWorldName: 'Premier League',
+    });
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/competitions'] });
+    render(<RouterProvider router={router} />);
+
+    expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByText(/Loading Premier League/i)).toBeInTheDocument();
+    expect(screen.getByText(/Syncing world state/i)).toBeInTheDocument();
+    expect(screen.queryByText(/No career loaded/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Create career/i })).not.toBeInTheDocument();
+  });
 });

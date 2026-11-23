@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:cgo-as-otoho",
+    "name": "AS Otohô",
+    "shortName": "AS Otohô",
+    "countryId": "country:cgo",
+    "city": "Oyo",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-as-otoho.png",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-ac-leopards",
+    "name": "AC Léopards",
+    "shortName": "AC Léopards",
+    "countryId": "country:cgo",
+    "city": "Dolisie",
+    "stadium": "Stade de Dolisie",
+    "capacity": 10000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-ac-leopards.png",
+    "reputation": 57,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-csmd-diables-noirs",
+    "name": "CSMD Diables Noirs",
+    "shortName": "Diables Noirs",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cgo-csmd-diables-noirs.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-etoile-du-congo",
+    "name": "Étoile du Congo",
+    "shortName": "Étoile du Congo",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-etoile-du-congo.svg",
+    "reputation": 55,
+    "transferBudget": 940000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-cara-brazzaville",
+    "name": "CARA Brazzaville",
+    "shortName": "CARA",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-cara-brazzaville.png",
+    "reputation": 54,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-as-cheminots",
+    "name": "AS Cheminots",
+    "shortName": "Cheminots",
+    "countryId": "country:cgo",
+    "city": "Pointe-Noire",
+    "stadium": "Stade Municipal de Pointe-Noire",
+    "capacity": 20000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-as-cheminots.jpg",
+    "reputation": 53,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-as-kondzo",
+    "name": "AS Kondzo",
+    "shortName": "AS Kondzo",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-as-kondzo.png",
+    "reputation": 52,
+    "transferBudget": 770000,
+    "wageBudget": 1925000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-cs-la-mancha",
+    "name": "CS La Mancha",
+    "shortName": "La Mancha",
+    "countryId": "country:cgo",
+    "city": "Pointe-Noire",
+    "stadium": "Stade Municipal de Pointe-Noire",
+    "capacity": 20000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-cs-la-mancha.jpg",
+    "reputation": 51,
+    "transferBudget": 720000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-inter-club-brazzaville",
+    "name": "Inter Club Brazzaville",
+    "shortName": "Inter Club",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-inter-club-brazzaville.svg",
+    "reputation": 50,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-saint-michel-douenze",
+    "name": "Saint Michel d'Ouenzé",
+    "shortName": "Saint Michel",
+    "countryId": "country:cgo",
+    "city": "Brazzaville",
+    "stadium": "Stade Alphonse Massemba-Débat",
+    "capacity": 33000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cgo-saint-michel-douenze.svg",
+    "reputation": 50,
+    "transferBudget": 640000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-munisport",
+    "name": "Munisport de Pointe-Noire",
+    "shortName": "Munisport",
+    "countryId": "country:cgo",
+    "city": "Pointe-Noire",
+    "stadium": "Stade Municipal de Pointe-Noire",
+    "capacity": 20000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-munisport.jpg",
+    "reputation": 50,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cgo-vita-club-mokanda",
+    "name": "Vita Club Mokanda",
+    "shortName": "Vita Club",
+    "countryId": "country:cgo",
+    "city": "Pointe-Noire",
+    "stadium": "Stade Municipal de Pointe-Noire",
+    "capacity": 20000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cgo-vita-club-mokanda.svg",
+    "reputation": 50,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:cgo-ligue-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

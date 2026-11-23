@@ -20,10 +20,13 @@ describe('country seed data', () => {
     }
   });
 
-  it('has exactly 129 name pools covering all 107 domestic league nations and 22 curated non-league nations', () => {
+  it('has a name pool for every one of the 211 countries', () => {
     const pools = loadNamePools();
     const poolKeys = Object.keys(pools);
-    expect(poolKeys).toHaveLength(129);
+    expect(poolKeys).toHaveLength(211);
+    for (const country of loadCountries()) {
+      expect(pools[country.id as any], `Missing name pool for ${country.id}`).toBeDefined();
+    }
 
     const domestic107 = [
       // 29 original domestic league nations

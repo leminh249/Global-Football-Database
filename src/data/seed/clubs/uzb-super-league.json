@@ -208,5 +208,89 @@
     "competitionId": "competition:uzb-super-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-uzb-dinamo-samarkand",
+    "name": "FC Dinamo Samarqand",
+    "shortName": "Dinamo Samarqand",
+    "countryId": "country:uzb",
+    "city": "Samarkand",
+    "stadium": "Dinamo Stadium",
+    "capacity": 13800,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#0042FF"
+    },
+    "logo": "/assets/clubs/uzb-uzb-dinamo-samarkand.jpg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-uzb-andijon",
+    "name": "FC Andijon",
+    "shortName": "Andijon",
+    "countryId": "country:uzb",
+    "city": "Andijan",
+    "stadium": "Bobur Arena",
+    "capacity": 18360,
+    "founded": 1964,
+    "colors": {
+      "primary": "#EF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-uzb-andijon.png",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-uzb-bukhara",
+    "name": "FC Bukhara",
+    "shortName": "Bukhara",
+    "countryId": "country:uzb",
+    "city": "Bukhara",
+    "stadium": "Buxoro Arena",
+    "capacity": 22700,
+    "founded": 1989,
+    "colors": {
+      "primary": "#000066",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-uzb-bukhara.png",
+    "reputation": 58,
+    "transferBudget": 800000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-uzb-surkhon",
+    "name": "FC Surkhon",
+    "shortName": "Surkhon",
+    "countryId": "country:uzb",
+    "city": "Termez",
+    "stadium": "Surkhon Arena",
+    "capacity": 10600,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FFEE00",
+      "secondary": "#000066"
+    },
+    "logo": "/assets/clubs/uzb-uzb-surkhon.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:uzb-super-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

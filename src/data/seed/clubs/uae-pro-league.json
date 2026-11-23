@@ -208,5 +208,89 @@
     "competitionId": "competition:uae-pro-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:uae-uae-kalba",
+    "name": "Kalba FC",
+    "shortName": "Kalba",
+    "countryId": "country:uae",
+    "city": "Kalba",
+    "stadium": "Ittihad Kalba Stadium",
+    "capacity": 7701,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uae-uae-kalba.svg",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-uae-al-bataeh",
+    "name": "Al Bataeh Club",
+    "shortName": "Al Bataeh",
+    "countryId": "country:uae",
+    "city": "Al Bataeh",
+    "stadium": "Al Bataeh Stadium",
+    "capacity": 2000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-uae-al-bataeh.png",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-uae-al-dhafra",
+    "name": "Al Dhafra FC",
+    "shortName": "Al Dhafra",
+    "countryId": "country:uae",
+    "city": "Madinat Zayed",
+    "stadium": "Al Dhafra Stadium",
+    "capacity": 5020,
+    "founded": 2000,
+    "colors": {
+      "primary": "#65B7EC",
+      "secondary": "#FFFF00"
+    },
+    "logo": "/assets/clubs/uae-uae-al-dhafra.svg",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-uae-dibba",
+    "name": "Dibba FC",
+    "shortName": "Dibba",
+    "countryId": "country:uae",
+    "city": "Dibba Al-Fujairah",
+    "stadium": "Dibba Stadium",
+    "capacity": 22000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#00C0F3",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-uae-dibba.png",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:uae-pro-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

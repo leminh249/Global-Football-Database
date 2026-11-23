@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:kgz-bars-issyk-kul",
+    "name": "FC Bars Issyk-Kul",
+    "shortName": "Bars",
+    "countryId": "country:kgz",
+    "city": "Karakol",
+    "stadium": "Yntymak Arena",
+    "capacity": 3380,
+    "founded": 2018,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-bars-issyk-kul.png",
+    "reputation": 70,
+    "transferBudget": 2000000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-dordoi-bishkek",
+    "name": "FC Dordoi Bishkek",
+    "shortName": "Dordoi",
+    "countryId": "country:kgz",
+    "city": "Bishkek",
+    "stadium": "Dolen Omurzakov Stadium",
+    "capacity": 23000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-dordoi-bishkek.svg",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-abdysh-ata",
+    "name": "Abdysh-Ata FC",
+    "shortName": "Abdysh-Ata",
+    "countryId": "country:kgz",
+    "city": "Kant",
+    "stadium": "Stadion Sportkompleks Abdysh-Ata",
+    "capacity": 3000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/kgz-abdysh-ata.png",
+    "reputation": 64,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-alay-osh",
+    "name": "FC Alay",
+    "shortName": "Alay Osh",
+    "countryId": "country:kgz",
+    "city": "Osh",
+    "stadium": "Suyumbayev Stadion",
+    "capacity": 11200,
+    "founded": 1992,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-alay-osh.png",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-muras-united",
+    "name": "FC Muras United",
+    "shortName": "Muras United",
+    "countryId": "country:kgz",
+    "city": "Jalal-Abad",
+    "stadium": "Kurmanbek Stadium",
+    "capacity": 4500,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-muras-united.png",
+    "reputation": 62,
+    "transferBudget": 1150000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-alga-bishkek",
+    "name": "FC Alga Bishkek",
+    "shortName": "Alga",
+    "countryId": "country:kgz",
+    "city": "Bishkek",
+    "stadium": "Dolen Omurzakov Stadium",
+    "capacity": 23000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-alga-bishkek.svg",
+    "reputation": 61,
+    "transferBudget": 1050000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-neftchi-kochkor-ata",
+    "name": "FC Neftchi Kochkor-Ata",
+    "shortName": "Neftchi",
+    "countryId": "country:kgz",
+    "city": "Kochkor-Ata",
+    "stadium": "Stadion Neftyannik Kochkor-Ata",
+    "capacity": 5000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/kgz-neftchi-kochkor-ata.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-asia-talas",
+    "name": "FC Asia Talas",
+    "shortName": "Asia Talas",
+    "countryId": "country:kgz",
+    "city": "Talas",
+    "stadium": "Talas Central Stadium",
+    "capacity": 5000,
+    "founded": 2023,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-asia-talas.png",
+    "reputation": 59,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-uzgen",
+    "name": "FC Uzgen",
+    "shortName": "Uzgen",
+    "countryId": "country:kgz",
+    "city": "Özgön",
+    "stadium": "Red Petroleum Arena",
+    "capacity": 2240,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kgz-uzgen.png",
+    "reputation": 58,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-talant",
+    "name": "FC Talant",
+    "shortName": "Talant",
+    "countryId": "country:kgz",
+    "city": "Besh-Küngöy",
+    "stadium": "Sport City Stadion",
+    "capacity": 1500,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-talant.png",
+    "reputation": 56,
+    "transferBudget": 750000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-ilbirs-bishkek",
+    "name": "Ilbirs Bishkek FC",
+    "shortName": "Ilbirs",
+    "countryId": "country:kgz",
+    "city": "Bishkek",
+    "stadium": "Stadium FC FFKR",
+    "capacity": 1000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-ilbirs-bishkek.png",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-oshsu-aldier",
+    "name": "FC OshSU-Aldier",
+    "shortName": "OshSU-Aldier",
+    "countryId": "country:kgz",
+    "city": "Osh",
+    "stadium": "Suyumbayev Stadion",
+    "capacity": 4000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/kgz-oshsu-aldier.png",
+    "reputation": 54,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-bishkek-city",
+    "name": "FC Bishkek City",
+    "shortName": "Bishkek City",
+    "countryId": "country:kgz",
+    "city": "Bishkek",
+    "stadium": "Dolen Omurzakov Stadium",
+    "capacity": 23000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/kgz-bishkek-city.png",
+    "reputation": 53,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:kgz-asiagoal-bishkek",
+    "name": "Asiagoal Bishkek",
+    "shortName": "Asiagoal",
+    "countryId": "country:kgz",
+    "city": "Bishkek",
+    "stadium": "Dolen Omurzakov Stadium",
+    "capacity": 23000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/kgz-asiagoal-bishkek.png",
+    "reputation": 52,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:kgz-higher-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -10,20 +10,26 @@ const clubModules = import.meta.glob('./seed/clubs/*.json', {
   import: 'default',
 }) as Record<string, Club[]>;
 
+// Each caller owns its copy: simulation mutates these objects in place, so sharing
+// the imported JSON would leak one world's results into every world created after it.
 export function loadCountries(): Country[] {
-  return countriesJson as Country[];
+  return structuredClone(countriesJson) as Country[];
 }
 
 export function loadCompetitions(): Competition[] {
-  return competitionsJson as Competition[];
+  return structuredClone(competitionsJson) as Competition[];
 }
 
 export function loadClubs(): Club[] {
-  return Object.keys(clubModules)
-    .sort()
-    .flatMap((path) => clubModules[path] ?? []);
+  return structuredClone(
+    Object.keys(clubModules)
+      .sort()
+      .flatMap((path) => clubModules[path] ?? []),
+  );
 }
 
 export function loadNamePools(): Record<CountryId, NamePool> {
-  return Object.fromEntries((namePoolsJson as NamePool[]).map((pool) => [pool.countryId, pool]));
+  return Object.fromEntries(
+    structuredClone(namePoolsJson as NamePool[]).map((pool) => [pool.countryId, pool]),
+  );
 }

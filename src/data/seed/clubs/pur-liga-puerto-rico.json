@@ -1,0 +1,191 @@
+[
+  {
+    "id": "club:pur-metropolitan",
+    "name": "Metropolitan FA",
+    "shortName": "Metropolitan",
+    "countryId": "country:pur",
+    "city": "San Juan",
+    "stadium": "Parque Reparto Metropolitano",
+    "capacity": 1000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pur-metropolitan.svg",
+    "reputation": 57,
+    "transferBudget": 420000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-academia-quintana",
+    "name": "Academia Quintana",
+    "shortName": "Quintana",
+    "countryId": "country:pur",
+    "city": "San Juan",
+    "stadium": "Estadio Benjamín Martínez González",
+    "capacity": 1500,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/pur-academia-quintana.svg",
+    "reputation": 56,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-ponce",
+    "name": "Ponce FC",
+    "shortName": "Ponce",
+    "countryId": "country:pur",
+    "city": "Ponce",
+    "stadium": "Ciudad Deportiva Millito Navarro",
+    "capacity": 1000,
+    "founded": 2025,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pur-ponce.svg",
+    "reputation": 53,
+    "transferBudget": 350000,
+    "wageBudget": 900000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-puerto-rico-surf",
+    "name": "Puerto Rico Surf SC",
+    "shortName": "PR Surf",
+    "countryId": "country:pur",
+    "city": "Guaynabo",
+    "stadium": "Complejo Deportivo Torrimar",
+    "capacity": 1000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pur-puerto-rico-surf.svg",
+    "reputation": 51,
+    "transferBudget": 300000,
+    "wageBudget": 800000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-caguas-sporting",
+    "name": "Caguas Sporting FC",
+    "shortName": "Caguas Sporting",
+    "countryId": "country:pur",
+    "city": "Caguas",
+    "stadium": "Parque Villa del Rey",
+    "capacity": 1200,
+    "founded": 2016,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pur-caguas-sporting.svg",
+    "reputation": 49,
+    "transferBudget": 280000,
+    "wageBudget": 750000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-san-juan",
+    "name": "San Juan FC",
+    "shortName": "San Juan",
+    "countryId": "country:pur",
+    "city": "San Juan",
+    "stadium": "Estadio Sixto Escobar",
+    "capacity": 1000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pur-san-juan.svg",
+    "reputation": 48,
+    "transferBudget": 260000,
+    "wageBudget": 700000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-ef-taurinos-de-cayey",
+    "name": "EF Taurinos de Cayey",
+    "shortName": "Taurinos",
+    "countryId": "country:pur",
+    "city": "Cayey",
+    "stadium": "Estadio Ángel Luis Correa",
+    "capacity": 1000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pur-ef-taurinos-de-cayey.svg",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 680000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-ds-edusoccer",
+    "name": "DS Edusoccer Puerto Rico",
+    "shortName": "DS Edusoccer",
+    "countryId": "country:pur",
+    "city": "Mayagüez",
+    "stadium": "Mayagüez Athletics Stadium",
+    "capacity": 12175,
+    "founded": 2016,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/pur-ds-edusoccer.svg",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 650000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pur-guaynabo",
+    "name": "Guaynabo FC",
+    "shortName": "Guaynabo",
+    "countryId": "country:pur",
+    "city": "Guaynabo",
+    "stadium": "Guaynabo FC Soccer Field",
+    "capacity": 1000,
+    "founded": 2023,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pur-guaynabo.svg",
+    "reputation": 45,
+    "transferBudget": 220000,
+    "wageBudget": 600000,
+    "competitionId": "competition:pur-liga-puerto-rico",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

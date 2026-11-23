@@ -11,3 +11,4 @@ export * from './MatchEventIcons';
 export * from './OvrBadge';
 export * from './NationalTeamLogo';
 export * from './StrengthTierBadge';
+export * from './PlayerAvailabilityBadge';

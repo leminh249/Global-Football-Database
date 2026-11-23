@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:lux-una-strassen",
+    "name": "FC UNA Strassen",
+    "shortName": "UNA Strassen",
+    "countryId": "country:lux",
+    "city": "Strassen",
+    "stadium": "Stade An de Millewisen",
+    "capacity": 2500,
+    "founded": 1929,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-una-strassen.svg",
+    "reputation": 70,
+    "transferBudget": 1600000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-differdange-03",
+    "name": "FC Differdange 03",
+    "shortName": "Differdange 03",
+    "countryId": "country:lux",
+    "city": "Differdange",
+    "stadium": "Stade Municipal de la Ville de Differdange",
+    "capacity": 3500,
+    "founded": 2003,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-differdange-03.svg",
+    "reputation": 69,
+    "transferBudget": 1500000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-f91-dudelange",
+    "name": "F91 Dudelange",
+    "shortName": "F91 Dudelange",
+    "countryId": "country:lux",
+    "city": "Dudelange",
+    "stadium": "Stade Jos Nosbaum",
+    "capacity": 2558,
+    "founded": 1991,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-f91-dudelange.svg",
+    "reputation": 66,
+    "transferBudget": 1000000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-atert-bissen",
+    "name": "FC Atert Bissen",
+    "shortName": "Atert Bissen",
+    "countryId": "country:lux",
+    "city": "Bissen",
+    "stadium": "Terrain ZAC Klengbousbierg",
+    "capacity": 1500,
+    "founded": 1934,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-atert-bissen.svg",
+    "reputation": 65,
+    "transferBudget": 900000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-mondorf-les-bains",
+    "name": "US Mondorf-les-Bains",
+    "shortName": "Mondorf-les-Bains",
+    "countryId": "country:lux",
+    "city": "Mondorf-les-Bains",
+    "stadium": "Stade John Grün",
+    "capacity": 3600,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-mondorf-les-bains.svg",
+    "reputation": 64,
+    "transferBudget": 850000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-racing-union",
+    "name": "Racing FC Union Luxembourg",
+    "shortName": "Racing Union",
+    "countryId": "country:lux",
+    "city": "Luxembourg",
+    "stadium": "Stade Achille Hammerel",
+    "capacity": 5814,
+    "founded": 2005,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-racing-union.svg",
+    "reputation": 64,
+    "transferBudget": 850000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-progress-niederkorn",
+    "name": "FC Progrès Niederkorn",
+    "shortName": "Progrès Niederkorn",
+    "countryId": "country:lux",
+    "city": "Niederkorn",
+    "stadium": "Stade Jos Haupert",
+    "capacity": 2800,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-progress-niederkorn.svg",
+    "reputation": 63,
+    "transferBudget": 800000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-swift-hespenange",
+    "name": "FC Swift Hesperange",
+    "shortName": "Swift Hesperange",
+    "countryId": "country:lux",
+    "city": "Hesperange",
+    "stadium": "Stade Alphonse Theis",
+    "capacity": 3058,
+    "founded": 1957,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-swift-hespenange.svg",
+    "reputation": 62,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-kaerjeng-97",
+    "name": "UN Käerjéng 97",
+    "shortName": "Käerjeng '97",
+    "countryId": "country:lux",
+    "city": "Bascharage",
+    "stadium": "Stade Um Dribbel",
+    "capacity": 2500,
+    "founded": 1997,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/lux-kaerjeng-97.svg",
+    "reputation": 62,
+    "transferBudget": 700000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-jeunesse-esch",
+    "name": "Jeunesse Esch",
+    "shortName": "Jeunesse Esch",
+    "countryId": "country:lux",
+    "city": "Esch-sur-Alzette",
+    "stadium": "Stade de la Frontière",
+    "capacity": 4000,
+    "founded": 1907,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-jeunesse-esch.svg",
+    "reputation": 61,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-rumelange",
+    "name": "US Rumelange",
+    "shortName": "Rumelange",
+    "countryId": "country:lux",
+    "city": "Rumelange",
+    "stadium": "Stade Municipale, Rumelange",
+    "capacity": 2950,
+    "founded": 1924,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lux-rumelange.svg",
+    "reputation": 56,
+    "transferBudget": 480000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-victoria-rosport",
+    "name": "FC Victoria Rosport",
+    "shortName": "Victoria Rosport",
+    "countryId": "country:lux",
+    "city": "Rosport",
+    "stadium": "VictoriArena",
+    "capacity": 2500,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-victoria-rosport.svg",
+    "reputation": 57,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-wiltz-71",
+    "name": "FC Wiltz 71",
+    "shortName": "Wiltz 71",
+    "countryId": "country:lux",
+    "city": "Wiltz",
+    "stadium": "Stade Am Pëtz",
+    "capacity": 3000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-wiltz-71.svg",
+    "reputation": 55,
+    "transferBudget": 440000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lux-hostert",
+    "name": "US Hostert",
+    "shortName": "Hostert",
+    "countryId": "country:lux",
+    "city": "Hostert",
+    "stadium": "Stade Jos Becker",
+    "capacity": 1500,
+    "founded": 1947,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lux-hostert.svg",
+    "reputation": 55,
+    "transferBudget": 450000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:lux-national-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

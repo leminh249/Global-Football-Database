@@ -28,6 +28,9 @@ const MAX_ATTRIBUTE = 95;
 const MAX_POTENTIAL = 99;
 const MAX_SQUAD = 26;
 const MIN_SQUAD = 22;
+const MAX_U19_SQUAD = 23;
+const MIN_U19_SQUAD = 18;
+const MIN_U19_GK = 3;
 const RETIREMENT_ALWAYS_AGE = 38;
 const RETIREMENT_START_AGE = 34;
 const STAFF_RETIREMENT_AGE = 65;
@@ -228,6 +231,7 @@ function addYouthPlayer(
   namePools: ReturnType<typeof loadNamePools>,
   rng: Rng,
   position?: Player['position'],
+  targetSquad?: Player['squad'],
 ): void {
   const club = state.clubs[clubId];
   if (!club) return;
@@ -236,10 +240,11 @@ function addYouthPlayer(
     countries,
     namePools,
     rng,
-    seasonYear: season.year,
+    seasonYear: targetSquad === 'u19' ? season.year + 1 : season.year,
     existingIds,
     existingPlayers: squad,
     position,
+    squad: targetSquad,
   });
   state.players[youth.id] = youth;
   squad.push(youth);
@@ -247,15 +252,29 @@ function addYouthPlayer(
 
 export function processYouthIntake(state: GameState, rng: Rng): void {
   const season = currentSeason(state);
+  const onDate = ageDate(season);
   const countries = countryMap();
   const namePools = loadNamePools();
   const existingIds = new Set(Object.keys(state.players));
   const seniorByClub = new Map<string, Player[]>();
+  const u19ByClub = new Map<string, Player[]>();
+
+  // Graduate any U19 player who has aged past 19 before replenishing squads.
   for (const player of Object.values(state.players)) {
-    if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
-    const list = seniorByClub.get(player.clubId);
-    if (list) list.push(player);
-    else seniorByClub.set(player.clubId, [player]);
+    if (player.retired) continue;
+    if (player.squad === 'u19' && getAge(player.birthDate, onDate) > 19) {
+      player.squad = 'senior';
+    }
+    if (!player.clubId) continue;
+    if (player.squad === 'u19') {
+      const list = u19ByClub.get(player.clubId);
+      if (list) list.push(player);
+      else u19ByClub.set(player.clubId, [player]);
+    } else {
+      const list = seniorByClub.get(player.clubId);
+      if (list) list.push(player);
+      else seniorByClub.set(player.clubId, [player]);
+    }
   }
 
   for (const clubId of Object.keys(state.clubs).sort()) {
@@ -291,6 +310,44 @@ export function processYouthIntake(state: GameState, rng: Rng): void {
 
     while (squad.length < MIN_SQUAD) {
       addYouthPlayer(state, season, clubId, squad, existingIds, countries, namePools, rng);
+    }
+
+    // Replenish U19 academy squad so clubs stay above playable depth across seasons.
+    let u19Squad = u19ByClub.get(clubId) ?? [];
+    while (u19Squad.length > MAX_U19_SQUAD) {
+      const released = lowestRated(u19Squad);
+      released.clubId = null;
+      released.squad = 'senior';
+      pushUnique(season.freeAgentPlayerIds, released.id);
+      u19Squad = u19Squad.filter((player) => player.id !== released.id);
+    }
+
+    let u19Gks = u19Squad.filter((player) => player.position === 'GK').length;
+    while (u19Gks < MIN_U19_GK) {
+      if (u19Squad.length >= MAX_U19_SQUAD) {
+        const outfield = u19Squad.filter((player) => player.position !== 'GK');
+        const released = lowestRated(outfield.length > 0 ? outfield : u19Squad);
+        released.clubId = null;
+        released.squad = 'senior';
+        pushUnique(season.freeAgentPlayerIds, released.id);
+        u19Squad = u19Squad.filter((player) => player.id !== released.id);
+      }
+      addYouthPlayer(state, season, clubId, u19Squad, existingIds, countries, namePools, rng, 'GK', 'u19');
+      u19Gks += 1;
+    }
+
+    if (u19Squad.length < MAX_U19_SQUAD) {
+      const targetU19 = Math.min(
+        MAX_U19_SQUAD,
+        Math.max(MIN_U19_SQUAD, u19Squad.length + rng.int(2, 4)),
+      );
+      while (u19Squad.length < targetU19) {
+        addYouthPlayer(state, season, clubId, u19Squad, existingIds, countries, namePools, rng, undefined, 'u19');
+      }
+    }
+
+    while (u19Squad.length < MIN_U19_SQUAD) {
+      addYouthPlayer(state, season, clubId, u19Squad, existingIds, countries, namePools, rng, undefined, 'u19');
     }
   }
 }
@@ -359,16 +416,36 @@ export function finalizeSeasonHistory(state: GameState): void {
 
   for (const id of Object.keys(state.staff).sort()) {
     const staff = state.staff[id];
-    if (!staff || staff.clubId === null) continue;
-    const exists = staff.clubHistory.some((history) => (
-      history.seasonId === season.id && history.clubId === staff.clubId
-    ));
-    if (!exists) {
-      staff.clubHistory.push({
-        seasonId: season.id,
-        clubId: staff.clubId,
-        role: staff.role,
-      });
+    if (!staff) continue;
+    if (staff.clubId !== null) {
+      const exists = staff.clubHistory.some((history) => (
+        history.seasonId === season.id && history.clubId === staff.clubId
+      ));
+      if (!exists) {
+        staff.clubHistory.push({
+          seasonId: season.id,
+          clubId: staff.clubId,
+          role: staff.role,
+        });
+      }
+    }
+    if (staff.nationalTeamId) {
+      const ntHistory = staff.nationalTeamHistory ?? [];
+      const ntExists = ntHistory.some((history) => (
+        history.seasonId === season.id
+        && history.nationalTeamId === staff.nationalTeamId
+        && history.role === staff.role
+      ));
+      if (!ntExists) {
+        staff.nationalTeamHistory = [
+          ...ntHistory,
+          {
+            seasonId: season.id,
+            nationalTeamId: staff.nationalTeamId,
+            role: staff.role,
+          },
+        ];
+      }
     }
   }
 }

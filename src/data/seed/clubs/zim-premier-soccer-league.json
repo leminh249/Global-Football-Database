@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:zim-dynamos",
+    "name": "Dynamos F.C.",
+    "shortName": "Dynamos",
+    "countryId": "country:zim",
+    "city": "Harare",
+    "stadium": "National Sports Stadium",
+    "capacity": 60000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-dynamos.jpg",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-highlanders",
+    "name": "Highlanders F.C.",
+    "shortName": "Highlanders",
+    "countryId": "country:zim",
+    "city": "Bulawayo",
+    "stadium": "Barbourfields Stadium",
+    "capacity": 32000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-highlanders.png",
+    "reputation": 60,
+    "transferBudget": 1350000,
+    "wageBudget": 3375000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-caps-united",
+    "name": "CAPS United F.C.",
+    "shortName": "CAPS United",
+    "countryId": "country:zim",
+    "city": "Harare",
+    "stadium": "National Sports Stadium",
+    "capacity": 60000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-caps-united.png",
+    "reputation": 58,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-fc-platinum",
+    "name": "FC Platinum",
+    "shortName": "FC Platinum",
+    "countryId": "country:zim",
+    "city": "Zvishavane",
+    "stadium": "Mandava Stadium",
+    "capacity": 10000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-fc-platinum.png",
+    "reputation": 57,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-ngezi-platinum-stars",
+    "name": "Ngezi Platinum Stars F.C.",
+    "shortName": "Ngezi Platinum",
+    "countryId": "country:zim",
+    "city": "Ngezi",
+    "stadium": "Baobab Stadium",
+    "capacity": 3000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/zim-ngezi-platinum-stars.jpg",
+    "reputation": 55,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-chicken-inn",
+    "name": "Chicken Inn F.C.",
+    "shortName": "Chicken Inn",
+    "countryId": "country:zim",
+    "city": "Bulawayo",
+    "stadium": "Luveve Stadium",
+    "capacity": 10000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-chicken-inn.png",
+    "reputation": 54,
+    "transferBudget": 1050000,
+    "wageBudget": 2625000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-manica-diamonds",
+    "name": "Manica Diamonds F.C.",
+    "shortName": "Manica Diamonds",
+    "countryId": "country:zim",
+    "city": "Mutare",
+    "stadium": "Sakubva Stadium",
+    "capacity": 10000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/zim-manica-diamonds.jpg",
+    "reputation": 52,
+    "transferBudget": 950000,
+    "wageBudget": 2375000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-simba-bhora",
+    "name": "Simba Bhora F.C.",
+    "shortName": "Simba Bhora",
+    "countryId": "country:zim",
+    "city": "Shamva",
+    "stadium": "Wadzanai Stadium",
+    "capacity": 5000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-simba-bhora.png",
+    "reputation": 51,
+    "transferBudget": 900000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-scottland",
+    "name": "Scottland F.C.",
+    "shortName": "Scottland",
+    "countryId": "country:zim",
+    "city": "Harare",
+    "stadium": "National Sports Stadium",
+    "capacity": 60000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-scottland.png",
+    "reputation": 49,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-telone",
+    "name": "TelOne F.C.",
+    "shortName": "TelOne",
+    "countryId": "country:zim",
+    "city": "Harare",
+    "stadium": "National Sports Stadium",
+    "capacity": 60000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-telone.png",
+    "reputation": 48,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-triangle-united",
+    "name": "Triangle United F.C.",
+    "shortName": "Triangle United",
+    "countryId": "country:zim",
+    "city": "Chiredzi",
+    "stadium": "Gibbo Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-triangle-united.png",
+    "reputation": 47,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zim-herentals",
+    "name": "Herentals F.C.",
+    "shortName": "Herentals",
+    "countryId": "country:zim",
+    "city": "Harare",
+    "stadium": "National Sports Stadium",
+    "capacity": 60000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zim-herentals.jpg",
+    "reputation": 46,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:zim-premier-soccer-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

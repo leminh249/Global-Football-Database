@@ -186,4 +186,27 @@ describe('ClubPage', () => {
     expect(screen.getByText(/Reputation 70/)).toBeInTheDocument();
     expect(screen.getByText(/Mini League\s*→\s*Second League/)).toBeInTheDocument();
   });
+
+  it('shows injury and club suspension badges in the club squad tables', () => {
+    const currentState = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...currentState,
+        players: {
+          ...currentState.players,
+          [keeper.id]: { ...keeper, injury: { type: 'Shoulder', weeksOut: 3, occurredWeek: 1 } },
+          [striker.id]: { ...striker, suspensionMatches: 1 },
+        },
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/Injured \(3w\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Suspended \(1m\)/i)).toBeInTheDocument();
+  });
 });

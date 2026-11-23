@@ -1,0 +1,191 @@
+[
+  {
+    "id": "club:blz-verdes",
+    "name": "Verdes FC",
+    "shortName": "Verdes",
+    "countryId": "country:blz",
+    "city": "Benque Viejo del Carmen",
+    "stadium": "Marshalleck Stadium",
+    "capacity": 3000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blz-verdes.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-belmopan",
+    "name": "Belmopan FC",
+    "shortName": "Belmopan",
+    "countryId": "country:blz",
+    "city": "Belmopan",
+    "stadium": "Isidoro Beaton Stadium",
+    "capacity": 2500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blz-belmopan.png",
+    "reputation": 52,
+    "transferBudget": 430000,
+    "wageBudget": 1080000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-port-layola",
+    "name": "Port Layola F.C.",
+    "shortName": "Port Layola",
+    "countryId": "country:blz",
+    "city": "Belize City",
+    "stadium": "FFB Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/blz-port-layola.svg",
+    "reputation": 51,
+    "transferBudget": 390000,
+    "wageBudget": 980000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-police-united-belize",
+    "name": "Police United FC (Belize)",
+    "shortName": "Police United",
+    "countryId": "country:blz",
+    "city": "Belize City",
+    "stadium": "FFB Stadium",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blz-police-united-belize.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 875000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-placencia-assassins",
+    "name": "Placencia Assassins FC",
+    "shortName": "Placencia Assassins",
+    "countryId": "country:blz",
+    "city": "Placencia",
+    "stadium": "Placencia Football Field",
+    "capacity": 1000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/blz-placencia-assassins.jpg",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-san-pedro-pirates",
+    "name": "San Pedro Pirates FC",
+    "shortName": "San Pedro Pirates",
+    "countryId": "country:blz",
+    "city": "San Pedro",
+    "stadium": "San Pedro Stadium",
+    "capacity": 2000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/blz-san-pedro-pirates.png",
+    "reputation": 48,
+    "transferBudget": 300000,
+    "wageBudget": 750000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-altitude-belize",
+    "name": "Altitude FC (Belize)",
+    "shortName": "Altitude",
+    "countryId": "country:blz",
+    "city": "Independence",
+    "stadium": "Independence Stadium",
+    "capacity": 1000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blz-altitude-belize.png",
+    "reputation": 47,
+    "transferBudget": 270000,
+    "wageBudget": 675000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-wagiya",
+    "name": "Wagiya SC",
+    "shortName": "Wagiya",
+    "countryId": "country:blz",
+    "city": "Dangriga",
+    "stadium": "Carl Ramos Stadium",
+    "capacity": 3500,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/blz-wagiya.png",
+    "reputation": 46,
+    "transferBudget": 250000,
+    "wageBudget": 625000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blz-fc-belize",
+    "name": "FC Belize",
+    "shortName": "FC Belize",
+    "countryId": "country:blz",
+    "city": "Belize City",
+    "stadium": "FFB Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blz-fc-belize.png",
+    "reputation": 45,
+    "transferBudget": 230000,
+    "wageBudget": 575000,
+    "competitionId": "competition:blz-premier-league-of-belize",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

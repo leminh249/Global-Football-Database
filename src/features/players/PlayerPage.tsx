@@ -1,6 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
+import { Trophy } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import {
+  BackButton,
   Badge,
   Card,
   DataTable,
@@ -11,8 +12,15 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { ClubLogo, Flag, PositionBadge, RatingBadge } from '../../components/domain';
 import {
+  ClubLogo,
+  Flag,
+  PlayerAvailabilityBadges,
+  PositionBadge,
+  RatingBadge,
+} from '../../components/domain';
+import {
+  cn,
   formatDate,
   formatMoney,
   formatSeasonLabel,
@@ -31,8 +39,13 @@ import type {
   PlayerTransferHistory,
 } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay } from '../display';
-import { getPlayerRecentRatings } from '../queries';
+import { getClubDisplay, getCountryDisplay, getHonorPlacementMeta } from '../display';
+import {
+  getPlayerInternationalHistory,
+  getPlayerNationalHonors,
+  getPlayerRecentRatings,
+} from '../queries';
+import type { PlayerInternationalYearRow } from '../queries';
 import { getAgeInSeason } from '../season';
 
 const ATTRIBUTE_ROWS: Array<{ key: keyof PlayerAttributes; label: string }> = [
@@ -96,6 +109,7 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
   const u20Caps = player.u20Caps ?? 0;
   const u20Goals = player.u20Goals ?? 0;
   const capTied = player.capTiedCountryId ? getCountryDisplay(game, player.capTiedCountryId) : null;
+  const honors = getPlayerNationalHonors(game, player.id);
 
   return (
     <Card title="International career">
@@ -121,6 +135,48 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
           <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{u20Goals}</dd>
         </div>
       </dl>
+      {honors.length > 0 ? (
+        <div className="mt-4 border-t border-[var(--border)] pt-3">
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+            International honors
+          </h3>
+          <ul className="space-y-1.5">
+            {honors.map((honor, idx) => {
+              const meta = getHonorPlacementMeta(honor.placement);
+              const nt = game.nationalTeams?.[honor.nationalTeamId];
+              const ntDisplay = getClubDisplay(game, honor.nationalTeamId);
+              const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+              return (
+                <li
+                  key={`${honor.nationalTeamId}-${honor.competitionId}-${honor.year}-${idx}`}
+                  className="flex flex-wrap items-center justify-between gap-2 text-xs"
+                >
+                  <span className="inline-flex items-center gap-2 text-[var(--text)]">
+                    <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
+                    <span className="font-medium">{honor.competitionName}</span>
+                    <span className="tabular-nums text-[var(--muted)]">({honor.year})</span>
+                    <Link
+                      to={`/national-teams/${honor.nationalTeamId}`}
+                      className="inline-flex items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+                      <span>{ntDisplay.name}</span>
+                    </Link>
+                  </span>
+                  <span
+                    className={cn(
+                      'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
+                      meta.pillClass,
+                    )}
+                  >
+                    {meta.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
       {capTied ? (
         <div className="mt-4 flex items-center gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
           <span>Cap-tied to</span>
@@ -133,6 +189,63 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
           </Link>
         </div>
       ) : null}
+    </Card>
+  );
+}
+
+function InternationalHistoryCard({ game, player }: { game: GameState; player: Player }) {
+  const rows = getPlayerInternationalHistory(game, player.id);
+
+  const columns: Array<DataTableColumn<PlayerInternationalYearRow>> = [
+    {
+      key: 'year',
+      header: 'Year',
+      render: (row) => <span className="tabular-nums font-medium">{row.year}</span>,
+    },
+    {
+      key: 'team',
+      header: 'National team',
+      render: (row) => {
+        const nt = game.nationalTeams?.[row.nationalTeamId];
+        const ntDisplay = getClubDisplay(game, row.nationalTeamId);
+        const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+        return (
+          <Link
+            to={`/national-teams/${row.nationalTeamId}`}
+            className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+            <span className="whitespace-nowrap">{ntDisplay.name}</span>
+          </Link>
+        );
+      },
+    },
+    { key: 'apps', header: 'Apps', align: 'right', render: (row) => row.appearances },
+    { key: 'goals', header: 'Goals', align: 'right', render: (row) => row.goals },
+    { key: 'assists', header: 'Assists', align: 'right', render: (row) => row.assists },
+    {
+      key: 'rating',
+      header: 'Avg rating',
+      align: 'right',
+      render: (row) => {
+        if (row.appearances <= 0 || row.ratingSum <= 0) {
+          return <span className="text-[var(--muted)]">—</span>;
+        }
+        const avg = Math.round((row.ratingSum / row.appearances) * 10) / 10;
+        return <RatingBadge rating={avg} />;
+      },
+    },
+  ];
+
+  return (
+    <Card title="International history">
+      <DataTable
+        caption={`${player.displayName} international history`}
+        columns={columns}
+        rows={rows}
+        getRowKey={(row) => `${row.year}-${row.nationalTeamId}`}
+        emptyMessage="No international appearances recorded."
+      />
     </Card>
   );
 }
@@ -448,9 +561,7 @@ export function PlayerPage() {
                 </>
               ) : null}
               {player.naturalized ? <Badge tone="info">Naturalized</Badge> : null}
-              {player.suspensionMatches > 0 ? (
-                <Badge tone="warning">Suspended ({player.suspensionMatches}m)</Badge>
-              ) : null}
+              <PlayerAvailabilityBadges player={player} scope="all" />
               {player.retired ? <Badge tone="neutral">Retired</Badge> : null}
               {!player.retired && !player.clubId ? <Badge tone="warning">Free agent</Badge> : null}
               {club && player.clubId ? (
@@ -468,10 +579,7 @@ export function PlayerPage() {
             </span>
           }
           actions={
-            <Link to="/players" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Back to players
-            </Link>
+            <BackButton fallbackTo="/players" fallbackLabel="Back to players" />
           }
         />
       </div>
@@ -504,6 +612,7 @@ export function PlayerPage() {
       </div>
 
       <ClubHistoryCard game={game} player={player} />
+      <InternationalHistoryCard game={game} player={player} />
       <TransferHistoryCard game={game} player={player} />
       <InjuryHistoryCard player={player} />
     </div>

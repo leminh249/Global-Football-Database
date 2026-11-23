@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:eqg-cd-ela-nguema",
+    "name": "CD Elá Nguema",
+    "shortName": "Sony Elá Nguema",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 1976,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-cd-ela-nguema.png",
+    "reputation": 63,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-fundacion-bata",
+    "name": "Fundación Bata",
+    "shortName": "Fundación Bata",
+    "countryId": "country:eqg",
+    "city": "Bata",
+    "stadium": "Estadio de Bata",
+    "capacity": 35000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-fundacion-bata.png",
+    "reputation": 60,
+    "transferBudget": 1350000,
+    "wageBudget": 3375000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-deportivo-mongomo",
+    "name": "Deportivo Mongomo",
+    "shortName": "Deportivo Mongomo",
+    "countryId": "country:eqg",
+    "city": "Mongomo",
+    "stadium": "Estadio de Mongomo",
+    "capacity": 10000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-deportivo-mongomo.jpg",
+    "reputation": 59,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-akonangui",
+    "name": "Akonangui FC",
+    "shortName": "Akonangui",
+    "countryId": "country:eqg",
+    "city": "Ebebiyín",
+    "stadium": "Estadio de Ebebiyín",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-akonangui.svg",
+    "reputation": 58,
+    "transferBudget": 1150000,
+    "wageBudget": 2875000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-cano-sport-academy",
+    "name": "Cano Sport Academy",
+    "shortName": "Cano Sport",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 2005,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-cano-sport-academy.png",
+    "reputation": 57,
+    "transferBudget": 1080000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-leones-vegetarianos",
+    "name": "Leones Vegetarianos FC",
+    "shortName": "Leones Vegetarianos",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-leones-vegetarianos.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-futuro-kings",
+    "name": "Futuro Kings FC",
+    "shortName": "Futuro Kings",
+    "countryId": "country:eqg",
+    "city": "Mongomo",
+    "stadium": "Estadio de Mongomo",
+    "capacity": 10000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/eqg-futuro-kings.png",
+    "reputation": 55,
+    "transferBudget": 940000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-racing-de-micomeseng",
+    "name": "AD Racing de Micomeseng",
+    "shortName": "Racing Micomeseng",
+    "countryId": "country:eqg",
+    "city": "Micomeseng",
+    "stadium": "Estadio de Micomeseng",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-racing-de-micomeseng.png",
+    "reputation": 54,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-atletico-semu",
+    "name": "Atlético Semu",
+    "shortName": "Atlético Semu",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-atletico-semu.png",
+    "reputation": 53,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-the-panthers",
+    "name": "The Panthers FC",
+    "shortName": "The Panthers",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 1990,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-the-panthers.png",
+    "reputation": 52,
+    "transferBudget": 760000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-renacimiento",
+    "name": "Renacimiento FC",
+    "shortName": "Renacimiento",
+    "countryId": "country:eqg",
+    "city": "Malabo",
+    "stadium": "Estadio de Malabo",
+    "capacity": 15250,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-renacimiento.png",
+    "reputation": 51,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:eqg-deportivo-niefang",
+    "name": "Deportivo Niefang",
+    "shortName": "Deportivo Niefang",
+    "countryId": "country:eqg",
+    "city": "Niefang",
+    "stadium": "Estadio de Niefang",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/eqg-deportivo-niefang.png",
+    "reputation": 50,
+    "transferBudget": 650000,
+    "wageBudget": 1625000,
+    "competitionId": "competition:eqg-primera-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

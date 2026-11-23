@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mne-buducnost-podgorica",
+    "name": "FK Budućnost Podgorica",
+    "shortName": "Budućnost",
+    "countryId": "country:mne",
+    "city": "Podgorica",
+    "stadium": "Podgorica City Stadium",
+    "capacity": 11080,
+    "founded": 1925,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-buducnost-podgorica.png",
+    "reputation": 72,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-sutjeska-niksic",
+    "name": "FK Sutjeska Nikšić",
+    "shortName": "Sutjeska",
+    "countryId": "country:mne",
+    "city": "Nikšić",
+    "stadium": "Gradski stadion (Nikšić)",
+    "capacity": 5214,
+    "founded": 1946,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-sutjeska-niksic.png",
+    "reputation": 70,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-mornar",
+    "name": "FK Mornar",
+    "shortName": "Mornar",
+    "countryId": "country:mne",
+    "city": "Bar",
+    "stadium": "Stadion Topolica",
+    "capacity": 2200,
+    "founded": 1954,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-mornar.png",
+    "reputation": 66,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-otrant-olympic",
+    "name": "FK Otrant-Olympic",
+    "shortName": "Otrant-Olympic",
+    "countryId": "country:mne",
+    "city": "Ulcinj",
+    "stadium": "Stadion Olimpik",
+    "capacity": 1500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-otrant-olympic.svg",
+    "reputation": 65,
+    "transferBudget": 1000000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-decic",
+    "name": "FK Dečić",
+    "shortName": "Dečić",
+    "countryId": "country:mne",
+    "city": "Tuzi",
+    "stadium": "Stadion Tuško Polje",
+    "capacity": 1080,
+    "founded": 1926,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-decic.svg",
+    "reputation": 63,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-bokelj",
+    "name": "FK Bokelj",
+    "shortName": "Bokelj",
+    "countryId": "country:mne",
+    "city": "Kotor",
+    "stadium": "Stadion pod Vrmcem",
+    "capacity": 425,
+    "founded": 1922,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-bokelj.png",
+    "reputation": 61,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-jezero",
+    "name": "FK Jezero",
+    "shortName": "Jezero",
+    "countryId": "country:mne",
+    "city": "Plav",
+    "stadium": "Stadion Pod Racinom",
+    "capacity": 2500,
+    "founded": 1938,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-jezero.png",
+    "reputation": 60,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-petrovac",
+    "name": "OFK Petrovac",
+    "shortName": "Petrovac",
+    "countryId": "country:mne",
+    "city": "Petrovac",
+    "stadium": "Stadion Mitar Mićo Goliš",
+    "capacity": 1630,
+    "founded": 1969,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-petrovac.png",
+    "reputation": 60,
+    "transferBudget": 680000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-mladost-donja-gorica",
+    "name": "OFK Mladost Donja Gorica",
+    "shortName": "Mladost DG",
+    "countryId": "country:mne",
+    "city": "Podgorica",
+    "stadium": "DG Arena",
+    "capacity": 3791,
+    "founded": 2020,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-mladost-donja-gorica.png",
+    "reputation": 58,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mne-arsenal-tivat",
+    "name": "FK Arsenal Tivat",
+    "shortName": "Arsenal Tivat",
+    "countryId": "country:mne",
+    "city": "Tivat",
+    "stadium": "Stadion u Parku",
+    "capacity": 1000,
+    "founded": 1914,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mne-arsenal-tivat.png",
+    "reputation": 58,
+    "transferBudget": 580000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:mne-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

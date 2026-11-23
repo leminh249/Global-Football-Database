@@ -82,9 +82,16 @@ describe('lifecycle', () => {
     const players = Array.from({ length: 21 }, (_, index) => makePlayer({ id: `player:${index}`, clubId: club.id, birthDate: '2002-01-01' }));
     const game = gameWith(players);
     processYouthIntake(game, createRng('youth'));
-    const count = Object.values(game.players).filter((player) => player.clubId === club.id).length;
-    expect(count).toBeGreaterThanOrEqual(22);
-    expect(count).toBeLessThanOrEqual(26);
+    const seniorCount = Object.values(game.players).filter(
+      (player) => player.clubId === club.id && (player.squad ?? 'senior') === 'senior',
+    ).length;
+    const u19Count = Object.values(game.players).filter(
+      (player) => player.clubId === club.id && player.squad === 'u19',
+    ).length;
+    expect(seniorCount).toBeGreaterThanOrEqual(22);
+    expect(seniorCount).toBeLessThanOrEqual(26);
+    expect(u19Count).toBeGreaterThanOrEqual(18);
+    expect(u19Count).toBeLessThanOrEqual(23);
     ensureClubStaff(game, createRng('staff'));
     expect(Object.values(game.staff).filter((member) => member.clubId === club.id)).toHaveLength(2);
   });
@@ -98,7 +105,9 @@ describe('lifecycle', () => {
     }));
     const game = gameWith(players);
     processYouthIntake(game, createRng('youth-trim'));
-    const squad = Object.values(game.players).filter((player) => player.clubId === club.id);
+    const squad = Object.values(game.players).filter(
+      (player) => player.clubId === club.id && (player.squad ?? 'senior') === 'senior',
+    );
     expect(squad).toHaveLength(26);
     // Two trims take 28 to 26; one more make room for the mandatory goalkeeper.
     expect(game.seasons[0].freeAgentPlayerIds).toHaveLength(3);
@@ -116,10 +125,39 @@ describe('lifecycle', () => {
     }));
     const game = gameWith(players);
     processYouthIntake(game, createRng('youth-gk'));
-    const squad = Object.values(game.players).filter((player) => player.clubId === club.id);
+    const squad = Object.values(game.players).filter(
+      (player) => player.clubId === club.id && (player.squad ?? 'senior') === 'senior',
+    );
     expect(squad.some((player) => player.position === 'GK')).toBe(true);
     expect(squad.length).toBeGreaterThanOrEqual(22);
     expect(squad.length).toBeLessThanOrEqual(26);
+  });
+
+  it('graduates overage U19 players to senior and replenishes depleted U19 squads with GKs', () => {
+    const overageYouth = makePlayer({
+      id: 'player:u19-overage',
+      clubId: club.id,
+      squad: 'u19',
+      birthDate: '2005-01-01', // 21 on 2026-07-01
+    });
+    const eligibleYouth = makePlayer({
+      id: 'player:u19-young',
+      clubId: club.id,
+      squad: 'u19',
+      birthDate: '2009-03-01', // 17 on 2026-07-01
+    });
+    const game = gameWith([overageYouth, eligibleYouth]);
+    processYouthIntake(game, createRng('u19-replenish'));
+
+    expect(game.players['player:u19-overage'].squad).toBe('senior');
+    const u19Squad = Object.values(game.players).filter(
+      (player) => player.clubId === club.id && player.squad === 'u19',
+    );
+    expect(u19Squad.length).toBeGreaterThanOrEqual(18);
+    expect(u19Squad.length).toBeLessThanOrEqual(23);
+    expect(u19Squad.filter((p) => p.position === 'GK').length).toBeGreaterThanOrEqual(2);
+    expect(u19Squad.some((p) => p.id === 'player:u19-overage')).toBe(false);
+    expect(u19Squad.some((p) => p.id === 'player:u19-young')).toBe(true);
   });
 
   it('keeps an existing head coach and only fills the missing role', () => {
@@ -166,5 +204,27 @@ describe('lifecycle', () => {
     expect(history[0]).toMatchObject({ appearances: 10, goals: 4, assists: 2 });
     expect(game.players['player:history-twice'].seasonStats.appearances).toBe(0);
     expect(game.staff['staff:history'].clubHistory.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
+  });
+
+  it('records ongoing national team coaching stints in nationalTeamHistory without duplicating', () => {
+    const ntCoach = makeStaff({
+      id: 'staff:nt-coach',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      nationalTeamHistory: [
+        { seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const game = gameWith([], [ntCoach]);
+    finalizeSeasonHistory(game);
+    finalizeSeasonHistory(game);
+    const history = game.staff['staff:nt-coach'].nationalTeamHistory ?? [];
+    expect(history).toContainEqual({
+      seasonId: 'season:2025-26',
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+    });
+    expect(history.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
   });
 });

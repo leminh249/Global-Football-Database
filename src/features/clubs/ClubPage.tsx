@@ -1,7 +1,8 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useState } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import {
+  BackButton,
   Badge,
   Card,
   DataTable,
@@ -13,7 +14,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
-import { ClubLogo, Flag, OvrBadge, PositionBadge } from '../../components/domain';
+import { ClubLogo, Flag, OvrBadge, PlayerAvailabilityBadges, PositionBadge } from '../../components/domain';
 import { POSITION_GROUP } from '../../domain/constants';
 import {
   cn,
@@ -121,13 +122,16 @@ function SquadPanel({
             render: (player) => {
               const country = getCountryDisplay(game, player.nationalityId);
               return (
-                <Link
-                  to={`/players/${player.id}`}
-                  className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                >
-                  <Flag country={country} width={20} />
-                  <span className="whitespace-nowrap">{player.displayName}</span>
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to={`/players/${player.id}`}
+                    className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                  >
+                    <Flag country={country} width={20} />
+                    <span className="whitespace-nowrap">{player.displayName}</span>
+                  </Link>
+                  <PlayerAvailabilityBadges player={player} scope="club" compact />
+                </div>
               );
             },
           },
@@ -454,12 +458,24 @@ function StaffCard({
   );
 }
 
+const CLUB_TABS = new Set(['squad', 'fixtures', 'history']);
+
 export function ClubPage() {
   const { clubId } = useParams<{ clubId: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
   const game = useCareerStore((state) => state.career);
   const club = game && clubId ? game.clubs[clubId] ?? null : null;
 
   if (!game) return null;
+
+  const rawTab = searchParams.get('tab');
+  const activeTab = rawTab && CLUB_TABS.has(rawTab) ? rawTab : 'squad';
+  const changeTab = (nextTab: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTab === 'squad') next.delete('tab');
+    else next.set('tab', nextTab);
+    setSearchParams(next, { replace: true });
+  };
 
   if (clubId && isNationalTeamId(clubId)) {
     return <Navigate to={`/national-teams/${clubId}`} replace />;
@@ -514,10 +530,7 @@ export function ClubPage() {
           }
           actions={
             <>
-              <Link to="/clubs" className={buttonClasses({ variant: 'secondary', size: 'sm' })}>
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                Back to clubs
-              </Link>
+              <BackButton fallbackTo="/clubs" fallbackLabel="Back to clubs" />
               {competition ? (
                 <Link
                   to={`/competitions/${competition.id}`}
@@ -557,7 +570,8 @@ export function ClubPage() {
       <StaffCard game={game} club={club} season={season} />
 
       <Tabs
-        defaultValue="squad"
+        value={activeTab}
+        onChange={changeTab}
         ariaLabel={`${club.name} sections`}
         items={[
           {

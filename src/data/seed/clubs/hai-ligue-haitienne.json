@@ -96,7 +96,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/hai-don-bosco.jpg",
+    "logo": "/assets/clubs/hai-don-bosco.png",
     "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 750000,
@@ -159,7 +159,7 @@
       "primary": "#FF8000",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/hai-baltimore-sc.jpg",
+    "logo": "/assets/clubs/hai-baltimore-sc.png",
     "reputation": 44,
     "transferBudget": 180000,
     "wageBudget": 550000,

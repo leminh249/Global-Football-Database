@@ -13,6 +13,10 @@ import { advanceWeek } from './season/advance';
 import { advanceOffseasonWeek } from './season/offseason';
 import { createStandings } from './season/standings';
 import {
+  initializeWorldCupQualifiersForSeason,
+  registerInternationalCompetitions,
+} from './international';
+import {
   applyPlayerScalars,
   applySimulationDelta,
   buildSimulationDelta,
@@ -203,5 +207,61 @@ describe('simulation delta round-trip', () => {
     applyPlayerScalars(replayed, latestScalars!);
 
     expect(replayed).toEqual(workerState);
+  });
+
+  it('propagates internationalCycle, nationalTeams, and WCQ standings across a FIFA break week delta', () => {
+    const workerState = makeMiniCareer('delta-wcq');
+    registerInternationalCompetitions(workerState);
+    const season = currentSeason(workerState);
+
+    // Activate 4 AFC senior national teams using generated player pools
+    const afcCountryIds = ['country:jpn', 'country:kor', 'country:aus', 'country:vie'];
+    workerState.nationalTeams = {};
+    const allPlayerIds = Object.keys(workerState.players);
+    afcCountryIds.forEach((cid, idx) => {
+      const squad = allPlayerIds.slice(idx * 23, (idx + 1) * 23);
+      for (const pid of squad) {
+        workerState.players[pid].nationalityId = cid;
+      }
+      workerState.nationalTeams![`nt:senior:${cid}`] = {
+        id: `nt:senior:${cid}`,
+        countryId: cid,
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1600 - idx * 50,
+        fifaRank: idx + 1,
+        previousFifaRank: idx + 1,
+        strengthTier: 'strong',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: squad,
+        form: [],
+        honors: [],
+      };
+    });
+
+    initializeWorldCupQualifiersForSeason(workerState, season, createRng('delta-wcq-init'));
+    season.currentWeek = 4; // Jump directly to first FIFA break week
+
+    const wcqCompId = 'competition:wcq-afc';
+    const r1StandingsBefore = workerState.internationalCycle?.qualifierRound1Standings?.[wcqCompId] ?? [];
+    expect(r1StandingsBefore.length).toBe(4);
+    expect(r1StandingsBefore.every((r) => r.played === 0)).toBe(true);
+
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    advanceWeek(workerState);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+
+    // Main thread must receive updated internationalCycle standings (not stuck at 0 played / 0 pts)
+    const workerR1 = workerState.internationalCycle?.qualifierRound1Standings?.[wcqCompId] ?? [];
+    const mainR1 = nextMain.internationalCycle?.qualifierRound1Standings?.[wcqCompId] ?? [];
+    expect(workerR1.some((r) => r.played > 0 && r.points > 0)).toBe(true);
+    expect(mainR1).toEqual(workerR1);
+    expect(nextMain.internationalCycle).toEqual(workerState.internationalCycle);
+    expect(nextMain.nationalTeams).toEqual(workerState.nationalTeams);
   });
 });

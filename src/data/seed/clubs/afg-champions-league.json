@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:afg-abu-muslim",
+    "name": "Abu Muslim FC",
+    "shortName": "Abu Muslim",
+    "countryId": "country:afg",
+    "city": "Farah",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-abu-muslim.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-sorkh-poshan",
+    "name": "FC Sorkh Poshan",
+    "shortName": "Sorkh Poshan",
+    "countryId": "country:afg",
+    "city": "Herat",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-sorkh-poshan.png",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-sarrafan",
+    "name": "Sarrafan FC",
+    "shortName": "Sarrafan",
+    "countryId": "country:afg",
+    "city": "Herat",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-sarrafan.webp",
+    "reputation": 55,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-arman",
+    "name": "Arman FC",
+    "shortName": "Arman",
+    "countryId": "country:afg",
+    "city": "Kabul",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2025,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-arman.jpg",
+    "reputation": 54,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-khurasan",
+    "name": "Khurasan FC",
+    "shortName": "Khurasan",
+    "countryId": "country:afg",
+    "city": "Maymana",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-khurasan.png",
+    "reputation": 53,
+    "transferBudget": 750000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-aino-mina",
+    "name": "Aino Mina FC",
+    "shortName": "Aino Mina",
+    "countryId": "country:afg",
+    "city": "Kandahar",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/afg-aino-mina.jpg",
+    "reputation": 52,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-istiqlal",
+    "name": "Istiqlal FC",
+    "shortName": "Istiqlal",
+    "countryId": "country:afg",
+    "city": "Kabul",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/afg-istiqlal.png",
+    "reputation": 51,
+    "transferBudget": 650000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-sarsabz-yashlar",
+    "name": "Sarsabz Yashlar FC",
+    "shortName": "Sarsabz Yashlar",
+    "countryId": "country:afg",
+    "city": "Maymana",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-sarsabz-yashlar.png",
+    "reputation": 50,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-jawanan-perouzi",
+    "name": "Jawanan Perouzi FC",
+    "shortName": "Jawanan Perouzi",
+    "countryId": "country:afg",
+    "city": "Kabul",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-jawanan-perouzi.png",
+    "reputation": 48,
+    "transferBudget": 540000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:afg-ettefaq-khanzada",
+    "name": "Ettefaq Khanzada FC",
+    "shortName": "Ettefaq Khanzada",
+    "countryId": "country:afg",
+    "city": "Kandahar",
+    "stadium": "Afghanistan Football Federation Stadium",
+    "capacity": 25000,
+    "founded": 2025,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/afg-ettefaq-khanzada.png",
+    "reputation": 46,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:afg-champions-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

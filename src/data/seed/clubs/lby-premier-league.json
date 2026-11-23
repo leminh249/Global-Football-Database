@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:lby-al-ahli-tripoli",
+    "name": "Al Ahli SC (Tripoli)",
+    "shortName": "Al Ahli Tripoli",
+    "countryId": "country:lby",
+    "city": "Tripoli",
+    "stadium": "GMR Stadium",
+    "capacity": 4000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-ahli-tripoli.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-ittihad-tripoli",
+    "name": "Al-Ittihad SC (Tripoli)",
+    "shortName": "Al-Ittihad",
+    "countryId": "country:lby",
+    "city": "Tripoli",
+    "stadium": "Jumayl Stadium",
+    "capacity": 8000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-ittihad-tripoli.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-asswehly",
+    "name": "Asswehly SC",
+    "shortName": "Asswehly",
+    "countryId": "country:lby",
+    "city": "Misrata",
+    "stadium": "Al-Shumooa Stadium",
+    "capacity": 8000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-asswehly.png",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-nasr-benghazi",
+    "name": "Al Nasr Benghazi SC",
+    "shortName": "Al Nasr",
+    "countryId": "country:lby",
+    "city": "Benghazi",
+    "stadium": "Martyrs of February Stadium",
+    "capacity": 10550,
+    "founded": 1960,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-nasr-benghazi.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-ahly-benghazi",
+    "name": "Alahly Benghazi S.C.",
+    "shortName": "Al Ahly Benghazi",
+    "countryId": "country:lby",
+    "city": "Benghazi",
+    "stadium": "Martyrs of February Stadium",
+    "capacity": 10550,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-ahly-benghazi.png",
+    "reputation": 57,
+    "transferBudget": 1020000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-madina",
+    "name": "Al-Madina SC",
+    "shortName": "Al-Madina",
+    "countryId": "country:lby",
+    "city": "Tripoli",
+    "stadium": "GMR Stadium",
+    "capacity": 4000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-madina.png",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2375000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-akhdar",
+    "name": "Al Akhdar SC",
+    "shortName": "Al Akhdar",
+    "countryId": "country:lby",
+    "city": "Bayda",
+    "stadium": "Sheikh Chadae Stadium",
+    "capacity": 10000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-akhdar.png",
+    "reputation": 55,
+    "transferBudget": 890000,
+    "wageBudget": 2225000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-tahaddy",
+    "name": "Al Tahaddy SC",
+    "shortName": "Al Tahaddy",
+    "countryId": "country:lby",
+    "city": "Benghazi",
+    "stadium": "March 28 Stadium",
+    "capacity": 55000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-tahaddy.png",
+    "reputation": 54,
+    "transferBudget": 830000,
+    "wageBudget": 2075000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-suqoor",
+    "name": "Al-Suqoor Club",
+    "shortName": "Al-Suqoor",
+    "countryId": "country:lby",
+    "city": "Tobruk",
+    "stadium": "Tobruk Stadium",
+    "capacity": 8000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-suqoor.png",
+    "reputation": 53,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-olympic-azzaweya",
+    "name": "Olympic Azzaweya SC",
+    "shortName": "Olympic Azzaweya",
+    "countryId": "country:lby",
+    "city": "Zawiya",
+    "stadium": "Olympic Stadium",
+    "capacity": 8000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-olympic-azzaweya.png",
+    "reputation": 52,
+    "transferBudget": 730000,
+    "wageBudget": 1825000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-abu-salim",
+    "name": "Abu Salim SC",
+    "shortName": "Abu Salim",
+    "countryId": "country:lby",
+    "city": "Tripoli",
+    "stadium": "GMR Stadium",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-abu-salim.jpg",
+    "reputation": 51,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lby-al-hilal-benghazi",
+    "name": "Al Hilal SC (Benghazi)",
+    "shortName": "Al Hilal Benghazi",
+    "countryId": "country:lby",
+    "city": "Benghazi",
+    "stadium": "Martyrs of February Stadium",
+    "capacity": 10550,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lby-al-hilal-benghazi.png",
+    "reputation": 50,
+    "transferBudget": 630000,
+    "wageBudget": 1575000,
+    "competitionId": "competition:lby-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

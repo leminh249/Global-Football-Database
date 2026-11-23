@@ -1,9 +1,11 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { NationalTeamLogo } from '../../components/domain/NationalTeamLogo';
-import type { Club, Country, GameState, NationalTeam, Player, Season, Staff } from '../../domain/types';
+import type { Club, Country, GameState, NationalTeam, Player, Position, Season, Staff } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
+import { makeCompetition, makeFixture, makeMatch } from '../../test/fixtures';
 import { NationalTeamPage } from './NationalTeamPage';
 import { NationalTeamsPage } from './NationalTeamsPage';
 
@@ -311,5 +313,218 @@ describe('National Teams UI & FlagCDN logos', () => {
     expect(
       screen.getAllByRole('img', { name: 'Form 6.6 out of 10, Good' }),
     ).toHaveLength(2);
+  });
+});
+
+describe('National team squad ordering and search', () => {
+  function makePlayer(id: string, fullName: string, position: Position, rating: number): Player {
+    const attributes = {
+      pace: rating,
+      shooting: rating,
+      passing: rating,
+      dribbling: rating,
+      defending: rating,
+      physical: rating,
+      goalkeeping: rating,
+      potential: rating,
+    };
+    return { ...playerVie, id, fullName, displayName: fullName, position, attributes };
+  }
+
+  function seedSquad(players: Player[]) {
+    seedStore();
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...career,
+        players: Object.fromEntries(players.map((player) => [player.id, player])),
+        nationalTeams: {
+          ...career.nationalTeams,
+          [ntVie.id]: { ...ntVie, squadPlayerIds: players.map((player) => player.id) },
+        },
+      },
+    });
+  }
+
+  function renderSquad() {
+    return render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}`]}>
+        <Routes>
+          <Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+  }
+
+  function renderedPlayerNames() {
+    return screen
+      .getAllByRole('link')
+      .filter((link) => link.getAttribute('href')?.startsWith('/players/'))
+      .map((link) => link.textContent);
+  }
+
+  it('orders the squad by GK, DEF, MID, FWD before overall rating', () => {
+    seedSquad([
+      makePlayer('p:st', 'Forward One', 'ST', 90),
+      makePlayer('p:cm', 'Mid One', 'CM', 88),
+      makePlayer('p:gk2', 'Keeper Two', 'GK', 80),
+      makePlayer('p:cb', 'Defender One', 'CB', 85),
+      makePlayer('p:gk1', 'Keeper One', 'GK', 95),
+    ]);
+    renderSquad();
+
+    expect(renderedPlayerNames()).toEqual([
+      'Keeper One', 'Keeper Two', 'Defender One', 'Mid One', 'Forward One',
+    ]);
+  });
+
+  it('filters the squad by typed name, ignoring diacritics', async () => {
+    seedSquad([
+      makePlayer('p:1', 'Nguyễn Quang Hải', 'AM', 80),
+      makePlayer('p:2', 'Trần Đình Triệu', 'GK', 85),
+    ]);
+    renderSquad();
+
+    await userEvent.setup().type(screen.getByRole('searchbox', { name: /search players/i }), 'quang hai');
+
+    expect(renderedPlayerNames()).toEqual(['Nguyễn Quang Hải']);
+  });
+
+  it('shows an empty message when no squad player matches the search', async () => {
+    seedSquad([makePlayer('p:1', 'Nguyễn Quang Hải', 'AM', 80)]);
+    renderSquad();
+
+    await userEvent.setup().type(screen.getByRole('searchbox', { name: /search players/i }), 'zzzz');
+
+    expect(screen.getByText('No players match your search.')).toBeInTheDocument();
+  });
+});
+
+describe('National team fixtures AET/PEN formatting and alignment', () => {
+  it('shows AET and pens badges with win/loss styling and aligned matchup grid on Fixtures tab', async () => {
+    seedStore();
+    const career = useCareerStore.getState().career!;
+    const season = career.seasons[0];
+    const wcComp = makeCompetition({
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'World Cup',
+      type: 'international_regional',
+      tier: 1,
+      countryId: null,
+      teamCount: 48,
+      format: 'world_cup_32',
+    });
+
+    const aetFixture = makeFixture({
+      id: 'fix:aet',
+      seasonId: season.id,
+      competitionId: wcComp.id,
+      week: 40,
+      date: '2026-06-28',
+      homeClubId: ntVie.id,
+      awayClubId: ntBra.id,
+      status: 'completed',
+      homeScore: 2,
+      awayScore: 1,
+      matchId: 'match:aet',
+      stage: 'quarter_final',
+    });
+    const penFixture = makeFixture({
+      id: 'fix:pen',
+      seasonId: season.id,
+      competitionId: wcComp.id,
+      week: 41,
+      date: '2026-07-02',
+      homeClubId: ntVie.id,
+      awayClubId: ntBra.id,
+      status: 'completed',
+      homeScore: 1,
+      awayScore: 1,
+      matchId: 'match:pen',
+      stage: 'semi_final',
+    });
+
+    const aetMatch = makeMatch({
+      id: 'match:aet',
+      fixtureId: aetFixture.id,
+      competitionId: wcComp.id,
+      week: 40,
+      date: aetFixture.date,
+      homeClubId: ntVie.id,
+      awayClubId: ntBra.id,
+      homeScore: 2,
+      awayScore: 1,
+      duration: 120,
+      homePenaltyScore: null,
+      awayPenaltyScore: null,
+    });
+    const penMatch = makeMatch({
+      id: 'match:pen',
+      fixtureId: penFixture.id,
+      competitionId: wcComp.id,
+      week: 41,
+      date: penFixture.date,
+      homeClubId: ntVie.id,
+      awayClubId: ntBra.id,
+      homeScore: 1,
+      awayScore: 1,
+      duration: 120,
+      homePenaltyScore: 4,
+      awayPenaltyScore: 5,
+    });
+
+    useCareerStore.setState({
+      career: {
+        ...career,
+        competitions: { ...career.competitions, [wcComp.id]: wcComp },
+        seasons: [
+          {
+            ...season,
+            fixtures: [aetFixture, penFixture],
+            matches: {
+              [aetMatch.id]: aetMatch,
+              [penMatch.id]: penMatch,
+            },
+          },
+        ],
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}`]}>
+        <Routes>
+          <Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    await userEvent.setup().click(screen.getByRole('button', { name: /Fixtures \(2\)/i }));
+
+    expect(screen.getByText('AET')).toBeInTheDocument();
+    expect(screen.getByText('4–5 pens')).toBeInTheDocument();
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(2);
+  });
+
+  it('shows injury and international suspension badges in the national team squad table', () => {
+    seedStore();
+    const career = structuredClone(useCareerStore.getState().career!);
+    career.players[playerVie.id] = {
+      ...career.players[playerVie.id],
+      injury: { type: 'Calf', weeksOut: 2, occurredWeek: 1 },
+      internationalSuspensionMatches: 1,
+    };
+    useCareerStore.setState({ career });
+
+    render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}`]}>
+        <Routes>
+          <Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/Injured \(2w\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Intl ban \(1m\)/i)).toBeInTheDocument();
   });
 });

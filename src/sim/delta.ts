@@ -15,6 +15,7 @@ import type {
   PlayerId,
   PlayerTransferHistory,
   Referee,
+  Season,
   RefereeId,
   SeasonId,
   SeasonPhase,
@@ -54,6 +55,18 @@ export interface PlayerScalarSnapshot {
   ints: Int32Array | null;
 }
 
+/** Season rollover carries the freshly generated season plus the world entities it rewrote. */
+export interface RolloverDelta {
+  newSeason: Season;
+  countries: GameState['countries'];
+  competitions: GameState['competitions'];
+  clubs: GameState['clubs'];
+  staff: GameState['staff'];
+  referees: GameState['referees'];
+  nationalTeams?: GameState['nationalTeams'];
+  internationalCycle?: GameState['internationalCycle'];
+}
+
 export interface StoredSimulationDelta {
   seasonId: SeasonId;
   currentWeek: number;
@@ -68,6 +81,10 @@ export interface StoredSimulationDelta {
   standings: Record<CompetitionId, Standing[]>;
   continentalStages: Record<CompetitionId, ContinentalStage>;
   competitionClubs?: Record<CompetitionId, ClubId[]>;
+  tournamentDraws?: Season['tournamentDraws'];
+  tournamentHosts?: Season['tournamentHosts'];
+  nationalTeams?: GameState['nationalTeams'];
+  internationalCycle?: GameState['internationalCycle'];
   appendedTransfers: Transfer[];
   freeAgentPlayerIds?: PlayerId[];
   freeAgentStaffIds?: StaffId[];
@@ -75,6 +92,8 @@ export interface StoredSimulationDelta {
   updatedStaff: Record<StaffId, Staff>;
   updatedReferees: Record<RefereeId, Referee>;
   playerPatches: Record<PlayerId, PlayerFieldPatch>;
+  appendedPlayers?: Player[];
+  rollover?: RolloverDelta;
 }
 
 export interface SimulationDelta extends StoredSimulationDelta {
@@ -254,12 +273,13 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
 export function buildSimulationDelta(
   state: GameState,
   checkpoint: StateCheckpoint,
+  rollover?: RolloverDelta,
 ): SimulationDelta | null {
   const season = currentSeason(state);
   if (season.id !== checkpoint.seasonId) return null;
 
   const currentPlayerIds = Object.keys(state.players);
-  if (currentPlayerIds.length !== checkpoint.playerIds.length) return null;
+  if (currentPlayerIds.length !== checkpoint.playerIds.length && !rollover) return null;
 
   const matchKeys = Object.keys(season.matches);
   if (matchKeys.length < checkpoint.prevMatchCount) return null;
@@ -364,21 +384,19 @@ export function buildSimulationDelta(
   }
 
   const n = checkpoint.playerIds.length;
-  const playerFloats = new Float64Array(n * PLAYER_FLOAT_STRIDE);
-  const playerInts = new Int32Array(n * PLAYER_INT_STRIDE);
-  const playerPatches: Record<PlayerId, PlayerFieldPatch> = {};
-
-  for (let i = 0; i < n; i += 1) {
-    const id = checkpoint.playerIds[i];
-    const player = state.players[id];
+  // During a rollover youth intake appends players, so scalar arrays describe
+  // the new order while patches still describe the players captured in the checkpoint.
+  const scalarIds = rollover ? currentPlayerIds : checkpoint.playerIds;
+  const playerFloats = new Float64Array(scalarIds.length * PLAYER_FLOAT_STRIDE);
+  const playerInts = new Int32Array(scalarIds.length * PLAYER_INT_STRIDE);
+  for (let i = 0; i < scalarIds.length; i += 1) {
+    const player = state.players[scalarIds[i]];
     if (!player) return null;
-
     const fBase = i * PLAYER_FLOAT_STRIDE;
     playerFloats[fBase] = player.fitness;
     playerFloats[fBase + 1] = player.form;
     playerFloats[fBase + 2] = player.morale;
     playerFloats[fBase + 3] = player.seasonStats.ratingSum;
-
     const iBase = i * PLAYER_INT_STRIDE;
     playerInts[iBase] = player.suspensionMatches;
     playerInts[iBase + 1] = player.seasonStats.appearances;
@@ -387,6 +405,13 @@ export function buildSimulationDelta(
     playerInts[iBase + 4] = player.seasonStats.yellowCards;
     playerInts[iBase + 5] = player.seasonStats.redCards;
     playerInts[iBase + 6] = player.seasonStats.minutes;
+  }
+
+  const playerPatches: Record<PlayerId, PlayerFieldPatch> = {};
+  for (let i = 0; i < n; i += 1) {
+    const id = checkpoint.playerIds[i];
+    const player = state.players[id];
+    if (!player) return null;
 
     let patch: PlayerFieldPatch | null = null;
     if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
@@ -437,20 +462,46 @@ export function buildSimulationDelta(
     }
   }
 
+  const playerOrder = rollover
+    ? computePlayerOrderHash(state.players)
+    : { playerCount: n, playerOrderHash: checkpoint.playerOrderHash };
+
+  const hasInternationalActivity =
+    !rollover
+    && (
+      Object.values(newMatches).some((m) => Boolean(state.nationalTeams?.[m.homeClubId]))
+      || appendedFixtures.some((f) => Boolean(f.isInternational))
+      || season.offseasonWeek !== checkpoint.prevOffseasonWeek
+      || Boolean(season.tournamentDraws && Object.keys(season.tournamentDraws).length > 0)
+      || Boolean(season.tournamentHosts && Object.keys(season.tournamentHosts).length > 0)
+    );
+
   return {
     seasonId: season.id,
     currentWeek: season.currentWeek,
     phase: season.phase,
     offseasonWeek: season.offseasonWeek,
     updatedAt: state.updatedAt,
-    playerCount: n,
-    playerOrderHash: checkpoint.playerOrderHash,
+    playerCount: playerOrder.playerCount,
+    playerOrderHash: playerOrder.playerOrderHash,
     newMatches,
     updatedFixtures,
     appendedFixtures,
     standings,
     continentalStages: { ...season.continentalStages },
     ...(competitionClubs ? { competitionClubs } : {}),
+    ...(hasInternationalActivity && season.tournamentDraws
+      ? { tournamentDraws: season.tournamentDraws }
+      : {}),
+    ...(hasInternationalActivity && season.tournamentHosts
+      ? { tournamentHosts: season.tournamentHosts }
+      : {}),
+    ...(hasInternationalActivity && state.nationalTeams
+      ? { nationalTeams: state.nationalTeams }
+      : {}),
+    ...(hasInternationalActivity && state.internationalCycle
+      ? { internationalCycle: state.internationalCycle }
+      : {}),
     appendedTransfers,
     ...(freeAgentPlayerIds ? { freeAgentPlayerIds } : {}),
     ...(freeAgentStaffIds ? { freeAgentStaffIds } : {}),
@@ -460,6 +511,12 @@ export function buildSimulationDelta(
     playerPatches,
     playerFloats,
     playerInts,
+    ...(rollover
+      ? {
+          appendedPlayers: currentPlayerIds.slice(n).map((id) => state.players[id]),
+          rollover,
+        }
+      : {}),
   };
 }
 
@@ -563,6 +620,12 @@ export function applySimulationDelta(
     standings: nextStandings,
     continentalStages: delta.continentalStages,
     competitionClubs: nextCompetitionClubs,
+    ...(delta.tournamentDraws !== undefined
+      ? { tournamentDraws: delta.tournamentDraws }
+      : {}),
+    ...(delta.tournamentHosts !== undefined
+      ? { tournamentHosts: delta.tournamentHosts }
+      : {}),
     transfers: nextTransfers,
     freeAgentPlayerIds: delta.freeAgentPlayerIds ?? prevSeason.freeAgentPlayerIds,
     freeAgentStaffIds: delta.freeAgentStaffIds ?? prevSeason.freeAgentStaffIds,
@@ -578,6 +641,10 @@ export function applySimulationDelta(
   const nextReferees = hasRefereeUpdates
     ? { ...base.referees, ...delta.updatedReferees }
     : base.referees;
+
+  if (delta.appendedPlayers) {
+    for (const player of delta.appendedPlayers) base.players[player.id] = player;
+  }
 
   for (const id in delta.playerPatches) {
     const player = base.players[id];
@@ -607,13 +674,24 @@ export function applySimulationDelta(
 
   const nextSeasons = base.seasons.slice();
   nextSeasons[seasonIdx] = nextSeason;
+  const rollover = delta.rollover;
+  if (rollover) nextSeasons.push(rollover.newSeason);
 
   return {
     ...base,
     updatedAt: delta.updatedAt,
-    clubs: nextClubs,
-    staff: nextStaff,
-    referees: nextReferees,
+    clubs: rollover ? rollover.clubs : nextClubs,
+    staff: rollover ? rollover.staff : nextStaff,
+    referees: rollover ? rollover.referees : nextReferees,
+    countries: rollover ? rollover.countries : base.countries,
+    competitions: rollover ? rollover.competitions : base.competitions,
+    nationalTeams: rollover
+      ? (rollover.nationalTeams ?? base.nationalTeams)
+      : (delta.nationalTeams ?? base.nationalTeams),
+    internationalCycle: rollover
+      ? (rollover.internationalCycle ?? base.internationalCycle)
+      : (delta.internationalCycle ?? base.internationalCycle),
+    currentSeasonId: rollover ? rollover.newSeason.id : base.currentSeasonId,
     seasons: nextSeasons,
   };
 }

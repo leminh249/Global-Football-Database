@@ -166,5 +166,173 @@
     "competitionId": "competition:rou-liga-i",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:rou-universitatea-cluj",
+    "name": "FC Universitatea Cluj",
+    "shortName": "U Cluj",
+    "countryId": "country:rou",
+    "city": "Cluj-Napoca",
+    "stadium": "Cluj Arena",
+    "capacity": 30201,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rou-universitatea-cluj.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-arges-pitesti",
+    "name": "FC Argeș Pitești",
+    "shortName": "Argeș Pitești",
+    "countryId": "country:rou",
+    "city": "Pitești",
+    "stadium": "Orășenesc Stadium",
+    "capacity": 5948,
+    "founded": 1953,
+    "colors": {
+      "primary": "#6A0DAD",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-arges-pitesti.svg",
+    "reputation": 68,
+    "transferBudget": 3200000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-uta-arad",
+    "name": "FC UTA Arad",
+    "shortName": "UTA Arad",
+    "countryId": "country:rou",
+    "city": "Arad",
+    "stadium": "Francisc von Neuman Stadium",
+    "capacity": 11500,
+    "founded": 1945,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-uta-arad.svg",
+    "reputation": 68,
+    "transferBudget": 3000000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-otelul-galati",
+    "name": "ASC Oțelul Galați",
+    "shortName": "Oțelul Galați",
+    "countryId": "country:rou",
+    "city": "Galați",
+    "stadium": "Oțelul Stadium",
+    "capacity": 13500,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-otelul-galati.svg",
+    "reputation": 67,
+    "transferBudget": 2600000,
+    "wageBudget": 5700000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-botosani",
+    "name": "FC Botoșani",
+    "shortName": "Botoșani",
+    "countryId": "country:rou",
+    "city": "Botoșani",
+    "stadium": "Botoșani Municipal Stadium",
+    "capacity": 7782,
+    "founded": 2001,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#EF0000"
+    },
+    "logo": "/assets/clubs/rou-botosani.svg",
+    "reputation": 66,
+    "transferBudget": 2200000,
+    "wageBudget": 4900000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-csikszereda",
+    "name": "FK Csíkszereda Miercurea Ciuc",
+    "shortName": "Csíkszereda",
+    "countryId": "country:rou",
+    "city": "Miercurea Ciuc",
+    "stadium": "Miercurea Ciuc Municipal Stadium",
+    "capacity": 2480,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rou-csikszereda.svg",
+    "reputation": 65,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-unirea-slobozia",
+    "name": "AFC Unirea Slobozia",
+    "shortName": "Unirea Slobozia",
+    "countryId": "country:rou",
+    "city": "Slobozia",
+    "stadium": "May 1 Stadium",
+    "capacity": 6000,
+    "founded": 1955,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFCC00"
+    },
+    "logo": "/assets/clubs/rou-unirea-slobozia.png",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-metaloglobus",
+    "name": "FC Metaloglobus București",
+    "shortName": "Metaloglobus",
+    "countryId": "country:rou",
+    "city": "Bucharest",
+    "stadium": "Metaloglobus Stadium",
+    "capacity": 1000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#4B0082",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-metaloglobus.svg",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:rou-liga-i",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

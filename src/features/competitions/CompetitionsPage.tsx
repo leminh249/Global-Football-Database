@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { ArrowUpRight, CalendarDays, RotateCcw, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CompetitionLogo, Flag } from '../../components/domain';
 import {
   Badge,
@@ -18,6 +18,7 @@ import {
 import { currentSeason } from '../../domain/selectors';
 import type { ClubId, Competition, CompetitionId, Country, CountryId, GameState, Season } from '../../domain/types';
 import { getMatchWinner } from '../../sim/match/knockout';
+import { isInternationalCompetition } from '../../sim/international';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay } from '../display';
 import { getCompetitionTable } from '../queries';
@@ -117,9 +118,14 @@ function CompetitionCard({
   summary: CompetitionSummary;
 }) {
   const isDormant = competition.type === 'league' && competition.teamCount === 0;
+  const teamNoun = isInternationalCompetition(competition) ? 'teams' : 'clubs';
   const championId = summary.championId;
   const leaderId = championId ?? getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
   const leader = leaderId ? getClubDisplay(game, leaderId).name : null;
+  const isSingleElimPlayoff = competition.format === 'single_elimination';
+  const playoffStatus = isSingleElimPlayoff && summary.total > 0
+    ? (summary.played === summary.total ? 'Complete' : 'In progress')
+    : null;
   const leaderLabel = championId
     ? 'Champion'
     : competition.type === 'continental'
@@ -141,7 +147,7 @@ function CompetitionCard({
                 ? competition.nextTeamCount
                   ? `No clubs yet · Next season: ${competition.nextTeamCount} clubs`
                   : 'No clubs yet'
-                : `${competition.teamCount} clubs`}
+                : `${competition.teamCount} ${teamNoun}`}
               {competition.tier ? ` · Tier ${competition.tier}` : ''}
             </p>
           </div>
@@ -154,10 +160,10 @@ function CompetitionCard({
 
       <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/50 px-3 py-2">
         <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-          {leader ? leaderLabel : 'Season'}
+          {leader ? leaderLabel : playoffStatus ? 'Status' : 'Season'}
         </span>
         <span className="min-w-0 truncate text-xs font-medium text-[var(--text)]">
-          {leader ?? 'Not started'}
+          {leader ?? playoffStatus ?? 'Not started'}
         </span>
       </div>
 
@@ -216,13 +222,57 @@ function CompetitionGroup({
   );
 }
 
+const COMPETITIONS_TABS = new Set(['competitions', 'rankings']);
+const VALID_CATEGORIES = new Set<CompetitionCategory>([
+  'all', 'top', 'second', 'third', 'domestic_cups', 'super_cups', 'continental', 'youth', 'international',
+]);
+
 export function CompetitionsPage() {
   const game = useCareerStore((state) => state.career);
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const [search, setSearch] = useState('');
-  const [confederation, setConfederation] = useState('all');
-  const [countryId, setCountryId] = useState('all');
-  const [category, setCategory] = useState<CompetitionCategory>('all');
+  const updateParams = useCallback(
+    (mutate: (next: URLSearchParams) => void) => {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          mutate(next);
+          return next;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const search = searchParams.get('q') ?? '';
+  const confederation = searchParams.get('conf') ?? 'all';
+  const countryId = searchParams.get('country') ?? 'all';
+  const rawCategory = searchParams.get('category') as CompetitionCategory | null;
+  const category: CompetitionCategory = rawCategory && VALID_CATEGORIES.has(rawCategory) ? rawCategory : 'all';
+  const rawTab = searchParams.get('tab');
+  const activeTab = rawTab && COMPETITIONS_TABS.has(rawTab) ? rawTab : 'competitions';
+
+  const setSearch = useCallback(
+    (value: string) => updateParams((next) => { if (value) next.set('q', value); else next.delete('q'); }),
+    [updateParams],
+  );
+  const setConfederation = useCallback(
+    (value: string) => updateParams((next) => { if (value !== 'all') next.set('conf', value); else next.delete('conf'); }),
+    [updateParams],
+  );
+  const setCountryId = useCallback(
+    (value: string) => updateParams((next) => { if (value !== 'all') next.set('country', value); else next.delete('country'); }),
+    [updateParams],
+  );
+  const setCategory = useCallback(
+    (value: CompetitionCategory) => updateParams((next) => { if (value !== 'all') next.set('category', value); else next.delete('category'); }),
+    [updateParams],
+  );
+  const setActiveTab = useCallback(
+    (value: string) => updateParams((next) => { if (value !== 'competitions') next.set('tab', value); else next.delete('tab'); }),
+    [updateParams],
+  );
 
   const allCompetitions = useMemo(
     () => (game ? Object.values(game.competitions) : []),
@@ -283,7 +333,7 @@ export function CompetitionsPage() {
       });
     }
     return list;
-  }, [search, confederation, countryId, category, game]);
+  }, [search, confederation, countryId, category, game, setSearch, setConfederation, setCountryId, setCategory]);
 
   const filtered = useMemo(() => {
     if (!game) return [];
@@ -399,10 +449,12 @@ export function CompetitionsPage() {
   }, [allCompetitions, game, season]);
 
   const handleResetFilters = () => {
-    setSearch('');
-    setConfederation('all');
-    setCountryId('all');
-    setCategory('all');
+    updateParams((next) => {
+      next.delete('q');
+      next.delete('conf');
+      next.delete('country');
+      next.delete('category');
+    });
   };
 
   if (!game || !season) return null;
@@ -606,6 +658,8 @@ export function CompetitionsPage() {
       />
 
       <Tabs
+        value={activeTab}
+        onChange={setActiveTab}
         ariaLabel="Competitions view"
         items={[
           {

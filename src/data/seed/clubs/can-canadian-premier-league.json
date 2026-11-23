@@ -166,5 +166,47 @@
     "competitionId": "competition:can-canadian-premier-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:can-fc-supra-quebec",
+    "name": "FC Supra du Québec",
+    "shortName": "Supra",
+    "countryId": "country:can",
+    "city": "Laval",
+    "stadium": "Stade Boréale",
+    "capacity": 5581,
+    "founded": 2025,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/can-fc-supra-quebec.svg",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-fc-edmonton",
+    "name": "FC Edmonton",
+    "shortName": "Edmonton",
+    "countryId": "country:can",
+    "city": "Edmonton",
+    "stadium": "Clarke Stadium",
+    "capacity": 5100,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/can-fc-edmonton.svg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:can-canadian-premier-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

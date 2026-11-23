@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/mli-usfas-bamako.svg",
+    "logo": "/assets/clubs/mli-usfas-bamako.png",
     "reputation": 53,
     "transferBudget": 300000,
     "wageBudget": 950000,
@@ -159,7 +159,7 @@
       "primary": "#0080FF",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mli-bougouni.jpg",
+    "logo": "/assets/clubs/mli-bougouni.png",
     "reputation": 49,
     "transferBudget": 150000,
     "wageBudget": 550000,

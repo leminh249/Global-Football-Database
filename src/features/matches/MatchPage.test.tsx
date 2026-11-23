@@ -115,19 +115,22 @@ describe('MatchPage', () => {
     expect(screen.getByText('55%')).toBeInTheDocument();
   });
 
-  it('renders VAR badge and football event timeline entries including penalties and VAR reviews', () => {
+  it('renders two-sided chronological timeline with stoppage time, additional time pills, score pills without video, and VAR badges', () => {
     const varMatch = makeMatch({
       ...match,
       id: 'match:var',
+      addedTime: { firstHalf: 2, secondHalf: 5 },
       events: [
         { id: 'ev:1', minute: 14, type: 'penalty_miss', clubId: home.id, playerId: homePlayers[1].id },
         { id: 'ev:2', minute: 29, type: 'own_goal', clubId: away.id, playerId: awayPlayers[2].id, scoreAfter: { home: 1, away: 0 } },
         { id: 'ev:3', minute: 41, type: 'var_goal_disallowed', clubId: away.id, playerId: awayPlayers[1].id, detail: 'Offside', scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:ht', minute: 45, type: 'half_time', scoreAfter: { home: 1, away: 0 } },
         { id: 'ev:4', minute: 58, type: 'var_penalty_awarded', clubId: home.id, detail: 'Handball in the box' },
         { id: 'ev:5', minute: 59, type: 'penalty_goal', clubId: home.id, playerId: homePlayers[1].id, scoreAfter: { home: 2, away: 0 } },
         { id: 'ev:6', minute: 72, type: 'second_yellow', clubId: away.id, playerId: awayPlayers[2].id },
         { id: 'ev:7', minute: 80, type: 'injury', clubId: home.id, playerId: homePlayers[2].id, detail: 'Hamstring' },
-        { id: 'ev:8', minute: 90, type: 'full_time', scoreAfter: { home: 2, away: 0 } },
+        { id: 'ev:8', minute: 90, stoppageMinute: 3, type: 'goal', clubId: away.id, playerId: awayPlayers[1].id, relatedPlayerId: awayPlayers[2].id, scoreAfter: { home: 2, away: 1 } },
+        { id: 'ev:9', minute: 90, type: 'full_time', scoreAfter: { home: 2, away: 1 } },
       ],
     });
     const varSeason = makeSeason({
@@ -152,13 +155,96 @@ describe('MatchPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getAllByText('VAR').length).toBeGreaterThanOrEqual(3);
-    expect(screen.getByText(/misses a penalty/i)).toBeInTheDocument();
-    expect(screen.getByText(/scores an own goal/i)).toBeInTheDocument();
-    expect(screen.getByText(/Goal by Away 1 disallowed \(Offside\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/Penalty awarded to Alpha \(Handball in the box\)/i)).toBeInTheDocument();
-    expect(screen.getByText(/scores from the penalty spot/i)).toBeInTheDocument();
-    expect(screen.getByText(/sent off for a second yellow card/i)).toBeInTheDocument();
-    expect(screen.getByText(/is injured \(Hamstring\)/i)).toBeInTheDocument();
+    const timeline = screen.getByRole('list', { name: 'Match timeline' });
+    const homeItems = timeline.querySelectorAll('[data-side="home"]');
+    const awayItems = timeline.querySelectorAll('[data-side="away"]');
+    expect(homeItems.length).toBeGreaterThanOrEqual(4);
+    expect(awayItems.length).toBeGreaterThanOrEqual(4);
+
+    // Additional time pills appear for both halves (even H1 with 0 stoppage events)
+    expect(screen.getByText('Additional time 2')).toBeInTheDocument();
+    expect(screen.getByText('Additional time 5')).toBeInTheDocument();
+
+    // Stoppage minute formatting and chronological order (Additional time 5 before 90'+3 before FT)
+    const timelineText = timeline.textContent ?? '';
+    expect(timelineText).toContain("90'+3");
+    expect(timelineText.indexOf('Additional time 5')).toBeLessThan(timelineText.indexOf("90'+3"));
+    expect(timelineText.indexOf("90'+3")).toBeLessThan(timelineText.indexOf('FT'));
+
+    // VAR badges and concise details
+    expect(screen.getAllByText('VAR').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Offside/i)).toBeInTheDocument();
+    expect(screen.getByText(/Handball in the box/i)).toBeInTheDocument();
+    expect(screen.getByText(/Hamstring/i)).toBeInTheDocument();
+    expect(screen.getByText(/Penalty missed/i)).toBeInTheDocument();
+    expect(screen.getByText(/Own goal/i)).toBeInTheDocument();
+
+    // Legacy match without addedTime should not render Additional time pills
+    expect(timeline.querySelector('[aria-label*="video" i]')).toBeNull();
+  });
+
+  it('renders Injuries & Suspensions section in MatchLineups when lineup absences are present', () => {
+    const injuredHome = makePlayer({
+      id: 'player:h-inj',
+      clubId: home.id,
+      position: 'CB',
+      displayName: 'Injured Defender',
+      firstName: 'Injured',
+      lastName: 'Defender',
+      injury: { type: 'Hamstring', weeksOut: 3, occurredWeek: 1 },
+    });
+    const bannedAway = makePlayer({
+      id: 'player:a-ban',
+      clubId: away.id,
+      position: 'ST',
+      displayName: 'Banned Striker',
+      firstName: 'Banned',
+      lastName: 'Striker',
+      suspensionMatches: 1,
+    });
+    const absenceMatch = makeMatch({
+      ...match,
+      id: 'match:absences',
+      homeLineup: {
+        ...match.homeLineup,
+        absences: [
+          { playerId: injuredHome.id, reason: 'injured', detail: 'Hamstring · 3w' },
+        ],
+      },
+      awayLineup: {
+        ...match.awayLineup,
+        absences: [
+          { playerId: bannedAway.id, reason: 'suspended', detail: 'Suspended (1m)' },
+        ],
+      },
+    });
+    const absSeason = makeSeason({
+      ...season,
+      matches: { [absenceMatch.id]: absenceMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players: { ...players, [injuredHome.id]: injuredHome, [bannedAway.id]: bannedAway },
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [absSeason],
+        currentSeasonId: absSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:absences']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
+    expect(screen.getAllByText('Injuries & Suspensions')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Injured Defender' })).toBeInTheDocument();
+    expect(screen.getByText('Hamstring · 3w')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Banned Striker' })).toBeInTheDocument();
+    expect(screen.getByText('Suspended (1m)')).toBeInTheDocument();
   });
 });

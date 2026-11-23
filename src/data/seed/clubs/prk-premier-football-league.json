@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:prk-april-25",
+    "name": "April 25 Sports Club",
+    "shortName": "April 25",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "Kim Il Sung Stadium",
+    "capacity": 50000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-april-25.svg",
+    "reputation": 70,
+    "transferBudget": 2000000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-ryomyong",
+    "name": "Ryomyong Sports Club",
+    "shortName": "Ryomyong",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "Kim Il Sung Stadium",
+    "capacity": 50000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-ryomyong.png",
+    "reputation": 64,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-kigwancha",
+    "name": "Kigwancha Sports Club",
+    "shortName": "Kigwancha",
+    "countryId": "country:prk",
+    "city": "Sinuiju",
+    "stadium": "Sinuiju Stadium",
+    "capacity": 17500,
+    "founded": 1946,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-kigwancha.png",
+    "reputation": 64,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-amrokkang",
+    "name": "Amrokkang Sports Club",
+    "shortName": "Amrokkang",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "Yanggakdo Stadium",
+    "capacity": 30000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-amrokkang.png",
+    "reputation": 63,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-hwaebul",
+    "name": "Hwaebul Sports Club",
+    "shortName": "Hwaebul",
+    "countryId": "country:prk",
+    "city": "Pochon",
+    "stadium": "Hwaebul Stadium",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/prk-hwaebul.png",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-pyongyang-sc",
+    "name": "Pyongyang Sports Club",
+    "shortName": "P'yongyang",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "Kim Il Sung Stadium",
+    "capacity": 50000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-pyongyang-sc.png",
+    "reputation": 61,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-sobaeksu",
+    "name": "Sobaeksu Sports Club",
+    "shortName": "Sobaeksu",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "Yanggakdo Stadium",
+    "capacity": 30000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/prk-sobaeksu.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-rimyongsu",
+    "name": "Rimyongsu Sports Club",
+    "shortName": "Rimyongsu",
+    "countryId": "country:prk",
+    "city": "Sariwon",
+    "stadium": "Sariwŏn Youth Stadium",
+    "capacity": 35000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-rimyongsu.svg",
+    "reputation": 59,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-jebi",
+    "name": "Jebi Sports Club",
+    "shortName": "Jebi",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "P'yŏngyang City Stadium",
+    "capacity": 10000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-jebi.png",
+    "reputation": 58,
+    "transferBudget": 820000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-kyonggongopsong",
+    "name": "Kyonggongopsong Sports Club",
+    "shortName": "Kyonggongopsong",
+    "countryId": "country:prk",
+    "city": "Pyongyang",
+    "stadium": "P'yŏngyang City Stadium",
+    "capacity": 10000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-kyonggongopsong.svg",
+    "reputation": 56,
+    "transferBudget": 750000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-sonbong",
+    "name": "Sonbong Sports Club",
+    "shortName": "Sonbong",
+    "countryId": "country:prk",
+    "city": "Rason",
+    "stadium": "Rajin Stadium",
+    "capacity": 20000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-sonbong.jpg",
+    "reputation": 55,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:prk-wolmido",
+    "name": "Wolmido Sports Club",
+    "shortName": "Wolmido",
+    "countryId": "country:prk",
+    "city": "Kimch'aek",
+    "stadium": "Kimch'aek Municipal Stadium",
+    "capacity": 30000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/prk-wolmido.png",
+    "reputation": 54,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:prk-premier-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

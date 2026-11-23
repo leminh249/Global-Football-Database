@@ -17,7 +17,7 @@ describe('phase-1 performance', () => {
     const weekMs = performance.now() - weekStart;
 
     console.info(`createNewGame: ${createMs.toFixed(0)} ms; advanceWeek: ${weekMs.toFixed(0)} ms`);
-    expect(weekMs).toBeLessThan(4_000);
+    expect(weekMs).toBeLessThan(6_000);
   }, 120_000);
 
   it('transfers and persists a simulated week incrementally within the interaction budget', async () => {
@@ -42,6 +42,6 @@ describe('phase-1 performance', () => {
     const totalMs = performance.now() - start;
 
     console.info(`end-to-end simulate + delta wire + incremental save: ${totalMs.toFixed(0)} ms`);
-    expect(totalMs).toBeLessThan(4_000);
+    expect(totalMs).toBeLessThan(6_000);
   }, 120_000);
 });

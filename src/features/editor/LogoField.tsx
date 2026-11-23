@@ -48,7 +48,7 @@ export function LogoField({
       <div className="flex items-center gap-4">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
           {value ? (
-            <img src={value} alt={alt} className="h-16 w-16 object-cover" />
+            <img src={value} alt={alt} className="h-16 w-16 object-contain p-1" />
           ) : (
             <span className="px-1 text-center text-[11px] text-[var(--muted)]" aria-label={alt}>
               No logo

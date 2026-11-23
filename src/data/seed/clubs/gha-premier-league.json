@@ -166,5 +166,215 @@
     "competitionId": "competition:gha-premier-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:gha-bibiani-gold-stars",
+    "name": "Bibiani Gold Stars F.C.",
+    "shortName": "Bibiani Gold Stars",
+    "countryId": "country:gha",
+    "city": "Bibiani",
+    "stadium": "Dun's Park",
+    "capacity": 7000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gha-bibiani-gold-stars.png",
+    "reputation": 58,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-dreams-fc",
+    "name": "Dreams F.C.",
+    "shortName": "Dreams",
+    "countryId": "country:gha",
+    "city": "Dawu",
+    "stadium": "Dawu Sports Stadium",
+    "capacity": 5000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-dreams-fc.png",
+    "reputation": 57,
+    "transferBudget": 650000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-bechem-united",
+    "name": "Bechem United F.C.",
+    "shortName": "Bechem United",
+    "countryId": "country:gha",
+    "city": "Bechem",
+    "stadium": "Nana Gyeabour's Park",
+    "capacity": 5000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-bechem-united.png",
+    "reputation": 56,
+    "transferBudget": 600000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-karela-united",
+    "name": "Karela United FC",
+    "shortName": "Karela United",
+    "countryId": "country:gha",
+    "city": "Nalerigu",
+    "stadium": "Naa Sheriga Sports Complex",
+    "capacity": 1000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-karela-united.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-vision-fc",
+    "name": "Vision F.C.",
+    "shortName": "Vision",
+    "countryId": "country:gha",
+    "city": "Tema",
+    "stadium": "Nii Adjei Kraku II Sports Complex",
+    "capacity": 2500,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gha-vision-fc.png",
+    "reputation": 54,
+    "transferBudget": 500000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-heart-of-lions",
+    "name": "Heart of Lions F.C.",
+    "shortName": "Heart of Lions",
+    "countryId": "country:gha",
+    "city": "Kpando",
+    "stadium": "Kpando Stadium",
+    "capacity": 5000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-heart-of-lions.jpg",
+    "reputation": 53,
+    "transferBudget": 460000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-swedru-all-blacks",
+    "name": "Swedru All Blacks F.C.",
+    "shortName": "Swedru All Blacks",
+    "countryId": "country:gha",
+    "city": "Swedru",
+    "stadium": "Swedru Sports Stadium",
+    "capacity": 5000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-swedru-all-blacks.png",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-accra-lions",
+    "name": "Accra Lions FC",
+    "shortName": "Accra Lions",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "Accra Sports Stadium",
+    "capacity": 40000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gha-accra-lions.png",
+    "reputation": 51,
+    "transferBudget": 380000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-legon-cities",
+    "name": "Legon Cities FC",
+    "shortName": "Legon Cities",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "El Wak Stadium",
+    "capacity": 7000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-legon-cities.png",
+    "reputation": 50,
+    "transferBudget": 350000,
+    "wageBudget": 980000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-nsoatreman",
+    "name": "Nsoatreman F.C.",
+    "shortName": "Nsoatreman",
+    "countryId": "country:gha",
+    "city": "Nsoatre",
+    "stadium": "Nana Konamansah Park",
+    "capacity": 2000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-nsoatreman.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 900000,
+    "competitionId": "competition:gha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

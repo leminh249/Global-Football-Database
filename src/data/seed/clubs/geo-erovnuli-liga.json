@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:geo-dinamo-tbilisi",
+    "name": "FC Dinamo Tbilisi",
+    "shortName": "Dinamo Tbilisi",
+    "countryId": "country:geo",
+    "city": "Tbilisi",
+    "stadium": "Boris Paichadze Dinamo Arena",
+    "capacity": 54549,
+    "founded": 1925,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-dinamo-tbilisi.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-dinamo-batumi",
+    "name": "FC Dinamo Batumi",
+    "shortName": "Dinamo Batumi",
+    "countryId": "country:geo",
+    "city": "Batumi",
+    "stadium": "Adjarabet Arena",
+    "capacity": 20000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-dinamo-batumi.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-iberia-1999",
+    "name": "FC Iberia 1999",
+    "shortName": "Iberia 1999",
+    "countryId": "country:geo",
+    "city": "Tbilisi",
+    "stadium": "Mikheil Meskhi Stadium",
+    "capacity": 22754,
+    "founded": 1999,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-iberia-1999.svg",
+    "reputation": 69,
+    "transferBudget": 3900000,
+    "wageBudget": 8600000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-torpedo-kutaisi",
+    "name": "FC Torpedo Kutaisi",
+    "shortName": "Torpedo Kutaisi",
+    "countryId": "country:geo",
+    "city": "Kutaisi",
+    "stadium": "Ramaz Shengelia Stadium",
+    "capacity": 19400,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-torpedo-kutaisi.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-dila-gori",
+    "name": "FC Dila Gori",
+    "shortName": "Dila Gori",
+    "countryId": "country:geo",
+    "city": "Gori",
+    "stadium": "Tengiz Burjanadze Stadium",
+    "capacity": 5000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/geo-dila-gori.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-samgurali",
+    "name": "FC Samgurali Tsqaltubo",
+    "shortName": "Samgurali",
+    "countryId": "country:geo",
+    "city": "Tsqaltubo",
+    "stadium": "26 May Stadium",
+    "capacity": 3500,
+    "founded": 1949,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-samgurali.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-rustavi",
+    "name": "FC Rustavi",
+    "shortName": "Rustavi",
+    "countryId": "country:geo",
+    "city": "Rustavi",
+    "stadium": "Poladi Stadium",
+    "capacity": 10800,
+    "founded": 2017,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-rustavi.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-gagra",
+    "name": "FC Gagra",
+    "shortName": "Gagra",
+    "countryId": "country:geo",
+    "city": "Tbilisi",
+    "stadium": "David Petriashvili Arena",
+    "capacity": 2000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-gagra.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-spaeri",
+    "name": "FC Spaeri",
+    "shortName": "Spaeri",
+    "countryId": "country:geo",
+    "city": "Tbilisi",
+    "stadium": "Mikheil Meskhi Stadium",
+    "capacity": 1000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-spaeri.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:geo-meshakhte",
+    "name": "FC Meshakhte Tkibuli",
+    "shortName": "Meshakhte",
+    "countryId": "country:geo",
+    "city": "Tkibuli",
+    "stadium": "26 May Stadium",
+    "capacity": 3500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/geo-meshakhte.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:geo-erovnuli-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

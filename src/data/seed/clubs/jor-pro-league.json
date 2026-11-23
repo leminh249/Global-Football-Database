@@ -208,5 +208,47 @@
     "competitionId": "competition:jor-pro-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:jor-jor-al-jazeera-amman",
+    "name": "Al-Jazeera Club (Amman)",
+    "shortName": "Al-Jazeera",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "Amman International Stadium",
+    "capacity": 17619,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-jor-al-jazeera-amman.png",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-jor-al-salt",
+    "name": "Al-Salt SC",
+    "shortName": "Al-Salt",
+    "countryId": "country:jor",
+    "city": "Al-Salt",
+    "stadium": "Prince Hussein Bin Abdullah II Stadium",
+    "capacity": 7500,
+    "founded": 1965,
+    "colors": {
+      "primary": "#1E5FD4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jor-jor-al-salt.png",
+    "reputation": 55,
+    "transferBudget": 550000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:jor-pro-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:nep-church-boys-united",
+    "name": "Church Boys United",
+    "shortName": "Church Boys",
+    "countryId": "country:nep",
+    "city": "Lalitpur",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-church-boys-united.png",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-machhindra",
+    "name": "Machhindra Football Club",
+    "shortName": "Machhindra",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-machhindra.png",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-manang-marshyangdi",
+    "name": "Manang Marshyangdi Club",
+    "shortName": "Manang Marshyangdi",
+    "countryId": "country:nep",
+    "city": "Pokhara",
+    "stadium": "Pokhara Stadium",
+    "capacity": 15000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-manang-marshyangdi.png",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-nepal-police",
+    "name": "Nepal Police F.C.",
+    "shortName": "Nepal Police",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-nepal-police.png",
+    "reputation": 55,
+    "transferBudget": 850000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-nepal-army",
+    "name": "Nepal Army F.C.",
+    "shortName": "Nepal Army",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-nepal-army.png",
+    "reputation": 54,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-new-road-team",
+    "name": "New Road Team",
+    "shortName": "New Road Team",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1934,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-new-road-team.png",
+    "reputation": 53,
+    "transferBudget": 750000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-friends-club",
+    "name": "Friends Club",
+    "shortName": "Friends Club",
+    "countryId": "country:nep",
+    "city": "Lalitpur",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-friends-club.png",
+    "reputation": 52,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-jawalakhel-yc",
+    "name": "Jawalakhel YC",
+    "shortName": "Jawalakhel",
+    "countryId": "country:nep",
+    "city": "Lalitpur",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-jawalakhel-yc.png",
+    "reputation": 51,
+    "transferBudget": 650000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-sankata",
+    "name": "Sankata Football Club",
+    "shortName": "Sankata",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-sankata.png",
+    "reputation": 50,
+    "transferBudget": 620000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-satdobato-youth",
+    "name": "Satdobato Youth Club",
+    "shortName": "Satdobato",
+    "countryId": "country:nep",
+    "city": "Lalitpur",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-satdobato-youth.jpg",
+    "reputation": 49,
+    "transferBudget": 590000,
+    "wageBudget": 1480000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-apf-fc",
+    "name": "APF FC",
+    "shortName": "APF",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Halchowk Stadium",
+    "capacity": 3500,
+    "founded": 2001,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-apf-fc.png",
+    "reputation": 48,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-himalayan-sherpa",
+    "name": "Himalayan Sherpa Club",
+    "shortName": "Himalayan Sherpa",
+    "countryId": "country:nep",
+    "city": "Kathmandu",
+    "stadium": "Halchowk Stadium",
+    "capacity": 3500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nep-himalayan-sherpa.png",
+    "reputation": 47,
+    "transferBudget": 530000,
+    "wageBudget": 1330000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-planning-boyz-united",
+    "name": "Planning Boyz United",
+    "shortName": "Planning Boyz",
+    "countryId": "country:nep",
+    "city": "Budhanilkantha",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/nep-planning-boyz-united.svg",
+    "reputation": 46,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nep-shree-bhagwati",
+    "name": "Shree Bhagwati Club",
+    "shortName": "Shree Bhagwati",
+    "countryId": "country:nep",
+    "city": "Tokha",
+    "stadium": "Dasharath Rangasala",
+    "capacity": 15000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/nep-shree-bhagwati.jpg",
+    "reputation": 46,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:nep-a-division-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

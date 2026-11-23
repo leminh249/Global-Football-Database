@@ -412,5 +412,89 @@ describe('schema and referential integrity', () => {
 
       expect(() => assertReferentialIntegrity(state)).not.toThrow();
     });
+
+    it('accepts optional stoppageMinute, addedTime, and lineup absences and rejects out-of-range stoppageMinute', () => {
+      const state = validState();
+      const clubB = makeClub({
+        id: 'club:b',
+        competitionId: 'competition:mini',
+        countryId: 'country:eng',
+        tier: 1,
+      });
+      state.clubs[clubB.id] = clubB;
+      state.seasons[0].competitionClubs['competition:mini'] = ['club:a', 'club:b'];
+
+      const homeStarters = Array.from({ length: 11 }, (_, i) => `player:h${i}`);
+      const awayStarters = Array.from({ length: 11 }, (_, i) => `player:a${i}`);
+      const baseMatch = {
+        id: 'match:1',
+        fixtureId: 'fixture:1',
+        competitionId: 'competition:mini',
+        week: 1,
+        date: '2025-08-16',
+        homeClubId: 'club:a',
+        awayClubId: 'club:b',
+        homeScore: 1,
+        awayScore: 0,
+        homePenaltyScore: null,
+        awayPenaltyScore: null,
+        duration: 90 as const,
+        status: 'completed' as const,
+        homeLineup: {
+          formation: '4-3-3' as const,
+          starters: homeStarters,
+          bench: [],
+          captainId: homeStarters[0],
+          absences: [
+            { playerId: 'player:a', reason: 'injured' as const, detail: 'Hamstring · 2w' },
+          ],
+        },
+        awayLineup: {
+          formation: '4-4-2' as const,
+          starters: awayStarters,
+          bench: [],
+          captainId: awayStarters[0],
+        },
+        homeCoachId: 'staff:a',
+        awayCoachId: 'staff:a',
+        refereeId: 'referee:a',
+        events: [
+          {
+            id: 'ev:1',
+            minute: 90,
+            stoppageMinute: 4,
+            type: 'goal' as const,
+            clubId: 'club:a',
+            playerId: homeStarters[9],
+            scoreAfter: { home: 1, away: 0 },
+          },
+        ],
+        stats: {
+          home: { possession: 50, shots: 10, shotsOnTarget: 4, corners: 5, fouls: 10, offsides: 1, yellowCards: 1, redCards: 0, xg: 1.2 },
+          away: { possession: 50, shots: 8, shotsOnTarget: 2, corners: 3, fouls: 12, offsides: 2, yellowCards: 2, redCards: 0, xg: 0.7 },
+        },
+        playerRatings: { [homeStarters[9]]: 8.0 },
+        addedTime: { firstHalf: 2, secondHalf: 6 },
+      };
+
+      const withNewFields = structuredClone(state);
+      (withNewFields.seasons[0].matches as Record<string, unknown>)['match:1'] = baseMatch;
+      const parsed = gameStateSchema.safeParse(withNewFields);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        const m = parsed.data.seasons[0].matches['match:1'] as typeof baseMatch;
+        expect(m.addedTime).toEqual({ firstHalf: 2, secondHalf: 6 });
+        expect(m.events[0].stoppageMinute).toBe(4);
+        expect(m.homeLineup.absences).toHaveLength(1);
+      }
+
+      const invalidStoppage = structuredClone(withNewFields);
+      (invalidStoppage.seasons[0].matches['match:1'] as typeof baseMatch).events[0].stoppageMinute = 16;
+      expect(gameStateSchema.safeParse(invalidStoppage).success).toBe(false);
+
+      const zeroStoppage = structuredClone(withNewFields);
+      (zeroStoppage.seasons[0].matches['match:1'] as typeof baseMatch).events[0].stoppageMinute = 0;
+      expect(gameStateSchema.safeParse(zeroStoppage).success).toBe(false);
+    });
   });
 });

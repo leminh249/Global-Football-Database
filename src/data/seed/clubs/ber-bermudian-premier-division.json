@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:ber-dandy-town-hornets",
+    "name": "Dandy Town Hornets F.C.",
+    "shortName": "Dandy Town Hornets",
+    "countryId": "country:ber",
+    "city": "Pembroke",
+    "stadium": "St. John's Field",
+    "capacity": 1000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ber-dandy-town-hornets.png",
+    "reputation": 56,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-phc-zebras",
+    "name": "PHC Zebras",
+    "shortName": "PHC Zebras",
+    "countryId": "country:ber",
+    "city": "Warwick",
+    "stadium": "PHC Field",
+    "capacity": 2000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-phc-zebras.svg",
+    "reputation": 55,
+    "transferBudget": 470000,
+    "wageBudget": 1180000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-north-village-rams",
+    "name": "North Village Rams",
+    "shortName": "North Village Rams",
+    "countryId": "country:ber",
+    "city": "Hamilton",
+    "stadium": "Bernard Park",
+    "capacity": 1000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-north-village-rams.png",
+    "reputation": 54,
+    "transferBudget": 430000,
+    "wageBudget": 1080000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-devonshire-cougars",
+    "name": "Devonshire Cougars",
+    "shortName": "Devonshire Cougars",
+    "countryId": "country:ber",
+    "city": "Devonshire",
+    "stadium": "Devonshire Recreation Club",
+    "capacity": 1000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ber-devonshire-cougars.svg",
+    "reputation": 52,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-devonshire-colts",
+    "name": "Devonshire Colts F.C.",
+    "shortName": "Devonshire Colts",
+    "countryId": "country:ber",
+    "city": "Devonshire",
+    "stadium": "Devonshire Recreation Club",
+    "capacity": 1000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-devonshire-colts.png",
+    "reputation": 51,
+    "transferBudget": 350000,
+    "wageBudget": 875000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-st-georges-colts",
+    "name": "St. George's Colts",
+    "shortName": "St. George's Colts",
+    "countryId": "country:ber",
+    "city": "St. George's",
+    "stadium": "Wellington Oval Field",
+    "capacity": 1000,
+    "founded": 1892,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-st-georges-colts.png",
+    "reputation": 50,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-robin-hood-bermuda",
+    "name": "Robin Hood F.C.",
+    "shortName": "Robin Hood",
+    "countryId": "country:ber",
+    "city": "Pembroke",
+    "stadium": "Bermuda National Stadium",
+    "capacity": 8500,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-robin-hood-bermuda.png",
+    "reputation": 49,
+    "transferBudget": 290000,
+    "wageBudget": 725000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-somerset-trojans",
+    "name": "Somerset Trojans",
+    "shortName": "Somerset Trojans",
+    "countryId": "country:ber",
+    "city": "Somerset",
+    "stadium": "Somerset Cricket Club Field",
+    "capacity": 1000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-somerset-trojans.png",
+    "reputation": 48,
+    "transferBudget": 270000,
+    "wageBudget": 675000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-southampton-rangers",
+    "name": "Southampton Rangers S.C.",
+    "shortName": "Southampton Rangers",
+    "countryId": "country:ber",
+    "city": "Southampton",
+    "stadium": "Southampton Oval",
+    "capacity": 1000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ber-southampton-rangers.svg",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 625000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ber-somerset-eagles",
+    "name": "Somerset Eagles R.C.",
+    "shortName": "Somerset Eagles",
+    "countryId": "country:ber",
+    "city": "Sandys",
+    "stadium": "Somerset Cricket Club Field",
+    "capacity": 1000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ber-somerset-eagles.png",
+    "reputation": 46,
+    "transferBudget": 230000,
+    "wageBudget": 575000,
+    "competitionId": "competition:ber-bermudian-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

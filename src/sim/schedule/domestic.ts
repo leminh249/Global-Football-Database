@@ -10,7 +10,7 @@ const CONTINENTAL_MIDWEEK_SET = new Set<number>([
   1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 22, 23, 24, 27, 28, 29, 30, 33,
 ]);
 // Weeks that host domestic cup midweek rounds
-const DOMESTIC_CUP_MIDWEEK_SET = new Set<number>([2, 6, 14, 24, 28, 32]);
+const DOMESTIC_CUP_MIDWEEK_SET = new Set<number>([2, 6, 10, 24, 28, 32]);
 
 export interface DomesticScheduleInput {
   competition: Competition;

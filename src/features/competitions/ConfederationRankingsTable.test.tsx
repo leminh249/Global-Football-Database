@@ -140,6 +140,11 @@ function renderTable(game: GameState) {
 }
 
 describe('ConfederationRankingsTable', () => {
+  it('identifies the target season so projected slots are not confused with current entrants', () => {
+    renderTable(buildFixtureGame());
+    expect(screen.getByText(/Projected entries for 2026\/27/)).toBeInTheDocument();
+  });
+
   it('renders UEFA competition names, separate LP/QP columns, accurate row/footer totals, and accessible zero cells', () => {
     const game = buildFixtureGame();
     const expectedRows = computeAllConfederationRankings(game).UEFA;

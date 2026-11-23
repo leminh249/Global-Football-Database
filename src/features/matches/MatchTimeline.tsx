@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { Link } from 'react-router-dom';
 import {
   InjuryCrossIcon,
   OwnGoalIcon,
@@ -14,8 +15,9 @@ import {
 } from '../../components/domain';
 import { EmptyState } from '../../components/ui';
 import { cn } from '../../domain/format';
-import type { GameState, Match, MatchEvent } from '../../domain/types';
+import type { GameState, Match, MatchEvent, PlayerId } from '../../domain/types';
 import { isVarEventType } from '../../domain/var';
+import { getClubDisplay } from '../display';
 import { getMatchEventLabel } from '../queries';
 
 const NEUTRAL_EVENTS = new Set<MatchEvent['type']>([
@@ -25,6 +27,16 @@ const NEUTRAL_EVENTS = new Set<MatchEvent['type']>([
   'extra_time_end',
   'penalty_shootout_end',
 ]);
+
+const PERIOD_END_EVENTS = new Set<MatchEvent['type']>([
+  'half_time',
+  'extra_time_start',
+  'extra_time_end',
+  'penalty_shootout_end',
+  'full_time',
+]);
+
+const SCORE_EVENTS = new Set<MatchEvent['type']>(['goal', 'penalty_goal', 'own_goal']);
 
 interface EventIconConfig {
   Icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
@@ -80,74 +92,357 @@ function getVarBadgeTone(type: MatchEvent['type']): string {
   }
 }
 
+function getNeutralShortLabel(type: MatchEvent['type'], fallback: string): string {
+  switch (type) {
+    case 'half_time':
+      return 'HT';
+    case 'full_time':
+      return 'FT';
+    case 'extra_time_start':
+      return 'ET';
+    case 'extra_time_end':
+      return 'AET';
+    case 'penalty_shootout_end':
+      return 'PEN';
+    default:
+      return fallback;
+  }
+}
+
+function eventOrderBucket(event: MatchEvent): number {
+  if (PERIOD_END_EVENTS.has(event.type)) return 2;
+  if (event.type === 'note' && event.detail === 'End of 90 minutes') return 2;
+  if (event.stoppageMinute !== undefined) return 1;
+  return 0;
+}
+
+type TimelineItem =
+  | { kind: 'event'; event: MatchEvent }
+  | { kind: 'additional_time'; id: string; minutes: number };
+
+function buildChronologicalItems(match: Match): TimelineItem[] {
+  const sorted = match.events
+    .map((event, index) => ({ event, index }))
+    .sort((a, b) => (
+      a.event.minute - b.event.minute
+      || eventOrderBucket(a.event) - eventOrderBucket(b.event)
+      || (a.event.stoppageMinute ?? 0) - (b.event.stoppageMinute ?? 0)
+      || a.index - b.index
+    ))
+    .map(({ event }) => event);
+
+  const addedByBoundary = new Map<number, number>();
+  if (match.addedTime) {
+    if (match.addedTime.firstHalf > 0) addedByBoundary.set(45, match.addedTime.firstHalf);
+    if (match.addedTime.secondHalf > 0) addedByBoundary.set(90, match.addedTime.secondHalf);
+    if (match.addedTime.extraFirstHalf && match.addedTime.extraFirstHalf > 0) {
+      addedByBoundary.set(105, match.addedTime.extraFirstHalf);
+    }
+    if (match.addedTime.extraSecondHalf && match.addedTime.extraSecondHalf > 0) {
+      addedByBoundary.set(120, match.addedTime.extraSecondHalf);
+    }
+  }
+
+  const emittedBoundaries = new Set<number>();
+  const items: TimelineItem[] = [];
+
+  const maybeEmitBoundary = (boundary: number) => {
+    if (emittedBoundaries.has(boundary)) return;
+    const minutes = addedByBoundary.get(boundary);
+    if (minutes === undefined) return;
+    emittedBoundaries.add(boundary);
+    items.push({ kind: 'additional_time', id: `added-${boundary}`, minutes });
+  };
+
+  for (const event of sorted) {
+    // Emit earlier boundaries if we've moved past them without a period marker (e.g., 105' in ET)
+    for (const boundary of [45, 90, 105, 120]) {
+      if (event.minute > boundary && !emittedBoundaries.has(boundary)) {
+        maybeEmitBoundary(boundary);
+      }
+    }
+
+    // Emit boundary pill right before the first stoppage event at that boundary
+    if (event.stoppageMinute !== undefined && addedByBoundary.has(event.minute)) {
+      maybeEmitBoundary(event.minute);
+    }
+
+    // Emit boundary pill right before a period-ending whistle at that boundary (even with 0 stoppage events)
+    if (eventOrderBucket(event) === 2 && addedByBoundary.has(event.minute)) {
+      maybeEmitBoundary(event.minute);
+    }
+
+    items.push({ kind: 'event', event });
+  }
+
+  return items;
+}
+
+function PlayerNameLink({ state, playerId, muted = false }: { state: GameState; playerId: PlayerId; muted?: boolean }) {
+  const player = state.players[playerId];
+  if (!player) {
+    return <span className={muted ? 'text-[var(--muted)]' : 'font-medium text-[var(--text)]'}>Unknown</span>;
+  }
+  return (
+    <Link
+      to={`/players/${player.id}`}
+      className={cn(
+        'truncate transition-colors hover:text-[var(--accent)]',
+        muted ? 'text-[var(--muted)]' : 'font-medium text-[var(--text)]',
+      )}
+    >
+      {player.displayName}
+    </Link>
+  );
+}
+
+function formatVarCompactText(event: MatchEvent, state: GameState): { primary: string; secondary?: string } {
+  const clubName = event.clubId ? getClubDisplay(state, event.clubId).name : undefined;
+  switch (event.type) {
+    case 'var_goal_disallowed':
+      return { primary: 'Goal disallowed', secondary: event.detail };
+    case 'var_goal_awarded':
+      return { primary: 'Goal stands', secondary: event.detail };
+    case 'var_penalty_awarded':
+      return { primary: clubName ? `Penalty (${clubName})` : 'Penalty awarded', secondary: event.detail };
+    case 'var_penalty_cancelled':
+      return { primary: 'Penalty cancelled', secondary: event.detail };
+    case 'var_red_card':
+      return { primary: 'Red card', secondary: event.detail };
+    case 'var_card_overturned':
+      return { primary: 'Card overturned', secondary: event.detail };
+    default:
+      return { primary: getMatchEventLabel(event, state) };
+  }
+}
+
+function EventMinute({ event }: { event: MatchEvent }) {
+  return (
+    <span className="inline-flex min-w-11 shrink-0 items-baseline justify-center text-xs font-semibold tabular-nums text-[var(--muted)]">
+      <span>{event.minute}&apos;</span>
+      {event.stoppageMinute !== undefined ? (
+        <span className="ml-0.5 text-[10px] font-semibold text-[var(--text)]/80">
+          +{event.stoppageMinute}
+        </span>
+      ) : null}
+    </span>
+  );
+}
+
+function EventRowContent({
+  event,
+  state,
+  isAway,
+}: {
+  event: MatchEvent;
+  state: GameState;
+  isAway: boolean;
+}) {
+  const isVar = isVarEventType(event.type);
+  const score = event.scoreAfter;
+  const showScorePill = SCORE_EVENTS.has(event.type) && score !== undefined;
+
+  const scorePill = showScorePill ? (
+    <span
+      className={cn(
+        'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-bold tabular-nums',
+        event.type === 'own_goal'
+          ? 'border-rose-400/35 bg-rose-400/12 text-rose-300'
+          : 'border-[var(--accent)]/40 bg-[var(--accent)]/12 text-[var(--accent)]',
+      )}
+    >
+      {score.home} - {score.away}
+    </span>
+  ) : null;
+
+  if (isVar) {
+    const varText = formatVarCompactText(event, state);
+    return (
+      <div
+        className={cn(
+          'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm',
+          isAway ? 'flex-row-reverse text-right' : 'text-left',
+        )}
+      >
+        <span
+          className={cn(
+            'inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]',
+            getVarBadgeTone(event.type),
+          )}
+        >
+          VAR
+        </span>
+        {event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null}
+        <span className="font-medium text-[var(--text)]/90">{varText.primary}</span>
+        {varText.secondary ? (
+          <span className="text-xs text-[var(--muted)]">{varText.secondary}</span>
+        ) : null}
+      </div>
+    );
+  }
+
+  let primaryNode: React.ReactNode = null;
+  let secondaryNode: React.ReactNode = null;
+
+  switch (event.type) {
+    case 'goal':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = event.relatedPlayerId ? (
+        <PlayerNameLink state={state} playerId={event.relatedPlayerId} muted />
+      ) : null;
+      break;
+    case 'penalty_goal':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-[var(--muted)]">Penalty</span>;
+      break;
+    case 'own_goal':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-rose-300/80">Own goal</span>;
+      break;
+    case 'penalty_miss':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-[var(--muted)]">Penalty missed</span>;
+      break;
+    case 'penalty_shootout_goal':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = (
+        <span className="text-xs text-[var(--muted)]">
+          {event.shootoutKick ? `Pen #${event.shootoutKick}` : 'Pen scored'}
+        </span>
+      );
+      break;
+    case 'penalty_shootout_miss':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = (
+        <span className="text-xs text-[var(--muted)]">
+          {event.shootoutKick ? `Pen #${event.shootoutKick} missed` : 'Pen missed'}
+        </span>
+      );
+      break;
+    case 'substitution':
+      primaryNode = event.relatedPlayerId ? (
+        <PlayerNameLink state={state} playerId={event.relatedPlayerId} />
+      ) : null;
+      secondaryNode = event.playerId ? (
+        <PlayerNameLink state={state} playerId={event.playerId} muted />
+      ) : null;
+      break;
+    case 'yellow_card':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = event.detail ? (
+        <span className="text-xs text-[var(--muted)]">{event.detail}</span>
+      ) : null;
+      break;
+    case 'second_yellow':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-[var(--muted)]">{event.detail ?? '2nd yellow'}</span>;
+      break;
+    case 'red_card':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-[var(--muted)]">{event.detail ?? 'Red card'}</span>;
+      break;
+    case 'injury':
+      primaryNode = event.playerId ? <PlayerNameLink state={state} playerId={event.playerId} /> : null;
+      secondaryNode = <span className="text-xs text-[var(--muted)]">{event.detail ?? 'Injured'}</span>;
+      break;
+    default:
+      primaryNode = <span className="text-sm text-[var(--text)]">{getMatchEventLabel(event, state)}</span>;
+      break;
+  }
+
+  return (
+    <div
+      className={cn(
+        'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm',
+        isAway ? 'flex-row-reverse text-right' : 'text-left',
+      )}
+    >
+      {scorePill}
+      {primaryNode}
+      {secondaryNode}
+    </div>
+  );
+}
+
 export interface MatchTimelineProps {
   match: Match;
   state: GameState;
 }
 
 export function MatchTimeline({ match, state }: MatchTimelineProps) {
-  const events = match.events
-    .map((event, index) => ({ event, index }))
-    .sort((a, b) => a.event.minute - b.event.minute || a.index - b.index)
-    .map(({ event }) => event);
+  const items = buildChronologicalItems(match);
 
-  if (events.length === 0) {
+  if (items.length === 0) {
     return <EmptyState title="No events recorded." />;
   }
 
   return (
     <ol aria-label="Match timeline" className="space-y-1.5">
-      {events.map((event) => {
-        const label = getMatchEventLabel(event, state);
-
-        if (NEUTRAL_EVENTS.has(event.type)) {
+      {items.map((item) => {
+        if (item.kind === 'additional_time') {
           return (
-            <li key={event.id} className="py-3">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-                <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
-                <span>{label}</span>
-                {event.scoreAfter ? (
-                  <span className="tabular-nums text-[var(--text)]">
-                    {event.scoreAfter.home}–{event.scoreAfter.away}
-                  </span>
-                ) : null}
-                <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
+            <li key={item.id} className="flex justify-center py-1.5">
+              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-2)]/80 px-3 py-0.5 text-[11px] font-medium tabular-nums text-[var(--muted)]">
+                Additional time {item.minutes}
+              </span>
+            </li>
+          );
+        }
+
+        const { event } = item;
+
+        if (NEUTRAL_EVENTS.has(event.type) || (!event.clubId && event.type === 'note')) {
+          const shortLabel = getNeutralShortLabel(event.type, getMatchEventLabel(event, state));
+          return (
+            <li key={event.id} className="py-2.5">
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                <span className="flex flex-1 items-center" aria-hidden="true">
+                  <span className="h-2 w-px bg-[var(--border)]" />
+                  <span className="h-px flex-1 bg-[var(--border)]" />
+                </span>
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span>{shortLabel}</span>
+                  {event.scoreAfter ? (
+                    <span className="tabular-nums text-[var(--text)]">
+                      {event.scoreAfter.home} - {event.scoreAfter.away}
+                    </span>
+                  ) : null}
+                </span>
+                <span className="flex flex-1 items-center" aria-hidden="true">
+                  <span className="h-px flex-1 bg-[var(--border)]" />
+                  <span className="h-2 w-px bg-[var(--border)]" />
+                </span>
               </div>
             </li>
           );
         }
 
+        const isAway = event.clubId === match.awayClubId;
+        const side: 'home' | 'away' = isAway ? 'away' : 'home';
         const { Icon, className } = getEventIcon(event.type);
         const isVar = isVarEventType(event.type);
-        const displayLabel = isVar && label.startsWith('VAR: ') ? label.slice(5) : label;
 
         return (
           <li
             key={event.id}
-            className={cn(
-              'flex items-start gap-3 rounded-lg px-2 py-2',
-              isVar && 'border border-sky-400/20 bg-sky-400/[0.05] px-2.5',
-            )}
+            data-side={side}
+            className="grid grid-cols-1 sm:grid-cols-2"
           >
-            <span className="mt-0.5 inline-flex w-9 shrink-0 justify-center rounded bg-[var(--surface-2)] px-1 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--muted)]">
-              {event.minute}&apos;
-            </span>
-            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center">
-              <Icon className={cn('h-[18px] w-[18px]', className)} aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1 text-sm leading-6 text-[var(--text)]">
-              {isVar ? (
-                <span
-                  className={cn(
-                    'mr-2 inline-flex items-center rounded border px-1.5 py-0.5 align-middle text-[10px] font-bold uppercase tracking-[0.08em]',
-                    getVarBadgeTone(event.type),
-                  )}
-                >
-                  VAR
-                </span>
-              ) : null}
-              <span>{displayLabel}</span>
-            </span>
+            <div
+              className={cn(
+                'flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--surface-2)]/40',
+                isAway
+                  ? 'flex-row-reverse justify-start sm:col-start-2 sm:pl-4'
+                  : 'justify-start sm:col-start-1 sm:pr-4',
+                isVar && 'border border-sky-400/20 bg-sky-400/[0.05] px-2.5',
+              )}
+            >
+              <EventMinute event={event} />
+              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
+                <Icon className={cn('h-[18px] w-[18px]', className)} aria-hidden="true" />
+              </span>
+              <EventRowContent event={event} state={state} isAway={isAway} />
+            </div>
           </li>
         );
       })}

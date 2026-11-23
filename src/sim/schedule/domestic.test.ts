@@ -58,7 +58,7 @@ describe('generateDomesticFixtures', () => {
     const all = competitions
       .filter((competition) => competition.type === 'league')
       .flatMap((competition) => makeFixtures(competition.id));
-    expect(all).toHaveLength(16336);
+    expect(all).toHaveLength(25694);
     expect(new Set(all.map((fixture) => fixture.id)).size).toBe(all.length);
 
     for (const fixture of all) {

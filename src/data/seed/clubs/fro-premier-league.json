@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:fro-ki",
+    "name": "Klaksvíkar Ítróttarfelag",
+    "shortName": "KÍ",
+    "countryId": "country:fro",
+    "city": "Klaksvík",
+    "stadium": "Við Djúpumýrar",
+    "capacity": 4000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-ki.svg",
+    "reputation": 65,
+    "transferBudget": 600000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-hb",
+    "name": "Havnar Bóltfelag",
+    "shortName": "HB",
+    "countryId": "country:fro",
+    "city": "Tórshavn",
+    "stadium": "Gundadalur",
+    "capacity": 5000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-hb.svg",
+    "reputation": 64,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-nsi-runavik",
+    "name": "NSÍ Runavík",
+    "shortName": "NSÍ",
+    "countryId": "country:fro",
+    "city": "Runavík",
+    "stadium": "Við Løkin",
+    "capacity": 2000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-nsi-runavik.svg",
+    "reputation": 63,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-vikingur-gota",
+    "name": "Víkingur Gøta",
+    "shortName": "Víkingur",
+    "countryId": "country:fro",
+    "city": "Norðragøta",
+    "stadium": "Sarpugerði",
+    "capacity": 3000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-vikingur-gota.svg",
+    "reputation": 61,
+    "transferBudget": 420000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-b36-torshavn",
+    "name": "B36 Tórshavn",
+    "shortName": "B36",
+    "countryId": "country:fro",
+    "city": "Tórshavn",
+    "stadium": "Gundadalur",
+    "capacity": 5000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/fro-b36-torshavn.svg",
+    "reputation": 60,
+    "transferBudget": 400000,
+    "wageBudget": 950000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-b68-toftir",
+    "name": "B68 Toftir",
+    "shortName": "B68",
+    "countryId": "country:fro",
+    "city": "Toftir",
+    "stadium": "Svangaskarð",
+    "capacity": 6000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-b68-toftir.svg",
+    "reputation": 56,
+    "transferBudget": 320000,
+    "wageBudget": 750000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-eb-streymur",
+    "name": "EB/Streymur",
+    "shortName": "EB/Streymur",
+    "countryId": "country:fro",
+    "city": "Eiði",
+    "stadium": "í Hólmanum",
+    "capacity": 2000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-eb-streymur.png",
+    "reputation": 55,
+    "transferBudget": 300000,
+    "wageBudget": 700000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-07-vestur",
+    "name": "07 Vestur",
+    "shortName": "07 Vestur",
+    "countryId": "country:fro",
+    "city": "Sørvágur",
+    "stadium": "Á Dungasandi",
+    "capacity": 2000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-07-vestur.svg",
+    "reputation": 54,
+    "transferBudget": 280000,
+    "wageBudget": 650000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-suduroy",
+    "name": "FC Suðuroy",
+    "shortName": "Suðuroy",
+    "countryId": "country:fro",
+    "city": "Vágur",
+    "stadium": "Á Eiðinum",
+    "capacity": 3000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-suduroy.png",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 580000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fro-tb-tvroyri",
+    "name": "Tvøroyrar Bóltfelag",
+    "shortName": "TB",
+    "countryId": "country:fro",
+    "city": "Tvøroyri",
+    "stadium": "Við Stórá",
+    "capacity": 4000,
+    "founded": 1892,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fro-tb-tvroyri.png",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 580000,
+    "competitionId": "competition:fro-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

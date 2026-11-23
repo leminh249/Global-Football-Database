@@ -1,0 +1,233 @@
+[
+  {
+    "id": "club:hkg-kitchee",
+    "name": "Kitchee SC",
+    "shortName": "Kitchee",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Mong Kok Stadium",
+    "capacity": 6664,
+    "founded": 1931,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-kitchee.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-eastern",
+    "name": "Eastern SC",
+    "shortName": "Eastern",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Mong Kok Stadium",
+    "capacity": 6664,
+    "founded": 1932,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-eastern.png",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-lee-man",
+    "name": "Lee Man F.C.",
+    "shortName": "Lee Man",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Mong Kok Stadium",
+    "capacity": 6664,
+    "founded": 2017,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hkg-lee-man.svg",
+    "reputation": 57,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-tai-po",
+    "name": "Tai Po F.C.",
+    "shortName": "Tai Po",
+    "countryId": "country:hkg",
+    "city": "Tai Po",
+    "stadium": "Tai Po Sports Ground",
+    "capacity": 3200,
+    "founded": 2002,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-tai-po.svg",
+    "reputation": 55,
+    "transferBudget": 820000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-rangers",
+    "name": "Hong Kong Rangers F.C.",
+    "shortName": "Rangers",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Tsing Yi Sports Ground",
+    "capacity": 1500,
+    "founded": 1958,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-rangers.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-southern",
+    "name": "Southern District F.C.",
+    "shortName": "Southern",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Aberdeen Sports Ground",
+    "capacity": 9000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-southern.svg",
+    "reputation": 52,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-north-district",
+    "name": "North District F.C.",
+    "shortName": "North District",
+    "countryId": "country:hkg",
+    "city": "Sheung Shui",
+    "stadium": "North District Sports Ground",
+    "capacity": 2500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#800000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-north-district.svg",
+    "reputation": 50,
+    "transferBudget": 550000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-kowloon-city",
+    "name": "Kowloon City District SA",
+    "shortName": "Kowloon City",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Sham Shui Po Sports Ground",
+    "capacity": 2000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-kowloon-city.svg",
+    "reputation": 49,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-eastern-district",
+    "name": "Eastern District SA",
+    "shortName": "Eastern District",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Siu Sai Wan Sports Ground",
+    "capacity": 11981,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-eastern-district.png",
+    "reputation": 48,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-hkfc",
+    "name": "HKFC (football club)",
+    "shortName": "HKFC",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Hong Kong Football Club Stadium",
+    "capacity": 2750,
+    "founded": 1886,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hkg-hkfc.svg",
+    "reputation": 47,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-sha-tin",
+    "name": "Sha Tin SA",
+    "shortName": "Sha Tin",
+    "countryId": "country:hkg",
+    "city": "Sha Tin",
+    "stadium": "Sha Tin Sports Ground",
+    "capacity": 2540,
+    "founded": 1982,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hkg-sha-tin.png",
+    "reputation": 46,
+    "transferBudget": 420000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:hkg-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

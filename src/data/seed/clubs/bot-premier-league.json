@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:bot-gaborone-united",
+    "name": "Gaborone United S.C.",
+    "shortName": "Gaborone United",
+    "countryId": "country:bot",
+    "city": "Gaborone",
+    "stadium": "Botswana National Stadium",
+    "capacity": 22500,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-gaborone-united.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-township-rollers",
+    "name": "Township Rollers F.C.",
+    "shortName": "Township Rollers",
+    "countryId": "country:bot",
+    "city": "Gaborone",
+    "stadium": "Botswana National Stadium",
+    "capacity": 22500,
+    "founded": 1961,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-township-rollers.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-jwaneng-galaxy",
+    "name": "Jwaneng Galaxy F.C.",
+    "shortName": "Jwaneng Galaxy",
+    "countryId": "country:bot",
+    "city": "Jwaneng",
+    "stadium": "Jwaneng Stadium",
+    "capacity": 5000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-jwaneng-galaxy.png",
+    "reputation": 57,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-mochudi-centre-chiefs",
+    "name": "Mochudi Centre Chiefs",
+    "shortName": "Centre Chiefs",
+    "countryId": "country:bot",
+    "city": "Mochudi",
+    "stadium": "Mochudi Stadium",
+    "capacity": 5000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-mochudi-centre-chiefs.png",
+    "reputation": 55,
+    "transferBudget": 900000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-notwane",
+    "name": "Notwane F.C.",
+    "shortName": "Notwane",
+    "countryId": "country:bot",
+    "city": "Gaborone",
+    "stadium": "Botswana National Stadium",
+    "capacity": 22500,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-notwane.png",
+    "reputation": 54,
+    "transferBudget": 850000,
+    "wageBudget": 2125000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-bdf-xi",
+    "name": "Botswana Defence Force XI",
+    "shortName": "BDF XI",
+    "countryId": "country:bot",
+    "city": "Gaborone",
+    "stadium": "Botswana National Stadium",
+    "capacity": 22500,
+    "founded": 1977,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-bdf-xi.png",
+    "reputation": 52,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-extension-gunners",
+    "name": "Extension Gunners FC",
+    "shortName": "Extension Gunners",
+    "countryId": "country:bot",
+    "city": "Lobatse",
+    "stadium": "Lobatse Stadium",
+    "capacity": 10000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bot-extension-gunners.png",
+    "reputation": 50,
+    "transferBudget": 720000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-police-xi",
+    "name": "Police XI",
+    "shortName": "Police XI",
+    "countryId": "country:bot",
+    "city": "Gaborone",
+    "stadium": "Botswana National Stadium",
+    "capacity": 22500,
+    "founded": 1985,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-police-xi.png",
+    "reputation": 49,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-ecco-city-green",
+    "name": "ECCO City Green",
+    "shortName": "ECCO City Green",
+    "countryId": "country:bot",
+    "city": "Francistown",
+    "stadium": "Francistown Stadium",
+    "capacity": 22000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-ecco-city-green.png",
+    "reputation": 47,
+    "transferBudget": 640000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bot-mogoditshane-fighters",
+    "name": "Mogoditshane Fighters",
+    "shortName": "Mogoditshane Fighters",
+    "countryId": "country:bot",
+    "city": "Mogoditshane",
+    "stadium": "Mogoditshane Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bot-mogoditshane-fighters.png",
+    "reputation": 46,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:bot-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "club:ban-bashundhara-kings",
+    "name": "Bashundhara Kings",
+    "shortName": "Bashundhara",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bashundhara Kings Arena",
+    "capacity": 6000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#F37021",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ban-bashundhara-kings.svg",
+    "reputation": 62,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-dhaka-abahani",
+    "name": "Dhaka Abahani",
+    "shortName": "Abahani",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Shaheed Dhirendranath Datta Stadium",
+    "capacity": 18000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-dhaka-abahani.svg",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-dhaka-mohammedan",
+    "name": "Mohammedan SC (Dhaka)",
+    "shortName": "Mohammedan",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Shaheed Dhirendranath Datta Stadium",
+    "capacity": 18000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-dhaka-mohammedan.svg",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-brothers-union",
+    "name": "Brothers Union",
+    "shortName": "Brothers",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Gopalganj Old Stadium",
+    "capacity": 5000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#FF4F00",
+      "secondary": "#5478E3"
+    },
+    "logo": "/assets/clubs/ban-brothers-union.png",
+    "reputation": 55,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-fortis",
+    "name": "Fortis FC",
+    "shortName": "Fortis",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bashundhara Kings Arena",
+    "capacity": 6000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-fortis.png",
+    "reputation": 54,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-bangladesh-police",
+    "name": "Bangladesh Police FC",
+    "shortName": "Police FC",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Shaheed Barkat Stadium",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-bangladesh-police.png",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-rahmatganj",
+    "name": "Rahmatganj MFS",
+    "shortName": "Rahmatganj",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Munshiganj Stadium",
+    "capacity": 10000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-rahmatganj.png",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-arambagh",
+    "name": "Arambagh KS",
+    "shortName": "Arambagh",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Gopalganj Old Stadium",
+    "capacity": 5000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-arambagh.png",
+    "reputation": 50,
+    "transferBudget": 520000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-chattogram-city",
+    "name": "Chattogram City FC",
+    "shortName": "Chattogram City",
+    "countryId": "country:ban",
+    "city": "Chattogram",
+    "stadium": "Munshiganj Stadium",
+    "capacity": 10000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ban-chattogram-city.png",
+    "reputation": 48,
+    "transferBudget": 460000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-city-club",
+    "name": "City Club (football)",
+    "shortName": "City Club",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Shaheed Barkat Stadium",
+    "capacity": 5000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#00A0B0",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-city-club.png",
+    "reputation": 47,
+    "transferBudget": 440000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-dhaka-wanderers",
+    "name": "Dhaka Wanderers Club",
+    "shortName": "Dhaka Wanderers",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Chandpur Stadium",
+    "capacity": 10000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-dhaka-wanderers.png",
+    "reputation": 46,
+    "transferBudget": 420000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-fakirerpool-ymc",
+    "name": "Fakirerpool Young Men's Club",
+    "shortName": "Fakirerpool",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Chandpur Stadium",
+    "capacity": 10000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/ban-fakirerpool-ymc.png",
+    "reputation": 46,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-pwd-sports-club",
+    "name": "PWD Sports Club",
+    "shortName": "PWD",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Shaheed Miraj–Tapan Stadium",
+    "capacity": 5000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-pwd-sports-club.png",
+    "reputation": 46,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:ban-bfl",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

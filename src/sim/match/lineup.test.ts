@@ -129,4 +129,62 @@ describe('selectLineup', () => {
     expect(youthCalledUp.length).toBeGreaterThanOrEqual(1);
     expect(lineup.bench.length + lineup.starters.length).toBe(18);
   });
+
+  it('records injured and suspended players in lineup.absences without duplicating dual-status players', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('absences-squad'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('absences-staff'), seasonYear: 2025 });
+    squad[0] = { ...squad[0], injury: { type: 'Hamstring', weeksOut: 3, occurredWeek: 1 } };
+    squad[1] = { ...squad[1], suspensionMatches: 2 };
+    squad[2] = { ...squad[2], injury: { type: 'Ankle', weeksOut: 1, occurredWeek: 1 }, suspensionMatches: 1 };
+    squad[3] = { ...squad[3], fitness: 10 }; // low fitness only — not injury/suspension
+
+    const lineup = selectLineup({ club, players: squad, staff, rng: createRng('absences-rng') });
+
+    expect(lineup.absences).toBeDefined();
+    const ids = lineup.absences!.map((a) => a.playerId);
+    expect(ids).toContain(squad[0].id);
+    expect(ids).toContain(squad[1].id);
+    expect(ids).toContain(squad[2].id);
+    expect(ids).not.toContain(squad[3].id);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    const injuredEntry = lineup.absences!.find((a) => a.playerId === squad[0].id)!;
+    expect(injuredEntry).toEqual({
+      playerId: squad[0].id,
+      reason: 'injured',
+      detail: 'Hamstring · 3w',
+    });
+
+    const suspendedEntry = lineup.absences!.find((a) => a.playerId === squad[1].id)!;
+    expect(suspendedEntry).toEqual({
+      playerId: squad[1].id,
+      reason: 'suspended',
+      detail: 'Suspended (2m)',
+    });
+
+    const bothEntry = lineup.absences!.find((a) => a.playerId === squad[2].id)!;
+    expect(bothEntry.reason).toBe('injured');
+    expect(bothEntry.detail).toContain('Ankle');
+    expect(bothEntry.detail).toContain('Suspended');
+  });
+
+  it('uses internationalSuspensionMatches when isInternational is true and ignores club-only bans', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('intl-absences'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('intl-staff'), seasonYear: 2025 });
+    squad[0] = { ...squad[0], internationalSuspensionMatches: 1 };
+    squad[1] = { ...squad[1], suspensionMatches: 2 };
+
+    const lineup = selectLineup({
+      club,
+      players: squad,
+      staff,
+      rng: createRng('intl-absences-rng'),
+      isInternational: true,
+    });
+
+    expect([...lineup.starters, ...lineup.bench]).not.toContain(squad[0].id);
+    expect(lineup.absences).toEqual([
+      { playerId: squad[0].id, reason: 'suspended', detail: 'Intl ban (1m)' },
+    ]);
+  });
 });

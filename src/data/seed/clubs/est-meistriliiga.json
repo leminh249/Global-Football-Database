@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:est-fci-levadia",
+    "name": "FCI Levadia Tallinn",
+    "shortName": "Levadia",
+    "countryId": "country:est",
+    "city": "Tallinn",
+    "stadium": "A. Le Coq Arena",
+    "capacity": 14405,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-fci-levadia.png",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-flora",
+    "name": "FC Flora Tallinn",
+    "shortName": "Flora",
+    "countryId": "country:est",
+    "city": "Tallinn",
+    "stadium": "A. Le Coq Arena",
+    "capacity": 14405,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-flora.svg",
+    "reputation": 63,
+    "transferBudget": 3600000,
+    "wageBudget": 7900000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-nomme-kalju",
+    "name": "Nõmme Kalju FC",
+    "shortName": "Nõmme Kalju",
+    "countryId": "country:est",
+    "city": "Tallinn",
+    "stadium": "Kadriorg Stadium",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-nomme-kalju.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-paide",
+    "name": "Paide Linnameeskond",
+    "shortName": "Paide",
+    "countryId": "country:est",
+    "city": "Paide",
+    "stadium": "Paide Linnastaadion",
+    "capacity": 268,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFCC00"
+    },
+    "logo": "/assets/clubs/est-paide.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-narva-trans",
+    "name": "JK Narva Trans",
+    "shortName": "Narva Trans",
+    "countryId": "country:est",
+    "city": "Narva",
+    "stadium": "Kreenholmi Stadium",
+    "capacity": 1065,
+    "founded": 1979,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-narva-trans.svg",
+    "reputation": 57,
+    "transferBudget": 3300000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-tammeka",
+    "name": "Tartu JK Tammeka",
+    "shortName": "Tammeka",
+    "countryId": "country:est",
+    "city": "Tartu",
+    "stadium": "Tamme Stadium",
+    "capacity": 1750,
+    "founded": 1989,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-tammeka.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-kuressaare",
+    "name": "FC Kuressaare",
+    "shortName": "Kuressaare",
+    "countryId": "country:est",
+    "city": "Kuressaare",
+    "stadium": "Kuressaare Linnastaadion",
+    "capacity": 2000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-kuressaare.svg",
+    "reputation": 54,
+    "transferBudget": 3100000,
+    "wageBudget": 6700000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-vaprus",
+    "name": "Pärnu JK Vaprus",
+    "shortName": "Vaprus",
+    "countryId": "country:est",
+    "city": "Pärnu",
+    "stadium": "Pärnu Rannastaadion",
+    "capacity": 1501,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-vaprus.svg",
+    "reputation": 53,
+    "transferBudget": 3000000,
+    "wageBudget": 6600000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-nomme-united",
+    "name": "FC Nõmme United",
+    "shortName": "Nõmme United",
+    "countryId": "country:est",
+    "city": "Tallinn",
+    "stadium": "Männiku Stadium",
+    "capacity": 1000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/est-nomme-united.svg",
+    "reputation": 52,
+    "transferBudget": 2900000,
+    "wageBudget": 6500000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:est-harju",
+    "name": "Harju JK Laagri",
+    "shortName": "Harju",
+    "countryId": "country:est",
+    "city": "Laagri",
+    "stadium": "Laagri Stadium",
+    "capacity": 1000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/est-harju.png",
+    "reputation": 51,
+    "transferBudget": 2900000,
+    "wageBudget": 6400000,
+    "competitionId": "competition:est-meistriliiga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

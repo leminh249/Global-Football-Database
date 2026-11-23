@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:bul-ludogorets",
+    "name": "PFC Ludogorets Razgrad",
+    "shortName": "Ludogorets",
+    "countryId": "country:bul",
+    "city": "Razgrad",
+    "stadium": "Huvepharma Arena",
+    "capacity": 10423,
+    "founded": 2001,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-ludogorets.svg",
+    "reputation": 72,
+    "transferBudget": 4100000,
+    "wageBudget": 9000000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-levski-sofia",
+    "name": "PFC Levski Sofia",
+    "shortName": "Levski",
+    "countryId": "country:bul",
+    "city": "Sofia",
+    "stadium": "Stadion Georgi Asparuhov",
+    "capacity": 17688,
+    "founded": 1914,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-levski-sofia.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-cska-sofia",
+    "name": "PFC CSKA Sofia",
+    "shortName": "CSKA Sofia",
+    "countryId": "country:bul",
+    "city": "Sofia",
+    "stadium": "Stadion Balgarska Armia",
+    "capacity": 18540,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-cska-sofia.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-cska-1948",
+    "name": "FC CSKA 1948 Sofia",
+    "shortName": "CSKA 1948",
+    "countryId": "country:bul",
+    "city": "Bistritsa",
+    "stadium": "Stadion Bistritsa",
+    "capacity": 3000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-cska-1948.svg",
+    "reputation": 64,
+    "transferBudget": 3700000,
+    "wageBudget": 8100000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-lokomotiv-plovdiv",
+    "name": "PFC Lokomotiv Plovdiv",
+    "shortName": "Lokomotiv Plovdiv",
+    "countryId": "country:bul",
+    "city": "Plovdiv",
+    "stadium": "Stadion Hristo Bonev",
+    "capacity": 10000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-lokomotiv-plovdiv.svg",
+    "reputation": 63,
+    "transferBudget": 3600000,
+    "wageBudget": 7900000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-botev-plovdiv",
+    "name": "Botev Plovdiv",
+    "shortName": "Botev Plovdiv",
+    "countryId": "country:bul",
+    "city": "Plovdiv",
+    "stadium": "Stadion Hristo Botev",
+    "capacity": 18777,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-botev-plovdiv.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-cherno-more",
+    "name": "PFC Cherno More Varna",
+    "shortName": "Cherno More",
+    "countryId": "country:bul",
+    "city": "Varna",
+    "stadium": "Stadion Ticha",
+    "capacity": 8250,
+    "founded": 1913,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-cherno-more.svg",
+    "reputation": 61,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-slavia-sofia",
+    "name": "PFC Slavia Sofia",
+    "shortName": "Slavia Sofia",
+    "countryId": "country:bul",
+    "city": "Sofia",
+    "stadium": "Stadion Aleksandar Shalamanov",
+    "capacity": 25000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-slavia-sofia.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-arda",
+    "name": "FC Arda Kardzhali",
+    "shortName": "Arda",
+    "countryId": "country:bul",
+    "city": "Kardzhali",
+    "stadium": "Arena Arda",
+    "capacity": 12000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-arda.svg",
+    "reputation": 59,
+    "transferBudget": 3400000,
+    "wageBudget": 7400000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-lokomotiv-sofia",
+    "name": "FC Lokomotiv 1929 Sofia",
+    "shortName": "Lokomotiv Sofia",
+    "countryId": "country:bul",
+    "city": "Sofia",
+    "stadium": "Stadion Lokomotiv",
+    "capacity": 22000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-lokomotiv-sofia.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-spartak-varna",
+    "name": "FC Spartak Varna",
+    "shortName": "Spartak Varna",
+    "countryId": "country:bul",
+    "city": "Varna",
+    "stadium": "Stadion Spartak",
+    "capacity": 8000,
+    "founded": 1918,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-spartak-varna.svg",
+    "reputation": 57,
+    "transferBudget": 3300000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-botev-vratsa",
+    "name": "POFC Botev Vratsa",
+    "shortName": "Botev Vratsa",
+    "countryId": "country:bul",
+    "city": "Vratsa",
+    "stadium": "Stadion Hristo Botev",
+    "capacity": 25000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-botev-vratsa.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-septemvri",
+    "name": "PFC Septemvri Sofia",
+    "shortName": "Septemvri",
+    "countryId": "country:bul",
+    "city": "Sofia",
+    "stadium": "Vasil Levski National Stadium",
+    "capacity": 43230,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-septemvri.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-dunav",
+    "name": "FC Dunav Ruse",
+    "shortName": "Dunav",
+    "countryId": "country:bul",
+    "city": "Ruse",
+    "stadium": "Gradski stadion",
+    "capacity": 13000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-dunav.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:bul-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

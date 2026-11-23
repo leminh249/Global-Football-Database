@@ -166,5 +166,173 @@
     "competitionId": "competition:cze-first-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:cze-jablonec",
+    "name": "FK Jablonec",
+    "shortName": "Jablonec",
+    "countryId": "country:cze",
+    "city": "Jablonec nad Nisou",
+    "stadium": "Stadion Střelnice",
+    "capacity": 5690,
+    "founded": 1945,
+    "colors": {
+      "primary": "#0B6121",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-jablonec.svg",
+    "reputation": 66,
+    "transferBudget": 2800000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-hradec-kralove",
+    "name": "FC Hradec Králové",
+    "shortName": "Hradec Králové",
+    "countryId": "country:cze",
+    "city": "Hradec Králové",
+    "stadium": "Malšovická aréna",
+    "capacity": 9300,
+    "founded": 1905,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cze-hradec-kralove.png",
+    "reputation": 66,
+    "transferBudget": 2800000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-teplice",
+    "name": "FK Teplice",
+    "shortName": "Teplice",
+    "countryId": "country:cze",
+    "city": "Teplice",
+    "stadium": "Na Stínadlech",
+    "capacity": 17078,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#0033FF"
+    },
+    "logo": "/assets/clubs/cze-teplice.svg",
+    "reputation": 65,
+    "transferBudget": 2400000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-dukla-prague",
+    "name": "FK Dukla Prague",
+    "shortName": "Dukla Prague",
+    "countryId": "country:cze",
+    "city": "Prague",
+    "stadium": "Stadion Juliska",
+    "capacity": 8150,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#800010"
+    },
+    "logo": "/assets/clubs/cze-dukla-prague.png",
+    "reputation": 64,
+    "transferBudget": 2200000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-slovacko",
+    "name": "1. FC Slovácko",
+    "shortName": "Slovácko",
+    "countryId": "country:cze",
+    "city": "Uherské Hradiště",
+    "stadium": "Městský fotbalový stadion Miroslava Valenty",
+    "capacity": 8121,
+    "founded": 1927,
+    "colors": {
+      "primary": "#000060",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-slovacko.svg",
+    "reputation": 64,
+    "transferBudget": 2000000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-zlin",
+    "name": "FC Zlín",
+    "shortName": "Zlín",
+    "countryId": "country:cze",
+    "city": "Zlín",
+    "stadium": "Letná Stadion",
+    "capacity": 5898,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/cze-zlin.svg",
+    "reputation": 63,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-karvina",
+    "name": "MFK Karviná",
+    "shortName": "Karviná",
+    "countryId": "country:cze",
+    "city": "Karviná",
+    "stadium": "Městský stadion",
+    "capacity": 4833,
+    "founded": 2003,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-karvina.svg",
+    "reputation": 63,
+    "transferBudget": 1800000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-pardubice",
+    "name": "FK Pardubice",
+    "shortName": "Pardubice",
+    "countryId": "country:cze",
+    "city": "Pardubice",
+    "stadium": "CFIG Arena",
+    "capacity": 4620,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-pardubice.svg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:cze-first-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

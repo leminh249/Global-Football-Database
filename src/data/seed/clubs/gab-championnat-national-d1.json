@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:gab-as-mangasport",
+    "name": "AS Mangasport",
+    "shortName": "Mangasport",
+    "countryId": "country:gab",
+    "city": "Moanda",
+    "stadium": "Stade Henri Sylvoz",
+    "capacity": 10000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-as-mangasport.png",
+    "reputation": 67,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-as-stade-mandji",
+    "name": "AS Stade Mandji",
+    "shortName": "Stade Mandji",
+    "countryId": "country:gab",
+    "city": "Port-Gentil",
+    "stadium": "Stade Pierre Claver Divounguy",
+    "capacity": 20000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-as-stade-mandji.png",
+    "reputation": 65,
+    "transferBudget": 1800000,
+    "wageBudget": 4500000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-oyem-ac",
+    "name": "Oyem AC",
+    "shortName": "Oyem AC",
+    "countryId": "country:gab",
+    "city": "Oyem",
+    "stadium": "Stade d'Akouakam",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-oyem-ac.svg",
+    "reputation": 64,
+    "transferBudget": 1700000,
+    "wageBudget": 4250000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-fc-105-libreville",
+    "name": "FC 105 Libreville",
+    "shortName": "FC 105",
+    "countryId": "country:gab",
+    "city": "Owendo",
+    "stadium": "Stade Idriss Ngari",
+    "capacity": 20000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-fc-105-libreville.svg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-us-oyem",
+    "name": "US Oyem",
+    "shortName": "US Oyem",
+    "countryId": "country:gab",
+    "city": "Oyem",
+    "stadium": "Stade d'Akouakam",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-us-oyem.jpg",
+    "reputation": 61,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-us-bitam",
+    "name": "US Bitam",
+    "shortName": "US Bitam",
+    "countryId": "country:gab",
+    "city": "Bitam",
+    "stadium": "Stade Gaston Peyrille",
+    "capacity": 20000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-us-bitam.png",
+    "reputation": 60,
+    "transferBudget": 1450000,
+    "wageBudget": 3625000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-lozo-sport",
+    "name": "Lozo Sport",
+    "shortName": "Lozo Sport",
+    "countryId": "country:gab",
+    "city": "Lastoursville",
+    "stadium": "Stade Municipal Tata Migolet",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gab-lozo-sport.png",
+    "reputation": 58,
+    "transferBudget": 1350000,
+    "wageBudget": 3375000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-cercle-mberi-sportif",
+    "name": "Cercle Mbéri Sportif",
+    "shortName": "CMS",
+    "countryId": "country:gab",
+    "city": "Libreville",
+    "stadium": "Stade Augustin Monédan de Sibang",
+    "capacity": 5000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-cercle-mberi-sportif.jpg",
+    "reputation": 57,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-cf-mounana",
+    "name": "CF Mounana",
+    "shortName": "Mounana",
+    "countryId": "country:gab",
+    "city": "Libreville",
+    "stadium": "Stade de la République",
+    "capacity": 5000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-cf-mounana.png",
+    "reputation": 56,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-as-pelican",
+    "name": "AS Pélican",
+    "shortName": "AS Pélican",
+    "countryId": "country:gab",
+    "city": "Lambaréné",
+    "stadium": "Stade Jean Nkoumou",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-as-pelican.png",
+    "reputation": 55,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-missile-fc",
+    "name": "Missile FC",
+    "shortName": "Missile",
+    "countryId": "country:gab",
+    "city": "Libreville",
+    "stadium": "Stade Idriss Ngari",
+    "capacity": 20000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-missile-fc.png",
+    "reputation": 53,
+    "transferBudget": 1050000,
+    "wageBudget": 2625000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gab-usm-libreville",
+    "name": "USM Libreville",
+    "shortName": "USM Libreville",
+    "countryId": "country:gab",
+    "city": "Libreville",
+    "stadium": "Stade Augustin Monédan de Sibang",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gab-usm-libreville.png",
+    "reputation": 52,
+    "transferBudget": 950000,
+    "wageBudget": 2375000,
+    "competitionId": "competition:gab-championnat-national-d1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

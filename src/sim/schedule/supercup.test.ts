@@ -14,18 +14,18 @@ import {
 import { createRng } from '../rng';
 
 describe('Super Cups Scheduling and Simulation', () => {
-  it('loads all 377 competitions with correct type and tier distributions', () => {
+  it('loads all 495 competitions with correct type and tier distributions', () => {
     const competitions = loadCompetitions();
-    expect(competitions).toHaveLength(377);
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(377);
+    expect(competitions).toHaveLength(495);
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(495);
 
     const leagues = competitions.filter((c) => c.type === 'league');
-    expect(leagues).toHaveLength(133);
-    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(107);
+    expect(leagues).toHaveLength(192);
+    expect(leagues.filter((c) => c.tier === 1)).toHaveLength(166);
     expect(leagues.filter((c) => c.tier === 2)).toHaveLength(26);
 
     const cups = competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup');
-    expect(cups).toHaveLength(107);
+    expect(cups).toHaveLength(166);
 
     const superCups = competitions.filter((c) => c.type === 'domestic_super_cup');
     expect(superCups).toHaveLength(107);

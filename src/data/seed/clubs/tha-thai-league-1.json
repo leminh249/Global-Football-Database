@@ -166,5 +166,173 @@
     "competitionId": "competition:tha-thai-league-1",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-ayutthaya-united",
+    "name": "Ayutthaya United F.C.",
+    "shortName": "Ayutthaya Utd",
+    "countryId": "country:tha",
+    "city": "Ayutthaya",
+    "stadium": "Ayutthaya Province Stadium",
+    "capacity": 6000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#031F47",
+      "secondary": "#AC1B1B"
+    },
+    "logo": "/assets/clubs/tha-tha-ayutthaya-united.png",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-kanchanaburi-power",
+    "name": "Kanchanaburi Power F.C.",
+    "shortName": "Kanchanaburi",
+    "countryId": "country:tha",
+    "city": "Kanchanaburi",
+    "stadium": "Kanchanaburi Province Stadium",
+    "capacity": 13000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#ED1B24",
+      "secondary": "#0018A8"
+    },
+    "logo": "/assets/clubs/tha-tha-kanchanaburi-power.png",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-lamphun-warriors",
+    "name": "Lamphun Warriors F.C.",
+    "shortName": "Lamphun Warriors",
+    "countryId": "country:tha",
+    "city": "Lamphun",
+    "stadium": "Lamphun Warriors Stadium",
+    "capacity": 5000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#FF0000"
+    },
+    "logo": "/assets/clubs/tha-tha-lamphun-warriors.png",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-nakhon-ratchasima",
+    "name": "Nakhon Ratchasima F.C.",
+    "shortName": "Nakhon Ratchasima",
+    "countryId": "country:tha",
+    "city": "Nakhon Ratchasima",
+    "stadium": "80th Birthday Stadium",
+    "capacity": 25000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FF4500",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-tha-nakhon-ratchasima.png",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-pt-prachuap",
+    "name": "PT Prachuap F.C.",
+    "shortName": "PT Prachuap",
+    "countryId": "country:tha",
+    "city": "Prachuap Khiri Khan",
+    "stadium": "Sam Ao Stadium",
+    "capacity": 5000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#EC6A2C",
+      "secondary": "#00E600"
+    },
+    "logo": "/assets/clubs/tha-tha-pt-prachuap.png",
+    "reputation": 64,
+    "transferBudget": 1800000,
+    "wageBudget": 4200000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-rayong",
+    "name": "Rayong F.C.",
+    "shortName": "Rayong",
+    "countryId": "country:tha",
+    "city": "Rayong",
+    "stadium": "Rayong Province Stadium",
+    "capacity": 7500,
+    "founded": 2009,
+    "colors": {
+      "primary": "#104EC4",
+      "secondary": "#F6C531"
+    },
+    "logo": "/assets/clubs/tha-tha-rayong.png",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-sukhothai",
+    "name": "Sukhothai F.C.",
+    "shortName": "Sukhothai",
+    "countryId": "country:tha",
+    "city": "Sukhothai",
+    "stadium": "Thalay Luang Stadium",
+    "capacity": 8000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#801322",
+      "secondary": "#58AAA8"
+    },
+    "logo": "/assets/clubs/tha-tha-sukhothai.png",
+    "reputation": 62,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-tha-uthai-thani",
+    "name": "Uthai Thani F.C.",
+    "shortName": "Uthai Thani",
+    "countryId": "country:tha",
+    "city": "Uthai Thani",
+    "stadium": "Uthai Thani Province Stadium",
+    "capacity": 4477,
+    "founded": 1937,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#AFA099"
+    },
+    "logo": "/assets/clubs/tha-tha-uthai-thani.png",
+    "reputation": 63,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:tha-thai-league-1",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

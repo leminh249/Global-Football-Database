@@ -274,6 +274,53 @@ function TeamLineup({
         </ul>
       )}
 
+      {lineup.absences && lineup.absences.length > 0 ? (
+        <>
+          <h3 className="mb-2 mt-5 border-t border-[var(--border)] pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+            Injuries &amp; Suspensions
+          </h3>
+          <ul className="divide-y divide-[var(--border)]/50">
+            {lineup.absences.map((absence) => {
+              const player = state.players[absence.playerId];
+              const country = player ? getCountryDisplay(state, player.nationalityId) : null;
+              const isInjured = absence.reason === 'injured';
+              return (
+                <li key={absence.playerId} className="flex items-center gap-2 py-2 text-sm">
+                  <span className="w-8 shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                    {player ? player.position : '—'}
+                  </span>
+                  {country ? <Flag country={country} width={20} /> : null}
+                  {player ? (
+                    <Link
+                      to={`/players/${player.id}`}
+                      className="min-w-0 flex-1 truncate font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                    >
+                      {player.displayName}
+                    </Link>
+                  ) : (
+                    <span className="min-w-0 flex-1 truncate text-[var(--muted)]">Unknown player</span>
+                  )}
+                  <span
+                    className={
+                      isInjured
+                        ? 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-rose-500/35 bg-rose-500/15 px-2 py-0.5 text-[11px] font-medium text-rose-300'
+                        : 'inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300'
+                    }
+                  >
+                    {isInjured ? (
+                      <InjuryCrossIcon className="h-3 w-3 shrink-0 text-rose-400" aria-hidden="true" />
+                    ) : (
+                      <RedCardIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    )}
+                    <span>{absence.detail}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : null}
+
       <div className="mt-5 space-y-2 border-t border-[var(--border)] pt-4 text-xs">
         <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/70 px-3 py-2">
           <span className="font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">

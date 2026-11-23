@@ -166,5 +166,215 @@
     "competitionId": "competition:ken-premier-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:ken-nairobi-united",
+    "name": "Nairobi United F.C.",
+    "shortName": "Nairobi United",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Kasarani Annex",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-nairobi-united.jpg",
+    "reputation": 48,
+    "transferBudget": 320000,
+    "wageBudget": 850000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-shabana",
+    "name": "Shabana F.C.",
+    "shortName": "Shabana",
+    "countryId": "country:ken",
+    "city": "Kisii",
+    "stadium": "Gusii Stadium",
+    "capacity": 12000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-shabana.jpg",
+    "reputation": 47,
+    "transferBudget": 300000,
+    "wageBudget": 800000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-ulinzi-stars",
+    "name": "Ulinzi Stars F.C.",
+    "shortName": "Ulinzi Stars",
+    "countryId": "country:ken",
+    "city": "Nakuru",
+    "stadium": "Ulinzi Sports Complex",
+    "capacity": 8200,
+    "founded": 1995,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-ulinzi-stars.png",
+    "reputation": 46,
+    "transferBudget": 280000,
+    "wageBudget": 750000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-kariobangi-sharks",
+    "name": "F.C. Kariobangi Sharks",
+    "shortName": "Kariobangi Sharks",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Dandora Stadium",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-kariobangi-sharks.jpg",
+    "reputation": 45,
+    "transferBudget": 260000,
+    "wageBudget": 700000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-mathare-united",
+    "name": "Mathare United F.C.",
+    "shortName": "Mathare United",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Dandora Stadium",
+    "capacity": 4000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-mathare-united.png",
+    "reputation": 44,
+    "transferBudget": 240000,
+    "wageBudget": 650000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-posta-rangers",
+    "name": "Posta Rangers F.C.",
+    "shortName": "Posta Rangers",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Kenyatta Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ken-posta-rangers.png",
+    "reputation": 43,
+    "transferBudget": 220000,
+    "wageBudget": 600000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-mara-sugar",
+    "name": "Mara Sugar FC",
+    "shortName": "Mara Sugar",
+    "countryId": "country:ken",
+    "city": "Narok",
+    "stadium": "Awendo Green Stadium",
+    "capacity": 5000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-mara-sugar.png",
+    "reputation": 42,
+    "transferBudget": 200000,
+    "wageBudget": 550000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-bidco-united",
+    "name": "Bidco United F.C.",
+    "shortName": "Bidco United",
+    "countryId": "country:ken",
+    "city": "Thika",
+    "stadium": "Thika Municipal Stadium",
+    "capacity": 20000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-bidco-united.png",
+    "reputation": 41,
+    "transferBudget": 190000,
+    "wageBudget": 520000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-nairobi-city-stars",
+    "name": "Nairobi City Stars",
+    "shortName": "Nairobi City Stars",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Hope Centre",
+    "capacity": 5000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ken-nairobi-city-stars.png",
+    "reputation": 40,
+    "transferBudget": 180000,
+    "wageBudget": 500000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ken-fc-talanta",
+    "name": "F.C. Talanta",
+    "shortName": "Talanta",
+    "countryId": "country:ken",
+    "city": "Nairobi",
+    "stadium": "Ruaraka Stadium",
+    "capacity": 4000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ken-fc-talanta.jpg",
+    "reputation": 39,
+    "transferBudget": 170000,
+    "wageBudget": 480000,
+    "competitionId": "competition:ken-premier-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:nam-african-stars",
+    "name": "African Stars F.C.",
+    "shortName": "African Stars",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "Sam Nujoma Stadium",
+    "capacity": 10300,
+    "founded": 1952,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-african-stars.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-blue-waters",
+    "name": "Blue Waters F.C.",
+    "shortName": "Blue Waters",
+    "countryId": "country:nam",
+    "city": "Walvis Bay",
+    "stadium": "Kuisebmund Stadium",
+    "capacity": 4000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-blue-waters.png",
+    "reputation": 58,
+    "transferBudget": 1150000,
+    "wageBudget": 2875000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-united-africa-tigers",
+    "name": "United Africa Tigers",
+    "shortName": "UAT Tigers",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "Sam Nujoma Stadium",
+    "capacity": 10300,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nam-united-africa-tigers.png",
+    "reputation": 56,
+    "transferBudget": 1050000,
+    "wageBudget": 2625000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-mighty-gunners",
+    "name": "Mighty Gunners F.C.",
+    "shortName": "Mighty Gunners",
+    "countryId": "country:nam",
+    "city": "Otjiwarongo",
+    "stadium": "Mokati Stadium",
+    "capacity": 1000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-mighty-gunners.png",
+    "reputation": 55,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-young-african",
+    "name": "Young African F.C.",
+    "shortName": "Young African",
+    "countryId": "country:nam",
+    "city": "Gobabis",
+    "stadium": "Legare Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-young-african.png",
+    "reputation": 53,
+    "transferBudget": 920000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-eeshoke-chula-chula",
+    "name": "Eeshoke Chula Chula FC",
+    "shortName": "Chula Chula",
+    "countryId": "country:nam",
+    "city": "Oshikango",
+    "stadium": "Oshakati Independence Stadium",
+    "capacity": 8000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-eeshoke-chula-chula.png",
+    "reputation": 52,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-ongos",
+    "name": "Ongos SC",
+    "shortName": "Ongos",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "Sam Nujoma Stadium",
+    "capacity": 10300,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-ongos.png",
+    "reputation": 50,
+    "transferBudget": 820000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-unam",
+    "name": "UNAM F.C.",
+    "shortName": "UNAM",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "UNAM Stadium",
+    "capacity": 3000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-unam.png",
+    "reputation": 49,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-bucks-buccaneers",
+    "name": "Bucks Buccaneers FC",
+    "shortName": "Bucks Buccaneers",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "Khomasdal Stadium",
+    "capacity": 2000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-bucks-buccaneers.png",
+    "reputation": 48,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-khomas-nampol",
+    "name": "Khomas NAMPOL FC",
+    "shortName": "Khomas NAMPOL",
+    "countryId": "country:nam",
+    "city": "Windhoek",
+    "stadium": "UNAM Stadium",
+    "capacity": 3000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-khomas-nampol.png",
+    "reputation": 47,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-okahandja-united",
+    "name": "Okahandja United FC",
+    "shortName": "Okahandja United",
+    "countryId": "country:nam",
+    "city": "Okahandja",
+    "stadium": "Nau-AIB Stadium",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nam-okahandja-united.png",
+    "reputation": 46,
+    "transferBudget": 660000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nam-young-brazilians",
+    "name": "Young Brazilians F.C.",
+    "shortName": "Young Brazilians",
+    "countryId": "country:nam",
+    "city": "Karasburg",
+    "stadium": "Karasburg Stadium",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nam-young-brazilians.png",
+    "reputation": 46,
+    "transferBudget": 640000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:nam-premiership",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

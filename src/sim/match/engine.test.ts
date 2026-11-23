@@ -273,4 +273,75 @@ describe('simulateMatch', () => {
 
     expect(cafStarterFit).toBeGreaterThan(ofcStarterFit);
   });
+
+  it('simulates stoppage time up to 15 minutes with events before half-time and full-time whistles', () => {
+    let sawFirstHalfStoppageEvent = false;
+    let sawSecondHalfStoppageEvent = false;
+    let sawStoppageGoalOrCard = false;
+
+    for (let i = 0; i < 60; i += 1) {
+      const { match } = simulateMatch({ ...input(`stoppage-sim-${i}`), varEnabled: true });
+      expect(match.addedTime).toBeDefined();
+      expect(match.addedTime!.firstHalf).toBeGreaterThanOrEqual(1);
+      expect(match.addedTime!.firstHalf).toBeLessThanOrEqual(15);
+      expect(match.addedTime!.secondHalf).toBeGreaterThanOrEqual(1);
+      expect(match.addedTime!.secondHalf).toBeLessThanOrEqual(15);
+
+      const htIndex = match.events.findIndex((e) => e.type === 'half_time');
+      const ftIndex = match.events.findIndex((e) => e.type === 'full_time');
+      expect(htIndex).toBeGreaterThanOrEqual(0);
+      expect(ftIndex).toBeGreaterThan(htIndex);
+
+      match.events.forEach((ev, idx) => {
+        if (ev.stoppageMinute !== undefined) {
+          expect(ev.stoppageMinute).toBeGreaterThanOrEqual(1);
+          expect(ev.stoppageMinute).toBeLessThanOrEqual(15);
+          if (ev.minute === 45) {
+            sawFirstHalfStoppageEvent = true;
+            expect(idx).toBeLessThan(htIndex);
+          }
+          if (ev.minute === 90) {
+            sawSecondHalfStoppageEvent = true;
+            expect(idx).toBeGreaterThan(htIndex);
+            expect(idx).toBeLessThan(ftIndex);
+          }
+          if (['goal', 'penalty_goal', 'yellow_card', 'red_card', 'second_yellow'].includes(ev.type)) {
+            sawStoppageGoalOrCard = true;
+          }
+        }
+      });
+    }
+
+    expect(sawFirstHalfStoppageEvent).toBe(true);
+    expect(sawSecondHalfStoppageEvent).toBe(true);
+    expect(sawStoppageGoalOrCard).toBe(true);
+  });
+
+  it('simulates stoppage time during both extra-time halves (105+ and 120+) with VAR enabled', () => {
+    let sawExtraTime = false;
+    for (let i = 0; i < 40; i += 1) {
+      const { match } = simulateMatch({
+        ...input(`stoppage-et-${i}`),
+        varEnabled: true,
+        knockout: { mustProduceWinner: true, aggregateBefore: { home: 0, away: 0 } },
+      });
+      if (match.duration !== 120) continue;
+      sawExtraTime = true;
+      expect(match.addedTime?.extraFirstHalf).toBeGreaterThanOrEqual(1);
+      expect(match.addedTime?.extraFirstHalf).toBeLessThanOrEqual(15);
+      expect(match.addedTime?.extraSecondHalf).toBeGreaterThanOrEqual(1);
+      expect(match.addedTime?.extraSecondHalf).toBeLessThanOrEqual(15);
+
+      const etEndIdx = match.events.findIndex((e) => e.type === 'extra_time_end');
+      const ftIdx = match.events.findIndex((e) => e.type === 'full_time');
+      match.events.forEach((ev, idx) => {
+        if (ev.minute === 120 && ev.stoppageMinute !== undefined) {
+          expect(idx).toBeLessThan(etEndIdx);
+          expect(idx).toBeLessThan(ftIdx);
+        }
+      });
+      break;
+    }
+    expect(sawExtraTime).toBe(true);
+  });
 });

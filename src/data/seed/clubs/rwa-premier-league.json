@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:rwa-apr",
+    "name": "APR F.C.",
+    "shortName": "APR",
+    "countryId": "country:rwa",
+    "city": "Kigali",
+    "stadium": "Amahoro Stadium",
+    "capacity": 30000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-apr.jpg",
+    "reputation": 68,
+    "transferBudget": 2000000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-rayon-sports",
+    "name": "Rayon Sports F.C.",
+    "shortName": "Rayon Sports",
+    "countryId": "country:rwa",
+    "city": "Nyanza",
+    "stadium": "Amahoro Stadium",
+    "capacity": 30000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-rayon-sports.png",
+    "reputation": 66,
+    "transferBudget": 1850000,
+    "wageBudget": 4625000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-as-kigali",
+    "name": "AS Kigali FC",
+    "shortName": "AS Kigali",
+    "countryId": "country:rwa",
+    "city": "Kigali",
+    "stadium": "Amahoro Stadium",
+    "capacity": 30000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-as-kigali.png",
+    "reputation": 64,
+    "transferBudget": 1750000,
+    "wageBudget": 4375000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-kiyovu-sports",
+    "name": "S.C. Kiyovu Sports",
+    "shortName": "Kiyovu Sports",
+    "countryId": "country:rwa",
+    "city": "Kigali",
+    "stadium": "Amahoro Stadium",
+    "capacity": 30000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-kiyovu-sports.jpg",
+    "reputation": 62,
+    "transferBudget": 1600000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-amagaju",
+    "name": "Amagaju F.C.",
+    "shortName": "Amagaju",
+    "countryId": "country:rwa",
+    "city": "Nyamagabe",
+    "stadium": "Nyamagabe Stadium",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-amagaju.png",
+    "reputation": 61,
+    "transferBudget": 1550000,
+    "wageBudget": 3875000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-as-muhanga",
+    "name": "A.S. Muhanga",
+    "shortName": "AS Muhanga",
+    "countryId": "country:rwa",
+    "city": "Muhanga",
+    "stadium": "Muhanga Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-as-muhanga.jpg",
+    "reputation": 60,
+    "transferBudget": 1500000,
+    "wageBudget": 3750000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-etincelles",
+    "name": "Etincelles F.C.",
+    "shortName": "Etincelles",
+    "countryId": "country:rwa",
+    "city": "Gisenyi",
+    "stadium": "Umuganda Stadium",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-etincelles.png",
+    "reputation": 59,
+    "transferBudget": 1450000,
+    "wageBudget": 3625000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-gorilla",
+    "name": "Gorilla F.C. (Rwanda)",
+    "shortName": "Gorilla",
+    "countryId": "country:rwa",
+    "city": "Kigali",
+    "stadium": "Amahoro Stadium",
+    "capacity": 30000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-gorilla.jpg",
+    "reputation": 57,
+    "transferBudget": 1350000,
+    "wageBudget": 3375000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-gicumbi",
+    "name": "Gicumbi F.C.",
+    "shortName": "Gicumbi",
+    "countryId": "country:rwa",
+    "city": "Byumba",
+    "stadium": "Byumba Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rwa-gicumbi.png",
+    "reputation": 56,
+    "transferBudget": 1300000,
+    "wageBudget": 3250000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-marines",
+    "name": "Marines F.C. (Rwanda)",
+    "shortName": "Marines",
+    "countryId": "country:rwa",
+    "city": "Gisenyi",
+    "stadium": "Umuganda Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-marines.jpg",
+    "reputation": 55,
+    "transferBudget": 1250000,
+    "wageBudget": 3125000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-mukura-victory",
+    "name": "Mukura Victory Sports F.C.",
+    "shortName": "Mukura Victory",
+    "countryId": "country:rwa",
+    "city": "Butare",
+    "stadium": "Butare Stadium",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-mukura-victory.png",
+    "reputation": 53,
+    "transferBudget": 1100000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rwa-musanze",
+    "name": "Musanze F.C.",
+    "shortName": "Musanze",
+    "countryId": "country:rwa",
+    "city": "Ruhengeri",
+    "stadium": "Ruhengeri Stadium",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rwa-musanze.jpg",
+    "reputation": 52,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:rwa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

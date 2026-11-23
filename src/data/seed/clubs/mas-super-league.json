@@ -166,5 +166,131 @@
     "competitionId": "competition:mas-super-league",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-dpmm",
+    "name": "DPMM FC",
+    "shortName": "DPMM",
+    "countryId": "country:mas",
+    "city": "Bandar Seri Begawan",
+    "stadium": "Hassanal Bolkiah National Stadium",
+    "capacity": 28000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FFC000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-mas-dpmm.png",
+    "reputation": 57,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-star-city",
+    "name": "Star City F.C.",
+    "shortName": "Star City",
+    "countryId": "country:mas",
+    "city": "Kangar",
+    "stadium": "Tuanku Syed Putra Stadium",
+    "capacity": 20000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-mas-star-city.png",
+    "reputation": 58,
+    "transferBudget": 900000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-kelantan-the-real-warriors",
+    "name": "Kelantan The Real Warriors F.C.",
+    "shortName": "Kelantan TRW",
+    "countryId": "country:mas",
+    "city": "Kota Bharu",
+    "stadium": "Sultan Muhammad IV Stadium",
+    "capacity": 30000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-mas-kelantan-the-real-warriors.png",
+    "reputation": 57,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-kuching-city",
+    "name": "Kuching City F.C.",
+    "shortName": "Kuching City",
+    "countryId": "country:mas",
+    "city": "Kuching",
+    "stadium": "Taha Ariffin Stadium",
+    "capacity": 17584,
+    "founded": 2015,
+    "colors": {
+      "primary": "#00573F",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-mas-kuching-city.jpg",
+    "reputation": 61,
+    "transferBudget": 1100000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-melaka",
+    "name": "Melaka F.C.",
+    "shortName": "Melaka",
+    "countryId": "country:mas",
+    "city": "Malacca City",
+    "stadium": "Hang Jebat Stadium",
+    "capacity": 40000,
+    "founded": 2022,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#000060"
+    },
+    "logo": "/assets/clubs/mas-mas-melaka.png",
+    "reputation": 57,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-mas-negeri-sembilan",
+    "name": "Negeri Sembilan FC",
+    "shortName": "Negeri Sembilan",
+    "countryId": "country:mas",
+    "city": "Seremban",
+    "stadium": "Tuanku Abdul Rahman Stadium",
+    "capacity": 25550,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FFC000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-mas-negeri-sembilan.png",
+    "reputation": 60,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:mas-super-league",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

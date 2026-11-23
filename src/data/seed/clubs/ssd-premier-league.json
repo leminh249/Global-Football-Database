@@ -1,0 +1,254 @@
+[
+  {
+    "id": "club:ssd-jamus",
+    "name": "Jamus SC",
+    "shortName": "Jamus",
+    "countryId": "country:ssd",
+    "city": "Juba",
+    "stadium": "Juba Stadium",
+    "capacity": 12000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-jamus.png",
+    "reputation": 60,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-kator",
+    "name": "Kator FC",
+    "shortName": "Kator",
+    "countryId": "country:ssd",
+    "city": "Juba",
+    "stadium": "Juba Stadium",
+    "capacity": 12000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-kator.png",
+    "reputation": 58,
+    "transferBudget": 920000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-el-merriekh",
+    "name": "El-Merriekh SC",
+    "shortName": "El-Merriekh",
+    "countryId": "country:ssd",
+    "city": "Bentiu",
+    "stadium": "Bentiu Stadium",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-el-merriekh.jpg",
+    "reputation": 57,
+    "transferBudget": 860000,
+    "wageBudget": 2150000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-holy-family",
+    "name": "Holy Family FC",
+    "shortName": "Holy Family",
+    "countryId": "country:ssd",
+    "city": "Rumbek",
+    "stadium": "Rumbek Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-holy-family.jpg",
+    "reputation": 56,
+    "transferBudget": 800000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-koryom",
+    "name": "Koryom FC",
+    "shortName": "Koryom",
+    "countryId": "country:ssd",
+    "city": "Bor",
+    "stadium": "Bor Stadium",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ssd-koryom.png",
+    "reputation": 55,
+    "transferBudget": 750000,
+    "wageBudget": 1875000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-al-malakia",
+    "name": "Al-Malakia FC",
+    "shortName": "Al-Malakia",
+    "countryId": "country:ssd",
+    "city": "Juba",
+    "stadium": "Juba Stadium",
+    "capacity": 12000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-al-malakia.png",
+    "reputation": 54,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-salaam-aweil",
+    "name": "Salaam Aweil FC",
+    "shortName": "Salaam Aweil",
+    "countryId": "country:ssd",
+    "city": "Aweil",
+    "stadium": "Aweil Stadium",
+    "capacity": 5000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-salaam-aweil.png",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1625000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-al-hilal-wau",
+    "name": "Al Hilal FC (Wau)",
+    "shortName": "Al Hilal Wau",
+    "countryId": "country:ssd",
+    "city": "Wau",
+    "stadium": "Wau Stadium",
+    "capacity": 5000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-al-hilal-wau.jpg",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-wajuma",
+    "name": "Wajuma SC",
+    "shortName": "Wajuma",
+    "countryId": "country:ssd",
+    "city": "Aweil",
+    "stadium": "Aweil Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-wajuma.png",
+    "reputation": 51,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-young-stars",
+    "name": "Young Stars FC",
+    "shortName": "Young Stars",
+    "countryId": "country:ssd",
+    "city": "Torit",
+    "stadium": "Torit Stadium",
+    "capacity": 3000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-young-stars.jpg",
+    "reputation": 50,
+    "transferBudget": 520000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-lion-hunters",
+    "name": "Lion Hunters FC",
+    "shortName": "Lion Hunters",
+    "countryId": "country:ssd",
+    "city": "Yei",
+    "stadium": "Yei Stadium",
+    "capacity": 3000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-lion-hunters.jpg",
+    "reputation": 50,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ssd-bentiu-city",
+    "name": "Bentiu City SC",
+    "shortName": "Bentiu City",
+    "countryId": "country:ssd",
+    "city": "Bentiu",
+    "stadium": "Bentiu Stadium",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ssd-bentiu-city.jpg",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1125000,
+    "competitionId": "competition:ssd-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

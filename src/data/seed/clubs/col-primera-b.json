@@ -96,7 +96,7 @@
       "primary": "#FDB913",
       "secondary": "#007A33"
     },
-    "logo": "/assets/clubs/col-real-cartagena.svg",
+    "logo": "/assets/clubs/col-real-cartagena.png",
     "reputation": 60,
     "transferBudget": 1000000,
     "wageBudget": 2200000,
@@ -138,7 +138,7 @@
       "primary": "#E30613",
       "secondary": "#007A33"
     },
-    "logo": "/assets/clubs/col-cortulua.jpg",
+    "logo": "/assets/clubs/col-cortulua.png",
     "reputation": 59,
     "transferBudget": 850000,
     "wageBudget": 1900000,

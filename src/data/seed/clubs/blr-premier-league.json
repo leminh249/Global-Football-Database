@@ -1,0 +1,296 @@
+[
+  {
+    "id": "club:blr-dinamo-minsk",
+    "name": "FC Dinamo Minsk",
+    "shortName": "Dinamo Minsk",
+    "countryId": "country:blr",
+    "city": "Minsk",
+    "stadium": "Dinamo Stadium",
+    "capacity": 22246,
+    "founded": 1927,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-dinamo-minsk.svg",
+    "reputation": 70,
+    "transferBudget": 4000000,
+    "wageBudget": 8800000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-maxline-vitebsk",
+    "name": "FC Maxline Vitebsk",
+    "shortName": "Maxline",
+    "countryId": "country:blr",
+    "city": "Vitebsk",
+    "stadium": "Vitebsky Central Sport Complex",
+    "capacity": 8144,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/blr-maxline-vitebsk.svg",
+    "reputation": 66,
+    "transferBudget": 3800000,
+    "wageBudget": 8300000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-isloch",
+    "name": "FC Isloch Minsk Raion",
+    "shortName": "Isloch",
+    "countryId": "country:blr",
+    "city": "Minsk",
+    "stadium": "FC Minsk Stadium",
+    "capacity": 3050,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FF8C00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/blr-isloch.svg",
+    "reputation": 63,
+    "transferBudget": 3600000,
+    "wageBudget": 7900000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-dynamo-brest",
+    "name": "FC Dynamo Brest",
+    "shortName": "Dynamo Brest",
+    "countryId": "country:blr",
+    "city": "Brest",
+    "stadium": "Regional Sport Complex Brestsky",
+    "capacity": 10037,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-dynamo-brest.svg",
+    "reputation": 62,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-neman-grodno",
+    "name": "FC Neman Grodno",
+    "shortName": "Neman",
+    "countryId": "country:blr",
+    "city": "Grodno",
+    "stadium": "Neman Stadium",
+    "capacity": 8479,
+    "founded": 1964,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-neman-grodno.svg",
+    "reputation": 61,
+    "transferBudget": 3500000,
+    "wageBudget": 7700000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-bate-borisov",
+    "name": "FC BATE Borisov",
+    "shortName": "BATE",
+    "countryId": "country:blr",
+    "city": "Borisov",
+    "stadium": "Borisov Arena",
+    "capacity": 13126,
+    "founded": 1973,
+    "colors": {
+      "primary": "#FFCC00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/blr-bate-borisov.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-gomel",
+    "name": "FC Gomel",
+    "shortName": "Gomel",
+    "countryId": "country:blr",
+    "city": "Gomel",
+    "stadium": "Central Stadium",
+    "capacity": 14307,
+    "founded": 1959,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-gomel.svg",
+    "reputation": 60,
+    "transferBudget": 3400000,
+    "wageBudget": 7500000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-vitebsk",
+    "name": "FC Vitebsk",
+    "shortName": "Vitebsk",
+    "countryId": "country:blr",
+    "city": "Vitebsk",
+    "stadium": "Vitebsky Central Sport Complex",
+    "capacity": 8144,
+    "founded": 1962,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-vitebsk.svg",
+    "reputation": 58,
+    "transferBudget": 3300000,
+    "wageBudget": 7300000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-torpedo-belaz",
+    "name": "FC Torpedo-BelAZ Zhodino",
+    "shortName": "Torpedo-BelAZ",
+    "countryId": "country:blr",
+    "city": "Zhodino",
+    "stadium": "Torpedo Stadium",
+    "capacity": 6524,
+    "founded": 1962,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-torpedo-belaz.svg",
+    "reputation": 57,
+    "transferBudget": 3300000,
+    "wageBudget": 7200000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-minsk",
+    "name": "FC Minsk",
+    "shortName": "Minsk",
+    "countryId": "country:blr",
+    "city": "Minsk",
+    "stadium": "Traktar Stadium",
+    "capacity": 5600,
+    "founded": 2006,
+    "colors": {
+      "primary": "#FF8C00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/blr-minsk.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-dnepr-mogilev",
+    "name": "FC Dnepr Mogilev",
+    "shortName": "Dnepr",
+    "countryId": "country:blr",
+    "city": "Mogilev",
+    "stadium": "Spartak Stadium",
+    "capacity": 7350,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-dnepr-mogilev.svg",
+    "reputation": 56,
+    "transferBudget": 3200000,
+    "wageBudget": 7000000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-slavia-mozyr",
+    "name": "FC Slavia Mozyr",
+    "shortName": "Slavia",
+    "countryId": "country:blr",
+    "city": "Mozyr",
+    "stadium": "Yunost Stadium",
+    "capacity": 5300,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-slavia-mozyr.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-arsenal-dzerzhinsk",
+    "name": "FC Arsenal Dzerzhinsk",
+    "shortName": "Arsenal",
+    "countryId": "country:blr",
+    "city": "Dzerzhinsk",
+    "stadium": "City Stadium",
+    "capacity": 1000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-arsenal-dzerzhinsk.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:blr-belshina",
+    "name": "FC Belshina Bobruisk",
+    "shortName": "Belshina",
+    "countryId": "country:blr",
+    "city": "Bobruisk",
+    "stadium": "Spartak Stadium",
+    "capacity": 3700,
+    "founded": 1976,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/blr-belshina.svg",
+    "reputation": 55,
+    "transferBudget": 3100000,
+    "wageBudget": 6800000,
+    "competitionId": "competition:blr-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

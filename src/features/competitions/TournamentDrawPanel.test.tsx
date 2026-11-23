@@ -94,6 +94,18 @@ describe('TournamentDrawPanel', () => {
 
     expect(screen.getByText('Draw will be revealed after the March international break.')).toBeTruthy();
   });
+
+  it('explains when a tournament is not scheduled for the selected season', () => {
+    const { game, season } = drawState(false);
+    season.year = 2026; // Summer 2027 has no FIFA World Cup
+    render(
+      <MemoryRouter>
+        <TournamentDrawPanel game={game} season={season} competition={game.competitions[WC]} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/No FIFA World Cup is scheduled for summer 2027/i)).toBeTruthy();
+  });
 });
 
 describe('getFixtureVenueLabel', () => {

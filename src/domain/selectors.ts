@@ -1,3 +1,4 @@
+import { getAge } from './format';
 import type {
   Club,
   ClubId,
@@ -19,10 +20,14 @@ export function getClubPlayers(
   players: Record<PlayerId, Player>,
   clubId: ClubId,
   squad?: SquadType,
+  onDate?: string,
 ): Player[] {
   return Object.values(players).filter((player) => {
     if (player.clubId !== clubId || player.retired) return false;
-    if (squad === 'u19') return player.squad === 'u19';
+    if (squad === 'u19') {
+      if (player.squad !== 'u19') return false;
+      return onDate ? getAge(player.birthDate, onDate) <= 19 : true;
+    }
     return (player.squad ?? 'senior') === 'senior';
   });
 }
@@ -30,8 +35,9 @@ export function getClubPlayers(
 export function getClubYouthPlayers(
   players: Record<PlayerId, Player>,
   clubId: ClubId,
+  onDate?: string,
 ): Player[] {
-  return getClubPlayers(players, clubId, 'u19');
+  return getClubPlayers(players, clubId, 'u19', onDate);
 }
 
 export function getClubStaff(staff: Record<StaffId, Staff>, clubId: ClubId): Staff[] {

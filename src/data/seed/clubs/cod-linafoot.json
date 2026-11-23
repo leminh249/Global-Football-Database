@@ -96,7 +96,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cod-cs-don-bosco.svg",
+    "logo": "/assets/clubs/cod-cs-don-bosco.png",
     "reputation": 58,
     "transferBudget": 600000,
     "wageBudget": 1800000,
@@ -222,7 +222,7 @@
       "primary": "#E30613",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/cod-sm-sanga-balende.svg",
+    "logo": "/assets/clubs/cod-sm-sanga-balende.png",
     "reputation": 55,
     "transferBudget": 350000,
     "wageBudget": 1150000,

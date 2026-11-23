@@ -341,6 +341,7 @@ const fixtureSchema = z.object({
   isInternational: z.boolean().optional(),
   isNeutralVenue: z.boolean().optional(),
   venueHostId: idSchema.optional(),
+  wcqRound: z.union([z.literal(1), z.literal(2)]).optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
     ctx.addIssue({
@@ -351,6 +352,12 @@ const fixtureSchema = z.object({
   }
 });
 
+const lineupAbsenceSchema = z.object({
+  playerId: idSchema,
+  reason: z.enum(['injured', 'suspended']),
+  detail: z.string().min(1),
+});
+
 const lineupSchema = z.object({
   formation: formationSchema,
   starters: z.array(idSchema).length(11),
@@ -358,6 +365,7 @@ const lineupSchema = z.object({
   // deliberately records the short bench rather than inventing players.
   bench: z.array(idSchema).max(7),
   captainId: idSchema,
+  absences: z.array(lineupAbsenceSchema).optional(),
 }).superRefine((lineup, ctx) => {
   const allIds = [...lineup.starters, ...lineup.bench];
   if (new Set(allIds).size !== allIds.length) {
@@ -388,9 +396,12 @@ const matchStatsSchema = z.object({
   xg: amountSchema,
 });
 
+const stoppageMinuteSchema = z.number().int().min(1).max(15);
+
 const matchEventSchema = z.object({
   id: idSchema,
   minute: z.number().int().min(1).max(120),
+  stoppageMinute: stoppageMinuteSchema.optional(),
   type: matchEventTypeSchema,
   clubId: idSchema.optional(),
   playerId: idSchema.optional(),
@@ -401,6 +412,13 @@ const matchEventSchema = z.object({
     away: countSchema,
   }).optional(),
   shootoutKick: z.number().int().min(1).optional(),
+});
+
+const matchAddedTimeSchema = z.object({
+  firstHalf: stoppageMinuteSchema,
+  secondHalf: stoppageMinuteSchema,
+  extraFirstHalf: stoppageMinuteSchema.optional(),
+  extraSecondHalf: stoppageMinuteSchema.optional(),
 });
 
 const matchSchema = z.object({
@@ -428,6 +446,7 @@ const matchSchema = z.object({
     away: matchStatsSchema,
   }),
   playerRatings: z.record(z.string(), ratingSchema),
+  addedTime: matchAddedTimeSchema.optional(),
 }).superRefine((match, ctx) => {
   if (match.homeClubId === match.awayClubId) {
     ctx.addIssue({
@@ -534,9 +553,18 @@ const internationalCycleSchema = z.object({
   lastHostConfederationIndex: z.number().int().min(-1).max(10),
   qualifierStandings: z.record(z.string(), z.array(standingSchema)),
   qualifierGroups: z.record(z.string(), z.record(z.string(), z.array(idSchema))),
+  qualifierStage: z.record(z.string(), z.enum(['round1', 'round2', 'playoff', 'complete'])).optional(),
+  qualifierRound1Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))).optional(),
+  qualifierRound1Standings: z.record(z.string(), z.array(standingSchema)).optional(),
+  qualifierRound2Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))).optional(),
+  qualifierRound2Standings: z.record(z.string(), z.array(standingSchema)).optional(),
+  qualifierDirectQualified: z.record(z.string(), z.array(idSchema)).optional(),
+  qualifierPlayoffCandidate: z.record(z.string(), idSchema).optional(),
+  continentalQualifiers: z.record(z.string(), z.array(idSchema)).optional(),
   playoffParticipants: z.array(idSchema),
   playoffWinners: z.array(idSchema),
   completedTournaments: z.record(z.string(), idSchema),
+  u20Qualifiers: z.record(z.string(), z.array(idSchema)).optional(),
 });
 
 const gameStateObjectSchema = z.object({

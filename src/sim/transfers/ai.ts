@@ -180,17 +180,6 @@ function largestDeficit(counts: Record<PositionGroup, number>): PositionGroup {
   return target;
 }
 
-function candidateScore(candidate: Candidate, counts: Record<PositionGroup, number>): number {
-  const group = POSITION_GROUP[candidate.player.position];
-  const deficit = Math.max(0, SQUAD_POSITION_QUOTA[group] - counts[group]);
-  const clubBonus = candidate.fromClubId !== null ? 2.5 : 0;
-  return candidate.rating * 0.65
-    + candidate.player.attributes.potential * 0.15
-    - candidate.age * 0.6
-    + deficit * 5
-    + clubBonus;
-}
-
 function removeId(ids: string[], id: string): void {
   const index = ids.indexOf(id);
   if (index >= 0) ids.splice(index, 1);
@@ -376,6 +365,14 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     releasedClubs.add(clubId);
   }
 
+  // Free agents never change their base score during a window, so keep each
+  // position group sorted once instead of re-sorting the whole list per club.
+  for (const group of POSITION_GROUPS) {
+    freeAgentsByGroup[group].sort(
+      (a, b) => b.baseScore - a.baseScore || a.player.id.localeCompare(b.player.id),
+    );
+  }
+
   let signedAnyFreeAgent = false;
 
   for (const clubId of clubIds) {
@@ -394,22 +391,47 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const smallSquad = squad.length < MIN_SQUAD;
     const candidateGroups = smallSquad ? POSITION_GROUPS : [targetGroup];
 
-    const eligibleFreeAgents: Array<{ candidate: Candidate; score: number }> = [];
-    for (let g = 0; g < candidateGroups.length; g += 1) {
-      const groupList = freeAgentsByGroup[candidateGroups[g]];
-      for (let i = 0; i < groupList.length; i += 1) {
-        const candidate = groupList[i];
-        const player = candidate.player;
-        if (player.retired || player.clubId !== null || !freeAgentIds.has(player.id)) continue;
-        if (candidate.minSalary > wageRoom) continue;
-        eligibleFreeAgents.push({ candidate, score: candidateScore(candidate, counts) });
+    // Free agents are pre-sorted by base score. Pull only the next eligible
+    // candidate per club instead of scanning and sorting the whole (ever
+    // growing) free-agent pool for each of thousands of clubs.
+    const freeLists = candidateGroups.map((group) => freeAgentsByGroup[group]);
+    const freeDeficits = candidateGroups.map(
+      (group) => Math.max(0, SQUAD_POSITION_QUOTA[group] - counts[group]) * 5,
+    );
+    const freeIndices = freeLists.map(() => 0);
+    const nextFreeEligible = (): { candidate: Candidate; score: number } | null => {
+      let best: { candidate: Candidate; score: number; group: number } | null = null;
+      for (let g = 0; g < freeLists.length; g += 1) {
+        const list = freeLists[g];
+        let i = freeIndices[g];
+        while (i < list.length) {
+          const candidate = list[i];
+          const player = candidate.player;
+          if (
+            !player.retired
+            && player.clubId === null
+            && freeAgentIds.has(player.id)
+            && candidate.minSalary <= wageRoom
+          ) break;
+          i += 1;
+        }
+        freeIndices[g] = i;
+        if (i >= list.length) continue;
+        const candidate = list[i];
+        const score = candidate.baseScore + freeDeficits[g];
+        if (
+          !best
+          || score > best.score
+          || (score === best.score && candidate.player.id.localeCompare(best.candidate.player.id) < 0)
+        ) {
+          best = { candidate, score, group: g };
+        }
       }
-    }
-    if (eligibleFreeAgents.length > 1) {
-      eligibleFreeAgents.sort(
-        (a, b) => b.score - a.score || a.candidate.player.id.localeCompare(b.candidate.player.id),
-      );
-    }
+      if (!best) return null;
+      freeIndices[best.group] += 1;
+      return { candidate: best.candidate, score: best.score };
+    };
+    let freeHead = nextFreeEligible();
 
     interface GroupCursor {
       groupIndex: GroupIndex;
@@ -492,16 +514,15 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       return cursor;
     });
 
-    let freeIdx = 0;
     while (true) {
       let bestCandidate: Candidate | null = null;
       let bestScore = -Infinity;
       let bestCursor: GroupCursor | null = null;
       let pickedFree = false;
 
-      if (freeIdx < eligibleFreeAgents.length) {
-        bestCandidate = eligibleFreeAgents[freeIdx].candidate;
-        bestScore = eligibleFreeAgents[freeIdx].score;
+      if (freeHead) {
+        bestCandidate = freeHead.candidate;
+        bestScore = freeHead.score;
         pickedFree = true;
       }
 
@@ -523,7 +544,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
       if (!bestCandidate) break;
       if (pickedFree) {
-        freeIdx += 1;
+        freeHead = nextFreeEligible();
       } else if (bestCursor) {
         advanceCursor(bestCursor);
       }

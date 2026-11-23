@@ -9,6 +9,7 @@ import type {
   GameState,
   Season,
 } from '../../domain/types';
+import { SANCTIONED_COUNTRIES } from '../../domain/constants';
 import { getMatchWinner } from '../match/knockout';
 import { CONFEDERATION_PYRAMIDS, type ConfederationPyramidConfig } from './continental';
 
@@ -168,77 +169,98 @@ function computeSeasonEarnedPoints(
 export function buildRankedSlotTable(
   config: ConfederationPyramidConfig,
   rankedLeagueIds: CompetitionId[],
+  leagueClubCounts?: Map<CompetitionId, number>,
 ): {
-  slotTable: Record<CompetitionId, { c1: number; c2: number }>;
+  slotTable: Record<CompetitionId, { c1: number; c2: number; c3: number }>;
   allocations: Map<CompetitionId, LeagueSlotAllocation>;
 } {
   // Extract the confederation's configured slot packages sorted descending by size
   const configuredPackages = Object.values(config.slots)
     .sort((a, b) => b.c1 - a.c1 || b.c2 - a.c2);
 
-  const slotTable: Record<CompetitionId, { c1: number; c2: number }> = {};
-  let totalC1 = 0;
-  let totalC2 = 0;
-
+  const slotTable: Record<CompetitionId, { c1: number; c2: number; c3: number }> = {};
   rankedLeagueIds.forEach((leagueId, index) => {
     const pkg = configuredPackages[index] ?? { c1: 0, c2: 0 };
-    slotTable[leagueId] = { c1: pkg.c1, c2: pkg.c2 };
-    totalC1 += pkg.c1;
-    totalC2 += pkg.c2;
+    slotTable[leagueId] = { c1: pkg.c1, c2: pkg.c2, c3: 0 };
   });
 
-  // Ensure sum matches config.clubCount if some leagues are missing/inactive
-  let idx = 0;
-  while (totalC1 < config.clubCount && rankedLeagueIds.length > 0) {
-    const leagueId = rankedLeagueIds[idx % rankedLeagueIds.length];
-    slotTable[leagueId].c1 += 1;
-    totalC1 += 1;
-    idx += 1;
+  const capacity = (leagueId: CompetitionId) => leagueClubCounts
+    ? (leagueClubCounts.get(leagueId) ?? 0)
+    : Infinity;
+  const available = (leagueId: CompetitionId) => {
+    const slots = slotTable[leagueId];
+    return capacity(leagueId) - slots.c1 - slots.c2 - slots.c3;
+  };
+  // Redistribute unfillable packages instead of cancelling a confederation's cups.
+  for (const tier of ['c1', 'c2'] as const) {
+    for (const leagueId of rankedLeagueIds) {
+      const slots = slotTable[leagueId];
+      const used = tier === 'c1' ? 0 : slots.c1;
+      slots[tier] = Math.min(slots[tier], Math.max(0, capacity(leagueId) - used));
+    }
   }
-  idx = 0;
-  while (totalC2 < config.clubCount && rankedLeagueIds.length > 0) {
-    const leagueId = rankedLeagueIds[idx % rankedLeagueIds.length];
-    slotTable[leagueId].c2 += 1;
-    totalC2 += 1;
-    idx += 1;
+  for (const tier of ['c1', 'c2'] as const) {
+    let remaining = config.clubCount - rankedLeagueIds.reduce((sum, id) => sum + slotTable[id][tier], 0);
+    while (remaining > 0) {
+      const eligible = rankedLeagueIds.filter((id) => available(id) > 0);
+      if (eligible.length === 0) break;
+      for (const leagueId of eligible) {
+        if (remaining === 0) break;
+        slotTable[leagueId][tier] += 1;
+        remaining -= 1;
+      }
+    }
   }
 
-  // Compute Direct vs Qualifying breakdown per league in rank order
+  // Give leagues without C1/C2 access their first continental entry before extras.
+  const c3Priority = [
+    ...rankedLeagueIds.filter((id) => slotTable[id].c1 + slotTable[id].c2 === 0),
+    ...rankedLeagueIds.filter((id) => slotTable[id].c1 + slotTable[id].c2 > 0),
+  ];
+  let remainingC3 = config.clubCount + config.qualifyingTies.c3;
+  for (const leagueId of c3Priority) {
+    if (remainingC3 === 0) break;
+    if (available(leagueId) <= 0) continue;
+    slotTable[leagueId].c3 += 1;
+    remainingC3 -= 1;
+  }
+  while (remainingC3 > 0) {
+    const eligible = rankedLeagueIds.filter((id) => available(id) > 0);
+    if (eligible.length === 0) break;
+    for (const leagueId of eligible) {
+      if (remainingC3 === 0) break;
+      slotTable[leagueId].c3 += 1;
+      remainingC3 -= 1;
+    }
+  }
+
+  // Match the ordered entry pools consumed by splitConfederationQualification:
+  // C2 entrants can start in C1 qualifying, and C3 entrants in C2 qualifying.
   const n = config.clubCount;
   const q1 = config.qualifyingTies.c1;
   const q2 = config.qualifyingTies.c2;
   const q3 = config.qualifyingTies.c3;
-  let remC1Direct = Math.max(0, n - q1);
-  let remC2Direct = Math.max(0, n - q1 - q2);
-  let remC3Total = n + q3;
-  let remC3Direct = Math.max(0, n - q2 - q3);
-
   const allocations = new Map<CompetitionId, LeagueSlotAllocation>();
   for (const leagueId of rankedLeagueIds) {
-    const { c1, c2 } = slotTable[leagueId];
-    const c1Direct = Math.min(c1, remC1Direct);
-    const c1Qual = c1 - c1Direct;
-    remC1Direct -= c1Direct;
-
-    const c2Direct = Math.min(c2, remC2Direct);
-    const c2Qual = c2 - c2Direct;
-    remC2Direct -= c2Direct;
-
-    const c3Total = remC3Total > 0 ? Math.min(remC3Total, Math.max(1, Math.min(2, c1 || 1))) : 0;
-    remC3Total -= c3Total;
-    const c3Direct = Math.min(c3Total, remC3Direct);
-    const c3Qual = c3Total - c3Direct;
-    remC3Direct -= c3Direct;
-
     allocations.set(leagueId, {
-      c1Direct,
-      c1Qual,
-      c2Direct,
-      c2Qual,
-      c3Direct,
-      c3Qual,
+      c1Direct: 0, c1Qual: 0, c2Direct: 0, c2Qual: 0, c3Direct: 0, c3Qual: 0,
     });
   }
+  const pool = (tier: 'c1' | 'c2' | 'c3') => rankedLeagueIds.flatMap(
+    (leagueId) => Array<CompetitionId>(slotTable[leagueId][tier]).fill(leagueId),
+  );
+  const add = (leagueIds: CompetitionId[], key: keyof LeagueSlotAllocation) => {
+    for (const leagueId of leagueIds) allocations.get(leagueId)![key] += 1;
+  };
+  const c1 = pool('c1');
+  const c2 = pool('c2');
+  const c3 = pool('c3');
+  add(c1.slice(0, n - q1), 'c1Direct');
+  add([...c1.slice(n - q1), ...c2.slice(0, q1)], 'c1Qual');
+  add(c2.slice(q1, n - q2), 'c2Direct');
+  add([...c2.slice(n - q2), ...c3.slice(0, q2)], 'c2Qual');
+  add(c3.slice(q2, n - q3), 'c3Direct');
+  add(c3.slice(n - q3), 'c3Qual');
 
   return { slotTable, allocations };
 }
@@ -260,7 +282,10 @@ export function computeConfederationCoefficientTable(
       && comp.tier === 1
       && comp.countryId !== null
       && countrySet.has(comp.countryId)
-      && comp.teamCount > 0,
+      && !SANCTIONED_COUNTRIES.has(comp.countryId)
+      && comp.teamCount > 0
+      && !comp.createdSeasonId
+      && !comp.id.startsWith('competition:custom:'),
   );
 
   const clubsByLeague = new Map<CompetitionId, Club[]>();
@@ -285,8 +310,13 @@ export function computeConfederationCoefficientTable(
   const earnedByYear = new Map<number, Map<CompetitionId, number>>();
   for (const year of years) {
     const season = seasonByYear.get(year);
-    if (season && Object.keys(season.matches).length > 0) {
-      earnedByYear.set(year, computeSeasonEarnedPoints(season, config, clubToLeague));
+    if (season) {
+      const historicalLeagues = new Map(clubToLeague);
+      for (const [competitionId, clubIds] of Object.entries(season.competitionClubs)) {
+        if (input.competitions[competitionId]?.type !== 'league') continue;
+        for (const clubId of clubIds) historicalLeagues.set(clubId, competitionId);
+      }
+      earnedByYear.set(year, computeSeasonEarnedPoints(season, config, historicalLeagues));
     }
   }
 
@@ -317,7 +347,9 @@ export function computeConfederationCoefficientTable(
   );
 
   const rankedIds = rawRows.map((row) => row.competition.id);
-  const { allocations } = buildRankedSlotTable(config, rankedIds);
+  const { allocations } = buildRankedSlotTable(config, rankedIds, new Map(
+    rankedIds.map((id) => [id, (clubsByLeague.get(id) ?? []).filter((club) => club.tier === 1).length]),
+  ));
 
   return rawRows.map((row, index) => ({
     rank: index + 1,

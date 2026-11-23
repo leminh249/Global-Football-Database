@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:ltu-kauno-zalgiris",
+    "name": "FK Kauno Žalgiris",
+    "shortName": "Kauno Žalgiris",
+    "countryId": "country:ltu",
+    "city": "Kaunas",
+    "stadium": "Darius and Girėnas Stadium",
+    "capacity": 15026,
+    "founded": 2005,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ltu-kauno-zalgiris.svg",
+    "reputation": 66,
+    "transferBudget": 1200000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-suduva",
+    "name": "FK Sūduva",
+    "shortName": "Sūduva",
+    "countryId": "country:ltu",
+    "city": "Marijampolė",
+    "stadium": "Marijampolė Football Arena",
+    "capacity": 6523,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ltu-suduva.svg",
+    "reputation": 64,
+    "transferBudget": 900000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-zalgiris",
+    "name": "FK Žalgiris",
+    "shortName": "Žalgiris",
+    "countryId": "country:ltu",
+    "city": "Vilnius",
+    "stadium": "LFF Stadium",
+    "capacity": 5067,
+    "founded": 1947,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-zalgiris.svg",
+    "reputation": 63,
+    "transferBudget": 800000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-transinvest",
+    "name": "FK TransINVEST",
+    "shortName": "TransINVEST",
+    "countryId": "country:ltu",
+    "city": "Galinė",
+    "stadium": "FK Transinvest stadionas",
+    "capacity": 1000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-transinvest.svg",
+    "reputation": 58,
+    "transferBudget": 450000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-banga",
+    "name": "FK Banga Gargždai",
+    "shortName": "Banga",
+    "countryId": "country:ltu",
+    "city": "Gargždai",
+    "stadium": "Gargždai Stadium",
+    "capacity": 2216,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-banga.svg",
+    "reputation": 58,
+    "transferBudget": 420000,
+    "wageBudget": 950000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-dziugas",
+    "name": "FC Džiugas Telšiai",
+    "shortName": "Džiugas",
+    "countryId": "country:ltu",
+    "city": "Telšiai",
+    "stadium": "Telšiai Central Stadium",
+    "capacity": 2069,
+    "founded": 1923,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-dziugas.svg",
+    "reputation": 57,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-panevezys",
+    "name": "FK Panevėžys",
+    "shortName": "Panevėžys",
+    "countryId": "country:ltu",
+    "city": "Panevėžys",
+    "stadium": "Aukštaitija Stadium",
+    "capacity": 6600,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-panevezys.svg",
+    "reputation": 56,
+    "transferBudget": 380000,
+    "wageBudget": 850000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-hegelmann",
+    "name": "FC Hegelmann",
+    "shortName": "Hegelmann",
+    "countryId": "country:ltu",
+    "city": "Raudondvaris",
+    "stadium": "Raudondvaris Stadium",
+    "capacity": 490,
+    "founded": 2016,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ltu-hegelmann.svg",
+    "reputation": 55,
+    "transferBudget": 350000,
+    "wageBudget": 800000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-siauliai",
+    "name": "FA Šiauliai",
+    "shortName": "Šiauliai",
+    "countryId": "country:ltu",
+    "city": "Šiauliai",
+    "stadium": "Savivaldybė Stadium",
+    "capacity": 3017,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-siauliai.svg",
+    "reputation": 54,
+    "transferBudget": 320000,
+    "wageBudget": 700000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ltu-riteriai",
+    "name": "FK Riteriai",
+    "shortName": "Riteriai",
+    "countryId": "country:ltu",
+    "city": "Vilnius",
+    "stadium": "LFF Stadium",
+    "capacity": 5067,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ltu-riteriai.svg",
+    "reputation": 52,
+    "transferBudget": 280000,
+    "wageBudget": 600000,
+    "competitionId": "competition:ltu-a-lyga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

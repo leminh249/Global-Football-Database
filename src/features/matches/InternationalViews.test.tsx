@@ -159,7 +159,8 @@ describe('International integration in MatchPage, PlayerPage, StaffMemberPage', 
       </MemoryRouter>,
     );
 
-    const ntLink = screen.getByRole('link', { name: /Argentina/i });
-    expect(ntLink.getAttribute('href')).toBe('/national-teams/nt:senior:country:arg');
+    const ntLinks = screen.getAllByRole('link', { name: /Argentina/i });
+    expect(ntLinks.length).toBeGreaterThanOrEqual(2);
+    expect(ntLinks.every((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:arg')).toBe(true);
   });
 });

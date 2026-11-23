@@ -24,9 +24,17 @@ export function scheduleFriendliesForBreakWeek(
   const created: Fixture[] = [];
   const existingFixtureIds = new Set(season.fixtures.map((f) => f.id));
 
+  const playoffBusyInWeek = new Set<NationalTeamId>();
+  for (const f of season.fixtures) {
+    if (f.week === week && f.competitionId === 'competition:wcq-intercontinental-playoff') {
+      playoffBusyInWeek.add(f.homeClubId);
+      playoffBusyInWeek.add(f.awayClubId);
+    }
+  }
+
   for (const matchday of [1, 2] as const) {
     const date = getInternationalBreakDate(season.year, week, matchday);
-    const busy = new Set<NationalTeamId>();
+    const busy = new Set<NationalTeamId>(playoffBusyInWeek);
 
     for (const f of season.fixtures) {
       if (f.week === week && f.date === date) {

@@ -166,5 +166,110 @@
     "competitionId": "competition:ind-isl",
     "tier": 1,
     "promotionHistory": []
+  },
+  {
+    "id": "club:ind-ind-inter-kashi",
+    "name": "Inter Kashi FC",
+    "shortName": "Inter Kashi",
+    "countryId": "country:ind",
+    "city": "Varanasi",
+    "stadium": "Kishore Bharati Krirangan",
+    "capacity": 12000,
+    "founded": 2023,
+    "colors": {
+      "primary": "#FA5628",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ind-ind-inter-kashi.svg",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-ind-mohammedan",
+    "name": "Mohammedan Sporting Club",
+    "shortName": "Mohammedan",
+    "countryId": "country:ind",
+    "city": "Kolkata",
+    "stadium": "Kishore Bharati Krirangan",
+    "capacity": 12000,
+    "founded": 1891,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-ind-mohammedan.svg",
+    "reputation": 57,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-ind-northeast-united",
+    "name": "NorthEast United FC",
+    "shortName": "NorthEast United",
+    "countryId": "country:ind",
+    "city": "Guwahati",
+    "stadium": "Indira Gandhi Athletic Stadium",
+    "capacity": 21600,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-ind-northeast-united.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-ind-odisha",
+    "name": "Odisha FC",
+    "shortName": "Odisha",
+    "countryId": "country:ind",
+    "city": "Bhubaneswar",
+    "stadium": "Kalinga Stadium",
+    "capacity": 15000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#A349A4",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ind-ind-odisha.svg",
+    "reputation": 59,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-ind-punjab",
+    "name": "Punjab FC",
+    "shortName": "Punjab FC",
+    "countryId": "country:ind",
+    "city": "Mohali",
+    "stadium": "Jawaharlal Nehru Stadium",
+    "capacity": 60254,
+    "founded": 2020,
+    "colors": {
+      "primary": "#FF7F27",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-ind-punjab.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:ind-isl",
+    "tier": 1,
+    "promotionHistory": []
   }
 ]

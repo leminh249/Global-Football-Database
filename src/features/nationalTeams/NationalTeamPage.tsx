@@ -1,23 +1,31 @@
 import { CalendarDays, Trophy, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ClubLogo,
   Flag,
   FormBadge,
   NationalTeamLogo,
   OvrBadge,
+  PlayerAvailabilityBadges,
   PositionBadge,
   StrengthTierBadge,
 } from '../../components/domain';
-import { Card, EmptyState } from '../../components/ui';
+import { BackButton, Card, EmptyState, Input } from '../../components/ui';
+import { POSITION_GROUP } from '../../domain/constants';
 import { cn, formatRating } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import { nationalTeamIdFor, resolveTeamInfo } from '../../domain/teams';
 import type { Player } from '../../domain/types';
+import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
 import { getCountryDisplay } from '../display';
+import {
+  formatMatchScore,
+  getClubFixtureOutcome,
+  getClubScoreBadgeClasses,
+} from '../matches/scoreFormat';
 
 type Tab = 'squad' | 'fixtures' | 'honors';
 
@@ -134,10 +142,22 @@ function computeSectorRatings(players: Player[]) {
   };
 }
 
+const NATIONAL_TEAM_TABS = new Set<Tab>(['squad', 'fixtures', 'honors']);
+const POSITION_GROUP_ORDER = ['GK', 'DEF', 'MID', 'FWD'] as const;
+
 export function NationalTeamPage() {
   const { nationalTeamId } = useParams<{ nationalTeamId: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [query, setQuery] = useState('');
   const career = useCareerStore((s) => s.career);
-  const [tab, setTab] = useState<Tab>('squad');
+  const rawTab = searchParams.get('tab') as Tab | null;
+  const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
+  const setTab = (nextTab: Tab) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTab === 'squad') next.delete('tab');
+    else next.set('tab', nextTab);
+    setSearchParams(next, { replace: true });
+  };
 
   const nt = nationalTeamId ? career?.nationalTeams?.[nationalTeamId] : undefined;
   const country = nt ? career?.countries[nt.countryId] : undefined;
@@ -147,8 +167,17 @@ export function NationalTeamPage() {
     return nt.squadPlayerIds
       .map((id) => career.players[id])
       .filter(Boolean)
-      .sort((a, b) => getOverallRating(b) - getOverallRating(a));
+      .sort((a, b) =>
+        POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[a.position])
+        - POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[b.position])
+        || getOverallRating(b) - getOverallRating(a)
+        || a.fullName.localeCompare(b.fullName));
   }, [career, nt]);
+
+  const visibleSquadPlayers = useMemo(() => {
+    const q = normalizeText(query);
+    return q ? squadPlayers.filter((p) => normalizeText(p.fullName).includes(q)) : squadPlayers;
+  }, [query, squadPlayers]);
 
   const ratings = useMemo(() => computeSectorRatings(squadPlayers), [squadPlayers]);
 
@@ -174,6 +203,7 @@ export function NationalTeamPage() {
     );
   }
 
+  const season = currentSeason(career);
   const headCoach = nt.headCoachId ? career.staff[nt.headCoachId] : undefined;
   const assistant = nt.assistantCoachId ? career.staff[nt.assistantCoachId] : undefined;
   const otherTier = nt.tier === 'senior' ? 'u20' : 'senior';
@@ -274,6 +304,8 @@ export function NationalTeamPage() {
               </div>
             ) : null}
 
+            <BackButton fallbackTo="/national-teams" fallbackLabel="Back to national teams" />
+
             {otherNt ? (
               <Link
                 to={`/national-teams/${otherNt.id}`}
@@ -330,6 +362,12 @@ export function NationalTeamPage() {
                 const opp = resolveTeamInfo(career, oppId);
                 const myScore = isHome ? m.homeScore : m.awayScore;
                 const oppScore = isHome ? m.awayScore : m.homeScore;
+                const match = m.matchId ? season.matches[m.matchId] : null;
+                const penSuffix = match && match.homePenaltyScore !== null && match.awayPenaltyScore !== null
+                  ? ` (${isHome ? match.homePenaltyScore : match.awayPenaltyScore}–${isHome ? match.awayPenaltyScore : match.homePenaltyScore}p)`
+                  : match && match.duration === 120
+                    ? ' AET'
+                    : '';
                 return (
                   <Link
                     key={m.id}
@@ -339,7 +377,7 @@ export function NationalTeamPage() {
                     <NationalTeamLogo country={opp?.country} tier={opp?.tier} size={20} />
                     <span className="font-medium">{opp?.shortName ?? oppId}</span>
                     <span className="font-semibold tabular-nums">
-                      {myScore}–{oppScore}
+                      {myScore}–{oppScore}{penSuffix}
                     </span>
                   </Link>
                 );
@@ -381,90 +419,111 @@ export function NationalTeamPage() {
               No players currently called up.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead className="border-b border-[var(--border)] bg-[var(--surface-2)]/50 text-xs uppercase tracking-wider text-[var(--muted)]">
-                  <tr>
-                    <th className="px-4 py-3">Pos</th>
-                    <th className="px-4 py-3">Player</th>
-                    <th className="px-4 py-3">Club</th>
-                    <th className="px-4 py-3 text-center">OVR</th>
-                    <th className="px-4 py-3 text-center">Form</th>
-                    <th className="px-4 py-3">Fitness</th>
-                    <th className="px-4 py-3 text-right">Caps</th>
-                    <th className="px-4 py-3 text-right">Goals</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]/60">
-                  {squadPlayers.map((p) => {
-                    const club = p.clubId ? career.clubs[p.clubId] : undefined;
-                    const caps = nt.tier === 'u20' ? (p.u20Caps ?? 0) : (p.internationalCaps ?? 0);
-                    const goals = nt.tier === 'u20' ? (p.u20Goals ?? 0) : (p.internationalGoals ?? 0);
-                    const fit = Math.round(p.fitness);
-                    const fitStyle = fitnessTone(fit);
-
-                    return (
-                      <tr key={p.id} className="transition-colors hover:bg-[var(--surface-2)]/40">
-                        <td className="px-4 py-2.5">
-                          <PositionBadge position={p.position} />
-                        </td>
-                        <td className="px-4 py-2.5 font-medium">
-                          <Link
-                            to={`/players/${p.id}`}
-                            className="text-[var(--text)] hover:text-[var(--accent)]"
-                          >
-                            {p.fullName}
-                          </Link>
-                        </td>
-                        <td className="px-4 py-2.5 text-xs">
-                          {club ? (
-                            <Link
-                              to={`/clubs/${club.id}`}
-                              className="inline-flex items-center gap-2 text-[var(--text)] hover:text-[var(--accent)]"
-                            >
-                              <ClubLogo club={club} size={20} />
-                              <span className="whitespace-nowrap">{club.name}</span>
-                            </Link>
-                          ) : (
-                            <span className="text-[var(--muted)]">Free Agent</span>
-                          )}
-                        </td>
-                        <td className="px-4 py-2.5 text-center">
-                          <OvrBadge value={getOverallRating(p)} size="sm" />
-                        </td>
-                        <td className="px-4 py-2.5 text-center">
-                          <FormMeter form={p.form} />
-                        </td>
-                        <td className="px-4 py-2.5">
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={cn(
-                                'inline-flex min-w-11 items-center justify-center rounded border px-1.5 py-0.5 text-xs font-semibold tabular-nums',
-                                fitStyle.pill,
-                              )}
-                            >
-                              {fit}%
-                            </span>
-                            <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[var(--surface-2)] sm:block">
-                              <div
-                                className={cn('h-full rounded-full', fitStyle.bar)}
-                                style={{ width: `${Math.min(100, Math.max(0, fit))}%` }}
-                              />
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-4 py-2.5 text-right text-xs tabular-nums text-[var(--text)]">
-                          {caps}
-                        </td>
-                        <td className="px-4 py-2.5 text-right text-xs tabular-nums text-[var(--text)]">
-                          {goals}
-                        </td>
+            <>
+              <div className="border-b border-[var(--border)] p-4">
+                <Input
+                  label="Search players"
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Search squad by name..."
+                  className="max-w-sm"
+                />
+              </div>
+              {visibleSquadPlayers.length === 0 ? (
+                <div className="p-8 text-center text-sm text-[var(--muted)]">
+                  No players match your search.
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b border-[var(--border)] bg-[var(--surface-2)]/50 text-xs uppercase tracking-wider text-[var(--muted)]">
+                      <tr>
+                        <th className="px-4 py-3">Pos</th>
+                        <th className="px-4 py-3">Player</th>
+                        <th className="px-4 py-3">Club</th>
+                        <th className="px-4 py-3 text-center">OVR</th>
+                        <th className="px-4 py-3 text-center">Form</th>
+                        <th className="px-4 py-3">Fitness</th>
+                        <th className="px-4 py-3 text-right">Caps</th>
+                        <th className="px-4 py-3 text-right">Goals</th>
                       </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                    </thead>
+                    <tbody className="divide-y divide-[var(--border)]/60">
+                      {visibleSquadPlayers.map((p) => {
+                        const club = p.clubId ? career.clubs[p.clubId] : undefined;
+                        const caps = nt.tier === 'u20' ? (p.u20Caps ?? 0) : (p.internationalCaps ?? 0);
+                        const goals = nt.tier === 'u20' ? (p.u20Goals ?? 0) : (p.internationalGoals ?? 0);
+                        const fit = Math.round(p.fitness);
+                        const fitStyle = fitnessTone(fit);
+
+                        return (
+                          <tr key={p.id} className="transition-colors hover:bg-[var(--surface-2)]/40">
+                            <td className="px-4 py-2.5">
+                              <PositionBadge position={p.position} />
+                            </td>
+                            <td className="px-4 py-2.5 font-medium">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Link
+                                  to={`/players/${p.id}`}
+                                  className="text-[var(--text)] hover:text-[var(--accent)]"
+                                >
+                                  {p.fullName}
+                                </Link>
+                                <PlayerAvailabilityBadges player={p} scope="international" compact />
+                              </div>
+                            </td>
+                            <td className="px-4 py-2.5 text-xs">
+                              {club ? (
+                                <Link
+                                  to={`/clubs/${club.id}`}
+                                  className="inline-flex items-center gap-2 text-[var(--text)] hover:text-[var(--accent)]"
+                                >
+                                  <ClubLogo club={club} size={20} />
+                                  <span className="whitespace-nowrap">{club.name}</span>
+                                </Link>
+                              ) : (
+                                <span className="text-[var(--muted)]">Free Agent</span>
+                              )}
+                            </td>
+                            <td className="px-4 py-2.5 text-center">
+                              <OvrBadge value={getOverallRating(p)} size="sm" />
+                            </td>
+                            <td className="px-4 py-2.5 text-center">
+                              <FormMeter form={p.form} />
+                            </td>
+                            <td className="px-4 py-2.5">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={cn(
+                                    'inline-flex min-w-11 items-center justify-center rounded border px-1.5 py-0.5 text-xs font-semibold tabular-nums',
+                                    fitStyle.pill,
+                                  )}
+                                >
+                                  {fit}%
+                                </span>
+                                <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-[var(--surface-2)] sm:block">
+                                  <div
+                                    className={cn('h-full rounded-full', fitStyle.bar)}
+                                    style={{ width: `${Math.min(100, Math.max(0, fit))}%` }}
+                                  />
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-4 py-2.5 text-right text-xs tabular-nums text-[var(--text)]">
+                              {caps}
+                            </td>
+                            <td className="px-4 py-2.5 text-right text-xs tabular-nums text-[var(--text)]">
+                              {goals}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </>
           )}
         </Card>
       ) : null}
@@ -480,34 +539,58 @@ export function NationalTeamPage() {
               const home = resolveTeamInfo(career, f.homeClubId);
               const away = resolveTeamInfo(career, f.awayClubId);
               const comp = career.competitions[f.competitionId];
+              const match = f.matchId ? season.matches[f.matchId] : null;
+              const formatted = formatMatchScore(match, f);
+              const outcome = getClubFixtureOutcome(nt.id, f, match);
               return (
                 <div
                   key={f.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm"
+                  className="grid grid-cols-1 gap-2 px-4 py-3 text-sm sm:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_4.5rem] sm:items-center sm:gap-3"
                 >
-                  <div className="text-xs text-[var(--muted)]">
+                  <div className="truncate text-xs text-[var(--muted)]">
                     <span className="tabular-nums">{f.date}</span> ·{' '}
                     {comp?.shortName ?? f.competitionId}
                   </div>
-                  <div className="flex items-center gap-2 font-medium">
-                    <NationalTeamLogo country={home?.country} tier={home?.tier} size={20} />
-                    <span>{home?.name ?? f.homeClubId}</span>
-                    <span className="rounded bg-[var(--surface-2)] px-2 py-0.5 text-xs font-semibold tabular-nums">
-                      {f.status === 'completed' ? `${f.homeScore} - ${f.awayScore}` : 'vs'}
+                  <div
+                    data-testid="nt-fixture-matchup"
+                    className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 font-medium"
+                  >
+                    <span className="flex min-w-0 items-center justify-end gap-2">
+                      <span className="truncate text-right">{home?.name ?? f.homeClubId}</span>
+                      <NationalTeamLogo country={home?.country} tier={home?.tier} size={20} />
                     </span>
-                    <span>{away?.name ?? f.awayClubId}</span>
-                    <NationalTeamLogo country={away?.country} tier={away?.tier} size={20} />
-                  </div>
-                  {f.matchId ? (
-                    <Link
-                      to={`/matches/${f.matchId}`}
-                      className="text-xs font-medium text-[var(--accent)] hover:underline"
+                    <span
+                      className={cn(
+                        'inline-flex min-w-[4.5rem] items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ring-1 ring-inset',
+                        outcome
+                          ? getClubScoreBadgeClasses(outcome)
+                          : 'bg-[var(--surface-2)] text-[var(--text)] ring-[var(--border)]',
+                      )}
                     >
-                      Report
-                    </Link>
-                  ) : (
-                    <span className="text-xs text-[var(--muted)]">Scheduled</span>
-                  )}
+                      <span>{formatted.score}</span>
+                      {formatted.suffix ? (
+                        <span className="text-[10px] font-semibold opacity-90">
+                          {formatted.suffix}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="flex min-w-0 items-center justify-start gap-2">
+                      <NationalTeamLogo country={away?.country} tier={away?.tier} size={20} />
+                      <span className="truncate text-left">{away?.name ?? f.awayClubId}</span>
+                    </span>
+                  </div>
+                  <div className="sm:text-right">
+                    {f.matchId ? (
+                      <Link
+                        to={`/matches/${f.matchId}`}
+                        className="text-xs font-medium text-[var(--accent)] hover:underline"
+                      >
+                        Report
+                      </Link>
+                    ) : (
+                      <span className="text-xs text-[var(--muted)]">Scheduled</span>
+                    )}
+                  </div>
                 </div>
               );
             })

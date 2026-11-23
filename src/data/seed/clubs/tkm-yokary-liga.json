@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:tkm-arkadag",
+    "name": "FK Arkadag",
+    "shortName": "Arkadag",
+    "countryId": "country:tkm",
+    "city": "Arkadag",
+    "stadium": "Nusaý Stadium",
+    "capacity": 5000,
+    "founded": 2023,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-arkadag.svg",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-altyn-asyr",
+    "name": "Altyn Asyr FK",
+    "shortName": "Altyn Asyr",
+    "countryId": "country:tkm",
+    "city": "Ashgabat",
+    "stadium": "Büzmeýin Sport Complex",
+    "capacity": 10000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FDB913"
+    },
+    "logo": "/assets/clubs/tkm-altyn-asyr.png",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-kopetdag-ashgabat",
+    "name": "Köpetdag Aşgabat",
+    "shortName": "Köpetdag",
+    "countryId": "country:tkm",
+    "city": "Ashgabat",
+    "stadium": "Köpetdag Stadium",
+    "capacity": 26000,
+    "founded": 1949,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-kopetdag-ashgabat.png",
+    "reputation": 54,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-ahal",
+    "name": "Ahal FK",
+    "shortName": "Ahal",
+    "countryId": "country:tkm",
+    "city": "Änew",
+    "stadium": "Ashgabat Stadium",
+    "capacity": 500,
+    "founded": 1988,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-ahal.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-nebitci",
+    "name": "Nebitçi FT",
+    "shortName": "Nebitçi",
+    "countryId": "country:tkm",
+    "city": "Balkanabat",
+    "stadium": "Balkanabat Sport Complex",
+    "capacity": 10000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-nebitci.png",
+    "reputation": 52,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-sagadam",
+    "name": "Şagadam FK",
+    "shortName": "Şagadam",
+    "countryId": "country:tkm",
+    "city": "Türkmenbaşy",
+    "stadium": "Şagadam Stadium",
+    "capacity": 5000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-sagadam.png",
+    "reputation": 51,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-merw",
+    "name": "Merw FK",
+    "shortName": "Merw",
+    "countryId": "country:tkm",
+    "city": "Mary",
+    "stadium": "Mary Sport Complex",
+    "capacity": 10000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-merw.png",
+    "reputation": 50,
+    "transferBudget": 550000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-ashgabat",
+    "name": "FC Aşgabat",
+    "shortName": "Aşgabat",
+    "countryId": "country:tkm",
+    "city": "Ashgabat",
+    "stadium": "Ashgabat Stadium",
+    "capacity": 500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-ashgabat.png",
+    "reputation": 49,
+    "transferBudget": 520000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-nisa-ashgabat",
+    "name": "Nisa Aşgabat",
+    "shortName": "Nisa",
+    "countryId": "country:tkm",
+    "city": "Ashgabat",
+    "stadium": "Ashgabat Stadium",
+    "capacity": 20000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-nisa-ashgabat.png",
+    "reputation": 48,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tkm-httu-ashgabat",
+    "name": "HTTU Aşgabat",
+    "shortName": "HTTU",
+    "countryId": "country:tkm",
+    "city": "Ashgabat",
+    "stadium": "Ashgabat Stadium",
+    "capacity": 20000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tkm-httu-ashgabat.png",
+    "reputation": 47,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:tkm-yokary-liga",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sgp-lion-city-sailors",
+    "name": "Lion City Sailors FC",
+    "shortName": "Lion City Sailors",
+    "countryId": "country:sgp",
+    "city": "Singapore",
+    "stadium": "Bishan Stadium",
+    "capacity": 6254,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-lion-city-sailors.svg",
+    "reputation": 60,
+    "transferBudget": 1500000,
+    "wageBudget": 3500000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-tampines-rovers",
+    "name": "Tampines Rovers FC",
+    "shortName": "Tampines Rovers",
+    "countryId": "country:sgp",
+    "city": "Tampines",
+    "stadium": "Our Tampines Hub",
+    "capacity": 5000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sgp-tampines-rovers.svg",
+    "reputation": 56,
+    "transferBudget": 900000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-geylang-international",
+    "name": "Geylang International FC",
+    "shortName": "Geylang International",
+    "countryId": "country:sgp",
+    "city": "Bedok",
+    "stadium": "Our Tampines Hub",
+    "capacity": 3800,
+    "founded": 1973,
+    "colors": {
+      "primary": "#00A0B0",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-geylang-international.svg",
+    "reputation": 54,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-hougang-united",
+    "name": "Hougang United FC",
+    "shortName": "Hougang United",
+    "countryId": "country:sgp",
+    "city": "Hougang",
+    "stadium": "Hougang Stadium",
+    "capacity": 6000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-hougang-united.svg",
+    "reputation": 52,
+    "transferBudget": 650000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-balestier-khalsa",
+    "name": "Balestier Khalsa FC",
+    "shortName": "Balestier Khalsa",
+    "countryId": "country:sgp",
+    "city": "Toa Payoh",
+    "stadium": "Bishan Stadium",
+    "capacity": 6254,
+    "founded": 1898,
+    "colors": {
+      "primary": "#FDB913",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/sgp-balestier-khalsa.svg",
+    "reputation": 51,
+    "transferBudget": 600000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-tanjong-pagar-united",
+    "name": "Tanjong Pagar United FC",
+    "shortName": "Tanjong Pagar United",
+    "countryId": "country:sgp",
+    "city": "Queenstown",
+    "stadium": "Jurong East Stadium",
+    "capacity": 3800,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sgp-tanjong-pagar-united.png",
+    "reputation": 50,
+    "transferBudget": 550000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-warriors",
+    "name": "Warriors FC",
+    "shortName": "Warriors",
+    "countryId": "country:sgp",
+    "city": "Choa Chu Kang",
+    "stadium": "Choa Chu Kang Stadium",
+    "capacity": 2500,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sgp-warriors.png",
+    "reputation": 50,
+    "transferBudget": 550000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-brunei-dpmm",
+    "name": "DPMM FC",
+    "shortName": "DPMM",
+    "countryId": "country:sgp",
+    "city": "Bandar Seri Begawan",
+    "stadium": "Hassanal Bolkiah National Stadium",
+    "capacity": 28000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-brunei-dpmm.png",
+    "reputation": 49,
+    "transferBudget": 520000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-young-lions",
+    "name": "Young Lions FC",
+    "shortName": "Young Lions",
+    "countryId": "country:sgp",
+    "city": "Kallang",
+    "stadium": "Jalan Besar Stadium",
+    "capacity": 6000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-young-lions.svg",
+    "reputation": 48,
+    "transferBudget": 480000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sgp-fc-jurong",
+    "name": "FC Jurong",
+    "shortName": "FC Jurong",
+    "countryId": "country:sgp",
+    "city": "Jurong East",
+    "stadium": "Jurong East Stadium",
+    "capacity": 2700,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sgp-fc-jurong.svg",
+    "reputation": 47,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:sgp-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

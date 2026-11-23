@@ -1,0 +1,191 @@
+[
+  {
+    "id": "club:skn-united-old-road-jets",
+    "name": "United Old Road Jets FC",
+    "shortName": "Old Road Jets",
+    "countryId": "country:skn",
+    "city": "Basseterre",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-united-old-road-jets.png",
+    "reputation": 60,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-village-superstars",
+    "name": "Village Superstars FC",
+    "shortName": "Village Superstars",
+    "countryId": "country:skn",
+    "city": "Basseterre",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-village-superstars.png",
+    "reputation": 59,
+    "transferBudget": 650000,
+    "wageBudget": 1625000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-st-pauls-united",
+    "name": "St. Paul's United FC",
+    "shortName": "St. Paul's United",
+    "countryId": "country:skn",
+    "city": "St. Paul's",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/skn-st-pauls-united.png",
+    "reputation": 57,
+    "transferBudget": 550000,
+    "wageBudget": 1375000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-newtown-united",
+    "name": "Newtown United FC",
+    "shortName": "Newtown United",
+    "countryId": "country:skn",
+    "city": "Basseterre",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/skn-newtown-united.svg",
+    "reputation": 56,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-cayon-rockets",
+    "name": "Cayon Rockets",
+    "shortName": "Cayon Rockets",
+    "countryId": "country:skn",
+    "city": "Cayon",
+    "stadium": "Cayon Football Field",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-cayon-rockets.png",
+    "reputation": 54,
+    "transferBudget": 430000,
+    "wageBudget": 1080000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-conaree",
+    "name": "Conaree FC",
+    "shortName": "Conaree",
+    "countryId": "country:skn",
+    "city": "Basseterre",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1980,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-conaree.png",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-dieppe-bay-eagles",
+    "name": "Dieppe Bay Eagles F.C.",
+    "shortName": "Dieppe Bay Eagles",
+    "countryId": "country:skn",
+    "city": "Dieppe Bay Town",
+    "stadium": "Dieppe Bay Field",
+    "capacity": 1000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/skn-dieppe-bay-eagles.svg",
+    "reputation": 51,
+    "transferBudget": 340000,
+    "wageBudget": 850000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-garden-hotspurs",
+    "name": "Garden Hotspurs FC",
+    "shortName": "Garden Hotspurs",
+    "countryId": "country:skn",
+    "city": "Basseterre",
+    "stadium": "Warner Park Sporting Complex",
+    "capacity": 3500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-garden-hotspurs.png",
+    "reputation": 49,
+    "transferBudget": 290000,
+    "wageBudget": 725000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:skn-bath-united",
+    "name": "Bath United",
+    "shortName": "Bath United",
+    "countryId": "country:skn",
+    "city": "Bath",
+    "stadium": "Bath Field",
+    "capacity": 1000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/skn-bath-united.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 600000,
+    "competitionId": "competition:skn-sknfa-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]
