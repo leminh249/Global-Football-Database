@@ -1,7 +1,18 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { CloudWorldSummary, UploadCloudWorldInput } from '../lib/cloudApi';
-import { makeGameState } from '../test/fixtures';
+import type {
+  CloudWorldSummary,
+  DownloadedCloudWorld,
+  UploadCloudWorldInput,
+} from '../lib/cloudApi';
+import {
+  makeClub,
+  makeCompetition,
+  makeCountry,
+  makeGameState,
+  makePlayer,
+  makeSeason,
+} from '../test/fixtures';
 
 // Capture a real macrotask before fake timers replace setTimeout. fake-indexeddb
 // schedules its work on real setImmediate, so draining needs a real task queue.
@@ -16,6 +27,8 @@ const mocks = vi.hoisted(() => ({
   uploadCloudWorld: vi.fn(),
   listCloudWorlds: vi.fn(),
   encodeWorldState: vi.fn(),
+  downloadCloudWorld: vi.fn(),
+  deleteCloudWorld: vi.fn(),
 }));
 
 vi.mock('../lib/cloudApi', async (importOriginal) => {
@@ -24,6 +37,8 @@ vi.mock('../lib/cloudApi', async (importOriginal) => {
     ...actual,
     listCloudWorlds: (...args: unknown[]) => mocks.listCloudWorlds(...args),
     uploadCloudWorld: (...args: unknown[]) => mocks.uploadCloudWorld(...args),
+    downloadCloudWorld: (...args: unknown[]) => mocks.downloadCloudWorld(...args),
+    deleteCloudWorld: (...args: unknown[]) => mocks.deleteCloudWorld(...args),
   };
 });
 
@@ -67,6 +82,8 @@ beforeEach(async () => {
   mocks.uploadCloudWorld.mockReset();
   mocks.listCloudWorlds.mockReset();
   mocks.encodeWorldState.mockReset();
+  mocks.downloadCloudWorld.mockReset();
+  mocks.deleteCloudWorld.mockReset();
   mocks.encodeWorldState.mockImplementation(async () => ({
     body: new Uint8Array([1, 2, 3]),
     encoding: 'identity',
@@ -76,6 +93,12 @@ beforeEach(async () => {
   }));
   mocks.uploadCloudWorld.mockImplementation(async (input: UploadInput) => makeSummary(input.id, 1));
   mocks.listCloudWorlds.mockResolvedValue([]);
+  mocks.downloadCloudWorld.mockImplementation(async (id: string) => ({
+    summary: makeSummary(id, 7),
+    state: validCloudState('cloud-seed'),
+    isPrevious: false,
+  }));
+  mocks.deleteCloudWorld.mockResolvedValue(undefined);
 
   cloud = await import('./cloudStore');
   auth = await import('./authStore');
@@ -99,6 +122,55 @@ async function seedLinkedWorld(id: string, saves = 1, cloudRevision = 5): Promis
   // world dirty (no cloudSyncedLocalRevision) — the normal "saved, not yet
   // synced" state these queue tests start from.
   await storage.markWorldCloudSynced(id, cloudRevision, 0, 'user-1');
+}
+
+async function seedCleanWorld(id: string, cloudRevision = 5): Promise<void> {
+  await storage.saveWorld(id, 'Local', makeGameState({ seed: 'local-seed' }));
+  const record = (await storage.getWorldRecord(id))!;
+  await storage.markWorldCloudSynced(id, cloudRevision, record.localRevision!, 'user-1');
+}
+
+// makeGameState() defaults reference a club absent from its club map, so it
+// fails validateCareer. Build the minimal referentially valid career instead.
+function validCloudState(seed: string): DownloadedCloudWorld['state'] {
+  const country = makeCountry();
+  const competition = makeCompetition({
+    id: 'competition:mini',
+    teamCount: 1,
+    tier: 1,
+    type: 'league',
+  });
+  const club = makeClub({
+    id: 'club:a',
+    competitionId: competition.id,
+    countryId: country.id,
+  });
+  const player = makePlayer({
+    id: `player:${seed}`,
+    clubId: club.id,
+    nationalityId: country.id,
+    birthCountryId: country.id,
+  });
+  const season = makeSeason({
+    competitionClubs: { [competition.id]: [club.id] },
+    fixtures: [],
+    standings: { [competition.id]: [] },
+  });
+  return makeGameState({
+    seed,
+    countries: { [country.id]: country },
+    competitions: { [competition.id]: competition },
+    clubs: { [club.id]: club },
+    players: { [player.id]: player },
+    staff: {},
+    referees: {},
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
+
+function invalidCloudState(): DownloadedCloudWorld['state'] {
+  return {} as DownloadedCloudWorld['state'];
 }
 
 describe('useCloudStore — debounced single-flight sync', () => {
@@ -464,5 +536,279 @@ describe('useCloudStore — debounced single-flight sync', () => {
     mocks.listCloudWorlds.mockRejectedValueOnce(new ApiError(401, 'unauthorized', 'Unauthorized'));
     await cloud.useCloudStore.getState().refreshWorlds();
     expect(auth.useAuthStore.getState().user).toBeNull();
+  });
+});
+
+describe('useCloudStore — download, conflict, recovery, and cloud delete', () => {
+  it('downloads with no local copy under the same ID, marks it synced, and does not change the active world', async () => {
+    await storage.saveWorld('active:world', 'Active', makeGameState({ seed: 'active-seed' }));
+    expect(await storage.getActiveWorldId()).toBe('active:world');
+
+    const id = 'world:download-new';
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+
+    const record = (await storage.getWorldRecord(id))!;
+    expect(record.state.seed).toBe('cloud-seed');
+    expect(record.localRevision).toBe(1);
+    expect(record.cloudRevision).toBe(7);
+    expect(record.cloudUserId).toBe('user-1');
+    expect(record.cloudSyncedLocalRevision).toBe(1);
+    expect(await storage.getActiveWorldId()).toBe('active:world');
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('synced');
+  });
+
+  it('writes nothing for network/5xx/401 download failures and leaves the existing world untouched', async () => {
+    const id = 'world:download-fail';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    const count = (await storage.listSavedWorlds()).length;
+
+    mocks.downloadCloudWorld.mockRejectedValueOnce(new ApiError(0, 'network', 'offline'));
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('offline');
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect((await storage.listSavedWorlds()).length).toBe(count);
+
+    mocks.downloadCloudWorld.mockRejectedValueOnce(new ApiError(500, 'server', 'boom'));
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('error');
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+
+    mocks.downloadCloudWorld.mockRejectedValueOnce(new ApiError(401, 'unauthorized', 'Unauthorized'));
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+    expect(auth.useAuthStore.getState().user).toBeNull();
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('offline');
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect((await storage.listSavedWorlds()).length).toBe(count);
+  });
+
+  it('replaces a clean local world in place without creating a fork', async () => {
+    const id = 'world:download-clean';
+    await seedCleanWorld(id);
+
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+
+    const record = (await storage.getWorldRecord(id))!;
+    expect(record.state.seed).toBe('cloud-seed');
+    expect(record.name).toBe(`Cloud ${id}`);
+    expect(record.localRevision).toBe(2);
+    expect(record.cloudRevision).toBe(7);
+    expect(record.cloudSyncedLocalRevision).toBe(2);
+    expect(await storage.getWorldRecord(`${id}:cloud:7`)).toBeNull();
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('synced');
+  });
+
+  it('leaves a dirty local world untouched and saves a deterministic cloud fork', async () => {
+    const id = 'world:download-dirty';
+    await seedLinkedWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    const forkId = `${id}:cloud:7`;
+    const fork = (await storage.getWorldRecord(forkId))!;
+    expect(fork.state.seed).toBe('cloud-seed');
+    expect(fork.name).toBe(`Cloud ${id} (cloud r7)`);
+    expect(fork.cloudRevision).toBeUndefined();
+    expect(fork.cloudUserId).toBeUndefined();
+    expect(fork.cloudSyncedLocalRevision).toBeUndefined();
+    expect(fork.createdByUserId).toBeUndefined();
+    expect(cloud.useCloudStore.getState().statusByWorld[forkId]).toBe('pending');
+  });
+
+  it('sets validationFailure and writes nothing when the cloud state fails validation', async () => {
+    const id = 'world:download-invalid';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    mocks.downloadCloudWorld.mockResolvedValueOnce({
+      summary: makeSummary(id, 8),
+      state: invalidCloudState(),
+      isPrevious: false,
+    });
+
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+
+    expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
+      'Cloud snapshot failed validation',
+    );
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect(await storage.getWorldRecord(`${id}:cloud:8`)).toBeNull();
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).not.toBe('synced');
+  });
+
+  it('downloadPreviousSnapshot saves a recovery fork with no cloud metadata', async () => {
+    const id = 'world:previous';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    cloud.useCloudStore.setState({ validationFailure: { message: 'prior failure' } });
+    mocks.downloadCloudWorld.mockResolvedValueOnce({
+      summary: makeSummary(id, 4),
+      state: validCloudState('previous-seed'),
+      isPrevious: true,
+    });
+
+    await cloud.useCloudStore.getState().downloadPreviousSnapshot(id);
+
+    expect(mocks.downloadCloudWorld).toHaveBeenCalledWith(id, { previous: true });
+    const forkId = `${id}:recovered:4`;
+    const fork = (await storage.getWorldRecord(forkId))!;
+    expect(fork.state.seed).toBe('previous-seed');
+    expect(fork.name).toBe(`Cloud ${id} (recovered r4)`);
+    expect(fork.cloudRevision).toBeUndefined();
+    expect(fork.cloudUserId).toBeUndefined();
+    expect(fork.cloudSyncedLocalRevision).toBeUndefined();
+    expect(fork.createdByUserId).toBeUndefined();
+    expect(cloud.useCloudStore.getState().statusByWorld[forkId]).toBe('pending');
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect(cloud.useCloudStore.getState().validationFailure).toBeNull();
+  });
+
+  it('sets validationFailure and writes nothing when the previous snapshot is invalid or fails', async () => {
+    const id = 'world:previous-fail';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+
+    mocks.downloadCloudWorld.mockResolvedValueOnce({
+      summary: makeSummary(id, 4),
+      state: invalidCloudState(),
+      isPrevious: true,
+    });
+    await cloud.useCloudStore.getState().downloadPreviousSnapshot(id);
+    expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
+      'Cloud snapshot failed validation',
+    );
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect(await storage.getWorldRecord(`${id}:recovered:4`)).toBeNull();
+
+    mocks.downloadCloudWorld.mockRejectedValueOnce(new ApiError(0, 'network', 'offline'));
+    await cloud.useCloudStore.getState().downloadPreviousSnapshot(id);
+    expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
+      'Could not download previous snapshot',
+    );
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect((await storage.listSavedWorlds()).length).toBe(1);
+  });
+
+  it('resolveConflict overwrite-cloud re-reads the local record, uses the exact revision, and clears conflict', async () => {
+    const id = 'world:overwrite';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    cloud.useCloudStore.setState({ conflict: { worldId: id, cloud: makeSummary(id, 9) } });
+
+    await cloud.useCloudStore.getState().resolveConflict('overwrite-cloud');
+
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+    const input = mocks.uploadCloudWorld.mock.calls[0][0] as UploadInput;
+    expect(input.id).toBe(id);
+    expect(input.overwriteRevision).toBe(9);
+    expect(cloud.useCloudStore.getState().conflict).toBeNull();
+    const after = (await storage.getWorldRecord(id))!;
+    expect(after.cloudSyncedLocalRevision).toBe(after.localRevision);
+    expect(after.state.seed).toBe(before.state.seed);
+  });
+
+  it('a stale 409 during overwrite updates conflict without overwriting local data', async () => {
+    const id = 'world:overwrite-stale';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    const newer = makeSummary(id, 10);
+    mocks.uploadCloudWorld.mockRejectedValueOnce(new ApiError(409, 'conflict', 'stale', newer));
+    cloud.useCloudStore.setState({ conflict: { worldId: id, cloud: makeSummary(id, 9) } });
+
+    await cloud.useCloudStore.getState().resolveConflict('overwrite-cloud');
+
+    expect(cloud.useCloudStore.getState().conflict).toEqual({ worldId: id, cloud: newer });
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('conflict');
+  });
+
+  it('resolveConflict download-cloud forks a dirty local world using the conflict revision', async () => {
+    const id = 'world:resolve-dirty';
+    await seedLinkedWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    cloud.useCloudStore.setState({ conflict: { worldId: id, cloud: makeSummary(id, 9) } });
+    mocks.downloadCloudWorld.mockResolvedValueOnce({
+      summary: makeSummary(id, 7),
+      state: validCloudState('cloud-seed'),
+      isPrevious: false,
+    });
+
+    await cloud.useCloudStore.getState().resolveConflict('download-cloud');
+
+    const forkId = `${id}:cloud:9`;
+    const fork = (await storage.getWorldRecord(forkId))!;
+    expect(fork.name).toBe(`Cloud ${id} (cloud r9)`);
+    expect(fork.state.seed).toBe('cloud-seed');
+    expect(fork.cloudRevision).toBeUndefined();
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    expect(cloud.useCloudStore.getState().conflict).toBeNull();
+  });
+
+  it('resolveConflict download-cloud-fork always forks even a clean local world', async () => {
+    const id = 'world:resolve-clean';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    cloud.useCloudStore.setState({ conflict: { worldId: id, cloud: makeSummary(id, 9) } });
+
+    await cloud.useCloudStore.getState().resolveConflict('download-cloud-fork');
+
+    const forkId = `${id}:cloud:9`;
+    expect((await storage.getWorldRecord(forkId))!.state.seed).toBe('cloud-seed');
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+  });
+
+  it('deleteCloudWorld calls the API with the exact revision, clears metadata, keeps local data, and refreshes', async () => {
+    const id = 'world:delete';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+
+    await cloud.useCloudStore.getState().deleteCloudWorld(id, 5);
+
+    expect(mocks.deleteCloudWorld).toHaveBeenCalledWith(id, 5);
+    expect(mocks.listCloudWorlds).toHaveBeenCalled();
+    const after = (await storage.getWorldRecord(id))!;
+    expect(after.state).toEqual(before.state);
+    expect(after.localRevision).toBe(before.localRevision);
+    expect(after.cloudRevision).toBeUndefined();
+    expect(after.cloudUserId).toBeUndefined();
+    expect(after.cloudSyncedLocalRevision).toBeUndefined();
+    expect(after.createdByUserId).toBeUndefined();
+  });
+
+  it('a stale delete 409 refreshes the list and does not clear local metadata', async () => {
+    const id = 'world:delete-stale';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+    mocks.deleteCloudWorld.mockRejectedValueOnce(new ApiError(409, 'conflict', 'stale'));
+
+    await cloud.useCloudStore.getState().deleteCloudWorld(id, 4);
+
+    expect(mocks.deleteCloudWorld).toHaveBeenCalledWith(id, 4);
+    expect(mocks.listCloudWorlds).toHaveBeenCalled();
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+  });
+
+  it('clearConflict and clearValidationFailure reset their state', async () => {
+    cloud.useCloudStore.setState({
+      conflict: { worldId: 'x', cloud: makeSummary('x', 1) },
+      validationFailure: { message: 'bad' },
+    });
+    await cloud.useCloudStore.getState().clearConflict();
+    await cloud.useCloudStore.getState().clearValidationFailure();
+    expect(cloud.useCloudStore.getState().conflict).toBeNull();
+    expect(cloud.useCloudStore.getState().validationFailure).toBeNull();
+  });
+
+  it('unlinkCloudWorld never auto-uploads, but an explicit sync creates a new cloud world', async () => {
+    const id = 'world:unlink-reset';
+    await seedCleanWorld(id);
+
+    await cloud.useCloudStore.getState().unlinkCloudWorld(id);
+    expect(mocks.uploadCloudWorld).not.toHaveBeenCalled();
+
+    await cloud.useCloudStore.getState().syncWorld(id, { allowUnlinked: true });
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+    expect((await storage.getWorldRecord(id))!.cloudRevision).toBe(1);
   });
 });

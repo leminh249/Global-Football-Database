@@ -1,16 +1,21 @@
 import { create } from 'zustand';
 import {
   CloudApiError,
+  deleteCloudWorld as apiDeleteCloudWorld,
+  downloadCloudWorld as apiDownloadCloudWorld,
   listCloudWorlds,
   uploadCloudWorld,
   type CloudWorldSummary,
+  type DownloadedCloudWorld,
 } from '../lib/cloudApi';
+import { validateCareer } from '../lib/careerValidation';
 import { encodeWorldState } from '../lib/syncEncoder';
 import {
   clearWorldCloudMeta,
   getWorldRecord,
   listSavedWorlds,
   markWorldCloudSynced,
+  saveWorld,
   type SavedWorldRecord,
 } from '../lib/storage';
 import { useAuthStore } from './authStore';
@@ -33,6 +38,13 @@ export interface CloudValidationFailure {
   message: string;
 }
 
+export class CloudValidationError extends Error implements CloudValidationFailure {
+  constructor(message: string) {
+    super(message);
+    this.name = 'CloudValidationError';
+  }
+}
+
 export interface SyncWorldOptions {
   allowUnlinked?: boolean;
   overwriteRevision?: number;
@@ -49,6 +61,14 @@ export interface CloudStore {
   flushWorldSync(worldId: string): Promise<void>;
   syncWorld(worldId: string, options?: SyncWorldOptions): Promise<void>;
   syncAllLocalWorlds(): Promise<void>;
+  downloadCloudWorld(id: string): Promise<void>;
+  downloadPreviousSnapshot(id: string): Promise<void>;
+  deleteCloudWorld(id: string, expectedRevision: number): Promise<void>;
+  resolveConflict(
+    action: 'overwrite-cloud' | 'download-cloud' | 'download-cloud-fork',
+  ): Promise<void>;
+  clearConflict(): void;
+  clearValidationFailure(): void;
   unlinkCloudWorld(id: string): Promise<void>;
   init(): Promise<void>;
 }
@@ -316,6 +336,146 @@ async function syncAllLocalWorlds(): Promise<void> {
   }
 }
 
+function applyCloudError(error: unknown, worldId: string): void {
+  if (error instanceof CloudApiError) {
+    if (error.status === 401) {
+      useAuthStore.setState({ user: null, status: 'offline' });
+      updateStatus(worldId, 'offline');
+      return;
+    }
+    if (error.code === 'network') {
+      updateStatus(worldId, 'offline');
+      return;
+    }
+  }
+  updateStatus(worldId, 'error');
+}
+
+interface ApplyDownloadOptions {
+  previous?: boolean;
+  forceFork?: boolean;
+  forkRevision?: number;
+  failureMessage?: string;
+}
+
+async function applyDownload(worldId: string, options: ApplyDownloadOptions = {}): Promise<void> {
+  const user = useAuthStore.getState().user;
+  if (!user) return;
+
+  let downloaded: DownloadedCloudWorld;
+  try {
+    downloaded = await apiDownloadCloudWorld(worldId, options.previous ? { previous: true } : {});
+  } catch (error) {
+    applyCloudError(error, worldId);
+    if (options.failureMessage) {
+      useCloudStore.setState({
+        validationFailure: new CloudValidationError(options.failureMessage),
+      });
+    }
+    return;
+  }
+
+  const state = validateCareer(downloaded.state);
+  if (!state) {
+    useCloudStore.setState({
+      validationFailure: new CloudValidationError('Cloud snapshot failed validation'),
+    });
+    return;
+  }
+
+  const local = await getWorldRecord(worldId);
+  const accountMismatch =
+    local !== null && local.cloudUserId !== undefined && local.cloudUserId !== user.id;
+  const clean = local !== null && local.cloudSyncedLocalRevision === local.localRevision;
+  const fork = options.forceFork || accountMismatch || (local !== null && !clean);
+
+  if (fork) {
+    const revision = options.forkRevision ?? downloaded.summary.revision;
+    const label = options.previous ? 'recovered' : 'cloud';
+    const forkId = `${worldId}:${label}:${revision}`;
+    await saveWorld(forkId, `${downloaded.summary.name} (${label} r${revision})`, state, {
+      activate: false,
+    });
+    updateStatus(forkId, 'pending');
+  } else {
+    const saved = await saveWorld(worldId, downloaded.summary.name, state, { activate: false });
+    await markWorldCloudSynced(
+      worldId,
+      downloaded.summary.revision,
+      saved.localRevision ?? 0,
+      user.id,
+    );
+    updateStatus(worldId, 'synced');
+  }
+
+  if (useCloudStore.getState().conflict?.worldId === worldId) {
+    useCloudStore.setState({ validationFailure: null, conflict: null });
+  } else {
+    useCloudStore.setState({ validationFailure: null });
+  }
+}
+
+async function downloadCloudWorld(worldId: string): Promise<void> {
+  await applyDownload(worldId);
+}
+
+async function downloadPreviousSnapshot(worldId: string): Promise<void> {
+  await applyDownload(worldId, {
+    previous: true,
+    forceFork: true,
+    failureMessage: 'Could not download previous snapshot',
+  });
+}
+
+async function deleteCloudWorld(worldId: string, expectedRevision: number): Promise<void> {
+  // A queued upload would recreate the just-deleted cloud world from local data.
+  clearTimer(worldId);
+  rerun.delete(worldId);
+  explicitReruns.delete(worldId);
+  try {
+    await apiDeleteCloudWorld(worldId, expectedRevision);
+  } catch (error) {
+    if (error instanceof CloudApiError && error.status === 409) {
+      await refreshWorlds();
+      return;
+    }
+    applyCloudError(error, worldId);
+    return;
+  }
+  await clearWorldCloudMeta(worldId);
+  if (useCloudStore.getState().conflict?.worldId === worldId) {
+    useCloudStore.setState({ conflict: null });
+  }
+  updateStatus(worldId, 'pending');
+  await refreshWorlds();
+}
+
+async function resolveConflict(
+  action: 'overwrite-cloud' | 'download-cloud' | 'download-cloud-fork',
+): Promise<void> {
+  const conflict = useCloudStore.getState().conflict;
+  if (!conflict) return;
+  const { worldId, cloud } = conflict;
+  if (action === 'overwrite-cloud') {
+    const local = await getWorldRecord(worldId);
+    if (!local) return;
+    await syncWorld(worldId, { overwriteRevision: cloud.revision });
+    return;
+  }
+  await applyDownload(worldId, {
+    ...(action === 'download-cloud-fork' ? { forceFork: true } : {}),
+    forkRevision: cloud.revision,
+  });
+}
+
+function clearConflict(): void {
+  useCloudStore.setState({ conflict: null });
+}
+
+function clearValidationFailure(): void {
+  useCloudStore.setState({ validationFailure: null });
+}
+
 async function unlinkCloudWorld(id: string): Promise<void> {
   clearTimer(id);
   rerun.delete(id);
@@ -365,6 +525,12 @@ export const useCloudStore = create<CloudStore>(() => ({
   flushWorldSync,
   syncWorld,
   syncAllLocalWorlds,
+  downloadCloudWorld,
+  downloadPreviousSnapshot,
+  deleteCloudWorld,
+  resolveConflict,
+  clearConflict,
+  clearValidationFailure,
   unlinkCloudWorld,
   init,
 }));
