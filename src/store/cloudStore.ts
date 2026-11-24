@@ -82,6 +82,9 @@ const rerun = new Map<string, true>();
 // Explicit sync requests that arrived while a world was uploading; unlike
 // save-coalescing reruns these run immediately, with their original options.
 const explicitReruns = new Map<string, SyncWorldOptions>();
+// Bumped when a world's cloud copy is deleted. An upload that started before
+// the bump must never mark the local record synced when it finishes afterwards.
+const invalidationEpochs = new Map<string, number>();
 let preparingDepth = 0;
 
 function updateStatus(worldId: string, status: WorldSyncStatus): void {
@@ -206,6 +209,9 @@ async function runUpload(worldId: string, options: SyncWorldOptions = {}): Promi
     }
 
     updateStatus(worldId, 'syncing');
+    // Capture before encoding/upload: a cloud delete during either step must
+    // invalidate this upload's right to re-link the local record.
+    const uploadEpoch = invalidationEpochs.get(worldId) ?? 0;
     let needsRerun = false;
     beginPreparing();
     try {
@@ -231,6 +237,13 @@ async function runUpload(worldId: string, options: SyncWorldOptions = {}): Promi
           ? { overwriteRevision: options.overwriteRevision }
           : {}),
       });
+      if ((invalidationEpochs.get(worldId) ?? 0) !== uploadEpoch) {
+        // The cloud copy was deleted while this upload was in flight. Leave
+        // local metadata alone and let a later explicit sync decide.
+        rerun.delete(worldId);
+        updateStatus(worldId, 'pending');
+        return;
+      }
       const synced = await markWorldCloudSynced(
         record.id,
         summary.revision,
@@ -442,6 +455,12 @@ async function deleteCloudWorld(worldId: string, expectedRevision: number): Prom
     applyCloudError(error, worldId);
     return;
   }
+  // Bump synchronously before any further await: an upload resolving from here
+  // on is stale and must not re-link the just-deleted world.
+  invalidationEpochs.set(worldId, (invalidationEpochs.get(worldId) ?? 0) + 1);
+  clearTimer(worldId);
+  rerun.delete(worldId);
+  explicitReruns.delete(worldId);
   await clearWorldCloudMeta(worldId);
   if (useCloudStore.getState().conflict?.worldId === worldId) {
     useCloudStore.setState({ conflict: null });
@@ -458,7 +477,11 @@ async function resolveConflict(
   const { worldId, cloud } = conflict;
   if (action === 'overwrite-cloud') {
     const local = await getWorldRecord(worldId);
-    if (!local) return;
+    if (!local) {
+      // Nothing local to upload, so this conflict can no longer be resolved.
+      useCloudStore.setState({ conflict: null });
+      return;
+    }
     await syncWorld(worldId, { overwriteRevision: cloud.revision });
     return;
   }

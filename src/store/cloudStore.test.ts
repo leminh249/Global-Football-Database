@@ -617,6 +617,27 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(cloud.useCloudStore.getState().statusByWorld[forkId]).toBe('pending');
   });
 
+  it('forks a clean local world owned by another account without re-linking it', async () => {
+    const id = 'world:download-account-mismatch';
+    await seedCleanWorld(id);
+    // Keep the record clean (cloudSyncedLocalRevision === localRevision) but
+    // owned by a different account: downloading must fork, never re-link it.
+    await storage.markWorldCloudSynced(id, 5, 1, 'other-user');
+    const before = (await storage.getWorldRecord(id))!;
+    expect(before.cloudUserId).toBe('other-user');
+
+    await cloud.useCloudStore.getState().downloadCloudWorld(id);
+
+    expect(await storage.getWorldRecord(id)).toEqual(before);
+    const fork = (await storage.getWorldRecord(`${id}:cloud:7`))!;
+    expect(fork.state.seed).toBe('cloud-seed');
+    expect(fork.cloudRevision).toBeUndefined();
+    expect(fork.cloudUserId).toBeUndefined();
+    expect(fork.cloudSyncedLocalRevision).toBeUndefined();
+    expect(fork.createdByUserId).toBeUndefined();
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).not.toBe('synced');
+  });
+
   it('sets validationFailure and writes nothing when the cloud state fails validation', async () => {
     const id = 'world:download-invalid';
     await seedCleanWorld(id);
@@ -723,6 +744,16 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('conflict');
   });
 
+  it('resolveConflict overwrite-cloud clears an unusable conflict when the local record is missing', async () => {
+    const id = 'world:overwrite-missing';
+    cloud.useCloudStore.setState({ conflict: { worldId: id, cloud: makeSummary(id, 9) } });
+
+    await cloud.useCloudStore.getState().resolveConflict('overwrite-cloud');
+
+    expect(mocks.uploadCloudWorld).not.toHaveBeenCalled();
+    expect(cloud.useCloudStore.getState().conflict).toBeNull();
+  });
+
   it('resolveConflict download-cloud forks a dirty local world using the conflict revision', async () => {
     const id = 'world:resolve-dirty';
     await seedLinkedWorld(id);
@@ -754,7 +785,13 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     await cloud.useCloudStore.getState().resolveConflict('download-cloud-fork');
 
     const forkId = `${id}:cloud:9`;
-    expect((await storage.getWorldRecord(forkId))!.state.seed).toBe('cloud-seed');
+    const fork = (await storage.getWorldRecord(forkId))!;
+    expect(fork.state.seed).toBe('cloud-seed');
+    expect(fork.name).toBe(`Cloud ${id} (cloud r9)`);
+    expect(fork.cloudRevision).toBeUndefined();
+    expect(fork.cloudUserId).toBeUndefined();
+    expect(fork.cloudSyncedLocalRevision).toBeUndefined();
+    expect(fork.createdByUserId).toBeUndefined();
     expect(await storage.getWorldRecord(id)).toEqual(before);
   });
 
@@ -787,6 +824,47 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(mocks.deleteCloudWorld).toHaveBeenCalledWith(id, 4);
     expect(mocks.listCloudWorlds).toHaveBeenCalled();
     expect(await storage.getWorldRecord(id)).toEqual(before);
+  });
+
+  it('an upload completing after a successful cloud delete does not re-link the local world', async () => {
+    const id = 'world:delete-inflight';
+    await seedCleanWorld(id);
+    const before = (await storage.getWorldRecord(id))!;
+
+    let resolveUpload!: (summary: Summary) => void;
+    mocks.uploadCloudWorld.mockImplementationOnce(
+      () => new Promise<Summary>((resolve) => { resolveUpload = resolve; }),
+    );
+    let resolveDelete!: () => void;
+    mocks.deleteCloudWorld.mockImplementationOnce(
+      () => new Promise<void>((resolve) => { resolveDelete = resolve; }),
+    );
+
+    const uploading = cloud.useCloudStore.getState().syncWorld(id, { overwriteRevision: 5 });
+    await drain();
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+
+    const deleting = cloud.useCloudStore.getState().deleteCloudWorld(id, 5);
+    await drain();
+    expect(mocks.deleteCloudWorld).toHaveBeenCalledWith(id, 5);
+    // The delete has not resolved yet, so its metadata is still present.
+    expect((await storage.getWorldRecord(id))!.cloudRevision).toBe(5);
+
+    resolveDelete();
+    await deleting;
+    expect((await storage.getWorldRecord(id))!.cloudRevision).toBeUndefined();
+
+    resolveUpload(makeSummary(id, 6));
+    await uploading;
+    await drain();
+
+    const after = (await storage.getWorldRecord(id))!;
+    expect(after.state).toEqual(before.state);
+    expect(after.localRevision).toBe(before.localRevision);
+    expect(after.cloudRevision).toBeUndefined();
+    expect(after.cloudUserId).toBeUndefined();
+    expect(after.cloudSyncedLocalRevision).toBeUndefined();
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).not.toBe('synced');
   });
 
   it('clearConflict and clearValidationFailure reset their state', async () => {
