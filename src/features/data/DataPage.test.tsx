@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createExportEnvelope } from '../../domain/schema';
 import { makeCompetition, makeGameState, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
@@ -43,7 +43,8 @@ describe('DataPage', () => {
 
     const cardTitles = screen.getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent);
-    expect(cardTitles.slice(0, 2)).toEqual(['Send this world', 'Open another world']);
+    // The optional Cloud sync card is first; transfer actions stay in their original order.
+    expect(cardTitles.slice(1, 3)).toEqual(['Send this world', 'Open another world']);
     expect(cardTitles.at(-1)).toBe('Delete this world');
     expect(screen.getByText('More options')).toBeInTheDocument();
   });
@@ -75,5 +76,40 @@ describe('DataPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /replace current career/i }));
     await waitFor(() => expect(replaceCareer).toHaveBeenCalledWith(career));
+  });
+});
+
+describe('DataPage cloud-sync hash scroll', () => {
+  const scrollIntoView = vi.fn();
+  const originalScrollIntoView = HTMLElement.prototype.scrollIntoView;
+
+  beforeEach(() => {
+    scrollIntoView.mockReset();
+    HTMLElement.prototype.scrollIntoView = scrollIntoView;
+  });
+
+  afterEach(() => {
+    HTMLElement.prototype.scrollIntoView = originalScrollIntoView;
+  });
+
+  it('scrolls #cloud-sync into view when the route hash is #cloud-sync', () => {
+    render(
+      <MemoryRouter initialEntries={['/data#cloud-sync']}>
+        <DataPage />
+      </MemoryRouter>,
+    );
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(scrollIntoView.mock.instances[0]).toBe(document.getElementById('cloud-sync'));
+  });
+
+  it('does not scroll when the route has no hash', () => {
+    render(
+      <MemoryRouter initialEntries={['/data']}>
+        <DataPage />
+      </MemoryRouter>,
+    );
+
+    expect(scrollIntoView).not.toHaveBeenCalled();
   });
 });

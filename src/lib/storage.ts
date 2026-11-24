@@ -1,5 +1,5 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { assertReferentialIntegrity, gameStateSchema, worldTemplateSchema } from '../domain/schema';
+import { worldTemplateSchema } from '../domain/schema';
 import { currentSeason } from '../domain/selectors';
 import type { GameState, WorldTemplate } from '../domain/types';
 import {
@@ -11,7 +11,7 @@ import {
   type SimulationDelta,
   type StoredSimulationDelta,
 } from '../sim/delta';
-import { normalizeCareerDisplayNames } from './personNames';
+import { validateCareer } from './careerValidation';
 import { APP_VERSION, SCHEMA_VERSION } from './version';
 
 export interface SavedWorldSummary {
@@ -22,10 +22,19 @@ export interface SavedWorldSummary {
   seasonYear: number;
   currentWeek: number;
   clubCount: number;
+  localRevision?: number;
+  cloudRevision?: number;
+  cloudSyncedLocalRevision?: number;
+  cloudUserId?: string;
+  createdByUserId?: string;
 }
 
 export interface SavedWorldRecord extends SavedWorldSummary {
   state: GameState;
+}
+
+export interface SaveWorldOptions {
+  activate?: boolean;
 }
 
 interface GfdDB extends DBSchema {
@@ -141,19 +150,6 @@ export function openStorage(): Promise<IDBPDatabase<GfdDB>> {
   return dbPromise;
 }
 
-function validateCareer(value: unknown): GameState | null {
-  if (value === undefined || value === null) return null;
-  const parsed = gameStateSchema.safeParse(value);
-  if (!parsed.success) return null;
-  try {
-    assertReferentialIntegrity(parsed.data);
-  } catch {
-    return null;
-  }
-  normalizeCareerDisplayNames(parsed.data);
-  return parsed.data;
-}
-
 function metaFor(career: GameState): StorageMeta {
   return {
     appVersion: APP_VERSION,
@@ -173,7 +169,7 @@ function isStorageMeta(value: unknown): value is StorageMeta {
 }
 
 function toSummary(record: SavedWorldSummary): SavedWorldSummary {
-  return {
+  const summary: SavedWorldSummary = {
     id: record.id,
     name: record.name,
     seed: record.seed,
@@ -182,6 +178,14 @@ function toSummary(record: SavedWorldSummary): SavedWorldSummary {
     currentWeek: record.currentWeek,
     clubCount: record.clubCount,
   };
+  if (record.localRevision !== undefined) summary.localRevision = record.localRevision;
+  if (record.cloudRevision !== undefined) summary.cloudRevision = record.cloudRevision;
+  if (record.cloudSyncedLocalRevision !== undefined) {
+    summary.cloudSyncedLocalRevision = record.cloudSyncedLocalRevision;
+  }
+  if (record.cloudUserId !== undefined) summary.cloudUserId = record.cloudUserId;
+  if (record.createdByUserId !== undefined) summary.createdByUserId = record.createdByUserId;
+  return summary;
 }
 
 function worldDeltaRange(id: string): IDBKeyRange {
@@ -192,13 +196,34 @@ export async function saveWorld(
   id: string,
   name: string,
   state: GameState,
+  options?: SaveWorldOptions,
+): Promise<SavedWorldSummary>;
+export async function saveWorld(
+  id: string,
+  name: string,
+  state: GameState,
   delta?: SimulationDelta,
+  options?: SaveWorldOptions,
+): Promise<SavedWorldSummary>;
+export async function saveWorld(
+  id: string,
+  name: string,
+  state: GameState,
+  deltaOrOptions?: SimulationDelta | SaveWorldOptions,
+  options: SaveWorldOptions = {},
 ): Promise<SavedWorldSummary> {
+  const isOptions = (value: unknown): value is SaveWorldOptions =>
+    typeof value === 'object' && value !== null && 'activate' in value;
+  const delta = isOptions(deltaOrOptions) ? undefined : (deltaOrOptions as SimulationDelta | undefined);
+  const effectiveOptions = isOptions(deltaOrOptions) ? deltaOrOptions : options;
+
   const db = await openStorage();
   const tx = db.transaction(
     ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'meta'],
     'readwrite',
   );
+  // Read the lightweight summary, never the full world state: incremental saves stay cheap.
+  const existingSummary = await tx.objectStore('worldSummaries').get(id);
   const season = currentSeason(state);
   const now = new Date().toISOString();
   const trimmedName = name.trim() || 'New World';
@@ -211,7 +236,17 @@ export async function saveWorld(
     seasonYear: season.year,
     currentWeek: season.currentWeek,
     clubCount: Object.keys(state.clubs).length,
+    localRevision: (existingSummary?.localRevision ?? 0) + 1,
   };
+  if (existingSummary?.cloudRevision !== undefined) summary.cloudRevision = existingSummary.cloudRevision;
+  if (existingSummary?.cloudSyncedLocalRevision !== undefined) {
+    summary.cloudSyncedLocalRevision = existingSummary.cloudSyncedLocalRevision;
+  }
+  if (existingSummary?.cloudUserId !== undefined) summary.cloudUserId = existingSummary.cloudUserId;
+  if (existingSummary?.createdByUserId !== undefined) {
+    summary.createdByUserId = existingSummary.createdByUserId;
+  }
+
 
   const storageMeta: StorageMeta = {
     appVersion: APP_VERSION,
@@ -248,6 +283,8 @@ export async function saveWorld(
       scalars.baseSeasonId = rolloverSeasonId ?? delta.seasonId;
       await deltasStore.put(stored, [id, nextSeq]);
       await scalarsStore.put(scalars, id);
+      // The lightweight worldSummaries row below carries the advanced revision metadata;
+      // the base worlds record stays untouched for delta replay.
       savedIncrementally = true;
     }
   }
@@ -273,7 +310,9 @@ export async function saveWorld(
   }
 
   await tx.objectStore('worldSummaries').put(summary, id);
-  await tx.objectStore('active').put(id, 'currentId');
+  if (effectiveOptions.activate !== false) {
+    await tx.objectStore('active').put(id, 'currentId');
+  }
   await tx.objectStore('meta').put(storageMeta, 'app');
 
   await tx.done;
@@ -428,6 +467,78 @@ export async function deleteWorld(id: string): Promise<void> {
     await tx.objectStore('career').clear();
     await tx.objectStore('backup').clear();
     lastSavedCareer = null;
+  }
+  await tx.done;
+}
+
+export async function getWorldRecord(id: string): Promise<SavedWorldRecord | null> {
+  const db = await openStorage();
+  const tx = db.transaction(['worlds', 'worldSummaries'], 'readonly');
+  const [record, summary] = await Promise.all([
+    tx.objectStore('worlds').get(id),
+    tx.objectStore('worldSummaries').get(id),
+  ]);
+  await tx.done;
+  if (!record) return null;
+  if (summary?.localRevision !== undefined) record.localRevision = summary.localRevision;
+  if (summary?.cloudRevision !== undefined) record.cloudRevision = summary.cloudRevision;
+  if (summary?.cloudSyncedLocalRevision !== undefined) {
+    record.cloudSyncedLocalRevision = summary.cloudSyncedLocalRevision;
+  }
+  if (summary?.cloudUserId !== undefined) record.cloudUserId = summary.cloudUserId;
+  if (summary?.createdByUserId !== undefined) record.createdByUserId = summary.createdByUserId;
+  return record;
+}
+
+export async function markWorldCloudSynced(
+  id: string,
+  cloudRevision: number,
+  uploadedLocalRevision: number,
+  cloudUserId: string,
+): Promise<boolean> {
+  const db = await openStorage();
+  const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (!record) {
+    await tx.done;
+    return false;
+  }
+
+  const synced = record.localRevision === uploadedLocalRevision;
+  record.cloudRevision = cloudRevision;
+  record.cloudUserId = cloudUserId;
+  if (synced) record.cloudSyncedLocalRevision = uploadedLocalRevision;
+  await store.put(record, id);
+  await tx.objectStore('worldSummaries').put(toSummary(record), id);
+  await tx.done;
+  return synced;
+}
+
+export async function clearWorldCloudMeta(id: string): Promise<void> {
+  const db = await openStorage();
+  const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (record) {
+    delete record.cloudRevision;
+    delete record.cloudSyncedLocalRevision;
+    delete record.cloudUserId;
+    await store.put(record, id);
+    await tx.objectStore('worldSummaries').put(toSummary(record), id);
+  }
+  await tx.done;
+}
+
+export async function setWorldCreatedBy(id: string, userId: string): Promise<void> {
+  const db = await openStorage();
+  const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
+  const store = tx.objectStore('worlds');
+  const record = await store.get(id);
+  if (record) {
+    record.createdByUserId = userId;
+    await store.put(record, id);
+    await tx.objectStore('worldSummaries').put(toSummary(record), id);
   }
   await tx.done;
 }

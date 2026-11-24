@@ -12,7 +12,7 @@ A high-performance, local-first world football simulation engine and interactive
 
 Featuring **556 real-world clubs** across **6 continental confederations**, **122 competitions**, over **27,000 fictional players** (senior and U19 academy squads), multi-year career histories, and **10,400+ fixtures per season** with realistic rest schedules. The simulation executes inside non-blocking Web Workers with a 100% deterministic seeded RNG, persistent IndexedDB storage, and both autonomous AI markets and user-directed transfers.
 
-There is zero backend, zero login, and zero configuration required.
+There is zero backend, zero login, and zero configuration required for local play. Cloud sync is an optional add-on (see "Cloud Sync (Optional)" below).
 
 ---
 
@@ -113,8 +113,13 @@ Visit `http://localhost:5173` in your browser. Click **New Game**, choose a worl
 | `npm run build` | Runs TypeScript type checking (`tsc -b`) and produces optimized production assets in `dist/`. |
 | `npm run preview` | Serves the production build locally for testing. |
 | `npm run typecheck` | Validates TypeScript types across the entire project without emitting build files. |
-| `npm run test` | Executes the complete test suite (72 test files, 276+ unit/integration tests) with Vitest. |
+| `npm run test` | Executes the client test suite with Vitest. No database required. |
 | `npm run test:watch` | Starts Vitest in interactive watch mode for rapid test-driven development. |
+| `npm run test:server` | Runs server tests against a real PostgreSQL database via `TEST_DATABASE_URL`. |
+| `npm run test:e2e` | Real large-data HTTP + PostgreSQL sync drill (`scripts/cloud-e2e.mjs`); needs a running server. |
+| `npm run dev:server` | Runs the Express API with watch (`node --env-file-if-exists=.env --watch`). |
+| `npm run start:server` | Runs the Express API once; also serves `dist/` when it exists. |
+| `npm run db:up` / `npm run db:down` | Starts / stops the Docker Compose PostgreSQL service (host port 5433). |
 | `npm run lint` | Analyzes code quality and accessibility standards via ESLint. |
 | `npm run desktop:dev` | Opens the Tauri desktop window against the Vite dev server. |
 | `npm run desktop:build` | Builds the Windows portable EXE and NSIS installer. |
@@ -240,9 +245,111 @@ global-football-database/
 
 ## 🔒 Data Privacy & Offline Execution
 
-- **Zero Telemetry / No Tracking:** Global Football Database runs entirely on your device. No user data, save files, or gameplay statistics are ever transmitted to any external server.
-- **Offline First:** Once loaded, the entire application can run without an internet connection.
+- **Zero Telemetry / No Tracking:** Local play sends nothing anywhere. No user data, save files, or gameplay statistics leave your device unless you explicitly enable optional cloud sync; then only the world snapshots you choose to sync are sent to the cloud server you configure.
+- **Offline First:** Once the app assets have loaded, every local feature works without an internet connection and without `/api`. A cold reload still needs a static host or the Express app; no service worker / PWA shell is included (see "Offline definition" below).
 - **Portability:** Export your career as a standard JSON file at any time to back it up or transfer it between devices.
+
+---
+
+## ☁️ Cloud Sync (Optional)
+
+Cloud sync moves compressed world snapshots between devices. It is opt-in and lives only in **Data → Cloud sync**: local worlds, the simulator, and export/import work with no account and no server. The server is a snapshot store, not a game authority: it stores gzip bytes and two hashes, never interprets `GameState`, and never deletes or overwrites local saves. Uploads are debounced 2 s (max wait 10 s), one in-flight upload per world, latest local state wins; conflicts and failed validations are surfaced for explicit resolution, never applied automatically.
+
+### Local development
+
+```bash
+npm ci --legacy-peer-deps      # this repo's ESLint peer deps require --legacy-peer-deps
+npm run db:up                  # Docker Postgres: host 5433 -> container 5432; creates gfd and gfd_test
+cp .env.example .env           # edit if needed; DATABASE_URL is required by the server
+npm run dev:server             # Express API at http://localhost:3001 (terminal 1)
+npm run dev                    # Vite UI at http://localhost:5173 (terminal 2)
+```
+
+`npm run build && npm run start:server` serves the built UI and API together on port 3001; **that is the supported way to exercise the cloud UI locally** because the Vite dev server does not proxy `/api` (the client calls `/api` on its own origin). Keep both ends same-origin.
+
+Tests (PowerShell shown; on POSIX prefix the server command with `TEST_DATABASE_URL=...`):
+
+```powershell
+npm run test                                                                     # client: no DB
+$env:TEST_DATABASE_URL='postgres://gfd:gfd@localhost:5433/gfd_test'; npm run test:server
+npm run typecheck
+npm run lint
+npm run build
+$env:E2E_BASE_URL='http://localhost:3001'; npm run test:e2e                      # real stack, no mocks
+```
+
+`test:server` fails loudly when `TEST_DATABASE_URL` is missing. `test:e2e` registers a throwaway account, uploads an ~80 MiB JSON world gzipped under 64 MiB, verifies both hashes, exercises revision conflicts, then deletes its world.
+
+### Production
+
+- `npm run build` produces `dist/`. `npm run start:server` serves it statically (with an SPA fallback for non-`/api` GETs) from Express on `PORT` (default 3001).
+- Or serve `dist/` from any static host and reverse-proxy `/api` to Express **on the same origin**. Same-origin keeps the `gfd_session` cookie working and avoids CORS; CORS is intentionally not enabled.
+- Terminate TLS/HSTS at the reverse proxy and set `COOKIE_SECURE=true` so the session cookie carries `Secure`.
+- `TRUST_PROXY` tells Express which proxies may set `X-Forwarded-*`: `false` (default) trusts none; a **number** is a hop count (e.g. `1`); a **string** is a list of trusted IPs/CIDRs (e.g. `10.0.0.5, 172.16.0.0/12`). `true` trusts every proxy and is only for controlled local use. Set it correctly or secure cookies and IP rate limits will misbehave behind a proxy.
+- Use a dedicated PostgreSQL role (not a superuser); set `DATABASE_SSL=true` for managed databases. Secrets live in `.env`, which is git-ignored.
+
+### Offline definition
+
+"Offline" means the app assets are already available (loaded in the tab, cached by a static host, or served locally) and **every local feature works with `/api` unreachable**: create/simulate/switch worlds, export/import, and autosave to IndexedDB. Sync status becomes `offline` and retries on the next local save or **Sync now**. A cold reload requires a static host or the Express app: there is **no service worker / PWA shell** in this phase.
+
+### Limits
+
+| Limit | Value |
+| --- | --- |
+| Compressed world upload (`MAX_WORLD_BYTES`) | 64 MiB (67,108,864 bytes) |
+| Decompressed state (`MAX_STATE_BYTES`) | 512 MiB (536,870,912 bytes), enforced during decompression |
+| World id | `^[A-Za-z0-9:_-]{1,100}$` |
+| Name / seed | ≤ 200 chars each |
+| Season year / current week / club count | 1900–3000 / 1–40 / 0–5000 |
+| Password / email | 8–200 chars / ≤ 254 chars |
+| Auth rate limit | 20 requests per 10 minutes per IP and per email (`AUTH_RATE_MAX`, `AUTH_RATE_WINDOW_MS`) |
+
+Revisions are server-generated and increment on every successful write. Each row keeps one previous snapshot, available via `GET /api/worlds/:id?version=previous`; updates require `X-Base-Revision` or `X-Overwrite-Revision`, and deletes require `X-Expected-Revision`. A stale guard returns 409 with the current world summary.
+
+### Security
+
+- Passwords use Node `crypto.scrypt` with a fresh 16-byte salt and N=16384, r=8, p=1 (64-byte key), verified with `timingSafeEqual`; login runs a dummy scrypt for unknown emails to equalize timing.
+- Sessions last 30 days (`SESSION_DAYS`). Only the SHA-256 hash of the 32-byte token is stored. Cookie `gfd_session` is `HttpOnly`, `SameSite=Lax`, `Path=/`, and `Secure` only when `COOKIE_SECURE=true`.
+- No CORS and same-origin-only API calls with `credentials: 'same-origin'`. All SQL is parameterized and every world query filters by the session `user_id`; ownership is never taken from the client.
+- Two integrity layers: `content_sha256` is SHA-256 of the exact gzip bytes stored/sent; `state_sha256` is SHA-256 of the uncompressed UTF-8 JSON. Both are checked on upload and download; `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy: no-referrer` are set on responses.
+- A validation failure on download changes nothing locally; recovery must be requested explicitly.
+
+### Backup and restore
+
+The Docker volume `gfd_pgdata` is storage, **not a backup**. Back up with PostgreSQL custom format, keep copies off-host and encrypted at rest with access control, and take a fresh dump before every schema migration. Suggested retention: **7 daily, 4 weekly, 3 monthly**.
+
+```bash
+# Backup (from a machine with pg_dump, or through the compose db service)
+docker compose exec -T db pg_dump -U gfd -d gfd -Fc --file=/tmp/gfd.dump
+docker compose cp db:/tmp/gfd.dump ./gfd.dump
+
+# Restore into a SEPARATE verification database (never overwrite production blindly)
+docker compose exec -T db createdb -U gfd gfd_restore
+docker compose cp ./gfd.dump db:/tmp/gfd.dump
+docker compose exec -T db pg_restore -U gfd -d gfd_restore --no-owner /tmp/gfd.dump
+docker compose exec -T db psql -U gfd -d gfd_restore -c "select count(*) from users; select count(*) from worlds;"
+# For a real production restore: pg_restore --clean --if-exists --no-owner --dbname "$TARGET_URL" dump
+```
+
+Verify a world in the restored DB: `state` holds the gzip bytes, so `encode(sha256(state),'hex')` must equal `content_sha256`, while the SHA-256 of the gunzipped bytes must equal `state_sha256`. Point a server at the restored database (`DATABASE_URL=.../gfd_restore`) and download the world via `GET /api/worlds/:id`; the `X-World-Content-SHA256` and `X-World-State-SHA256` headers should match. Clean up with `docker compose exec -T db dropdb -U gfd gfd_restore` and delete the local dump.
+
+> Drill run 2026-11-24 against this stack: counts matched (2 users, 1 retained world); the gzip-byte hash and uncompressed-state hash both matched source and response headers; restore DB and dump were removed afterward.
+
+### Rollback
+
+To disable cloud sync, stop the server (or block `/api` at the proxy) and keep using the app. IndexedDB database `gfd` (version 4) and its local worlds are untouched: there is no login gate, cloud deletion never removes local data, and no failed validation overwrites a local save. To roll back cloud data itself, restore a backup into a new database and repoint the server.
+
+### Manual browser E2E checklist (operator checklist)
+
+These steps require a real browser harness and were **not executed by this implementation** (no browser harness was available). The automated real-stack equivalent is `npm run test:e2e`; run these before release with two browser profiles:
+
+1. Real 80 MB world upload from the Data page; worker prepares it, UI stays responsive; download on a second profile; both hashes verified.
+2. Advance one week after download, upload revision 2, open on the first profile.
+3. Edit both profiles → 409; resolve with both actions; confirm no local data loss.
+4. Force overwrite with a stale revision → 409 again.
+5. Stop the server mid-upload and mid-download → local save intact; restart and retry.
+6. Sign out and sign in as another account → previous worlds show blocked, no upload.
+7. Corrupt a stored cloud snapshot in the test DB → download fails validation, nothing local changes, previous recovery creates a fork.
 
 ---
 
