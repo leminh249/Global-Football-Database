@@ -4,6 +4,7 @@ import { currentSeason } from '../domain/selectors';
 import { buildSimulationDelta, captureStateCheckpoint } from './delta';
 import { createNewGame } from './generation/world';
 import { advanceWeek } from './season/advance';
+import { advanceMidseasonWeek } from './season/midseason';
 import { advanceOffseasonWeek, startNextSeason } from './season/offseason';
 import type {
   SimulationProgressMessage,
@@ -27,7 +28,11 @@ export function createSimulationHandler(
           const state = request.state ?? heldState;
           if (!state) return { id: request.id, ok: false, error: 'No simulation state loaded' };
           heldState = state;
-          advanceWeek(state);
+          if (currentSeason(state).phase === 'midseason') {
+            advanceMidseasonWeek(state);
+          } else {
+            advanceWeek(state);
+          }
           return { id: request.id, ok: true, state };
         }
         case 'advance-offseason': {
@@ -73,6 +78,8 @@ export function createSimulationHandler(
           if (initialSeason.phase === 'regular') {
             const remRegular = Math.max(1, 34 - initialSeason.currentWeek + 1);
             maxSteps = includeOffseason ? remRegular + 8 : remRegular;
+          } else if (initialSeason.phase === 'midseason') {
+            maxSteps = Math.max(1, 4 - initialSeason.midseasonWeek);
           } else if (initialSeason.phase === 'offseason') {
             maxSteps = Math.max(1, 8 - initialSeason.offseasonWeek);
           }
@@ -87,6 +94,7 @@ export function createSimulationHandler(
               step++;
               const seasonNow = currentSeason(state);
               const isNowOffseason = seasonNow.phase === 'offseason';
+              const isNowMidseason = seasonNow.phase === 'midseason';
               postProgress?.({
                 id: request.id,
                 type: 'progress',
@@ -94,11 +102,31 @@ export function createSimulationHandler(
                 totalSteps: targetWeeks,
                 currentWeek: weekBefore,
                 phase: 'regular',
-                label: isNowOffseason ? 'Week 34 complete' : `Week ${seasonNow.currentWeek}/34`,
+                label: isNowOffseason
+                  ? 'Week 34 complete'
+                  : isNowMidseason
+                    ? 'Mid-season window open'
+                    : `Week ${seasonNow.currentWeek}/34`,
               });
-              if (isNowOffseason && !includeOffseason) {
+              if (isNowMidseason || (isNowOffseason && !includeOffseason)) {
                 break;
               }
+            } else if (season.phase === 'midseason') {
+              if (season.midseasonWeek >= 4) {
+                break;
+              }
+              const windowWeek = season.midseasonWeek + 1;
+              advanceMidseasonWeek(state);
+              step++;
+              postProgress?.({
+                id: request.id,
+                type: 'progress',
+                currentStep: step,
+                totalSteps: targetWeeks,
+                currentWeek: windowWeek,
+                phase: 'midseason',
+                label: `Mid-season week ${windowWeek}/4`,
+              });
             } else if (season.phase === 'offseason') {
               if (season.offseasonWeek >= 8) {
                 break;

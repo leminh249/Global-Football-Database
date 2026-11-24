@@ -48,7 +48,7 @@ const competitionFormatSchema = z.enum([
   'wc_qualifier',
   'international_friendly',
 ]);
-const seasonPhaseSchema = z.enum(['regular', 'offseason']);
+const seasonPhaseSchema = z.enum(['regular', 'midseason', 'offseason']);
 const fixtureStatusSchema = z.enum(['scheduled', 'completed']);
 const fixtureStageSchema = z.enum([
   'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
@@ -341,6 +341,8 @@ const fixtureSchema = z.object({
   isInternational: z.boolean().optional(),
   isNeutralVenue: z.boolean().optional(),
   venueHostId: idSchema.optional(),
+  venueStadium: z.string().min(1).optional(),
+  venueCity: z.string().min(1).optional(),
   wcqRound: z.union([z.literal(1), z.literal(2)]).optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
@@ -498,12 +500,14 @@ const seasonSchema = z.object({
   year: z.number().int().min(2000).max(2200),
   currentWeek: seasonWeekSchema,
   phase: seasonPhaseSchema,
+  midseasonWeek: z.number().int().min(0).max(4).default(0),
   offseasonWeek: z.number().int().min(0).max(8),
   competitionClubs: z.record(z.string(), z.array(idSchema)),
   continentalStages: z.record(z.string(), continentalStageSchema),
   tournamentHosts: z.record(z.string(), z.array(idSchema)).optional(),
   tournamentDraws: z.record(z.string(), z.object({
     hosts: z.array(idSchema),
+    pots: z.array(z.array(idSchema)).optional(),
     groups: z.record(z.string(), z.array(idSchema)),
   })).optional(),
   fixtures: z.array(fixtureSchema),
@@ -667,7 +671,7 @@ export interface ImportSummary {
   seasonId: string;
   seasonYear: number;
   week: number;
-  phase: 'regular' | 'offseason';
+  phase: 'regular' | 'midseason' | 'offseason';
   clubs: number;
   players: number;
   competitions: number;

@@ -202,6 +202,7 @@ export function getMatchScorers(game: GameState, match: Match): string[] {
 
 export function describeTransferWindow(season: Season): string {
   if (season.phase === 'offseason') return 'Off-season window open until the new season starts.';
+  if (season.phase === 'midseason') return 'Mid-season window open. Clubs complete moves automatically.';
   if (season.currentWeek < 18) return 'Mid-season window opens in week 18.';
   if (season.currentWeek <= 21) return 'Clubs can complete moves this week.';
   return 'Off-season window opens after week 34.';

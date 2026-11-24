@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mac-chao-pak-kei",
+    "name": "Chao Pak Kei",
+    "shortName": "Chao Pak Kei",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-chao-pak-kei.png",
+    "reputation": 36,
+    "transferBudget": 105000,
+    "wageBudget": 245000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-benfica-de-macau",
+    "name": "S.L. Benfica de Macau",
+    "shortName": "Benfica Macau",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-benfica-de-macau.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-cheng-fung",
+    "name": "Cheng Fung",
+    "shortName": "Cheng Fung",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1988,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-cheng-fung.png",
+    "reputation": 34,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-monte-carlo-macau",
+    "name": "C.D. Monte Carlo",
+    "shortName": "Monte Carlo",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1984,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/mac-monte-carlo-macau.png",
+    "reputation": 33,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-hang-sai",
+    "name": "Hang Sai",
+    "shortName": "Hang Sai",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1998,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-hang-sai.png",
+    "reputation": 32,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-sporting-macau",
+    "name": "Sporting Clube de Macau",
+    "shortName": "Sporting Macau",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1926,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-sporting-macau.jpg",
+    "reputation": 32,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-ka-i-macau",
+    "name": "Tak Chun Ka I",
+    "shortName": "Ka I",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 1985,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mac-ka-i-macau.svg",
+    "reputation": 31,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-lun-lok",
+    "name": "Lun Lok",
+    "shortName": "Lun Lok",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 2005,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mac-lun-lok.svg",
+    "reputation": 30,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-gala-macau",
+    "name": "Gala FC",
+    "shortName": "Gala",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mac-gala-macau.png",
+    "reputation": 29,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mac-university-of-macau",
+    "name": "University of Macau FC",
+    "shortName": "Univ. Macau",
+    "countryId": "country:mac",
+    "city": "Macau",
+    "stadium": "Estádio Campo Desportivo",
+    "capacity": 16272,
+    "founded": 2002,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mac-university-of-macau.svg",
+    "reputation": 28,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:mac-liga-de-elite",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

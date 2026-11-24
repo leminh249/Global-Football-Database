@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sdn-al-hilal-omdurman",
+    "name": "Al-Hilal Club (Omdurman)",
+    "shortName": "Al-Hilal",
+    "countryId": "country:sdn",
+    "city": "Omdurman",
+    "stadium": "Al-Hilal Stadium",
+    "capacity": 25000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sdn-al-hilal-omdurman.png",
+    "reputation": 56,
+    "transferBudget": 520000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-merrikh",
+    "name": "Al-Merrikh SC",
+    "shortName": "Al-Merrikh",
+    "countryId": "country:sdn",
+    "city": "Omdurman",
+    "stadium": "Al-Merrikh Stadium",
+    "capacity": 43000,
+    "founded": 1927,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sdn-al-merrikh.png",
+    "reputation": 55,
+    "transferBudget": 480000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-ahly-shendi",
+    "name": "Al-Ahly Shendi",
+    "shortName": "Al-Ahly Shendi",
+    "countryId": "country:sdn",
+    "city": "Shendi",
+    "stadium": "Shendi Stadium",
+    "capacity": 5000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sdn-al-ahly-shendi.jpg",
+    "reputation": 50,
+    "transferBudget": 320000,
+    "wageBudget": 740000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-hay-al-arab",
+    "name": "Hay Al-Arab SC",
+    "shortName": "Hay Al-Arab",
+    "countryId": "country:sdn",
+    "city": "Port Sudan",
+    "stadium": "Port Sudan Stadium",
+    "capacity": 7000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sdn-hay-al-arab.png",
+    "reputation": 49,
+    "transferBudget": 290000,
+    "wageBudget": 680000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-hilal-al-sahil",
+    "name": "Hilal Al-Sahil SC",
+    "shortName": "Hilal Al-Sahil",
+    "countryId": "country:sdn",
+    "city": "Port Sudan",
+    "stadium": "Port Sudan Stadium",
+    "capacity": 7000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sdn-hilal-al-sahil.png",
+    "reputation": 48,
+    "transferBudget": 265000,
+    "wageBudget": 620000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-amal-atbara",
+    "name": "Al-Amal SC Atbara",
+    "shortName": "Al-Amal Atbara",
+    "countryId": "country:sdn",
+    "city": "Atbara",
+    "stadium": "Atbara Stadium",
+    "capacity": 13000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sdn-al-amal-atbara.png",
+    "reputation": 47,
+    "transferBudget": 245000,
+    "wageBudget": 570000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-khartoum",
+    "name": "Khartoum NC",
+    "shortName": "Khartoum NC",
+    "countryId": "country:sdn",
+    "city": "Khartoum",
+    "stadium": "Khartoum Stadium",
+    "capacity": 23000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sdn-al-khartoum.png",
+    "reputation": 46,
+    "transferBudget": 225000,
+    "wageBudget": 525000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-ahli-khartoum",
+    "name": "Al-Ahli SC (Khartoum)",
+    "shortName": "Al-Ahli Khartoum",
+    "countryId": "country:sdn",
+    "city": "Khartoum",
+    "stadium": "Khartoum Stadium",
+    "capacity": 23000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sdn-al-ahli-khartoum.png",
+    "reputation": 45,
+    "transferBudget": 210000,
+    "wageBudget": 490000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-al-shorta-al-qadarif",
+    "name": "Al-Shorta Al-Qadarif",
+    "shortName": "Al-Shorta",
+    "countryId": "country:sdn",
+    "city": "Al Qadarif",
+    "stadium": "Al Qadarif Stadium",
+    "capacity": 5000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sdn-al-shorta-al-qadarif.png",
+    "reputation": 44,
+    "transferBudget": 195000,
+    "wageBudget": 455000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sdn-hay-al-wadi",
+    "name": "Hay Al-Wadi SC",
+    "shortName": "Hay Al-Wadi",
+    "countryId": "country:sdn",
+    "city": "Nyala",
+    "stadium": "Nyala Stadium",
+    "capacity": 10000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sdn-hay-al-wadi.png",
+    "reputation": 43,
+    "transferBudget": 180000,
+    "wageBudget": 420000,
+    "competitionId": "competition:sdn-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -12,6 +12,7 @@ import type {
   StaffAttributes,
 } from '../../domain/types';
 import { generatePersonName } from '../generation/names';
+import { foreignCoachOriginChoices, type CoachMarketTier } from '../generation/staff';
 import type { Rng } from '../rng';
 
 type StaffRole = Staff['role'];
@@ -19,32 +20,21 @@ type StaffRole = Staff['role'];
 const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
 const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
 
-const ELITE_COACHING_NATIONS: readonly CountryId[] = [
-  'country:esp', 'country:ita', 'country:ger', 'country:fra', 'country:eng',
-  'country:por', 'country:ned', 'country:arg', 'country:bra', 'country:cro',
-  'country:bel', 'country:uru',
-];
-
-const STRONG_COACHING_NATIONS: readonly CountryId[] = [
-  'country:col', 'country:chi', 'country:par', 'country:per', 'country:ecu',
-  'country:mex', 'country:usa', 'country:can', 'country:jpn', 'country:kor',
-  'country:aus', 'country:irn', 'country:ksa', 'country:qat', 'country:uzb',
-  'country:mar', 'country:sen', 'country:civ', 'country:nga', 'country:cmr',
-  'country:gha', 'country:egy', 'country:alg', 'country:tun', 'country:rsa',
-  'country:den', 'country:swe', 'country:sui', 'country:aut', 'country:tur',
-  'country:srb', 'country:pol', 'country:cze', 'country:sco', 'country:wal',
-  'country:irl', 'country:nor', 'country:gre', 'country:ukr',
-];
-
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-export function foreignNationalCoachChance(fifaRank: number): number {
-  if (fifaRank <= 10) return 0.1;
-  if (fifaRank <= 25) return 0.25;
-  if (fifaRank <= 90) return 0.5;
-  return 0.6;
+export const FOREIGN_NATIONAL_COACH_CHANCE = 0.25;
+
+export function foreignNationalCoachChance(_fifaRank?: number): number {
+  return FOREIGN_NATIONAL_COACH_CHANCE;
+}
+
+function coachTierForRank(fifaRank: number): CoachMarketTier {
+  if (fifaRank <= 20) return 'elite';
+  if (fifaRank <= 50) return 'strong';
+  if (fifaRank <= 110) return 'mid';
+  return 'lower';
 }
 
 function pickForeignNationality(
@@ -53,52 +43,12 @@ function pickForeignNationality(
   namePools: Record<CountryId, NamePool>,
   rng: Rng,
 ): CountryId {
-  const teamCountry = countries[team.countryId];
-  if (!teamCountry) return team.countryId;
-
-  const isEliteTeam = team.fifaRank <= 20;
-  const isAverageTeam = team.fifaRank <= 90;
-  // A strong nation only considers coaches from established football nations in
-  // its own confederation; a weak nation can look across its whole region.
-  const sameConfRankCap = isEliteTeam
-    ? Math.min(30, Math.max(20, team.fifaRank + 10))
-    : isAverageTeam
-      ? Math.max(60, team.fifaRank + 10)
-      : Math.max(100, team.fifaRank + 20);
-  const sameConfStrengthFloor = isEliteTeam ? 4 : isAverageTeam ? 2 : 1;
-
-  const candidates: Array<{ value: CountryId; weight: number }> = [];
-  const add = (countryId: CountryId, weight: number) => {
-    if (countryId === team.countryId) return;
-    if (!countries[countryId] || !namePools[countryId]) return;
-    if (candidates.some((candidate) => candidate.value === countryId)) return;
-    candidates.push({ value: countryId, weight });
-  };
-
-  for (const country of Object.values(countries)) {
-    if (country.id === team.countryId || country.confederation !== teamCountry.confederation) {
-      continue;
-    }
-    if ((country.fifaRank ?? 200) > sameConfRankCap) continue;
-    if (country.strength < sameConfStrengthFloor) continue;
-    add(country.id, 6 + Math.max(0, 20 - (country.fifaRank ?? 200)) * 0.1);
-  }
-
-  // Elite teams strongly prefer regional coaches; cross-region appointments
-  // remain possible, with established coaching nations favored over outsiders.
-  for (const countryId of ELITE_COACHING_NATIONS) {
-    add(countryId, isEliteTeam ? 0.15 : 4);
-  }
-  for (const countryId of STRONG_COACHING_NATIONS) {
-    add(countryId, isEliteTeam ? 0.002 : isAverageTeam ? 2 : 3);
-  }
-
-  if (candidates.length === 0) {
-    for (const country of Object.values(countries)) {
-      add(country.id, 1);
-    }
-  }
-
+  const candidates = foreignCoachOriginChoices({
+    hostCountryId: team.countryId,
+    tier: coachTierForRank(team.fifaRank),
+    countries,
+    namePools,
+  });
   return candidates.length > 0 ? rng.weighted(candidates) : team.countryId;
 }
 

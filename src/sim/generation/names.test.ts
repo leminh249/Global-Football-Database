@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { loadCountries, loadNamePools } from '../../data/seedData';
+import type { Country, NamePool } from '../../domain/types';
 import { createRng } from '../rng';
-import { generatePersonName } from './names';
+import {
+  generatePersonName,
+  HYPHENATED_SURNAME_COUNTRIES,
+  hyphenatedSurnameChanceFor,
+  supportsHyphenatedSurname,
+} from './names';
 
 describe('generatePersonName', () => {
   it('produces a full two-part display name and a full name', () => {
@@ -49,6 +55,35 @@ describe('generatePersonName', () => {
     expect(name.displayName).toBe(`${name.lastName} ${parts[2]} ${name.firstName}`);
   });
 
+  it.each(['country:mya', 'country:tpe', 'country:mac', 'country:hkg'] as const)(
+    'builds three-part names for %s in family-middle-given order',
+    (countryId) => {
+      const countries = loadCountries();
+      const pools = loadNamePools();
+      const country = countries.find((candidate) => candidate.id === countryId)!;
+      const pool = pools[country.id];
+
+      for (let seed = 0; seed < 20; seed += 1) {
+        const name = generatePersonName(country, pool, createRng(`${countryId}-name-${seed}`));
+        const parts = name.fullName.split(' ');
+        expect(parts).toHaveLength(3);
+        expect(parts[0]).toBe(name.lastName);
+        expect(parts[1]).not.toBe(name.firstName);
+        expect(parts[1]).not.toBe(name.lastName);
+        expect(parts[2]).toBe(name.firstName);
+        expect(name.displayName).toBe(name.fullName);
+        expect(name.displayName.split(' ')).toHaveLength(3);
+      }
+
+      const naturalized = generatePersonName(country, pool, createRng(`${countryId}-naturalized`), {
+        naturalized: true,
+      });
+      const natParts = naturalized.fullName.split(' ');
+      expect(natParts).toHaveLength(4);
+      expect(naturalized.displayName).toBe(`${naturalized.lastName} ${natParts[2]} ${naturalized.firstName}`);
+    },
+  );
+
   it('can produce a long naturalized full name while keeping the display name short', () => {
     const countries = loadCountries();
     const pools = loadNamePools();
@@ -89,5 +124,151 @@ describe('generatePersonName', () => {
         expect(name.displayName).not.toMatch(/^[A-Z]\./);
       }
     }
+  });
+
+  it('uses realistic 3-tier hyphenated surname rates and excludes Spain, Latin America, Italy, Eastern Europe, and Asia (except Australia)', () => {
+    const countries = loadCountries();
+    const pools = loadNamePools();
+    const byId = new Map(countries.map((c) => [c.id, c]));
+
+    for (const countryId of HYPHENATED_SURNAME_COUNTRIES) {
+      const country = byId.get(countryId);
+      expect(country, `Unknown country in HYPHENATED_SURNAME_COUNTRIES: ${countryId}`).toBeDefined();
+      expect(pools[countryId]?.nameOrder).not.toBe('family-first');
+      expect(supportsHyphenatedSurname(countryId, pools[countryId])).toBe(true);
+    }
+
+    // High tier (~14%): UK, Ireland, Anglophone Caribbean
+    expect(hyphenatedSurnameChanceFor('country:eng')).toBe(0.14);
+    expect(hyphenatedSurnameChanceFor('country:jam')).toBe(0.14);
+    // Medium tier (~6%): USA, Canada, Australia, New Zealand
+    expect(hyphenatedSurnameChanceFor('country:usa')).toBe(0.06);
+    expect(hyphenatedSurnameChanceFor('country:aus')).toBe(0.06);
+    expect(hyphenatedSurnameChanceFor('country:nzl')).toBe(0.06);
+    // Low tier (~3%): Western/Nordic Europe, select Anglo/Franco Africa & Pacific
+    expect(hyphenatedSurnameChanceFor('country:fra')).toBe(0.03);
+    expect(hyphenatedSurnameChanceFor('country:ger')).toBe(0.03);
+    expect(hyphenatedSurnameChanceFor('country:rsa')).toBe(0.03);
+    expect(hyphenatedSurnameChanceFor('country:fij')).toBe(0.03);
+
+    // Excluded (0%): Hispanic/Lusophone (space-separated, not hyphenated), Italy, Eastern Europe, Asia (non-AUS), Arab North Africa
+    for (const excludedId of [
+      'country:esp', 'country:bra', 'country:arg', 'country:mex', 'country:por',
+      'country:ita', 'country:pol', 'country:jpn', 'country:kor', 'country:chn',
+      'country:vie', 'country:ind', 'country:idn', 'country:egy', 'country:mar',
+    ]) {
+      expect(supportsHyphenatedSurname(excludedId, pools[excludedId]), excludedId).toBe(false);
+      expect(hyphenatedSurnameChanceFor(excludedId, pools[excludedId]), excludedId).toBe(0);
+    }
+  });
+
+  it('generates Callum Lewis-Potter style hyphenated surnames when enabled and skips when chance is 0', () => {
+    const countries = loadCountries();
+    const pools = loadNamePools();
+    const eng = countries.find((c) => c.id === 'country:eng')!;
+    const engPool = pools[eng.id];
+
+    const forced = generatePersonName(eng, engPool, createRng('hyphen-on'), {
+      hyphenatedSurnameChance: 1,
+    });
+    const surnameParts = forced.lastName.split('-');
+    expect(surnameParts).toHaveLength(2);
+    expect(surnameParts[0]).not.toBe(surnameParts[1]);
+    expect(forced.displayName).toBe(`${forced.firstName} ${forced.lastName}`);
+    expect(forced.fullName).toBe(`${forced.firstName} ${forced.lastName}`);
+
+    const cleanPool: NamePool = {
+      countryId: 'country:eng',
+      firstNames: ['Callum'],
+      lastNames: ['Lewis', 'Potter'],
+    };
+    const disabled = generatePersonName(eng, cleanPool, createRng('hyphen-off'), {
+      hyphenatedSurnameChance: 0,
+    });
+    expect(disabled.lastName).not.toContain('-');
+  });
+
+  it('never double-hyphenates existing hyphenated surnames or throws on single-surname pools', () => {
+    const eng: Country = {
+      id: 'country:eng',
+      name: 'England',
+      code: 'ENG',
+      flagCode: 'gb-eng',
+      confederation: 'UEFA',
+      strength: 5,
+    };
+    const alreadyHyphenPool: NamePool = {
+      countryId: 'country:eng',
+      firstNames: ['Callum'],
+      lastNames: ['Lewis-Potter', 'Smith-Rowe'],
+    };
+    const existing = generatePersonName(eng, alreadyHyphenPool, createRng('already-hyphen'), {
+      hyphenatedSurnameChance: 1,
+    });
+    expect(existing.lastName.split('-')).toHaveLength(2);
+
+    const singlePool: NamePool = {
+      countryId: 'country:eng',
+      firstNames: ['Callum'],
+      lastNames: ['Potter'],
+    };
+    const single = generatePersonName(eng, singlePool, createRng('single-surname'), {
+      hyphenatedSurnameChance: 1,
+    });
+    expect(single.lastName).toBe('Potter');
+  });
+
+  it('does not append a third surname to naturalized players who already get a hyphenated surname', () => {
+    const countries = loadCountries();
+    const eng = countries.find((c) => c.id === 'country:eng')!;
+    const cleanEngPool: NamePool = {
+      countryId: eng.id,
+      firstNames: ['Callum'],
+      lastNames: ['Lewis', 'Potter', 'Walker'],
+    };
+    const nat = generatePersonName(eng, cleanEngPool, createRng('nat-hyphen'), {
+      naturalized: true,
+      hyphenatedSurnameChance: 1,
+    });
+    expect(nat.lastName).toContain('-');
+    expect(nat.fullName).toBe(`${nat.firstName} ${nat.lastName}`);
+    expect(nat.displayName).toBe(`${nat.firstName} ${nat.lastName}`);
+  });
+
+  it('generates hyphenated surnames at realistic tier rates (England > Australia > France > Spain=0)', () => {
+    const countries = loadCountries();
+    const pools = loadNamePools();
+    const byId = new Map(countries.map((c) => [c.id, c]));
+
+    const measureRate = (countryId: string, samples: number): number => {
+      const country = byId.get(countryId)!;
+      const cleanPool: NamePool = {
+        ...pools[countryId],
+        lastNames: pools[countryId].lastNames.filter((s) => !s.includes('-')),
+      };
+      const rng = createRng(`tier-rate-${countryId}`);
+      let hyphenated = 0;
+      for (let i = 0; i < samples; i += 1) {
+        if (generatePersonName(country, cleanPool, rng).lastName.includes('-')) {
+          hyphenated += 1;
+        }
+      }
+      return hyphenated / samples;
+    };
+
+    const engRate = measureRate('country:eng', 1500);
+    const ausRate = measureRate('country:aus', 1500);
+    const fraRate = measureRate('country:fra', 1500);
+    const espRate = measureRate('country:esp', 500);
+
+    expect(engRate).toBeGreaterThanOrEqual(0.11);
+    expect(engRate).toBeLessThanOrEqual(0.18);
+    expect(ausRate).toBeGreaterThanOrEqual(0.04);
+    expect(ausRate).toBeLessThanOrEqual(0.09);
+    expect(fraRate).toBeGreaterThanOrEqual(0.015);
+    expect(fraRate).toBeLessThanOrEqual(0.055);
+    expect(espRate).toBe(0);
+    expect(engRate).toBeGreaterThan(ausRate);
+    expect(ausRate).toBeGreaterThan(fraRate);
   });
 });

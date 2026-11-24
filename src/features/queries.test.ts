@@ -248,6 +248,7 @@ describe('read models', () => {
   it('reports the transfer window', () => {
     expect(getTransferWindowStatus(season)).toEqual({ open: false, label: 'Window closed' });
     expect(getTransferWindowStatus({ ...season, currentWeek: 18 })).toEqual({ open: true, label: 'Mid-season window open' });
+    expect(getTransferWindowStatus({ ...season, phase: 'midseason', currentWeek: 17 })).toEqual({ open: true, label: 'Mid-season window open' });
     expect(getTransferWindowStatus({ ...season, phase: 'offseason', offseasonWeek: 3 })).toEqual({ open: true, label: 'Off-season window open' });
   });
 });

@@ -21,7 +21,7 @@ export type SimulationProgressMessage = {
   currentStep: number;
   totalSteps: number;
   currentWeek: number;
-  phase: 'regular' | 'offseason';
+  phase: 'regular' | 'midseason' | 'offseason';
   label: string;
 };
 

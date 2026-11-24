@@ -207,6 +207,7 @@ function squadPayroll(squad: readonly Player[]): number {
 
 export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   const { state, window, week, rng } = input;
+  const isMidseason = window === 'midseason';
   const season = currentSeason(state);
   if (window === 'midseason' && !MIDSEASON_WINDOW_WEEKS.some((windowWeek) => windowWeek === week)) {
     return [];
@@ -223,7 +224,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
   const pushFreeAgentCandidate = (player: Player): void => {
     const age = getAge(player.birthDate, anchor);
-    if (age > MAX_TRANSFER_AGE) return;
+    if (!isMidseason && age > MAX_TRANSFER_AGE) return;
     const rating = getOverallRating(player);
     freeAgentsByGroup[POSITION_GROUP[player.position]].push({
       player,
@@ -247,7 +248,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     if (squad) squad.push(player);
     else squadByClub.set(player.clubId, [player]);
     const age = getAge(player.birthDate, anchor);
-    if (age > MAX_TRANSFER_AGE) continue;
+    if (!isMidseason && age > MAX_TRANSFER_AGE) continue;
     const rating = getOverallRating(player);
     candidatesByGroup[POSITION_GROUP[player.position]].push({
       player,
@@ -340,6 +341,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const squad = squadByClub.get(clubId) ?? [];
     if (squad.length <= MAX_SQUAD) continue;
     const releasedPlayer = [...squad]
+      // A club must keep one senior keeper or the match engine cannot field a XI.
       .filter((player) => !isOnlyGoalkeeper(squad, player))
       .sort((a, b) => getOverallRating(a) - getOverallRating(b) || a.id.localeCompare(b.id))[0];
     if (!releasedPlayer) {

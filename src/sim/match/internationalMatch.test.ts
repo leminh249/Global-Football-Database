@@ -211,6 +211,7 @@ describe('international match engine integration', () => {
       year: 2025,
       currentWeek: 34,
       phase: 'offseason',
+      midseasonWeek: 0,
       offseasonWeek: 1,
       competitionClubs: { [comp.id]: [ntHome.id, ntAway.id] },
       continentalStages: {},

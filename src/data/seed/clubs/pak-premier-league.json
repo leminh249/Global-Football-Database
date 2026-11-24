@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:pak-khan-research-laboratories",
+    "name": "Khan Research Laboratories F.C.",
+    "shortName": "KRL FC",
+    "countryId": "country:pak",
+    "city": "Rawalpindi",
+    "stadium": "KRL Stadium",
+    "capacity": 8000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-khan-research-laboratories.png",
+    "reputation": 36,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-wapda-fc",
+    "name": "WAPDA F.C.",
+    "shortName": "WAPDA",
+    "countryId": "country:pak",
+    "city": "Lahore",
+    "stadium": "Punjab Stadium",
+    "capacity": 10000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/pak-wapda-fc.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-pakistan-army-fc",
+    "name": "Pakistan Army F.C.",
+    "shortName": "Pakistan Army",
+    "countryId": "country:pak",
+    "city": "Rawalpindi",
+    "stadium": "Army Stadium",
+    "capacity": 7000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pak-pakistan-army-fc.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-pakistan-air-force-fc",
+    "name": "Pakistan Air Force F.C.",
+    "shortName": "PAF FC",
+    "countryId": "country:pak",
+    "city": "Islamabad",
+    "stadium": "PAF Complex",
+    "capacity": 3000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-pakistan-air-force-fc.png",
+    "reputation": 34,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-sui-southern-gas",
+    "name": "Sui Southern Gas F.C.",
+    "shortName": "SSGC",
+    "countryId": "country:pak",
+    "city": "Karachi",
+    "stadium": "KPT Football Stadium",
+    "capacity": 15000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-sui-southern-gas.svg",
+    "reputation": 33,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-pakistan-navy-fc",
+    "name": "Pakistan Navy F.C.",
+    "shortName": "Pakistan Navy",
+    "countryId": "country:pak",
+    "city": "Islamabad",
+    "stadium": "Naval Sports Complex",
+    "capacity": 3000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-pakistan-navy-fc.svg",
+    "reputation": 32,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-karachi-port-trust",
+    "name": "Karachi Port Trust F.C.",
+    "shortName": "KPT FC",
+    "countryId": "country:pak",
+    "city": "Karachi",
+    "stadium": "KPT Football Stadium",
+    "capacity": 15000,
+    "founded": 1887,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-karachi-port-trust.svg",
+    "reputation": 31,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-muslim-fc",
+    "name": "Muslim F.C.",
+    "shortName": "Muslim FC",
+    "countryId": "country:pak",
+    "city": "Chaman",
+    "stadium": "Jamal Nasir Stadium",
+    "capacity": 12000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pak-muslim-fc.png",
+    "reputation": 31,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-afghan-fc-chaman",
+    "name": "Afghan F.C. Chaman",
+    "shortName": "Afghan Chaman",
+    "countryId": "country:pak",
+    "city": "Chaman",
+    "stadium": "Jamal Nasir Stadium",
+    "capacity": 12000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pak-afghan-fc-chaman.svg",
+    "reputation": 30,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pak-pakistan-civil-aviation",
+    "name": "Pakistan Civil Aviation Authority F.C.",
+    "shortName": "PCAA",
+    "countryId": "country:pak",
+    "city": "Karachi",
+    "stadium": "KPT Football Stadium",
+    "capacity": 15000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/pak-pakistan-civil-aviation.png",
+    "reputation": 29,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:pak-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

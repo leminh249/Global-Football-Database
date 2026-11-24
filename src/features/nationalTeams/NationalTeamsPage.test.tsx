@@ -202,6 +202,7 @@ function seedStore() {
     year: 2025,
     currentWeek: 5,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs: {},
     continentalStages: {},

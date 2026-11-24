@@ -1,4 +1,4 @@
-import { INTERNATIONAL_BREAK_WEEKS, MIDSEASON_WINDOW_WEEKS } from '../../domain/constants';
+import { INTERNATIONAL_BREAK_WEEKS } from '../../domain/constants';
 import { getAge } from '../../domain/format';
 import { currentSeason, getClubPlayers, getClubYouthPlayers, getClubStaff } from '../../domain/selectors';
 import { isNationalTeamId } from '../../domain/teams';
@@ -25,7 +25,6 @@ import { createRng, type Rng } from '../rng';
 import { advanceDomesticCups } from '../schedule/cup';
 import { advanceSuperCups } from '../schedule/supercup';
 import { ALL_YOUTH_LEAGUES, advanceYouthLeague } from '../schedule/youth';
-import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
 import { advanceContinentalStages } from './continentalProgression';
 
@@ -415,16 +414,6 @@ export function advanceWeek(state: GameState): void {
 
   recoverPlayers(state, week, playedPlayerIds, clubsWithFixture);
 
-  if (MIDSEASON_WINDOW_WEEKS.some((windowWeek) => windowWeek === week)) {
-    runTransferWeek({
-      state,
-      window: 'midseason',
-      week,
-      rng: createRng(`${state.seed}:transfers:${week}`),
-    });
-    runStaffMarket(state, createRng(`${state.seed}:staff-market:${week}`), 'midseason');
-  }
-
   advanceContinentalStages(state, createRng(`${state.seed}:continental:${week}`));
   advanceDomesticCups(state, createRng(`${state.seed}:cups:${week}`));
   advanceSuperCups(state);
@@ -433,6 +422,9 @@ export function advanceWeek(state: GameState): void {
   if (week === 34) {
     season.phase = 'offseason';
     season.offseasonWeek = 0;
+  } else if (week === 17) {
+    season.phase = 'midseason';
+    season.midseasonWeek = 0;
   } else {
     season.currentWeek = week + 1;
   }

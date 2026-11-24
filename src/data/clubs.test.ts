@@ -19,19 +19,19 @@ const NEW_LEAGUE_PREFIXES = [
 ].map((code) => `club:${code}-`);
 
 describe('club seed data', () => {
-  it('has 495 competitions and 2,217 clubs across 6 confederations', () => {
-    expect(loadCompetitions()).toHaveLength(495);
+  it('has 585 competitions and 2,631 clubs across 6 confederations', () => {
+    expect(loadCompetitions()).toHaveLength(585);
     const clubs = loadClubs();
-    expect(clubs).toHaveLength(2217);
-    expect(new Set(clubs.map((c) => c.id)).size).toBe(2217);
-    expect(clubs.filter((c) => c.tier === 1)).toHaveLength(1941);
+    expect(clubs).toHaveLength(2631);
+    expect(new Set(clubs.map((c) => c.id)).size).toBe(2631);
+    expect(clubs.filter((c) => c.tier === 1)).toHaveLength(2355);
     expect(clubs.filter((c) => c.tier === 2)).toHaveLength(276);
   });
 
-  it('matches the required league sizes across all 192 domestic leagues', () => {
+  it('matches the required league sizes across all 237 domestic leagues', () => {
     const clubs = loadClubs();
     const leagues = loadCompetitions().filter((c) => c.type === 'league');
-    expect(leagues).toHaveLength(192);
+    expect(leagues).toHaveLength(237);
     for (const league of leagues) {
       const count = clubs.filter((c) => c.competitionId === league.id).length;
       expect(count, league.id).toBe(league.teamCount);
@@ -49,11 +49,11 @@ describe('club seed data', () => {
 describe('competition seed data', () => {
   const competitions = loadCompetitions();
 
-  it('contains all 495 expected competitions with valid sizes and formats', () => {
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(495);
-    expect(competitions.filter((c) => c.type === 'league' && c.tier === 1)).toHaveLength(166);
+  it('contains all 585 expected competitions with valid sizes and formats', () => {
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(585);
+    expect(competitions.filter((c) => c.type === 'league' && c.tier === 1)).toHaveLength(211);
     expect(competitions.filter((c) => c.type === 'league' && c.tier === 2)).toHaveLength(26);
-    expect(competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup')).toHaveLength(166);
+    expect(competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup')).toHaveLength(211);
     expect(competitions.filter((c) => c.type === 'domestic_super_cup')).toHaveLength(107);
     expect(competitions.filter((c) => c.type === 'continental')).toHaveLength(18);
     expect(competitions.filter((c) => c.type === 'continental_super_cup')).toHaveLength(6);
@@ -65,7 +65,7 @@ describe('competition seed data', () => {
     }
   });
 
-  it('has local logo files for all 495 competitions', () => {
+  it('has local logo files for all 585 competitions', () => {
     const manifestCompetitionPaths = new Set(
       Object.keys((manifest as { competitions: Record<string, string> }).competitions),
     );
@@ -114,9 +114,9 @@ describe('club seed data quality', () => {
     }
   });
 
-  it('has official logos for all 2,217 clubs that exist on disk and appear in the manifest', () => {
+  it('has official logos for all 2,631 clubs that exist on disk and appear in the manifest', () => {
     const manifestClubs = (manifest as { clubs: Record<string, string> }).clubs;
-    expect(new Set(clubs.map((c) => c.logo)).size).toBe(2217);
+    expect(new Set(clubs.map((c) => c.logo)).size).toBe(2631);
     const manifestUrls = clubs.map((c) => manifestClubs[c.logo!]);
     expect(new Set(manifestUrls).size).toBeGreaterThanOrEqual(1120);
 

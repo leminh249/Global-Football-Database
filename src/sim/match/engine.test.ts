@@ -344,4 +344,61 @@ describe('simulateMatch', () => {
     }
     expect(sawExtraTime).toBe(true);
   });
+
+  it('weights goals and assists by position, allows unassisted goals, and picks outfield penalty takers', () => {
+    let openPlayGoals = 0;
+    let assistedOpenPlayGoals = 0;
+    let gkOpenPlayGoals = 0;
+    let gkAssists = 0;
+    let cbAssists = 0;
+    let creativeAssists = 0;
+    let penalties = 0;
+    let gkPenalties = 0;
+    let fwdOrMidPenalties = 0;
+
+    for (let i = 0; i < 240; i += 1) {
+      const result = simulateMatch(input(`pos-weights-${i}`));
+      for (const event of result.match.events) {
+        if (event.type === 'goal') {
+          openPlayGoals += 1;
+          const scorer = event.playerId ? result.playerUpdates[event.playerId] : undefined;
+          if (scorer?.position === 'GK') gkOpenPlayGoals += 1;
+
+          if (event.relatedPlayerId) {
+            expect(event.relatedPlayerId).not.toBe(event.playerId);
+            assistedOpenPlayGoals += 1;
+            const assister = result.playerUpdates[event.relatedPlayerId];
+            if (assister?.position === 'GK') gkAssists += 1;
+            else if (assister?.position === 'CB') cbAssists += 1;
+            else if (assister && ['AM', 'LW', 'RW', 'CM', 'LB', 'RB'].includes(assister.position)) {
+              creativeAssists += 1;
+            }
+          }
+        } else if (event.type === 'penalty_goal' || event.type === 'penalty_miss') {
+          if (event.type === 'penalty_goal') {
+            expect(event.relatedPlayerId).toBeUndefined();
+          }
+          penalties += 1;
+          const taker = event.playerId ? result.playerUpdates[event.playerId] : undefined;
+          if (taker?.position === 'GK') gkPenalties += 1;
+          if (taker && ['ST', 'LW', 'RW', 'AM', 'CM', 'DM'].includes(taker.position)) {
+            fwdOrMidPenalties += 1;
+          }
+        }
+      }
+    }
+
+    expect(openPlayGoals).toBeGreaterThan(200);
+    const unassistedRatio = (openPlayGoals - assistedOpenPlayGoals) / openPlayGoals;
+    expect(unassistedRatio).toBeGreaterThan(0.10);
+    expect(unassistedRatio).toBeLessThan(0.32);
+
+    expect(gkOpenPlayGoals / openPlayGoals).toBeLessThan(0.01);
+    expect(gkAssists / Math.max(1, assistedOpenPlayGoals)).toBeLessThan(0.015);
+    expect(creativeAssists).toBeGreaterThan((cbAssists + gkAssists) * 4);
+
+    expect(penalties).toBeGreaterThan(10);
+    expect(gkPenalties).toBe(0);
+    expect(fwdOrMidPenalties / penalties).toBeGreaterThan(0.8);
+  });
 });

@@ -13,9 +13,9 @@
       "secondary": "#8A1538"
     },
     "logo": "/assets/clubs/chn-shanghai-port.svg",
-    "reputation": 72,
-    "transferBudget": 6500000,
-    "wageBudget": 14000000,
+    "reputation": 62,
+    "transferBudget": 4680000,
+    "wageBudget": 10075000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/chn-shanghai-shenhua.svg",
-    "reputation": 71,
-    "transferBudget": 6000000,
-    "wageBudget": 13000000,
+    "reputation": 61,
+    "transferBudget": 4320000,
+    "wageBudget": 9355000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/chn-shandong-taishan.svg",
-    "reputation": 71,
-    "transferBudget": 5500000,
-    "wageBudget": 12000000,
+    "reputation": 61,
+    "transferBudget": 3960000,
+    "wageBudget": 8635000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/chn-beijing-guoan.svg",
-    "reputation": 70,
-    "transferBudget": 5000000,
-    "wageBudget": 11000000,
+    "reputation": 60,
+    "transferBudget": 3600000,
+    "wageBudget": 7915000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chengdu-rongcheng.svg",
-    "reputation": 68,
-    "transferBudget": 4000000,
-    "wageBudget": 9000000,
+    "reputation": 59,
+    "transferBudget": 2880000,
+    "wageBudget": 6475000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-zhejiang-fc.svg",
-    "reputation": 67,
-    "transferBudget": 3500000,
-    "wageBudget": 8000000,
+    "reputation": 58,
+    "transferBudget": 2520000,
+    "wageBudget": 5755000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-tianjin-jinmen-tiger.svg",
-    "reputation": 66,
-    "transferBudget": 3000000,
-    "wageBudget": 7000000,
+    "reputation": 57,
+    "transferBudget": 2160000,
+    "wageBudget": 5040000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/chn-henan-fc.svg",
-    "reputation": 65,
-    "transferBudget": 2500000,
-    "wageBudget": 6000000,
+    "reputation": 56,
+    "transferBudget": 1800000,
+    "wageBudget": 4320000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-changchun-yatai.svg",
-    "reputation": 64,
-    "transferBudget": 2400000,
-    "wageBudget": 5600000,
+    "reputation": 55,
+    "transferBudget": 1725000,
+    "wageBudget": 4030000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chn-chn-qingdao-west-coast.svg",
-    "reputation": 63,
-    "transferBudget": 2200000,
-    "wageBudget": 5200000,
+    "reputation": 54,
+    "transferBudget": 1585000,
+    "wageBudget": 3740000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-wuhan-three-towns.svg",
-    "reputation": 65,
-    "transferBudget": 2600000,
-    "wageBudget": 6000000,
+    "reputation": 56,
+    "transferBudget": 1870000,
+    "wageBudget": 4320000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-qingdao-hainiu.svg",
-    "reputation": 64,
-    "transferBudget": 2400000,
-    "wageBudget": 5600000,
+    "reputation": 55,
+    "transferBudget": 1725000,
+    "wageBudget": 4030000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -265,9 +265,9 @@
       "secondary": "#FFFF00"
     },
     "logo": "/assets/clubs/chn-chn-shenzhen-peng-city.svg",
-    "reputation": 62,
-    "transferBudget": 2000000,
-    "wageBudget": 4800000,
+    "reputation": 53,
+    "transferBudget": 1440000,
+    "wageBudget": 3455000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -286,9 +286,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-yunnan-yukun.svg",
-    "reputation": 62,
-    "transferBudget": 2000000,
-    "wageBudget": 4700000,
+    "reputation": 53,
+    "transferBudget": 1440000,
+    "wageBudget": 3380000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -307,9 +307,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-dalian-yingbo.svg",
-    "reputation": 62,
-    "transferBudget": 2000000,
-    "wageBudget": 4700000,
+    "reputation": 53,
+    "transferBudget": 1440000,
+    "wageBudget": 3380000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []
@@ -328,9 +328,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-chn-meizhou-hakka.svg",
-    "reputation": 61,
-    "transferBudget": 1800000,
-    "wageBudget": 4400000,
+    "reputation": 53,
+    "transferBudget": 1295000,
+    "wageBudget": 3165000,
     "competitionId": "competition:chn-super-league",
     "tier": 1,
     "promotionHistory": []

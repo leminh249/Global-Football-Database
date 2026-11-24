@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-ahli-tripoli.svg",
-    "reputation": 62,
-    "transferBudget": 1400000,
-    "wageBudget": 3500000,
+    "reputation": 56,
+    "transferBudget": 1120000,
+    "wageBudget": 2800000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-ittihad-tripoli.svg",
-    "reputation": 61,
-    "transferBudget": 1300000,
-    "wageBudget": 3250000,
+    "reputation": 55,
+    "transferBudget": 1040000,
+    "wageBudget": 2600000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-asswehly.png",
-    "reputation": 59,
-    "transferBudget": 1200000,
-    "wageBudget": 3000000,
+    "reputation": 53,
+    "transferBudget": 960000,
+    "wageBudget": 2400000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-nasr-benghazi.png",
-    "reputation": 58,
-    "transferBudget": 1100000,
-    "wageBudget": 2750000,
+    "reputation": 52,
+    "transferBudget": 880000,
+    "wageBudget": 2200000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-ahly-benghazi.png",
-    "reputation": 57,
-    "transferBudget": 1020000,
-    "wageBudget": 2550000,
+    "reputation": 51,
+    "transferBudget": 815000,
+    "wageBudget": 2040000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-madina.png",
-    "reputation": 56,
-    "transferBudget": 950000,
-    "wageBudget": 2375000,
+    "reputation": 51,
+    "transferBudget": 760000,
+    "wageBudget": 1900000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-akhdar.png",
-    "reputation": 55,
-    "transferBudget": 890000,
-    "wageBudget": 2225000,
+    "reputation": 50,
+    "transferBudget": 710000,
+    "wageBudget": 1780000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-tahaddy.png",
-    "reputation": 54,
-    "transferBudget": 830000,
-    "wageBudget": 2075000,
+    "reputation": 49,
+    "transferBudget": 665000,
+    "wageBudget": 1660000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-suqoor.png",
-    "reputation": 53,
-    "transferBudget": 780000,
-    "wageBudget": 1950000,
+    "reputation": 48,
+    "transferBudget": 625000,
+    "wageBudget": 1560000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-olympic-azzaweya.png",
-    "reputation": 52,
-    "transferBudget": 730000,
-    "wageBudget": 1825000,
+    "reputation": 47,
+    "transferBudget": 585000,
+    "wageBudget": 1460000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-abu-salim.jpg",
-    "reputation": 51,
-    "transferBudget": 680000,
-    "wageBudget": 1700000,
+    "reputation": 46,
+    "transferBudget": 545000,
+    "wageBudget": 1360000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lby-al-hilal-benghazi.png",
-    "reputation": 50,
-    "transferBudget": 630000,
-    "wageBudget": 1575000,
+    "reputation": 45,
+    "transferBudget": 505000,
+    "wageBudget": 1260000,
     "competitionId": "competition:lby-premier-league",
     "tier": 1,
     "promotionHistory": []

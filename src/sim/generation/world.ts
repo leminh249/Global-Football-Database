@@ -157,6 +157,7 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
     year: INITIAL_SEASON_YEAR,
     currentWeek: 1,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs,
     continentalStages,

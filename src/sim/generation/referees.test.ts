@@ -74,7 +74,7 @@ describe('generateReferees', () => {
       '101+': { totalRefs: 0, countryCount: 0 },
     };
 
-    const seeds = ['seed-a', 'seed-b', 'seed-c', 'seed-d', 'seed-e'];
+    const seeds = Array.from({ length: 20 }, (_, i) => `seed-${i}`);
     for (const seed of seeds) {
       const runRefs = generateReferees(240, { countries: countryMap, namePools, rng: createRng(seed) });
       const counts = new Map<string, number>();
@@ -105,5 +105,22 @@ describe('generateReferees', () => {
     expect(avgBand('11-30')).toBeGreaterThan(avgBand('31-60'));
     expect(avgBand('31-60')).toBeGreaterThan(avgBand('101+'));
     expect(avgBand('61-100')).toBeGreaterThan(avgBand('101+'));
+  });
+
+  it('produces realistic occasional hyphenated surnames for referees from eligible countries only', () => {
+    const countries = loadCountries();
+    const namePools = loadNamePools();
+    const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
+    const refs = generateReferees(1200, {
+      countries: countryMap,
+      namePools,
+      rng: createRng('worldwide-refs-hyphen'),
+    });
+
+    const hyphenated = refs.filter((ref) => ref.lastName.includes('-'));
+    const rate = hyphenated.length / refs.length;
+    // Realistic global rate (small fraction, never flooded at 30%+)
+    expect(rate).toBeGreaterThanOrEqual(0.03);
+    expect(rate).toBeLessThanOrEqual(0.15);
   });
 });

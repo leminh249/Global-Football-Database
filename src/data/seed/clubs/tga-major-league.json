@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tga-veitongo",
+    "name": "Veitongo FC",
+    "shortName": "Veitongo",
+    "countryId": "country:tga",
+    "city": "Nuku'alofa",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tga-veitongo.jpg",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-lotohaapai-united",
+    "name": "Lotoha'apai United",
+    "shortName": "Lotoha'apai",
+    "countryId": "country:tga",
+    "city": "Veitongo",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 1998,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tga-lotohaapai-united.jpg",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-marist-prems",
+    "name": "Marist Prems",
+    "shortName": "Marist Prems",
+    "countryId": "country:tga",
+    "city": "Nuku'alofa",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2001,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tga-marist-prems.png",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-navutoka",
+    "name": "Navutoka FC",
+    "shortName": "Navutoka",
+    "countryId": "country:tga",
+    "city": "Navutoka",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tga-navutoka.png",
+    "reputation": 30,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-lavengatonga",
+    "name": "Lavengatonga FC",
+    "shortName": "Lavengatonga",
+    "countryId": "country:tga",
+    "city": "Lavengatonga",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2005,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tga-lavengatonga.png",
+    "reputation": 29,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-folaha",
+    "name": "Folaha FC",
+    "shortName": "Folaha",
+    "countryId": "country:tga",
+    "city": "Folaha",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tga-folaha.png",
+    "reputation": 28,
+    "transferBudget": 40000,
+    "wageBudget": 95000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-longoteme",
+    "name": "Longoteme FC",
+    "shortName": "Longoteme",
+    "countryId": "country:tga",
+    "city": "Longoteme",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tga-longoteme.png",
+    "reputation": 27,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tga-nukualofa-strikers",
+    "name": "Nuku'alofa Strikers",
+    "shortName": "Nuku'alofa",
+    "countryId": "country:tga",
+    "city": "Nuku'alofa",
+    "stadium": "Loto-Tonga Soka Centre",
+    "capacity": 1500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tga-nukualofa-strikers.png",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:tga-major-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

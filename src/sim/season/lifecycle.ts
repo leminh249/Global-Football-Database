@@ -392,6 +392,81 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
   }
 }
 
+const MIN_RESIDENCY_SEASONS = 5;
+const MIN_RESIDENCY_AGE = 21;
+
+function residencyNaturalizationChance(
+  player: Player,
+  homeRank: number,
+  hostRank: number,
+): number {
+  const overall = getOverallRating(player);
+  let chance = 0.25;
+  // Stronger host football nation or blocked path into a top-30 home nation makes switching more appealing.
+  if (hostRank < homeRank) {
+    chance += Math.min(0.18, (homeRank - hostRank) * 0.002);
+  }
+  if (homeRank <= 30 && overall < 72) {
+    chance += 0.12;
+  }
+  // Stars from top-30 nations playing in much weaker leagues rarely give up their home NT eligibility.
+  if (homeRank <= 30 && overall >= 78 && hostRank > homeRank + 30) {
+    chance = 0.08;
+  }
+  return clamp(chance, 0.05, 0.50);
+}
+
+/**
+ * Tracks continuous seasons spent at foreign clubs and, once a non-cap-tied,
+ * non-naturalized player reaches 5 continuous seasons (and age >= 21), rolls
+ * probabilistically whether they choose to naturalize for the host country.
+ */
+export function processResidencyNaturalization(state: GameState, rng: Rng): number {
+  const season = currentSeason(state);
+  const onDate = ageDate(season);
+  let naturalizedCount = 0;
+
+  for (const player of iteratePlayers(state)) {
+    if (player.retired || player.clubId === null) continue;
+    if (player.naturalized || player.capTiedCountryId) continue;
+
+    const club = state.clubs[player.clubId];
+    if (!club) continue;
+    const hostCountryId = club.countryId;
+
+    if (hostCountryId === player.nationalityId || hostCountryId === player.secondNationalityId) {
+      delete player.residencyCountryId;
+      delete player.residencySeasons;
+      continue;
+    }
+
+    if (player.residencyCountryId === hostCountryId) {
+      player.residencySeasons = (player.residencySeasons ?? 0) + 1;
+    } else {
+      player.residencyCountryId = hostCountryId;
+      player.residencySeasons = 1;
+    }
+
+    if (player.residencySeasons < MIN_RESIDENCY_SEASONS) continue;
+    if (getAge(player.birthDate, onDate) < MIN_RESIDENCY_AGE) continue;
+
+    const homeRank = state.countries[player.nationalityId]?.fifaRank ?? 211;
+    const hostRank = state.countries[hostCountryId]?.fifaRank ?? 211;
+    const chance = residencyNaturalizationChance(player, homeRank, hostRank);
+
+    if (rng.chance(chance)) {
+      player.secondNationalityId = player.nationalityId;
+      player.nationalityId = hostCountryId;
+      player.naturalized = true;
+      delete player.residencyCountryId;
+      delete player.residencySeasons;
+      naturalizedCount += 1;
+    }
+  }
+
+  return naturalizedCount;
+}
+
 export function finalizeSeasonHistory(state: GameState): void {
   const season = currentSeason(state);
 

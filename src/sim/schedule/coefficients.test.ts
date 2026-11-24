@@ -131,7 +131,10 @@ describe('league coefficients and continental entry', () => {
     initializeContinentalCompetitions(game, createRng('small-league-first'));
     const entries = actualSlots(game, game.seasons[0], config);
     expect(entries.get(leagueId)?.c1Direct).toBeGreaterThan(0);
-    for (const row of rows) expect(entries.get(row.competitionId), row.competitionName).toEqual(row.slots);
+    const noSlots: LeagueSlotAllocation = {
+      c1Direct: 0, c1Qual: 0, c2Direct: 0, c2Qual: 0, c3Direct: 0, c3Qual: 0,
+    };
+    for (const row of rows) expect(entries.get(row.competitionId) ?? noSlots, row.competitionName).toEqual(row.slots);
   });
 
   it('uses the completed five-season ranking for next-season entries, letting a C3 league earn C1 access', () => {

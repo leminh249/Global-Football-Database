@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:gnb-sport-bissau-benfica",
+    "name": "Sport Bissau e Benfica",
+    "shortName": "Benfica Bissau",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1944,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gnb-sport-bissau-benfica.png",
+    "reputation": 53,
+    "transferBudget": 380000,
+    "wageBudget": 880000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-udib",
+    "name": "UDIB",
+    "shortName": "UDIB",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gnb-udib.png",
+    "reputation": 51,
+    "transferBudget": 330000,
+    "wageBudget": 760000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-sporting-bissau",
+    "name": "Sporting Clube de Bissau",
+    "shortName": "Sporting Bissau",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gnb-sporting-bissau.png",
+    "reputation": 50,
+    "transferBudget": 305000,
+    "wageBudget": 705000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-fc-canchungo",
+    "name": "FC Canchungo",
+    "shortName": "Canchungo",
+    "countryId": "country:gnb",
+    "city": "Canchungo",
+    "stadium": "Estádio Saco Vaz",
+    "capacity": 5000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gnb-fc-canchungo.png",
+    "reputation": 49,
+    "transferBudget": 280000,
+    "wageBudget": 650000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-fc-cuntum",
+    "name": "FC Cuntum",
+    "shortName": "Cuntum",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gnb-fc-cuntum.png",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 560000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-sporting-bafata",
+    "name": "Sporting Clube de Bafatá",
+    "shortName": "Sporting Bafatá",
+    "countryId": "country:gnb",
+    "city": "Bafatá",
+    "stadium": "Estádio da Rocha",
+    "capacity": 5000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gnb-sporting-bafata.png",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 515000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-fc-pelundo",
+    "name": "FC Pelundo",
+    "shortName": "Pelundo",
+    "countryId": "country:gnb",
+    "city": "Pelundo",
+    "stadium": "Campo de Pelundo",
+    "capacity": 3000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/gnb-fc-pelundo.png",
+    "reputation": 45,
+    "transferBudget": 200000,
+    "wageBudget": 470000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-cf-os-balantas",
+    "name": "CF Os Balantas",
+    "shortName": "Os Balantas",
+    "countryId": "country:gnb",
+    "city": "Mansôa",
+    "stadium": "Estádio de Mansôa",
+    "capacity": 4000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/gnb-cf-os-balantas.png",
+    "reputation": 44,
+    "transferBudget": 185000,
+    "wageBudget": 435000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-portos-de-bissau",
+    "name": "SC Portos de Bissau",
+    "shortName": "Portos Bissau",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gnb-portos-de-bissau.png",
+    "reputation": 43,
+    "transferBudget": 170000,
+    "wageBudget": 400000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gnb-flamengo-pefine",
+    "name": "Flamengo de Pefine",
+    "shortName": "Flamengo Pefine",
+    "countryId": "country:gnb",
+    "city": "Bissau",
+    "stadium": "Estádio Lino Correia",
+    "capacity": 12000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gnb-flamengo-pefine.png",
+    "reputation": 42,
+    "transferBudget": 160000,
+    "wageBudget": 375000,
+    "competitionId": "competition:gnb-campeonato-nacional",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

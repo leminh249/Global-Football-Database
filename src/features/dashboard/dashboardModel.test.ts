@@ -230,6 +230,7 @@ describe('focus league storage', () => {
 describe('describeTransferWindow', () => {
   it('describes every transfer window phase', () => {
     expect(describeTransferWindow(baseSeason({ currentWeek: 3 }))).toBe('Mid-season window opens in week 18.');
+    expect(describeTransferWindow(baseSeason({ phase: 'midseason', currentWeek: 17 }))).toBe('Mid-season window open. Clubs complete moves automatically.');
     expect(describeTransferWindow(baseSeason({ currentWeek: 18 }))).toBe('Clubs can complete moves this week.');
     expect(describeTransferWindow(baseSeason({ currentWeek: 21 }))).toBe('Clubs can complete moves this week.');
     expect(describeTransferWindow(baseSeason({ currentWeek: 22 }))).toBe('Off-season window opens after week 34.');

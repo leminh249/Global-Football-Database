@@ -212,6 +212,18 @@ describe('DashboardPage seasons and edge cases', () => {
     expect(screen.getAllByRole('table')).toHaveLength(1);
   });
 
+  it('shows mid-season transfer progress instead of match results', () => {
+    setup({
+      season: { currentWeek: 17, phase: 'midseason', midseasonWeek: 2 },
+    });
+    renderPage();
+
+    expect(screen.getByRole('heading', { name: /mid-season transfer/i })).toBeInTheDocument();
+    expect(screen.getByText('2/4')).toBeInTheDocument();
+    expect(screen.getByText(/simulate transfer week/i)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Next up' })).not.toBeInTheDocument();
+  });
+
   it('uses the biggest scheduled fixture as the lead before any match is played', () => {
     setup({
       season: {

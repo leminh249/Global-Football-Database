@@ -38,6 +38,7 @@ import {
   ensureClubStaff,
   finalizeSeasonHistory,
   processContracts,
+  processResidencyNaturalization,
   processRetirements,
   processYouthIntake,
 } from './lifecycle';
@@ -325,6 +326,7 @@ export function startNextSeason(state: GameState): Season {
 
   const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
   developPlayers(state, createRng(`${rolloverSeed}:develop`));
+  processResidencyNaturalization(state, createRng(`${rolloverSeed}:naturalization`));
   processContracts(state, createRng(`${rolloverSeed}:contracts`));
   processRetirements(state, createRng(`${rolloverSeed}:retirements`));
   fillSquadsFromFreeAgents(state);
@@ -344,6 +346,7 @@ export function startNextSeason(state: GameState): Season {
     year: nextYear,
     currentWeek: 1,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs,
     continentalStages: {},

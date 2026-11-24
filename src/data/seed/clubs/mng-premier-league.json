@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mng-sp-falcons",
+    "name": "SP Falcons",
+    "shortName": "SP Falcons",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mng-sp-falcons.png",
+    "reputation": 36,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-fc-ulaanbaatar",
+    "name": "FC Ulaanbaatar",
+    "shortName": "FC Ulaanbaatar",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mng-fc-ulaanbaatar.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-khangarid-fc",
+    "name": "Khangarid FC",
+    "shortName": "Khangarid",
+    "countryId": "country:mng",
+    "city": "Erdenet",
+    "stadium": "Erdenet Stadium",
+    "capacity": 5000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mng-khangarid-fc.png",
+    "reputation": 34,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-deren-fc",
+    "name": "Deren FC",
+    "shortName": "Deren",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mng-deren-fc.png",
+    "reputation": 34,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-khoromkhon-fc",
+    "name": "Khoromkhon FC",
+    "shortName": "Khoromkhon",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mng-khoromkhon-fc.png",
+    "reputation": 33,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-erchim-fc",
+    "name": "Khaan Khuns-Erchim FC",
+    "shortName": "Erchim",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mng-erchim-fc.png",
+    "reputation": 33,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-tuv-azarganuud",
+    "name": "Tuv Azarganuud FC",
+    "shortName": "Tuv Azarganuud",
+    "countryId": "country:mng",
+    "city": "Zuunmod",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mng-tuv-azarganuud.png",
+    "reputation": 31,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-brera-ilch",
+    "name": "Brera Ilch FC",
+    "shortName": "Brera Ilch",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/mng-brera-ilch.png",
+    "reputation": 30,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-bch-lions",
+    "name": "BCH Lions",
+    "shortName": "BCH Lions",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mng-bch-lions.png",
+    "reputation": 29,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mng-hunters-fc",
+    "name": "Hunters FC",
+    "shortName": "Hunters",
+    "countryId": "country:mng",
+    "city": "Ulaanbaatar",
+    "stadium": "MFF Football Centre",
+    "capacity": 5000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mng-hunters-fc.png",
+    "reputation": 28,
+    "transferBudget": 50000,
+    "wageBudget": 125000,
+    "competitionId": "competition:mng-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

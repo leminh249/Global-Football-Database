@@ -1,11 +1,13 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { makeGameState } from '../../test/fixtures';
+import { createExportEnvelope } from '../../domain/schema';
+import { makeCompetition, makeGameState, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
 import { WelcomePage } from './WelcomePage';
 
 const navigateMock = vi.fn();
+const importWorldMock = vi.fn();
 vi.mock('react-router-dom', async () => {
   const actual = await vi.importActual('react-router-dom');
   return {
@@ -17,6 +19,8 @@ vi.mock('react-router-dom', async () => {
 describe('WelcomePage', () => {
   beforeEach(() => {
     navigateMock.mockReset();
+    importWorldMock.mockReset();
+    importWorldMock.mockResolvedValue(true);
     useCareerStore.setState({
       career: null,
       status: 'ready',
@@ -37,6 +41,7 @@ describe('WelcomePage', () => {
       ],
       init: vi.fn(),
       initWelcome: vi.fn(),
+      importWorld: importWorldMock,
       createNamedCareer: vi.fn().mockImplementation(async (name: string, seed: string) => {
         useCareerStore.setState({
           career: makeGameState({ seed }),
@@ -140,6 +145,60 @@ describe('WelcomePage', () => {
       expect(useCareerStore.getState().loadNamedCareer).toHaveBeenCalledWith('world-1');
       expect(navigateMock).toHaveBeenCalledWith('/dashboard');
     });
+  });
+
+  it('imports a valid world JSON as a new world and opens the dashboard', async () => {
+    const competition = makeCompetition({ teamCount: 1 });
+    const season = makeSeason({ id: 'season:2025-26', fixtures: [] });
+    const career = makeGameState({
+      seed: 'pc-seed',
+      competitions: { [competition.id]: competition },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+    const envelope = createExportEnvelope(career, '0.1.0', '2026-11-24T12:00:00.000Z');
+    const file = new File([JSON.stringify(envelope)], 'pc-world.json', { type: 'application/json' });
+
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Import World/i }));
+    fireEvent.change(screen.getByLabelText(/Import world file/i), {
+      target: { files: [file] },
+    });
+
+    await waitFor(() => expect(screen.getByLabelText(/World name/i)).toHaveValue('Imported world'));
+    fireEvent.change(screen.getByLabelText(/World name/i), {
+      target: { value: 'PC World' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Import & open/i }));
+
+    await waitFor(() => {
+      expect(importWorldMock).toHaveBeenCalledWith(
+        'PC World',
+        expect.objectContaining({ seed: 'pc-seed' }),
+      );
+      expect(navigateMock).toHaveBeenCalledWith('/dashboard');
+    });
+  });
+
+  it('rejects an invalid import file without creating a world', async () => {
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Import World/i }));
+    fireEvent.change(screen.getByLabelText(/Import world file/i), {
+      target: { files: [new File(['{not json'], 'broken.json', { type: 'application/json' })] },
+    });
+
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/not valid json/i));
+    expect(importWorldMock).not.toHaveBeenCalled();
   });
 
   it('calls lightweight initWelcome on mount instead of full init and enables Continue', async () => {

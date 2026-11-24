@@ -6,6 +6,7 @@ import { makeClub, makeCompetition, makeGameState, makeMatch, makeSeason } from 
 import { createNewGame } from '../generation/world';
 import { createRng } from '../rng';
 import { advanceWeek } from '../season/advance';
+import { advanceMidseasonWeek } from '../season/midseason';
 import { advanceDomesticCups, CUP_STAGE_WEEKS, DOMESTIC_CUPS, initializeDomesticCups } from './cup';
 
 describe('domestic cups', () => {
@@ -45,6 +46,9 @@ describe('domestic cups', () => {
 
     for (let week = 1; week <= 32; week += 1) {
       advanceWeek(game);
+      if (currentSeason(game).phase === 'midseason') {
+        for (let windowWeek = 0; windowWeek < 4; windowWeek += 1) advanceMidseasonWeek(game);
+      }
     }
 
     for (const cupId of DOMESTIC_CUPS) {

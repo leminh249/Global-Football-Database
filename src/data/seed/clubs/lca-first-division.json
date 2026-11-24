@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:lca-platinum-fc",
+    "name": "Platinum FC",
+    "shortName": "Platinum",
+    "countryId": "country:lca",
+    "city": "Vieux Fort",
+    "stadium": "Phillip Marcellin Grounds",
+    "capacity": 3000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lca-platinum-fc.png",
+    "reputation": 40,
+    "transferBudget": 120000,
+    "wageBudget": 280000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-vieux-fort-south",
+    "name": "Vieux Fort South",
+    "shortName": "Vieux Fort",
+    "countryId": "country:lca",
+    "city": "Vieux Fort",
+    "stadium": "Phillip Marcellin Grounds",
+    "capacity": 3000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lca-vieux-fort-south.png",
+    "reputation": 38,
+    "transferBudget": 100000,
+    "wageBudget": 240000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-b1-fc",
+    "name": "B1 FC",
+    "shortName": "B1 FC",
+    "countryId": "country:lca",
+    "city": "Castries",
+    "stadium": "Mindoo Phillip Park",
+    "capacity": 2500,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lca-b1-fc.png",
+    "reputation": 37,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-ti-rocher",
+    "name": "Ti Rocher FC",
+    "shortName": "Ti Rocher",
+    "countryId": "country:lca",
+    "city": "Castries",
+    "stadium": "Mindoo Phillip Park",
+    "capacity": 2500,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lca-ti-rocher.png",
+    "reputation": 36,
+    "transferBudget": 85000,
+    "wageBudget": 200000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-northern-united-all-stars",
+    "name": "Northern United All Stars",
+    "shortName": "Northern United",
+    "countryId": "country:lca",
+    "city": "Gros Islet",
+    "stadium": "Daren Sammy Cricket Ground",
+    "capacity": 15000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lca-northern-united-all-stars.svg",
+    "reputation": 35,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-vsadc",
+    "name": "VSADC",
+    "shortName": "VSADC",
+    "countryId": "country:lca",
+    "city": "Castries",
+    "stadium": "Mindoo Phillip Park",
+    "capacity": 2500,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lca-vsadc.png",
+    "reputation": 34,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-uprising-fc",
+    "name": "Uprising FC",
+    "shortName": "Uprising",
+    "countryId": "country:lca",
+    "city": "Dennery",
+    "stadium": "Dennery Playing Field",
+    "capacity": 1500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lca-uprising-fc.png",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lca-big-players-fc",
+    "name": "Big Players FC",
+    "shortName": "Big Players",
+    "countryId": "country:lca",
+    "city": "Marchand",
+    "stadium": "Mindoo Phillip Park",
+    "capacity": 2500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lca-big-players-fc.png",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:lca-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

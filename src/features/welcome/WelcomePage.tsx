@@ -1,10 +1,11 @@
-import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Wrench, X } from 'lucide-react';
+import { ArrowRight, Clock, Dices, FolderDown, Plus, Trash2, Upload, Wrench, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ProjectLogo } from '../../components/domain';
 import { Button, Input } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { useCareerStore } from '../../store/careerStore';
+import { ImportWorldModal } from './ImportWorldModal';
 
 function generateRandomSeed(): string {
   const adjectives = ['golden', 'premier', 'stellar', 'tactical', 'apex', 'legendary', 'classic', 'elite'];
@@ -30,6 +31,7 @@ export function WelcomePage() {
 
   const [showNewGameModal, setShowNewGameModal] = useState(false);
   const [showLoadModal, setShowLoadModal] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
   const [worldName, setWorldName] = useState('New World 1');
   const [seed, setSeed] = useState(() => generateRandomSeed());
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -121,7 +123,7 @@ export function WelcomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#031309] via-[#062413] to-[#0a3a1e] text-white select-none flex flex-col items-center justify-between p-6">
+    <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-[#031309] via-[#062413] to-[#0a3a1e] text-white select-none flex flex-col items-center justify-between p-6">
       {/* Soccer pitch markings background overlay */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-15" aria-hidden="true">
         {/* Center circle */}
@@ -237,6 +239,26 @@ export function WelcomePage() {
           </div>
           <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
         </button>
+
+        <button
+          type="button"
+          onClick={() => setShowImportModal(true)}
+          disabled={status === 'simulating' || isSubmitting}
+          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-900/80 to-emerald-950/80 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-800/90 hover:to-emerald-900/90 active:scale-[0.98] disabled:opacity-50"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
+              <Upload className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-base font-bold text-white">Import World</p>
+              <p className="text-xs text-emerald-200/80">
+                Open a world from a JSON backup
+              </p>
+            </div>
+          </div>
+          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
+        </button>
       </main>
 
       {/* Footer info */}
@@ -244,6 +266,11 @@ export function WelcomePage() {
         <p>Global Football Database &bull; Single-player offline career</p>
         <p className="text-[11px] text-emerald-400/40">Version 2.0</p>
       </footer>
+
+      {/* Modal: Import world */}
+      {showImportModal && (
+        <ImportWorldModal onClose={() => setShowImportModal(false)} />
+      )}
 
       {/* Modal: New Game */}
       {showNewGameModal && (

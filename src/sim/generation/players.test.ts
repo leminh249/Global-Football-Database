@@ -1,18 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { loadClubs, loadCompetitions, loadCountries, loadNamePools } from '../../data/seedData';
+import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { buildDisplayName } from '../../domain/personName';
 import { getOverallRating } from '../../domain/ratings';
 import type { Club, NamePool } from '../../domain/types';
 import { createRng } from '../rng';
-import { getLeagueCountryIds } from './foreignOrigins';
 import { generateSquad, generateYouthPlayer, generateYouthSquad } from './players';
 
 const countries = loadCountries();
-const competitions = loadCompetitions();
 const namePools = loadNamePools();
 const countryMap = Object.fromEntries(countries.map((c) => [c.id, c]));
 const clubs = loadClubs();
-const seededLeagueCountries = getLeagueCountryIds(competitions);
 
 function findClub(predicate: (club: Club) => boolean): Club {
   const club = clubs.find(predicate);
@@ -226,12 +223,16 @@ describe('generateSquad', () => {
     let midLowerForeignTotal = 0;
     let midLowerForeignNonLeague = 0;
 
+    const partialLeagueCountries = new Set(
+      countries.filter((c) => (c.fifaRank ?? 211) <= 155).map((c) => c.id),
+    );
     for (const club of sample) {
       for (let seed = 0; seed < 20; seed += 1) {
         const senior = generateSquad({
           club,
           countries: countryMap,
           namePools,
+          leagueCountryIds: partialLeagueCountries,
           rng: createRng(`naturalized-frequency-senior-${club.id}-${seed}`),
           seasonYear: 2025,
         });
@@ -239,6 +240,7 @@ describe('generateSquad', () => {
           club,
           countries: countryMap,
           namePools,
+          leagueCountryIds: partialLeagueCountries,
           rng: createRng(`naturalized-frequency-youth-${club.id}-${seed}`),
           seasonYear: 2025,
         });
@@ -262,7 +264,7 @@ describe('generateSquad', () => {
           for (const p of senior) {
             if (p.nationalityId !== club.countryId) {
               midLowerForeignTotal += 1;
-              if (!seededLeagueCountries.has(p.nationalityId)) {
+              if (!partialLeagueCountries.has(p.nationalityId)) {
                 midLowerForeignNonLeague += 1;
               }
             }
@@ -443,5 +445,61 @@ describe('FIFA-rank OVR cap', () => {
 
     expect(Math.max(...afc.map(getOverallRating))).toBeGreaterThan(Math.max(...ofc.map(getOverallRating)));
     expect(Math.max(...ofc.map(getOverallRating))).toBeLessThanOrEqual(57);
+  });
+});
+
+describe('hyphenated surname club distribution', () => {
+  it('produces realistic English-club hyphenated rates while leaving some clubs with zero and non-eligible domestic clubs clean', () => {
+    const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+    let zeroHyphenArsenalRuns = 0;
+    let hyphenArsenalRuns = 0;
+    let sawDomesticHyphen = false;
+    let totalArsenalPlayers = 0;
+    let totalArsenalHyphenated = 0;
+
+    for (let i = 0; i < 60; i += 1) {
+      const squad = generateSquad({
+        club: arsenal,
+        countries: countryMap,
+        namePools,
+        rng: createRng(`arsenal-hyphen-gate-${i}`),
+        seasonYear: 2025,
+      });
+      const hyphenated = squad.filter((p) => p.lastName.includes('-'));
+      totalArsenalPlayers += squad.length;
+      totalArsenalHyphenated += hyphenated.length;
+      if (hyphenated.length === 0) {
+        zeroHyphenArsenalRuns += 1;
+      } else {
+        hyphenArsenalRuns += 1;
+      }
+      if (hyphenated.some((p) => !p.naturalized && p.nationalityId === arsenal.countryId)) {
+        sawDomesticHyphen = true;
+      }
+    }
+
+    expect(zeroHyphenArsenalRuns).toBeGreaterThan(0);
+    expect(hyphenArsenalRuns).toBeGreaterThan(0);
+    expect(sawDomesticHyphen).toBe(true);
+    // Realistic English club rate (~6-15% across gated & ungated runs, never flooded)
+    const arsenalRate = totalArsenalHyphenated / totalArsenalPlayers;
+    expect(arsenalRate).toBeGreaterThanOrEqual(0.05);
+    expect(arsenalRate).toBeLessThanOrEqual(0.15);
+
+    // Spanish/Japanese domestic players never receive generated hyphenated surnames
+    const espClub = findClub((c) => c.countryId === 'country:esp');
+    const cleanEspPool = {
+      ...namePools['country:esp'],
+      lastNames: namePools['country:esp'].lastNames.filter((s) => !s.includes('-')),
+    };
+    const espSquad = generateSquad({
+      club: espClub,
+      countries: countryMap,
+      namePools: { ...namePools, 'country:esp': cleanEspPool },
+      rng: createRng('esp-no-hyphen'),
+      seasonYear: 2025,
+    });
+    const domesticEsp = espSquad.filter((p) => !p.naturalized && p.nationalityId === 'country:esp');
+    expect(domesticEsp.every((p) => !p.lastName.includes('-'))).toBe(true);
   });
 });

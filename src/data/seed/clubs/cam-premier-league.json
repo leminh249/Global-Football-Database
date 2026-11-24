@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:cam-preah-khan-reach-svay-rieng",
+    "name": "Preah Khan Reach Svay Rieng FC",
+    "shortName": "Svay Rieng",
+    "countryId": "country:cam",
+    "city": "Svay Rieng",
+    "stadium": "Svay Rieng Stadium",
+    "capacity": 4000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cam-preah-khan-reach-svay-rieng.png",
+    "reputation": 42,
+    "transferBudget": 185000,
+    "wageBudget": 430000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-phnom-penh-crown",
+    "name": "Phnom Penh Crown FC",
+    "shortName": "Phnom Penh Crown",
+    "countryId": "country:cam",
+    "city": "Phnom Penh",
+    "stadium": "Smart RSN Stadium",
+    "capacity": 5000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cam-phnom-penh-crown.png",
+    "reputation": 42,
+    "transferBudget": 185000,
+    "wageBudget": 430000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-visakha-fc",
+    "name": "Visakha FC",
+    "shortName": "Visakha",
+    "countryId": "country:cam",
+    "city": "Phnom Penh",
+    "stadium": "Prince Stadium",
+    "capacity": 10000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cam-visakha-fc.png",
+    "reputation": 40,
+    "transferBudget": 160000,
+    "wageBudget": 375000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-boeung-ket",
+    "name": "Boeung Ket FC",
+    "shortName": "Boeung Ket",
+    "countryId": "country:cam",
+    "city": "Phnom Penh",
+    "stadium": "Phnom Penh Olympic Stadium",
+    "capacity": 50000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cam-boeung-ket.png",
+    "reputation": 39,
+    "transferBudget": 145000,
+    "wageBudget": 345000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-nagaworld-fc",
+    "name": "Nagaworld FC",
+    "shortName": "Nagaworld",
+    "countryId": "country:cam",
+    "city": "Kampong Speu",
+    "stadium": "Kampong Speu Stadium",
+    "capacity": 3000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cam-nagaworld-fc.png",
+    "reputation": 38,
+    "transferBudget": 135000,
+    "wageBudget": 320000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-tiffy-army",
+    "name": "Tiffy Army FC",
+    "shortName": "Tiffy Army",
+    "countryId": "country:cam",
+    "city": "Phnom Penh",
+    "stadium": "RCAF Old Stadium",
+    "capacity": 15000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cam-tiffy-army.png",
+    "reputation": 37,
+    "transferBudget": 120000,
+    "wageBudget": 290000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-angkor-tiger",
+    "name": "Angkor Tiger FC",
+    "shortName": "Angkor Tiger",
+    "countryId": "country:cam",
+    "city": "Siem Reap",
+    "stadium": "Hanuman Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cam-angkor-tiger.png",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 265000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-kirivong-sok-sen-chey",
+    "name": "Kirivong Sok Sen Chey FC",
+    "shortName": "Kirivong",
+    "countryId": "country:cam",
+    "city": "Takéo",
+    "stadium": "Kirivong Stadium",
+    "capacity": 2000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cam-kirivong-sok-sen-chey.png",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 240000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-isi-dangkor-senchey",
+    "name": "ISI Dangkor Senchey FC",
+    "shortName": "ISI Dangkor",
+    "countryId": "country:cam",
+    "city": "Phnom Penh",
+    "stadium": "AIA Stadium KMH Park",
+    "capacity": 3000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cam-isi-dangkor-senchey.png",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 240000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cam-prey-veng-fc",
+    "name": "Prey Veng FC",
+    "shortName": "Prey Veng",
+    "countryId": "country:cam",
+    "city": "Prey Veng",
+    "stadium": "Prey Veng Stadium",
+    "capacity": 3000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cam-prey-veng-fc.svg",
+    "reputation": 34,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:cam-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

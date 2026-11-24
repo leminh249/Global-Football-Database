@@ -392,6 +392,49 @@ describe('CompetitionPage', () => {
       .toHaveAttribute('href', '/national-teams/nt:senior:country:bra');
   });
 
+  it('shows the Draw tab for all senior continental tournaments (e.g. Copa America, OFC Cup) and hides it for regional cups', () => {
+    const copa = makeCompetition({
+      id: 'competition:conmebol-copa-america',
+      name: 'CONMEBOL Copa América',
+      shortName: 'Copa América',
+      type: 'international_tournament',
+      countryId: null,
+      teamCount: 10,
+    });
+    const aff = makeCompetition({
+      id: 'competition:aff-championship',
+      name: 'AFF Championship',
+      shortName: 'AFF Cup',
+      type: 'international_regional',
+      countryId: null,
+      teamCount: 10,
+    });
+    const season = makeSeason({ id: 'season:2027-28', year: 2027, standings: {}, fixtures: [] });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [copa.id]: copa, [aff.id]: aff },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/competitions/competition:conmebol-copa-america']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('tab', { name: 'Draw' })).toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:aff-championship']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('tab', { name: 'Draw' })).not.toBeInTheDocument();
+  });
+
   it('links national teams in Stats tab to /national-teams/ and renders accurate WCQ status without an empty knockout bracket', () => {
     const nzl = makeCountry({ id: 'country:nzl', name: 'New Zealand', code: 'NZL', flagCode: 'nz', confederation: 'OFC' });
     const fij = makeCountry({ id: 'country:fij', name: 'Fiji', code: 'FIJ', flagCode: 'fj', confederation: 'OFC' });
@@ -788,6 +831,117 @@ describe('CompetitionPage', () => {
     expect(screen.getAllByText(/^C1(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/^C2(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/^C3(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('uses continental competition short names in league Zone badges instead of generic C1/C2/C3 codes', () => {
+    const uefaCodes = [
+      'eng', 'esp', 'ita', 'ger', 'fra', 'por', 'ned', 'bel', 'sco', 'tur',
+      'sui', 'cro', 'den', 'aut', 'nor', 'swe', 'pol', 'ukr', 'hun', 'gre', 'srb', 'cze', 'rou',
+    ];
+    const countries = Object.fromEntries(
+      uefaCodes.map((code, idx) => [
+        `country:${code}`,
+        makeCountry({
+          id: `country:${code}`,
+          name: `Nation ${code.toUpperCase()}`,
+          confederation: 'UEFA',
+          strength: idx < 5 ? 5 : idx < 10 ? 4 : 3,
+        }),
+      ]),
+    );
+    const domesticCompetitions = Object.fromEntries(
+      uefaCodes.map((code) => [
+        code === 'esp' ? 'competition:esp-la-liga' : `competition:${code}-league`,
+        makeCompetition({
+          id: code === 'esp' ? 'competition:esp-la-liga' : `competition:${code}-league`,
+          name: code === 'esp' ? 'La Liga' : `${code.toUpperCase()} League`,
+          shortName: code === 'esp' ? 'La Liga' : code.toUpperCase(),
+          type: 'league',
+          tier: 1,
+          countryId: `country:${code}`,
+          teamCount: 16,
+        }),
+      ]),
+    );
+    const competitions = {
+      ...domesticCompetitions,
+      'competition:uefa-champions-league': makeCompetition({
+        id: 'competition:uefa-champions-league',
+        name: 'UEFA Champions League',
+        shortName: 'Champions League',
+        type: 'continental',
+        countryId: null,
+        tier: null,
+        teamCount: 36,
+      }),
+      'competition:uefa-europa-league': makeCompetition({
+        id: 'competition:uefa-europa-league',
+        name: 'UEFA Europa League',
+        shortName: 'Europa League',
+        type: 'continental',
+        countryId: null,
+        tier: null,
+        teamCount: 36,
+      }),
+      'competition:uefa-conference-league': makeCompetition({
+        id: 'competition:uefa-conference-league',
+        name: 'UEFA Conference League',
+        shortName: 'Conference League',
+        type: 'continental',
+        countryId: null,
+        tier: null,
+        teamCount: 36,
+      }),
+    };
+    const laLiga = domesticCompetitions['competition:esp-la-liga'];
+    const allClubs = Object.values(domesticCompetitions).flatMap((comp) =>
+      Array.from({ length: comp.teamCount }, (_, index) => makeClub({
+        id: `club:${comp.id}:${index}`,
+        name: `${comp.shortName} Club ${index + 1}`,
+        competitionId: comp.id,
+        countryId: comp.countryId!,
+      })),
+    );
+    const laLigaClubs = allClubs.filter((c) => c.competitionId === laLiga.id);
+    const season = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      currentWeek: 38,
+      competitionClubs: Object.fromEntries(Object.values(domesticCompetitions).map((comp) => [
+        comp.id, allClubs.filter((club) => club.competitionId === comp.id).map((club) => club.id),
+      ])),
+      standings: {
+        [laLiga.id]: laLigaClubs.map((c, idx) =>
+          makeStanding({ competitionId: laLiga.id, clubId: c.id, played: 38, points: 100 - idx * 3 }),
+        ),
+      },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions,
+        clubs: Object.fromEntries(allClubs.map((c) => [c.id, c])),
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${laLiga.id}`]}>
+        <Routes>
+          <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText(/^C[123](?:\s*\(Qual\))?$/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/^Champions League(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/^Europa League(?:\s*\(Qual\))?$/).length).toBeGreaterThanOrEqual(1);
   });
 
   it('shows Best third-placed teams table and marks top 4 3rd-place teams as Qualified in FIFA U-20 World Cup', () => {

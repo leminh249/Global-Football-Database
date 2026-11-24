@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cta-as-tempete-mocaf",
+    "name": "AS Tempête Mocaf",
+    "shortName": "Tempête Mocaf",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cta-as-tempete-mocaf.svg",
+    "reputation": 47,
+    "transferBudget": 235000,
+    "wageBudget": 550000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-olympic-real-bangui",
+    "name": "Olympic Real de Bangui",
+    "shortName": "Olympic Real",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cta-olympic-real-bangui.svg",
+    "reputation": 46,
+    "transferBudget": 215000,
+    "wageBudget": 505000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-dfcw-8e-arrondissement",
+    "name": "DFC 8ème Arrondissement",
+    "shortName": "DFC8",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cta-dfcw-8e-arrondissement.svg",
+    "reputation": 44,
+    "transferBudget": 185000,
+    "wageBudget": 435000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-red-star-bangui",
+    "name": "Red Star Bangui",
+    "shortName": "Red Star Bangui",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cta-red-star-bangui.svg",
+    "reputation": 43,
+    "transferBudget": 170000,
+    "wageBudget": 400000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-stade-centrafricain",
+    "name": "Stade Centrafricain",
+    "shortName": "SCAF Tocages",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cta-stade-centrafricain.svg",
+    "reputation": 42,
+    "transferBudget": 160000,
+    "wageBudget": 375000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-anges-de-fatima",
+    "name": "Anges de Fatima",
+    "shortName": "Anges de Fatima",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cta-anges-de-fatima.png",
+    "reputation": 41,
+    "transferBudget": 150000,
+    "wageBudget": 350000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-as-gendarmerie-cta",
+    "name": "AS Gendarmerie",
+    "shortName": "Gendarmerie",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cta-as-gendarmerie-cta.svg",
+    "reputation": 39,
+    "transferBudget": 130000,
+    "wageBudget": 305000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cta-castel-foot",
+    "name": "Castel Foot",
+    "shortName": "Castel Foot",
+    "countryId": "country:cta",
+    "city": "Bangui",
+    "stadium": "Barthélemy Boganda Stadium",
+    "capacity": 20000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cta-castel-foot.svg",
+    "reputation": 38,
+    "transferBudget": 120000,
+    "wageBudget": 285000,
+    "competitionId": "competition:cta-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

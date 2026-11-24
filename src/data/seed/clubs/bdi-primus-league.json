@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:bdi-vitalo-fc",
+    "name": "Vital'O FC",
+    "shortName": "Vital'O",
+    "countryId": "country:bdi",
+    "city": "Bujumbura",
+    "stadium": "Intwari Stadium",
+    "capacity": 10000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bdi-vitalo-fc.png",
+    "reputation": 48,
+    "transferBudget": 265000,
+    "wageBudget": 620000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-flambeau-du-centre",
+    "name": "Flambeau du Centre",
+    "shortName": "Flambeau",
+    "countryId": "country:bdi",
+    "city": "Gitega",
+    "stadium": "Ingoma Stadium",
+    "capacity": 10000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bdi-flambeau-du-centre.png",
+    "reputation": 46,
+    "transferBudget": 225000,
+    "wageBudget": 530000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-bumamuru-fc",
+    "name": "Bumamuru FC",
+    "shortName": "Bumamuru",
+    "countryId": "country:bdi",
+    "city": "Cibitoke",
+    "stadium": "Urukundo Stadium",
+    "capacity": 5000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bdi-bumamuru-fc.png",
+    "reputation": 45,
+    "transferBudget": 210000,
+    "wageBudget": 490000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-aigle-noir-makamba",
+    "name": "Aigle Noir FC de Makamba",
+    "shortName": "Aigle Noir",
+    "countryId": "country:bdi",
+    "city": "Makamba",
+    "stadium": "Peace Park Stadium",
+    "capacity": 10000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bdi-aigle-noir-makamba.png",
+    "reputation": 44,
+    "transferBudget": 195000,
+    "wageBudget": 455000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-le-messager-ngozi",
+    "name": "Le Messager FC de Ngozi",
+    "shortName": "Messager Ngozi",
+    "countryId": "country:bdi",
+    "city": "Ngozi",
+    "stadium": "Urukundo Stadium",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bdi-le-messager-ngozi.png",
+    "reputation": 43,
+    "transferBudget": 180000,
+    "wageBudget": 420000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-musongati-fc",
+    "name": "Musongati FC",
+    "shortName": "Musongati",
+    "countryId": "country:bdi",
+    "city": "Gitega",
+    "stadium": "Ingoma Stadium",
+    "capacity": 10000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bdi-musongati-fc.png",
+    "reputation": 42,
+    "transferBudget": 165000,
+    "wageBudget": 385000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-olympic-star-muyinga",
+    "name": "Olympic Star Muyinga",
+    "shortName": "Olympic Star",
+    "countryId": "country:bdi",
+    "city": "Muyinga",
+    "stadium": "Umuco Stadium",
+    "capacity": 5000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bdi-olympic-star-muyinga.png",
+    "reputation": 41,
+    "transferBudget": 155000,
+    "wageBudget": 360000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-inter-star",
+    "name": "AS Inter Star",
+    "shortName": "Inter Star",
+    "countryId": "country:bdi",
+    "city": "Bujumbura",
+    "stadium": "Intwari Stadium",
+    "capacity": 10000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bdi-inter-star.png",
+    "reputation": 40,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-rukinzo-fc",
+    "name": "Rukinzo FC",
+    "shortName": "Rukinzo",
+    "countryId": "country:bdi",
+    "city": "Bujumbura",
+    "stadium": "Intwari Stadium",
+    "capacity": 10000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bdi-rukinzo-fc.png",
+    "reputation": 39,
+    "transferBudget": 135000,
+    "wageBudget": 315000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bdi-bs-dynamik",
+    "name": "BS Dynamik",
+    "shortName": "BS Dynamik",
+    "countryId": "country:bdi",
+    "city": "Bujumbura",
+    "stadium": "Intwari Stadium",
+    "capacity": 10000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bdi-bs-dynamik.png",
+    "reputation": 38,
+    "transferBudget": 125000,
+    "wageBudget": 295000,
+    "competitionId": "competition:bdi-primus-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

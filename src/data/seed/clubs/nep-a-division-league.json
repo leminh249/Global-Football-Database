@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-church-boys-united.png",
-    "reputation": 60,
-    "transferBudget": 1200000,
-    "wageBudget": 2800000,
+    "reputation": 42,
+    "transferBudget": 550000,
+    "wageBudget": 1280000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-machhindra.png",
-    "reputation": 56,
-    "transferBudget": 950000,
-    "wageBudget": 2300000,
+    "reputation": 39,
+    "transferBudget": 435000,
+    "wageBudget": 1050000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-manang-marshyangdi.png",
-    "reputation": 56,
-    "transferBudget": 900000,
-    "wageBudget": 2200000,
+    "reputation": 39,
+    "transferBudget": 410000,
+    "wageBudget": 1005000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-nepal-police.png",
-    "reputation": 55,
-    "transferBudget": 850000,
-    "wageBudget": 2100000,
+    "reputation": 39,
+    "transferBudget": 390000,
+    "wageBudget": 960000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-nepal-army.png",
-    "reputation": 54,
-    "transferBudget": 800000,
-    "wageBudget": 2000000,
+    "reputation": 38,
+    "transferBudget": 365000,
+    "wageBudget": 915000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-new-road-team.png",
-    "reputation": 53,
-    "transferBudget": 750000,
-    "wageBudget": 1850000,
+    "reputation": 37,
+    "transferBudget": 340000,
+    "wageBudget": 845000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-friends-club.png",
-    "reputation": 52,
-    "transferBudget": 700000,
-    "wageBudget": 1750000,
+    "reputation": 36,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-jawalakhel-yc.png",
-    "reputation": 51,
-    "transferBudget": 650000,
-    "wageBudget": 1650000,
+    "reputation": 36,
+    "transferBudget": 295000,
+    "wageBudget": 755000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-sankata.png",
-    "reputation": 50,
-    "transferBudget": 620000,
-    "wageBudget": 1550000,
+    "reputation": 35,
+    "transferBudget": 285000,
+    "wageBudget": 705000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-satdobato-youth.jpg",
-    "reputation": 49,
-    "transferBudget": 590000,
-    "wageBudget": 1480000,
+    "reputation": 34,
+    "transferBudget": 270000,
+    "wageBudget": 675000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-apf-fc.png",
-    "reputation": 48,
-    "transferBudget": 560000,
-    "wageBudget": 1400000,
+    "reputation": 34,
+    "transferBudget": 255000,
+    "wageBudget": 640000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nep-himalayan-sherpa.png",
-    "reputation": 47,
-    "transferBudget": 530000,
-    "wageBudget": 1330000,
+    "reputation": 33,
+    "transferBudget": 240000,
+    "wageBudget": 605000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -265,9 +265,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/nep-planning-boyz-united.svg",
-    "reputation": 46,
-    "transferBudget": 500000,
-    "wageBudget": 1250000,
+    "reputation": 32,
+    "transferBudget": 230000,
+    "wageBudget": 570000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []
@@ -286,9 +286,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/nep-shree-bhagwati.jpg",
-    "reputation": 46,
-    "transferBudget": 500000,
-    "wageBudget": 1250000,
+    "reputation": 32,
+    "transferBudget": 230000,
+    "wageBudget": 570000,
     "competitionId": "competition:nep-a-division-league",
     "tier": 1,
     "promotionHistory": []

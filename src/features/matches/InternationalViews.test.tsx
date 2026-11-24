@@ -97,7 +97,7 @@ const match: Match = {
 
 function seedStore() {
   const season: Season = {
-    id: '2025-26', year: 2025, currentWeek: 34, phase: 'offseason', offseasonWeek: 7,
+    id: '2025-26', year: 2025, currentWeek: 34, phase: 'offseason', midseasonWeek: 0, offseasonWeek: 7,
     competitionClubs: { [compWc.id]: [ntArg.id, ntFra.id] }, continentalStages: {},
     fixtures: [fixture], standings: {}, matches: { [match.id]: match },
     transfers: [], freeAgentPlayerIds: [], freeAgentStaffIds: [],

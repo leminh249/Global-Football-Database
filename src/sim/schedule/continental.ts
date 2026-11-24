@@ -96,6 +96,8 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'country:geo', 'country:isr', 'country:kaz', 'country:kos', 'country:lva',
       'country:ltu', 'country:lux', 'country:mlt', 'country:mda', 'country:mne',
       'country:mkd', 'country:nir', 'country:smr', 'country:fro',
+      // Wave 6
+      'country:and', 'country:gib', 'country:lie',
     ],
     slots: {
       'competition:eng-premier-league': { c1: 3, c2: 3 },
@@ -130,6 +132,9 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:bih-premier-league': { c1: 0, c2: 0 },
       'competition:isl-besta-deild': { c1: 0, c2: 0 },
       'competition:fin-veikkausliiga': { c1: 0, c2: 0 },
+      'competition:and-primera-divisio': { c1: 0, c2: 0 },
+      'competition:gib-football-league': { c1: 0, c2: 0 },
+      'competition:lie-championship': { c1: 0, c2: 0 },
     },
   },
   {
@@ -179,6 +184,10 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       // Wave 5
       'country:atg', 'country:brb', 'country:blz',
       'country:ber', 'country:grn', 'country:skn',
+      // Wave 6
+      'country:lca', 'country:vin', 'country:msr', 'country:aru',
+      'country:dma', 'country:cay', 'country:tca', 'country:vir',
+      'country:bah', 'country:vgb', 'country:aia',
     ],
     slots: {
       'competition:usa-mls': { c1: 4, c2: 4 },
@@ -197,6 +206,17 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:dom-liga-dominicana': { c1: 0, c2: 0 },
       'competition:sur-major-league': { c1: 0, c2: 0 },
       'competition:cub-national-championship': { c1: 0, c2: 0 },
+      'competition:lca-first-division': { c1: 0, c2: 0 },
+      'competition:vin-premier-division': { c1: 0, c2: 0 },
+      'competition:msr-championship': { c1: 0, c2: 0 },
+      'competition:aru-division-di-honor': { c1: 0, c2: 0 },
+      'competition:dma-premier-league': { c1: 0, c2: 0 },
+      'competition:cay-premier-league': { c1: 0, c2: 0 },
+      'competition:tca-provo-premier-league': { c1: 0, c2: 0 },
+      'competition:vir-premier-league': { c1: 0, c2: 0 },
+      'competition:bah-bfa-senior-league': { c1: 0, c2: 0 },
+      'competition:vgb-national-league': { c1: 0, c2: 0 },
+      'competition:aia-senior-male-league': { c1: 0, c2: 0 },
     },
   },
   {
@@ -219,6 +239,10 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       // Wave 5
       'country:kuw', 'country:kgz', 'country:ple', 'country:prk',
       'country:mya', 'country:nep', 'country:afg', 'country:mdv',
+      // Wave 6
+      'country:yem', 'country:tpe', 'country:cam', 'country:sri',
+      'country:lao', 'country:mng', 'country:bhu', 'country:mac',
+      'country:bru', 'country:pak', 'country:tls', 'country:gum',
     ],
     slots: {
       'competition:jpn-j1-league': { c1: 4, c2: 4 },
@@ -242,6 +266,19 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:tjk-higher-league': { c1: 0, c2: 0 },
       'competition:syr-premier-league': { c1: 0, c2: 0 },
       'competition:lbn-premier-league': { c1: 0, c2: 0 },
+      'competition:yem-league': { c1: 0, c2: 0 },
+      'competition:tpe-premier-league': { c1: 0, c2: 0 },
+      'competition:cam-premier-league': { c1: 0, c2: 0 },
+      'competition:sri-super-league': { c1: 0, c2: 0 },
+      'competition:lao-league-1': { c1: 0, c2: 0 },
+      'competition:mng-premier-league': { c1: 0, c2: 0 },
+      'competition:bhu-premier-league': { c1: 0, c2: 0 },
+      'competition:mya-m-league': { c1: 0, c2: 0 },
+      'competition:mac-liga-de-elite': { c1: 0, c2: 0 },
+      'competition:bru-super-league': { c1: 0, c2: 0 },
+      'competition:pak-premier-league': { c1: 0, c2: 0 },
+      'competition:tls-liga-futebol': { c1: 0, c2: 0 },
+      'competition:gum-soccer-league': { c1: 0, c2: 0 },
     },
   },
   {
@@ -265,6 +302,11 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       // Wave 5
       'country:ben', 'country:com', 'country:cgo', 'country:eqg', 'country:lby',
       'country:mad', 'country:mtn', 'country:moz', 'country:nig', 'country:ssd',
+      // Wave 6
+      'country:sdn', 'country:tog', 'country:gnb', 'country:sle',
+      'country:bdi', 'country:cta', 'country:lbr', 'country:les',
+      'country:swz', 'country:mri', 'country:cha', 'country:eri',
+      'country:stp', 'country:dji', 'country:som', 'country:sey',
     ],
     slots: {
       'competition:egy-premier-league': { c1: 2, c2: 2 },
@@ -287,6 +329,22 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:bfa-premier-league': { c1: 0, c2: 0 },
       'competition:gui-ligue-1': { c1: 0, c2: 0 },
       'competition:cpv-national-championship': { c1: 0, c2: 0 },
+      'competition:sdn-premier-league': { c1: 0, c2: 0 },
+      'competition:tog-championnat-national': { c1: 0, c2: 0 },
+      'competition:gnb-campeonato-nacional': { c1: 0, c2: 0 },
+      'competition:sle-premier-league': { c1: 0, c2: 0 },
+      'competition:bdi-primus-league': { c1: 0, c2: 0 },
+      'competition:cta-league': { c1: 0, c2: 0 },
+      'competition:lbr-first-division': { c1: 0, c2: 0 },
+      'competition:les-premier-league': { c1: 0, c2: 0 },
+      'competition:swz-premier-league': { c1: 0, c2: 0 },
+      'competition:mri-premier-league': { c1: 0, c2: 0 },
+      'competition:cha-premier-league': { c1: 0, c2: 0 },
+      'competition:eri-premier-league': { c1: 0, c2: 0 },
+      'competition:stp-championship': { c1: 0, c2: 0 },
+      'competition:dji-premier-league': { c1: 0, c2: 0 },
+      'competition:som-premier-league': { c1: 0, c2: 0 },
+      'competition:sey-premier-league': { c1: 0, c2: 0 },
     },
   },
   {
@@ -302,6 +360,8 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
     countries: [
       'country:nzl', 'country:fij', 'country:sol', 'country:ncl', 'country:tah', 'country:png',
       'country:van', 'country:sam',
+      // Wave 6
+      'country:cok', 'country:asa', 'country:tga',
     ],
     slots: {
       'competition:nzl-national-league': { c1: 2, c2: 2 },
@@ -312,6 +372,9 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:png-national-soccer-league': { c1: 1, c2: 1 },
       'competition:van-national-super-league': { c1: 0, c2: 0 },
       'competition:sam-national-league': { c1: 0, c2: 0 },
+      'competition:cok-round-cup': { c1: 0, c2: 0 },
+      'competition:asa-ffas-senior-league': { c1: 0, c2: 0 },
+      'competition:tga-major-league': { c1: 0, c2: 0 },
     },
   },
 ] as const;

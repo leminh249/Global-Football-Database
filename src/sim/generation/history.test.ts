@@ -71,4 +71,32 @@ describe('seedPreCareerHistory', () => {
       expect(years).toEqual([...years].sort((a, b) => a - b));
     }
   });
+
+  it('keeps goalkeeper career assists ultra-rare and zero when appearances are zero', () => {
+    const clubs = loadClubs();
+    let totalActiveSeasons = 0;
+    let totalAssists = 0;
+
+    for (let i = 0; i < 100; i += 1) {
+      const keeper = seedPreCareerHistory(
+        makePlayer({ birthDate: '1990-01-01', position: 'GK', nationalityId: 'country:england' }),
+        clubs,
+        createRng(`gk-history-${i}`),
+        2025,
+      );
+      for (const entry of keeper.clubHistory) {
+        expect(entry.goals).toBe(0);
+        expect(entry.assists).toBeLessThanOrEqual(1);
+        if (entry.appearances === 0) {
+          expect(entry.assists).toBe(0);
+        } else {
+          totalActiveSeasons += 1;
+          totalAssists += entry.assists;
+        }
+      }
+    }
+
+    expect(totalActiveSeasons).toBeGreaterThan(100);
+    expect(totalAssists / totalActiveSeasons).toBeLessThan(0.12);
+  });
 });

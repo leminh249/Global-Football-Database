@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:les-lioli-fc",
+    "name": "Lioli FC",
+    "shortName": "Lioli",
+    "countryId": "country:les",
+    "city": "Teyateyaneng",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 1934,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/les-lioli-fc.jpg",
+    "reputation": 46,
+    "transferBudget": 215000,
+    "wageBudget": 505000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-bantu-fc",
+    "name": "Bantu FC",
+    "shortName": "Bantu",
+    "countryId": "country:les",
+    "city": "Mafeteng",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 1927,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/les-bantu-fc.png",
+    "reputation": 46,
+    "transferBudget": 215000,
+    "wageBudget": 505000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-matlama-fc",
+    "name": "Matlama FC",
+    "shortName": "Matlama",
+    "countryId": "country:les",
+    "city": "Maseru",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/les-matlama-fc.png",
+    "reputation": 45,
+    "transferBudget": 200000,
+    "wageBudget": 470000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-lcs-fc",
+    "name": "Lesotho Correctional Services FC",
+    "shortName": "LCS FC",
+    "countryId": "country:les",
+    "city": "Maseru",
+    "stadium": "LCS Ground",
+    "capacity": 3000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/les-lcs-fc.png",
+    "reputation": 44,
+    "transferBudget": 185000,
+    "wageBudget": 435000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-ldf-fc",
+    "name": "Lesotho Defence Force FC",
+    "shortName": "LDF FC",
+    "countryId": "country:les",
+    "city": "Maseru",
+    "stadium": "Ratjomose Stadium",
+    "capacity": 4000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/les-ldf-fc.png",
+    "reputation": 43,
+    "transferBudget": 170000,
+    "wageBudget": 400000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-lmps-fc",
+    "name": "LMPS FC",
+    "shortName": "LMPS FC",
+    "countryId": "country:les",
+    "city": "Maseru",
+    "stadium": "PTC Ground",
+    "capacity": 3000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/les-lmps-fc.svg",
+    "reputation": 42,
+    "transferBudget": 160000,
+    "wageBudget": 375000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-linare-fc",
+    "name": "Linare FC",
+    "shortName": "Linare",
+    "countryId": "country:les",
+    "city": "Hlotse",
+    "stadium": "Maputsoe DIFA Ground",
+    "capacity": 3000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/les-linare-fc.png",
+    "reputation": 41,
+    "transferBudget": 145000,
+    "wageBudget": 345000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-lifofane-fc",
+    "name": "Lifofane FC",
+    "shortName": "Lifofane",
+    "countryId": "country:les",
+    "city": "Butha-Buthe",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/les-lifofane-fc.png",
+    "reputation": 39,
+    "transferBudget": 130000,
+    "wageBudget": 305000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-liphakoe-fc",
+    "name": "Liphakoe FC",
+    "shortName": "Liphakoe",
+    "countryId": "country:les",
+    "city": "Quthing",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/les-liphakoe-fc.jpg",
+    "reputation": 38,
+    "transferBudget": 120000,
+    "wageBudget": 280000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:les-machokha-fc",
+    "name": "Machokha FC",
+    "shortName": "Machokha",
+    "countryId": "country:les",
+    "city": "Maseru",
+    "stadium": "Setsoto Stadium",
+    "capacity": 20000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/les-machokha-fc.png",
+    "reputation": 37,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:les-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

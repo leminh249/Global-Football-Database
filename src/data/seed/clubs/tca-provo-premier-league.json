@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tca-swa-sharks",
+    "name": "SWA Sharks",
+    "shortName": "SWA Sharks",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tca-swa-sharks.png",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-academy-eagles",
+    "name": "Academy Eagles FC",
+    "shortName": "Academy Eagles",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tca-academy-eagles.png",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-teachers-fc",
+    "name": "Teachers FC",
+    "shortName": "Teachers",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tca-teachers-fc.svg",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-beaches-fc",
+    "name": "Beaches FC",
+    "shortName": "Beaches",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tca-beaches-fc.png",
+    "reputation": 30,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-blue-hills-fc",
+    "name": "Blue Hills FC",
+    "shortName": "Blue Hills",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tca-blue-hills-fc.svg",
+    "reputation": 29,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-flamingo-fc",
+    "name": "Flamingo FC",
+    "shortName": "Flamingo",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tca-flamingo-fc.svg",
+    "reputation": 28,
+    "transferBudget": 40000,
+    "wageBudget": 95000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-cheshire-hall",
+    "name": "Cheshire Hall FC",
+    "shortName": "Cheshire Hall",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tca-cheshire-hall.png",
+    "reputation": 27,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tca-full-physic-fc",
+    "name": "Full Physic FC",
+    "shortName": "Full Physic",
+    "countryId": "country:tca",
+    "city": "Providenciales",
+    "stadium": "TCIFA National Academy",
+    "capacity": 3000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tca-full-physic-fc.svg",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:tca-provo-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

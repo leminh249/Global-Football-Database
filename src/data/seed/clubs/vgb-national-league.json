@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:vgb-wolues-fc",
+    "name": "Wolues FC",
+    "shortName": "Wolues",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/vgb-wolues-fc.png",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-islanders-fc-vgb",
+    "name": "Islanders FC",
+    "shortName": "Islanders",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vgb-islanders-fc-vgb.png",
+    "reputation": 33,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-sugar-boys",
+    "name": "Sugar Boys FC",
+    "shortName": "Sugar Boys",
+    "countryId": "country:vgb",
+    "city": "Virgin Gorda",
+    "stadium": "Virgin Gorda Recreation Ground",
+    "capacity": 1000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vgb-sugar-boys.png",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-one-love-united",
+    "name": "One Love United FC",
+    "shortName": "One Love Utd",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vgb-one-love-united.png",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-vg-united",
+    "name": "Virgin Gorda United",
+    "shortName": "VG United",
+    "countryId": "country:vgb",
+    "city": "Virgin Gorda",
+    "stadium": "Virgin Gorda Recreation Ground",
+    "capacity": 1000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vgb-vg-united.png",
+    "reputation": 30,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-rebels-fc-vgb",
+    "name": "Rebels FC",
+    "shortName": "Rebels",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2009,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/vgb-rebels-fc-vgb.webp",
+    "reputation": 29,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-panthers-fc-vgb",
+    "name": "Panthers FC",
+    "shortName": "Panthers",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2007,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vgb-panthers-fc-vgb.webp",
+    "reputation": 28,
+    "transferBudget": 40000,
+    "wageBudget": 95000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vgb-lion-heart-vgb",
+    "name": "Lion Heart FC",
+    "shortName": "Lion Heart",
+    "countryId": "country:vgb",
+    "city": "Road Town",
+    "stadium": "A. O. Shirley Recreation Ground",
+    "capacity": 2500,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/vgb-lion-heart-vgb.webp",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:vgb-national-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

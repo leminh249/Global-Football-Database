@@ -6,6 +6,7 @@ import {
   ensureClubStaff,
   finalizeSeasonHistory,
   processContracts,
+  processResidencyNaturalization,
   processRetirements,
   processYouthIntake,
 } from './lifecycle';
@@ -226,5 +227,89 @@ describe('lifecycle', () => {
       role: 'head_coach',
     });
     expect(history.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
+  });
+
+  it('naturalizes foreign players probabilistically after 5 continuous seasons at clubs in a host country', () => {
+    const braInEng = makePlayer({
+      id: 'player:res-5yr',
+      clubId: club.id,
+      nationalityId: 'country:bra',
+      birthCountryId: 'country:bra',
+      birthDate: '2000-03-10',
+      naturalized: false,
+      residencyCountryId: club.countryId,
+      residencySeasons: 4,
+    });
+    const capTied = makePlayer({
+      id: 'player:res-captied',
+      clubId: club.id,
+      nationalityId: 'country:bra',
+      birthCountryId: 'country:bra',
+      birthDate: '2000-03-10',
+      naturalized: false,
+      capTiedCountryId: 'country:bra',
+      residencyCountryId: club.countryId,
+      residencySeasons: 4,
+    });
+    const switchedCountry = makePlayer({
+      id: 'player:res-switch',
+      clubId: club.id,
+      nationalityId: 'country:bra',
+      birthCountryId: 'country:bra',
+      birthDate: '2000-03-10',
+      naturalized: false,
+      residencyCountryId: 'country:esp',
+      residencySeasons: 4,
+    });
+    const tooYoung = makePlayer({
+      id: 'player:res-young',
+      clubId: club.id,
+      nationalityId: 'country:bra',
+      birthCountryId: 'country:bra',
+      birthDate: '2006-08-01',
+      naturalized: false,
+      residencyCountryId: club.countryId,
+      residencySeasons: 4,
+    });
+
+    const game = gameWith([braInEng, capTied, switchedCountry, tooYoung]);
+    const count = processResidencyNaturalization(game, constantRng(0.01));
+
+    expect(count).toBe(1);
+    expect(game.players['player:res-5yr'].naturalized).toBe(true);
+    expect(game.players['player:res-5yr'].nationalityId).toBe(club.countryId);
+    expect(game.players['player:res-5yr'].secondNationalityId).toBe('country:bra');
+    expect(game.players['player:res-5yr'].birthCountryId).toBe('country:bra');
+    expect(game.players['player:res-5yr'].residencySeasons).toBeUndefined();
+
+    // Cap-tied player never switches
+    expect(game.players['player:res-captied'].naturalized).toBe(false);
+    expect(game.players['player:res-captied'].nationalityId).toBe('country:bra');
+
+    // Moving from Spain to England resets residency streak to 1
+    expect(game.players['player:res-switch'].naturalized).toBe(false);
+    expect(game.players['player:res-switch'].residencyCountryId).toBe(club.countryId);
+    expect(game.players['player:res-switch'].residencySeasons).toBe(1);
+
+    // Under-21 player stays ineligible even at 5 seasons
+    expect(game.players['player:res-young'].naturalized).toBe(false);
+    expect(game.players['player:res-young'].residencySeasons).toBe(5);
+  });
+
+  it('rolls residency naturalization randomly so not every 5-year foreign player switches', () => {
+    const players = Array.from({ length: 40 }, (_, i) => makePlayer({
+      id: `player:res-batch-${i}`,
+      clubId: club.id,
+      nationalityId: 'country:bra',
+      birthCountryId: 'country:bra',
+      birthDate: '1999-05-01',
+      naturalized: false,
+      residencyCountryId: club.countryId,
+      residencySeasons: 4,
+    }));
+    const game = gameWith(players);
+    const naturalized = processResidencyNaturalization(game, createRng('residency-random-check'));
+    expect(naturalized).toBeGreaterThan(0);
+    expect(naturalized).toBeLessThan(40);
   });
 });

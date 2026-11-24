@@ -175,6 +175,67 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career).toBeNull();
   });
 
+  it('imports a career as a new saved world without overwriting the current one', async () => {
+    const existing = makeGameState({ seed: 'phone-seed' });
+    const imported = makeGameState({ seed: 'pc-seed' });
+    useCareerStore.setState({
+      career: existing,
+      currentWorldId: 'world-phone',
+      currentWorldName: 'Phone World',
+    });
+    saveWorld.mockResolvedValue({
+      id: 'world-imported',
+      name: 'PC World',
+      seed: 'pc-seed',
+      updatedAt: '2026-11-24T12:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 20,
+    });
+    listSavedWorlds.mockResolvedValue([{
+      id: 'world-imported',
+      name: 'PC World',
+      seed: 'pc-seed',
+      updatedAt: '2026-11-24T12:00:00.000Z',
+      seasonYear: 2025,
+      currentWeek: 1,
+      clubCount: 20,
+    }]);
+
+    const ok = await useCareerStore.getState().importWorld('PC World', imported);
+
+    expect(ok).toBe(true);
+    const [worldId, worldName] = saveWorld.mock.calls[0];
+    expect(worldId).not.toBe('world-phone');
+    expect(worldName).toBe('PC World');
+    expect(saveWorld.mock.calls[0][2]).toMatchObject({ seed: 'pc-seed' });
+    expect(syncState).toHaveBeenCalled();
+    expect(useCareerStore.getState().currentWorldId).toBe(worldId);
+    expect(useCareerStore.getState().currentWorldName).toBe('PC World');
+    expect(useCareerStore.getState().career?.seed).toBe('pc-seed');
+    expect(useCareerStore.getState().savedWorlds).toHaveLength(1);
+    expect(useCareerStore.getState().status).toBe('ready');
+  });
+
+  it('keeps the current world when the imported world cannot be saved', async () => {
+    const existing = makeGameState({ seed: 'phone-seed' });
+    useCareerStore.setState({
+      career: existing,
+      currentWorldId: 'world-phone',
+      currentWorldName: 'Phone World',
+    });
+    saveWorld.mockRejectedValue(new Error('quota exceeded'));
+
+    const ok = await useCareerStore.getState().importWorld('PC World', makeGameState({ seed: 'pc-seed' }));
+
+    expect(ok).toBe(false);
+    expect(useCareerStore.getState().currentWorldId).toBe('world-phone');
+    expect(useCareerStore.getState().currentWorldName).toBe('Phone World');
+    expect(useCareerStore.getState().career).toBe(existing);
+    expect(useCareerStore.getState().error).toMatch(/quota exceeded/i);
+    expect(useCareerStore.getState().status).toBe('ready');
+  });
+
   it('saves the current world and retains ongoing world id when exiting to career hub', async () => {
     const state = makeGameState({ seed: 'ongoing-seed' });
     saveWorld.mockResolvedValue({
@@ -406,7 +467,7 @@ describe('initWelcome and global world template', () => {
     expect(ok).toBe(true);
     expect(deleteWorldTemplate).toHaveBeenCalledTimes(1);
     expect(useCareerStore.getState().hasCustomTemplate).toBe(false);
-    expect(Object.keys(useCareerStore.getState().worldTemplate?.clubs ?? {})).toHaveLength(2217);
+    expect(Object.keys(useCareerStore.getState().worldTemplate?.clubs ?? {})).toHaveLength(2631);
   });
 
   it('createNamedCareer passes the saved global world template to new-game when customized', async () => {

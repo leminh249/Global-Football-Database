@@ -41,6 +41,37 @@ describe('TopBar and SimulationBar', () => {
     expect(screen.queryByRole('button', { name: /simulate/i })).not.toBeInTheDocument();
   });
 
+  it('shows the mid-season window status in the TopBar', () => {
+    const season = makeSeason({ currentWeek: 17, phase: 'midseason', midseasonWeek: 2 });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+
+    expect(screen.getByText(/mid-season week 2\/4/i)).toBeInTheDocument();
+    expect(screen.getByText(/transfer window/i)).toBeInTheDocument();
+  });
+
+  it('renders a transfer-week stepper during the mid-season window', () => {
+    const season = makeSeason({ currentWeek: 17, phase: 'midseason', midseasonWeek: 1 });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(<SimulationBar />);
+
+    fireEvent.click(screen.getByRole('button', { name: /simulate transfer week/i }));
+    expect(simulateWeeksMock).toHaveBeenCalledWith(1, false);
+    expect(screen.queryByLabelText(/include off-season/i)).not.toBeInTheDocument();
+  });
+
   it('renders weeks stepper & input in SimulationBar and simulates custom weeks (e.g. 3)', () => {
     const season = makeSeason({ currentWeek: 10, phase: 'regular' });
     useCareerStore.setState({

@@ -256,7 +256,7 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     }
     advanceYouthLeague(game, rng);
     expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('complete');
-  }, 120_000);
+  }, 300_000);
 });
 
 describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {

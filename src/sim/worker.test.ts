@@ -7,9 +7,9 @@ describe('simulation worker protocol', () => {
     const response = handleSimulationRequest({ id: 1, type: 'new-game', seed: 'worker-world' });
     expect(response.ok).toBe(true);
     if (!response.ok) throw new Error(response.error);
-    expect(Object.keys(response.state.players)).toHaveLength(108633);
-    expect(Object.values(response.state.staff).filter((s) => s.clubId !== null)).toHaveLength(4434);
-    expect(response.state.seasons[0].fixtures.filter((f) => !f.isInternational)).toHaveLength(27246);
+    expect(Object.keys(response.state.players)).toHaveLength(128919);
+    expect(Object.values(response.state.staff).filter((s) => s.clubId !== null)).toHaveLength(5262);
+    expect(response.state.seasons[0].fixtures.filter((f) => !f.isInternational)).toHaveLength(30810);
   }, 60_000);
 
   it('advances one week and returns the updated career snapshot', () => {
@@ -80,6 +80,41 @@ describe('simulation worker protocol', () => {
       currentStep: 1,
       totalSteps: 3,
     });
+  }, 120_000);
+
+  it('advances the mid-season window with advance-week without moving the league week', () => {
+    const handle = createSimulationHandler();
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-midseason-advance' });
+    if (!created.ok) throw new Error(created.error);
+    const season = created.state.seasons[0];
+    season.currentWeek = 17;
+    season.phase = 'midseason';
+    season.midseasonWeek = 0;
+
+    const response = handle({ id: 2, type: 'advance-week' });
+
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    const advanced = response.state.seasons[0];
+    expect(advanced.phase).toBe('midseason');
+    expect(advanced.midseasonWeek).toBe(1);
+    expect(advanced.currentWeek).toBe(17);
+  }, 60_000);
+
+  it('pauses a batch at week 17 so the mid-season window opens', () => {
+    const handle = createSimulationHandler();
+    const created = handle({ id: 1, type: 'new-game', seed: 'worker-midseason-pause' });
+    if (!created.ok) throw new Error(created.error);
+    created.state.seasons[0].currentWeek = 17;
+
+    const response = handle({ id: 2, type: 'simulate-weeks', weeks: 5 });
+
+    expect(response.ok).toBe(true);
+    if (!response.ok) throw new Error(response.error);
+    const season = response.state.seasons[0];
+    expect(season.phase).toBe('midseason');
+    expect(season.midseasonWeek).toBe(0);
+    expect(season.currentWeek).toBe(17);
   }, 120_000);
 
   it('stops at week 34 when includeOffseason is false', () => {

@@ -51,6 +51,7 @@ function makeQualifiersState(year = 2025): GameState {
     year,
     currentWeek: 1,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs: {},
     continentalStages: {},
@@ -778,5 +779,90 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(afcSpec).not.toBeNull();
     expect(afcSpec!.excludedTeamIds.has(afcHost)).toBe(true);
     expect(afcSpec!.excludedTeamIds.has(afcPromotedRunner)).toBe(true);
+  });
+
+  it('uses 10 groups for full-cycle CAF and UEFA (54 teams) so CAF sends 10 group winners and UEFA runs 3 play-off paths', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('ten-groups-2027'));
+
+    const cycle = state.internationalCycle!;
+    const cafGroups = cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {};
+    const uefaGroups = cycle.qualifierRound1Groups?.['competition:wcq-uefa'] ?? {};
+    expect(Object.keys(cafGroups)).toHaveLength(10);
+    expect(Object.keys(uefaGroups)).toHaveLength(10);
+
+    // Best 3rd-place table for Euro / AFCON should select 4 teams (24 - 10*2 = 4)
+    expect(getWcqBestRankedSpec(state, 'competition:wcq-caf', 1)?.qualifyingCount).toBe(4);
+    expect(getWcqBestRankedSpec(state, 'competition:wcq-uefa', 1)?.qualifyingCount).toBe(4);
+  });
+
+  it('provides a Best group winners spec in compressed 2025/26 mode when groups exceed total WC slots', () => {
+    const state = makeQualifiersState(2025);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('compressed-winners-2025'));
+
+    const cafSpec = getWcqBestRankedSpec(state, 'competition:wcq-caf', 1);
+    expect(cafSpec).not.toBeNull();
+    expect(cafSpec!.tierIndex).toBe(0);
+    expect(cafSpec!.title).toMatch(/best group winners/i);
+    expect(cafSpec!.qualifyingCount).toBeLessThanOrEqual(5);
+
+    const ofcSpec = getWcqBestRankedSpec(state, 'competition:wcq-ofc', 1);
+    expect(ofcSpec).not.toBeNull();
+    expect(ofcSpec!.tierIndex).toBe(0);
+    expect(ofcSpec!.qualifyingCount).toBe(1);
+    expect(ofcSpec!.qualificationLabel).toBe('Play-off');
+  });
+
+  it('draws randomized pot-seeded WCQ Round 1 groups across different world seeds while staying deterministic per seed', () => {
+    const build = (seed: string) => {
+      const state = makeQualifiersState(2027);
+      state.seed = seed;
+      for (const nt of Object.values(state.nationalTeams!)) {
+        if (nt.tier === 'senior') nt.active = true;
+      }
+      initializeWorldCupQualifiersForSeason(state, state.seasons[0], createRng(seed));
+      return state.internationalCycle!.qualifierRound1Groups!;
+    };
+
+    const drawA1 = build('world-seed-alpha');
+    const drawA2 = build('world-seed-alpha');
+    const drawB = build('world-seed-beta');
+
+    // Same seed is 100% deterministic
+    expect(drawA1).toEqual(drawA2);
+
+    // Different world seeds produce different group draws across AFC, UEFA, CAF, CONCACAF
+    for (const compId of [
+      'competition:wcq-afc',
+      'competition:wcq-uefa',
+      'competition:wcq-caf',
+      'competition:wcq-concacaf',
+    ]) {
+      const groupsA = Object.values(drawA1[compId]).map((g) => [...g].sort().join(',')).sort();
+      const groupsB = Object.values(drawB[compId]).map((g) => [...g].sort().join(',')).sort();
+      expect(groupsA, compId).not.toEqual(groupsB);
+    }
+
+    // Pot 1 top seeds in AFC (top 8 ranked teams) are always placed into 8 distinct groups
+    const afcGroups = Object.values(drawA1['competition:wcq-afc']);
+    expect(afcGroups).toHaveLength(8);
+    const stateCheck = makeQualifiersState(2027);
+    const top8Afc = Object.values(stateCheck.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && stateCheck.countries[t.countryId]?.confederation === 'AFC')
+      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id))
+      .slice(0, 8)
+      .map((t) => t.id);
+    for (const group of afcGroups) {
+      const pot1InGroup = group.filter((id) => top8Afc.includes(id));
+      expect(pot1InGroup).toHaveLength(1);
+    }
   });
 });

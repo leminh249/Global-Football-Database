@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:tog-asko-kara",
+    "name": "ASKO Kara",
+    "shortName": "ASKO Kara",
+    "countryId": "country:tog",
+    "city": "Kara",
+    "stadium": "Stade Municipal de Kara",
+    "capacity": 10000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tog-asko-kara.png",
+    "reputation": 55,
+    "transferBudget": 460000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-asck",
+    "name": "ASCK",
+    "shortName": "ASCK",
+    "countryId": "country:tog",
+    "city": "Kara",
+    "stadium": "Stade Municipal de Kara",
+    "capacity": 10000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tog-asck.svg",
+    "reputation": 52,
+    "transferBudget": 360000,
+    "wageBudget": 840000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-as-togo-port",
+    "name": "AS Togo-Port",
+    "shortName": "AS Togo-Port",
+    "countryId": "country:tog",
+    "city": "Lomé",
+    "stadium": "Stade Municipal (Lomé)",
+    "capacity": 10000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tog-as-togo-port.png",
+    "reputation": 50,
+    "transferBudget": 310000,
+    "wageBudget": 720000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-as-otr",
+    "name": "AS OTR",
+    "shortName": "AS OTR",
+    "countryId": "country:tog",
+    "city": "Lomé",
+    "stadium": "Stade Municipal (Lomé)",
+    "capacity": 10000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tog-as-otr.svg",
+    "reputation": 49,
+    "transferBudget": 285000,
+    "wageBudget": 660000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-dynamic-togolais",
+    "name": "Dynamic Togolais",
+    "shortName": "Dyto",
+    "countryId": "country:tog",
+    "city": "Lomé",
+    "stadium": "Stade Agoè-Nyivé",
+    "capacity": 8000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tog-dynamic-togolais.svg",
+    "reputation": 48,
+    "transferBudget": 260000,
+    "wageBudget": 610000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-semassi-fc",
+    "name": "AC Semassi",
+    "shortName": "Semassi",
+    "countryId": "country:tog",
+    "city": "Sokodé",
+    "stadium": "Stade Municipal de Sokodé",
+    "capacity": 10000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tog-semassi-fc.svg",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 560000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-entente-ii",
+    "name": "Entente II",
+    "shortName": "Entente II",
+    "countryId": "country:tog",
+    "city": "Lomé",
+    "stadium": "Stade Municipal (Lomé)",
+    "capacity": 10000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/tog-entente-ii.svg",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 515000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-gomido-fc",
+    "name": "Gomido FC",
+    "shortName": "Gomido",
+    "countryId": "country:tog",
+    "city": "Kpalimé",
+    "stadium": "Stade Municipal de Kpalimé",
+    "capacity": 8000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tog-gomido-fc.png",
+    "reputation": 45,
+    "transferBudget": 205000,
+    "wageBudget": 480000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-gbohloe-su",
+    "name": "AS Gbohloé-Su des Lacs",
+    "shortName": "Gbohloé-Su",
+    "countryId": "country:tog",
+    "city": "Aného",
+    "stadium": "Stade d'Aného",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tog-gbohloe-su.svg",
+    "reputation": 44,
+    "transferBudget": 190000,
+    "wageBudget": 445000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tog-unisport-sokode",
+    "name": "Unisport de Sokodé",
+    "shortName": "Unisport",
+    "countryId": "country:tog",
+    "city": "Sokodé",
+    "stadium": "Stade Municipal de Sokodé",
+    "capacity": 10000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tog-unisport-sokode.svg",
+    "reputation": 43,
+    "transferBudget": 175000,
+    "wageBudget": 410000,
+    "competitionId": "competition:tog-championnat-national",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

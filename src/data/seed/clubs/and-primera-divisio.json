@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:and-inter-escaldes",
+    "name": "Inter Club d'Escaldes",
+    "shortName": "Inter Escaldes",
+    "countryId": "country:and",
+    "city": "Escaldes-Engordany",
+    "stadium": "Estadi Comunal d'Andorra la Vella",
+    "capacity": 1300,
+    "founded": 1991,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/and-inter-escaldes.png",
+    "reputation": 42,
+    "transferBudget": 180000,
+    "wageBudget": 420000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-fc-santa-coloma",
+    "name": "FC Santa Coloma",
+    "shortName": "FC Santa Coloma",
+    "countryId": "country:and",
+    "city": "Santa Coloma",
+    "stadium": "Estadi Comunal d'Andorra la Vella",
+    "capacity": 1300,
+    "founded": 1986,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/and-fc-santa-coloma.svg",
+    "reputation": 41,
+    "transferBudget": 165000,
+    "wageBudget": 390000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-ue-santa-coloma",
+    "name": "UE Santa Coloma",
+    "shortName": "UE Santa Coloma",
+    "countryId": "country:and",
+    "city": "Santa Coloma",
+    "stadium": "Centre d'Entrenament de la FAF",
+    "capacity": 1000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/and-ue-santa-coloma.png",
+    "reputation": 40,
+    "transferBudget": 150000,
+    "wageBudget": 360000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-atletic-escaldes",
+    "name": "Atlètic Club d'Escaldes",
+    "shortName": "Atlètic Escaldes",
+    "countryId": "country:and",
+    "city": "Escaldes-Engordany",
+    "stadium": "Estadi Comunal d'Andorra la Vella",
+    "capacity": 1300,
+    "founded": 2002,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/and-atletic-escaldes.png",
+    "reputation": 39,
+    "transferBudget": 140000,
+    "wageBudget": 330000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-fc-ordino",
+    "name": "FC Ordino",
+    "shortName": "FC Ordino",
+    "countryId": "country:and",
+    "city": "Ordino",
+    "stadium": "Centre d'Entrenament de la FAF",
+    "capacity": 1000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/and-fc-ordino.svg",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-fc-pas-de-la-casa",
+    "name": "FC Pas de la Casa",
+    "shortName": "Pas de la Casa",
+    "countryId": "country:and",
+    "city": "El Pas de la Casa",
+    "stadium": "Centre d'Entrenament de la FAF",
+    "capacity": 1000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/and-fc-pas-de-la-casa.png",
+    "reputation": 36,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-penya-encarnada",
+    "name": "Penya Encarnada d'Andorra",
+    "shortName": "Penya Encarnada",
+    "countryId": "country:and",
+    "city": "Andorra la Vella",
+    "stadium": "Estadi Comunal d'Andorra la Vella",
+    "capacity": 1300,
+    "founded": 2009,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/and-penya-encarnada.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 230000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-cf-esperanca",
+    "name": "CF Esperança d'Andorra",
+    "shortName": "Esperança",
+    "countryId": "country:and",
+    "city": "Andorra la Vella",
+    "stadium": "Centre d'Entrenament de la FAF",
+    "capacity": 1000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/and-cf-esperanca.png",
+    "reputation": 33,
+    "transferBudget": 80000,
+    "wageBudget": 200000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-fs-la-massana",
+    "name": "FS La Massana",
+    "shortName": "La Massana",
+    "countryId": "country:and",
+    "city": "La Massana",
+    "stadium": "Centre d'Entrenament de la FAF",
+    "capacity": 1000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/and-fs-la-massana.png",
+    "reputation": 32,
+    "transferBudget": 75000,
+    "wageBudget": 185000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:and-fc-rangers",
+    "name": "FC Rànger's",
+    "shortName": "Rànger's",
+    "countryId": "country:and",
+    "city": "Andorra la Vella",
+    "stadium": "Estadi Comunal d'Andorra la Vella",
+    "capacity": 1300,
+    "founded": 1981,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/and-fc-rangers.svg",
+    "reputation": 34,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:and-primera-divisio",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

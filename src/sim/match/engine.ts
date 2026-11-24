@@ -76,17 +76,32 @@ interface SideState {
 }
 
 const POSITION_SHOT_WEIGHT: Record<Position, number> = {
-  GK: 0.02,
-  CB: 0.4,
-  LB: 0.4,
-  RB: 0.4,
-  DM: 0.4,
-  CM: 1,
-  AM: 2,
-  LW: 3,
-  RW: 3,
-  ST: 5,
+  GK: 0.002,
+  CB: 0.45,
+  LB: 0.35,
+  RB: 0.35,
+  DM: 0.55,
+  CM: 1.15,
+  AM: 2.4,
+  LW: 3.2,
+  RW: 3.2,
+  ST: 5.5,
 };
+
+const POSITION_ASSIST_WEIGHT: Record<Position, number> = {
+  GK: 0.05,
+  CB: 0.25,
+  DM: 0.9,
+  LB: 1.6,
+  RB: 1.6,
+  ST: 1.8,
+  CM: 2.2,
+  LW: 3.2,
+  RW: 3.2,
+  AM: 3.8,
+};
+
+const UNASSISTED_GOAL_CHANCE = 0.2;
 
 const INJURY_TYPES = ['Hamstring', 'Ankle', 'Knee', 'Groin', 'Calf', 'Shoulder'];
 const MAX_SUBSTITUTIONS = 5;
@@ -362,6 +377,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
   );
 
   const pickAssister = (side: SideState, scorerId: PlayerId): Player | null => {
+    if (rng.chance(UNASSISTED_GOAL_CHANCE)) return null;
     let hasOtherCandidate = false;
     for (const candidate of side.active) {
       if (candidate.id !== scorerId) {
@@ -373,8 +389,34 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     return weightedPick(
       rng,
       side.active,
-      (candidate) => (candidate.id === scorerId ? 0 : candidate.attributes.passing + candidate.attributes.dribbling + 10),
+      (candidate) => (
+        candidate.id === scorerId
+          ? 0
+          : POSITION_ASSIST_WEIGHT[candidate.position]
+            * (0.5 + (candidate.attributes.passing + candidate.attributes.dribbling) / 160)
+      ),
     );
+  };
+
+  const pickPenaltyTaker = (side: SideState): Player => {
+    let bestOutfield: Player | null = null;
+    let bestOutfieldScore = -Infinity;
+    let fallback: Player = side.active[0];
+    let fallbackScore = -Infinity;
+
+    for (const candidate of side.active) {
+      const group = POSITION_GROUP[candidate.position];
+      const score = candidate.attributes.shooting + (group === 'FWD' ? 12 : group === 'MID' ? 6 : 0);
+      if (score > fallbackScore) {
+        fallbackScore = score;
+        fallback = candidate;
+      }
+      if (candidate.position !== 'GK' && score > bestOutfieldScore) {
+        bestOutfieldScore = score;
+        bestOutfield = candidate;
+      }
+    }
+    return bestOutfield ?? fallback;
   };
 
   const recordGoal = (
@@ -410,7 +452,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     penaltiesAwarded += 1;
     attacking.stats.shots += 1;
     attacking.stats.xg += 0.76;
-    const taker = pickShooter(attacking);
+    const taker = pickPenaltyTaker(attacking);
     const keeper = keeperOf(defending);
     const keeperSkill = keeper?.attributes.goalkeeping ?? 30;
     const scored = rng.chance(clamp(0.78 + (taker.attributes.shooting - keeperSkill) / 1000, 0.6, 0.95));

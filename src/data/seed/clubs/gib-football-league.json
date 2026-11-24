@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:gib-lincoln-red-imps",
+    "name": "Lincoln Red Imps F.C.",
+    "shortName": "Lincoln Red Imps",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gib-lincoln-red-imps.svg",
+    "reputation": 36,
+    "transferBudget": 120000,
+    "wageBudget": 280000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-st-josephs",
+    "name": "St Joseph's F.C.",
+    "shortName": "St Joseph's",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gib-st-josephs.png",
+    "reputation": 35,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-brunos-magpies",
+    "name": "F.C. Bruno's Magpies",
+    "shortName": "Magpies",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gib-brunos-magpies.png",
+    "reputation": 34,
+    "transferBudget": 95000,
+    "wageBudget": 230000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-europa-fc",
+    "name": "Europa F.C.",
+    "shortName": "Europa",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gib-europa-fc.png",
+    "reputation": 34,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-mons-calpe",
+    "name": "Mons Calpe S.C.",
+    "shortName": "Mons Calpe",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gib-mons-calpe.svg",
+    "reputation": 32,
+    "transferBudget": 80000,
+    "wageBudget": 195000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-manchester-62",
+    "name": "Manchester 62 F.C.",
+    "shortName": "Manchester 62",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gib-manchester-62.png",
+    "reputation": 31,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-lynx-fc",
+    "name": "Lynx F.C.",
+    "shortName": "Lynx",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gib-lynx-fc.png",
+    "reputation": 30,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-lions-gibraltar",
+    "name": "Lions Gibraltar F.C.",
+    "shortName": "Lions Gibraltar",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gib-lions-gibraltar.png",
+    "reputation": 29,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-glacis-united",
+    "name": "Glacis United F.C.",
+    "shortName": "Glacis United",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gib-glacis-united.png",
+    "reputation": 28,
+    "transferBudget": 60000,
+    "wageBudget": 145000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gib-europa-point",
+    "name": "Europa Point F.C.",
+    "shortName": "Europa Point",
+    "countryId": "country:gib",
+    "city": "Gibraltar",
+    "stadium": "Victoria Stadium",
+    "capacity": 5000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gib-europa-point.png",
+    "reputation": 27,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:gib-football-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -30,7 +30,9 @@ import {
   getBestRankedTierRows,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpec,
+  getWcqRound1Fixtures,
   getWorldCupHostIds,
+  isDrawnTournament,
   isInternationalCompetition,
   type BestRankedRow,
 } from '../../sim/international';
@@ -53,6 +55,7 @@ import {
   type LeagueSlotAllocation,
 } from '../../sim/schedule/coefficients';
 import { CONFEDERATION_PYRAMIDS } from '../../sim/schedule/continental';
+import { getConfederationTierMeta } from './confederationRankingsModel';
 
 type ZoneTone = 'success' | 'warning' | 'danger' | 'info';
 
@@ -111,11 +114,16 @@ function confederationLabel(competitionId: string): string {
   return 'UEFA';
 }
 
-function getContinentalSlotsForLeague(
+interface ContinentalZoneInfo {
+  slots: LeagueSlotAllocation;
+  labels: { c1: string; c2: string; c3: string };
+}
+
+function getContinentalZoneInfoForLeague(
   game: GameState,
   season: Season,
   competition: Competition,
-): LeagueSlotAllocation | null {
+): ContinentalZoneInfo | null {
   if (
     competition.type !== 'league'
     || competition.tier !== 1
@@ -133,7 +141,17 @@ function getContinentalSlotsForLeague(
     seasons: game.seasons,
     currentYear: season.year,
   });
-  return rows.find((row) => row.competitionId === competition.id)?.slots ?? null;
+  const slots = rows.find((row) => row.competitionId === competition.id)?.slots ?? null;
+  if (!slots) return null;
+  const [c1Meta, c2Meta, c3Meta] = getConfederationTierMeta(pyramid.confederation, game.competitions);
+  return {
+    slots,
+    labels: {
+      c1: c1Meta.shortName,
+      c2: c2Meta.shortName,
+      c3: c3Meta.shortName,
+    },
+  };
 }
 
 function zoneFor(
@@ -142,23 +160,24 @@ function zoneFor(
   total: number,
   promotionPair: ActivePromotionPair | null,
   relegationPair: ActivePromotionPair | null,
-  continentalSlots: LeagueSlotAllocation | null,
+  continentalZoneInfo: ContinentalZoneInfo | null,
 ): Zone | null {
   if (competition.tier === 1) {
     if (relegationPair && index >= total - relegationPair.slots) {
       return { label: 'Relegation', tone: 'danger' };
     }
-    if (!competition.createdSeasonId && continentalSlots) {
-      const c1End = continentalSlots.c1Direct + continentalSlots.c1Qual;
-      const c2End = c1End + continentalSlots.c2Direct + continentalSlots.c2Qual;
-      const c3End = c2End + continentalSlots.c3Direct + continentalSlots.c3Qual;
+    if (!competition.createdSeasonId && continentalZoneInfo) {
+      const { slots, labels } = continentalZoneInfo;
+      const c1End = slots.c1Direct + slots.c1Qual;
+      const c2End = c1End + slots.c2Direct + slots.c2Qual;
+      const c3End = c2End + slots.c3Direct + slots.c3Qual;
 
-      if (index < continentalSlots.c1Direct) return { label: 'C1', tone: 'info' };
-      if (index < c1End) return { label: 'C1 (Qual)', tone: 'info' };
-      if (index < c1End + continentalSlots.c2Direct) return { label: 'C2', tone: 'warning' };
-      if (index < c2End) return { label: 'C2 (Qual)', tone: 'warning' };
-      if (index < c2End + continentalSlots.c3Direct) return { label: 'C3', tone: 'success' };
-      if (index < c3End) return { label: 'C3 (Qual)', tone: 'success' };
+      if (index < slots.c1Direct) return { label: labels.c1, tone: 'info' };
+      if (index < c1End) return { label: `${labels.c1} (Qual)`, tone: 'info' };
+      if (index < c1End + slots.c2Direct) return { label: labels.c2, tone: 'warning' };
+      if (index < c2End) return { label: `${labels.c2} (Qual)`, tone: 'warning' };
+      if (index < c2End + slots.c3Direct) return { label: labels.c3, tone: 'success' };
+      if (index < c3End) return { label: `${labels.c3} (Qual)`, tone: 'success' };
     }
     return null;
   }
@@ -228,8 +247,8 @@ function BestRankedTableCard({
   qualificationLabel: string;
 }) {
   if (rows.length === 0) return null;
-  const hasUnequalPlayed = new Set(rows.map((r) => r.played)).size > 1;
   const hostSet = new Set(getWorldCupHostIds(game));
+  const isAdjusted = rows.some((r) => r.adjustedForGroupSize);
 
   const columns: Array<DataTableColumn<BestRankedRow>> = [
     {
@@ -291,18 +310,6 @@ function BestRankedTableCard({
       align: 'right',
       render: (row) => <span className="font-semibold text-[var(--text)]">{row.points}</span>,
     },
-    ...(hasUnequalPlayed
-      ? [
-          {
-            key: 'ppg',
-            header: 'PPG',
-            align: 'right' as const,
-            render: (row: BestRankedRow) => (
-              <span className="text-xs tabular-nums text-[var(--muted)]">{row.ppg.toFixed(2)}</span>
-            ),
-          },
-        ]
-      : []),
     {
       key: 'status',
       header: 'Status',
@@ -320,6 +327,11 @@ function BestRankedTableCard({
 
   return (
     <Card title={title}>
+      {isAdjusted ? (
+        <p className="mb-3 text-xs text-[var(--muted)]">
+          Results against bottom-placed team(s) in larger groups are excluded so all nations are compared over the same number of matches (FIFA rule).
+        </p>
+      ) : null}
       <DataTable
         caption={`${title} table`}
         columns={columns}
@@ -344,8 +356,8 @@ function TablePanel({
   onStageChange?: (stage: string) => void;
 }) {
   const [wcqRoundChoice, setWcqRoundChoice] = useState<1 | 2 | null>(null);
-  const continentalSlots = useMemo(
-    () => getContinentalSlotsForLeague(game, season, competition),
+  const continentalZoneInfo = useMemo(
+    () => getContinentalZoneInfoForLeague(game, season, competition),
     [game, season, competition],
   );
 
@@ -418,12 +430,16 @@ function TablePanel({
     const wcqBestSpec = isConfedQualifier
       ? getWcqBestRankedSpec(game, competition.id, activeWcqRound)
       : null;
+    const wcqR1Fixtures = isConfedQualifier && activeWcqRound === 1
+      ? getWcqRound1Fixtures(game, competition.id)
+      : undefined;
     const wcqBestRows = wcqBestSpec
       ? getBestRankedTierRows(
           allStandings,
           wcqBestSpec.tierIndex,
           wcqBestSpec.qualifyingCount,
           wcqBestSpec.excludedTeamIds,
+          wcqR1Fixtures,
         )
       : [];
 
@@ -770,10 +786,10 @@ function TablePanel({
           rows.length,
           promotionPair,
           relegationPair,
-          continentalSlots,
+          continentalZoneInfo,
         );
         return zone ? (
-          <Badge tone={zone.tone}>{zone.label}</Badge>
+          <Badge tone={zone.tone} className="whitespace-nowrap">{zone.label}</Badge>
         ) : (
           <span className="text-xs text-[var(--muted)]">—</span>
         );
@@ -1177,7 +1193,7 @@ export function CompetitionPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const hasDrawTab = competition.id === 'competition:fifa-world-cup' || competition.id === 'competition:uefa-euro';
+  const hasDrawTab = isDrawnTournament(competition.id);
   const hasPathwayTab = hasQualificationPathway(competition.id);
   const validTabs = new Set([
     'table',

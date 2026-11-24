@@ -266,6 +266,7 @@ export function makeSeason(overrides?: Partial<Season>): Season {
     year: 2025,
     currentWeek: 1,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs: { [competitionId]: ['club:eng-arsenal'] },
     continentalStages: {},

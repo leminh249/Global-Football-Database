@@ -71,6 +71,7 @@ export interface StoredSimulationDelta {
   seasonId: SeasonId;
   currentWeek: number;
   phase: SeasonPhase;
+  midseasonWeek: number;
   offseasonWeek: number;
   updatedAt: string;
   playerCount: number;
@@ -480,6 +481,7 @@ export function buildSimulationDelta(
     seasonId: season.id,
     currentWeek: season.currentWeek,
     phase: season.phase,
+    midseasonWeek: season.midseasonWeek,
     offseasonWeek: season.offseasonWeek,
     updatedAt: state.updatedAt,
     playerCount: playerOrder.playerCount,
@@ -614,6 +616,7 @@ export function applySimulationDelta(
     ...prevSeason,
     currentWeek: delta.currentWeek,
     phase: delta.phase,
+    midseasonWeek: delta.midseasonWeek ?? prevSeason.midseasonWeek ?? 0,
     offseasonWeek: delta.offseasonWeek,
     matches: nextMatches,
     fixtures: nextFixtures,

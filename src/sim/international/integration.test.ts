@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { SEASON_WEEKS } from '../../domain/constants';
+import { currentSeason } from '../../domain/selectors';
 import { createNewGame } from '../generation/world';
 import { advanceWeek } from '../season/advance';
+import { advanceMidseasonWeek } from '../season/midseason';
 import { advanceOffseasonWeek, startNextSeason } from '../season/offseason';
 import { ensureInternationalState } from './index';
 
@@ -15,8 +17,8 @@ describe('sim/international end-to-end integration', () => {
     const inactiveSenior = seniorTeams.filter((t) => !t.active);
 
     expect(seniorTeams.length).toBe(211);
-    expect(activeSenior.length).toBeGreaterThanOrEqual(40);
-    expect(inactiveSenior.length).toBeGreaterThan(0);
+    expect(activeSenior.length).toBe(211);
+    expect(inactiveSenior.length).toBe(0);
 
     for (const team of activeSenior) {
       expect(team.squadPlayerIds.length).toBeGreaterThanOrEqual(21);
@@ -41,6 +43,9 @@ describe('sim/international end-to-end integration', () => {
     // Advance all 34 regular weeks
     for (let w = 1; w <= SEASON_WEEKS; w += 1) {
       advanceWeek(state);
+      if (currentSeason(state).phase === 'midseason') {
+        for (let mw = 0; mw < 4; mw += 1) advanceMidseasonWeek(state);
+      }
     }
 
     const season = state.seasons[0];
@@ -99,6 +104,9 @@ describe('sim/international end-to-end integration', () => {
     // Advance season 2 (2026-27) through regular season & summer 2027 FIFA U-20 World Cup
     for (let w = 1; w <= SEASON_WEEKS; w += 1) {
       advanceWeek(state);
+      if (currentSeason(state).phase === 'midseason') {
+        for (let mw = 0; mw < 4; mw += 1) advanceMidseasonWeek(state);
+      }
     }
     for (let ow = 1; ow <= 8; ow += 1) {
       advanceOffseasonWeek(state);

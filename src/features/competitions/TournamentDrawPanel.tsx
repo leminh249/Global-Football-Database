@@ -61,6 +61,40 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
         </div>
       </section>
 
+      {draw.pots && draw.pots.length > 0 ? (
+        <section className="space-y-3">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+            Pots
+          </h3>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {draw.pots.map((pot, potIdx) => (
+              <div
+                key={potIdx}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+              >
+                <h4 className="mb-3 text-sm font-semibold text-[var(--text)]">Pot {potIdx + 1}</h4>
+                <ul className="space-y-1">
+                  {pot.map((teamId) => {
+                    const display = getClubDisplay(game, teamId);
+                    return (
+                      <li key={teamId}>
+                        <Link
+                          to={getTeamHref(teamId)}
+                          className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                        >
+                          <ClubLogo club={display} size={22} />
+                          <span className="truncate">{display.name}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="space-y-3">
         <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
           Groups
@@ -73,7 +107,7 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
             >
               <h4 className="mb-3 text-sm font-semibold text-[var(--text)]">Group {groupName}</h4>
               <ul className="space-y-1">
-                {members.map((teamId) => {
+                {members.map((teamId, idx) => {
                   const display = getClubDisplay(game, teamId);
                   return (
                     <li key={teamId}>
@@ -81,6 +115,9 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
                         to={getTeamHref(teamId)}
                         className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                       >
+                        <span className="w-6 shrink-0 font-mono text-xs font-semibold text-[var(--muted)]">
+                          {groupName}{idx + 1}
+                        </span>
                         <ClubLogo club={display} size={22} />
                         <span className="truncate">{display.name}</span>
                       </Link>

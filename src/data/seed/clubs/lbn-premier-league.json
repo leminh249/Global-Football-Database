@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-al-ansar.png",
-    "reputation": 56,
-    "transferBudget": 700000,
-    "wageBudget": 1700000,
+    "reputation": 55,
+    "transferBudget": 675000,
+    "wageBudget": 1635000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-al-nejmeh.png",
-    "reputation": 55,
-    "transferBudget": 650000,
-    "wageBudget": 1600000,
+    "reputation": 54,
+    "transferBudget": 625000,
+    "wageBudget": 1540000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbn-al-ahed.svg",
-    "reputation": 57,
-    "transferBudget": 750000,
-    "wageBudget": 1800000,
+    "reputation": 56,
+    "transferBudget": 720000,
+    "wageBudget": 1730000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-safa.png",
-    "reputation": 52,
-    "transferBudget": 500000,
-    "wageBudget": 1200000,
+    "reputation": 51,
+    "transferBudget": 480000,
+    "wageBudget": 1155000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-bourj.png",
-    "reputation": 50,
-    "transferBudget": 400000,
-    "wageBudget": 1000000,
+    "reputation": 49,
+    "transferBudget": 385000,
+    "wageBudget": 960000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbn-shabab-al-sahel.png",
-    "reputation": 49,
-    "transferBudget": 380000,
-    "wageBudget": 950000,
+    "reputation": 48,
+    "transferBudget": 365000,
+    "wageBudget": 915000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-tadamon-sour.png",
-    "reputation": 48,
-    "transferBudget": 350000,
-    "wageBudget": 850000,
+    "reputation": 47,
+    "transferBudget": 335000,
+    "wageBudget": 820000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-racing-beirut.png",
-    "reputation": 48,
-    "transferBudget": 350000,
-    "wageBudget": 850000,
+    "reputation": 47,
+    "transferBudget": 335000,
+    "wageBudget": 820000,
     "competitionId": "competition:lbn-premier-league",
     "tier": 1,
     "promotionHistory": []

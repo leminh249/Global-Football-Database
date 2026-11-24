@@ -1,6 +1,7 @@
 import {
   ArrowLeftRight,
   CalendarDays,
+  Database,
   Gavel,
   Globe,
   LayoutDashboard,
@@ -22,7 +23,10 @@ interface NavItem {
 }
 
 const NAV_GROUPS: NavItem[][] = [
-  [{ to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true }],
+  [
+    { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+    { to: '/data', label: 'Data', icon: Database },
+  ],
   [
     { to: '/competitions', label: 'Competitions', icon: Trophy },
     { to: '/national-teams', label: 'National Teams', icon: Globe },

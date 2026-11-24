@@ -422,6 +422,9 @@ export function getTransferWindowStatus(
   if (season.phase === 'offseason') {
     return { open: true, label: 'Off-season window open' };
   }
+  if (season.phase === 'midseason') {
+    return { open: true, label: 'Mid-season window open' };
+  }
   if (season.currentWeek >= 18 && season.currentWeek <= 21) {
     return { open: true, label: 'Mid-season window open' };
   }

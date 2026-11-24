@@ -13,9 +13,9 @@
       "secondary": "#004B87"
     },
     "logo": "/assets/clubs/slv-alianza-fc-slv.png",
-    "reputation": 60,
-    "transferBudget": 950000,
-    "wageBudget": 2400000,
+    "reputation": 56,
+    "transferBudget": 815000,
+    "wageBudget": 2060000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/slv-cd-fas.svg",
-    "reputation": 59,
-    "transferBudget": 850000,
-    "wageBudget": 2100000,
+    "reputation": 55,
+    "transferBudget": 730000,
+    "wageBudget": 1805000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/slv-cd-aguila.svg",
-    "reputation": 59,
-    "transferBudget": 850000,
-    "wageBudget": 2100000,
+    "reputation": 55,
+    "transferBudget": 730000,
+    "wageBudget": 1805000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/slv-isidro-metapan.png",
-    "reputation": 57,
-    "transferBudget": 650000,
-    "wageBudget": 1600000,
+    "reputation": 53,
+    "transferBudget": 560000,
+    "wageBudget": 1375000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/slv-luis-angel-firpo.png",
-    "reputation": 57,
-    "transferBudget": 650000,
-    "wageBudget": 1600000,
+    "reputation": 53,
+    "transferBudget": 560000,
+    "wageBudget": 1375000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/slv-municipal-limeno.png",
-    "reputation": 55,
-    "transferBudget": 500000,
-    "wageBudget": 1200000,
+    "reputation": 51,
+    "transferBudget": 430000,
+    "wageBudget": 1030000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/slv-once-deportivo.svg",
-    "reputation": 54,
-    "transferBudget": 450000,
-    "wageBudget": 1100000,
+    "reputation": 50,
+    "transferBudget": 385000,
+    "wageBudget": 945000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/slv-platense-zacatecoluca.png",
-    "reputation": 53,
-    "transferBudget": 400000,
-    "wageBudget": 1000000,
+    "reputation": 49,
+    "transferBudget": 345000,
+    "wageBudget": 860000,
     "competitionId": "competition:slv-primera-division",
     "tier": 1,
     "promotionHistory": []

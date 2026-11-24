@@ -178,7 +178,7 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     countryId: null,
     tier: 1,
     logo: '/assets/competitions/conmebol-copa-america.svg',
-    teamCount: 16,
+    teamCount: 10,
     format: 'group_knockout',
   },
   {
@@ -407,9 +407,8 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
         competitionId: 'competition:conmebol-copa-america',
         kind: 'continental',
         confederation: 'CONMEBOL',
-        allowGuestsFrom: 'CONCACAF',
-        targetTeams: 16,
-        groupSize: 4,
+        targetTeams: 10,
+        groupSize: 5,
         hasThirdPlace: true,
       },
       {
@@ -554,6 +553,16 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
   }
 
   return specs;
+}
+
+export const DRAWN_TOURNAMENT_IDS: ReadonlySet<CompetitionId> = new Set(
+  INTERNATIONAL_COMPETITIONS
+    .filter((c) => c.type === 'international_tournament')
+    .map((c) => c.id),
+);
+
+export function isDrawnTournament(competitionId: CompetitionId): boolean {
+  return DRAWN_TOURNAMENT_IDS.has(competitionId);
 }
 
 export function isInternationalCompetition(competition: Pick<Competition, 'type'> | undefined): boolean {

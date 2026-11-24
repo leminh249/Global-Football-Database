@@ -9,6 +9,7 @@ import {
   foreignOriginChoices,
   getLeagueCountryIds,
   getRecruitmentTier,
+  physicalityWeight,
   type RecruitmentTier,
 } from './foreignOrigins';
 
@@ -18,6 +19,13 @@ const namePools = loadNamePools();
 const countryMap = Object.fromEntries(countries.map((country) => [country.id, country]));
 const clubs = loadClubs();
 const seededLeagueCountries = getLeagueCountryIds(competitions);
+// Explicit partial league subset for testing the 80/20 league vs non-league split
+// (used by custom World Editor worlds where some nations have no domestic league).
+const partialLeagueCountries = new Set<CountryId>(
+  countries
+    .filter((c) => c.confederation === 'CONMEBOL' || (c.fifaRank ?? 211) <= 155)
+    .map((c) => c.id),
+);
 
 function findClub(predicate: (club: Club) => boolean): Club {
   const club = clubs.find(predicate);
@@ -28,7 +36,8 @@ function findClub(predicate: (club: Club) => boolean): Club {
 function expectedOriginWeight(country: Country, tier: RecruitmentTier): number {
   return fifaRankWeight(country.fifaRank, tier)
     * developmentWeight(country.strength)
-    * clubFit(tier, country.strength);
+    * clubFit(tier, country.strength)
+    * physicalityWeight(country);
 }
 
 type OriginChoices = ReturnType<typeof foreignOriginChoices>;
@@ -82,6 +91,33 @@ describe('foreign origin policy & recruitment tiers', () => {
       .toEqual([0.6, 1.0, 1.5, 2.2, 3.0]);
   });
 
+  it('weights international exportability by physicality and stamina endurance', () => {
+    const sen = countryMap['country:sen']!;
+    const esp = countryMap['country:esp']!;
+    const nzl = countryMap['country:nzl']!;
+    expect(physicalityWeight(sen)).toBeGreaterThan(physicalityWeight(esp));
+    expect(physicalityWeight(sen)).toBeGreaterThan(physicalityWeight(nzl));
+    for (const country of countries) {
+      const w = physicalityWeight(country);
+      expect(w, country.id).toBeGreaterThanOrEqual(0.75);
+      expect(w, country.id).toBeLessThanOrEqual(1.56);
+    }
+  });
+
+  it('gracefully normalizes league origins to 100% when all countries have leagues', () => {
+    const club = findClub((c) => c.reputation >= 60 && c.reputation < 75);
+    const allCountryIds = new Set(countries.map((c) => c.id));
+    const choices = foreignOriginChoices({
+      club,
+      countries: countryMap,
+      namePools,
+      leagueCountryIds: allCountryIds,
+    });
+    const total = choices.reduce((sum, c) => sum + c.weight, 0);
+    expect(choices.length).toBeGreaterThan(50);
+    expect(total).toBeCloseTo(1.0, 4);
+  });
+
   it('applies a soft club-fit band per recruitment tier', () => {
     expect(clubFit('elite', 5)).toBe(1.0);
     expect(clubFit('elite', 1)).toBe(0.15);
@@ -131,11 +167,11 @@ describe('foreign origin policy & recruitment tiers', () => {
 
   it('gives mid clubs 20% non-league and 80% league origins with strong less-popular visibility', () => {
     const club = findClub((c) => c.reputation >= 60 && c.reputation < 75 && c.countryId === 'country:aus');
-    const choices = foreignOriginChoices({ club, countries: countryMap, namePools });
+    const choices = foreignOriginChoices({ club, countries: countryMap, namePools, leagueCountryIds: partialLeagueCountries });
     const conf = countryMap[club.countryId]!.confederation;
     const sameConf = (id: CountryId) => countryMap[id]!.confederation === conf;
     const top100 = (id: CountryId) => (countryMap[id]!.fifaRank ?? 211) <= 100;
-    const isLeague = (id: CountryId) => seededLeagueCountries.has(id);
+    const isLeague = (id: CountryId) => partialLeagueCountries.has(id);
 
     expect(choices.some((c) => c.value === club.countryId)).toBe(false);
     expect(new Set(choices.map((c) => c.value)).size).toBe(choices.length);
@@ -159,9 +195,9 @@ describe('foreign origin policy & recruitment tiers', () => {
         && c.reputation < 75
         && countryMap[c.countryId]?.confederation === 'CONMEBOL',
     );
-    const choices = foreignOriginChoices({ club, countries: countryMap, namePools });
-    const nonLeagueShare = weightShare(choices, (c) => !seededLeagueCountries.has(c.value));
-    const leagueShare = weightShare(choices, (c) => seededLeagueCountries.has(c.value));
+    const choices = foreignOriginChoices({ club, countries: countryMap, namePools, leagueCountryIds: partialLeagueCountries });
+    const nonLeagueShare = weightShare(choices, (c) => !partialLeagueCountries.has(c.value));
+    const leagueShare = weightShare(choices, (c) => partialLeagueCountries.has(c.value));
 
     expect(nonLeagueShare).toBeCloseTo(0.20, 2);
     expect(leagueShare).toBeCloseTo(0.80, 2);
@@ -171,11 +207,11 @@ describe('foreign origin policy & recruitment tiers', () => {
   it('handles OFC synthetic mid clubs without regional top-100 league rivals cleanly', () => {
     const auckland = findClub((c) => c.countryId === 'country:nzl');
     const syntheticMid: Club = { ...auckland, reputation: 62 };
-    const choices = foreignOriginChoices({ club: syntheticMid, countries: countryMap, namePools });
+    const choices = foreignOriginChoices({ club: syntheticMid, countries: countryMap, namePools, leagueCountryIds: partialLeagueCountries });
     const conf = countryMap[syntheticMid.countryId]!.confederation;
 
     expect(choices.some((choice) => choice.value === syntheticMid.countryId)).toBe(false);
-    expect(weightShare(choices, (c) => !seededLeagueCountries.has(c.value))).toBeCloseTo(0.20, 2);
+    expect(weightShare(choices, (c) => !partialLeagueCountries.has(c.value))).toBeCloseTo(0.20, 2);
     expect(choices.some((choice) => (
       countryMap[choice.value]!.confederation === conf
       && (countryMap[choice.value]!.fifaRank ?? 211) > 100
@@ -185,10 +221,10 @@ describe('foreign origin policy & recruitment tiers', () => {
 
   it('gives lower clubs 20% non-league and 80% league origins including global outside-top-100 nations', () => {
     const club = findClub((c) => c.reputation < 60 && c.countryId === 'country:aus');
-    const choices = foreignOriginChoices({ club, countries: countryMap, namePools });
+    const choices = foreignOriginChoices({ club, countries: countryMap, namePools, leagueCountryIds: partialLeagueCountries });
     const conf = countryMap[club.countryId]!.confederation;
     const sameConf = (id: CountryId) => countryMap[id]!.confederation === conf;
-    const isLeague = (id: CountryId) => seededLeagueCountries.has(id);
+    const isLeague = (id: CountryId) => partialLeagueCountries.has(id);
 
     expect(choices.some((c) => c.value === club.countryId)).toBe(false);
     expect(new Set(choices.map((c) => c.value)).size).toBe(choices.length);
@@ -218,7 +254,7 @@ describe('foreign origin policy & recruitment tiers', () => {
 
   it('reclassifies a country dynamically when custom leagueCountryIds includes it (World Editor)', () => {
     const club = findClub((c) => c.reputation >= 60 && c.reputation < 75 && c.countryId === 'country:eng');
-    const expandedLeagues = new Set([...seededLeagueCountries, 'country:wal' as CountryId]);
+    const expandedLeagues = new Set([...partialLeagueCountries, 'country:mda' as CountryId]);
     const choices = foreignOriginChoices({
       club,
       countries: countryMap,
@@ -226,8 +262,8 @@ describe('foreign origin policy & recruitment tiers', () => {
       leagueCountryIds: expandedLeagues,
     });
 
-    // Wales is now counted inside the 80% league share, while remaining non-league nations still total 20%
-    expect(choices.some((c) => c.value === 'country:wal')).toBe(true);
+    // Moldova (#158) is now counted inside the 80% league share, while remaining non-league nations still total 20%
+    expect(choices.some((c) => c.value === 'country:mda')).toBe(true);
     expect(weightShare(choices, (c) => !expandedLeagues.has(c.value))).toBeCloseTo(0.20, 2);
     expect(weightShare(choices, (c) => expandedLeagues.has(c.value))).toBeCloseTo(0.80, 2);
   });

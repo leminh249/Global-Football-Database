@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:som-dekedaha-fc",
+    "name": "Dekedaha FC",
+    "shortName": "Dekedaha",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Mogadishu Stadium",
+    "capacity": 65000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/som-dekedaha-fc.svg",
+    "reputation": 35,
+    "transferBudget": 90000,
+    "wageBudget": 210000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-horseed-fc",
+    "name": "Horseed FC",
+    "shortName": "Horseed",
+    "countryId": "country:som",
+    "city": "Horseed",
+    "stadium": "Mogadishu Stadium",
+    "capacity": 65000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/som-horseed-fc.jpg",
+    "reputation": 35,
+    "transferBudget": 90000,
+    "wageBudget": 210000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-mogadishu-city-club",
+    "name": "Mogadishu City Club",
+    "shortName": "Mogadishu City",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Mogadishu Stadium",
+    "capacity": 65000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/som-mogadishu-city-club.svg",
+    "reputation": 34,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-gaadiidka-fc",
+    "name": "Gaadiidka FC",
+    "shortName": "Gaadiidka",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/som-gaadiidka-fc.svg",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-heegan-fc",
+    "name": "Heegan FC",
+    "shortName": "Heegan",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/som-heegan-fc.svg",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-elman-fc",
+    "name": "Elman FC",
+    "shortName": "Elman",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/som-elman-fc.jpg",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-jeenyo-united",
+    "name": "Jeenyo United FC",
+    "shortName": "Jeenyo Utd",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/som-jeenyo-united.svg",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-badbaado-fc",
+    "name": "Badbaado FC",
+    "shortName": "Badbaado",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/som-badbaado-fc.jpg",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-raadsan-sc",
+    "name": "Raadsan SC",
+    "shortName": "Raadsan",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/som-raadsan-sc.jpg",
+    "reputation": 29,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:som-midnimo-fc",
+    "name": "Midnimo FC",
+    "shortName": "Midnimo",
+    "countryId": "country:som",
+    "city": "Mogadishu",
+    "stadium": "Banadir Stadium",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/som-midnimo-fc.jpg",
+    "reputation": 28,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:som-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

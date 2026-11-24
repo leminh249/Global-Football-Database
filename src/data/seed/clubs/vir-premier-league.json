@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:vir-new-vibes",
+    "name": "New Vibes SC",
+    "shortName": "New Vibes",
+    "countryId": "country:vir",
+    "city": "Charlotte Amalie",
+    "stadium": "Lionel Roberts Park",
+    "capacity": 3000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vir-new-vibes.png",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-helenites",
+    "name": "Helenites SC",
+    "shortName": "Helenites",
+    "countryId": "country:vir",
+    "city": "Christiansted",
+    "stadium": "Bethlehem Soccer Complex",
+    "capacity": 1200,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vir-helenites.png",
+    "reputation": 33,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-rovers-sc-usvi",
+    "name": "Rovers SC",
+    "shortName": "Rovers",
+    "countryId": "country:vir",
+    "city": "Christiansted",
+    "stadium": "Bethlehem Soccer Complex",
+    "capacity": 1200,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vir-rovers-sc-usvi.png",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-raymix-sc",
+    "name": "Raymix SC",
+    "shortName": "Raymix",
+    "countryId": "country:vir",
+    "city": "Charlotte Amalie",
+    "stadium": "Lionel Roberts Park",
+    "capacity": 3000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/vir-raymix-sc.png",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-united-we-stand",
+    "name": "United We Stand SC",
+    "shortName": "United We Stand",
+    "countryId": "country:vir",
+    "city": "Charlotte Amalie",
+    "stadium": "Lionel Roberts Park",
+    "capacity": 3000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vir-united-we-stand.svg",
+    "reputation": 30,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-prankton-united",
+    "name": "Prankton SC",
+    "shortName": "Prankton",
+    "countryId": "country:vir",
+    "city": "Christiansted",
+    "stadium": "Bethlehem Soccer Complex",
+    "capacity": 1200,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/vir-prankton-united.png",
+    "reputation": 29,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-la-raza-usvi",
+    "name": "La Raza FC",
+    "shortName": "La Raza",
+    "countryId": "country:vir",
+    "city": "Christiansted",
+    "stadium": "Bethlehem Soccer Complex",
+    "capacity": 1200,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vir-la-raza-usvi.png",
+    "reputation": 27,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vir-lrvi-fc",
+    "name": "LRVI FC",
+    "shortName": "LRVI FC",
+    "countryId": "country:vir",
+    "city": "Charlotte Amalie",
+    "stadium": "Lionel Roberts Park",
+    "capacity": 3000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vir-lrvi-fc.png",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:vir-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

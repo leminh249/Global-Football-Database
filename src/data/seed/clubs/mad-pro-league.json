@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-fosa-juniors.jpg",
-    "reputation": 62,
-    "transferBudget": 1350000,
-    "wageBudget": 3375000,
+    "reputation": 56,
+    "transferBudget": 1080000,
+    "wageBudget": 2700000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-assm-elgeco-plus.jpg",
-    "reputation": 60,
-    "transferBudget": 1250000,
-    "wageBudget": 3125000,
+    "reputation": 54,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-disciples.svg",
-    "reputation": 59,
-    "transferBudget": 1150000,
-    "wageBudget": 2875000,
+    "reputation": 53,
+    "transferBudget": 920000,
+    "wageBudget": 2300000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-as-adema.svg",
-    "reputation": 58,
-    "transferBudget": 1060000,
-    "wageBudget": 2650000,
+    "reputation": 52,
+    "transferBudget": 845000,
+    "wageBudget": 2120000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mad-cnaps-sport.png",
-    "reputation": 57,
-    "transferBudget": 990000,
-    "wageBudget": 2475000,
+    "reputation": 51,
+    "transferBudget": 790000,
+    "wageBudget": 1980000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-usca-foot.jpg",
-    "reputation": 56,
-    "transferBudget": 930000,
-    "wageBudget": 2325000,
+    "reputation": 51,
+    "transferBudget": 745000,
+    "wageBudget": 1860000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-ajesaia.jpg",
-    "reputation": 55,
-    "transferBudget": 870000,
-    "wageBudget": 2175000,
+    "reputation": 50,
+    "transferBudget": 695000,
+    "wageBudget": 1740000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/mad-jet-kintana.png",
-    "reputation": 54,
-    "transferBudget": 810000,
-    "wageBudget": 2025000,
+    "reputation": 49,
+    "transferBudget": 645000,
+    "wageBudget": 1620000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-asjfc-capricorne.png",
-    "reputation": 53,
-    "transferBudget": 760000,
-    "wageBudget": 1900000,
+    "reputation": 48,
+    "transferBudget": 610000,
+    "wageBudget": 1520000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-3fb-toliara.png",
-    "reputation": 52,
-    "transferBudget": 710000,
-    "wageBudget": 1775000,
+    "reputation": 47,
+    "transferBudget": 570000,
+    "wageBudget": 1420000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mad-zanakala.png",
-    "reputation": 51,
-    "transferBudget": 660000,
-    "wageBudget": 1650000,
+    "reputation": 46,
+    "transferBudget": 530000,
+    "wageBudget": 1320000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mad-cffa.jpg",
-    "reputation": 50,
-    "transferBudget": 620000,
-    "wageBudget": 1550000,
+    "reputation": 45,
+    "transferBudget": 495000,
+    "wageBudget": 1240000,
     "competitionId": "competition:mad-pro-league",
     "tier": 1,
     "promotionHistory": []

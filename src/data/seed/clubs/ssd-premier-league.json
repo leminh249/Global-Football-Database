@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-jamus.png",
-    "reputation": 60,
-    "transferBudget": 1000000,
-    "wageBudget": 2500000,
+    "reputation": 42,
+    "transferBudget": 455000,
+    "wageBudget": 1140000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-kator.png",
-    "reputation": 58,
-    "transferBudget": 920000,
-    "wageBudget": 2300000,
+    "reputation": 41,
+    "transferBudget": 420000,
+    "wageBudget": 1050000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-el-merriekh.jpg",
-    "reputation": 57,
-    "transferBudget": 860000,
-    "wageBudget": 2150000,
+    "reputation": 40,
+    "transferBudget": 390000,
+    "wageBudget": 980000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-holy-family.jpg",
-    "reputation": 56,
-    "transferBudget": 800000,
-    "wageBudget": 2000000,
+    "reputation": 39,
+    "transferBudget": 365000,
+    "wageBudget": 915000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ssd-koryom.png",
-    "reputation": 55,
-    "transferBudget": 750000,
-    "wageBudget": 1875000,
+    "reputation": 39,
+    "transferBudget": 340000,
+    "wageBudget": 855000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-al-malakia.png",
-    "reputation": 54,
-    "transferBudget": 700000,
-    "wageBudget": 1750000,
+    "reputation": 38,
+    "transferBudget": 320000,
+    "wageBudget": 800000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-salaam-aweil.png",
-    "reputation": 53,
-    "transferBudget": 650000,
-    "wageBudget": 1625000,
+    "reputation": 37,
+    "transferBudget": 295000,
+    "wageBudget": 740000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-al-hilal-wau.jpg",
-    "reputation": 52,
-    "transferBudget": 600000,
-    "wageBudget": 1500000,
+    "reputation": 36,
+    "transferBudget": 275000,
+    "wageBudget": 685000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-wajuma.png",
-    "reputation": 51,
-    "transferBudget": 560000,
-    "wageBudget": 1400000,
+    "reputation": 36,
+    "transferBudget": 255000,
+    "wageBudget": 640000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-young-stars.jpg",
-    "reputation": 50,
-    "transferBudget": 520000,
-    "wageBudget": 1300000,
+    "reputation": 35,
+    "transferBudget": 235000,
+    "wageBudget": 595000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-lion-hunters.jpg",
-    "reputation": 50,
-    "transferBudget": 480000,
-    "wageBudget": 1200000,
+    "reputation": 35,
+    "transferBudget": 220000,
+    "wageBudget": 550000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ssd-bentiu-city.jpg",
-    "reputation": 50,
-    "transferBudget": 450000,
-    "wageBudget": 1125000,
+    "reputation": 35,
+    "transferBudget": 205000,
+    "wageBudget": 515000,
     "competitionId": "competition:ssd-premier-league",
     "tier": 1,
     "promotionHistory": []

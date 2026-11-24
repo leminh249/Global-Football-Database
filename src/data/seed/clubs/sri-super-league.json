@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sri-blue-star-sc",
+    "name": "Blue Star SC",
+    "shortName": "Blue Star",
+    "countryId": "country:sri",
+    "city": "Kalutara",
+    "stadium": "Vernon Fernando Stadium",
+    "capacity": 12000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sri-blue-star-sc.png",
+    "reputation": 39,
+    "transferBudget": 125000,
+    "wageBudget": 295000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-colombo-fc",
+    "name": "Colombo FC",
+    "shortName": "Colombo FC",
+    "countryId": "country:sri",
+    "city": "Colombo",
+    "stadium": "Sugathadasa Stadium",
+    "capacity": 25000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sri-colombo-fc.png",
+    "reputation": 39,
+    "transferBudget": 125000,
+    "wageBudget": 295000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-renown-sc",
+    "name": "Renown SC",
+    "shortName": "Renown",
+    "countryId": "country:sri",
+    "city": "Colombo",
+    "stadium": "Sugathadasa Stadium",
+    "capacity": 25000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sri-renown-sc.svg",
+    "reputation": 38,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-sea-hawks-fc",
+    "name": "Sea Hawks FC",
+    "shortName": "Sea Hawks",
+    "countryId": "country:sri",
+    "city": "Welisara",
+    "stadium": "Navy Ground",
+    "capacity": 3000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sri-sea-hawks-fc.svg",
+    "reputation": 37,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-defenders-fc",
+    "name": "Defenders FC",
+    "shortName": "Defenders",
+    "countryId": "country:sri",
+    "city": "Homagama",
+    "stadium": "Homagama Ground",
+    "capacity": 4000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sri-defenders-fc.jpg",
+    "reputation": 37,
+    "transferBudget": 105000,
+    "wageBudget": 250000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-up-country-lions",
+    "name": "Up Country Lions SC",
+    "shortName": "Up Country Lions",
+    "countryId": "country:sri",
+    "city": "Nawalapitiya",
+    "stadium": "Jayathilake Stadium",
+    "capacity": 5000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sri-up-country-lions.png",
+    "reputation": 36,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-new-youngs-sc",
+    "name": "New Youngs SC",
+    "shortName": "New Youngs",
+    "countryId": "country:sri",
+    "city": "Wennappuwa",
+    "stadium": "Sir Albert F. Pieris Stadium",
+    "capacity": 5000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sri-new-youngs-sc.svg",
+    "reputation": 35,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-blue-eagles-sc",
+    "name": "Blue Eagles SC",
+    "shortName": "Blue Eagles",
+    "countryId": "country:sri",
+    "city": "Katunayake",
+    "stadium": "Air Force Ground",
+    "capacity": 3000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sri-blue-eagles-sc.svg",
+    "reputation": 34,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-ratnam-sc",
+    "name": "Ratnam SC",
+    "shortName": "Ratnam",
+    "countryId": "country:sri",
+    "city": "Colombo",
+    "stadium": "Sugathadasa Stadium",
+    "capacity": 25000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sri-ratnam-sc.png",
+    "reputation": 34,
+    "transferBudget": 80000,
+    "wageBudget": 190000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sri-red-star-sc",
+    "name": "Red Star SC",
+    "shortName": "Red Star",
+    "countryId": "country:sri",
+    "city": "Beruwala",
+    "stadium": "Beruwala Ground",
+    "capacity": 3000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sri-red-star-sc.svg",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:sri-super-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

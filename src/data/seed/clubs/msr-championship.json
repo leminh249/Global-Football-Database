@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:msr-royal-montserrat-police",
+    "name": "Royal Montserrat Police Force FC",
+    "shortName": "Police Force",
+    "countryId": "country:msr",
+    "city": "Brades",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/msr-royal-montserrat-police.svg",
+    "reputation": 38,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-ideal-sc",
+    "name": "Ideal SC",
+    "shortName": "Ideal SC",
+    "countryId": "country:msr",
+    "city": "Brades",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/msr-ideal-sc.png",
+    "reputation": 36,
+    "transferBudget": 85000,
+    "wageBudget": 195000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-montserrat-volcano-observatory",
+    "name": "MVO Tremors",
+    "shortName": "MVO Tremors",
+    "countryId": "country:msr",
+    "city": "Flemmings",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/msr-montserrat-volcano-observatory.png",
+    "reputation": 35,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-bata-falcons",
+    "name": "Bata Falcons",
+    "shortName": "Bata Falcons",
+    "countryId": "country:msr",
+    "city": "St. John's",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/msr-bata-falcons.png",
+    "reputation": 34,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-jolly-rodger",
+    "name": "Jolly Rodger FC",
+    "shortName": "Jolly Rodger",
+    "countryId": "country:msr",
+    "city": "Lookout",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/msr-jolly-rodger.svg",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-salem-fc",
+    "name": "Salem FC",
+    "shortName": "Salem",
+    "countryId": "country:msr",
+    "city": "Salem",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/msr-salem-fc.svg",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-little-bay-united",
+    "name": "Little Bay United",
+    "shortName": "Little Bay",
+    "countryId": "country:msr",
+    "city": "Little Bay",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/msr-little-bay-united.svg",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 145000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:msr-brades-fc",
+    "name": "Brades FC",
+    "shortName": "Brades",
+    "countryId": "country:msr",
+    "city": "Brades",
+    "stadium": "Blakes Estate Stadium",
+    "capacity": 1000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/msr-brades-fc.svg",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:msr-championship",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

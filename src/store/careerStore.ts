@@ -44,6 +44,7 @@ export interface CareerStore {
   initWelcome(): Promise<void>;
   createCareer(seed: string): Promise<boolean>;
   createNamedCareer(name: string, seed: string): Promise<boolean>;
+  importWorld(name: string, career: GameState): Promise<boolean>;
   loadNamedCareer(worldId: string): Promise<boolean>;
   deleteSavedCareer(worldId: string): Promise<void>;
   refreshSavedWorlds(): Promise<void>;
@@ -308,6 +309,31 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         } catch {
           set({ status: 'ready', error: SAVE_WARNING });
         }
+        return true;
+      } catch (error) {
+        set({ status: 'ready', error: errorMessage(error) });
+        return false;
+      }
+    },
+
+    async importWorld(name, career) {
+      const worldName = name.trim() || 'Imported world';
+      const worldId = `world:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
+      set({ status: 'simulating', error: null });
+      try {
+        const normalized = normalizeCareerDisplayNames(career);
+        await saveWorld(worldId, worldName, normalized);
+        getSimulationClient().syncState(toWorkerState(normalized));
+        const worlds = await listSavedWorlds();
+        set({
+          career: normalized,
+          currentWorldId: worldId,
+          currentWorldName: worldName,
+          savedWorlds: worlds,
+          status: 'ready',
+          error: null,
+          restoredFromBackup: false,
+        });
         return true;
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });

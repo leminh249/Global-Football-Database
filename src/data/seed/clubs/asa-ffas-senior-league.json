@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:asa-royal-puma",
+    "name": "Royal Puma FC",
+    "shortName": "Royal Puma",
+    "countryId": "country:asa",
+    "city": "Pago Pago",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/asa-royal-puma.png",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-pago-youth",
+    "name": "Pago Youth FC",
+    "shortName": "Pago Youth",
+    "countryId": "country:asa",
+    "city": "Pago Pago",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/asa-pago-youth.png",
+    "reputation": 33,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-utulei-youth",
+    "name": "Utulei Youth",
+    "shortName": "Utulei Youth",
+    "countryId": "country:asa",
+    "city": "Utulei",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/asa-utulei-youth.jpg",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-vaiala-tongan",
+    "name": "Vaiala Tongan SC",
+    "shortName": "Vaiala Tongan",
+    "countryId": "country:asa",
+    "city": "Pago Pago",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/asa-vaiala-tongan.svg",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-black-roses",
+    "name": "Black Roses FC",
+    "shortName": "Black Roses",
+    "countryId": "country:asa",
+    "city": "Pago Pago",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/asa-black-roses.png",
+    "reputation": 29,
+    "transferBudget": 45000,
+    "wageBudget": 105000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-lion-heart",
+    "name": "Lion Heart FC",
+    "shortName": "Lion Heart",
+    "countryId": "country:asa",
+    "city": "Pago Pago",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/asa-lion-heart.svg",
+    "reputation": 28,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-green-bay",
+    "name": "Green Bay FC",
+    "shortName": "Green Bay",
+    "countryId": "country:asa",
+    "city": "Faga'alu",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/asa-green-bay.svg",
+    "reputation": 27,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:asa-taputimu-youth",
+    "name": "Taputimu Youth FC",
+    "shortName": "Taputimu Youth",
+    "countryId": "country:asa",
+    "city": "Taputimu",
+    "stadium": "Pago Park Soccer Stadium",
+    "capacity": 2000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/asa-taputimu-youth.svg",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:asa-ffas-senior-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

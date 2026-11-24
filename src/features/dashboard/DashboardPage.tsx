@@ -443,6 +443,35 @@ function OffseasonCard({ game, model }: { game: GameState; model: DashboardModel
   );
 }
 
+function MidSeasonCard({ game, model }: { game: GameState; model: DashboardModel }) {
+  const season = currentSeason(game);
+  const total = 4;
+
+  return (
+    <Card
+      title="Mid-season transfer"
+      actions={<Badge tone="info">In progress</Badge>}
+    >
+      <div className="space-y-4">
+        <div>
+          <div className="mb-2 flex items-center justify-between text-xs text-[var(--muted)]">
+            <span>Window progress</span>
+            <span className="tabular-nums">{season.midseasonWeek}/{total}</span>
+          </div>
+          <ProgressBar value={season.midseasonWeek} max={total} label="Mid-season window progress" />
+        </div>
+        <p className="text-sm text-[var(--text)]">
+          Next: <span className="font-medium">Simulate transfer week</span>
+        </p>
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Latest moves</p>
+          <TransferRows game={game} transfers={model.transfers} emptyMessage="No moves yet." compact />
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function TopScorers({ game, model }: { game: GameState; model: DashboardModel }) {
   return (
     <Card
@@ -518,9 +547,12 @@ export function DashboardPage() {
 
   const season = currentSeason(game);
   const offseason = season.phase === 'offseason';
+  const midseason = season.phase === 'midseason';
   const phaseDescription = offseason
     ? `Off-season week ${season.offseasonWeek} of ${model.offseasonProgress.total}`
-    : `Week ${season.currentWeek} · Regular season`;
+    : midseason
+      ? `Mid-season week ${season.midseasonWeek} of 4`
+      : `Week ${season.currentWeek} · Regular season`;
 
   return (
     <div className="space-y-6">
@@ -566,7 +598,9 @@ export function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
           <LeadStory game={game} model={model} offseason={offseason} />
-          {offseason ? (
+          {midseason ? (
+            <MidSeasonCard game={game} model={model} />
+          ) : offseason ? (
             <OffseasonCard game={game} model={model} />
           ) : (
             <>

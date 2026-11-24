@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:aia-roaring-lions",
+    "name": "Roaring Lions FC",
+    "shortName": "Roaring Lions",
+    "countryId": "country:aia",
+    "city": "Stoney Ground",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 1982,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aia-roaring-lions.png",
+    "reputation": 34,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-doc-united",
+    "name": "Doc's United FC",
+    "shortName": "Doc's United",
+    "countryId": "country:aia",
+    "city": "George Hill",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aia-doc-united.png",
+    "reputation": 33,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-kicks-united",
+    "name": "Kicks United FC",
+    "shortName": "Kicks United",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aia-kicks-united.png",
+    "reputation": 32,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-attackers-fc",
+    "name": "Attackers FC",
+    "shortName": "Attackers",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 1995,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aia-attackers-fc.png",
+    "reputation": 31,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-uprising-fc-aia",
+    "name": "Uprising FC",
+    "shortName": "Uprising",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2008,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aia-uprising-fc-aia.svg",
+    "reputation": 30,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-diamond-fc-aia",
+    "name": "Diamond FC",
+    "shortName": "Diamond",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2006,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aia-diamond-fc-aia.svg",
+    "reputation": 29,
+    "transferBudget": 40000,
+    "wageBudget": 100000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-enforcers-fc",
+    "name": "Enforcers FC",
+    "shortName": "Enforcers",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/aia-enforcers-fc.svg",
+    "reputation": 27,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aia-lymers-fc",
+    "name": "Lymers FC",
+    "shortName": "Lymers",
+    "countryId": "country:aia",
+    "city": "The Valley",
+    "stadium": "Raymond E. Guishard Technical Centre",
+    "capacity": 1100,
+    "founded": 2012,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aia-lymers-fc.svg",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 85000,
+    "competitionId": "competition:aia-senior-male-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

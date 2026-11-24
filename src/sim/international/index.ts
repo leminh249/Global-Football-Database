@@ -103,6 +103,7 @@ export {
   getQualifierDetailedStatuses,
   getQualifierTeamStatuses,
   getWcqBestRankedSpec,
+  getWcqRound1Fixtures,
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
   isWorldCupQualificationComplete,
@@ -115,6 +116,7 @@ export {
 } from './qualifiers';
 export {
   getBestRankedTierRows,
+  normalizeCrossGroupStandings,
   rankTeamsByGroupTier,
   sortCrossGroupStandings,
   type BestRankedRow,
@@ -126,7 +128,9 @@ export {
   revealSummerTournamentDraws,
 } from './tournaments';
 export {
+  DRAWN_TOURNAMENT_IDS,
   INTERNATIONAL_COMPETITIONS,
+  isDrawnTournament,
   isInternationalCompetition,
   getSummerTournamentsForYear,
   WCQ_COMPETITION_BY_CONFEDERATION,

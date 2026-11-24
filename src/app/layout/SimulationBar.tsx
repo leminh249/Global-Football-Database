@@ -6,6 +6,7 @@ import { currentSeason } from '../../domain/selectors';
 import { useCareerStore } from '../../store/careerStore';
 
 const OFFSEASON_WEEKS = 8;
+const MIDSEASON_WEEKS = 4;
 
 export function SimulationBar() {
   const career = useCareerStore((state) => state.career);
@@ -53,10 +54,12 @@ export function SimulationBar() {
   }
 
   const isOffseason = season.phase === 'offseason';
+  const isMidseason = season.phase === 'midseason';
   const remainingOffseason = Math.max(1, OFFSEASON_WEEKS - season.offseasonWeek);
+  const remainingMidseason = Math.max(1, MIDSEASON_WEEKS - season.midseasonWeek);
   const remainingRegular = Math.max(1, 34 - season.currentWeek + 1);
   const fullSeason = remainingRegular + OFFSEASON_WEEKS;
-  const maxWeeks = isOffseason ? remainingOffseason : 42;
+  const maxWeeks = isOffseason ? remainingOffseason : isMidseason ? remainingMidseason : 42;
   const activeWeeks = Math.min(Math.max(1, weeksInput), maxWeeks);
 
   const updateWeeks = (next: number) => {
@@ -198,7 +201,7 @@ export function SimulationBar() {
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
-          {!isOffseason ? (
+          {!isOffseason && !isMidseason ? (
             <label className="flex cursor-pointer select-none items-center gap-2 text-xs text-[var(--muted)]">
               <input
                 id="include-offseason-checkbox"
@@ -214,7 +217,7 @@ export function SimulationBar() {
           ) : null}
 
           <Button
-            onClick={() => void simulateWeeks(activeWeeks, isOffseason ? true : includeOffseason)}
+            onClick={() => void simulateWeeks(activeWeeks, isOffseason ? true : isMidseason ? false : includeOffseason)}
             disabled={status !== 'ready'}
             loading={simulating}
             className="h-10 w-full sm:h-9 sm:w-auto sm:min-w-[10.5rem]"
@@ -226,9 +229,13 @@ export function SimulationBar() {
             ) : null}
             {simulating
               ? (simulationProgress?.label ?? 'Simulating…')
-              : activeWeeks === 1
-                ? 'Simulate week'
-                : `Simulate ${activeWeeks} weeks`}
+              : isMidseason
+                ? activeWeeks === 1
+                  ? 'Simulate transfer week'
+                  : `Simulate ${activeWeeks} transfer weeks`
+                : activeWeeks === 1
+                  ? 'Simulate week'
+                  : `Simulate ${activeWeeks} weeks`}
           </Button>
         </div>
       </div>

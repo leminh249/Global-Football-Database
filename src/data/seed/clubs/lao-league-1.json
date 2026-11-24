@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:lao-young-elephants",
+    "name": "Young Elephants FC",
+    "shortName": "Young Elephants",
+    "countryId": "country:lao",
+    "city": "Vientiane",
+    "stadium": "New Laos National Stadium",
+    "capacity": 25000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lao-young-elephants.png",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-ezra-fc",
+    "name": "Ezra FC",
+    "shortName": "Ezra",
+    "countryId": "country:lao",
+    "city": "Vientiane",
+    "stadium": "New Laos National Stadium",
+    "capacity": 25000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lao-ezra-fc.png",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 235000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-master-7-fc",
+    "name": "Master 7 FC",
+    "shortName": "Master 7",
+    "countryId": "country:lao",
+    "city": "Vientiane",
+    "stadium": "New Laos National Stadium",
+    "capacity": 25000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lao-master-7-fc.jpg",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 235000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-luang-prabang-fc",
+    "name": "Luang Prabang FC",
+    "shortName": "Luang Prabang",
+    "countryId": "country:lao",
+    "city": "Luang Prabang",
+    "stadium": "Luang Prabang Stadium",
+    "capacity": 12000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lao-luang-prabang-fc.png",
+    "reputation": 33,
+    "transferBudget": 85000,
+    "wageBudget": 200000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-champasak-fc",
+    "name": "Champasak FC",
+    "shortName": "Champasak",
+    "countryId": "country:lao",
+    "city": "Pakse",
+    "stadium": "Champasak Stadium",
+    "capacity": 12000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lao-champasak-fc.png",
+    "reputation": 32,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-lao-army-fc",
+    "name": "Lao Army FC",
+    "shortName": "Lao Army",
+    "countryId": "country:lao",
+    "city": "Vientiane",
+    "stadium": "Army Stadium Km5",
+    "capacity": 5000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lao-lao-army-fc.svg",
+    "reputation": 32,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-viengchanh-fc",
+    "name": "Viengchanh FC",
+    "shortName": "Viengchanh",
+    "countryId": "country:lao",
+    "city": "Vientiane",
+    "stadium": "New Laos National Stadium",
+    "capacity": 25000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lao-viengchanh-fc.svg",
+    "reputation": 30,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lao-namtha-united",
+    "name": "Namtha United FC",
+    "shortName": "Namtha United",
+    "countryId": "country:lao",
+    "city": "Luang Namtha",
+    "stadium": "Luang Namtha Stadium",
+    "capacity": 5000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lao-namtha-united.png",
+    "reputation": 29,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:lao-league-1",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

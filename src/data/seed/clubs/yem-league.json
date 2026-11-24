@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:yem-al-ahli-sanaa",
+    "name": "Al-Ahli Club Sanaa",
+    "shortName": "Al-Ahli Sanaa",
+    "countryId": "country:yem",
+    "city": "Sanaa",
+    "stadium": "Ali Muhesen Stadium",
+    "capacity": 25000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-ahli-sanaa.jpg",
+    "reputation": 48,
+    "transferBudget": 280000,
+    "wageBudget": 650000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-wahda-sanaa",
+    "name": "Al-Wehda SCC (Sanaa)",
+    "shortName": "Al-Wahda Sanaa",
+    "countryId": "country:yem",
+    "city": "Sanaa",
+    "stadium": "Ali Muhesen Stadium",
+    "capacity": 25000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-wahda-sanaa.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 560000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-tilal",
+    "name": "Al-Tilal SC",
+    "shortName": "Al-Tilal",
+    "countryId": "country:yem",
+    "city": "Aden",
+    "stadium": "22 May Stadium",
+    "capacity": 30000,
+    "founded": 1905,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-tilal.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 560000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-saqr",
+    "name": "Al-Saqr SC",
+    "shortName": "Al-Saqr",
+    "countryId": "country:yem",
+    "city": "Taiz",
+    "stadium": "Al-Shohada Stadium",
+    "capacity": 15000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/yem-al-saqr.png",
+    "reputation": 44,
+    "transferBudget": 200000,
+    "wageBudget": 480000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-wahda-aden",
+    "name": "Al-Wehda SC (Aden)",
+    "shortName": "Al-Wahda Aden",
+    "countryId": "country:yem",
+    "city": "Aden",
+    "stadium": "22 May Stadium",
+    "capacity": 30000,
+    "founded": 1929,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-wahda-aden.png",
+    "reputation": 43,
+    "transferBudget": 185000,
+    "wageBudget": 440000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-hilal-al-sahili",
+    "name": "Al-Hilal Al-Sahili",
+    "shortName": "Al-Hilal",
+    "countryId": "country:yem",
+    "city": "Al Hudaydah",
+    "stadium": "Al Ulufi Stadium",
+    "capacity": 15000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-hilal-al-sahili.png",
+    "reputation": 42,
+    "transferBudget": 170000,
+    "wageBudget": 400000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-fahman-abyan",
+    "name": "Fahman Abyan",
+    "shortName": "Fahman",
+    "countryId": "country:yem",
+    "city": "Mudiyah",
+    "stadium": "Mudiyah Stadium",
+    "capacity": 5000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/yem-fahman-abyan.png",
+    "reputation": 41,
+    "transferBudget": 160000,
+    "wageBudget": 380000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-shaab-ibb",
+    "name": "Al-Shaab Ibb",
+    "shortName": "Al-Shaab Ibb",
+    "countryId": "country:yem",
+    "city": "Ibb",
+    "stadium": "22 May Stadium Ibb",
+    "capacity": 12000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-shaab-ibb.png",
+    "reputation": 40,
+    "transferBudget": 150000,
+    "wageBudget": 350000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-oruba-zabid",
+    "name": "Al-Oruba (Zabid)",
+    "shortName": "Al-Oruba",
+    "countryId": "country:yem",
+    "city": "Sanaa",
+    "stadium": "Ali Muhesen Stadium",
+    "capacity": 25000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/yem-al-oruba-zabid.png",
+    "reputation": 39,
+    "transferBudget": 140000,
+    "wageBudget": 330000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:yem-al-yarmuk-al-rawda",
+    "name": "Al-Yarmuk Al-Rawda",
+    "shortName": "Al-Yarmuk",
+    "countryId": "country:yem",
+    "city": "Sanaa",
+    "stadium": "Ali Muhesen Stadium",
+    "capacity": 25000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/yem-al-yarmuk-al-rawda.jpg",
+    "reputation": 38,
+    "transferBudget": 130000,
+    "wageBudget": 310000,
+    "competitionId": "competition:yem-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -11,8 +11,12 @@ import type {
   StaffClubHistory,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { foreignOriginChoices, getRecruitmentTier } from './foreignOrigins';
-import { generatePersonName, type GeneratedName } from './names';
+import { getRecruitmentTier } from './foreignOrigins';
+import {
+  CLUB_HYPHENATED_SURNAME_GATE,
+  generatePersonName,
+  type GeneratedName,
+} from './names';
 
 export interface StaffGenerationInput {
   club: Club;
@@ -31,14 +35,112 @@ const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
 const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
 const NAME_ATTEMPTS = 25;
 
-export function foreignStaffChance(club: Club): number {
-  const tier = getRecruitmentTier(club.reputation);
-  switch (tier) {
-    case 'elite': return 0.50;
-    case 'strong': return 0.40;
-    case 'mid': return 0.30;
-    case 'lower': return 0.15;
+export const FOREIGN_CLUB_STAFF_CHANCE = 0.45;
+
+export function foreignStaffChance(_club?: Club): number {
+  return FOREIGN_CLUB_STAFF_CHANCE;
+}
+
+export const ELITE_COACHING_NATIONS: readonly CountryId[] = [
+  'country:esp', 'country:ita', 'country:ger', 'country:fra', 'country:eng',
+  'country:por', 'country:ned', 'country:arg', 'country:bra', 'country:cro',
+  'country:bel', 'country:uru',
+];
+
+export const ESTABLISHED_UEFA_COACHING_NATIONS: readonly CountryId[] = [
+  'country:den', 'country:swe', 'country:sui', 'country:aut', 'country:srb',
+  'country:cze', 'country:sco', 'country:wal', 'country:irl', 'country:nor',
+  'country:pol', 'country:gre', 'country:ukr', 'country:tur', 'country:hun',
+  'country:rou', 'country:svk', 'country:svn',
+];
+
+const ELITE_COACHING_SET = new Set<CountryId>(ELITE_COACHING_NATIONS);
+
+export type CoachMarketTier = 'elite' | 'strong' | 'mid' | 'lower';
+
+/**
+ * Realistic foreign coach nationality pool gated by football prestige and
+ * confederation affinity. Prevents unrealistic cross-confederation appointments
+ * (e.g. a non-elite AFC/CAF coach hired by Brazil, Spain, or Bayern Munich, or
+ * a weak out-of-region coach hired by a lower-tier domestic club).
+ */
+export function foreignCoachOriginChoices(input: {
+  hostCountryId: CountryId;
+  tier: CoachMarketTier;
+  countries: Record<CountryId, Country>;
+  namePools: Record<CountryId, NamePool>;
+}): Array<{ value: CountryId; weight: number }> {
+  const { hostCountryId, tier, countries, namePools } = input;
+  const hostCountry = countries[hostCountryId];
+  if (!hostCountry) return [];
+
+  const hostRank = hostCountry.fifaRank ?? 211;
+  const hostConf = hostCountry.confederation;
+  const weights = new Map<CountryId, number>();
+
+  const add = (countryId: CountryId, weight: number) => {
+    if (countryId === hostCountryId || weight <= 0) return;
+    if (!countries[countryId] || !namePools[countryId]) return;
+    weights.set(countryId, Math.max(weights.get(countryId) ?? 0, weight));
+  };
+
+  // 1. Same-confederation coaching pool (regional football powers & neighbors)
+  const sameConfRankCap = tier === 'elite'
+    ? Math.min(30, Math.max(20, hostRank + 10))
+    : tier === 'strong'
+      ? Math.max(60, hostRank + 10)
+      : tier === 'mid'
+        ? Math.max(100, hostRank + 15)
+        : Math.max(120, hostRank + 10);
+  const sameConfStrengthFloor = tier === 'elite' ? 4 : tier === 'strong' ? 2 : 1;
+
+  for (const country of Object.values(countries)) {
+    if (country.id === hostCountryId || country.confederation !== hostConf) continue;
+    const rank = country.fifaRank ?? 211;
+    if (rank > sameConfRankCap) continue;
+    if (country.strength < sameConfStrengthFloor) continue;
+
+    // Strongly favor higher-ranked regional coaching nations
+    const regionalWeight = tier === 'elite'
+      ? 8.0 + Math.max(0, 25 - rank) * 0.12
+      : 5.0 + Math.max(0, 120 - rank) * 0.04;
+    add(country.id, regionalWeight);
   }
+
+  // 2. World-elite coaching nations (UEFA & CONMEBOL coaching schools)
+  // Elite teams strongly prefer regional peers first, with world-elite cross-region
+  // coaches as a realistic secondary option (e.g. Italian/Spanish coach for Brazil).
+  const eliteCrossWeight = tier === 'elite'
+    ? 0.35
+    : tier === 'strong'
+      ? 3.0
+      : tier === 'mid'
+        ? 2.8
+        : 2.0;
+  for (const countryId of ELITE_COACHING_NATIONS) {
+    const c = countries[countryId];
+    if (!c) continue;
+    const w = c.confederation === hostConf ? Math.max(6.0, eliteCrossWeight * 2) : eliteCrossWeight;
+    add(countryId, w);
+  }
+
+  // 3. Established UEFA coaching schools for non-elite tiers
+  if (tier !== 'elite') {
+    const uefaEstWeight = tier === 'strong' ? 1.0 : tier === 'mid' ? 1.4 : 1.1;
+    for (const countryId of ESTABLISHED_UEFA_COACHING_NATIONS) {
+      if (ELITE_COACHING_SET.has(countryId)) continue;
+      add(countryId, uefaEstWeight);
+    }
+  }
+
+  // 4. Fallback if a custom/minimal world has no matching pool
+  if (weights.size === 0) {
+    for (const country of Object.values(countries)) {
+      add(country.id, 1);
+    }
+  }
+
+  return [...weights.entries()].map(([value, weight]) => ({ value, weight }));
 }
 
 const ROLE_OFFSETS: Record<StaffRole, StaffAttributes> = {
@@ -55,23 +157,24 @@ export function generateClubStaff(input: StaffGenerationInput): Staff[] {
   const { club, countries, namePools, rng, seasonYear } = input;
   const clubCountry = requireCountry(countries, club.countryId);
   const clubPool = requirePool(namePools, club.countryId);
-  const foreignOrigins = foreignOriginChoices({
-    club,
+  const foreignOrigins = foreignCoachOriginChoices({
+    hostCountryId: club.countryId,
+    tier: getRecruitmentTier(club.reputation),
     countries,
     namePools,
-    leagueCountryIds: input.leagueCountryIds,
   });
   const foreignChance = foreignStaffChance(club);
   const usedNames = new Set<string>();
   const usedIds = collectExistingIds(input);
   const seasonId = seasonIdFor(seasonYear);
+  const allowHyphenatedSurname = rng.chance(CLUB_HYPHENATED_SURNAME_GATE);
 
   return ROLES.map((role) => {
     const foreign = foreignOrigins.length > 0 && rng.chance(foreignChance);
     const countryId = foreign ? rng.weighted(foreignOrigins) : club.countryId;
     const country = foreign ? requireCountry(countries, countryId) : clubCountry;
     const pool = foreign ? requirePool(namePools, countryId) : clubPool;
-    const name = takeUniqueName(country, pool, rng, usedNames);
+    const name = takeUniqueName(country, pool, rng, usedNames, allowHyphenatedSurname);
     const age = rng.int(35, 65);
     const nextId = createIdSequence(
       `staff:${clubSlug(club)}-${role === 'head_coach' ? 'head' : 'assistant'}`,
@@ -143,14 +246,16 @@ function takeUniqueName(
   pool: NamePool,
   rng: Rng,
   usedNames: Set<string>,
+  allowHyphenatedSurname?: boolean,
 ): GeneratedName {
-  let candidate = generatePersonName(country, pool, rng);
+  const options = allowHyphenatedSurname !== undefined ? { allowHyphenatedSurname } : undefined;
+  let candidate = generatePersonName(country, pool, rng, options);
   for (let attempt = 0; attempt < NAME_ATTEMPTS; attempt += 1) {
     if (!usedNames.has(candidate.displayName)) {
       usedNames.add(candidate.displayName);
       return candidate;
     }
-    candidate = generatePersonName(country, pool, rng);
+    candidate = generatePersonName(country, pool, rng, options);
   }
 
   const base = candidate.displayName.replace(/\s+\d+$/, '');

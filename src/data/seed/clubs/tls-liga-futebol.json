@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tls-karketu-dili",
+    "name": "Karketu Dili F.C.",
+    "shortName": "Karketu Dili",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tls-karketu-dili.png",
+    "reputation": 35,
+    "transferBudget": 85000,
+    "wageBudget": 200000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-lalenok-united",
+    "name": "Lalenok United F.C.",
+    "shortName": "Lalenok Utd",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tls-lalenok-united.png",
+    "reputation": 34,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-slb-laulara",
+    "name": "S.L.B. Laulara",
+    "shortName": "SLB Laulara",
+    "countryId": "country:tls",
+    "city": "Laulara",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tls-slb-laulara.svg",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-boavista-timor-leste",
+    "name": "Boavista F.C. Timor-Leste",
+    "shortName": "Boavista TL",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tls-boavista-timor-leste.svg",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-as-ponta-leste",
+    "name": "AS Ponta Leste",
+    "shortName": "Ponta Leste",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tls-as-ponta-leste.png",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-emmanuel-fc",
+    "name": "Emmanuel FC",
+    "shortName": "Emmanuel",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tls-emmanuel-fc.png",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-assalam-fc",
+    "name": "Assalam F.C.",
+    "shortName": "Assalam",
+    "countryId": "country:tls",
+    "city": "Dili",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tls-assalam-fc.svg",
+    "reputation": 29,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tls-atletico-ultramar",
+    "name": "Atlético Ultramar",
+    "shortName": "Atlético Ultramar",
+    "countryId": "country:tls",
+    "city": "Manatuto",
+    "stadium": "Municipal Stadium Dili",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tls-atletico-ultramar.png",
+    "reputation": 28,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:tls-liga-futebol",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

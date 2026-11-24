@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:cha-as-psi",
+    "name": "AS PSI",
+    "shortName": "AS PSI",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cha-as-psi.png",
+    "reputation": 40,
+    "transferBudget": 135000,
+    "wageBudget": 320000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-elect-sport",
+    "name": "Elect-Sport FC",
+    "shortName": "Elect-Sport",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cha-elect-sport.png",
+    "reputation": 40,
+    "transferBudget": 135000,
+    "wageBudget": 320000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-gazelle-fc",
+    "name": "Gazelle FC",
+    "shortName": "Gazelle FC",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cha-gazelle-fc.png",
+    "reputation": 39,
+    "transferBudget": 125000,
+    "wageBudget": 295000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-as-coton-tchad",
+    "name": "AS CotonTchad",
+    "shortName": "CotonTchad",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cha-as-coton-tchad.png",
+    "reputation": 38,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-renaissance-fc-cha",
+    "name": "Renaissance FC",
+    "shortName": "Renaissance",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cha-renaissance-fc-cha.png",
+    "reputation": 38,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-foullah-edifice",
+    "name": "Foullah Edifice FC",
+    "shortName": "Foullah Edifice",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cha-foullah-edifice.png",
+    "reputation": 37,
+    "transferBudget": 105000,
+    "wageBudget": 245000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-tourbillon-fc",
+    "name": "Tourbillon FC",
+    "shortName": "Tourbillon",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cha-tourbillon-fc.png",
+    "reputation": 36,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-as-dgssie",
+    "name": "AS DGSSIE",
+    "shortName": "AS DGSSIE",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cha-as-dgssie.png",
+    "reputation": 35,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-as-tp-elect",
+    "name": "Postel 2000 FC",
+    "shortName": "Postel 2000",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cha-as-tp-elect.png",
+    "reputation": 34,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cha-as-koke",
+    "name": "AS Koké",
+    "shortName": "AS Koké",
+    "countryId": "country:cha",
+    "city": "N'Djamena",
+    "stadium": "Stade Omnisports Idriss Mahamat Ouya",
+    "capacity": 20000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cha-as-koke.png",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:cha-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:stp-sporting-praia-cruz",
+    "name": "Sporting Praia Cruz",
+    "shortName": "Praia Cruz",
+    "countryId": "country:stp",
+    "city": "São Tomé",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1951,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/stp-sporting-praia-cruz.png",
+    "reputation": 36,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-agro-sport",
+    "name": "Agrosport",
+    "shortName": "Agrosport",
+    "countryId": "country:stp",
+    "city": "Monte Café",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/stp-agro-sport.png",
+    "reputation": 35,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-udra",
+    "name": "UDRA",
+    "shortName": "UDRA",
+    "countryId": "country:stp",
+    "city": "São João dos Angolares",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/stp-udra.png",
+    "reputation": 34,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-vitoria-fc-riboko",
+    "name": "Vitória FC (Riboque)",
+    "shortName": "Vitória Riboque",
+    "countryId": "country:stp",
+    "city": "São Tomé",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1976,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/stp-vitoria-fc-riboko.jpg",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-cd-6-de-setembro",
+    "name": "6 de Setembro",
+    "shortName": "6 de Setembro",
+    "countryId": "country:stp",
+    "city": "Santana",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/stp-cd-6-de-setembro.png",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 170000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-caixao-grande",
+    "name": "Bairros Unidos FC",
+    "shortName": "Bairros Unidos",
+    "countryId": "country:stp",
+    "city": "Caixão Grande",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1980,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/stp-caixao-grande.png",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-aliana-nacional",
+    "name": "Aliança Nacional",
+    "shortName": "Aliança Nacional",
+    "countryId": "country:stp",
+    "city": "Pantufo",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/stp-aliana-nacional.png",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-trindade-fc",
+    "name": "Trindade FC",
+    "shortName": "Trindade",
+    "countryId": "country:stp",
+    "city": "Trindade",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1984,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/stp-trindade-fc.png",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-operarios-principe",
+    "name": "GD Os Operários",
+    "shortName": "Os Operários",
+    "countryId": "country:stp",
+    "city": "Santo António",
+    "stadium": "Estádio 13 de Junho",
+    "capacity": 2000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/stp-operarios-principe.png",
+    "reputation": 29,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:stp-inter-bom-bom",
+    "name": "Inter Bom-Bom",
+    "shortName": "Inter Bom-Bom",
+    "countryId": "country:stp",
+    "city": "Bom-Bom",
+    "stadium": "Estádio Nacional 12 de Julho",
+    "capacity": 6500,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/stp-inter-bom-bom.png",
+    "reputation": 28,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:stp-championship",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

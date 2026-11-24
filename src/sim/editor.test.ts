@@ -180,6 +180,7 @@ function makeMinimalState(): GameState {
     year: 2025,
     currentWeek: 5,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs: {
       'comp:eng-1': ['club:eng-1', 'club:eng-2', 'club:eng-3', 'club:eng-4'],

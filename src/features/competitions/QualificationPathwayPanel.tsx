@@ -112,13 +112,24 @@ function buildConfederationSteps(
     stage === 'playoff' ? 'active' : stage === 'complete' ? 'complete' : 'upcoming';
 
   if (isCompressed || conf === 'CONMEBOL') {
+    const totalSlots = directSlots + playoffSlots;
+    const isBestGroupWinnersCut = isCompressed && r1GroupCount > totalSlots;
+    const detail = isBestGroupWinnersCut
+      ? (
+        directSlots > 0
+          ? `Top ${directSlots} non-host group winner${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup.`
+            + (playoffSlots > 0 ? ' The next best group winner enters the Intercontinental Play-offs.' : '')
+          : 'Only the best non-host group winner advances to the Intercontinental Play-offs.'
+      )
+      : (
+        `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup.`
+        + (playoffSlots > 0 ? ' Next highest team enters the Intercontinental Play-offs.' : '')
+      );
     const steps: PathwayStep[] = [
       {
         title: conf === 'CONMEBOL' ? 'Single League Table (18 Matchdays)' : 'Compressed Group Stage',
         subtitle: conf === 'CONMEBOL' ? '10 nations · Home & away' : `${r1GroupCount || 1} groups · Home & away`,
-        detail:
-          `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup.`
-          + (playoffSlots > 0 ? ' Next highest team enters the Intercontinental Play-offs.' : ''),
+        detail,
         status: r1Status,
       },
     ];
@@ -177,12 +188,13 @@ function buildConfederationSteps(
   }
 
   if (conf === 'UEFA') {
-    const r1Direct = Math.min(r1GroupCount || 9, directSlots);
+    const groupCount = r1GroupCount || 10;
+    const r1Direct = Math.min(groupCount, directSlots);
     const playoffSpots = Math.max(0, directSlots - r1Direct);
     return [
       {
         title: 'Round 1 · Group Stage',
-        subtitle: `${r1GroupCount || 9} groups · Home & away`,
+        subtitle: `${groupCount} groups · Home & away`,
         detail: `${r1Direct} non-host group winners qualify directly for the World Cup. Top 24 overall qualify for UEFA Euro.`,
         status: r1Status,
       },
@@ -204,17 +216,22 @@ function buildConfederationSteps(
   }
 
   if (conf === 'CAF') {
+    const groupCount = r1GroupCount || 10;
+    const playoffPool = directSlots * 2;
     return [
       {
         title: 'Round 1 · Group Stage',
-        subtitle: `${r1GroupCount || 9} groups · Home & away`,
-        detail: `All group winners plus best runners-up (${directSlots * 2} non-host nations) advance to Round 2. Top 24 overall qualify for AFCON.`,
+        subtitle: `${groupCount} groups · Home & away`,
+        detail:
+          groupCount === playoffPool
+            ? `All ${groupCount} non-host group winners advance to the Round 2 play-offs. Top 24 overall qualify for AFCON.`
+            : `${playoffPool} top non-host nations (group winners first) advance to the Round 2 play-offs. Top 24 overall qualify for AFCON.`,
         status: r1Status,
       },
       {
         title: 'Round 2 · Play-off Ties',
         subtitle: `${directSlots} two-legged home & away ties`,
-        detail: `The ${directSlots * 2} advancing teams are paired by seeding. Aggregate winners qualify directly for the World Cup.`,
+        detail: `The ${playoffPool} advancing teams are paired by seeding. Aggregate winners qualify directly for the World Cup.`,
         status: playoffStatus,
       },
       {

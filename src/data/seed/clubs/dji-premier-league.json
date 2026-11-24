@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:dji-as-arta-solar7",
+    "name": "AS Arta/Solar7",
+    "shortName": "Arta/Solar7",
+    "countryId": "country:dji",
+    "city": "Arta",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dji-as-arta-solar7.svg",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-as-port-dji",
+    "name": "AS Port",
+    "shortName": "AS Port",
+    "countryId": "country:dji",
+    "city": "Djibouti City",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dji-as-port-dji.svg",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 220000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-as-ali-sabieh",
+    "name": "AS Ali Sabieh/Djibouti Télécom",
+    "shortName": "Djibouti Télécom",
+    "countryId": "country:dji",
+    "city": "Ali Sabieh",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dji-as-ali-sabieh.png",
+    "reputation": 35,
+    "transferBudget": 95000,
+    "wageBudget": 220000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-fc-dikhil",
+    "name": "FC Dikhil",
+    "shortName": "FC Dikhil",
+    "countryId": "country:dji",
+    "city": "Dikhil",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dji-fc-dikhil.svg",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-cf-garde-republicaine",
+    "name": "CF Garde Républicaine/SIAF",
+    "shortName": "Garde Républicaine",
+    "countryId": "country:dji",
+    "city": "Djibouti City",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/dji-cf-garde-republicaine.svg",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-cf-gendarmerie-nationale",
+    "name": "CF Gendarmerie Nationale",
+    "shortName": "Gendarmerie",
+    "countryId": "country:dji",
+    "city": "Djibouti City",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/dji-cf-gendarmerie-nationale.svg",
+    "reputation": 32,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-as-hayabley",
+    "name": "AS Hayabley/CNSS",
+    "shortName": "Hayabley",
+    "countryId": "country:dji",
+    "city": "Djibouti City",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dji-as-hayabley.svg",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 145000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-acs-hayableh",
+    "name": "Q5/Nourie Transit",
+    "shortName": "Q5/Nourie",
+    "countryId": "country:dji",
+    "city": "Djibouti City",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dji-acs-hayableh.svg",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 130000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-as-tadjourah",
+    "name": "AS Tadjourah",
+    "shortName": "Tadjourah",
+    "countryId": "country:dji",
+    "city": "Tadjourah",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dji-as-tadjourah.svg",
+    "reputation": 29,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dji-as-kempinski",
+    "name": "AS SDC Group/Hôpital Balbala",
+    "shortName": "Balbala",
+    "countryId": "country:dji",
+    "city": "Balbala",
+    "stadium": "El Hadj Hassan Gouled Aptidon Stadium",
+    "capacity": 20000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dji-as-kempinski.svg",
+    "reputation": 28,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:dji-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

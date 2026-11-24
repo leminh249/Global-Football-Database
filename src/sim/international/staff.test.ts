@@ -109,6 +109,7 @@ function makeMinimalState(): GameState {
     year: 2025,
     currentWeek: 1,
     phase: 'regular',
+    midseasonWeek: 0,
     offseasonWeek: 0,
     competitionClubs: {},
     continentalStages: {},
@@ -142,10 +143,10 @@ describe('sim/international/staff', () => {
     const state = makeMinimalState();
     ensureNationalTeamStaff(state, createRng('staff-seed-1'), 2025);
 
-    expect(foreignNationalCoachChance(10)).toBe(0.1);
+    expect(foreignNationalCoachChance(10)).toBe(0.25);
     expect(foreignNationalCoachChance(11)).toBe(0.25);
-    expect(foreignNationalCoachChance(50)).toBe(0.5);
-    expect(foreignNationalCoachChance(120)).toBe(0.6);
+    expect(foreignNationalCoachChance(50)).toBe(0.25);
+    expect(foreignNationalCoachChance(120)).toBe(0.25);
 
     const activeTeams = Object.values(state.nationalTeams!).filter((t) => t.active);
     let domesticCount = 0;
@@ -195,12 +196,12 @@ describe('sim/international/staff', () => {
     }
 
     const total = draws * 4;
-    expect(counts.domestic / total).toBeGreaterThan(0.85);
+    expect(counts.domestic / total).toBeGreaterThan(0.68);
+    expect(counts.domestic / total).toBeLessThan(0.82);
     expect(counts.regional).toBeGreaterThan(counts.european * 3);
     expect(counts.european).toBeGreaterThan(0);
-    expect(counts.european / total).toBeLessThan(0.03);
-    expect(counts.other).toBeGreaterThan(0);
-    expect(counts.other / total).toBeLessThan(0.005);
+    expect(counts.european / total).toBeLessThan(0.08);
+    expect(counts.other).toBe(0);
   });
 
   it('keeps appointments deterministic and preserves existing coaches when called again', () => {

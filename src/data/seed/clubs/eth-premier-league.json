@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-saint-george.svg",
-    "reputation": 62,
-    "transferBudget": 1500000,
-    "wageBudget": 3750000,
+    "reputation": 48,
+    "transferBudget": 855000,
+    "wageBudget": 2135000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-ethiopian-coffee.svg",
-    "reputation": 60,
-    "transferBudget": 1300000,
-    "wageBudget": 3250000,
+    "reputation": 46,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-defence-force.png",
-    "reputation": 59,
-    "transferBudget": 1200000,
-    "wageBudget": 3000000,
+    "reputation": 46,
+    "transferBudget": 685000,
+    "wageBudget": 1710000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eth-ethio-electric.svg",
-    "reputation": 57,
-    "transferBudget": 1100000,
-    "wageBudget": 2750000,
+    "reputation": 44,
+    "transferBudget": 625000,
+    "wageBudget": 1565000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-ethiopian-insurance.svg",
-    "reputation": 56,
-    "transferBudget": 1000000,
-    "wageBudget": 2500000,
+    "reputation": 43,
+    "transferBudget": 570000,
+    "wageBudget": 1425000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-hawassa-city.svg",
-    "reputation": 55,
-    "transferBudget": 950000,
-    "wageBudget": 2375000,
+    "reputation": 43,
+    "transferBudget": 540000,
+    "wageBudget": 1350000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-fasil-kenema.png",
-    "reputation": 53,
-    "transferBudget": 880000,
-    "wageBudget": 2200000,
+    "reputation": 41,
+    "transferBudget": 500000,
+    "wageBudget": 1255000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-sidama-coffee.png",
-    "reputation": 52,
-    "transferBudget": 840000,
-    "wageBudget": 2100000,
+    "reputation": 40,
+    "transferBudget": 480000,
+    "wageBudget": 1195000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-adama-city.jpg",
-    "reputation": 50,
-    "transferBudget": 780000,
-    "wageBudget": 1950000,
+    "reputation": 39,
+    "transferBudget": 445000,
+    "wageBudget": 1110000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eth-wolaitta-dicha.jpg",
-    "reputation": 49,
-    "transferBudget": 740000,
-    "wageBudget": 1850000,
+    "reputation": 38,
+    "transferBudget": 420000,
+    "wageBudget": 1055000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-bahir-dar-kenema.png",
-    "reputation": 47,
-    "transferBudget": 680000,
-    "wageBudget": 1700000,
+    "reputation": 36,
+    "transferBudget": 385000,
+    "wageBudget": 970000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-dire-dawa-city.jpg",
-    "reputation": 46,
-    "transferBudget": 640000,
-    "wageBudget": 1600000,
+    "reputation": 36,
+    "transferBudget": 365000,
+    "wageBudget": 910000,
     "competitionId": "competition:eth-premier-league",
     "tier": 1,
     "promotionHistory": []

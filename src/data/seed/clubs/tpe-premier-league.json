@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tpe-tainan-city",
+    "name": "Tainan City F.C.",
+    "shortName": "Tainan City",
+    "countryId": "country:tpe",
+    "city": "Tainan",
+    "stadium": "Tainan Municipal Football Field",
+    "capacity": 15000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tpe-tainan-city.png",
+    "reputation": 42,
+    "transferBudget": 180000,
+    "wageBudget": 420000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-taichung-futuro",
+    "name": "Taichung Futuro F.C.",
+    "shortName": "Taichung Futuro",
+    "countryId": "country:tpe",
+    "city": "Taichung",
+    "stadium": "Taiyuan Football Field",
+    "capacity": 2000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tpe-taichung-futuro.png",
+    "reputation": 40,
+    "transferBudget": 155000,
+    "wageBudget": 365000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-taipower",
+    "name": "Taiwan Power Company F.C.",
+    "shortName": "Taipower",
+    "countryId": "country:tpe",
+    "city": "Kaohsiung",
+    "stadium": "Kaohsiung National Stadium",
+    "capacity": 40000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/tpe-taipower.png",
+    "reputation": 40,
+    "transferBudget": 155000,
+    "wageBudget": 365000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-tatung-fc",
+    "name": "Leopard Cat F.C.",
+    "shortName": "Leopard Cat",
+    "countryId": "country:tpe",
+    "city": "Taipei",
+    "stadium": "Taipei Municipal Stadium",
+    "capacity": 20000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tpe-tatung-fc.svg",
+    "reputation": 39,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-hang-yuan",
+    "name": "Hang Yuan F.C.",
+    "shortName": "Hang Yuan",
+    "countryId": "country:tpe",
+    "city": "New Taipei",
+    "stadium": "Fu Jen Catholic University Stadium",
+    "capacity": 3000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tpe-hang-yuan.svg",
+    "reputation": 38,
+    "transferBudget": 135000,
+    "wageBudget": 315000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-ac-taipei",
+    "name": "AC Taipei",
+    "shortName": "AC Taipei",
+    "countryId": "country:tpe",
+    "city": "Taipei",
+    "stadium": "Taipei Municipal Stadium",
+    "capacity": 20000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tpe-ac-taipei.png",
+    "reputation": 36,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-ming-chuan-university",
+    "name": "Ming Chuan University F.C.",
+    "shortName": "Ming Chuan",
+    "countryId": "country:tpe",
+    "city": "Taoyuan",
+    "stadium": "Ming Chuan University Stadium",
+    "capacity": 2000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tpe-ming-chuan-university.png",
+    "reputation": 34,
+    "transferBudget": 95000,
+    "wageBudget": 225000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tpe-taipei-vikings",
+    "name": "Taipei Vikings",
+    "shortName": "Taipei Vikings",
+    "countryId": "country:tpe",
+    "city": "Taipei",
+    "stadium": "Taipei Municipal Stadium",
+    "capacity": 20000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tpe-taipei-vikings.png",
+    "reputation": 33,
+    "transferBudget": 85000,
+    "wageBudget": 205000,
+    "competitionId": "competition:tpe-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

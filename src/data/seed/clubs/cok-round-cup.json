@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cok-tupapa-maraerenga",
+    "name": "Tupapa Maraerenga F.C.",
+    "shortName": "Tupapa",
+    "countryId": "country:cok",
+    "city": "Avarua",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cok-tupapa-maraerenga.png",
+    "reputation": 35,
+    "transferBudget": 75000,
+    "wageBudget": 170000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-nikao-sokattak",
+    "name": "Nikao Sokattak F.C.",
+    "shortName": "Nikao Sokattak",
+    "countryId": "country:cok",
+    "city": "Nikao",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cok-nikao-sokattak.png",
+    "reputation": 33,
+    "transferBudget": 65000,
+    "wageBudget": 150000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-puaikura",
+    "name": "Puaikura F.C.",
+    "shortName": "Puaikura",
+    "countryId": "country:cok",
+    "city": "Arorangi",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cok-puaikura.png",
+    "reputation": 32,
+    "transferBudget": 60000,
+    "wageBudget": 140000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-matavera-ngatangiia",
+    "name": "Matavera-Ngatangiia F.C.",
+    "shortName": "Matavera",
+    "countryId": "country:cok",
+    "city": "Matavera",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cok-matavera-ngatangiia.svg",
+    "reputation": 30,
+    "transferBudget": 50000,
+    "wageBudget": 120000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-avatiu",
+    "name": "Avatiu F.C.",
+    "shortName": "Avatiu",
+    "countryId": "country:cok",
+    "city": "Avatiu",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cok-avatiu.png",
+    "reputation": 29,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-titikaveka",
+    "name": "Titikaveka F.C.",
+    "shortName": "Titikaveka",
+    "countryId": "country:cok",
+    "city": "Titikaveka",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/cok-titikaveka.png",
+    "reputation": 29,
+    "transferBudget": 45000,
+    "wageBudget": 110000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-takuvaine",
+    "name": "Takuvaine F.C.",
+    "shortName": "Takuvaine",
+    "countryId": "country:cok",
+    "city": "Avarua",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cok-takuvaine.svg",
+    "reputation": 27,
+    "transferBudget": 40000,
+    "wageBudget": 95000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cok-arorangi",
+    "name": "Arorangi F.C.",
+    "shortName": "Arorangi",
+    "countryId": "country:cok",
+    "city": "Arorangi",
+    "stadium": "CIFA Academy Field",
+    "capacity": 1000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cok-arorangi.svg",
+    "reputation": 26,
+    "transferBudget": 35000,
+    "wageBudget": 90000,
+    "competitionId": "competition:cok-round-cup",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

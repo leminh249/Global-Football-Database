@@ -152,10 +152,36 @@ export function seedPreCareerHistory(
     });
   }
 
+  let residencyCountryId: Player['residencyCountryId'];
+  let residencySeasons: Player['residencySeasons'];
+  if (!player.naturalized && !player.capTiedCountryId && player.clubId) {
+    const currentClub = index.byId.get(player.clubId);
+    if (
+      currentClub
+      && currentClub.countryId !== player.nationalityId
+      && currentClub.countryId !== player.secondNationalityId
+    ) {
+      let consecutive = 0;
+      for (let i = history.length - 1; i >= 0; i -= 1) {
+        const entryClub = index.byId.get(history[i].clubId);
+        if (entryClub?.countryId === currentClub.countryId) {
+          consecutive += 1;
+        } else {
+          break;
+        }
+      }
+      if (consecutive > 0) {
+        residencyCountryId = currentClub.countryId;
+        residencySeasons = Math.min(4, consecutive);
+      }
+    }
+  }
+
   return {
     ...player,
     clubHistory: history,
     transferHistory,
+    ...(residencyCountryId ? { residencyCountryId, residencySeasons } : {}),
   };
 }
 
@@ -166,7 +192,7 @@ function statLine(
 ): { goals: number; assists: number } {
   const group = POSITION_GROUP[position];
   if (group === 'GK') {
-    return { goals: 0, assists: rng.int(0, Math.min(2, appearances)) };
+    return { goals: 0, assists: appearances > 0 && rng.chance(0.05) ? 1 : 0 };
   }
 
   const goalCeiling = group === 'DEF' ? 4 : group === 'MID' ? 12 : 24;

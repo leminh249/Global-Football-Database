@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:swz-mbabane-swallows",
+    "name": "Mbabane Swallows F.C.",
+    "shortName": "Mbabane Swallows",
+    "countryId": "country:swz",
+    "city": "Mbabane",
+    "stadium": "Somhlolo National Stadium",
+    "capacity": 20000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-mbabane-swallows.png",
+    "reputation": 42,
+    "transferBudget": 185000,
+    "wageBudget": 430000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-green-mamba",
+    "name": "Green Mamba F.C.",
+    "shortName": "Green Mamba",
+    "countryId": "country:swz",
+    "city": "Matsapha",
+    "stadium": "Somhlolo National Stadium",
+    "capacity": 20000,
+    "founded": 1987,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-green-mamba.png",
+    "reputation": 41,
+    "transferBudget": 170000,
+    "wageBudget": 395000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-royal-leopard",
+    "name": "Royal Leopard F.C.",
+    "shortName": "Royal Leopard",
+    "countryId": "country:swz",
+    "city": "Simunye",
+    "stadium": "Somhlolo National Stadium",
+    "capacity": 20000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-royal-leopard.svg",
+    "reputation": 41,
+    "transferBudget": 170000,
+    "wageBudget": 395000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-young-buffaloes",
+    "name": "Young Buffaloes F.C.",
+    "shortName": "Young Buffaloes",
+    "countryId": "country:swz",
+    "city": "Matsapha",
+    "stadium": "Somhlolo National Stadium",
+    "capacity": 20000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/swz-young-buffaloes.png",
+    "reputation": 40,
+    "transferBudget": 155000,
+    "wageBudget": 365000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-mbabane-highlanders",
+    "name": "Mbabane Highlanders F.C.",
+    "shortName": "Highlanders",
+    "countryId": "country:swz",
+    "city": "Mbabane",
+    "stadium": "Somhlolo National Stadium",
+    "capacity": 20000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-mbabane-highlanders.png",
+    "reputation": 39,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-manzini-wanderers",
+    "name": "Manzini Wanderers F.C.",
+    "shortName": "Manzini Wanderers",
+    "countryId": "country:swz",
+    "city": "Manzini",
+    "stadium": "Mavuso Sports Centre",
+    "capacity": 5000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-manzini-wanderers.png",
+    "reputation": 38,
+    "transferBudget": 130000,
+    "wageBudget": 310000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-nsingizini-hotspurs",
+    "name": "Nsingizini Hotspurs F.C.",
+    "shortName": "Nsingizini",
+    "countryId": "country:swz",
+    "city": "Nhlangano",
+    "stadium": "King Sobhuza II Memorial Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/swz-nsingizini-hotspurs.png",
+    "reputation": 37,
+    "transferBudget": 120000,
+    "wageBudget": 285000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-moneni-pirates",
+    "name": "Moneni Pirates F.C.",
+    "shortName": "Moneni Pirates",
+    "countryId": "country:swz",
+    "city": "Manzini",
+    "stadium": "Mavuso Sports Centre",
+    "capacity": 5000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-moneni-pirates.png",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-manzini-sea-birds",
+    "name": "Manzini Sea Birds F.C.",
+    "shortName": "Sea Birds",
+    "countryId": "country:swz",
+    "city": "Manzini",
+    "stadium": "Mavuso Sports Centre",
+    "capacity": 5000,
+    "founded": 1987,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-manzini-sea-birds.png",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 235000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:swz-illovo-fc",
+    "name": "Illovo F.C.",
+    "shortName": "Illovo",
+    "countryId": "country:swz",
+    "city": "Ubombo",
+    "stadium": "Mayaluka Stadium",
+    "capacity": 3000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/swz-illovo-fc.png",
+    "reputation": 34,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:swz-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

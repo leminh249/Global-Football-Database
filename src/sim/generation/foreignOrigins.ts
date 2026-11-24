@@ -1,5 +1,6 @@
 import { loadCompetitions } from '../../data/seedData';
 import type { Club, Competition, CompetitionId, Country, CountryId, NamePool } from '../../domain/types';
+import { getCountryAttributeBias, getCountryPlaystyleProfile } from '../match/profiles';
 
 export interface ForeignOriginInput {
   club: Club;
@@ -103,12 +104,30 @@ export function clubFit(tier: RecruitmentTier, strength: Country['strength']): n
   return CLUB_FIT[tier][strength];
 }
 
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * Physicality & stamina export multiplier: countries with stronger endurance
+ * (lower staminaDrainMultiplier) and higher physical attribute bias export
+ * proportionally more players to foreign leagues.
+ */
+export function physicalityWeight(country: Country): number {
+  const { staminaDrainMultiplier } = getCountryPlaystyleProfile(country);
+  const { physical } = getCountryAttributeBias(country);
+  const enduranceFactor = clamp(1 + (1.0 - staminaDrainMultiplier) * 1.6, 0.82, 1.30);
+  const physicalFactor = clamp(1 + physical * 0.04, 0.86, 1.20);
+  return Math.round(enduranceFactor * physicalFactor * 1000) / 1000;
+}
+
 type WeightedChoice = { value: CountryId; weight: number };
 
 function originWeight(country: Country, tier: RecruitmentTier): number {
   return fifaRankWeight(country.fifaRank, tier)
     * developmentWeight(country.strength)
-    * clubFit(tier, country.strength);
+    * clubFit(tier, country.strength)
+    * physicalityWeight(country);
 }
 
 function toChoices(countries: readonly Country[], tier: RecruitmentTier): WeightedChoice[] {

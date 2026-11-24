@@ -18,7 +18,11 @@ import type {
 import type { Rng } from '../rng';
 import { getCountryAttributeBias, getCountryPlaystyleProfile } from '../match/profiles';
 import { foreignOriginChoices, getRecruitmentTier, type RecruitmentTier } from './foreignOrigins';
-import { generatePersonName, type GeneratedName } from './names';
+import {
+  CLUB_HYPHENATED_SURNAME_GATE,
+  generatePersonName,
+  type GeneratedName,
+} from './names';
 
 export interface PlayerGenerationInput {
   club: Club;
@@ -174,7 +178,8 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       break;
     case 'lower':
       if (club.reputation < 50) {
-        seniorForeignCount = rng.int(0, 2);
+        const lowDevCountry = clubCountry.strength <= 1 && (clubCountry.fifaRank ?? 211) > 160;
+        seniorForeignCount = lowDevCountry ? rng.int(0, 1) : rng.int(0, 2);
         seniorNaturalizedCount = rollNaturalized(SENIOR_NATURALIZED_LOW_REP, rng);
       } else {
         seniorForeignCount = rng.int(2, 4);
@@ -198,6 +203,8 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
   if (foreignOrigins.length === 0) {
     throw new Error(`No foreign name pools are available for ${club.id}`);
   }
+
+  const allowHyphenatedSurname = rng.chance(CLUB_HYPHENATED_SURNAME_GATE);
 
   const drafts: DraftPlayer[] = SQUAD_SLOTS.map((position, index) => {
     const naturalized = naturalizedSlots.has(index);
@@ -227,7 +234,14 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       namePool = clubPool;
     }
 
-    const name = takeUniqueName(nameCountry, namePool, rng, naturalized, usedNames);
+    const name = takeUniqueName(
+      nameCountry,
+      namePool,
+      rng,
+      naturalized,
+      usedNames,
+      allowHyphenatedSurname,
+    );
     const group = POSITION_GROUP[position];
     const age = rng.int(18, 36);
     const target = targetAbility(club, rng);
@@ -352,6 +366,8 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
     throw new Error(`No foreign name pools are available for ${club.id}`);
   }
 
+  const allowHyphenatedSurname = rng.chance(CLUB_HYPHENATED_SURNAME_GATE);
+
   return U19_SQUAD_SLOTS.map((position, index) => {
     const naturalized = naturalizedSlots.has(index);
     const foreign = foreignSlots.has(index);
@@ -380,7 +396,14 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
       namePool = clubPool;
     }
 
-    const name = takeUniqueName(nameCountry, namePool, rng, naturalized, usedNames);
+    const name = takeUniqueName(
+      nameCountry,
+      namePool,
+      rng,
+      naturalized,
+      usedNames,
+      allowHyphenatedSurname,
+    );
     const group = POSITION_GROUP[position];
     const age = rng.int(15, 19);
     const target = Math.max(35, targetAbility(club, rng) - rng.int(10, 16));
@@ -565,14 +588,21 @@ function takeUniqueName(
   rng: Rng,
   naturalized: boolean,
   usedNames: Set<string>,
+  allowHyphenatedSurname?: boolean,
 ): GeneratedName {
-  let candidate = generatePersonName(country, pool, rng, naturalized ? { naturalized } : undefined);
+  const options = naturalized || allowHyphenatedSurname !== undefined
+    ? {
+        ...(naturalized ? { naturalized } : {}),
+        ...(allowHyphenatedSurname !== undefined ? { allowHyphenatedSurname } : {}),
+      }
+    : undefined;
+  let candidate = generatePersonName(country, pool, rng, options);
   for (let attempt = 0; attempt < NAME_ATTEMPTS; attempt += 1) {
     if (!usedNames.has(candidate.displayName)) {
       usedNames.add(candidate.displayName);
       return candidate;
     }
-    candidate = generatePersonName(country, pool, rng, naturalized ? { naturalized } : undefined);
+    candidate = generatePersonName(country, pool, rng, options);
   }
 
   // Deterministic fallback for name-pool exhaustion.

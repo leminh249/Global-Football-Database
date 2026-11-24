@@ -36,6 +36,9 @@ export function getClubDisplay(state: GameState, clubId: ClubId): ClubDisplay {
 }
 
 export function getFixtureVenueLabel(game: GameState, fixture: Fixture): string | null {
+  if (fixture.venueStadium) {
+    return fixture.venueCity ? `${fixture.venueStadium} · ${fixture.venueCity}` : fixture.venueStadium;
+  }
   if (!fixture.venueHostId) return null;
   const host = game.nationalTeams?.[fixture.venueHostId];
   if (!host) return null;

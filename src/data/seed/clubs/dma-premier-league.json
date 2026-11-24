@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:dma-dublanc-fc",
+    "name": "Dublanc FC",
+    "shortName": "Dublanc",
+    "countryId": "country:dma",
+    "city": "Dublanc",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dma-dublanc-fc.png",
+    "reputation": 36,
+    "transferBudget": 85000,
+    "wageBudget": 200000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-harlem-united-dma",
+    "name": "Harlem United",
+    "shortName": "Harlem United",
+    "countryId": "country:dma",
+    "city": "Newtown",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/dma-harlem-united-dma.svg",
+    "reputation": 35,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-south-east-fc",
+    "name": "South East FC",
+    "shortName": "South East",
+    "countryId": "country:dma",
+    "city": "La Plaine",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dma-south-east-fc.png",
+    "reputation": 34,
+    "transferBudget": 75000,
+    "wageBudget": 175000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-bath-estate",
+    "name": "Bath Estate FC",
+    "shortName": "Bath Estate",
+    "countryId": "country:dma",
+    "city": "Roseau",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dma-bath-estate.svg",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-pointe-michel",
+    "name": "Pointe Michel FC",
+    "shortName": "Pointe Michel",
+    "countryId": "country:dma",
+    "city": "Pointe Michel",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dma-pointe-michel.svg",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-mahaut-soca-strikers",
+    "name": "Mahaut Soca Strikers",
+    "shortName": "Soca Strikers",
+    "countryId": "country:dma",
+    "city": "Mahaut",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/dma-mahaut-soca-strikers.svg",
+    "reputation": 31,
+    "transferBudget": 60000,
+    "wageBudget": 145000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-portsmouth-bombers",
+    "name": "Portsmouth Bombers",
+    "shortName": "Bombers",
+    "countryId": "country:dma",
+    "city": "Portsmouth",
+    "stadium": "Benjamin Park",
+    "capacity": 2000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/dma-portsmouth-bombers.png",
+    "reputation": 30,
+    "transferBudget": 55000,
+    "wageBudget": 135000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-we-united",
+    "name": "WE United FC",
+    "shortName": "WE United",
+    "countryId": "country:dma",
+    "city": "Castle Bruce",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dma-we-united.png",
+    "reputation": 29,
+    "transferBudget": 50000,
+    "wageBudget": 125000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-middleham-united",
+    "name": "Middleham United",
+    "shortName": "Middleham",
+    "countryId": "country:dma",
+    "city": "Cochrane",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/dma-middleham-united.svg",
+    "reputation": 28,
+    "transferBudget": 45000,
+    "wageBudget": 115000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:dma-east-central-fc",
+    "name": "East Central FC",
+    "shortName": "East Central",
+    "countryId": "country:dma",
+    "city": "Marigot",
+    "stadium": "Windsor Park",
+    "capacity": 12000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/dma-east-central-fc.png",
+    "reputation": 27,
+    "transferBudget": 40000,
+    "wageBudget": 105000,
+    "competitionId": "competition:dma-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:vin-hope-international",
+    "name": "Hope International FC",
+    "shortName": "Hope Intl",
+    "countryId": "country:vin",
+    "city": "Kingstown",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vin-hope-international.png",
+    "reputation": 40,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-north-leeward-predators",
+    "name": "North Leeward Predators",
+    "shortName": "Predators",
+    "countryId": "country:vin",
+    "city": "Chateaubelair",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/vin-north-leeward-predators.svg",
+    "reputation": 38,
+    "transferBudget": 100000,
+    "wageBudget": 235000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-system-3",
+    "name": "System 3 FC",
+    "shortName": "System 3",
+    "countryId": "country:vin",
+    "city": "Kingstown",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1997,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vin-system-3.jpg",
+    "reputation": 37,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-jebelles",
+    "name": "Jebelle FC",
+    "shortName": "Jebelle",
+    "countryId": "country:vin",
+    "city": "Kingstown",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vin-jebelles.svg",
+    "reputation": 36,
+    "transferBudget": 85000,
+    "wageBudget": 200000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-pastures-united",
+    "name": "Pastures United FC",
+    "shortName": "Pastures Utd",
+    "countryId": "country:vin",
+    "city": "Layou",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/vin-pastures-united.png",
+    "reputation": 35,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-avenues-united",
+    "name": "Avenues United FC",
+    "shortName": "Avenues Utd",
+    "countryId": "country:vin",
+    "city": "Kingstown",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vin-avenues-united.png",
+    "reputation": 35,
+    "transferBudget": 80000,
+    "wageBudget": 185000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-sion-hill",
+    "name": "Sion Hill FC",
+    "shortName": "Sion Hill",
+    "countryId": "country:vin",
+    "city": "Kingstown",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1982,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/vin-sion-hill.svg",
+    "reputation": 33,
+    "transferBudget": 70000,
+    "wageBudget": 165000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:vin-besco-pastures",
+    "name": "Camdonia Chelsea SC",
+    "shortName": "Camdonia Chelsea",
+    "countryId": "country:vin",
+    "city": "Campden Park",
+    "stadium": "Victoria Park",
+    "capacity": 3500,
+    "founded": 1988,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/vin-besco-pastures.png",
+    "reputation": 32,
+    "transferBudget": 65000,
+    "wageBudget": 155000,
+    "competitionId": "competition:vin-premier-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

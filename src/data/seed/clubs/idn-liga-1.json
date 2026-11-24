@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-persib-bandung.svg",
-    "reputation": 64,
-    "transferBudget": 1800000,
-    "wageBudget": 4200000,
+    "reputation": 62,
+    "transferBudget": 1680000,
+    "wageBudget": 3915000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#F37021"
     },
     "logo": "/assets/clubs/idn-persija-jakarta.png",
-    "reputation": 64,
-    "transferBudget": 1800000,
-    "wageBudget": 4200000,
+    "reputation": 62,
+    "transferBudget": 1680000,
+    "wageBudget": 3915000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/idn-bali-united.svg",
-    "reputation": 63,
-    "transferBudget": 1600000,
-    "wageBudget": 3800000,
+    "reputation": 61,
+    "transferBudget": 1490000,
+    "wageBudget": 3545000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#8A1538"
     },
     "logo": "/assets/clubs/idn-borneo-fc.svg",
-    "reputation": 63,
-    "transferBudget": 1500000,
-    "wageBudget": 3600000,
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3355000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-psm-makassar.svg",
-    "reputation": 62,
-    "transferBudget": 1400000,
-    "wageBudget": 3400000,
+    "reputation": 60,
+    "transferBudget": 1305000,
+    "wageBudget": 3170000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/idn-persebaya-surabaya.svg",
-    "reputation": 62,
-    "transferBudget": 1400000,
-    "wageBudget": 3400000,
+    "reputation": 60,
+    "transferBudget": 1305000,
+    "wageBudget": 3170000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/idn-arema-fc.svg",
-    "reputation": 61,
-    "transferBudget": 1200000,
-    "wageBudget": 3000000,
+    "reputation": 59,
+    "transferBudget": 1120000,
+    "wageBudget": 2800000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-madura-united.png",
-    "reputation": 60,
-    "transferBudget": 1100000,
-    "wageBudget": 2800000,
+    "reputation": 58,
+    "transferBudget": 1025000,
+    "wageBudget": 2610000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/idn-idn-bhayangkara-presisi.svg",
-    "reputation": 60,
-    "transferBudget": 1250000,
-    "wageBudget": 3000000,
+    "reputation": 58,
+    "transferBudget": 1165000,
+    "wageBudget": 2800000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-dewa-united.svg",
-    "reputation": 62,
-    "transferBudget": 1450000,
-    "wageBudget": 3500000,
+    "reputation": 60,
+    "transferBudget": 1350000,
+    "wageBudget": 3265000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-java-united.png",
-    "reputation": 62,
-    "transferBudget": 1450000,
-    "wageBudget": 3500000,
+    "reputation": 60,
+    "transferBudget": 1350000,
+    "wageBudget": 3265000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-persijap-jepara.png",
-    "reputation": 59,
-    "transferBudget": 1100000,
-    "wageBudget": 2700000,
+    "reputation": 57,
+    "transferBudget": 1025000,
+    "wageBudget": 2520000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -265,9 +265,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-persik-kediri.svg",
-    "reputation": 60,
-    "transferBudget": 1250000,
-    "wageBudget": 3000000,
+    "reputation": 58,
+    "transferBudget": 1165000,
+    "wageBudget": 2800000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -286,9 +286,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-persis-solo.svg",
-    "reputation": 59,
-    "transferBudget": 1150000,
-    "wageBudget": 2800000,
+    "reputation": 57,
+    "transferBudget": 1070000,
+    "wageBudget": 2610000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -307,9 +307,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-persita-tangerang.svg",
-    "reputation": 60,
-    "transferBudget": 1250000,
-    "wageBudget": 3000000,
+    "reputation": 58,
+    "transferBudget": 1165000,
+    "wageBudget": 2800000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -328,9 +328,9 @@
       "secondary": "#006400"
     },
     "logo": "/assets/clubs/idn-idn-psbs-biak.jpg",
-    "reputation": 58,
-    "transferBudget": 1000000,
-    "wageBudget": 2500000,
+    "reputation": 56,
+    "transferBudget": 935000,
+    "wageBudget": 2330000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -349,9 +349,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/idn-idn-psim-yogyakarta.png",
-    "reputation": 60,
-    "transferBudget": 1200000,
-    "wageBudget": 2900000,
+    "reputation": 58,
+    "transferBudget": 1120000,
+    "wageBudget": 2705000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []
@@ -370,9 +370,9 @@
       "secondary": "#FFFF00"
     },
     "logo": "/assets/clubs/idn-idn-semen-padang.svg",
-    "reputation": 59,
-    "transferBudget": 1100000,
-    "wageBudget": 2700000,
+    "reputation": 57,
+    "transferBudget": 1025000,
+    "wageBudget": 2520000,
     "competitionId": "competition:idn-liga-1",
     "tier": 1,
     "promotionHistory": []

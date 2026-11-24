@@ -10,6 +10,7 @@ import { createRng } from './rng';
 import { getWeekDate } from './schedule/calendar';
 import { generateRoundRobin } from './schedule/roundRobin';
 import { advanceWeek } from './season/advance';
+import { advanceMidseasonWeek } from './season/midseason';
 import { advanceOffseasonWeek } from './season/offseason';
 import { createStandings } from './season/standings';
 import {
@@ -139,7 +140,9 @@ describe('simulation delta round-trip', () => {
     const workerState = makeMiniCareer('delta-transfer');
     // Force a club short on players and give a free agent + injury so every patch field fires
     const season = currentSeason(workerState);
-    season.currentWeek = 18;
+    season.currentWeek = 17;
+    season.phase = 'midseason';
+    season.midseasonWeek = 0;
     const club0Id = clubs[0].id;
     const club0Players = Object.values(workerState.players)
       .filter((p) => p.clubId === club0Id && p.squad !== 'u19')
@@ -155,7 +158,7 @@ describe('simulation delta round-trip', () => {
 
     const mainState = structuredClone(workerState);
     const checkpoint = captureStateCheckpoint(workerState);
-    advanceWeek(workerState);
+    advanceMidseasonWeek(workerState);
     const delta = buildSimulationDelta(workerState, checkpoint);
 
     expect(delta).not.toBeNull();

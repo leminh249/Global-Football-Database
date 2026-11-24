@@ -9,6 +9,7 @@ import type { Season } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 
 const OFFSEASON_WEEKS = 8;
+const MIDSEASON_WEEKS = 4;
 const TRANSFER_WINDOW_START = 18;
 const TRANSFER_WINDOW_END = 21;
 
@@ -17,6 +18,9 @@ function phaseLabel(season: Season): string {
     return season.offseasonWeek >= OFFSEASON_WEEKS
       ? 'Off-season complete'
       : `Off-season week ${season.offseasonWeek}/8`;
+  }
+  if (season.phase === 'midseason') {
+    return `Mid-season week ${season.midseasonWeek}/${MIDSEASON_WEEKS}`;
   }
   return `Week ${season.currentWeek}`;
 }
@@ -33,6 +37,7 @@ export function TopBar() {
   const simulating = status === 'simulating';
   const transferWindowOpen = season
     ? season.phase === 'offseason'
+      || season.phase === 'midseason'
       || (season.phase === 'regular'
         && season.currentWeek >= TRANSFER_WINDOW_START
         && season.currentWeek <= TRANSFER_WINDOW_END)

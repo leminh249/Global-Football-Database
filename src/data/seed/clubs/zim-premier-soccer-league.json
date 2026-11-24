@@ -13,9 +13,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-dynamos.jpg",
-    "reputation": 62,
-    "transferBudget": 1500000,
-    "wageBudget": 3750000,
+    "reputation": 48,
+    "transferBudget": 855000,
+    "wageBudget": 2135000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -34,9 +34,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-highlanders.png",
-    "reputation": 60,
-    "transferBudget": 1350000,
-    "wageBudget": 3375000,
+    "reputation": 46,
+    "transferBudget": 770000,
+    "wageBudget": 1920000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -55,9 +55,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-caps-united.png",
-    "reputation": 58,
-    "transferBudget": 1250000,
-    "wageBudget": 3125000,
+    "reputation": 45,
+    "transferBudget": 710000,
+    "wageBudget": 1780000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -76,9 +76,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-fc-platinum.png",
-    "reputation": 57,
-    "transferBudget": 1200000,
-    "wageBudget": 3000000,
+    "reputation": 44,
+    "transferBudget": 685000,
+    "wageBudget": 1710000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -97,9 +97,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/zim-ngezi-platinum-stars.jpg",
-    "reputation": 55,
-    "transferBudget": 1100000,
-    "wageBudget": 2750000,
+    "reputation": 43,
+    "transferBudget": 625000,
+    "wageBudget": 1565000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -118,9 +118,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-chicken-inn.png",
-    "reputation": 54,
-    "transferBudget": 1050000,
-    "wageBudget": 2625000,
+    "reputation": 42,
+    "transferBudget": 600000,
+    "wageBudget": 1495000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -139,9 +139,9 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/zim-manica-diamonds.jpg",
-    "reputation": 52,
-    "transferBudget": 950000,
-    "wageBudget": 2375000,
+    "reputation": 40,
+    "transferBudget": 540000,
+    "wageBudget": 1350000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -160,9 +160,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-simba-bhora.png",
-    "reputation": 51,
-    "transferBudget": 900000,
-    "wageBudget": 2250000,
+    "reputation": 39,
+    "transferBudget": 515000,
+    "wageBudget": 1280000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -181,9 +181,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-scottland.png",
-    "reputation": 49,
-    "transferBudget": 820000,
-    "wageBudget": 2050000,
+    "reputation": 38,
+    "transferBudget": 465000,
+    "wageBudget": 1165000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -202,9 +202,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-telone.png",
-    "reputation": 48,
-    "transferBudget": 780000,
-    "wageBudget": 1950000,
+    "reputation": 37,
+    "transferBudget": 445000,
+    "wageBudget": 1110000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -223,9 +223,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-triangle-united.png",
-    "reputation": 47,
-    "transferBudget": 740000,
-    "wageBudget": 1850000,
+    "reputation": 36,
+    "transferBudget": 420000,
+    "wageBudget": 1055000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []
@@ -244,9 +244,9 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zim-herentals.jpg",
-    "reputation": 46,
-    "transferBudget": 700000,
-    "wageBudget": 1750000,
+    "reputation": 36,
+    "transferBudget": 400000,
+    "wageBudget": 995000,
     "competitionId": "competition:zim-premier-soccer-league",
     "tier": 1,
     "promotionHistory": []

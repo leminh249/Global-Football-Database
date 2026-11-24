@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:lbr-watanga-fc",
+    "name": "Watanga FC",
+    "shortName": "Watanga",
+    "countryId": "country:lbr",
+    "city": "Paynesville",
+    "stadium": "Samuel Kanyon Doe Sports Complex",
+    "capacity": 22000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lbr-watanga-fc.svg",
+    "reputation": 47,
+    "transferBudget": 240000,
+    "wageBudget": 560000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-lisr-fc",
+    "name": "LISCR FC",
+    "shortName": "LISCR FC",
+    "countryId": "country:lbr",
+    "city": "Monrovia",
+    "stadium": "Antoinette Tubman Stadium",
+    "capacity": 12000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbr-lisr-fc.jpg",
+    "reputation": 46,
+    "transferBudget": 220000,
+    "wageBudget": 515000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-bea-mountain",
+    "name": "BEA Mountain FC",
+    "shortName": "BEA Mountain",
+    "countryId": "country:lbr",
+    "city": "Kinjor",
+    "stadium": "Tusa Field",
+    "capacity": 4000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lbr-bea-mountain.svg",
+    "reputation": 45,
+    "transferBudget": 205000,
+    "wageBudget": 480000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-mighty-barrolle",
+    "name": "Mighty Barrolle",
+    "shortName": "Mighty Barrolle",
+    "countryId": "country:lbr",
+    "city": "Monrovia",
+    "stadium": "Antoinette Tubman Stadium",
+    "capacity": 12000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbr-mighty-barrolle.png",
+    "reputation": 44,
+    "transferBudget": 190000,
+    "wageBudget": 445000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-invincible-eleven",
+    "name": "Invincible Eleven",
+    "shortName": "Invincible XI",
+    "countryId": "country:lbr",
+    "city": "Monrovia",
+    "stadium": "Antoinette Tubman Stadium",
+    "capacity": 12000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/lbr-invincible-eleven.png",
+    "reputation": 43,
+    "transferBudget": 175000,
+    "wageBudget": 410000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-lprc-oilers",
+    "name": "LPRC Oilers",
+    "shortName": "LPRC Oilers",
+    "countryId": "country:lbr",
+    "city": "Monrovia",
+    "stadium": "Samuel Kanyon Doe Sports Complex",
+    "capacity": 22000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbr-lprc-oilers.svg",
+    "reputation": 43,
+    "transferBudget": 175000,
+    "wageBudget": 410000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-heaven-eleven",
+    "name": "Heaven Eleven FC",
+    "shortName": "Heaven Eleven",
+    "countryId": "country:lbr",
+    "city": "Yekepa",
+    "stadium": "Yekepa Stadium",
+    "capacity": 4000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbr-heaven-eleven.svg",
+    "reputation": 41,
+    "transferBudget": 150000,
+    "wageBudget": 355000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-paynesville-fc",
+    "name": "Paynesville FC",
+    "shortName": "Paynesville",
+    "countryId": "country:lbr",
+    "city": "Paynesville",
+    "stadium": "Samuel Kanyon Doe Sports Complex",
+    "capacity": 22000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lbr-paynesville-fc.svg",
+    "reputation": 40,
+    "transferBudget": 140000,
+    "wageBudget": 330000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-nimba-kwado",
+    "name": "Nimba Kwado FC",
+    "shortName": "Nimba Kwado",
+    "countryId": "country:lbr",
+    "city": "Sanniquellie",
+    "stadium": "Sanniquellie Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/lbr-nimba-kwado.svg",
+    "reputation": 39,
+    "transferBudget": 130000,
+    "wageBudget": 305000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbr-freeport-fc",
+    "name": "Freeport FC",
+    "shortName": "Freeport",
+    "countryId": "country:lbr",
+    "city": "Monrovia",
+    "stadium": "Antoinette Tubman Stadium",
+    "capacity": 12000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbr-freeport-fc.png",
+    "reputation": 38,
+    "transferBudget": 120000,
+    "wageBudget": 285000,
+    "competitionId": "competition:lbr-first-division",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

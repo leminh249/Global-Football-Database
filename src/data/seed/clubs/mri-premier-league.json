@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:mri-cercle-de-joachim",
+    "name": "Cercle de Joachim SC",
+    "shortName": "Cercle Joachim",
+    "countryId": "country:mri",
+    "city": "Curepipe",
+    "stadium": "Stade George V",
+    "capacity": 6200,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mri-cercle-de-joachim.png",
+    "reputation": 41,
+    "transferBudget": 155000,
+    "wageBudget": 365000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-pamplemousses-sc",
+    "name": "Pamplemousses SC",
+    "shortName": "Pamplemousses",
+    "countryId": "country:mri",
+    "city": "Belle Vue Maurel",
+    "stadium": "Anjalay Stadium",
+    "capacity": 16000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mri-pamplemousses-sc.png",
+    "reputation": 40,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-as-port-louis-2000",
+    "name": "AS Port-Louis 2000",
+    "shortName": "ASPL 2000",
+    "countryId": "country:mri",
+    "city": "Port Louis",
+    "stadium": "Stade St. François Xavier",
+    "capacity": 2500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mri-as-port-louis-2000.png",
+    "reputation": 40,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-grse-wanderers",
+    "name": "GRSE Wanderers",
+    "shortName": "GRSE Wanderers",
+    "countryId": "country:mri",
+    "city": "Flacq",
+    "stadium": "Stade Auguste Vollaire",
+    "capacity": 4000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mri-grse-wanderers.png",
+    "reputation": 39,
+    "transferBudget": 130000,
+    "wageBudget": 310000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-petite-riviere-noire",
+    "name": "Petite Rivière Noire FC",
+    "shortName": "PRN FC",
+    "countryId": "country:mri",
+    "city": "Bambous",
+    "stadium": "Stade Germain Comarmond",
+    "capacity": 5000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mri-petite-riviere-noire.png",
+    "reputation": 38,
+    "transferBudget": 120000,
+    "wageBudget": 285000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-as-vacoas-phoenix",
+    "name": "AS Vacoas-Phoenix",
+    "shortName": "Vacoas-Phoenix",
+    "countryId": "country:mri",
+    "city": "Vacoas-Phoenix",
+    "stadium": "Stade George V",
+    "capacity": 6200,
+    "founded": 2000,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mri-as-vacoas-phoenix.png",
+    "reputation": 37,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-la-cure-sylvester",
+    "name": "La Cure Sylvester SC",
+    "shortName": "La Cure Sylvester",
+    "countryId": "country:mri",
+    "city": "Port Louis",
+    "stadium": "Stade St. François Xavier",
+    "capacity": 2500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mri-la-cure-sylvester.png",
+    "reputation": 36,
+    "transferBudget": 100000,
+    "wageBudget": 235000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-savanne-sc",
+    "name": "Savanne SC",
+    "shortName": "Savanne",
+    "countryId": "country:mri",
+    "city": "Souillac",
+    "stadium": "Stade Harry Latour",
+    "capacity": 2000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mri-savanne-sc.png",
+    "reputation": 35,
+    "transferBudget": 90000,
+    "wageBudget": 215000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-entente-boulet-rouge",
+    "name": "Entente Boulet Rouge-Riche Mare Rovers",
+    "shortName": "Boulet Rouge",
+    "countryId": "country:mri",
+    "city": "Flacq",
+    "stadium": "Stade Auguste Vollaire",
+    "capacity": 4000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mri-entente-boulet-rouge.png",
+    "reputation": 34,
+    "transferBudget": 85000,
+    "wageBudget": 195000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mri-chebel-citizens",
+    "name": "Chebel Citizens SC",
+    "shortName": "Chebel Citizens",
+    "countryId": "country:mri",
+    "city": "Beau Bassin",
+    "stadium": "Stade Germain Comarmond",
+    "capacity": 5000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mri-chebel-citizens.png",
+    "reputation": 33,
+    "transferBudget": 75000,
+    "wageBudget": 180000,
+    "competitionId": "competition:mri-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

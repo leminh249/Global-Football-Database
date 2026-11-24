@@ -113,9 +113,8 @@ describe('runTransferWeek', () => {
     expect(youth.every((player) => game.players[player.id].clubId === clubA.id)).toBe(true);
   });
 
-  it('does not sell a club’s only goalkeeper', () => {
+  it('allows a club to sell a goalkeeper while it still has a backup in mid-season', () => {
     const game = gameWith(23, 22, 0);
-    game.players['player:a-1'].position = 'CB';
     game.players['player:b-0'].position = 'CB';
     game.players['player:b-1'].position = 'CB';
 
@@ -126,10 +125,74 @@ describe('runTransferWeek', () => {
       rng: deterministicRng(),
     });
 
-    expect(game.players['player:a-0'].clubId).toBe(clubA.id);
-    expect(Object.values(game.players).filter((player) => (
-      player.clubId === clubA.id && player.position === 'GK'
-    ))).toHaveLength(1);
+    const transfer = game.seasons[0].transfers.find((entry) => entry.playerId === 'player:a-0');
+    expect(transfer).toMatchObject({ fromClubId: clubA.id, toClubId: clubB.id });
+    expect(game.players['player:a-0'].clubId).toBe(clubB.id);
+  });
+
+  it('allows a free agent older than 31 to join during the mid-season window', () => {
+    const game = gameWith(21, 22, 0);
+    const veteran = makePlayer({
+      id: 'player:veteran',
+      clubId: null,
+      birthDate: '1988-04-18',
+      position: 'ST',
+      value: 500_000,
+      salary: 50_000,
+      contractUntilSeason: 2028,
+    });
+    game.players[veteran.id] = veteran;
+    game.seasons[0].freeAgentPlayerIds.push(veteran.id);
+
+    runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    expect(veteran.clubId).toBe(clubA.id);
+  });
+
+  it('allows buying a player older than 31 from another club during the mid-season window', () => {
+    const game = gameWith(21, 24, 0);
+    for (const player of Object.values(game.players)) {
+      if (player.clubId === clubB.id) player.birthDate = '1988-04-18';
+    }
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    const clubToClub = transfers.find((transfer) => (
+      transfer.fromClubId === clubB.id && transfer.toClubId === clubA.id
+    ));
+    expect(clubToClub).toBeDefined();
+    expect(game.players[clubToClub!.playerId!].birthDate).toBe('1988-04-18');
+  });
+
+  it('allows releasing a goalkeeper from an overfull squad that has a backup in mid-season', () => {
+    const game = gameWith(27, 22, 0);
+    const keeper = game.players['player:a-0'];
+    keeper.attributes = {
+      pace: 30, shooting: 30, passing: 30, dribbling: 30,
+      defending: 30, physical: 30, goalkeeping: 30, potential: 80,
+    };
+
+    runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    const releases = game.seasons[0].transfers.filter((transfer) => (
+      transfer.fromClubId === clubA.id && transfer.toClubId === null
+    ));
+    expect(releases.map((transfer) => transfer.playerId)).toContain(keeper.id);
   });
 
   it('does not release a club’s only goalkeeper when trimming an overfull squad', () => {

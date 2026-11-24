@@ -1,0 +1,212 @@
+[
+  {
+    "id": "club:sle-bo-rangers",
+    "name": "Bo Rangers F.C.",
+    "shortName": "Bo Rangers",
+    "countryId": "country:sle",
+    "city": "Bo",
+    "stadium": "Southern Arena",
+    "capacity": 6000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sle-bo-rangers.jpg",
+    "reputation": 48,
+    "transferBudget": 270000,
+    "wageBudget": 630000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-east-end-lions",
+    "name": "East End Lions F.C.",
+    "shortName": "East End Lions",
+    "countryId": "country:sle",
+    "city": "Freetown",
+    "stadium": "National Stadium (Sierra Leone)",
+    "capacity": 45000,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sle-east-end-lions.jpg",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 580000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-mighty-blackpool",
+    "name": "Mighty Blackpool F.C.",
+    "shortName": "Mighty Blackpool",
+    "countryId": "country:sle",
+    "city": "Freetown",
+    "stadium": "National Stadium (Sierra Leone)",
+    "capacity": 45000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sle-mighty-blackpool.jpg",
+    "reputation": 46,
+    "transferBudget": 230000,
+    "wageBudget": 535000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-fc-kallon",
+    "name": "F.C. Kallon",
+    "shortName": "FC Kallon",
+    "countryId": "country:sle",
+    "city": "Freetown",
+    "stadium": "National Stadium (Sierra Leone)",
+    "capacity": 45000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sle-fc-kallon.jpg",
+    "reputation": 45,
+    "transferBudget": 210000,
+    "wageBudget": 490000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-ports-authority-sle",
+    "name": "Ports Authority F.C.",
+    "shortName": "Ports Authority",
+    "countryId": "country:sle",
+    "city": "Freetown",
+    "stadium": "National Stadium (Sierra Leone)",
+    "capacity": 45000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sle-ports-authority-sle.jpg",
+    "reputation": 44,
+    "transferBudget": 195000,
+    "wageBudget": 455000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-diamond-stars",
+    "name": "Diamond Stars F.C.",
+    "shortName": "Diamond Stars",
+    "countryId": "country:sle",
+    "city": "Koidu",
+    "stadium": "Koidu Sports Stadium",
+    "capacity": 5000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#0080FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sle-diamond-stars.png",
+    "reputation": 43,
+    "transferBudget": 180000,
+    "wageBudget": 420000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-kamboi-eagles",
+    "name": "Kamboi Eagles F.C.",
+    "shortName": "Kamboi Eagles",
+    "countryId": "country:sle",
+    "city": "Kenema",
+    "stadium": "Kenema Town Field",
+    "capacity": 5000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#007A33"
+    },
+    "logo": "/assets/clubs/sle-kamboi-eagles.jpg",
+    "reputation": 42,
+    "transferBudget": 165000,
+    "wageBudget": 385000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-bai-bureh-warriors",
+    "name": "Bai Bureh Warriors",
+    "shortName": "Bai Bureh",
+    "countryId": "country:sle",
+    "city": "Port Loko",
+    "stadium": "Port Loko Field",
+    "capacity": 4000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sle-bai-bureh-warriors.jpg",
+    "reputation": 40,
+    "transferBudget": 145000,
+    "wageBudget": 340000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-old-edwardians",
+    "name": "Old Edwardians F.C.",
+    "shortName": "Old Edwardians",
+    "countryId": "country:sle",
+    "city": "Freetown",
+    "stadium": "National Stadium (Sierra Leone)",
+    "capacity": 45000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sle-old-edwardians.jpg",
+    "reputation": 39,
+    "transferBudget": 135000,
+    "wageBudget": 315000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sle-wusum-stars",
+    "name": "Wusum Stars",
+    "shortName": "Wusum Stars",
+    "countryId": "country:sle",
+    "city": "Makeni",
+    "stadium": "Wusum Field",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#007A33",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sle-wusum-stars.jpg",
+    "reputation": 38,
+    "transferBudget": 125000,
+    "wageBudget": 295000,
+    "competitionId": "competition:sle-premier-league",
+    "tier": 1,
+    "promotionHistory": []
+  }
+]

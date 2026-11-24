@@ -11,7 +11,7 @@ import { formatBytes, formatSeasonLabel } from '../../domain/format';
 import { parseExportJson } from '../../domain/schema';
 import type { ImportPreview } from '../../domain/schema';
 import type { GameState } from '../../domain/types';
-import { downloadCareerExport, estimateExportBytes } from '../../lib/exportImport';
+import { estimateExportBytes, exportCareer, readFileText } from '../../lib/exportImport';
 import { deleteCareerDatabase, getStorageEstimate } from '../../lib/storage';
 import { APP_VERSION, SCHEMA_VERSION } from '../../lib/version';
 import { useCareerStore } from '../../store/careerStore';
@@ -42,16 +42,6 @@ function formatDateTime(iso: string): string {
   }).format(date);
 }
 
-function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result ?? ''));
-    reader.onerror = () => reject(reader.error ?? new Error('Could not read the selected file.'));
-    reader.readAsText(file);
-  });
-}
-
 function CareerSummary({ career }: { career: GameState }) {
   const season = career.seasons.find((candidate) => candidate.id === career.currentSeasonId);
   const counts = [
@@ -63,8 +53,20 @@ function CareerSummary({ career }: { career: GameState }) {
   ];
 
   return (
-    <Card title="Career">
-      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <Card>
+      <div className="flex items-start gap-3">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-[var(--text)]">
+            Your world saves itself here. No Save button.
+          </p>
+          <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+            Saved in this browser&apos;s local storage. Clearing browser data or changing the address
+            removes it — keep a JSON copy to move it.
+          </p>
+        </div>
+      </div>
+      <div className="mt-4 grid gap-4 border-t border-[var(--border)] pt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <Input label="Career seed" value={career.seed} readOnly />
         <div>
           <p className="text-sm font-medium text-[var(--text)]">
@@ -154,13 +156,17 @@ export function DataPage() {
     };
   }, []);
 
-  function handleExport() {
+  async function handleExport() {
     if (!career) return;
     setExportError(null);
     setExportStatus(null);
     try {
-      const result = downloadCareerExport(career);
-      setExportStatus(`Exported ${result.filename} (${formatBytes(result.bytes)}).`);
+      const result = await exportCareer(career);
+      setExportStatus(
+        result.method === 'share'
+          ? `Shared ${result.filename} (${formatBytes(result.bytes)}).`
+          : `Exported ${result.filename} (${formatBytes(result.bytes)}).`,
+      );
     } catch (error) {
       setExportError(errorMessage(error));
     }
@@ -294,12 +300,12 @@ export function DataPage() {
     <div className="space-y-6">
       <PageHeader
         title="Data"
-        description="Export a full backup, import a JSON career, start a new world, or clear this browser's saved data."
+        description="Copy a world to a file, open one from a file, or check where this world is saved."
       />
 
-      {career ? (
-        <CareerSummary career={career} />
-      ) : (
+      {career ? <CareerSummary career={career} /> : null}
+
+      {career ? null : (
         <EmptyState
           title="No career loaded"
           description="Create a new career or import an exported JSON file below. Everything stays in this browser."
@@ -308,14 +314,15 @@ export function DataPage() {
 
       <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
         {career ? (
-          <Card title="Export">
+          <Card title="Send this world">
             <p className="text-sm leading-6 text-[var(--muted)]">
-              Download the complete career, including every season and match timeline, as one JSON file.
+              Make one JSON file of the world you are playing. Nothing changes here. On a PC the file
+              downloads; on a phone it opens Android&apos;s share sheet so you can send it to a PC.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Button onClick={handleExport}>
+              <Button className="w-full sm:w-auto" onClick={() => void handleExport()}>
                 <Download className="h-4 w-4" aria-hidden="true" />
-                Export career JSON
+                Export world to JSON
               </Button>
               <span className="text-xs text-[var(--muted)]">
                 Estimated size: {formatBytes(estimate)}
@@ -335,9 +342,9 @@ export function DataPage() {
           </Card>
         ) : null}
 
-        <Card title="Import">
+        <Card title="Open another world">
           <p className="text-sm leading-6 text-[var(--muted)]">
-            Import a previously exported career JSON file. Nothing is replaced until you confirm the preview.
+            Pick a JSON file from another device. We check it and show a preview before anything is replaced.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input
@@ -353,6 +360,7 @@ export function DataPage() {
             <label htmlFor="import-file" className="sr-only">Import career file</label>
             <Button
               variant="secondary"
+              className="w-full sm:w-auto"
               onClick={() => fileInputRef.current?.click()}
               disabled={busy}
             >
@@ -378,115 +386,125 @@ export function DataPage() {
               {importError}
             </p>
           ) : null}
-        </Card>
-
-        <Card title="New career">
-          <p className="text-sm leading-6 text-[var(--muted)]">
-            Start a fresh world from a seed. Players, coaches, assistants, and referees are fictional.
+          <p className="mt-4 text-xs leading-5 text-[var(--muted)]">
+            Want to keep your current world? Use Welcome → Import World instead.
           </p>
-          <div className="mt-4 space-y-4">
-            <Input
-              label="New career seed"
-              value={seed}
-              onChange={(event) => {
-                setSeed(event.target.value);
-                setNewCareerError(null);
-              }}
-              hint="Use words or a UUID; the same seed recreates the same world."
-              disabled={busy}
-            />
-            <Button onClick={handleNewCareerClick} loading={newCareerBusy} disabled={busy}>
-              Create new career
-            </Button>
-          </div>
-          {newCareerError && !newCareerOpen ? (
-            <p role="alert" className="mt-4 text-sm text-red-300">{newCareerError}</p>
-          ) : null}
         </Card>
 
-        <Card title="Storage">
-          {storage ? (
-            <div>
-              <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="text-[var(--muted)]">Browser usage</span>
-                <span className="font-medium tabular-nums text-[var(--text)]">
-                  {formatBytes(storage.usage)} of {formatBytes(storage.quota)}
-                </span>
-              </div>
-              <ProgressBar
-                value={storagePercent}
-                max={100}
-                label="Browser storage usage"
-                className="mt-2"
-              />
-              <p className="mt-2 text-xs text-[var(--muted)]">
-                {storagePercent.toFixed(1)}% of the available quota.
-              </p>
-            </div>
-          ) : (
-            <p className="text-sm text-[var(--muted)]">
-              Storage usage is not available in this browser.
+        <details className="xl:col-span-2">
+          <summary className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 text-sm font-semibold text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]">
+            More options
+          </summary>
+          <div className="mt-3 grid gap-6 md:grid-cols-2">
+          <Card title="New career">
+            <p className="text-sm leading-6 text-[var(--muted)]">
+              Start a fresh world from a seed. Players, coaches, assistants, and referees are fictional.
             </p>
-          )}
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Button
-              variant="secondary"
-              onClick={() => void requestPersistence()}
-              disabled={!persistenceAvailable || persisted === true || storageBusy}
-              loading={storageBusy}
-            >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Request persistent storage
-            </Button>
-            <span className="text-xs text-[var(--muted)]">
-              Persistent storage: {persisted === null ? 'unknown' : persisted ? 'granted' : 'not granted'}
-            </span>
-          </div>
-          {storageError ? (
-            <p role="alert" className="mt-4 text-sm text-red-300">{storageError}</p>
-          ) : null}
-        </Card>
-
-        <Card title="About">
-          <div className="flex items-start gap-3">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-            <div className="space-y-3 text-sm leading-6 text-[var(--muted)]">
-              <p>
-                All players, coaches, assistants, and referees are fictional. Club and competition
-                identities and logos are real where available.
-              </p>
-              <p>
-                Logos are stored locally and their sources are recorded in{' '}
-                <code className="rounded bg-[var(--surface-2)] px-1 py-0.5 text-[var(--text)]">
-                  assets-manifest.json
-                </code>
-                . National flags come from flagcdn.com.
-              </p>
-              <p>This is a local-first app with no backend; your career is stored in this browser.</p>
-              <dl className="grid grid-cols-2 gap-3 text-xs">
-                <div>
-                  <dt className="text-[var(--muted)]">App version</dt>
-                  <dd className="font-medium text-[var(--text)]">{APP_VERSION}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">Schema version</dt>
-                  <dd className="font-medium text-[var(--text)]">{SCHEMA_VERSION}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">Season data</dt>
-                  <dd className="font-medium text-[var(--text)]">2025/26</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">Storage</dt>
-                  <dd className="font-medium text-[var(--text)]">IndexedDB · JSON export</dd>
-                </div>
-              </dl>
+            <div className="mt-4 space-y-4">
+              <Input
+                label="New career seed"
+                value={seed}
+                onChange={(event) => {
+                  setSeed(event.target.value);
+                  setNewCareerError(null);
+                }}
+                hint="Use words or a UUID; the same seed recreates the same world."
+                disabled={busy}
+              />
+              <Button onClick={handleNewCareerClick} loading={newCareerBusy} disabled={busy}>
+                Create new career
+              </Button>
             </div>
+            {newCareerError && !newCareerOpen ? (
+              <p role="alert" className="mt-4 text-sm text-red-300">{newCareerError}</p>
+            ) : null}
+          </Card>
+  
+          <Card title="Storage">
+            {storage ? (
+              <div>
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-[var(--muted)]">Browser usage</span>
+                  <span className="font-medium tabular-nums text-[var(--text)]">
+                    {formatBytes(storage.usage)} of {formatBytes(storage.quota)}
+                  </span>
+                </div>
+                <ProgressBar
+                  value={storagePercent}
+                  max={100}
+                  label="Browser storage usage"
+                  className="mt-2"
+                />
+                <p className="mt-2 text-xs text-[var(--muted)]">
+                  {storagePercent.toFixed(1)}% of the available quota.
+                </p>
+              </div>
+            ) : (
+              <p className="text-sm text-[var(--muted)]">
+                Storage usage is not available in this browser.
+              </p>
+            )}
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Button
+                variant="secondary"
+                onClick={() => void requestPersistence()}
+                disabled={!persistenceAvailable || persisted === true || storageBusy}
+                loading={storageBusy}
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                Request persistent storage
+              </Button>
+              <span className="text-xs text-[var(--muted)]">
+                Persistent storage: {persisted === null ? 'unknown' : persisted ? 'granted' : 'not granted'}
+              </span>
+            </div>
+            {storageError ? (
+              <p role="alert" className="mt-4 text-sm text-red-300">{storageError}</p>
+            ) : null}
+          </Card>
+  
+          <Card title="About">
+            <div className="flex items-start gap-3">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+              <div className="space-y-3 text-sm leading-6 text-[var(--muted)]">
+                <p>
+                  All players, coaches, assistants, and referees are fictional. Club and competition
+                  identities and logos are real where available.
+                </p>
+                <p>
+                  Logos are stored locally and their sources are recorded in{' '}
+                  <code className="rounded bg-[var(--surface-2)] px-1 py-0.5 text-[var(--text)]">
+                    assets-manifest.json
+                  </code>
+                  . National flags come from flagcdn.com.
+                </p>
+                <p>This is a local-first app with no backend; your career is stored in this browser.</p>
+                <dl className="grid grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <dt className="text-[var(--muted)]">App version</dt>
+                    <dd className="font-medium text-[var(--text)]">{APP_VERSION}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Schema version</dt>
+                    <dd className="font-medium text-[var(--text)]">{SCHEMA_VERSION}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Season data</dt>
+                    <dd className="font-medium text-[var(--text)]">2025/26</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[var(--muted)]">Storage</dt>
+                    <dd className="font-medium text-[var(--text)]">IndexedDB · JSON export</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </Card>
           </div>
-        </Card>
+        </details>
 
         {career ? (
-          <Card title="Danger zone">
+          <Card title="Delete this world">
             <div className="flex items-start gap-3">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
               <div>
@@ -501,7 +519,7 @@ export function DataPage() {
                   disabled={busy}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  Delete career
+                  Delete this world
                 </Button>
               </div>
             </div>

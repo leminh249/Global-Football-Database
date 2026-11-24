@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Standing } from '../../domain/types';
+import type { Fixture, Standing } from '../../domain/types';
 import {
   getBestRankedTierRows,
+  normalizeCrossGroupStandings,
   rankTeamsByGroupTier,
   sortCrossGroupStandings,
 } from './crossGroup';
@@ -32,23 +33,85 @@ function row(
   };
 }
 
-describe('sim/international/crossGroup', () => {
-  it('ranks unequal-size group teams fairly by PPG, then GD/game, then GF/game', () => {
-    const fiveTeamGroupRunnerUp = row('nt:senior:country:vie', 'A', 8, 18, 16, 6); // 2.25 PPG, +1.25 GD/g
-    const sixTeamGroupRunnerUp = row('nt:senior:country:tha', 'B', 10, 21, 20, 8); // 2.10 PPG, +1.20 GD/g
-    const tiePpgHigherGd = row('nt:senior:country:irq', 'C', 8, 18, 18, 4); // 2.25 PPG, +1.75 GD/g
+function makeGroupFixture(
+  group: string,
+  homeClubId: string,
+  awayClubId: string,
+  homeScore: number,
+  awayScore: number,
+): Fixture {
+  return {
+    id: `fix:${group}:${homeClubId}:${awayClubId}`,
+    seasonId: '2025-26',
+    competitionId: 'competition:wcq-caf',
+    week: 4,
+    round: 1,
+    date: '2025-09-04',
+    homeClubId,
+    awayClubId,
+    status: 'completed',
+    homeScore,
+    awayScore,
+    matchId: `m:${group}:${homeClubId}:${awayClubId}`,
+    stage: 'group_stage',
+    leg: null,
+    group,
+    wcqRound: 1,
+    isInternational: true,
+    isNeutralVenue: false,
+  };
+}
 
-    const sorted = sortCrossGroupStandings([
-      sixTeamGroupRunnerUp,
-      fiveTeamGroupRunnerUp,
-      tiePpgHigherGd,
-    ]);
+describe('sim/international/crossGroup', () => {
+  it('sorts strictly by Points -> GD -> GF without PPG inversion', () => {
+    const teamA = row('nt:senior:country:gha', 'K', 6, 16, 16, 3); // 16 pts, +13 GD
+    const teamB = row('nt:senior:country:mar', 'A', 4, 12, 14, 1); // 12 pts, +13 GD
+    const teamC = row('nt:senior:country:egy', 'C', 6, 18, 24, 0); // 18 pts, +24 GD
+
+    const sorted = sortCrossGroupStandings([teamB, teamA, teamC]);
 
     expect(sorted.map((r) => r.clubId)).toEqual([
-      'nt:senior:country:irq',
-      'nt:senior:country:vie',
-      'nt:senior:country:tha',
+      'nt:senior:country:egy',
+      'nt:senior:country:gha',
+      'nt:senior:country:mar',
     ]);
+  });
+
+  it('excludes results against bottom-placed teams in larger groups per FIFA rules so every team plays the same count', () => {
+    // Group A (3 teams, 4 matches each): Morocco wins all 4 -> 12 pts, +10 GD
+    // Group C (4 teams, 6 matches each): Egypt wins 2 vs minnow (6-0, 5-0) but draws 2 vs 2nd/3rd -> 14 pts overall, only 8 pts vs top 3!
+    const standings: Standing[] = [
+      row('mar', 'A', 4, 12, 12, 2),
+      row('a2', 'A', 4, 6, 6, 6),
+      row('a3', 'A', 4, 0, 2, 12),
+      row('egy', 'C', 6, 14, 19, 4),
+      row('c2', 'C', 6, 10, 10, 8),
+      row('c3', 'C', 6, 8, 8, 10),
+      row('c4-minnow', 'C', 6, 0, 1, 20),
+    ];
+
+    const fixtures: Fixture[] = [
+      // Group C matches involving top 3 only (4 matches for Egypt: 2W 2D = 8 pts, +2 GD)
+      makeGroupFixture('C', 'egy', 'c2', 1, 0),
+      makeGroupFixture('C', 'c2', 'egy', 1, 1),
+      makeGroupFixture('C', 'egy', 'c3', 2, 1),
+      makeGroupFixture('C', 'c3', 'egy', 1, 1),
+      // Group C matches against bottom-placed c4-minnow (must be discarded!)
+      makeGroupFixture('C', 'egy', 'c4-minnow', 6, 0),
+      makeGroupFixture('C', 'c4-minnow', 'egy', 0, 5),
+    ];
+
+    const { adjusted } = normalizeCrossGroupStandings(standings, fixtures);
+    expect(adjusted).toBe(true);
+
+    const winners = getBestRankedTierRows(standings, 0, 1, undefined, fixtures);
+    expect(winners.map((r) => ({ id: r.clubId, played: r.played, points: r.points }))).toEqual([
+      { id: 'mar', played: 4, points: 12 },
+      { id: 'egy', played: 4, points: 8 },
+    ]);
+    expect(winners[0].adjustedForGroupSize).toBe(true);
+    expect(winners[0].qualified).toBe(true);
+    expect(winners[1].qualified).toBe(false);
   });
 
   it('matches raw points/GD/GF order when all teams played the same number of matches', () => {
@@ -120,14 +183,14 @@ describe('sim/international/crossGroup', () => {
     });
   });
 
-  it('ranks teams across all tiers fairly with PPG normalization', () => {
+  it('ranks teams across all tiers strictly by Points -> GD -> GF', () => {
     const standings: Standing[] = [
-      row('a1', 'A', 8, 20, 16, 4),  // 2.5 PPG
-      row('a2', 'A', 8, 14, 10, 6),  // 1.75 PPG
-      row('b1', 'B', 10, 22, 18, 6), // 2.2 PPG
-      row('b2', 'B', 10, 16, 12, 8), // 1.6 PPG
+      row('a1', 'A', 8, 20, 16, 4),
+      row('a2', 'A', 8, 14, 10, 6),
+      row('b1', 'B', 8, 22, 18, 6),
+      row('b2', 'B', 8, 16, 12, 8),
     ];
 
-    expect(rankTeamsByGroupTier(standings)).toEqual(['a1', 'b1', 'a2', 'b2']);
+    expect(rankTeamsByGroupTier(standings)).toEqual(['b1', 'a1', 'b2', 'a2']);
   });
 });

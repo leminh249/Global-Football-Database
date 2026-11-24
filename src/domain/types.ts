@@ -45,7 +45,7 @@ export type CompetitionFormat =
   | 'u20_groups_of_6'
   | 'wc_qualifier'
   | 'international_friendly';
-export type SeasonPhase = 'regular' | 'offseason';
+export type SeasonPhase = 'regular' | 'midseason' | 'offseason';
 export type FixtureStatus = 'scheduled' | 'completed';
 export type FixtureStage =
   | 'preliminary'
@@ -195,6 +195,8 @@ export interface Player {
   secondNationalityId?: CountryId;
   birthCountryId: CountryId;
   naturalized: boolean;
+  residencyCountryId?: CountryId;
+  residencySeasons?: number;
   position: Position;
   secondaryPositions: Position[];
   foot: Foot;
@@ -371,8 +373,12 @@ export interface Fixture {
   isNeutralVenue?: boolean;
   /** Which WCQ round this fixture belongs to (1 = opening round, 2 = final/play-off round). */
   wcqRound?: 1 | 2;
-  /** National team whose stadium hosts this fixture (Euro / World Cup only). */
+  /** National team whose stadium hosts this fixture (senior international tournaments). */
   venueHostId?: NationalTeamId;
+  /** Stadium name hosting this fixture (multi-stadium tournament venues). */
+  venueStadium?: string;
+  /** City hosting this fixture (multi-stadium tournament venues). */
+  venueCity?: string;
 }
 
 export interface LineupAbsence {
@@ -462,6 +468,7 @@ export interface Transfer {
 
 export interface TournamentDraw {
   hosts: NationalTeamId[];
+  pots?: NationalTeamId[][];
   groups: Record<string, NationalTeamId[]>;
 }
 
@@ -470,6 +477,7 @@ export interface Season {
   year: number;
   currentWeek: number;
   phase: SeasonPhase;
+  midseasonWeek: number;
   offseasonWeek: number;
   competitionClubs: Record<CompetitionId, ClubId[]>;
   continentalStages: Record<CompetitionId, ContinentalStage>;

@@ -80,8 +80,29 @@ describe('TournamentDrawPanel', () => {
     expect(screen.getByText(/country:bb Stadium/)).toBeTruthy();
     expect(screen.getByText('Group A')).toBeTruthy();
     expect(screen.getByText('Group B')).toBeTruthy();
+    expect(screen.getByText('A1')).toBeTruthy();
+    expect(screen.getByText('A2')).toBeTruthy();
+    expect(screen.getByText('B1')).toBeTruthy();
+    expect(screen.getByText('B2')).toBeTruthy();
     expect(screen.getAllByText('ccland').length).toBeGreaterThan(0);
     expect(screen.getAllByText('ddland').length).toBeGreaterThan(0);
+  });
+
+  it('renders draw pots when pots are stored on the draw', () => {
+    const { game, season } = drawState(true);
+    season.tournamentDraws![WC].pots = [
+      [team('country:aa').id, team('country:bb').id],
+      [team('country:cc').id, team('country:dd').id],
+    ];
+    render(
+      <MemoryRouter>
+        <TournamentDrawPanel game={game} season={season} competition={game.competitions[WC]} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Pots')).toBeTruthy();
+    expect(screen.getByText('Pot 1')).toBeTruthy();
+    expect(screen.getByText('Pot 2')).toBeTruthy();
   });
 
   it('shows a pending message before the draw', () => {
@@ -119,6 +140,17 @@ describe('getFixtureVenueLabel', () => {
   it('returns null when no venue host is recorded', () => {
     const { game } = drawState(true);
     expect(getFixtureVenueLabel(game, makeFixture())).toBeNull();
+  });
+
+  it('prefers fixture-specific venueStadium and venueCity over host default stadium', () => {
+    const { game } = drawState(true);
+    const fixture = makeFixture({
+      venueHostId: team('country:aa').id,
+      venueStadium: 'Olympic Arena',
+      venueCity: 'North City',
+    });
+
+    expect(getFixtureVenueLabel(game, fixture)).toBe('Olympic Arena · North City');
   });
 
   it('falls back to a national stadium for a legacy host without a stadium', () => {

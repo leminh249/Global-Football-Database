@@ -38,6 +38,30 @@ describe('DataPage', () => {
     expect(replaceCareer).not.toHaveBeenCalled();
   });
 
+  it('puts transfer actions first and the destructive action last', () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+
+    const cardTitles = screen.getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(cardTitles.slice(0, 2)).toEqual(['Send this world', 'Open another world']);
+    expect(cardTitles.at(-1)).toBe('Delete this world');
+    expect(screen.getByText('More options')).toBeInTheDocument();
+  });
+
+  it('explains that the world saves itself and where it is stored', () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+
+    expect(screen.getByText(/saves itself here/i)).toBeInTheDocument();
+    expect(screen.getByText(/clearing browser data/i)).toBeInTheDocument();
+  });
+
+  it('distinguishes replacing a world from adding one at the welcome screen', () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+
+    expect(screen.getByText(/keep your current world/i)).toBeInTheDocument();
+    expect(screen.getByText(/welcome → import world/i)).toBeInTheDocument();
+  });
+
   it('previews a valid import and confirms the replacement', async () => {
     render(<MemoryRouter><DataPage /></MemoryRouter>);
     const envelope = createExportEnvelope(career, '0.1.0', '2026-10-29T12:00:00.000Z');
