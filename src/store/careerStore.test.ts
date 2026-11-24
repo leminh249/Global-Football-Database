@@ -114,7 +114,14 @@ describe('career store actions', () => {
 
     const worldId = useCareerStore.getState().currentWorldId!;
     expect(setWorldCreatedBy).toHaveBeenCalledWith(worldId, 'user-1');
+    expect(enqueueWorldSync).toHaveBeenCalledWith(worldId);
     expect(syncWorld).toHaveBeenCalledWith(worldId, { allowUnlinked: true });
+    expect(setWorldCreatedBy.mock.invocationCallOrder[0]).toBeLessThan(
+      enqueueWorldSync.mock.invocationCallOrder[0],
+    );
+    expect(enqueueWorldSync.mock.invocationCallOrder[0]).toBeLessThan(
+      syncWorld.mock.invocationCallOrder[0],
+    );
   });
 
   it('does not record a creator or sync when signed out', async () => {
@@ -316,6 +323,18 @@ describe('career store actions', () => {
     expect(saveCareer).not.toHaveBeenCalled();
   });
 
+  it('does not carry a stale name into a new world created by import', async () => {
+    const state = makeGameState();
+    saveWorld.mockResolvedValue(undefined);
+    useCareerStore.setState({ currentWorldId: null, currentWorldName: 'Stale World' });
+
+    await useCareerStore.getState().replaceCareer(state);
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(useCareerStore.getState().currentWorldName).toBe('New World');
+    expect(saveWorld).toHaveBeenCalledWith(worldId, 'New World', state);
+  });
+
   it('records the creator and explicitly syncs an imported world when signed in', async () => {
     const state = makeGameState();
     authUser = { id: 'user-3' };
@@ -325,7 +344,14 @@ describe('career store actions', () => {
 
     const worldId = useCareerStore.getState().currentWorldId!;
     expect(setWorldCreatedBy).toHaveBeenCalledWith(worldId, 'user-3');
+    expect(enqueueWorldSync).toHaveBeenCalledWith(worldId);
     expect(syncWorld).toHaveBeenCalledWith(worldId, { allowUnlinked: true });
+    expect(setWorldCreatedBy.mock.invocationCallOrder[0]).toBeLessThan(
+      enqueueWorldSync.mock.invocationCallOrder[0],
+    );
+    expect(enqueueWorldSync.mock.invocationCallOrder[0]).toBeLessThan(
+      syncWorld.mock.invocationCallOrder[0],
+    );
   });
 
   it('runs multi-week batch simulation, updates progress, and saves once upon completion', async () => {

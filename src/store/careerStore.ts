@@ -84,15 +84,18 @@ function newWorldId(): string {
 export const useCareerStore = create<CareerStore>((set, get) => {
   const persistWorld = async (
     state: GameState,
-    worldId = get().currentWorldId ?? newWorldId(),
+    options: { worldId?: string; worldName?: string; creatorUserId?: string } = {},
   ): Promise<void> => {
+    const worldId = options.worldId ?? get().currentWorldId ?? newWorldId();
     if (!worldId) {
       await saveCareer(state);
       return;
     }
     const isNewWorld = get().currentWorldId !== worldId;
-    if (isNewWorld) set({ currentWorldId: worldId });
-    await saveWorld(worldId, get().currentWorldName || 'New World', state);
+    const worldName = options.worldName ?? (isNewWorld ? 'New World' : get().currentWorldName || 'New World');
+    if (isNewWorld) set({ currentWorldId: worldId, currentWorldName: worldName });
+    await saveWorld(worldId, worldName, state);
+    if (options.creatorUserId) await setWorldCreatedBy(worldId, options.creatorUserId);
     if (isNewWorld) set({ savedWorlds: await listSavedWorlds() });
     void useCloudStore.getState().enqueueWorldSync(worldId);
   };
@@ -123,13 +126,14 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       });
 
       try {
-        await persistWorld(response.state, worldId);
-        set({ savedWorlds: await listSavedWorlds(), status: 'ready', error: null });
         const user = useAuthStore.getState().user;
-        if (user) {
-          await setWorldCreatedBy(worldId, user.id);
-          void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
-        }
+        await persistWorld(response.state, {
+          worldId,
+          worldName,
+          creatorUserId: user?.id,
+        });
+        set({ savedWorlds: await listSavedWorlds(), status: 'ready', error: null });
+        if (user) void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
       } catch {
         set({ status: 'ready', error: SAVE_WARNING });
       }
@@ -381,16 +385,11 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ status: 'simulating', error: null });
       try {
         const normalized = normalizeCareerDisplayNames(career);
-        const hadWorldId = Boolean(get().currentWorldId);
         const worldId = get().currentWorldId ?? newWorldId();
-        await persistWorld(normalized, worldId);
-        if (!hadWorldId) set({ currentWorldName: 'New World' });
-        getSimulationClient().syncState(toWorkerState(normalized));
         const user = useAuthStore.getState().user;
-        if (user) {
-          await setWorldCreatedBy(worldId, user.id);
-          void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
-        }
+        await persistWorld(normalized, { worldId, creatorUserId: user?.id });
+        getSimulationClient().syncState(toWorkerState(normalized));
+        if (user) void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
