@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test -- --no-file-parallelism
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
 
   windows:
     needs: verify
