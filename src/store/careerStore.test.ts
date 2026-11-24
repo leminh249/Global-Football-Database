@@ -16,6 +16,10 @@ const loadWorld = vi.fn();
 const deleteWorld = vi.fn();
 const getActiveWorldId = vi.fn();
 const setActiveWorldId = vi.fn();
+const setWorldCreatedBy = vi.fn();
+const enqueueWorldSync = vi.fn();
+const syncWorld = vi.fn();
+let authUser: { id: string } | null = null;
 
 vi.mock('../lib/storage', () => ({
   saveCareer: (...args: unknown[]) => saveCareer(...args),
@@ -27,6 +31,15 @@ vi.mock('../lib/storage', () => ({
   deleteWorld: (...args: unknown[]) => deleteWorld(...args),
   getActiveWorldId: (...args: unknown[]) => getActiveWorldId(...args),
   setActiveWorldId: (...args: unknown[]) => setActiveWorldId(...args),
+  setWorldCreatedBy: (...args: unknown[]) => setWorldCreatedBy(...args),
+}));
+
+vi.mock('./cloudStore', () => ({
+  useCloudStore: { getState: () => ({ enqueueWorldSync, syncWorld }) },
+}));
+
+vi.mock('./authStore', () => ({
+  useAuthStore: { getState: () => ({ user: authUser }) },
 }));
 
 beforeEach(() => {
@@ -36,9 +49,14 @@ beforeEach(() => {
   loadCareer.mockReset();
   clearCareer.mockReset();
   saveWorld.mockReset();
+  listSavedWorlds.mockReset();
+  setWorldCreatedBy.mockReset();
+  enqueueWorldSync.mockReset();
+  syncWorld.mockReset();
+  authUser = null;
   useCareerStore.setState({
     career: null, status: 'ready', error: null, restoredFromBackup: false,
-    currentWorldId: null, currentWorldName: '',
+    currentWorldId: null, currentWorldName: '', savedWorlds: [],
   });
 });
 
@@ -68,15 +86,61 @@ describe('career store helpers', () => {
 });
 
 describe('career store actions', () => {
-  it('creates a career, saves it, and exposes it', async () => {
+  it('creates a world-backed career with an active pointer and exposes it', async () => {
     const state = makeGameState();
     request.mockResolvedValue({ id: 1, ok: true, state });
-    saveCareer.mockResolvedValue(undefined);
+    saveWorld.mockResolvedValue(undefined);
+    listSavedWorlds.mockResolvedValue([]);
+
     await useCareerStore.getState().createCareer('seed-1');
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(worldId).toMatch(/^world:\d+:[a-z0-9]+$/);
     expect(request).toHaveBeenCalledWith({ type: 'new-game', seed: 'seed-1' });
-    expect(saveCareer).toHaveBeenCalledWith(state);
+    expect(saveWorld).toHaveBeenCalledWith(worldId, 'New World', state);
+    expect(saveCareer).not.toHaveBeenCalled();
     expect(useCareerStore.getState().career).toEqual(state);
     expect(useCareerStore.getState().status).toBe('ready');
+  });
+
+  it('records the creator and explicitly syncs a new world when signed in', async () => {
+    const state = makeGameState();
+    authUser = { id: 'user-1' };
+    request.mockResolvedValue({ id: 1, ok: true, state });
+    saveWorld.mockResolvedValue(undefined);
+    listSavedWorlds.mockResolvedValue([]);
+
+    await useCareerStore.getState().createCareer('seed-1');
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(setWorldCreatedBy).toHaveBeenCalledWith(worldId, 'user-1');
+    expect(syncWorld).toHaveBeenCalledWith(worldId, { allowUnlinked: true });
+  });
+
+  it('does not record a creator or sync when signed out', async () => {
+    const state = makeGameState();
+    request.mockResolvedValue({ id: 1, ok: true, state });
+    saveWorld.mockResolvedValue(undefined);
+    listSavedWorlds.mockResolvedValue([]);
+
+    await useCareerStore.getState().createCareer('seed-1');
+
+    expect(setWorldCreatedBy).not.toHaveBeenCalled();
+    expect(syncWorld).not.toHaveBeenCalled();
+  });
+
+  it('records the creator and explicitly syncs a named world when signed in', async () => {
+    const state = makeGameState();
+    authUser = { id: 'user-2' };
+    request.mockResolvedValue({ id: 1, ok: true, state });
+    saveWorld.mockResolvedValue(undefined);
+    listSavedWorlds.mockResolvedValue([]);
+
+    await useCareerStore.getState().createNamedCareer('Named World', 'seed-2');
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(setWorldCreatedBy).toHaveBeenCalledWith(worldId, 'user-2');
+    expect(syncWorld).toHaveBeenCalledWith(worldId, { allowUnlinked: true });
   });
 
   it('keeps the previous career when the worker fails', async () => {
@@ -88,6 +152,19 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career).toEqual(state);
     expect(useCareerStore.getState().error).toMatch(/simulation failed/i);
     expect(useCareerStore.getState().status).toBe('ready');
+  });
+
+  it('queues a sync after advancing a week', async () => {
+    const state = makeGameState();
+    useCareerStore.setState({ career: state, currentWorldId: 'world-week', currentWorldName: 'Week World' });
+    request.mockResolvedValue({ id: 1, ok: true, state });
+    saveWorld.mockResolvedValue(undefined);
+
+    await useCareerStore.getState().advanceWeek();
+
+    await vi.waitFor(() => {
+      expect(enqueueWorldSync).toHaveBeenCalledWith('world-week');
+    });
   });
 
   it('creates a named career with custom world name, loads and deletes named careers', async () => {
@@ -115,8 +192,9 @@ describe('career store actions', () => {
     await useCareerStore.getState().createNamedCareer('V-League Glory', 'custom-seed');
     expect(request).toHaveBeenCalledWith({ type: 'new-game', seed: 'custom-seed' });
     expect(saveWorld).toHaveBeenCalledWith(expect.any(String), 'V-League Glory', state);
+    expect(saveCareer).not.toHaveBeenCalled();
     expect(useCareerStore.getState().currentWorldName).toBe('V-League Glory');
-    expect(useCareerStore.getState().currentWorldId).toBeTruthy();
+    expect(useCareerStore.getState().currentWorldId).toMatch(/^world:\d+:[a-z0-9]+$/);
 
     loadWorld.mockResolvedValue({
       record: {
@@ -168,6 +246,9 @@ describe('career store actions', () => {
     useCareerStore.getState().exitToCareerHub();
 
     expect(saveWorld).toHaveBeenCalledWith('world-ongoing', 'Ongoing World', state);
+    await vi.waitFor(() => {
+      expect(enqueueWorldSync).toHaveBeenCalledWith('world-ongoing');
+    });
     expect(useCareerStore.getState().career).toBeNull();
     expect(useCareerStore.getState().currentWorldId).toBe('world-ongoing');
     expect(useCareerStore.getState().currentWorldName).toBe('Ongoing World');
@@ -217,6 +298,34 @@ describe('career store actions', () => {
 
     expect(useCareerStore.getState().career?.players['player:eng-001'].displayName).toBe('Sam Green');
     expect(saveWorld).toHaveBeenCalledWith('world-import', 'Imported', state);
+    await vi.waitFor(() => {
+      expect(enqueueWorldSync).toHaveBeenCalledWith('world-import');
+    });
+  });
+
+  it('creates a new world when importing without a current world', async () => {
+    const state = makeGameState();
+    saveWorld.mockResolvedValue(undefined);
+
+    await useCareerStore.getState().replaceCareer(state);
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(worldId).toMatch(/^world:\d+:[a-z0-9]+$/);
+    expect(worldId).not.toBe('legacy-world');
+    expect(saveWorld).toHaveBeenCalledWith(worldId, expect.any(String), expect.any(Object));
+    expect(saveCareer).not.toHaveBeenCalled();
+  });
+
+  it('records the creator and explicitly syncs an imported world when signed in', async () => {
+    const state = makeGameState();
+    authUser = { id: 'user-3' };
+    saveWorld.mockResolvedValue(undefined);
+
+    await useCareerStore.getState().replaceCareer(state);
+
+    const worldId = useCareerStore.getState().currentWorldId!;
+    expect(setWorldCreatedBy).toHaveBeenCalledWith(worldId, 'user-3');
+    expect(syncWorld).toHaveBeenCalledWith(worldId, { allowUnlinked: true });
   });
 
   it('runs multi-week batch simulation, updates progress, and saves once upon completion', async () => {
@@ -260,6 +369,9 @@ describe('career store actions', () => {
       expect.any(Function),
     );
     expect(saveWorld).toHaveBeenCalledTimes(1);
+    await vi.waitFor(() => {
+      expect(enqueueWorldSync).toHaveBeenCalledWith('world-batch');
+    });
     expect(useCareerStore.getState().career?.seasons[0].currentWeek).toBe(6);
     expect(useCareerStore.getState().simulationProgress).toBeNull();
     expect(useCareerStore.getState().status).toBe('ready');
@@ -330,6 +442,9 @@ describe('applyWorldEdit', () => {
       }),
     );
     expect(syncState).toHaveBeenCalledWith(toWorkerState(useCareerStore.getState().career!));
+    await vi.waitFor(() => {
+      expect(enqueueWorldSync).toHaveBeenCalledWith('world-edit');
+    });
   });
 
   it('requires a loaded career and currentWorldId', async () => {

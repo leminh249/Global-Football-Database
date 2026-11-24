@@ -13,9 +13,12 @@ import {
   loadWorld,
   saveCareer,
   saveWorld,
+  setWorldCreatedBy,
   type SavedWorldSummary,
 } from '../lib/storage';
 import type { SimulationCommand } from '../sim/workerProtocol';
+import { useAuthStore } from './authStore';
+import { useCloudStore } from './cloudStore';
 
 export type CareerStatus = 'loading' | 'ready' | 'simulating' | 'error';
 
@@ -74,7 +77,67 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
+function newWorldId(): string {
+  return `world:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
+}
+
 export const useCareerStore = create<CareerStore>((set, get) => {
+  const persistWorld = async (
+    state: GameState,
+    worldId = get().currentWorldId ?? newWorldId(),
+  ): Promise<void> => {
+    if (!worldId) {
+      await saveCareer(state);
+      return;
+    }
+    const isNewWorld = get().currentWorldId !== worldId;
+    if (isNewWorld) set({ currentWorldId: worldId });
+    await saveWorld(worldId, get().currentWorldName || 'New World', state);
+    if (isNewWorld) set({ savedWorlds: await listSavedWorlds() });
+    void useCloudStore.getState().enqueueWorldSync(worldId);
+  };
+
+  const createWorldCareer = async (name: string, seed: string): Promise<void> => {
+    const trimmedSeed = seed.trim();
+    if (!trimmedSeed) {
+      set({ error: 'Enter a seed to create a career' });
+      return;
+    }
+    const worldName = name.trim() || 'New World';
+    const worldId = newWorldId();
+
+    set({ status: 'simulating', error: null });
+
+    try {
+      const response = await getSimulationClient().request({ type: 'new-game', seed: trimmedSeed });
+      if (!response.ok) {
+        set({ status: 'ready', error: response.error });
+        return;
+      }
+
+      set({
+        career: response.state,
+        currentWorldId: worldId,
+        currentWorldName: worldName,
+        restoredFromBackup: false,
+      });
+
+      try {
+        await persistWorld(response.state, worldId);
+        set({ savedWorlds: await listSavedWorlds(), status: 'ready', error: null });
+        const user = useAuthStore.getState().user;
+        if (user) {
+          await setWorldCreatedBy(worldId, user.id);
+          void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
+        }
+      } catch {
+        set({ status: 'ready', error: SAVE_WARNING });
+      }
+    } catch (error) {
+      set({ status: 'ready', error: errorMessage(error) });
+    }
+  };
+
   const runCommand = async (command: (career: GameState) => SimulationCommand): Promise<void> => {
     const career = get().career;
     if (!career) {
@@ -95,13 +158,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ career: next });
 
       try {
-        const worldId = get().currentWorldId;
-        const worldName = get().currentWorldName;
-        if (worldId) {
-          await saveWorld(worldId, worldName, next);
-        } else {
-          await saveCareer(next);
-        }
+        await persistWorld(next);
         set({ status: 'ready', error: null });
       } catch {
         set({ status: 'ready', error: SAVE_WARNING });
@@ -192,69 +249,11 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     },
 
     async createCareer(seed) {
-      const trimmed = seed.trim();
-      if (!trimmed) {
-        set({ error: 'Enter a seed to create a career' });
-        return;
-      }
-
-      set({ status: 'simulating', error: null });
-
-      try {
-        const response = await getSimulationClient().request({ type: 'new-game', seed: trimmed });
-        if (!response.ok) {
-          set({ status: 'ready', error: response.error });
-          return;
-        }
-
-        set({ career: response.state, restoredFromBackup: false });
-
-        try {
-          await saveCareer(response.state);
-          set({ status: 'ready', error: null });
-        } catch {
-          set({ status: 'ready', error: SAVE_WARNING });
-        }
-      } catch (error) {
-        set({ status: 'ready', error: errorMessage(error) });
-      }
+      await createWorldCareer('New World', seed);
     },
 
     async createNamedCareer(name, seed) {
-      const trimmedSeed = seed.trim();
-      if (!trimmedSeed) {
-        set({ error: 'Enter a seed to create a career' });
-        return;
-      }
-      const worldName = name.trim() || 'New World';
-      const worldId = `world:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
-
-      set({ status: 'simulating', error: null });
-
-      try {
-        const response = await getSimulationClient().request({ type: 'new-game', seed: trimmedSeed });
-        if (!response.ok) {
-          set({ status: 'ready', error: response.error });
-          return;
-        }
-
-        set({
-          career: response.state,
-          currentWorldId: worldId,
-          currentWorldName: worldName,
-          restoredFromBackup: false,
-        });
-
-        try {
-          await saveWorld(worldId, worldName, response.state);
-          const worlds = await listSavedWorlds();
-          set({ savedWorlds: worlds, status: 'ready', error: null });
-        } catch {
-          set({ status: 'ready', error: SAVE_WARNING });
-        }
-      } catch (error) {
-        set({ status: 'ready', error: errorMessage(error) });
-      }
+      await createWorldCareer(name, seed);
     },
 
     async loadNamedCareer(worldId) {
@@ -306,10 +305,8 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     },
 
     exitToCareerHub() {
-      const { currentWorldId, currentWorldName, career } = get();
-      if (currentWorldId && career) {
-        void saveWorld(currentWorldId, currentWorldName, career);
-      }
+      const career = get().career;
+      if (career) void persistWorld(career).catch(() => undefined);
       set({ career: null });
     },
 
@@ -370,13 +367,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         set({ career: next, simulationProgress: null });
 
         try {
-          const worldId = get().currentWorldId;
-          const worldName = get().currentWorldName;
-          if (worldId) {
-            await saveWorld(worldId, worldName, next);
-          } else {
-            await saveCareer(next);
-          }
+          await persistWorld(next);
           set({ status: 'ready', error: null });
         } catch {
           set({ status: 'ready', error: SAVE_WARNING });
@@ -390,10 +381,16 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ status: 'simulating', error: null });
       try {
         const normalized = normalizeCareerDisplayNames(career);
-        const worldId = get().currentWorldId ?? 'legacy-world';
-        const worldName = get().currentWorldName || 'My World';
-        await saveWorld(worldId, worldName, normalized);
+        const hadWorldId = Boolean(get().currentWorldId);
+        const worldId = get().currentWorldId ?? newWorldId();
+        await persistWorld(normalized, worldId);
+        if (!hadWorldId) set({ currentWorldName: 'New World' });
         getSimulationClient().syncState(toWorkerState(normalized));
+        const user = useAuthStore.getState().user;
+        if (user) {
+          await setWorldCreatedBy(worldId, user.id);
+          void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
+        }
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
         set({ status: 'ready', error: errorMessage(error) });
@@ -401,7 +398,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     },
 
     async applyWorldEdit(edit) {
-      const { career, currentWorldId, currentWorldName, status } = get();
+      const { career, currentWorldId, status } = get();
       if (!career || !currentWorldId) {
         set({ error: 'Load a world before editing' });
         return false;
@@ -416,7 +413,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         edit(next);
         next.updatedAt = new Date().toISOString();
         assertReferentialIntegrity(next);
-        await saveWorld(currentWorldId, currentWorldName, next);
+        await persistWorld(next);
         getSimulationClient().syncState(toWorkerState(next));
         set({ career: next, status: 'ready', error: null });
         return true;
