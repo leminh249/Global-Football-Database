@@ -471,7 +471,9 @@ export function DataPage() {
                 </code>
                 . National flags come from flagcdn.com.
               </p>
-              <p>This is a local-first app with no backend; your career is stored in this browser.</p>
+              <p>
+                This is a local-first app with optional cloud sync; your career is stored in this browser.
+              </p>
               <dl className="grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <dt className="text-[var(--muted)]">App version</dt>

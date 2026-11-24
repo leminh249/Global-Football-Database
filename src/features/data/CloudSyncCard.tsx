@@ -1,27 +1,71 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Button, Card, Input } from '../../components/ui';
+import { Button, Card, Input, Modal } from '../../components/ui';
+import type { CloudWorldSummary } from '../../lib/cloudApi';
 import { useAuthStore } from '../../store/authStore';
+import { useCareerStore } from '../../store/careerStore';
+import { useCloudStore } from '../../store/cloudStore';
+import type { WorldSyncStatus } from '../../store/cloudStore';
 
 type Mode = 'login' | 'register';
+type ConflictAction = 'overwrite-cloud' | 'download-cloud' | 'download-cloud-fork';
+
+const STATUS_LABELS: Record<WorldSyncStatus, string> = {
+  synced: 'Synced',
+  pending: 'Pending sync',
+  syncing: 'Syncing…',
+  offline: 'Offline',
+  conflict: 'Conflict',
+  'blocked-account': 'Account mismatch',
+  error: 'Sync error',
+};
 
 export function CloudSyncCard() {
   const user = useAuthStore((state) => state.user);
   const status = useAuthStore((state) => state.status);
-  const init = useAuthStore((state) => state.init);
+  const authInit = useAuthStore((state) => state.init);
   const login = useAuthStore((state) => state.login);
   const register = useAuthStore((state) => state.register);
   const logout = useAuthStore((state) => state.logout);
+
+  const currentWorldId = useCareerStore((state) => state.currentWorldId);
+  const savedWorlds = useCareerStore((state) => state.savedWorlds);
+
+  const worlds = useCloudStore((state) => state.worlds);
+  const statusByWorld = useCloudStore((state) => state.statusByWorld);
+  const preparing = useCloudStore((state) => state.preparing);
+  const conflict = useCloudStore((state) => state.conflict);
+  const validationFailure = useCloudStore((state) => state.validationFailure);
+  const cloudInit = useCloudStore((state) => state.init);
+  const flushWorldSync = useCloudStore((state) => state.flushWorldSync);
+  const syncAllLocalWorlds = useCloudStore((state) => state.syncAllLocalWorlds);
+  const downloadCloudWorld = useCloudStore((state) => state.downloadCloudWorld);
+  const deleteCloudWorld = useCloudStore((state) => state.deleteCloudWorld);
+  const resolveConflict = useCloudStore((state) => state.resolveConflict);
+  const clearConflict = useCloudStore((state) => state.clearConflict);
+  const downloadPreviousSnapshot = useCloudStore((state) => state.downloadPreviousSnapshot);
+  const clearValidationFailure = useCloudStore((state) => state.clearValidationFailure);
+  const unlinkCloudWorld = useCloudStore((state) => state.unlinkCloudWorld);
 
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<CloudWorldSummary | null>(null);
+  // Validation failures carry only a message, so remember which cloud world
+  // the user last touched to give the recovery action a target.
+  const [lastWorldId, setLastWorldId] = useState<string | null>(null);
+
+  const userId = user?.id;
+  useEffect(() => {
+    void authInit();
+  }, [authInit]);
 
   useEffect(() => {
-    void init();
-  }, [init]);
+    if (status !== 'signed-in' || !userId) return;
+    void cloudInit();
+  }, [status, userId, cloudInit]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,6 +81,40 @@ export function CloudSyncCard() {
     } finally {
       setBusy(false);
     }
+  }
+
+  const currentStatus = currentWorldId ? statusByWorld[currentWorldId] : undefined;
+  const syncDisabled = preparing || currentStatus === 'syncing';
+  const blockedWorldId =
+    Object.entries(statusByWorld).find(([, value]) => value === 'blocked-account')?.[0] ??
+    (currentStatus === 'blocked-account' ? currentWorldId : null);
+  const recoveryWorldId =
+    conflict?.worldId ?? lastWorldId ?? currentWorldId ?? worlds[0]?.id ?? null;
+
+  function handleSyncNow() {
+    if (currentWorldId) void flushWorldSync(currentWorldId);
+    else void syncAllLocalWorlds();
+  }
+
+  function handleDownload(world: CloudWorldSummary) {
+    setLastWorldId(world.id);
+    void downloadCloudWorld(world.id);
+  }
+
+  function handleDelete() {
+    if (!deleteTarget) return;
+    const { id, revision } = deleteTarget;
+    setDeleteTarget(null);
+    void deleteCloudWorld(id, revision);
+  }
+
+  function handleResolve(action: ConflictAction) {
+    if (conflict && action !== 'overwrite-cloud') setLastWorldId(conflict.worldId);
+    void resolveConflict(action);
+  }
+
+  function handlePreviousSnapshot() {
+    if (recoveryWorldId) void downloadPreviousSnapshot(recoveryWorldId);
   }
 
   let body;
@@ -55,10 +133,92 @@ export function CloudSyncCard() {
   } else if (status === 'signed-in') {
     body = (
       <div className="space-y-4">
-        <p className="text-sm text-[var(--muted)]">
-          Signed in as <span className="font-medium text-[var(--text)]">{user?.email}</span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-[var(--muted)]">
+            Signed in as <span className="font-medium text-[var(--text)]">{user?.email}</span>
+          </p>
+          <Button variant="secondary" onClick={() => void logout()}>Sign out</Button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={handleSyncNow} disabled={syncDisabled}>Sync now</Button>
+          {currentWorldId ? (
+            <p role="status" className="text-sm text-[var(--muted)]">
+              Current world:{' '}
+              <span className="font-medium text-[var(--text)]">
+                {STATUS_LABELS[currentStatus ?? 'pending']}
+              </span>
+            </p>
+          ) : null}
+        </div>
+
+        <div>
+          <p className="text-sm text-[var(--muted)]">
+            This device has {savedWorlds.length} local world{savedWorlds.length === 1 ? '' : 's'}.
+          </p>
+          <Button
+            variant="secondary"
+            className="mt-2"
+            onClick={() => void syncAllLocalWorlds()}
+            disabled={syncDisabled}
+          >
+            Sync local worlds
+          </Button>
+        </div>
+
+        <p className="text-xs text-[var(--muted)]">
+          Local data is never deleted. Cloud copies are not deleted by local actions.
         </p>
-        <Button variant="secondary" onClick={() => void logout()}>Sign out</Button>
+
+        {blockedWorldId ? (
+          <div role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+            <p className="text-sm text-amber-100">
+              This world is linked to a different cloud account. Unlink it to sync here. Local worlds stay untouched.
+            </p>
+            <Button
+              variant="secondary"
+              className="mt-2"
+              disabled={preparing}
+              onClick={() => void unlinkCloudWorld(blockedWorldId)}
+            >
+              Unlink
+            </Button>
+          </div>
+        ) : null}
+
+        {worlds.length > 0 ? (
+          <div>
+            <h3 className="text-sm font-medium text-[var(--text)]">Cloud worlds</h3>
+            <ul className="mt-2 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
+              {worlds.map((world) => (
+                <li key={world.id} className="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
+                  <div>
+                    <p className="text-sm font-medium text-[var(--text)]">{world.name}</p>
+                    <p className="text-xs text-[var(--muted)]">Revision {world.revision}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={preparing || statusByWorld[world.id] === 'syncing'}
+                      onClick={() => handleDownload(world)}
+                    >
+                      Download
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      disabled={preparing || statusByWorld[world.id] === 'syncing'}
+                      onClick={() => setDeleteTarget(world)}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     );
   } else {
@@ -108,6 +268,68 @@ export function CloudSyncCard() {
   return (
     <section id="cloud-sync">
       <Card title="Cloud sync">{body}</Card>
+
+      <Modal
+        open={deleteTarget !== null}
+        onClose={() => setDeleteTarget(null)}
+        title="Delete cloud copy?"
+        description={`Deletes only the cloud copy of ${deleteTarget?.name ?? ''} at revision ${deleteTarget?.revision ?? 0}.`}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+            <Button variant="danger" onClick={handleDelete} disabled={preparing}>Delete cloud copy</Button>
+          </>
+        }
+      >
+        <p className="text-sm text-[var(--muted)]">Local data is not deleted.</p>
+      </Modal>
+
+      <Modal
+        open={conflict !== null}
+        onClose={() => clearConflict()}
+        title="Sync conflict"
+        description={conflict ? `The cloud copy is at revision ${conflict.cloud.revision}.` : undefined}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => clearConflict()}>Cancel</Button>
+            <Button variant="secondary" onClick={() => handleResolve('overwrite-cloud')} disabled={preparing}>
+              Keep this device
+            </Button>
+            <Button onClick={() => handleResolve('download-cloud')} disabled={preparing}>
+              Download cloud
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-[var(--muted)]">Choose which copy to keep. Local data is never deleted.</p>
+        <Button
+          size="sm"
+          variant="secondary"
+          className="mt-3"
+          disabled={preparing}
+          onClick={() => handleResolve('download-cloud-fork')}
+        >
+          Always fork from cloud
+        </Button>
+      </Modal>
+
+      <Modal
+        open={validationFailure !== null}
+        onClose={() => clearValidationFailure()}
+        title="Download blocked"
+        description="The cloud snapshot failed local validation."
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => clearValidationFailure()}>Dismiss</Button>
+            <Button onClick={handlePreviousSnapshot} disabled={!recoveryWorldId || preparing}>
+              Download previous snapshot
+            </Button>
+          </>
+        }
+      >
+        <p role="alert" className="text-sm text-red-300">{validationFailure?.message}</p>
+        <p className="mt-2 text-xs text-[var(--muted)]">Nothing is written locally until you choose.</p>
+      </Modal>
     </section>
   );
 }
