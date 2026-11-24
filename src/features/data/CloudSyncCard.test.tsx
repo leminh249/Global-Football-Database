@@ -244,8 +244,26 @@ describe('CloudSyncCard signed-in sync UI', () => {
     render(<CloudSyncCard />);
 
     expect(screen.getByText(/revision 7/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Download' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Download Cloud world-1' }));
     expect(downloadCloudWorld).toHaveBeenCalledWith('world-1');
+  });
+
+  it('labels each row action with its own world name', () => {
+    signedIn();
+    useCloudStore.setState({
+      worlds: [summary('world-1', 7), summary('world-2', 9)],
+    });
+    render(<CloudSyncCard />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download Cloud world-2' }));
+    expect(downloadCloudWorld).toHaveBeenCalledTimes(1);
+    expect(downloadCloudWorld).toHaveBeenCalledWith('world-2');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete cloud copy of Cloud world-1' }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveTextContent(/revision 7/i);
+    fireEvent.click(within(dialog).getByRole('button', { name: /delete cloud copy/i }));
+    expect(deleteCloudWorld).toHaveBeenCalledWith('world-1', 7);
   });
 
   it('confirms deletion of only the cloud copy at the exact revision', () => {
@@ -253,7 +271,7 @@ describe('CloudSyncCard signed-in sync UI', () => {
     useCloudStore.setState({ worlds: [summary('world-1', 7)] });
     render(<CloudSyncCard />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete cloud copy of Cloud world-1' }));
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveTextContent(/revision 7/i);
     expect(dialog).toHaveTextContent(/only the cloud copy/i);
@@ -270,14 +288,62 @@ describe('CloudSyncCard signed-in sync UI', () => {
     expect(screen.getByText(/cloud copies are not deleted/i)).toBeInTheDocument();
   });
 
-  it('offers unlink when a world is blocked by an account mismatch', () => {
+  it('offers an unlink action for each world blocked by an account mismatch', () => {
     signedIn();
-    useCloudStore.setState({ statusByWorld: { 'world-9': 'blocked-account' } });
+    useCloudStore.setState({
+      statusByWorld: {
+        'world-9': 'blocked-account',
+        'world-10': 'blocked-account',
+      },
+    });
     render(<CloudSyncCard />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Unlink' }));
+    expect(screen.getAllByRole('alert')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Unlink world-9' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Unlink world-10' }));
 
-    expect(unlinkCloudWorld).toHaveBeenCalledWith('world-9');
+    expect(unlinkCloudWorld).toHaveBeenCalledTimes(2);
+    expect(unlinkCloudWorld).toHaveBeenNthCalledWith(1, 'world-9');
+    expect(unlinkCloudWorld).toHaveBeenNthCalledWith(2, 'world-10');
+  });
+
+  it('keeps the delete dialog open until the cloud deletion resolves', async () => {
+    signedIn();
+    let resolveDelete: (() => void) | undefined;
+    deleteCloudWorld.mockImplementation(
+      () => new Promise<void>((resolve) => { resolveDelete = resolve; }),
+    );
+    useCloudStore.setState({ worlds: [summary('world-1', 7)] });
+    render(<CloudSyncCard />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete cloud copy of Cloud world-1' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: /delete cloud copy/i }),
+    );
+
+    expect(deleteCloudWorld).toHaveBeenCalledWith('world-1', 7);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    await act(async () => { resolveDelete?.(); });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('keeps the delete dialog open with an error when the cloud deletion fails', async () => {
+    signedIn();
+    deleteCloudWorld.mockRejectedValue(new Error('Cloud unavailable'));
+    useCloudStore.setState({ worlds: [summary('world-1', 7)] });
+    render(<CloudSyncCard />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete cloud copy of Cloud world-1' }));
+    fireEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: /delete cloud copy/i }),
+    );
+
+    await waitFor(() => {
+      expect(within(screen.getByRole('dialog')).getByRole('alert')).toHaveTextContent('Cloud unavailable');
+    });
+    expect(deleteCloudWorld).toHaveBeenCalledWith('world-1', 7);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });
 
@@ -310,7 +376,28 @@ describe('CloudSyncCard recovery dialogs', () => {
     expect(resolveConflict).toHaveBeenCalledWith('download-cloud-fork');
   });
 
-  it('offers an explicit previous-snapshot download after a validation failure', () => {
+  it('recovers the failed world even when other worlds are active or were just opened', () => {
+    signedIn();
+    useCareerStore.setState({ currentWorldId: 'world-B' });
+    useCloudStore.setState({
+      worlds: [summary('world-B', 2)],
+      validationFailure: new CloudValidationError('Cloud snapshot failed validation', 'world-A'),
+    });
+    render(<CloudSyncCard />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Download Cloud world-B' }));
+
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('alert')).toHaveTextContent('Cloud snapshot failed validation');
+    expect(dialog).toHaveTextContent(/nothing is written locally/i);
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Download previous snapshot' }));
+    expect(downloadPreviousSnapshot).toHaveBeenCalledTimes(1);
+    expect(downloadPreviousSnapshot).toHaveBeenCalledWith('world-A');
+    expect(deleteCloudWorld).not.toHaveBeenCalled();
+  });
+
+  it('disables recovery when the validation failure has no confirmed world id', () => {
     signedIn();
     useCareerStore.setState({ currentWorldId: 'world-1' });
     useCloudStore.setState({
@@ -318,13 +405,13 @@ describe('CloudSyncCard recovery dialogs', () => {
     });
     render(<CloudSyncCard />);
 
-    const dialog = screen.getByRole('dialog');
-    expect(within(dialog).getByRole('alert')).toHaveTextContent('Cloud snapshot failed validation');
-    expect(dialog).toHaveTextContent(/nothing is written locally/i);
+    const recovery = within(screen.getByRole('dialog')).getByRole('button', {
+      name: 'Download previous snapshot',
+    });
+    expect(recovery).toBeDisabled();
 
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Download previous snapshot' }));
-    expect(downloadPreviousSnapshot).toHaveBeenCalledWith('world-1');
-    expect(deleteCloudWorld).not.toHaveBeenCalled();
+    fireEvent.click(recovery);
+    expect(downloadPreviousSnapshot).not.toHaveBeenCalled();
   });
 
   it('dismisses a validation failure without downloading anything', () => {

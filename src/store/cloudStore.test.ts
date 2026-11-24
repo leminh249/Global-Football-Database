@@ -653,6 +653,7 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
       'Cloud snapshot failed validation',
     );
+    expect(cloud.useCloudStore.getState().validationFailure?.worldId).toBe(id);
     expect(await storage.getWorldRecord(id)).toEqual(before);
     expect(await storage.getWorldRecord(`${id}:cloud:8`)).toBeNull();
     expect(cloud.useCloudStore.getState().statusByWorld[id]).not.toBe('synced');
@@ -699,6 +700,7 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
       'Cloud snapshot failed validation',
     );
+    expect(cloud.useCloudStore.getState().validationFailure?.worldId).toBe(id);
     expect(await storage.getWorldRecord(id)).toEqual(before);
     expect(await storage.getWorldRecord(`${id}:recovered:4`)).toBeNull();
 
@@ -707,6 +709,7 @@ describe('useCloudStore — download, conflict, recovery, and cloud delete', () 
     expect(cloud.useCloudStore.getState().validationFailure?.message).toBe(
       'Could not download previous snapshot',
     );
+    expect(cloud.useCloudStore.getState().validationFailure?.worldId).toBe(id);
     expect(await storage.getWorldRecord(id)).toEqual(before);
     expect((await storage.listSavedWorlds()).length).toBe(1);
   });

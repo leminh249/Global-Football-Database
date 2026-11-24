@@ -36,12 +36,16 @@ export type CloudConflict = { worldId: string; cloud: CloudWorldSummary };
 
 export interface CloudValidationFailure {
   message: string;
+  worldId?: string;
 }
 
 export class CloudValidationError extends Error implements CloudValidationFailure {
-  constructor(message: string) {
+  readonly worldId?: string;
+
+  constructor(message: string, worldId?: string) {
     super(message);
     this.name = 'CloudValidationError';
+    this.worldId = worldId;
   }
 }
 
@@ -382,7 +386,7 @@ async function applyDownload(worldId: string, options: ApplyDownloadOptions = {}
     applyCloudError(error, worldId);
     if (options.failureMessage) {
       useCloudStore.setState({
-        validationFailure: new CloudValidationError(options.failureMessage),
+        validationFailure: new CloudValidationError(options.failureMessage, worldId),
       });
     }
     return;
@@ -391,7 +395,7 @@ async function applyDownload(worldId: string, options: ApplyDownloadOptions = {}
   const state = validateCareer(downloaded.state);
   if (!state) {
     useCloudStore.setState({
-      validationFailure: new CloudValidationError('Cloud snapshot failed validation'),
+      validationFailure: new CloudValidationError('Cloud snapshot failed validation', worldId),
     });
     return;
   }

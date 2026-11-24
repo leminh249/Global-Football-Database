@@ -8,7 +8,6 @@ import { useCloudStore } from '../../store/cloudStore';
 import type { WorldSyncStatus } from '../../store/cloudStore';
 
 type Mode = 'login' | 'register';
-type ConflictAction = 'overwrite-cloud' | 'download-cloud' | 'download-cloud-fork';
 
 const STATUS_LABELS: Record<WorldSyncStatus, string> = {
   synced: 'Synced',
@@ -53,9 +52,8 @@ export function CloudSyncCard() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<CloudWorldSummary | null>(null);
-  // Validation failures carry only a message, so remember which cloud world
-  // the user last touched to give the recovery action a target.
-  const [lastWorldId, setLastWorldId] = useState<string | null>(null);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const userId = user?.id;
   useEffect(() => {
@@ -85,32 +83,32 @@ export function CloudSyncCard() {
 
   const currentStatus = currentWorldId ? statusByWorld[currentWorldId] : undefined;
   const syncDisabled = preparing || currentStatus === 'syncing';
-  const blockedWorldId =
-    Object.entries(statusByWorld).find(([, value]) => value === 'blocked-account')?.[0] ??
-    (currentStatus === 'blocked-account' ? currentWorldId : null);
-  const recoveryWorldId =
-    conflict?.worldId ?? lastWorldId ?? currentWorldId ?? worlds[0]?.id ?? null;
+  const blockedWorldIds = Object.entries(statusByWorld)
+    .filter(([, value]) => value === 'blocked-account')
+    .map(([id]) => id);
+  if (currentStatus === 'blocked-account' && currentWorldId && !blockedWorldIds.includes(currentWorldId)) {
+    blockedWorldIds.push(currentWorldId);
+  }
+  const recoveryWorldId = validationFailure?.worldId;
 
   function handleSyncNow() {
     if (currentWorldId) void flushWorldSync(currentWorldId);
     else void syncAllLocalWorlds();
   }
 
-  function handleDownload(world: CloudWorldSummary) {
-    setLastWorldId(world.id);
-    void downloadCloudWorld(world.id);
-  }
-
-  function handleDelete() {
-    if (!deleteTarget) return;
+  async function handleDelete() {
+    if (!deleteTarget || deleteBusy) return;
     const { id, revision } = deleteTarget;
-    setDeleteTarget(null);
-    void deleteCloudWorld(id, revision);
-  }
-
-  function handleResolve(action: ConflictAction) {
-    if (conflict && action !== 'overwrite-cloud') setLastWorldId(conflict.worldId);
-    void resolveConflict(action);
+    setDeleteBusy(true);
+    setDeleteError(null);
+    try {
+      await deleteCloudWorld(id, revision);
+      setDeleteTarget(null);
+    } catch (cause) {
+      setDeleteError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setDeleteBusy(false);
+    }
   }
 
   function handlePreviousSnapshot() {
@@ -170,21 +168,22 @@ export function CloudSyncCard() {
           Local data is never deleted. Cloud copies are not deleted by local actions.
         </p>
 
-        {blockedWorldId ? (
-          <div role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+        {blockedWorldIds.map((id) => (
+          <div key={id} role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
             <p className="text-sm text-amber-100">
               This world is linked to a different cloud account. Unlink it to sync here. Local worlds stay untouched.
             </p>
             <Button
               variant="secondary"
               className="mt-2"
+              aria-label={`Unlink ${id}`}
               disabled={preparing}
-              onClick={() => void unlinkCloudWorld(blockedWorldId)}
+              onClick={() => void unlinkCloudWorld(id)}
             >
               Unlink
             </Button>
           </div>
-        ) : null}
+        ))}
 
         {worlds.length > 0 ? (
           <div>
@@ -200,16 +199,21 @@ export function CloudSyncCard() {
                     <Button
                       size="sm"
                       variant="secondary"
+                      aria-label={`Download ${world.name}`}
                       disabled={preparing || statusByWorld[world.id] === 'syncing'}
-                      onClick={() => handleDownload(world)}
+                      onClick={() => void downloadCloudWorld(world.id)}
                     >
                       Download
                     </Button>
                     <Button
                       size="sm"
                       variant="danger"
+                      aria-label={`Delete cloud copy of ${world.name}`}
                       disabled={preparing || statusByWorld[world.id] === 'syncing'}
-                      onClick={() => setDeleteTarget(world)}
+                      onClick={() => {
+                        setDeleteError(null);
+                        setDeleteTarget(world);
+                      }}
                     >
                       Delete
                     </Button>
@@ -271,17 +275,26 @@ export function CloudSyncCard() {
 
       <Modal
         open={deleteTarget !== null}
-        onClose={() => setDeleteTarget(null)}
+        onClose={() => {
+          if (!deleteBusy) setDeleteTarget(null);
+        }}
         title="Delete cloud copy?"
         description={`Deletes only the cloud copy of ${deleteTarget?.name ?? ''} at revision ${deleteTarget?.revision ?? 0}.`}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setDeleteTarget(null)}>Cancel</Button>
-            <Button variant="danger" onClick={handleDelete} disabled={preparing}>Delete cloud copy</Button>
+            <Button variant="secondary" onClick={() => setDeleteTarget(null)} disabled={deleteBusy}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={() => void handleDelete()} disabled={preparing} loading={deleteBusy}>
+              Delete cloud copy
+            </Button>
           </>
         }
       >
         <p className="text-sm text-[var(--muted)]">Local data is not deleted.</p>
+        {deleteError ? (
+          <p role="alert" className="mt-3 text-sm text-red-300">{deleteError}</p>
+        ) : null}
       </Modal>
 
       <Modal
@@ -292,10 +305,14 @@ export function CloudSyncCard() {
         footer={
           <>
             <Button variant="secondary" onClick={() => clearConflict()}>Cancel</Button>
-            <Button variant="secondary" onClick={() => handleResolve('overwrite-cloud')} disabled={preparing}>
+            <Button
+              variant="secondary"
+              onClick={() => void resolveConflict('overwrite-cloud')}
+              disabled={preparing}
+            >
               Keep this device
             </Button>
-            <Button onClick={() => handleResolve('download-cloud')} disabled={preparing}>
+            <Button onClick={() => void resolveConflict('download-cloud')} disabled={preparing}>
               Download cloud
             </Button>
           </>
@@ -307,7 +324,7 @@ export function CloudSyncCard() {
           variant="secondary"
           className="mt-3"
           disabled={preparing}
-          onClick={() => handleResolve('download-cloud-fork')}
+          onClick={() => void resolveConflict('download-cloud-fork')}
         >
           Always fork from cloud
         </Button>
