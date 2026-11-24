@@ -281,6 +281,78 @@ describe('useCloudStore — debounced single-flight sync', () => {
     expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('synced');
   });
 
+  it('runs a flushWorldSync requested during an in-flight upload immediately', async () => {
+    const id = 'world:flush-inflight';
+    await seedLinkedWorld(id);
+    let resolveUpload!: (summary: Summary) => void;
+    mocks.uploadCloudWorld.mockImplementationOnce(
+      () => new Promise<Summary>((resolve) => { resolveUpload = resolve; }),
+    );
+
+    await cloud.useCloudStore.getState().enqueueWorldSync(id);
+    await vi.advanceTimersByTimeAsync(2000);
+    await drain();
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('syncing');
+
+    await cloud.useCloudStore.getState().flushWorldSync(id);
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+
+    resolveUpload(makeSummary(id, 6));
+    await drain();
+
+    // No timer advance: the explicit request runs as soon as the first upload ends.
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(2);
+    expect(cloud.useCloudStore.getState().statusByWorld[id]).toBe('synced');
+  });
+
+  it('preserves syncWorld options for an explicit request made during an in-flight upload', async () => {
+    const id = 'world:explicit-inflight';
+    await storage.saveWorld(id, 'World', makeGameState());
+    let rejectUpload!: (error: unknown) => void;
+    mocks.uploadCloudWorld.mockImplementationOnce(
+      () => new Promise<Summary>((_resolve, reject) => { rejectUpload = reject; }),
+    );
+
+    void cloud.useCloudStore.getState().syncWorld(id, { allowUnlinked: true });
+    await drain();
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(1);
+    const firstInput = mocks.uploadCloudWorld.mock.calls[0][0] as UploadInput;
+    expect(firstInput.id).toBe(id);
+    expect(firstInput.baseRevision).toBeUndefined();
+
+    // The follow-up must keep allowUnlinked: true. A network error leaves the
+    // record unlinked, so a lost option would skip the upload entirely.
+    await cloud.useCloudStore.getState().syncWorld(id, { allowUnlinked: true });
+    rejectUpload(new ApiError(0, 'network', 'offline'));
+    await drain();
+
+    expect(mocks.uploadCloudWorld).toHaveBeenCalledTimes(2);
+    const followUp = mocks.uploadCloudWorld.mock.calls[1][0] as UploadInput;
+    expect(followUp.id).toBe(id);
+    expect(followUp.baseRevision).toBeUndefined();
+    expect(followUp.encoding).toBe('identity');
+  });
+
+  it('leaves no retry after early exits for missing, cross-account, and unlinked worlds', async () => {
+    const missing = 'world:missing';
+    const cross = 'world:cross-exit';
+    const unlinked = 'world:unlinked-exit';
+    await storage.saveWorld(cross, 'C', makeGameState());
+    await storage.markWorldCloudSynced(cross, 3, 1, 'other');
+    await storage.saveWorld(unlinked, 'U', makeGameState());
+
+    await cloud.useCloudStore.getState().syncWorld(missing, { allowUnlinked: true });
+    await cloud.useCloudStore.getState().syncWorld(cross, { allowUnlinked: true });
+    await cloud.useCloudStore.getState().syncWorld(unlinked);
+
+    await vi.advanceTimersByTimeAsync(10000);
+    await drain();
+    expect(mocks.uploadCloudWorld).not.toHaveBeenCalled();
+    expect(cloud.useCloudStore.getState().statusByWorld[cross]).toBe('blocked-account');
+    expect(cloud.useCloudStore.getState().statusByWorld[unlinked]).toBe('pending');
+  });
+
   it('syncAllLocalWorlds uploads local worlds sequentially and isolates a failure', async () => {
     const a = 'world:a';
     const b = 'world:b';
@@ -341,6 +413,32 @@ describe('useCloudStore — debounced single-flight sync', () => {
     await vi.advanceTimersByTimeAsync(10000);
     await drain();
     expect(mocks.uploadCloudWorld).not.toHaveBeenCalled();
+  });
+
+  it('refreshWorlds list failure preserves conflict and blocked-account statuses', async () => {
+    const conflictId = 'world:conflict-state';
+    const blockedId = 'world:blocked-state';
+    const syncedId = 'world:synced-state';
+    const conflict = { worldId: conflictId, cloud: makeSummary(conflictId, 4) };
+    cloud.useCloudStore.setState({
+      statusByWorld: {
+        [conflictId]: 'conflict',
+        [blockedId]: 'blocked-account',
+        [syncedId]: 'synced',
+      },
+      conflict,
+    });
+    mocks.listCloudWorlds.mockRejectedValueOnce(new ApiError(0, 'network', 'offline'));
+
+    await cloud.useCloudStore.getState().refreshWorlds();
+
+    expect(cloud.useCloudStore.getState().statusByWorld).toMatchObject({
+      [conflictId]: 'conflict',
+      [blockedId]: 'blocked-account',
+      [syncedId]: 'offline',
+    });
+    expect(cloud.useCloudStore.getState().conflict).toEqual(conflict);
+    expect(auth.useAuthStore.getState().user).not.toBeNull();
   });
 
   it('refreshWorlds lists cloud worlds and clears auth on 401; init enqueues only dirty linked worlds', async () => {

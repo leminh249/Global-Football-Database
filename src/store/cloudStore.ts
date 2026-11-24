@@ -59,6 +59,9 @@ const timers = new Map<string, ReturnType<typeof setTimeout>>();
 const firstQueuedAt = new Map<string, number>();
 const inFlight = new Map<string, true>();
 const rerun = new Map<string, true>();
+// Explicit sync requests that arrived while a world was uploading; unlike
+// save-coalescing reruns these run immediately, with their original options.
+const explicitReruns = new Map<string, SyncWorldOptions>();
 let preparingDepth = 0;
 
 function updateStatus(worldId: string, status: WorldSyncStatus): void {
@@ -67,9 +70,21 @@ function updateStatus(worldId: string, status: WorldSyncStatus): void {
   }));
 }
 
+// A list failure only says something about connectivity. Decision and terminal
+// states must survive it, otherwise state.conflict would have no matching
+// per-world status and the user would lose the resolution path.
+const CONNECTIVITY_STATUSES: ReadonlySet<WorldSyncStatus> = new Set([
+  'synced',
+  'pending',
+  'offline',
+  'error',
+]);
+
 function setAllStatuses(status: WorldSyncStatus): void {
-  const statusByWorld = { ...useCloudStore.getState().statusByWorld };
-  for (const id of Object.keys(statusByWorld)) statusByWorld[id] = status;
+  const statusByWorld: Record<string, WorldSyncStatus> = {};
+  for (const [id, prior] of Object.entries(useCloudStore.getState().statusByWorld)) {
+    statusByWorld[id] = CONNECTIVITY_STATUSES.has(prior) ? status : prior;
+  }
   useCloudStore.setState({ statusByWorld });
 }
 
@@ -155,12 +170,17 @@ async function runUpload(worldId: string, options: SyncWorldOptions = {}): Promi
   inFlight.set(worldId, true);
   try {
     const record = await getWorldRecord(worldId);
-    if (!record) return;
+    if (!record) {
+      rerun.delete(worldId);
+      return;
+    }
     if (record.cloudUserId !== undefined && record.cloudUserId !== user.id) {
+      rerun.delete(worldId);
       updateStatus(worldId, 'blocked-account');
       return;
     }
     if (record.cloudRevision === undefined && !options.allowUnlinked) {
+      rerun.delete(worldId);
       updateStatus(worldId, 'pending');
       return;
     }
@@ -212,17 +232,27 @@ async function runUpload(worldId: string, options: SyncWorldOptions = {}): Promi
       endPreparing();
     }
 
-    const status = useCloudStore.getState().statusByWorld[worldId];
-    if (status === 'conflict' || !useAuthStore.getState().user) {
-      // A 409 ends automatic retries; a 401 leaves no user to upload as.
-      rerun.delete(worldId);
-    } else if (needsRerun || rerun.get(worldId)) {
-      rerun.delete(worldId);
-      updateStatus(worldId, 'pending');
-      scheduleTimer(worldId);
+    if (!explicitReruns.has(worldId)) {
+      const status = useCloudStore.getState().statusByWorld[worldId];
+      if (status === 'conflict' || !useAuthStore.getState().user) {
+        // A 409 ends automatic retries; a 401 leaves no user to upload as.
+        rerun.delete(worldId);
+      } else if (needsRerun || rerun.get(worldId)) {
+        rerun.delete(worldId);
+        updateStatus(worldId, 'pending');
+        scheduleTimer(worldId);
+      }
     }
   } finally {
     inFlight.delete(worldId);
+    const explicit = explicitReruns.get(worldId);
+    if (explicit !== undefined) {
+      explicitReruns.delete(worldId);
+      // An explicit request wins over a save-coalescing rerun: it re-reads the
+      // record, so it already captures the latest local state.
+      rerun.delete(worldId);
+      void runUpload(worldId, explicit);
+    }
   }
 }
 
@@ -256,6 +286,10 @@ async function enqueueWorldSync(worldId: string): Promise<void> {
 
 async function syncWorld(worldId: string, options: SyncWorldOptions = {}): Promise<void> {
   clearTimer(worldId);
+  if (inFlight.has(worldId)) {
+    explicitReruns.set(worldId, options);
+    return;
+  }
   await runUpload(worldId, options);
 }
 
@@ -285,6 +319,7 @@ async function syncAllLocalWorlds(): Promise<void> {
 async function unlinkCloudWorld(id: string): Promise<void> {
   clearTimer(id);
   rerun.delete(id);
+  explicitReruns.delete(id);
   await clearWorldCloudMeta(id);
   if (useCloudStore.getState().conflict?.worldId === id) {
     useCloudStore.setState({ conflict: null });
