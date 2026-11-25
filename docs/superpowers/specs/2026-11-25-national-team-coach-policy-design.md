@@ -4,7 +4,7 @@ Date: 2026-11-25
 
 ## Intent & Why
 
-`ensureNationalTeamStaff` currently gives every national team a flat 25% chance of a foreign head coach / assistant (`FOREIGN_NATIONAL_COACH_CHANCE`), with source countries gated only by confederation and football prestige. This produces readable but unrealistic appointments: a team such as Brazil can end up with an East Asian coach, while real-world national teams differ sharply in coaching tradition (Brazil/Korea/Japan almost always domestic; Vietnam/Iraq and many CAF sides frequently foreign).
+`ensureNationalTeamStaff` currently gives every national team a flat 25% chance of a foreign head coach / assistant (`FOREIGN_NATIONAL_COACH_CHANCE`), with source countries gated only by confederation and football prestige. This produces readable but unrealistic appointments: a team such as Brazil can end up with an East Asian coach, while real-world national teams differ sharply in coaching tradition. Research (Wikipedia's current national managers list, VFF, Yonhap, CAF/FIFA, Reuters, Sept–Nov 2026) shows Brazil and Korea are strongly domestic-oriented but not absolute — Brazil's rare foreign hire was elite Italian (Ancelotti, 2025), Korea used a Spanish caretaker in 2026 — while Vietnam consistently hires Koreans (Park Hang-seo, Kim Sang-sik) and African federations mix local coaches with European/Brazilian ones. The unrealistic case is the **source country**, not the mere existence of a foreign coach.
 
 The user wants national team coach generation to follow **real-world coaching policy** while keeping coaches **fictional**. Real-world information is used only to decide (a) whether a national team tends to use a domestic or foreign coach and (b) which countries its foreign coaches typically come from. The overall 75% domestic / 25% foreign distribution must remain. Coaches must also be able to move between national teams and clubs in both directions.
 
@@ -27,7 +27,7 @@ This applies when a **new world is created**; existing saves keep their current 
 
 ## Anti-Goals
 
-- Never generate a foreign coach for a team whose policy marks it domestic-only (e.g. Brazil, South Korea).
+- Never generate a foreign coach from outside a team's realistic source pool (e.g. a Korean coach for Brazil). Sports with `foreignBias: 0` stay domestic-only.
 - Never let a staff member hold both `clubId` and `nationalTeamId`.
 - Never leave an active national team without a head coach after a transfer window.
 - Never break loading of saves that lack the new optional `Transfer` fields.
@@ -67,7 +67,7 @@ export function foreignCoachSourceWeights(
 ): Array<{ value: CountryId; weight: number }>;
 ```
 
-- Explicit override map for ~50 notable countries, based on a one-time web research pass (current coaching tradition and common foreign source countries). Examples: Brazil and South Korea `foreignBias: 0`; Vietnam strongly foreign-open with Korea/Japan as preferred sources; several CAF sides foreign-open with European/Brazilian sources.
+- Explicit override map for ~50 notable countries, based on a one-time web research pass (current coaching tradition and common foreign source countries). Examples: Brazil and South Korea `foreignBias: 0.05` with preferred sources limited to elite UEFA/CONMEBOL nations; Vietnam `foreignBias: 0.85` with Korea/Japan as preferred sources; several CAF sides `foreignBias: 0.5–0.7` with European/Brazilian sources; Japan/Iran `foreignBias: 0` (strong domestic tradition).
 - Default when no override: derive `foreignBias` from confederation and `fifaRank` (weaker sides and confederations with a history of foreign coaches skew higher; CONMEBOL/UEFA powers skew low). Clamped to `[0, 1]`.
 - `foreignCoachSourceWeights` merges `preferredForeignCountries` with `foreignCoachOriginChoices` from `src/sim/generation/staff.ts`: preferred countries get a high weight, other eligible countries keep the existing prestige/confederation-derived weight. Host country is always excluded.
 - No network, no persisted schema change — the table is versioned with the code.
@@ -98,7 +98,7 @@ export function foreignCoachSourceWeights(
 
 ### 5. Tests
 
-- `src/sim/international/staff.test.ts`: exact 25% foreign share on a full world; Brazil/Korea domestic-only across many seeds; Vietnam favors East Asian foreign sources; deterministic repeat calls; poaching invariant; contract turnover preserves the ratio.
+- `src/sim/international/staff.test.ts`: exact 25% foreign share on a full world; Brazil/Korea foreign coaches (if any) limited to elite UEFA/CONMEBOL sources across many seeds; Vietnam favors East Asian foreign sources; deterministic repeat calls; poaching invariant; contract turnover preserves the ratio.
 - `src/sim/transfers/ai.test.ts`: club poaches a national team coach; national team slot cleared and refilled; `clubId`/`nationalTeamId` mutually exclusive; transfer record has national-team origin.
 - `src/domain/schema.test.ts` (if present) / export-import tests: transfers with and without the new optional fields validate.
 
