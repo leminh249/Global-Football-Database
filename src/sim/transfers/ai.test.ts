@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { createRng, type Rng } from '../rng';
 import { releasePlayer, runStaffMarket, runTransferWeek } from './ai';
 
@@ -430,5 +430,52 @@ describe('runStaffMarket', () => {
     expect(weakClubMove).toBeDefined();
     expect(state.clubs['club:t-070'].transferBudget).toBeGreaterThanOrEqual(0);
     expect(elapsedMs).toBeLessThan(1_000);
+  });
+
+  function gameWithNationalCoach() {
+    const game = gameWith(22, 22, 0);
+    game.countries['country:bra'] = makeCountry({
+      id: 'country:bra', name: 'Brazil', code: 'BRA', flagCode: 'br',
+      confederation: 'CONMEBOL', strength: 5, fifaRank: 5,
+    });
+    game.clubs[clubA.id].reputation = 98;
+    const coach = makeStaff({
+      id: 'staff:nt-coach', clubId: null, nationalTeamId: 'nt:senior:country:bra',
+      role: 'head_coach', salary: 300_000, nationalityId: 'country:bra',
+    });
+    game.staff[coach.id] = coach;
+    game.nationalTeams = {
+      'nt:senior:country:bra': {
+        id: 'nt:senior:country:bra', countryId: 'country:bra', tier: 'senior', active: true,
+        fifaPoints: 1600, fifaRank: 5, previousFifaRank: 5, strengthTier: 'strong',
+        headCoachId: coach.id, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+      },
+    };
+    return { game, coach };
+  }
+
+  it('lets a club sign a head coach away from a national team and refills the national team', () => {
+    const { game, coach } = gameWithNationalCoach();
+    const transfers = runStaffMarket(game, createRng('nt-poach-2'), 'midseason');
+
+    const move = transfers.find((t) => (
+      t.staffId === coach.id && t.fromNationalTeamId === 'nt:senior:country:bra' && t.toClubId === clubA.id
+    ));
+    expect(move).toBeDefined();
+    expect(game.staff[coach.id].clubId).toBe(clubA.id);
+    expect(game.staff[coach.id].nationalTeamId).toBeNull();
+    expect(game.nationalTeams!['nt:senior:country:bra'].headCoachId).toBeTruthy();
+    expect(game.nationalTeams!['nt:senior:country:bra'].headCoachId).not.toBe(coach.id);
+    for (const member of Object.values(game.staff)) {
+      expect(member.clubId === null || member.nationalTeamId == null).toBe(true);
+    }
+  });
+
+  it('respects the reputation gate for national team coaches', () => {
+    const { game, coach } = gameWithNationalCoach();
+    game.clubs[clubA.id].reputation = 40;
+    const transfers = runStaffMarket(game, createRng('nt-poach-blocked'), 'midseason');
+    expect(transfers.some((t) => t.staffId === coach.id)).toBe(false);
+    expect(game.staff[coach.id].nationalTeamId).toBe('nt:senior:country:bra');
   });
 });

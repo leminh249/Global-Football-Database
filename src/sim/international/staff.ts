@@ -10,6 +10,7 @@ import type {
   NationalTeam,
   Staff,
   StaffAttributes,
+  StaffId,
 } from '../../domain/types';
 import { generatePersonName } from '../generation/names';
 import { foreignCoachSourceWeights, getNationalCoachPolicy } from './coachPolicy';
@@ -145,6 +146,7 @@ function tryHireExistingStaff(
   targetNationalityId: CountryId,
   rng: Rng,
   seasonYear: number,
+  excludedIds: ReadonlySet<StaffId>,
 ): Staff | null {
   const candidates: Staff[] = [];
   const clubCandidates: Staff[] = [];
@@ -152,7 +154,7 @@ function tryHireExistingStaff(
   for (const id in state.staff) {
     const member = state.staff[id];
     if (member.retired || member.role !== role) continue;
-    if (member.nationalTeamId) continue;
+    if (excludedIds.has(member.id) || member.nationalTeamId) continue;
     if (member.nationalityId !== targetNationalityId) continue;
 
     if (member.clubId === null) {
@@ -236,6 +238,7 @@ export function ensureNationalTeamStaff(
   state: GameState,
   rng: Rng,
   seasonYear: number,
+  excludedStaffIds: ReadonlySet<StaffId> = new Set(),
 ): void {
   if (!state.nationalTeams) return;
   const namePools = loadNamePools();
@@ -279,7 +282,7 @@ export function ensureNationalTeamStaff(
 
     let hired: Staff | null = null;
     if (rng.chance(0.5)) {
-      hired = tryHireExistingStaff(state, slot.team, slot.role, targetNat, rng, seasonYear);
+      hired = tryHireExistingStaff(state, slot.team, slot.role, targetNat, rng, seasonYear, excludedStaffIds);
     }
     if (!hired) {
       hired = generateNationalStaffMember(
