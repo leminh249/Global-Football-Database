@@ -44,6 +44,32 @@ function ClubCell({ game, clubId }: { game: GameState; clubId: Transfer['fromClu
   );
 }
 
+function TeamCell({
+  game, transfer, side,
+}: {
+  game: GameState;
+  transfer: Transfer;
+  side: 'from' | 'to';
+}) {
+  const nationalTeamId = side === 'from'
+    ? transfer.fromNationalTeamId
+    : transfer.toNationalTeamId;
+  if (nationalTeamId) {
+    const team = game.nationalTeams?.[nationalTeamId];
+    const country = team ? getCountryDisplay(game, team.countryId) : null;
+    return (
+      <Link
+        to={`/national-teams/${nationalTeamId}`}
+        className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+      >
+        {country ? <Flag country={country} width={20} /> : null}
+        <span>{country?.name ?? nationalTeamId}</span>
+      </Link>
+    );
+  }
+  return <ClubCell game={game} clubId={side === 'from' ? transfer.fromClubId : transfer.toClubId} />;
+}
+
 export function TransfersPage() {
   const game = useCareerStore((state) => state.career);
   const [seasonId, setSeasonId] = useState('all');
@@ -131,7 +157,13 @@ export function TransfersPage() {
             getTransferClubName(game, transfer.fromClubId),
             getTransferClubName(game, transfer.toClubId),
           ].join(' ');
-          return normalizeText(`${person.name} ${clubsText}`).includes(query);
+          const ntNames = [transfer.fromNationalTeamId, transfer.toNationalTeamId]
+            .map((id) => {
+              const team = id ? game.nationalTeams?.[id] : undefined;
+              return team ? getCountryDisplay(game, team.countryId).name : '';
+            })
+            .join(' ');
+          return normalizeText(`${person.name} ${clubsText} ${ntNames}`).includes(query);
         })
         .sort((a, b) => b.week - a.week || a.id.localeCompare(b.id));
 
@@ -210,12 +242,12 @@ export function TransfersPage() {
     {
       key: 'from',
       header: 'From',
-      render: (transfer) => <ClubCell game={game} clubId={transfer.fromClubId} />,
+      render: (transfer) => <TeamCell game={game} transfer={transfer} side="from" />,
     },
     {
       key: 'to',
       header: 'To',
-      render: (transfer) => <ClubCell game={game} clubId={transfer.toClubId} />,
+      render: (transfer) => <TeamCell game={game} transfer={transfer} side="to" />,
     },
     {
       key: 'fee',

@@ -462,6 +462,8 @@ export interface Transfer {
   staffId?: StaffId;
   fromClubId: ClubId | null;
   toClubId: ClubId | null;
+  fromNationalTeamId?: NationalTeamId | null;
+  toNationalTeamId?: NationalTeamId | null;
   fee: number;
   salary: number;
 }

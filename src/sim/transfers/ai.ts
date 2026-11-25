@@ -10,6 +10,7 @@ import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
   GameState,
+  NationalTeamId,
   Player,
   PlayerId,
   Season,
@@ -60,6 +61,8 @@ interface TransferInput {
   staffId?: StaffId;
   fromClubId: ClubId | null;
   toClubId: ClubId | null;
+  fromNationalTeamId?: NationalTeamId | null;
+  toNationalTeamId?: NationalTeamId | null;
   fee: number;
   salary: number;
 }
@@ -690,6 +693,8 @@ function recordStaffTransfer(
   rng: Rng,
   fee = 0,
   existingIds?: Set<string>,
+  fromNationalTeamId: NationalTeamId | null = null,
+  toNationalTeamId: NationalTeamId | null = null,
 ): Transfer {
   return pushTransfer(season, {
     type: 'staff',
@@ -698,6 +703,8 @@ function recordStaffTransfer(
     staffId: staff.id,
     fromClubId,
     toClubId,
+    fromNationalTeamId,
+    toNationalTeamId,
     fee,
     salary: staff.salary,
   }, rng, existingIds);

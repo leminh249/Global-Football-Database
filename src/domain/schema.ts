@@ -469,6 +469,8 @@ const transferSchema = z.object({
   staffId: idSchema.optional(),
   fromClubId: idSchema.nullable(),
   toClubId: idSchema.nullable(),
+  fromNationalTeamId: idSchema.nullable().optional(),
+  toNationalTeamId: idSchema.nullable().optional(),
   fee: amountSchema,
   salary: amountSchema,
 }).superRefine((transfer, ctx) => {

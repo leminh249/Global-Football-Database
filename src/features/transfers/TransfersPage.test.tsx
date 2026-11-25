@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  makeClub, makeCompetition, makeGameState, makePlayer, makeSeason,
+  makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStaff,
 } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
 import { TransfersPage } from './TransfersPage';
@@ -55,5 +55,40 @@ describe('TransfersPage', () => {
     fireEvent.change(screen.getByLabelText('Window'), { target: { value: 'all' } });
     fireEvent.change(screen.getByLabelText('Club'), { target: { value: from.id } });
     expect(screen.getByText('Moved Player')).toBeInTheDocument();
+  });
+
+  it('shows a national team as the origin of a staff transfer', () => {
+    const staff = makeStaff({
+      id: 'staff:nt-coach', role: 'head_coach', clubId: to.id,
+      displayName: 'National Coach', nationalityId: 'country:eng',
+    });
+    const ntTransfer = {
+      ...transfer, id: 'transfer:nt', type: 'staff' as const, playerId: undefined,
+      staffId: staff.id, fromNationalTeamId: 'nt:senior:country:eng',
+      fromClubId: null, toClubId: to.id,
+    };
+    const ntSeason = makeSeason({
+      id: 'season:2025-26', year: 2025, currentWeek: 18,
+      competitionClubs: { [competition.id]: [from.id, to.id] }, transfers: [ntTransfer],
+    });
+    useCareerStore.setState((s) => ({
+      career: {
+        ...s.career!,
+        staff: { [staff.id]: staff },
+        nationalTeams: {
+          'nt:senior:country:eng': {
+            id: 'nt:senior:country:eng', countryId: 'country:eng', tier: 'senior', active: true,
+            fifaPoints: 1500, fifaRank: 20, previousFifaRank: 20, strengthTier: 'strong',
+            headCoachId: staff.id, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+          },
+        },
+        seasons: [ntSeason], currentSeasonId: ntSeason.id,
+      },
+    }));
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+    expect(screen.getByText('National Coach')).toBeInTheDocument();
+    expect(screen.getByText('England').closest('a')).toHaveAttribute(
+      'href', '/national-teams/nt:senior:country:eng',
+    );
   });
 });
