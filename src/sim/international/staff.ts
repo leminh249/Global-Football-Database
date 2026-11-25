@@ -12,7 +12,7 @@ import type {
   StaffAttributes,
 } from '../../domain/types';
 import { generatePersonName } from '../generation/names';
-import { foreignCoachOriginChoices, type CoachMarketTier } from '../generation/staff';
+import { foreignCoachSourceWeights, getNationalCoachPolicy } from './coachPolicy';
 import type { Rng } from '../rng';
 
 type StaffRole = Staff['role'];
@@ -24,17 +24,12 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
-export const FOREIGN_NATIONAL_COACH_CHANCE = 0.25;
+export const FOREIGN_NATIONAL_COACH_RATIO = 0.25;
 
-export function foreignNationalCoachChance(_fifaRank?: number): number {
-  return FOREIGN_NATIONAL_COACH_CHANCE;
-}
-
-function coachTierForRank(fifaRank: number): CoachMarketTier {
-  if (fifaRank <= 20) return 'elite';
-  if (fifaRank <= 50) return 'strong';
-  if (fifaRank <= 110) return 'mid';
-  return 'lower';
+interface CoachSlot {
+  team: NationalTeam;
+  role: StaffRole;
+  key: 'headCoachId' | 'assistantCoachId';
 }
 
 function pickForeignNationality(
@@ -43,13 +38,31 @@ function pickForeignNationality(
   namePools: Record<CountryId, NamePool>,
   rng: Rng,
 ): CountryId {
-  const candidates = foreignCoachOriginChoices({
-    hostCountryId: team.countryId,
-    tier: coachTierForRank(team.fifaRank),
-    countries,
-    namePools,
-  });
+  const candidates = foreignCoachSourceWeights(team, countries, namePools);
   return candidates.length > 0 ? rng.weighted(candidates) : team.countryId;
+}
+
+function pickForeignSlots(
+  slots: CoachSlot[],
+  count: number,
+  countries: Record<CountryId, Country>,
+  rng: Rng,
+): Set<string> {
+  const candidates = slots.filter(
+    (slot) => getNationalCoachPolicy(countries[slot.team.countryId]).foreignBias > 0,
+  );
+  const chosen = new Set<string>();
+  while (chosen.size < count && candidates.length > 0) {
+    const picked = rng.weighted(
+      candidates.map((slot) => ({
+        value: slot,
+        weight: getNationalCoachPolicy(countries[slot.team.countryId]).foreignBias,
+      })),
+    );
+    chosen.add(`${picked.team.id}:${picked.role}`);
+    candidates.splice(candidates.indexOf(picked), 1);
+  }
+  return chosen;
 }
 
 function buildNationalStaffAttributes(
@@ -230,47 +243,51 @@ export function ensureNationalTeamStaff(
   const teams = Object.values(state.nationalTeams).sort((a, b) =>
     a.id.localeCompare(b.id),
   );
+  const roles: Array<{ role: StaffRole; key: 'headCoachId' | 'assistantCoachId' }> = [
+    { role: 'head_coach', key: 'headCoachId' },
+    { role: 'assistant', key: 'assistantCoachId' },
+  ];
 
+  const slots: CoachSlot[] = [];
+  let totalSlots = 0;
+  let currentForeign = 0;
   for (const team of teams) {
     if (!team.active) continue;
-
-    const roles: Array<{ role: StaffRole; key: 'headCoachId' | 'assistantCoachId' }> = [
-      { role: 'head_coach', key: 'headCoachId' },
-      { role: 'assistant', key: 'assistantCoachId' },
-    ];
-
     for (const { role, key } of roles) {
+      totalSlots += 1;
       const currentId = team[key];
       const current = currentId ? state.staff[currentId] : undefined;
       if (current && !current.retired && current.nationalTeamId === team.id) {
+        if (current.nationalityId !== team.countryId) currentForeign += 1;
         continue;
       }
-
-      const isForeign = rng.chance(foreignNationalCoachChance(team.fifaRank));
-      const targetNat = isForeign
-        ? pickForeignNationality(team, state.countries, namePools, rng)
-        : team.countryId;
-
-      let hired: Staff | null = null;
-      if (rng.chance(0.5)) {
-        hired = tryHireExistingStaff(state, team, role, targetNat, rng, seasonYear);
-      }
-
-      if (!hired) {
-        hired = generateNationalStaffMember(
-          state,
-          team,
-          role,
-          targetNat,
-          namePools,
-          rng,
-          seasonYear,
-        );
-        state.staff[hired.id] = hired;
-      }
-
-      team[key] = hired.id;
+      slots.push({ team, role, key });
     }
+  }
+
+  const eligible = slots.filter(
+    (slot) => getNationalCoachPolicy(state.countries[slot.team.countryId]).foreignBias > 0,
+  ).length;
+  const foreignCount = Math.min(Math.max(0, Math.round(FOREIGN_NATIONAL_COACH_RATIO * totalSlots) - currentForeign), eligible);
+  const foreignSlots = pickForeignSlots(slots, foreignCount, state.countries, rng);
+
+  for (const slot of slots) {
+    const isForeign = foreignSlots.has(`${slot.team.id}:${slot.role}`);
+    const targetNat = isForeign
+      ? pickForeignNationality(slot.team, state.countries, namePools, rng)
+      : slot.team.countryId;
+
+    let hired: Staff | null = null;
+    if (rng.chance(0.5)) {
+      hired = tryHireExistingStaff(state, slot.team, slot.role, targetNat, rng, seasonYear);
+    }
+    if (!hired) {
+      hired = generateNationalStaffMember(
+        state, slot.team, slot.role, targetNat, namePools, rng, seasonYear,
+      );
+      state.staff[hired.id] = hired;
+    }
+    slot.team[slot.key] = hired.id;
   }
 }
 
