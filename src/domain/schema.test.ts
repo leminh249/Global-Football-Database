@@ -508,6 +508,8 @@ describe('schema and referential integrity', () => {
       fromNationalTeamId: 'nt:senior:country:eng', toNationalTeamId: null,
       fee: 0, salary: head.salary,
     });
-    expect(gameStateSchema.safeParse(withNt).success).toBe(true);
+    const parsed = gameStateSchema.safeParse(withNt);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.seasons[0].transfers.find(t => t.id === 'transfer:nt')).toMatchObject({ fromNationalTeamId: 'nt:senior:country:eng', toNationalTeamId: null });
   });
 });
