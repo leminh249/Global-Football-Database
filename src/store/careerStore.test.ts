@@ -278,7 +278,7 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().career).toBeNull();
     expect(useCareerStore.getState().currentWorldId).toBeNull();
 
-    useCareerStore.getState().exitToCareerHub();
+    await useCareerStore.getState().exitToCareerHub();
     expect(useCareerStore.getState().currentWorldId).toBeNull();
     expect(useCareerStore.getState().career).toBeNull();
   });
@@ -361,7 +361,7 @@ describe('career store actions', () => {
       currentWorldName: 'Ongoing World',
     });
 
-    useCareerStore.getState().exitToCareerHub();
+    await useCareerStore.getState().exitToCareerHub();
 
     expect(saveWorld).toHaveBeenCalledWith('world-ongoing', 'Ongoing World', state);
     await vi.waitFor(() => {

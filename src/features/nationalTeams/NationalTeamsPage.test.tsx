@@ -397,7 +397,38 @@ describe('National team squad ordering and search', () => {
 
     await userEvent.setup().type(screen.getByRole('searchbox', { name: /search players/i }), 'zzzz');
 
-    expect(screen.getByText('No players match your search.')).toBeInTheDocument();
+    expect(screen.getByText('No players match your filters.')).toBeInTheDocument();
+  });
+
+  it('filters the squad by position group', async () => {
+    seedSquad([
+      makePlayer('p:gk', 'Keeper One', 'GK', 80),
+      makePlayer('p:cb', 'Defender One', 'CB', 85),
+      makePlayer('p:cm', 'Mid One', 'CM', 88),
+      makePlayer('p:st', 'Forward One', 'ST', 90),
+    ]);
+    renderSquad();
+
+    await userEvent.setup().selectOptions(
+      screen.getByRole('combobox', { name: /position/i }),
+      'Defenders',
+    );
+
+    expect(renderedPlayerNames()).toEqual(['Defender One']);
+  });
+
+  it('combines the position filter with the name search', async () => {
+    seedSquad([
+      makePlayer('p:cm1', 'Mid One', 'CM', 88),
+      makePlayer('p:cm2', 'Mid Two', 'CM', 87),
+      makePlayer('p:st', 'Forward One', 'ST', 90),
+    ]);
+    renderSquad();
+    const user = userEvent.setup();
+    await user.selectOptions(screen.getByRole('combobox', { name: /position/i }), 'Midfielders');
+    await user.type(screen.getByRole('searchbox', { name: /search players/i }), 'mid two');
+
+    expect(renderedPlayerNames()).toEqual(['Mid Two']);
   });
 });
 

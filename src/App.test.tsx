@@ -24,9 +24,9 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /\+ New Game/i })).toBeInTheDocument();
   });
 
-  it('renders the dashboard route inside the app shell when navigating to /dashboard', () => {
+  it('renders the dashboard route inside the app shell when navigating to /dashboard', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole('heading', { name: 'Matchday briefing' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Matchday briefing' }, { timeout: 10_000 })).toBeInTheDocument();
   });
 });

@@ -11,8 +11,8 @@ import {
   PositionBadge,
   StrengthTierBadge,
 } from '../../components/domain';
-import { BackButton, Card, EmptyState, Input } from '../../components/ui';
-import { POSITION_GROUP } from '../../domain/constants';
+import { BackButton, Card, EmptyState, Input, Select } from '../../components/ui';
+import { POSITION_GROUP, POSITION_GROUP_ORDER } from '../../domain/constants';
 import { cn, formatRating } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
@@ -28,6 +28,7 @@ import {
 } from '../matches/scoreFormat';
 
 type Tab = 'squad' | 'fixtures' | 'honors';
+type PositionFilter = 'all' | (typeof POSITION_GROUP_ORDER)[number];
 
 function averageOf(values: number[]): number | null {
   if (values.length === 0) return null;
@@ -143,12 +144,19 @@ function computeSectorRatings(players: Player[]) {
 }
 
 const NATIONAL_TEAM_TABS = new Set<Tab>(['squad', 'fixtures', 'honors']);
-const POSITION_GROUP_ORDER = ['GK', 'DEF', 'MID', 'FWD'] as const;
+const POSITION_FILTERS: Array<{ value: PositionFilter; label: string }> = [
+  { value: 'all', label: 'All positions' },
+  { value: 'GK', label: 'Goalkeepers' },
+  { value: 'DEF', label: 'Defenders' },
+  { value: 'MID', label: 'Midfielders' },
+  { value: 'FWD', label: 'Forwards' },
+];
 
 export function NationalTeamPage() {
   const { nationalTeamId } = useParams<{ nationalTeamId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
+  const [positionFilter, setPositionFilter] = useState<PositionFilter>('all');
   const career = useCareerStore((s) => s.career);
   const rawTab = searchParams.get('tab') as Tab | null;
   const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
@@ -176,8 +184,10 @@ export function NationalTeamPage() {
 
   const visibleSquadPlayers = useMemo(() => {
     const q = normalizeText(query);
-    return q ? squadPlayers.filter((p) => normalizeText(p.fullName).includes(q)) : squadPlayers;
-  }, [query, squadPlayers]);
+    return squadPlayers.filter((p) =>
+      (positionFilter === 'all' || POSITION_GROUP[p.position] === positionFilter)
+      && (!q || normalizeText(p.fullName).includes(q)));
+  }, [positionFilter, query, squadPlayers]);
 
   const ratings = useMemo(() => computeSectorRatings(squadPlayers), [squadPlayers]);
 
@@ -420,19 +430,27 @@ export function NationalTeamPage() {
             </div>
           ) : (
             <>
-              <div className="border-b border-[var(--border)] p-4">
+              <div className="grid gap-4 border-b border-[var(--border)] p-4 sm:grid-cols-2">
                 <Input
                   label="Search players"
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search squad by name..."
-                  className="max-w-sm"
                 />
+                <Select
+                  label="Position"
+                  value={positionFilter}
+                  onChange={(event) => setPositionFilter(event.target.value as PositionFilter)}
+                >
+                  {POSITION_FILTERS.map(({ value, label }) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </Select>
               </div>
               {visibleSquadPlayers.length === 0 ? (
                 <div className="p-8 text-center text-sm text-[var(--muted)]">
-                  No players match your search.
+                  No players match your filters.
                 </div>
               ) : (
                 <div className="overflow-x-auto">

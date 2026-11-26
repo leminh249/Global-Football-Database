@@ -15,6 +15,7 @@ import {
   recordIntercontinentalPlayoffWinners,
   resolveWorldCupQualifiedTeams,
   scheduleIntercontinentalPlayoffs,
+  selectWorldCupHosts,
 } from './qualifiers';
 import { revealSummerTournamentDraws, initializeSummerTournaments } from './tournaments';
 import { seedFifaPoints } from './rankings';
@@ -158,6 +159,43 @@ describe('sim/international/qualifiers & friendlies', () => {
       .map((t) => t.id);
     for (const host of hosts) {
       expect(topSix).toContain(host);
+    }
+  });
+
+  it('picks World Cup hosts from host-capable nations instead of the highest-ranked ones', () => {
+    const state = makeQualifiersState(2025);
+    // Venezuela has never hosted a World Cup; Brazil hosted in 1950 and 2014.
+    const kept = new Set(['nt:senior:country:ven', 'nt:senior:country:bra']);
+    for (const team of Object.values(state.nationalTeams!)) {
+      if (team.tier === 'senior') team.active = kept.has(team.id);
+    }
+    state.nationalTeams!['nt:senior:country:ven'].fifaRank = 1;
+    state.nationalTeams!['nt:senior:country:bra'].fifaRank = 20;
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: 0, // next rotation is CONMEBOL
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    const hosts = selectWorldCupHosts(state, 2026, createRng('host-capable'));
+
+    expect(hosts).toEqual(['nt:senior:country:bra']);
+  });
+
+  it('starts a fresh World Cup cycle outside UEFA', () => {
+    for (const seed of ['fresh-a', 'fresh-b', 'fresh-c']) {
+      const state = makeQualifiersState(2025);
+      initializeWorldCupQualifiersForSeason(state, state.seasons[0], createRng(seed));
+      const hosts = getWorldCupHostIds(state);
+      const hostTeam = state.nationalTeams![hosts[0]];
+      const conf = state.countries[hostTeam.countryId].confederation;
+      expect(conf, seed).not.toBe('UEFA');
     }
   });
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { GameState } from '../domain/types';
 import {
   makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer,
   makeReferee, makeSeason, makeStaff, makeStanding,
@@ -709,5 +710,22 @@ describe('international history and honors read models', () => {
       'nt:u20:country:eng',
     ]);
     expect(getStaffNationalTeamIds(intlState, headCoach.id)).toEqual(['nt:senior:country:eng']);
+  });
+
+  it('reuses the cached international index without rescanning seasons on each lookup', () => {
+    let seasonReads = 0;
+    const trackedState = Object.create(intlState) as GameState;
+    Object.defineProperty(trackedState, 'seasons', {
+      get() {
+        seasonReads += 1;
+        return intlState.seasons;
+      },
+    });
+
+    getPlayerNationalTeamIds(trackedState, star.id);
+    const readsAfterFirstLookup = seasonReads;
+    getPlayerNationalTeamIds(trackedState, star.id);
+
+    expect(seasonReads).toBe(readsAfterFirstLookup);
   });
 });

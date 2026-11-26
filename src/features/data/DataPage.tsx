@@ -1,17 +1,14 @@
 ﻿import {
   AlertTriangle, Download, HardDrive, Info, ShieldCheck, Trash2, Upload,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import {
-  Button, Card, EmptyState, Input, Modal, PageHeader, ProgressBar,
-} from '../../components/ui';
+import { Button, Card, Input, Modal, PageHeader, ProgressBar } from '../../components/ui';
 import { formatBytes, formatSeasonLabel } from '../../domain/format';
-import { parseExportJson } from '../../domain/schema';
 import type { ImportPreview } from '../../domain/schema';
 import type { GameState } from '../../domain/types';
-import { estimateExportBytes, exportCareer, readFileText } from '../../lib/exportImport';
+import { estimateExportBytesAsync, exportCareer, parseExportFile } from '../../lib/exportImport';
 import { deleteCareerDatabase, getStorageEstimate } from '../../lib/storage';
 import { APP_VERSION, SCHEMA_VERSION } from '../../lib/version';
 import { useCareerStore } from '../../store/careerStore';
@@ -102,6 +99,7 @@ function CareerSummary({ career }: { career: GameState }) {
 
 export function DataPage() {
   const career = useCareerStore((state) => state.career);
+  const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const status = useCareerStore((state) => state.status);
   const replaceCareer = useCareerStore((state) => state.replaceCareer);
   const createCareer = useCareerStore((state) => state.createCareer);
@@ -120,6 +118,7 @@ export function DataPage() {
   const [importError, setImportError] = useState<string | null>(null);
   const [importSaveError, setImportSaveError] = useState<string | null>(null);
 
+  const [exportBusy, setExportBusy] = useState(false);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
 
@@ -132,11 +131,24 @@ export function DataPage() {
   const [storageBusy, setStorageBusy] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
 
-  const estimate = useMemo(
-    () => (career ? estimateExportBytes(career) : 0),
-    [career],
-  );
-  const busy = importBusy || newCareerBusy || deleteBusy || status === 'simulating';
+  const [estimateEntry, setEstimateEntry] = useState<{ career: GameState; bytes: number } | null>(null);
+  const estimate = estimateEntry?.career === career ? estimateEntry.bytes : null;
+  const busy = exportBusy || importBusy || newCareerBusy || deleteBusy || status === 'simulating';
+
+  useEffect(() => {
+    if (!career) return;
+    let active = true;
+    void estimateExportBytesAsync(career)
+      .then((bytes) => {
+        if (active) setEstimateEntry({ career, bytes });
+      })
+      .catch(() => {
+        if (active) setEstimateEntry(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [career]);
 
   useEffect(() => {
     let active = true;
@@ -164,11 +176,12 @@ export function DataPage() {
   }, [location.hash]);
 
   async function handleExport() {
-    if (!career) return;
+    if (!career || busy) return;
+    setExportBusy(true);
     setExportError(null);
     setExportStatus(null);
     try {
-      const result = await exportCareer(career);
+      const result = await exportCareer(career, currentWorldName);
       setExportStatus(
         result.method === 'share'
           ? `Shared ${result.filename} (${formatBytes(result.bytes)}).`
@@ -176,6 +189,8 @@ export function DataPage() {
       );
     } catch (error) {
       setExportError(errorMessage(error));
+    } finally {
+      setExportBusy(false);
     }
   }
 
@@ -186,8 +201,7 @@ export function DataPage() {
     setImportSaveError(null);
     setPending(null);
     try {
-      const text = await readFileText(file);
-      const preview = parseExportJson(text);
+      const preview = await parseExportFile(file);
       setPending(preview);
     } catch (error) {
       setImportError(errorMessage(error));
@@ -312,13 +326,6 @@ export function DataPage() {
 
       {career ? <CareerSummary career={career} /> : null}
 
-      {career ? null : (
-        <EmptyState
-          title="No career loaded"
-          description="Create a new career or import an exported JSON file below. Everything stays in this browser."
-        />
-      )}
-
       <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
         <CloudSyncCard />
 
@@ -329,15 +336,20 @@ export function DataPage() {
               downloads; on a phone it opens Android&apos;s share sheet so you can send it to a PC.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <Button className="w-full sm:w-auto" onClick={() => void handleExport()}>
+              <Button
+                className="w-full sm:w-auto"
+                onClick={() => void handleExport()}
+                loading={exportBusy}
+                disabled={busy}
+              >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Export world to JSON
               </Button>
               <span className="text-xs text-[var(--muted)]">
-                Estimated size: {formatBytes(estimate)}
+                Estimated size: {estimate === null ? 'Calculating…' : formatBytes(estimate)}
               </span>
             </div>
-            {estimate > LARGE_EXPORT_BYTES ? (
+            {estimate !== null && estimate > LARGE_EXPORT_BYTES ? (
               <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
                 Large career: export may take several seconds and the file may be too large to share easily.
               </p>

@@ -270,13 +270,16 @@ export function PlayersPage() {
     }
     return list;
   }, [search, competitionId, clubId, nationalTeamId, position, nationalityId, ageMin, ageMax, minValue, includeRetired, game]);
+  const activeCount = useMemo(
+    () => Object.values(game?.players ?? {}).filter((player) => !player.retired).length,
+    [game],
+  );
 
   if (!game || !season) return null;
 
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
   const pageRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const activeCount = Object.values(game.players).filter((player) => !player.retired).length;
 
   function changePage(nextPage: number) {
     setPage(nextPage);

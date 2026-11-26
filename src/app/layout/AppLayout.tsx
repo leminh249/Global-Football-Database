@@ -1,7 +1,5 @@
-import { Database } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
-import { EmptyState, buttonClasses } from '../../components/ui';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useCareerStore } from '../../store/careerStore';
 import { ErrorBanner } from './ErrorBanner';
 import { LoadingCareer } from './LoadingCareer';
@@ -45,29 +43,12 @@ export function AppLayout() {
             <ErrorBanner />
             {status === 'loading' ? (
               <LoadingCareer />
+            ) : !career && !dataRoute && status !== 'error' ? (
+              <Navigate to="/" replace />
             ) : (
               <div className={status === 'error' || career === null ? 'mt-6' : undefined}>
                 {career ? <SimulationBar /> : null}
-                {career || dataRoute ? (
-                  <Outlet />
-                ) : (
-                  <EmptyState
-                    className="mx-auto max-w-3xl"
-                    icon={<Database className="h-5 w-5" />}
-                    title="Create or import a career"
-                    description="Start a seeded world or bring back an exported save to unlock competitions, squads, transfers, and match history."
-                    action={
-                      <div className="flex flex-wrap items-center justify-center gap-3">
-                        <Link to="/" className={buttonClasses()}>
-                          Career Hub
-                        </Link>
-                        <Link to="/data" className={buttonClasses({ variant: 'secondary' })}>
-                          Open data
-                        </Link>
-                      </div>
-                    }
-                  />
-                )}
+                {career || dataRoute ? <Outlet /> : null}
               </div>
             )}
           </div>

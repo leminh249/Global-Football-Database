@@ -102,6 +102,40 @@ describe('selectLineup', () => {
     expect(lineup.starters.some((id) => squad.find((player) => player.id === id)?.position === 'GK')).toBe(false);
   });
 
+  it('fields a full side when the club has no goalkeeper at all', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('lineup-squad-nogk'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('lineup-staff-nogk'), seasonYear: 2025 });
+    const keeperless = squad.map((player) => (
+      player.position === 'GK' ? { ...player, retired: true } : player
+    ));
+
+    const lineup = selectLineup({ club, players: keeperless, staff, rng: createRng('lineup-nogk') });
+
+    expect(lineup.starters).toHaveLength(11);
+    expect(lineup.starters).toContain(lineup.captainId);
+    expect(lineup.starters.some((id) => keeperless.find((player) => player.id === id)?.position === 'GK')).toBe(false);
+  });
+
+  it('calls up a U19 goalkeeper when the senior squad has none', () => {
+    const squad = generateSquad({ club, countries, namePools, rng: createRng('lineup-squad-u19gk'), seasonYear: 2025 });
+    const youth = generateYouthSquad({ club, countries, namePools, rng: createRng('lineup-youth-u19gk'), seasonYear: 2025 });
+    const staff = generateClubStaff({ club, countries, namePools, rng: createRng('lineup-staff-u19gk'), seasonYear: 2025 });
+    const keeperless = squad.map((player) => (
+      player.position === 'GK' ? { ...player, retired: true } : player
+    ));
+    const youthKeeper = youth.find((player) => player.position === 'GK')!;
+
+    const lineup = selectLineup({
+      club,
+      players: keeperless,
+      youthPlayers: youth,
+      staff,
+      rng: createRng('lineup-u19gk'),
+    });
+
+    expect(lineup.starters).toContain(youthKeeper.id);
+  });
+
   it('calls up an available U19 youth player when senior squad is depleted by injury', () => {
     const squad = generateSquad({ club, countries, namePools, rng: createRng('callup-senior'), seasonYear: 2025 });
     const youthSquad = generateYouthSquad({ club, countries, namePools, rng: createRng('callup-youth'), seasonYear: 2025 });

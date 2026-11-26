@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createExportEnvelope } from '../../domain/schema';
@@ -60,6 +60,28 @@ describe('WelcomePage', () => {
       }),
       deleteSavedCareer: vi.fn(),
       refreshSavedWorlds: vi.fn(),
+    });
+  });
+
+  it('shows a spinner on Continue while the world is loading', async () => {
+    let finishLoad: () => void = () => undefined;
+    useCareerStore.setState({
+      loadNamedCareer: vi.fn(() => new Promise<boolean>((resolve) => {
+        finishLoad = () => resolve(true);
+      })),
+    });
+
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /continue/i }));
+
+    expect(screen.getByRole('button', { name: /^loading/i })).toHaveAttribute('aria-busy', 'true');
+
+    await act(async () => {
+      finishLoad();
     });
   });
 
@@ -158,6 +180,9 @@ describe('WelcomePage', () => {
     });
     const envelope = createExportEnvelope(career, '0.1.0', '2026-11-24T12:00:00.000Z');
     const file = new File([JSON.stringify(envelope)], 'pc-world.json', { type: 'application/json' });
+    Object.defineProperty(file, 'text', {
+      value: () => Promise.reject(new RangeError('Invalid string length')),
+    });
 
     render(
       <MemoryRouter>
@@ -289,11 +314,11 @@ describe('WelcomePage', () => {
 
     const buttons = screen.getAllByRole('button');
     const continueIdx = buttons.findIndex((b) => /Continue/i.test(b.textContent ?? ''));
-    const editorIdx = buttons.findIndex((b) => /World Editor/i.test(b.textContent ?? ''));
     const loadIdx = buttons.findIndex((b) => /Load Game/i.test(b.textContent ?? ''));
+    const editorIdx = buttons.findIndex((b) => /World Editor/i.test(b.textContent ?? ''));
     expect(continueIdx).toBeGreaterThan(-1);
-    expect(editorIdx).toBeGreaterThan(continueIdx);
-    expect(loadIdx).toBeGreaterThan(editorIdx);
+    expect(loadIdx).toBeGreaterThan(continueIdx);
+    expect(editorIdx).toBeGreaterThan(loadIdx);
 
     const editorBtn = screen.getByRole('button', { name: /World Editor/i });
     expect(editorBtn).toBeEnabled();

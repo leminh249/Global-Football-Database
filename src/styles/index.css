@@ -38,6 +38,27 @@ body {
   outline-offset: 2px;
 }
 
+/* Hallmark · macrostructure: Index-First · theme: studied-DNA (source: user screenshot)
+ * pre-emit critique: P4 H4 E5 S4 R4 V4
+ * centred stack · dark stadium/pitch flood · green accent flood · Inter
+ */
+.welcome-stadium {
+  background:
+    radial-gradient(ellipse 58% 38% at 50% 6%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, color-mix(in srgb, var(--accent) 22%, var(--bg)), var(--bg) 76%);
+}
+
+.welcome-stadium::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  top: 58%;
+  width: 1px;
+  background: color-mix(in srgb, var(--text) 20%, transparent);
+  pointer-events: none;
+}
+
 html {
   scrollbar-color: var(--border) var(--bg);
 }

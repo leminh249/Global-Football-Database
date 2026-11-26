@@ -526,6 +526,7 @@ export function DashboardPage() {
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const exitToCareerHub = useCareerStore((state) => state.exitToCareerHub);
   const navigate = useNavigate();
+  const [switching, setSwitching] = useState(false);
   const [storedFocus, setStoredFocus] = useState(() => readStoredFocusLeague());
   const model = useMemo(() => (game ? buildDashboardModel(game, storedFocus) : null), [game, storedFocus]);
 
@@ -582,14 +583,17 @@ export function DashboardPage() {
             ) : null}
             <Button
               variant="secondary"
-              onClick={() => {
-                exitToCareerHub();
+              onClick={async () => {
+                setSwitching(true);
+                await exitToCareerHub();
                 navigate('/');
               }}
+              disabled={switching}
+              loading={switching}
               className="inline-flex items-center gap-1.5"
             >
               <Globe className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              Switch world
+              {switching ? 'Switching…' : 'Switch world'}
             </Button>
           </div>
         }

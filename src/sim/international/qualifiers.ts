@@ -16,7 +16,8 @@ import { getInternationalBreakDate } from '../schedule/calendar';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
 import {
-  pickHostCount,
+  HOST_CAPABLE_COUNTRY_IDS,
+  pickHostIds,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
 } from './competitions';
@@ -101,20 +102,24 @@ export function selectWorldCupHosts(
   if (active.length === 0) return [];
 
   const lastIdx = state.internationalCycle?.lastHostConfederationIndex ?? -1;
-  for (let attempt = 1; attempt <= CONFEDERATIONS.length; attempt += 1) {
-    const confIdx = (lastIdx + attempt) % CONFEDERATIONS.length;
+  // A fresh save opens outside UEFA so Europe is not the default host every time.
+  const firstIdx = lastIdx < 0
+    ? 1 + Math.floor(rng.next() * (CONFEDERATIONS.length - 1))
+    : (lastIdx + 1) % CONFEDERATIONS.length;
+  for (let attempt = 0; attempt < CONFEDERATIONS.length; attempt += 1) {
+    const confIdx = (firstIdx + attempt) % CONFEDERATIONS.length;
     const conf = CONFEDERATIONS[confIdx];
     const candidates = active.filter(
-      (t) => state.countries[t.countryId]?.confederation === conf && t.fifaRank <= 80,
+      (t) =>
+        state.countries[t.countryId]?.confederation === conf &&
+        HOST_CAPABLE_COUNTRY_IDS.has(t.countryId),
     );
     if (candidates.length === 0) continue;
 
     const hostPool = candidates
       .slice()
-      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id))
-      .slice(0, Math.min(6, candidates.length));
-    const count = Math.min(pickHostCount(rng), hostPool.length);
-    const hosts = rng.shuffle(hostPool).slice(0, count).map((t) => t.id);
+      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
+    const hosts = pickHostIds(hostPool, rng);
 
     if (state.internationalCycle) {
       state.internationalCycle.lastHostConfederationIndex = confIdx;

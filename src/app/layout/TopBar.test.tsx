@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { makeGameState, makeSeason } from '../../test/fixtures';
@@ -39,6 +39,34 @@ describe('TopBar and SimulationBar', () => {
     expect(screen.getByText(/Week 10/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /switch world/i })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /simulate/i })).not.toBeInTheDocument();
+  });
+
+  it('shows a spinner on Switch world while the world is being saved', async () => {
+    const season = makeSeason({ currentWeek: 10, phase: 'regular' });
+    let finishExit: () => void = () => undefined;
+    const exitToCareerHub = vi.fn(() => new Promise<void>((resolve) => {
+      finishExit = resolve;
+    }));
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+      exitToCareerHub,
+    });
+
+    render(
+      <BrowserRouter>
+        <TopBar />
+      </BrowserRouter>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /switch world/i }));
+
+    expect(screen.getByRole('button', { name: /switching/i })).toHaveAttribute('aria-busy', 'true');
+    expect(exitToCareerHub).toHaveBeenCalled();
+    expect(screen.queryByRole('link', { name: /create career/i })).not.toBeInTheDocument();
+
+    await act(async () => {
+      finishExit();
+    });
   });
 
   it('shows the mid-season window status in the TopBar', () => {

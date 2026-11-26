@@ -32,6 +32,8 @@ export const POSITION_GROUP: Record<Position, 'GK' | 'DEF' | 'MID' | 'FWD'> = {
   LW: 'FWD', RW: 'FWD', ST: 'FWD',
 };
 
+export const POSITION_GROUP_ORDER = ['GK', 'DEF', 'MID', 'FWD'] as const;
+
 export const FORMATION_SLOTS: Record<Formation, Position[]> = {
   '4-3-3': ['GK', 'LB', 'CB', 'CB', 'RB', 'CM', 'CM', 'CM', 'LW', 'ST', 'RW'],
   '4-2-3-1': ['GK', 'LB', 'CB', 'CB', 'RB', 'DM', 'DM', 'LW', 'AM', 'RW', 'ST'],

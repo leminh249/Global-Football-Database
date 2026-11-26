@@ -1,4 +1,4 @@
-import { loadNamePools } from '../../data/seedData';
+import { loadNamePools } from '../../data/namePools';
 import { FORMATION_SLOTS } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import type {

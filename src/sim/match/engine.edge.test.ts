@@ -66,13 +66,15 @@ describe('simulateMatch edge cases', () => {
     expect(result.match.events.some((event) => event.type === 'goal')).toBe(false);
   });
 
-  it('refuses to field a side with no available goalkeeper', () => {
+  it('fields an outfield player in goal when the club has no goalkeeper', () => {
     const base = input('keeper', constantRng(0));
     const home = {
       ...base.home,
       players: base.home.players.map((player) => (player.position === 'GK' ? { ...player, retired: true } : player)),
     };
-    expect(() => simulateMatch({ ...base, home })).toThrow(/goalkeeper/i);
+    const result = simulateMatch({ ...base, home });
+    expect(result.match.homeScore).toBeTypeOf('number');
+    expect(result.match.events.some((event) => event.type === 'note' && event.detail === 'Outfield player in goal')).toBe(true);
   });
 
   it('uses an outfield emergency goalkeeper when the only keeper is sent off', () => {

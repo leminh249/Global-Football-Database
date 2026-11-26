@@ -108,8 +108,26 @@ export function createSimulationHandler(
                     ? 'Mid-season window open'
                     : `Week ${seasonNow.currentWeek}/34`,
               });
-              if (isNowMidseason || (isNowOffseason && !includeOffseason)) {
+              if (isNowOffseason && !includeOffseason) {
                 break;
+              }
+              // The transfer window is part of the path to week 34, not a
+              // stopping point. Run it without spending regular-season weeks
+              // when the batch still has weeks left to simulate.
+              if (isNowMidseason && step < targetWeeks) {
+                while (currentSeason(state).phase === 'midseason') {
+                  const windowWeek = currentSeason(state).midseasonWeek + 1;
+                  advanceMidseasonWeek(state);
+                  postProgress?.({
+                    id: request.id,
+                    type: 'progress',
+                    currentStep: step,
+                    totalSteps: targetWeeks,
+                    currentWeek: 17 + windowWeek,
+                    phase: 'midseason',
+                    label: `Mid-season week ${windowWeek}/4`,
+                  });
+                }
               }
             } else if (season.phase === 'midseason') {
               if (season.midseasonWeek >= 4) {

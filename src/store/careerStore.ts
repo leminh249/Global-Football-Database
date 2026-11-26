@@ -54,7 +54,7 @@ export interface CareerStore {
   loadNamedCareer(worldId: string): Promise<boolean>;
   deleteSavedCareer(worldId: string): Promise<void>;
   refreshSavedWorlds(): Promise<void>;
-  exitToCareerHub(): void;
+  exitToCareerHub(): Promise<void>;
   advanceWeek(): Promise<void>;
   advanceOffseasonWeek(): Promise<void>;
   startNextSeason(): Promise<void>;
@@ -407,9 +407,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       }
     },
 
-    exitToCareerHub() {
+    async exitToCareerHub() {
       const career = get().career;
-      if (career) void persistWorld(career).catch(() => undefined);
+      if (career) await persistWorld(career).catch(() => undefined);
       set({ career: null });
     },
 

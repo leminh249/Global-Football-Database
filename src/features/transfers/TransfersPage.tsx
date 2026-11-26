@@ -141,13 +141,26 @@ export function TransfersPage() {
     return result;
   }, [clubId, game, search, seasonId, seasons, typeFilter, windowFilter]);
 
+  const totals = useMemo(() => {
+    if (!game) return { totalFees: 0, playerTransfers: 0, transferCount: 0 };
+    let totalFees = 0;
+    let playerTransfers = 0;
+    let transferCount = 0;
+    for (const candidate of game.seasons) {
+      for (const transfer of candidate.transfers) {
+        transferCount += 1;
+        totalFees += transfer.fee;
+        if (transfer.type === 'player') playerTransfers += 1;
+      }
+    }
+    return { totalFees, playerTransfers, transferCount };
+  }, [game]);
+
   if (!game) return null;
 
   const season = currentSeason(game);
   const windowStatus = getTransferWindowStatus(season);
-  const allTransfers = game.seasons.flatMap((candidate) => candidate.transfers);
-  const totalFees = allTransfers.reduce((total, transfer) => total + transfer.fee, 0);
-  const playerTransfers = allTransfers.filter((transfer) => transfer.type === 'player').length;
+  const { totalFees, playerTransfers, transferCount } = totals;
 
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -250,7 +263,7 @@ export function TransfersPage() {
         />
         <StatCard
           label="Transfers"
-          value={allTransfers.length.toLocaleString('en-GB')}
+          value={transferCount.toLocaleString('en-GB')}
           detail={`${playerTransfers.toLocaleString('en-GB')} player moves`}
         />
         <StatCard label="Total fees" value={formatMoney(totalFees)} detail="Across all seasons" />

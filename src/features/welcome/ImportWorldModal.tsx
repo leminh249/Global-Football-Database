@@ -4,9 +4,8 @@ import type { ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Input, Modal } from '../../components/ui';
 import { formatBytes, formatDate, formatSeasonLabel } from '../../domain/format';
-import { parseExportJson } from '../../domain/schema';
 import type { ImportPreview } from '../../domain/schema';
-import { readFileText } from '../../lib/exportImport';
+import { parseExportFile } from '../../lib/exportImport';
 import { useCareerStore } from '../../store/careerStore';
 
 export interface ImportWorldModalProps {
@@ -45,7 +44,7 @@ export function ImportWorldModal({ onClose }: ImportWorldModalProps) {
     setError(null);
     setPending(null);
     try {
-      setPending(parseExportJson(await readFileText(file)));
+      setPending(await parseExportFile(file));
     } catch (readError) {
       setError(errorMessage(readError));
     } finally {

@@ -1,9 +1,9 @@
-import { ArrowRight, Clock, Cloud, Dices, FolderDown, Plus, Trash2, Upload, Wrench, X } from 'lucide-react';
+import { Clock, Dices, FolderDown, Loader2, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ProjectLogo } from '../../components/domain';
 import { Button, Input } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
+import { APP_VERSION } from '../../lib/version';
 import { useCareerStore } from '../../store/careerStore';
 import { ImportWorldModal } from './ImportWorldModal';
 
@@ -35,6 +35,7 @@ export function WelcomePage() {
   const [worldName, setWorldName] = useState('New World 1');
   const [seed, setSeed] = useState(() => generateRandomSeed());
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loadingWorldId, setLoadingWorldId] = useState<string | null>(null);
   const [createError, setCreateError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -76,20 +77,20 @@ export function WelcomePage() {
   };
 
   const handleContinue = async () => {
-    if (career) {
-      navigate('/dashboard');
-      return;
-    }
-    if (ongoingWorldId) {
-      setIsSubmitting(true);
-      try {
+    setIsSubmitting(true);
+    try {
+      if (career) {
+        navigate('/dashboard');
+        return;
+      }
+      if (ongoingWorldId) {
         const ok = await loadNamedCareer(ongoingWorldId);
         if (ok) {
           navigate('/dashboard');
         }
-      } finally {
-        setIsSubmitting(false);
       }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -98,6 +99,7 @@ export function WelcomePage() {
   };
 
   const handleLoadWorld = async (id: string) => {
+    setLoadingWorldId(id);
     setIsSubmitting(true);
     try {
       const ok = await loadNamedCareer(id);
@@ -106,6 +108,7 @@ export function WelcomePage() {
         navigate('/dashboard');
       }
     } finally {
+      setLoadingWorldId(null);
       setIsSubmitting(false);
     }
   };
@@ -123,166 +126,90 @@ export function WelcomePage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-b from-[#031309] via-[#062413] to-[#0a3a1e] text-white select-none flex flex-col items-center justify-between p-6">
-      {/* Soccer pitch markings background overlay */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center opacity-15" aria-hidden="true">
-        {/* Center circle */}
-        <div className="h-[28rem] w-[28rem] rounded-full border-2 border-white/60" />
-        {/* Halfway line */}
-        <div className="absolute top-1/2 w-full border-t-2 border-white/60" />
-        {/* Center spot */}
-        <div className="absolute h-4 w-4 rounded-full bg-white/80" />
-      </div>
-
-      {/* Header section with branded Icon & Title */}
-      <header className="relative z-10 mt-8 flex flex-col items-center text-center">
-        <div className="relative">
-          <ProjectLogo
-            size={96}
-            variant="crest"
-            className="rounded-3xl shadow-2xl shadow-emerald-950/90 ring-4 ring-emerald-500/30"
+    <div className="welcome-stadium relative flex min-h-screen select-none flex-col items-center overflow-hidden px-5 py-10 text-[var(--text)]">
+      <div className="relative z-10 flex w-full max-w-sm flex-1 flex-col justify-center">
+        <header className="text-center">
+          <img
+            src="/assets/brand/logo-crest-rounded.png"
+            alt="Global Football Database logo"
+            className="mx-auto h-20 w-20 object-contain"
           />
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-emerald-900/90 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 ring-1 ring-emerald-400/40 shadow">
-            Manager
-          </div>
-        </div>
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl text-emerald-50 drop-shadow-md">
-          Global Football Database
-        </h1>
-        <p className="mt-1 text-sm font-medium text-emerald-200/80">
-          Football simulation &amp; world management
+          <h1 className="mt-5 text-[1.65rem] font-normal tracking-tight">
+            Global Football Database
+          </h1>
+        </header>
+
+        <main className="mt-8 flex flex-col gap-2.5">
+          <button
+            type="button"
+            onClick={handleContinue}
+            disabled={!hasActiveCareer || status === 'simulating' || isSubmitting}
+            aria-busy={isSubmitting || undefined}
+            className="flex items-center gap-3 rounded-md bg-[var(--accent-strong)] px-4 py-3 text-left text-sm text-[var(--bg)] transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40"
+          >
+            {isSubmitting
+              ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+              : <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />}
+            {isSubmitting ? 'Loading…' : 'Continue'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenNewGame}
+            disabled={status === 'simulating' || isSubmitting}
+            className="flex items-center gap-3 rounded-md bg-[var(--accent-strong)] px-4 py-3 text-left text-sm text-[var(--bg)] transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40"
+          >
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+            + New Game
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowLoadModal(true)}
+            disabled={status === 'simulating' || isSubmitting}
+            className="flex items-center gap-3 rounded-md bg-[var(--accent-strong)] px-4 py-3 text-left text-sm text-[var(--bg)] transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40"
+          >
+            <FolderDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Load Game
+          </button>
+        </main>
+
+        <p className="mt-4 text-center text-xs text-[var(--muted)]">
+          {hasActiveCareer ? (
+            <>Current world <span className="text-[var(--text)]">{ongoingWorldName}</span></>
+          ) : 'No saved data'}
         </p>
-      </header>
 
-      {/* Main Action Menu Buttons */}
-      <main className="relative z-10 my-auto flex w-full max-w-sm flex-col gap-3.5">
-        <button
-          type="button"
-          onClick={handleOpenNewGame}
-          disabled={status === 'simulating' || isSubmitting}
-          className="group flex items-center justify-between rounded-xl border border-emerald-400/30 bg-gradient-to-r from-emerald-600 to-emerald-700 px-5 py-4 text-left shadow-lg shadow-emerald-950/60 transition-all hover:scale-[1.02] hover:border-emerald-300 hover:from-emerald-500 hover:to-emerald-600 active:scale-[0.98] disabled:opacity-50"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-800/60 text-emerald-200 group-hover:bg-emerald-700/60">
-              <Plus className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">+ New Game</p>
-              <p className="text-xs text-emerald-200/80">
-                {hasCustomTemplate ? 'Uses your edited global database' : 'Create a new career world'}
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
+        <div className="mt-7 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t border-[var(--border)] pt-5 text-xs">
+          <button
+            type="button"
+            onClick={handleOpenEditor}
+            disabled={status === 'simulating' || isSubmitting}
+            className="whitespace-nowrap text-left hover:text-[var(--accent)] disabled:pointer-events-none disabled:opacity-40"
+          >
+            World Editor <span className="text-[var(--muted)]">· {hasCustomTemplate ? 'Customized for new worlds' : 'for new worlds'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowImportModal(true)}
+            disabled={status === 'simulating' || isSubmitting}
+            className="whitespace-nowrap text-left hover:text-[var(--accent)] disabled:pointer-events-none disabled:opacity-40"
+          >
+            Import World <span className="text-[var(--muted)]">· JSON backup</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/data#cloud-sync')}
+            className="whitespace-nowrap text-left hover:text-[var(--accent)]"
+          >
+            Cloud sync <span className="text-[var(--muted)]">· optional account</span>
+          </button>
+        </div>
 
-        <button
-          type="button"
-          onClick={handleContinue}
-          disabled={!hasActiveCareer || status === 'simulating' || isSubmitting}
-          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-700/80 to-emerald-800/80 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-600/90 hover:to-emerald-700/90 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/60 text-emerald-200">
-              <Clock className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">Continue</p>
-              <p className="text-xs text-emerald-200/80 truncate max-w-[13rem]">
-                {hasActiveCareer ? (ongoingWorldName || 'Current world') : 'No saved data'}
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
-
-        <button
-          type="button"
-          onClick={handleOpenEditor}
-          disabled={status === 'simulating' || isSubmitting}
-          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-700/70 to-emerald-800/70 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-600/80 hover:to-emerald-700/80 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-900/60 text-emerald-200">
-              <Wrench className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">World Editor</p>
-              <p className="text-xs text-emerald-200/80 truncate max-w-[14rem]">
-                {hasCustomTemplate
-                  ? 'Customized for new worlds'
-                  : 'Customize leagues & clubs for new worlds'}
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowLoadModal(true)}
-          disabled={status === 'simulating' || isSubmitting}
-          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-800/90 to-emerald-900/90 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-700/90 hover:to-emerald-800/90 active:scale-[0.98] disabled:opacity-50"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
-              <FolderDown className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">Load Game</p>
-              <p className="text-xs text-emerald-200/80">
-                {savedWorlds.length > 0
-                  ? `${savedWorlds.length} saved ${savedWorlds.length === 1 ? 'world' : 'worlds'}`
-                  : 'Select or manage worlds'}
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowImportModal(true)}
-          disabled={status === 'simulating' || isSubmitting}
-          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-900/80 to-emerald-950/80 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 hover:from-emerald-800/90 hover:to-emerald-900/90 active:scale-[0.98] disabled:opacity-50"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
-              <Upload className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">Import World</p>
-              <p className="text-xs text-emerald-200/80">
-                Open a world from a JSON backup
-              </p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('/data#cloud-sync')}
-          className="group flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-900/70 px-5 py-4 text-left shadow-lg shadow-emerald-950/50 transition-all hover:scale-[1.02] hover:border-emerald-400/40 active:scale-[0.98]"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-950/60 text-emerald-200">
-              <Cloud className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-base font-bold text-white">Cloud sync</p>
-              <p className="text-xs text-emerald-200/80">Optional account and cloud worlds</p>
-            </div>
-          </div>
-          <ArrowRight className="h-5 w-5 text-emerald-200 opacity-60 transition-opacity group-hover:opacity-100" />
-        </button>
-      </main>
-
-      {/* Footer info */}
-      <footer className="relative z-10 mb-4 flex flex-col items-center gap-1.5 text-center text-xs text-emerald-300/60">
-        <p>Global Football Database &bull; Single-player offline career</p>
-        <p className="text-[11px] text-emerald-400/40">Version 2.0</p>
-      </footer>
+        <footer className="mt-7 text-center text-[11px] text-[var(--muted)]">
+          Single-player offline career · v{APP_VERSION}
+        </footer>
+      </div>
 
       {/* Modal: Import world */}
       {showImportModal && (
@@ -374,6 +301,7 @@ export function WelcomePage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting || status === 'simulating'}
+                  loading={isSubmitting}
                 >
                   {isSubmitting ? 'Creating world...' : 'Start career'}
                 </Button>
@@ -425,6 +353,7 @@ export function WelcomePage() {
                           size="sm"
                           onClick={() => handleLoadWorld(world.id)}
                           disabled={isSubmitting || deletingId !== null}
+                          loading={loadingWorldId === world.id}
                         >
                           Load
                         </Button>

@@ -12,9 +12,14 @@ import {
   YellowCardIcon,
 } from '../../components/domain';
 import { Badge, Card } from '../../components/ui';
+import { POSITION_GROUP, POSITION_GROUP_ORDER } from '../../domain/constants';
 import { isNationalTeamId } from '../../domain/teams';
-import type { GameState, Lineup, Match, MatchEvent } from '../../domain/types';
+import type { GameState, Lineup, Match, MatchEvent, Player } from '../../domain/types';
 import { getClubDisplay, getCountryDisplay, getTeamHref } from '../display';
+
+function positionGroupRank(player: Player | undefined): number {
+  return player ? POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[player.position]) : POSITION_GROUP_ORDER.length;
+}
 
 interface PlayerMatchEventsSummary {
   goals: number;
@@ -210,6 +215,12 @@ function TeamLineup({
   const nt = isNationalTeamId(clubId) ? state.nationalTeams?.[clubId] : undefined;
   const coach = state.staff[coachId];
   const coachCountry = coach ? getCountryDisplay(state, coach.nationalityId) : null;
+  const bench = [...lineup.bench].sort((a, b) => {
+    const playerA = state.players[a];
+    const playerB = state.players[b];
+    return positionGroupRank(playerA) - positionGroupRank(playerB)
+      || (playerA?.displayName ?? '').localeCompare(playerB?.displayName ?? '');
+  });
 
   return (
     <Card>
@@ -258,11 +269,11 @@ function TeamLineup({
       <h3 className="mb-2 mt-5 border-t border-[var(--border)] pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
         Bench
       </h3>
-      {lineup.bench.length === 0 ? (
+      {bench.length === 0 ? (
         <p className="py-1.5 text-sm text-[var(--muted)]">No bench players listed.</p>
       ) : (
         <ul className="divide-y divide-[var(--border)]/50">
-          {lineup.bench.map((playerId) => (
+          {bench.map((playerId) => (
             <PlayerRow
               key={playerId}
               state={state}

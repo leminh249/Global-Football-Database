@@ -304,6 +304,44 @@ describe('sim/international/tournaments', () => {
     expect(u20Field).toContain(state.internationalCycle!.u20Qualifiers!['OFC:2027'][0]);
   });
 
+  it('gives the U-20 World Cup 1-4 hosts drawn from host-capable nations', () => {
+    const state = makeTournamentState(2026, 211);
+    // Venezuela has no FIFA youth hosting pedigree; the other three do.
+    const kept = new Set([
+      'nt:u20:country:ven',
+      'nt:u20:country:chi', // 1987 and 2025 U-20 host
+      'nt:u20:country:arg', // 2001 and 2023 U-20 host
+      'nt:u20:country:bra', // 1950 and 2014 World Cup host
+    ]);
+    for (const team of Object.values(state.nationalTeams!)) {
+      team.active = kept.has(team.id);
+    }
+    const ranks: Record<string, number> = {
+      'nt:u20:country:ven': 1,
+      'nt:u20:country:chi': 10,
+      'nt:u20:country:arg': 15,
+      'nt:u20:country:bra': 20,
+    };
+    for (const [id, rank] of Object.entries(ranks)) {
+      state.nationalTeams![id].fifaRank = rank;
+    }
+
+    initializeSummerTournaments(state, state.seasons[0], createRng('u20-hosts-d'));
+
+    const season = state.seasons[0];
+    const hosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
+    const field = season.competitionClubs['competition:fifa-u20-world-cup'];
+    expect(hosts.length).toBeGreaterThanOrEqual(1);
+    expect(hosts.length).toBeLessThanOrEqual(4);
+    expect(hosts).not.toContain('nt:u20:country:ven');
+    for (const host of hosts) {
+      expect(field).toContain(host);
+      expect(['country:chi', 'country:arg', 'country:bra']).toContain(
+        state.nationalTeams![host].countryId,
+      );
+    }
+  });
+
   it('assigns 1-4 hosts, draws, and venue stadiums to all 7 senior international tournaments, not regional/U20 cups', () => {
     const state = makeTournamentState(2027, 211);
     const season = state.seasons[0];

@@ -907,23 +907,27 @@ function FixturesPanel({
   week: string;
   onWeekChange: (nextWeek: string) => void;
 }) {
-  const allFixtures = getCompetitionFixtures(season, competition.id);
-  const weekOptions = [...new Set([
+  const allFixtures = useMemo(
+    () => getCompetitionFixtures(season, competition.id),
+    [season, competition.id],
+  );
+  const weekOptions = useMemo(() => [...new Set([
     ...Array.from({ length: 34 }, (_, index) => index + 1),
     ...allFixtures.map((fixture) => fixture.week),
-  ])].sort((a, b) => a - b);
-  const fixtures = week === 'all'
-    ? allFixtures
-    : allFixtures.filter((fixture) => fixture.week === Number(week));
-  const grouped = new Map<number, Fixture[]>();
-
-  for (const fixture of fixtures) {
-    const list = grouped.get(fixture.week) ?? [];
-    list.push(fixture);
-    grouped.set(fixture.week, list);
-  }
-
-  const weeks = [...grouped.keys()].sort((a, b) => a - b);
+  ])].sort((a, b) => a - b), [allFixtures]);
+  const grouped = useMemo(() => {
+    const fixtures = week === 'all'
+      ? allFixtures
+      : allFixtures.filter((fixture) => fixture.week === Number(week));
+    const groups = new Map<number, Fixture[]>();
+    for (const fixture of fixtures) {
+      const list = groups.get(fixture.week) ?? [];
+      list.push(fixture);
+      groups.set(fixture.week, list);
+    }
+    return groups;
+  }, [allFixtures, week]);
+  const weeks = useMemo(() => [...grouped.keys()].sort((a, b) => a - b), [grouped]);
 
   return (
     <div className="space-y-5">
@@ -1030,8 +1034,14 @@ function StatsPanel({
   season: Season;
   competition: Competition;
 }) {
-  const scorers = getTopScorers(game, season.id, competition.id, 10);
-  const assists = getTopAssists(game, season.id, competition.id, 10);
+  const scorers = useMemo(
+    () => getTopScorers(game, season.id, competition.id, 10),
+    [game, season.id, competition.id],
+  );
+  const assists = useMemo(
+    () => getTopAssists(game, season.id, competition.id, 10),
+    [game, season.id, competition.id],
+  );
 
   if (scorers.length === 0) {
     return (

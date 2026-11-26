@@ -17,24 +17,22 @@ beforeEach(() => {
 });
 
 describe('AppLayout', () => {
-  it('renders the primary navigation and an empty-career prompt on /dashboard', () => {
+  it('redirects to the career hub on /dashboard when no career is loaded', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole('link', { name: /skip to main content/i })).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Players' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
-    expect(screen.getByRole('link', { name: 'Data' })).toHaveAttribute('href', '/data');
-    expect(screen.getByText(/create or import a career/i)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Global Football Database' }, { timeout: 10_000 })).toBeInTheDocument();
+    expect(screen.queryByText(/create or import a career/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/no career loaded/i)).not.toBeInTheDocument();
   });
 
-  it('renders the data page without a loaded career', () => {
+  it('renders the data page without a loaded career and without the empty-career card', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/data'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByRole('heading', { name: 'Data' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Data' }, { timeout: 10_000 })).toBeInTheDocument();
+    expect(screen.queryByText(/no career loaded/i)).not.toBeInTheDocument();
   });
 
-  it('shows the current season and week when a career is loaded, and includes Switch world button in TopBar', () => {
+  it('shows the current season and week when a career is loaded, and includes Switch world button in TopBar', async () => {
     const season = makeSeason({ currentWeek: 12, phase: 'regular' });
     useCareerStore.setState({
       career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
@@ -43,7 +41,7 @@ describe('AppLayout', () => {
     });
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);
-    const topBar = screen.getByRole('banner', { name: 'Career status' });
+    const topBar = await screen.findByRole('banner', { name: 'Career status' }, { timeout: 10_000 });
     expect(within(topBar).getByText(/2025\/26/i)).toBeInTheDocument();
     expect(within(topBar).getByText(/week 12/i)).toBeInTheDocument();
     expect(within(topBar).getByRole('button', { name: /Switch world/i })).toBeInTheDocument();
@@ -81,7 +79,7 @@ describe('AppLayout', () => {
     expect(screen.queryByRole('banner', { name: 'Career status' })).not.toBeInTheDocument();
   });
 
-  it('renders the career loading workspace and suppresses empty-career copy in TopBar while loading', () => {
+  it('renders the career loading workspace and suppresses empty-career copy in TopBar while loading', async () => {
     useCareerStore.setState({
       career: null,
       status: 'loading',
@@ -90,7 +88,7 @@ describe('AppLayout', () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/competitions'] });
     render(<RouterProvider router={router} />);
 
-    expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true');
+    expect(await screen.findByRole('status', {}, { timeout: 10_000 })).toHaveAttribute('aria-busy', 'true');
     expect(screen.getByText(/Loading Premier League/i)).toBeInTheDocument();
     expect(screen.getByText(/Syncing world state/i)).toBeInTheDocument();
     expect(screen.queryByText(/No career loaded/i)).not.toBeInTheDocument();

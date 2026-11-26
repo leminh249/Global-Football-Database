@@ -1068,14 +1068,7 @@ function migrateEnvelope(raw: unknown): unknown {
   ]);
 }
 
-export function parseExportJson(text: string): ImportPreview {
-  let raw: unknown;
-  try {
-    raw = JSON.parse(text) as unknown;
-  } catch {
-    throw new ImportValidationError(['The file is not valid JSON.']);
-  }
-
+export function validateExportEnvelope(raw: unknown, bytes: number): ImportPreview {
   const migrated = migrateEnvelope(raw);
   const parsed = exportEnvelopeSchema.safeParse(migrated);
   if (!parsed.success) {
@@ -1105,7 +1098,18 @@ export function parseExportJson(text: string): ImportPreview {
       competitions: Object.keys(parsed.data.career.competitions).length,
       exportedAt: parsed.data.exportedAt,
       appVersion: parsed.data.appVersion,
-      bytes: new TextEncoder().encode(text).byteLength,
+      bytes,
     },
   };
+}
+
+export function parseExportJson(text: string): ImportPreview {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text) as unknown;
+  } catch {
+    throw new ImportValidationError(['The file is not valid JSON.']);
+  }
+
+  return validateExportEnvelope(raw, new TextEncoder().encode(text).byteLength);
 }

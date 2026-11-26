@@ -1,4 +1,11 @@
-import type { Competition, CompetitionId, Confederation, CountryId } from '../../domain/types';
+import type {
+  Competition,
+  CompetitionId,
+  Confederation,
+  CountryId,
+  NationalTeam,
+  NationalTeamId,
+} from '../../domain/types';
 import type { Rng } from '../rng';
 
 export type RegionalZone = 'aff' | 'waff' | 'saff' | 'eaff' | 'cafa';
@@ -359,6 +366,31 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
   },
 ];
 
+/**
+ * Nations with proven World Cup / U-20 World Cup hosting pedigree (FIFA host
+ * lists plus awarded future editions). Russia is deliberately absent: it is
+ * sanctioned and barred from international competitions.
+ * Source: https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_hosts
+ *         https://en.wikipedia.org/wiki/FIFA_U-20_World_Cup
+ */
+export const HOST_CAPABLE_COUNTRY_IDS: ReadonlySet<CountryId> = new Set<CountryId>([
+  // UEFA
+  'country:ita', 'country:fra', 'country:ger', 'country:esp', 'country:por',
+  'country:eng', 'country:ned', 'country:sui', 'country:swe', 'country:tur',
+  'country:pol', 'country:aze', 'country:arm', 'country:geo',
+  // CONMEBOL
+  'country:bra', 'country:arg', 'country:uru', 'country:chi', 'country:par', 'country:col',
+  // CONCACAF
+  'country:mex', 'country:usa', 'country:can',
+  // CAF
+  'country:mar', 'country:rsa', 'country:egy', 'country:tun', 'country:nga', 'country:gha',
+  // AFC
+  'country:jpn', 'country:kor', 'country:ksa', 'country:uae', 'country:qat',
+  'country:aus', 'country:uzb', 'country:mas',
+  // OFC
+  'country:nzl',
+]);
+
 /** Most tournaments have one host; co-hosting stays rare (1-4 hosts). */
 export function pickHostCount(rng: Rng): number {
   const roll = rng.next();
@@ -366,6 +398,13 @@ export function pickHostCount(rng: Rng): number {
   if (roll < 0.85) return 2;
   if (roll < 0.96) return 3;
   return 4;
+}
+
+/** Picks 1-4 co-hosts from an already filtered, rank-sorted pool. */
+export function pickHostIds(pool: readonly NationalTeam[], rng: Rng): NationalTeamId[] {
+  const top = pool.slice(0, Math.min(6, pool.length));
+  const count = Math.min(pickHostCount(rng), top.length);
+  return rng.shuffle(top).slice(0, count).map((team) => team.id);
 }
 
 export interface SummerTournamentSpec {

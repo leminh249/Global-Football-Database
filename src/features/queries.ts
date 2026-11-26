@@ -737,17 +737,9 @@ function tierForNationalTeam(state: GameState, nationalTeamId: NationalTeamId): 
 }
 
 function cacheKeyFor(state: GameState): string {
-  let matchCount = 0;
-  for (const s of state.seasons) {
-    matchCount += Object.keys(s.matches).length;
-  }
-  let honorCount = 0;
-  if (state.nationalTeams) {
-    for (const id in state.nationalTeams) {
-      honorCount += state.nationalTeams[id].honors.length;
-    }
-  }
-  return `${state.updatedAt}|${state.seasons.length}|${matchCount}|${honorCount}`;
+  // `updatedAt` changes with every simulation step. Counting matches/honors here
+  // made each lookup O(all matches) while this index is queried per player.
+  return state.updatedAt;
 }
 
 function buildInternationalIndex(state: GameState): InternationalIndex {

@@ -1,7 +1,8 @@
 import countriesJson from './seed/countries.json';
 import competitionsJson from './seed/competitions.json';
-import namePoolsJson from './seed/name-pools.json';
-import type { Club, Competition, Country, CountryId, NamePool } from '../domain/types';
+import type { Club, Competition, Country } from '../domain/types';
+
+export { loadNamePools } from './namePools';
 
 // Eager glob so every seed/clubs/*.json file is bundled automatically;
 // future tasks only add new JSON files, no change needed here.
@@ -25,11 +26,5 @@ export function loadClubs(): Club[] {
     Object.keys(clubModules)
       .sort()
       .flatMap((path) => clubModules[path] ?? []),
-  );
-}
-
-export function loadNamePools(): Record<CountryId, NamePool> {
-  return Object.fromEntries(
-    structuredClone(namePoolsJson as NamePool[]).map((pool) => [pool.countryId, pool]),
   );
 }

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -246,5 +246,56 @@ describe('MatchPage', () => {
     expect(screen.getByText('Hamstring · 3w')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Banned Striker' })).toBeInTheDocument();
     expect(screen.getByText('Suspended (1m)')).toBeInTheDocument();
+  });
+
+  it('orders the bench by GK, DEF, MID, FWD in the lineups tab', () => {
+    const benchPlayers = [
+      ['ST', 'Bench Striker'],
+      ['CM', 'Bench Mid'],
+      ['CB', 'Bench Defender'],
+      ['GK', 'Bench Keeper'],
+    ].map(([position, name], index) => makePlayer({
+      id: `player:bench-${index}`,
+      clubId: home.id,
+      position: position as never,
+      displayName: name,
+      firstName: name.split(' ')[0],
+      lastName: name.split(' ')[1],
+    }));
+    const benchMatch = makeMatch({
+      ...match,
+      id: 'match:bench',
+      homeLineup: {
+        ...match.homeLineup,
+        bench: benchPlayers.map((player) => player.id),
+      },
+    });
+    const benchSeason = makeSeason({
+      ...season,
+      matches: { [benchMatch.id]: benchMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players: { ...players, ...Object.fromEntries(benchPlayers.map((p) => [p.id, p])) },
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [benchSeason],
+        currentSeasonId: benchSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:bench']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
+
+    const benchList = screen.getAllByText('Bench')[0].nextElementSibling as HTMLElement;
+    expect(within(benchList).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Bench Keeper', 'Bench Defender', 'Bench Mid', 'Bench Striker',
+    ]);
   });
 });

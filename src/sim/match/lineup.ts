@@ -80,7 +80,6 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
 
   const available: Player[] = [];
   const seniorUnavailable: Player[] = [];
-  let hasAvailableGoalkeeper = false;
   let hasSeniorGoalkeeper = false;
 
   const isIntl = Boolean(input.isInternational);
@@ -93,16 +92,12 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
       : player.suspensionMatches > 0;
     if (player.injury === null && !suspended && player.fitness >= 25) {
       available.push(player);
-      if (player.position === 'GK') hasAvailableGoalkeeper = true;
     } else {
       seniorUnavailable.push(player);
     }
   }
 
   if (available.length < 11) throw new Error(`Not enough available players for ${input.club.id}`);
-  if (!isIntl && !hasAvailableGoalkeeper && !hasSeniorGoalkeeper) {
-    throw new Error(`No available goalkeeper for ${input.club.id}`);
-  }
 
   const eligibleYouth = (input.youthPlayers ?? []).filter((yp) => (
     !yp.retired
@@ -135,6 +130,18 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
         calledUpYouth.push(y);
       }
     }
+  }
+
+  // A club whose senior squad has no keeper can still field its academy keeper.
+  // When even that is missing, the match engine falls back to an outfield keeper.
+  if (!isIntl && !hasSeniorGoalkeeper) {
+    const youthKeeper = bestBy(
+      eligibleYouth.filter(
+        (yp) => yp.position === 'GK' && !calledUpYouth.some((c) => c.id === yp.id),
+      ),
+      overallOf,
+    );
+    if (youthKeeper) calledUpYouth.push(youthKeeper);
   }
 
   const pool = calledUpYouth.length > 0 ? [...available, ...calledUpYouth] : available;

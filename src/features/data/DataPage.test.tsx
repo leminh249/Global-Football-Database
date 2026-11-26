@@ -38,6 +38,15 @@ describe('DataPage', () => {
     expect(replaceCareer).not.toHaveBeenCalled();
   });
 
+  it('renders the page before the export size is calculated', async () => {
+    render(<MemoryRouter><DataPage /></MemoryRouter>);
+
+    expect(screen.getByText(/estimated size/i)).toHaveTextContent(/calculating/i);
+    await waitFor(() => {
+      expect(screen.getByText(/estimated size/i)).not.toHaveTextContent(/calculating/i);
+    });
+  });
+
   it('puts transfer actions first and the destructive action last', () => {
     render(<MemoryRouter><DataPage /></MemoryRouter>);
 
@@ -63,10 +72,13 @@ describe('DataPage', () => {
     expect(screen.getByText(/welcome → import world/i)).toBeInTheDocument();
   });
 
-  it('previews a valid import and confirms the replacement', async () => {
+  it('previews a valid import even when File.text() would exceed string limits and confirms the replacement', async () => {
     render(<MemoryRouter><DataPage /></MemoryRouter>);
     const envelope = createExportEnvelope(career, '0.1.0', '2026-10-29T12:00:00.000Z');
     const file = new File([JSON.stringify(envelope)], 'career.json', { type: 'application/json' });
+    Object.defineProperty(file, 'text', {
+      value: () => Promise.reject(new RangeError('Invalid string length')),
+    });
 
     fireEvent.change(screen.getByLabelText(/import career file/i), {
       target: { files: [file] },
@@ -76,6 +88,28 @@ describe('DataPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /replace current career/i }));
     await waitFor(() => expect(replaceCareer).toHaveBeenCalledWith(career));
+  });
+
+  it('exports the current world to JSON and shows confirmation status', async () => {
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = vi.fn(() => 'blob:data-export') as typeof URL.createObjectURL;
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    try {
+      render(<MemoryRouter><DataPage /></MemoryRouter>);
+      fireEvent.click(screen.getByRole('button', { name: /export world to json/i }));
+
+      await waitFor(() => {
+        expect(screen.getByRole('status')).toHaveTextContent(/exported gfd-career-seed-123-\d{8}\.json/i);
+      });
+      expect(click).toHaveBeenCalledTimes(1);
+    } finally {
+      click.mockRestore();
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
   });
 });
 

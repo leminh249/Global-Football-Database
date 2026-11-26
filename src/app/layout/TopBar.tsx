@@ -32,6 +32,7 @@ export function TopBar() {
   const currentWorldName = useCareerStore((state) => state.currentWorldName);
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
+  const [switching, setSwitching] = useState(false);
 
   const season = career ? currentSeason(career) : null;
   const simulating = status === 'simulating';
@@ -71,12 +72,7 @@ export function TopBar() {
               <span className="skeleton-shimmer h-3.5 w-16 rounded opacity-75" aria-hidden="true" />
               <span className="sr-only">Loading career status</span>
             </div>
-          ) : (
-            <div className="flex flex-wrap items-baseline gap-2">
-              <span className="text-sm font-semibold text-[var(--text)]">No career loaded</span>
-              <span className="text-xs text-[var(--muted)]">Create or import a world</span>
-            </div>
-          )}
+          ) : null}
         </div>
 
         <form
@@ -102,21 +98,23 @@ export function TopBar() {
         </form>
 
         <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 lg:col-start-3">
-          {career ? (
+          {career || switching ? (
             <Button
               type="button"
               variant="secondary"
               size="sm"
-              onClick={() => {
-                exitToCareerHub();
+              onClick={async () => {
+                setSwitching(true);
+                await exitToCareerHub();
                 navigate('/');
               }}
-              disabled={simulating}
+              disabled={simulating || switching}
+              loading={switching}
               title={currentWorldName ? `World: ${currentWorldName} (Click to switch)` : 'Switch world'}
               className="inline-flex items-center gap-1.5 text-xs"
             >
               <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>Switch world</span>
+              <span>{switching ? 'Switching…' : 'Switch world'}</span>
             </Button>
           ) : status === 'loading' ? (
             <div
