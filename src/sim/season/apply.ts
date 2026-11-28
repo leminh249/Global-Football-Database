@@ -50,7 +50,26 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
   }
 
   for (const id in result.playerUpdates) {
-    state.players[id] = result.playerUpdates[id];
+    const updated = result.playerUpdates[id];
+    // Domestic totals were archived before summer; keep club summer matches in that same season.
+    if (state.competitions[fixture.competitionId]?.type === 'club_world_cup') {
+      const before = state.players[id].seasonStats;
+      const after = updated.seasonStats;
+      const appearances = after.appearances - before.appearances;
+      if (appearances > 0 && updated.clubId) {
+        let history = updated.clubHistory.find(h => h.seasonId === season.id && h.clubId === updated.clubId);
+        if (!history) {
+          history = { seasonId: season.id, clubId: updated.clubId, appearances: 0, goals: 0, assists: 0, ratingSum: 0 };
+          updated.clubHistory.push(history);
+        }
+        history.appearances += appearances;
+        history.goals += after.goals - before.goals;
+        history.assists += after.assists - before.assists;
+        history.ratingSum = Math.round(((history.ratingSum ?? 0) + after.ratingSum - before.ratingSum) * 10) / 10;
+      }
+      updated.seasonStats = { ...before };
+    }
+    state.players[id] = updated;
   }
   state.referees[result.refereeUpdate.id] = result.refereeUpdate;
 

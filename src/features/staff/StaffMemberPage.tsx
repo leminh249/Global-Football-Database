@@ -14,7 +14,7 @@ import {
 import type { DataTableColumn } from '../../components/ui';
 import { ClubLogo, Flag } from '../../components/domain';
 import { cn, formatMoney, formatSeasonLabel } from '../../domain/format';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
 import type { GameState, StaffAttributes, TeamId } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay, getHonorPlacementMeta } from '../display';
@@ -76,13 +76,14 @@ export function StaffMemberPage() {
   const nationalTeamDisplay = member.nationalTeamId ? getClubDisplay(game, member.nationalTeamId) : null;
   const nationalHonors = getStaffNationalHonors(game, member.id);
 
+  const clubSeasonId = getClubHistorySeasonId(season);
   const rawHistory: StaffHistoryRow[] = [
     ...member.clubHistory.map((row): StaffHistoryRow => ({
       seasonId: row.seasonId,
       teamId: row.clubId,
       kind: 'club',
       role: row.role,
-      isCurrent: row.seasonId === season.id && row.clubId === member.clubId,
+      isCurrent: row.seasonId === clubSeasonId && row.clubId === member.clubId && row.role === member.role,
     })),
     ...(member.nationalTeamHistory ?? []).map((row): StaffHistoryRow => ({
       seasonId: row.seasonId,
@@ -92,6 +93,10 @@ export function StaffMemberPage() {
       isCurrent: row.seasonId === season.id && row.nationalTeamId === member.nationalTeamId,
     })),
   ];
+
+  if (member.clubId && !rawHistory.some(row => row.kind === 'club' && row.seasonId === clubSeasonId && row.teamId === member.clubId && row.role === member.role)) {
+    rawHistory.push({ seasonId: clubSeasonId, teamId: member.clubId, kind: 'club', role: member.role, isCurrent: true });
+  }
 
   if (
     member.nationalTeamId

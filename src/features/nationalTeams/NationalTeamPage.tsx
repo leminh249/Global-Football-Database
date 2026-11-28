@@ -10,10 +10,11 @@ import {
   PlayerAvailabilityBadges,
   PositionBadge,
   StrengthTierBadge,
+  SeasonSelector,
 } from '../../components/domain';
 import { BackButton, Card, EmptyState, Input, Select } from '../../components/ui';
 import { POSITION_GROUP, POSITION_GROUP_ORDER } from '../../domain/constants';
-import { cn, formatRating } from '../../domain/format';
+import { cn, formatRating, formatSeasonLabel } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import { nationalTeamIdFor, resolveTeamInfo } from '../../domain/teams';
@@ -21,6 +22,7 @@ import type { Player } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
 import { getCountryDisplay } from '../display';
+import { getPlayerInternationalTotals } from '../queries';
 import {
   formatMatchScore,
   getClubFixtureOutcome,
@@ -157,6 +159,7 @@ export function NationalTeamPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<PositionFilter>('all');
+  const [fixtureSeasonId, setFixtureSeasonId] = useState('all');
   const career = useCareerStore((s) => s.career);
   const rawTab = searchParams.get('tab') as Tab | null;
   const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
@@ -191,13 +194,20 @@ export function NationalTeamPage() {
 
   const ratings = useMemo(() => computeSectorRatings(squadPlayers), [squadPlayers]);
 
-  const teamFixtures = useMemo(() => {
+  const fixtureSeasons = useMemo(() => {
     if (!career || !nt) return [];
-    const season = currentSeason(career);
-    return season.fixtures
-      .filter((f) => f.homeClubId === nt.id || f.awayClubId === nt.id)
-      .sort((a, b) => a.date.localeCompare(b.date));
+    const currentYear = currentSeason(career).year;
+    return career.seasons
+      .filter((season) => season.year <= currentYear)
+      .sort((a, b) => a.year - b.year)
+      .map((season) => ({ season, fixtures: season.fixtures
+        .filter((f) => f.homeClubId === nt.id || f.awayClubId === nt.id)
+        .sort((a, b) => a.date.localeCompare(b.date)) }))
+      .filter(({ fixtures }) => fixtures.length > 0);
   }, [career, nt]);
+
+  const teamFixtures = useMemo(() => fixtureSeasons.flatMap(({ fixtures }) => fixtures), [fixtureSeasons]);
+  const seasonsById = useMemo(() => new Map(career?.seasons.map((season) => [season.id, season])), [career?.seasons]);
 
   const recentMatches = useMemo(
     () => teamFixtures.filter((f) => f.status === 'completed').slice(-5).reverse(),
@@ -213,7 +223,6 @@ export function NationalTeamPage() {
     );
   }
 
-  const season = currentSeason(career);
   const headCoach = nt.headCoachId ? career.staff[nt.headCoachId] : undefined;
   const assistant = nt.assistantCoachId ? career.staff[nt.assistantCoachId] : undefined;
   const otherTier = nt.tier === 'senior' ? 'u20' : 'senior';
@@ -372,7 +381,7 @@ export function NationalTeamPage() {
                 const opp = resolveTeamInfo(career, oppId);
                 const myScore = isHome ? m.homeScore : m.awayScore;
                 const oppScore = isHome ? m.awayScore : m.homeScore;
-                const match = m.matchId ? season.matches[m.matchId] : null;
+                const match = m.matchId ? seasonsById.get(m.seasonId)?.matches[m.matchId] : null;
                 const penSuffix = match && match.homePenaltyScore !== null && match.awayPenaltyScore !== null
                   ? ` (${isHome ? match.homePenaltyScore : match.awayPenaltyScore}–${isHome ? match.awayPenaltyScore : match.homePenaltyScore}p)`
                   : match && match.duration === 120
@@ -470,8 +479,9 @@ export function NationalTeamPage() {
                     <tbody className="divide-y divide-[var(--border)]/60">
                       {visibleSquadPlayers.map((p) => {
                         const club = p.clubId ? career.clubs[p.clubId] : undefined;
-                        const caps = nt.tier === 'u20' ? (p.u20Caps ?? 0) : (p.internationalCaps ?? 0);
-                        const goals = nt.tier === 'u20' ? (p.u20Goals ?? 0) : (p.internationalGoals ?? 0);
+                        const totals = getPlayerInternationalTotals(career, p.id);
+                        const caps = nt.tier === 'u20' ? totals.u20Caps : totals.internationalCaps;
+                        const goals = nt.tier === 'u20' ? totals.u20Goals : totals.internationalGoals;
                         const fit = Math.round(p.fitness);
                         const fitStyle = fitnessTone(fit);
 
@@ -547,73 +557,88 @@ export function NationalTeamPage() {
       ) : null}
 
       {tab === 'fixtures' ? (
-        <Card className="divide-y divide-[var(--border)]/60">
+        <div className="space-y-5">
+          <SeasonSelector
+            seasons={fixtureSeasons.map(({ season }) => season)}
+            value={fixtureSeasonId}
+            onChange={setFixtureSeasonId}
+            allOptionLabel="All seasons"
+            className="max-w-64"
+          />
           {teamFixtures.length === 0 ? (
             <div className="p-8 text-center text-sm text-[var(--muted)]">
-              No international fixtures scheduled this season yet.
+              No international fixtures recorded yet.
             </div>
           ) : (
-            teamFixtures.map((f) => {
-              const home = resolveTeamInfo(career, f.homeClubId);
-              const away = resolveTeamInfo(career, f.awayClubId);
-              const comp = career.competitions[f.competitionId];
-              const match = f.matchId ? season.matches[f.matchId] : null;
-              const formatted = formatMatchScore(match, f);
-              const outcome = getClubFixtureOutcome(nt.id, f, match);
-              return (
-                <div
-                  key={f.id}
-                  className="grid grid-cols-1 gap-2 px-4 py-3 text-sm sm:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_4.5rem] sm:items-center sm:gap-3"
-                >
-                  <div className="truncate text-xs text-[var(--muted)]">
-                    <span className="tabular-nums">{f.date}</span> ·{' '}
-                    {comp?.shortName ?? f.competitionId}
-                  </div>
-                  <div
-                    data-testid="nt-fixture-matchup"
-                    className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 font-medium"
-                  >
-                    <span className="flex min-w-0 items-center justify-end gap-2">
-                      <span className="truncate text-right">{home?.name ?? f.homeClubId}</span>
-                      <NationalTeamLogo country={home?.country} tier={home?.tier} size={20} />
-                    </span>
-                    <span
-                      className={cn(
-                        'inline-flex min-w-[4.5rem] items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ring-1 ring-inset',
-                        outcome
-                          ? getClubScoreBadgeClasses(outcome)
-                          : 'bg-[var(--surface-2)] text-[var(--text)] ring-[var(--border)]',
-                      )}
-                    >
-                      <span>{formatted.score}</span>
-                      {formatted.suffix ? (
-                        <span className="text-[10px] font-semibold opacity-90">
-                          {formatted.suffix}
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="flex min-w-0 items-center justify-start gap-2">
-                      <NationalTeamLogo country={away?.country} tier={away?.tier} size={20} />
-                      <span className="truncate text-left">{away?.name ?? f.awayClubId}</span>
-                    </span>
-                  </div>
-                  <div className="sm:text-right">
-                    {f.matchId ? (
-                      <Link
-                        to={`/matches/${f.matchId}`}
-                        className="text-xs font-medium text-[var(--accent)] hover:underline"
+            fixtureSeasons.filter(({ season }) => fixtureSeasonId === 'all' || season.id === fixtureSeasonId)
+              .map(({ season, fixtures }) => (
+              <section key={season.id} className="space-y-2" aria-label={`Fixtures ${formatSeasonLabel(season.year)}`}>
+                <h2 className="text-sm font-semibold text-[var(--text)]">{formatSeasonLabel(season.year)}</h2>
+                <Card className="divide-y divide-[var(--border)]/60">
+                  {fixtures.map((f) => {
+                    const home = resolveTeamInfo(career, f.homeClubId);
+                    const away = resolveTeamInfo(career, f.awayClubId);
+                    const comp = career.competitions[f.competitionId];
+                    const match = f.matchId ? season.matches[f.matchId] : null;
+                    const formatted = formatMatchScore(match, f);
+                    const outcome = getClubFixtureOutcome(nt.id, f, match);
+                    return (
+                      <div
+                        key={f.id}
+                        className="grid grid-cols-1 gap-2 px-4 py-3 text-sm sm:grid-cols-[minmax(0,11.5rem)_minmax(0,1fr)_4.5rem] sm:items-center sm:gap-3"
                       >
-                        Report
-                      </Link>
-                    ) : (
-                      <span className="text-xs text-[var(--muted)]">Scheduled</span>
-                    )}
-                  </div>
-                </div>
-              );
-            })
+                        <div className="truncate text-xs text-[var(--muted)]">
+                          <span className="tabular-nums">{f.date}</span> ·{' '}
+                          {comp?.shortName ?? f.competitionId}
+                        </div>
+                        <div
+                          data-testid="nt-fixture-matchup"
+                          className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 font-medium"
+                        >
+                          <span className="flex min-w-0 items-center justify-end gap-2">
+                            <span className="truncate text-right">{home?.name ?? f.homeClubId}</span>
+                            <NationalTeamLogo country={home?.country} tier={home?.tier} size={20} />
+                          </span>
+                          <span
+                            className={cn(
+                              'inline-flex min-w-[4.5rem] items-center justify-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-bold tabular-nums ring-1 ring-inset',
+                              outcome
+                                ? getClubScoreBadgeClasses(outcome)
+                                : 'bg-[var(--surface-2)] text-[var(--text)] ring-[var(--border)]',
+                            )}
+                          >
+                            <span>{formatted.score}</span>
+                            {formatted.suffix ? (
+                              <span className="text-[10px] font-semibold opacity-90">
+                                {formatted.suffix}
+                              </span>
+                            ) : null}
+                          </span>
+                          <span className="flex min-w-0 items-center justify-start gap-2">
+                            <NationalTeamLogo country={away?.country} tier={away?.tier} size={20} />
+                            <span className="truncate text-left">{away?.name ?? f.awayClubId}</span>
+                          </span>
+                        </div>
+                        <div className="sm:text-right">
+                          {f.matchId ? (
+                            <Link
+                              to={`/matches/${f.matchId}`}
+                              className="text-xs font-medium text-[var(--accent)] hover:underline"
+                            >
+                              Report
+                            </Link>
+                          ) : (
+                            <span className="text-xs text-[var(--muted)]">Scheduled</span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </Card>
+              </section>
+            ))
           )}
-        </Card>
+        </div>
       ) : null}
 
       {tab === 'honors' ? (

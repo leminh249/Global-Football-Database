@@ -113,13 +113,16 @@ describe('simulation client', () => {
     client.dispose();
   });
 
-  it('refreshes timeout timer on progress events so long simulations do not time out prematurely', async () => {
+  it.each([
+    { type: 'new-game' as const, seed: 'slow-world' },
+    { type: 'simulate-weeks' as const, weeks: 10 },
+  ])('keeps a slow $type request alive while progress arrives', async (command) => {
     vi.useFakeTimers();
     try {
       const worker = fakeWorker();
       const client = createSimulationClient(() => worker);
 
-      const promise = client.request({ type: 'simulate-weeks', weeks: 10 });
+      const promise = client.request(command);
 
       // Advance 45 seconds (within 60s)
       vi.advanceTimersByTime(45_000);

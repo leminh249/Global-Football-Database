@@ -69,7 +69,7 @@ export function matchesCategory(competition: Competition, category: CompetitionC
         competition.type === 'domestic_super_cup' || competition.type === 'continental_super_cup'
       );
     case 'continental':
-      return competition.type === 'continental';
+      return competition.type === 'continental' || competition.type === 'club_world_cup';
     case 'youth':
       return competition.type === 'youth' || competition.type === 'international_u20';
     case 'international':

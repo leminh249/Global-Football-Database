@@ -20,6 +20,7 @@ export interface ComboboxProps {
   placeholder?: string;
   allOptionLabel?: string;
   allOptionValue?: string;
+  clearable?: boolean;
   hint?: string;
   error?: string;
   disabled?: boolean;
@@ -42,6 +43,7 @@ export function Combobox({
   placeholder,
   allOptionLabel,
   allOptionValue = 'all',
+  clearable = true,
   hint,
   error,
   disabled = false,
@@ -263,7 +265,7 @@ export function Combobox({
         />
 
         <div className="absolute inset-y-0 right-0 flex items-center gap-1 pr-2">
-          {!isAllSelected && (
+          {clearable && !isAllSelected && (
             <button
               type="button"
               onClick={handleClear}

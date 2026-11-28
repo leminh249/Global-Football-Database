@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { makeGameState, makeSeason } from '../../test/fixtures';
@@ -17,6 +17,19 @@ beforeEach(() => {
 });
 
 describe('AppLayout', () => {
+  it('waits for saved career initialization before deciding to redirect a direct URL', async () => {
+    let finish!: () => void;
+    useCareerStore.setState({ init: async () => {
+      await new Promise<void>(resolve => { finish = resolve; });
+      useCareerStore.setState({ career: makeGameState(), status: 'ready' });
+    } });
+    const router = createMemoryRouter(appRoutes, { initialEntries: ['/players'] });
+    render(<RouterProvider router={router} />);
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); });
+    expect(router.state.location.pathname).toBe('/players');
+    await act(async () => { finish(); });
+    expect(await screen.findByRole('heading', { name: 'Players' })).toBeInTheDocument();
+  });
   it('redirects to the career hub on /dashboard when no career is loaded', async () => {
     const router = createMemoryRouter(appRoutes, { initialEntries: ['/dashboard'] });
     render(<RouterProvider router={router} />);

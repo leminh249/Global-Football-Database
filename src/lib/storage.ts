@@ -13,6 +13,7 @@ import {
 } from '../sim/delta';
 import { validateCareer } from './careerValidation';
 import { APP_VERSION, SCHEMA_VERSION } from './version';
+import { restoreWorldChunk, splitWorldState, type WorldChunk } from './worldChunks';
 
 export interface SavedWorldSummary {
   id: string;
@@ -33,6 +34,10 @@ export interface SavedWorldRecord extends SavedWorldSummary {
   state: GameState;
 }
 
+interface StoredWorldRecord extends SavedWorldRecord {
+  chunkCount?: number;
+}
+
 export interface SaveWorldOptions {
   activate?: boolean;
 }
@@ -41,7 +46,8 @@ interface GfdDB extends DBSchema {
   career: { key: 'current'; value: GameState };
   backup: { key: 'previous'; value: GameState };
   meta: { key: 'app'; value: StorageMeta };
-  worlds: { key: string; value: SavedWorldRecord };
+  worlds: { key: string; value: StoredWorldRecord };
+  worldChunks: { key: [string, number]; value: WorldChunk };
   worldSummaries: { key: string; value: SavedWorldSummary };
   worldDeltas: { key: [string, number]; value: StoredSimulationDelta };
   worldPlayerScalars: { key: string; value: PlayerScalarSnapshot };
@@ -69,13 +75,14 @@ export class CareerStorageError extends Error {
   }
 }
 
-export const STORAGE_DB_VERSION = 6;
+export const STORAGE_DB_VERSION = 7;
 
 type GfdStoreName =
   | 'career'
   | 'backup'
   | 'meta'
   | 'worlds'
+  | 'worldChunks'
   | 'worldSummaries'
   | 'worldDeltas'
   | 'worldPlayerScalars'
@@ -86,6 +93,7 @@ const REQUIRED_STORES: readonly GfdStoreName[] = [
   'backup',
   'meta',
   'worlds',
+  'worldChunks',
   'worldSummaries',
   'worldDeltas',
   'worldPlayerScalars',
@@ -98,6 +106,7 @@ function createMissingStores(db: IDBPDatabase<GfdDB>): void {
   if (!db.objectStoreNames.contains('backup')) db.createObjectStore('backup');
   if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
   if (!db.objectStoreNames.contains('worlds')) db.createObjectStore('worlds');
+  if (!db.objectStoreNames.contains('worldChunks')) db.createObjectStore('worldChunks');
   if (!db.objectStoreNames.contains('worldSummaries')) db.createObjectStore('worldSummaries');
   if (!db.objectStoreNames.contains('worldDeltas')) db.createObjectStore('worldDeltas');
   if (!db.objectStoreNames.contains('worldPlayerScalars')) db.createObjectStore('worldPlayerScalars');
@@ -219,7 +228,7 @@ export async function saveWorld(
 
   const db = await openStorage();
   const tx = db.transaction(
-    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'meta'],
+    ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'meta'],
     'readwrite',
   );
   // Read the lightweight summary, never the full world state: incremental saves stay cheap.
@@ -290,12 +299,18 @@ export async function saveWorld(
   }
 
   if (!savedIncrementally) {
-    const record: SavedWorldRecord = {
+    const snapshot = splitWorldState({ ...state, updatedAt: now });
+    const record: StoredWorldRecord = {
       ...summary,
-      state: { ...state, updatedAt: now },
+      state: snapshot.state,
+      chunkCount: snapshot.chunks.length,
     };
     const { playerCount, playerOrderHash } = computePlayerOrderHash(state.players);
     await tx.objectStore('worlds').put(record, id);
+    await tx.objectStore('worldChunks').delete(worldDeltaRange(id));
+    for (const [index, chunk] of snapshot.chunks.entries()) {
+      await tx.objectStore('worldChunks').put(chunk, [id, index]);
+    }
     await deltasStore.delete(worldDeltaRange(id));
     await scalarsStore.put(
       {
@@ -382,7 +397,7 @@ export async function loadWorld(
 ): Promise<{ record: SavedWorldRecord; restoredFromBackup: boolean } | null> {
   const db = await openStorage();
   const tx = db.transaction(
-    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
+    ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
     'readwrite',
   );
   const raw = await tx.objectStore('worlds').get(id);
@@ -390,6 +405,17 @@ export async function loadWorld(
   if (!raw) {
     await tx.done;
     return null;
+  }
+
+  if (raw.chunkCount) {
+    let cursor = await tx.objectStore('worldChunks').openCursor(worldDeltaRange(id));
+    let count = 0;
+    while (cursor) {
+      restoreWorldChunk(raw.state, cursor.value);
+      count++;
+      cursor = await cursor.continue();
+    }
+    if (count !== raw.chunkCount) throw new CareerStorageError('World snapshot is incomplete.');
   }
 
   const [deltas, scalars] = await Promise.all([
@@ -451,10 +477,11 @@ export async function loadWorld(
 export async function deleteWorld(id: string): Promise<void> {
   const db = await openStorage();
   const tx = db.transaction(
-    ['worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'career', 'backup'],
+    ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active', 'career', 'backup'],
     'readwrite',
   );
   await tx.objectStore('worlds').delete(id);
+  await tx.objectStore('worldChunks').delete(worldDeltaRange(id));
   await tx.objectStore('worldSummaries').delete(id);
   await tx.objectStore('worldDeltas').delete(worldDeltaRange(id));
   await tx.objectStore('worldPlayerScalars').delete(id);
@@ -473,13 +500,24 @@ export async function deleteWorld(id: string): Promise<void> {
 
 export async function getWorldRecord(id: string): Promise<SavedWorldRecord | null> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'worldSummaries'], 'readonly');
+  const tx = db.transaction(['worlds', 'worldChunks', 'worldSummaries'], 'readonly');
   const [record, summary] = await Promise.all([
     tx.objectStore('worlds').get(id),
     tx.objectStore('worldSummaries').get(id),
   ]);
-  await tx.done;
   if (!record) return null;
+  if (record.chunkCount) {
+    let cursor = await tx.objectStore('worldChunks').openCursor(worldDeltaRange(id));
+    let count = 0;
+    while (cursor) {
+      restoreWorldChunk(record.state, cursor.value);
+      count++;
+      cursor = await cursor.continue();
+    }
+    if (count !== record.chunkCount) throw new CareerStorageError('World snapshot is incomplete.');
+  }
+  await tx.done;
+  delete record.chunkCount;
   if (summary?.localRevision !== undefined) record.localRevision = summary.localRevision;
   if (summary?.cloudRevision !== undefined) record.cloudRevision = summary.cloudRevision;
   if (summary?.cloudSyncedLocalRevision !== undefined) {
@@ -641,7 +679,7 @@ export async function clearCareer(): Promise<void> {
   lastSavedCareer = null;
   const db = await openStorage();
   const tx = db.transaction(
-    ['career', 'backup', 'meta', 'worlds', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
+    ['career', 'backup', 'meta', 'worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
     'readwrite',
   );
   await Promise.all([
@@ -649,6 +687,7 @@ export async function clearCareer(): Promise<void> {
     tx.objectStore('backup').clear(),
     tx.objectStore('meta').clear(),
     tx.objectStore('worlds').clear(),
+    tx.objectStore('worldChunks').clear(),
     tx.objectStore('worldSummaries').clear(),
     tx.objectStore('worldDeltas').clear(),
     tx.objectStore('worldPlayerScalars').clear(),

@@ -17,6 +17,15 @@ describe('asset URLs', () => {
     expect(getCompetitionLogoSrc({ logo: null })).toBeNull();
   });
 
+  it('shows the World Cup emblem for saved World Cup and qualification competitions', () => {
+    for (const id of ['competition:fifa-world-cup', 'competition:wcq-afc', 'competition:wcq-intercontinental-playoff']) {
+      expect(getCompetitionLogoSrc({ id, logo: null })).toBe('/assets/competitions/fifa-world-cup.png');
+      expect(getCompetitionLogoSrc({ id, logo: '/assets/competitions/fifa-world-cup.svg' }))
+        .toBe('/assets/competitions/fifa-world-cup.png');
+      expect(getCompetitionLogoSrc({ id, logo: '/custom-logo.png' })).toBe('/custom-logo.png');
+    }
+  });
+
   it('verifies official logos exist for all 585 competitions across 6 confederations', () => {
     const allCompetitions = loadCompetitions();
     expect(allCompetitions).toHaveLength(585);

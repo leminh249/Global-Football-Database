@@ -28,6 +28,24 @@ import type {
 export const PLAYER_FLOAT_STRIDE = 4;
 export const PLAYER_INT_STRIDE = 7;
 
+const INTERNATIONAL_PLAYER_FIELDS = [
+  'internationalCaps', 'internationalGoals', 'internationalAssists',
+  'u20Caps', 'u20Goals', 'capTiedCountryId', 'internationalSuspensionMatches',
+] as const;
+type PlayerInternationalFields = Pick<Player, typeof INTERNATIONAL_PLAYER_FIELDS[number]>;
+
+function internationalFields(player: Player): PlayerInternationalFields {
+  return {
+    internationalCaps: player.internationalCaps,
+    internationalGoals: player.internationalGoals,
+    internationalAssists: player.internationalAssists,
+    u20Caps: player.u20Caps,
+    u20Goals: player.u20Goals,
+    capTiedCountryId: player.capTiedCountryId,
+    internationalSuspensionMatches: player.internationalSuspensionMatches,
+  };
+}
+
 export interface FixtureResultPatch {
   index: number;
   status: FixtureStatus;
@@ -37,6 +55,7 @@ export interface FixtureResultPatch {
 }
 
 export interface PlayerFieldPatch {
+  international?: PlayerInternationalFields;
   clubId?: ClubId | null;
   retired?: boolean;
   salary?: number;
@@ -136,6 +155,7 @@ export interface StateCheckpoint {
   prevPlayerInjuryHistoryLen: Int32Array;
   prevPlayerClubHistoryLen: Int32Array;
   prevPlayerTransferHistoryLen: Int32Array;
+  prevPlayerInternational: PlayerInternationalFields[];
 }
 
 function hashIdInto(hash: number, id: string): number {
@@ -216,6 +236,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
   const prevPlayerInjuryHistoryLen = new Int32Array(n);
   const prevPlayerClubHistoryLen = new Int32Array(n);
   const prevPlayerTransferHistoryLen = new Int32Array(n);
+  const prevPlayerInternational: PlayerInternationalFields[] = new Array(n);
   let hash = 2166136261;
 
   for (let i = 0; i < n; i += 1) {
@@ -232,6 +253,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerInjuryHistoryLen[i] = player.injuryHistory.length;
     prevPlayerClubHistoryLen[i] = player.clubHistory.length;
     prevPlayerTransferHistoryLen[i] = player.transferHistory.length;
+    prevPlayerInternational[i] = internationalFields(player);
   }
 
   return {
@@ -268,6 +290,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerInjuryHistoryLen,
     prevPlayerClubHistoryLen,
     prevPlayerTransferHistoryLen,
+    prevPlayerInternational,
   };
 }
 
@@ -415,6 +438,9 @@ export function buildSimulationDelta(
     if (!player) return null;
 
     let patch: PlayerFieldPatch | null = null;
+    if (INTERNATIONAL_PLAYER_FIELDS.some((field) => player[field] !== checkpoint.prevPlayerInternational[i][field])) {
+      patch = { international: internationalFields(player) };
+    }
     if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
       patch = patch ?? {};
       patch.clubId = player.clubId;
@@ -653,6 +679,7 @@ export function applySimulationDelta(
     const player = base.players[id];
     if (!player) continue;
     const patch = delta.playerPatches[id];
+    if (patch.international) Object.assign(player, patch.international);
     if ('clubId' in patch) player.clubId = patch.clubId ?? null;
     if (patch.retired !== undefined) player.retired = patch.retired;
     if (patch.salary !== undefined) player.salary = patch.salary;

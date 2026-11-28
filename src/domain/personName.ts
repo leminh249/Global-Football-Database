@@ -5,10 +5,15 @@ export interface PersonNameParts {
   lastName: string;
   fullName: string;
   naturalized?: boolean;
+  displayName?: string;
 }
 
 export function buildDisplayName(person: PersonNameParts, nameOrder: NameOrder): string {
   if (nameOrder === 'given-first') {
+    // Keep an explicitly selected football mononym when loading a saved world.
+    if (person.displayName === person.firstName && !person.firstName.includes(' ')) {
+      return person.firstName;
+    }
     return `${person.firstName} ${person.lastName}`;
   }
 

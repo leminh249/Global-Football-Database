@@ -10,6 +10,82 @@ import {
 } from './names';
 
 describe('generatePersonName', () => {
+  it.each([['country:bra', 0.03, 0.09], ['country:idn', 0.01, 0.05]] as const)(
+    'occasionally uses a one-word football name for %s while retaining the full name',
+    (countryId, minimum, maximum) => {
+      const country = loadCountries().find((c) => c.id === countryId)!;
+      const pool = loadNamePools()[countryId];
+      const rng = createRng(`mononyms-${countryId}`);
+      let mononyms = 0;
+      for (let i = 0; i < 4000; i += 1) {
+        const name = generatePersonName(country, pool, rng);
+        if (!name.displayName.includes(' ')) {
+          mononyms += 1;
+          expect(name.displayName).toBe(name.firstName);
+          expect(name.fullName).toContain(name.lastName);
+        }
+      }
+      expect(mononyms / 4000).toBeGreaterThan(minimum);
+      expect(mononyms / 4000).toBeLessThan(maximum);
+    },
+  );
+
+  it.each(['country:vie', 'country:bra', 'country:por', 'country:esp', 'country:mex', 'country:arg'])(
+    'occasionally generates four-part names for %s, keeping ordinary names dominant',
+    (countryId) => {
+      const country = loadCountries().find((c) => c.id === countryId)!;
+      const pool = loadNamePools()[countryId];
+      const rng = createRng(`four-parts-${countryId}`);
+      let fourParts = 0;
+      for (let i = 0; i < 2000; i += 1) {
+        const name = generatePersonName(country, pool, rng);
+        const parts = name.fullName.split(' ');
+        expect(parts.length).toBeLessThanOrEqual(4);
+        if (parts.length === 4) {
+          fourParts += 1;
+          expect(name.displayName).toBe(name.fullName);
+          if (countryId === 'country:vie') expect(parts[0]).toBe(name.lastName);
+        }
+      }
+      const rate = fourParts / 2000;
+      if (countryId === 'country:vie') {
+        expect(rate).toBeGreaterThan(0.015);
+        expect(rate).toBeLessThan(0.12);
+      } else {
+        expect(rate).toBeGreaterThan(0);
+        expect(rate).toBeLessThan(0.02);
+      }
+    },
+  );
+
+  it('caps all seeded names at four words even with naturalization and hyphenation', () => {
+    const pools = loadNamePools();
+    const rng = createRng('all-country-name-lengths');
+    for (const country of loadCountries()) {
+      for (let i = 0; i < 100; i += 1) {
+        const name = generatePersonName(country, pools[country.id], rng, {
+          naturalized: true, hyphenatedSurnameChance: 1,
+        });
+        expect(name.fullName.split(/\s+/).length, `${country.id}: ${name.fullName}`).toBeLessThanOrEqual(4);
+        expect(name.displayName.split(/\s+/).length).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+
+  it.each(['country:eng', 'country:fra', 'country:ger', 'country:jpn', 'country:kor', 'country:chn', 'country:tha'])(
+    'does not introduce mononyms or extra given names in %s',
+    (countryId) => {
+      const country = loadCountries().find((c) => c.id === countryId)!;
+      const pool = loadNamePools()[countryId];
+      const rng = createRng(`ordinary-names-${countryId}`);
+      for (let i = 0; i < 1000; i += 1) {
+        const name = generatePersonName(country, pool, rng);
+        expect(pool.firstNames).toContain(name.firstName);
+        expect(name.displayName).toContain(' ');
+      }
+    },
+  );
+
   it('produces a full two-part display name and a full name', () => {
     const countries = loadCountries();
     const pools = loadNamePools();
@@ -22,7 +98,7 @@ describe('generatePersonName', () => {
     expect(name.lastName.length).toBeGreaterThan(0);
   });
 
-  it('builds three-part Vietnamese names in family-middle-given order', () => {
+  it('builds Vietnamese names in family-middle-given order', () => {
     const countries = loadCountries();
     const pools = loadNamePools();
     const country = countries.find((candidate) => candidate.id === 'country:vie')!;
@@ -31,12 +107,12 @@ describe('generatePersonName', () => {
     for (let seed = 0; seed < 20; seed += 1) {
       const name = generatePersonName(country, pool, createRng(`vietnamese-name-${seed}`));
       const parts = name.fullName.split(' ');
-      expect(parts).toHaveLength(3);
+      expect(parts.length).toBeGreaterThanOrEqual(3);
+      expect(parts.length).toBeLessThanOrEqual(4);
       expect(parts[0]).toBe(name.lastName);
       expect(parts[1]).not.toBe(name.firstName);
-      expect(parts[2]).toBe(name.firstName);
+      expect(name.fullName.endsWith(` ${name.firstName}`)).toBe(true);
       expect(name.displayName).toBe(name.fullName);
-      expect(name.displayName.split(' ')).toHaveLength(3);
     }
   });
 
@@ -90,7 +166,7 @@ describe('generatePersonName', () => {
     const country = countries.find((c) => c.id === 'country:bra')!;
     const name = generatePersonName(country, pools[country.id], createRng('naturalized-seed'), { naturalized: true });
     expect(name.fullName.split(' ').length).toBeGreaterThanOrEqual(2);
-    expect(name.displayName).toBe(`${name.firstName} ${name.lastName}`);
+    expect([name.firstName, `${name.firstName} ${name.lastName}`]).toContain(name.displayName);
     expect(name.displayName).not.toMatch(/^[A-Z]\./);
   });
 
@@ -109,9 +185,9 @@ describe('generatePersonName', () => {
     ];
 
     for (const countryId of new25ExpansionNations) {
-      const country = countryMap.get(countryId as any);
+      const country = countryMap.get(countryId);
       expect(country, `Missing country in countryMap: ${countryId}`).toBeDefined();
-      const pool = pools[countryId as any];
+      const pool = pools[countryId];
       expect(pool, `Missing name pool for ${countryId}`).toBeDefined();
 
       for (let i = 0; i < 10; i++) {

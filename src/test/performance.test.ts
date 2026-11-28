@@ -4,7 +4,7 @@ import { applySimulationDelta } from '../sim/delta';
 import { createNewGame } from '../sim/generation/world';
 import { advanceWeek } from '../sim/season/advance';
 import { createWorkerWireHandler } from '../sim/worker';
-import { deleteCareerDatabase, saveWorld } from '../lib/storage';
+import { deleteCareerDatabase, loadWorld, saveWorld } from '../lib/storage';
 
 describe('phase-1 performance', () => {
   it('creates a world and simulates one week within the interaction budget', () => {
@@ -43,5 +43,10 @@ describe('phase-1 performance', () => {
 
     console.info(`end-to-end simulate + delta wire + incremental save: ${totalMs.toFixed(0)} ms`);
     expect(totalMs).toBeLessThan(6_000);
+    const reloaded = await loadWorld('perf-world');
+    expect(reloaded).not.toBeNull();
+    expect(reloaded!.record.state.currentSeasonId).toBe(nextState.currentSeasonId);
+    expect(Object.keys(reloaded!.record.state.players)).toHaveLength(Object.keys(nextState.players).length);
+    expect(reloaded!.record.state.seasons[0].currentWeek).toBe(nextState.seasons[0].currentWeek);
   }, 120_000);
 });

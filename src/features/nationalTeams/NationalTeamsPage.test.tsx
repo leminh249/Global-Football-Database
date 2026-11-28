@@ -433,6 +433,30 @@ describe('National team squad ordering and search', () => {
 });
 
 describe('National team fixtures AET/PEN formatting and alignment', () => {
+  it('shows previous seasons before the current season with archived penalty results', async () => {
+    seedStore();
+    const career = useCareerStore.getState().career!;
+    const current = career.seasons[0];
+    const oldFixture = makeFixture({ id: 'fixture:old', seasonId: '2024-25', date: '2025-06-01',
+      homeClubId: ntVie.id, awayClubId: ntSmr.id, status: 'completed', matchId: 'match:old', homeScore: 1, awayScore: 1 });
+    const oldMatch = makeMatch({ id: 'match:old', fixtureId: oldFixture.id,
+      homeScore: 1, awayScore: 1, duration: 120, homePenaltyScore: 5, awayPenaltyScore: 4 });
+    useCareerStore.setState({ career: { ...career, seasons: [
+      { ...current, fixtures: [makeFixture({ id: 'fixture:new', seasonId: current.id, date: '2025-09-01', homeClubId: ntVie.id, awayClubId: ntSmr.id })] },
+      { ...current, id: '2024-25', year: 2024, fixtures: [oldFixture], matches: { [oldMatch.id]: oldMatch } },
+    ] } });
+    render(<MemoryRouter initialEntries={[`/national-teams/${ntVie.id}?tab=fixtures`]}>
+      <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
+    </MemoryRouter>);
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(2);
+    expect(screen.getByText('5–4 pens')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['2024/25', '2025/26']);
+    const user = userEvent.setup();
+    await user.type(screen.getByRole('combobox', { name: 'Season' }), '2024');
+    await user.click(screen.getByRole('option', { name: /2024/ }));
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
+    expect(screen.getByText('5–4 pens')).toBeInTheDocument();
+  });
   it('shows AET and pens badges with win/loss styling and aligned matchup grid on Fixtures tab', async () => {
     seedStore();
     const career = useCareerStore.getState().career!;

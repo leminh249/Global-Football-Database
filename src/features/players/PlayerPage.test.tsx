@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
@@ -54,6 +54,18 @@ beforeEach(() => {
 });
 
 describe('PlayerPage Club History', () => {
+  it('uses match rating badges, national-team-style attribute badges, and club context in season stats', () => {
+    render(<MemoryRouter initialEntries={['/players/player:alice']}>
+      <Routes><Route path="/players/:playerId" element={<PlayerPage />} /></Routes>
+    </MemoryRouter>);
+    const stats = screen.getByRole('heading', { name: 'Season stats' }).closest('section')!;
+    expect(within(stats).getByLabelText('Rating 7.4')).toBeInTheDocument();
+    expect(within(stats).getByRole('link', { name: /Alpha FC/ })).toHaveAttribute('href', `/clubs/${club.id}`);
+    expect(within(stats).getByRole('link', { name: /Mini League/ })).toHaveAttribute('href', `/competitions/${competition.id}?season=${season.id}`);
+    const attributes = screen.getByRole('heading', { name: 'Attributes' }).closest('section')!;
+    expect(within(attributes).getByRole('group', { name: 'Pace' })).toHaveTextContent(String(alice.attributes.pace));
+    expect(within(within(attributes).getByRole('group', { name: 'Pace' })).getByLabelText(`OVR ${alice.attributes.pace}`)).toBeInTheDocument();
+  });
   it('renders a dynamic leading row for the active current season with a Current badge', () => {
     render(
       <MemoryRouter initialEntries={['/players/player:alice']}>
@@ -166,9 +178,9 @@ describe('PlayerPage Club History', () => {
         players: {
           [alice.id]: {
             ...alice,
-            internationalCaps: 1,
-            internationalGoals: 1,
-            u20Caps: 1,
+            internationalCaps: 0,
+            internationalGoals: 0,
+            u20Caps: 0,
             capTiedCountryId: england.id,
           },
         },
@@ -193,6 +205,14 @@ describe('PlayerPage Club History', () => {
       'href',
       '/national-teams/nt:u20:country:eng',
     );
+    const career = screen.getByRole('heading', { name: 'International career' }).closest('section')!;
+    expect(within(career).getByText('Senior Caps').nextElementSibling).toHaveTextContent('1');
+    expect(within(career).getByText('Goals').nextElementSibling).toHaveTextContent('1');
+    expect(within(career).getByText('U20 Caps').nextElementSibling).toHaveTextContent('1');
+    expect(within(career).getAllByRole('link', { name: /England/ }).some((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:eng')).toBe(true);
+    expect(within(career).getByLabelText('Rating 8.5')).toBeInTheDocument();
+    expect(within(career).getByLabelText('Rating 7.4')).toBeInTheDocument();
+    expect(within(career).getByRole('link', { name: /FIFA World Cup/ })).toHaveAttribute('href', `/competitions/${worldCup.id}?season=${intlSeason.id}`);
   });
 
   it('shows injury, club suspension, and international suspension badges in the player profile header', () => {
@@ -226,3 +246,23 @@ describe('PlayerPage Club History', () => {
     expect(screen.getByText(/Intl ban \(1m\)/i)).toBeInTheDocument();
   });
 });
+
+ describe('current club history after transfers', () => {
+  it.each(['midseason', 'offseason'] as const)('shows the destination immediately during %s', (phase) => {
+    const game = useCareerStore.getState().career!;
+    const nextClub = makeClub({ id: 'club:new', name: 'New FC', competitionId: competition.id });
+    game.clubs[nextClub.id] = nextClub;
+    game.seasons[0].phase = phase;
+    game.seasons[0].offseasonWeek = phase === 'offseason' ? 1 : 0;
+    const person = game.players[alice.id];
+    person.clubId = nextClub.id;
+    person.clubHistory = [{ seasonId: season.id, clubId: club.id, appearances: 12, goals: 7, assists: 4 }];
+    useCareerStore.setState({ career: { ...game } });
+    render(<MemoryRouter initialEntries={['/players/player:alice']}><Routes><Route path="/players/:playerId" element={<PlayerPage />} /></Routes></MemoryRouter>);
+    const table = screen.getByRole('table', { name: /Alice Smith club history/i });
+    const currentRow = Array.from(table.querySelectorAll('tbody tr')).find(row => row.textContent?.includes('Current'));
+    expect(currentRow).toHaveTextContent('New FC');
+    expect(currentRow).toHaveTextContent(phase === 'offseason' ? '2026/27' : '2025/26');
+    expect(table).toHaveTextContent('Alpha FC');
+  });
+ });

@@ -432,3 +432,14 @@ describe('runStaffMarket', () => {
     expect(elapsedMs).toBeLessThan(1_000);
   });
 });
+
+it.each(['midseason', 'offseason'] as const)('records staff hiring in the correct season during %s', (window) => {
+ const game = gameWith(22, 22);
+ game.seasons[0].phase = window;
+ game.seasons[0].offseasonWeek = window === 'offseason' ? 1 : 0;
+ const coach = makeStaff({ id: 'staff:new', clubId: null, role: 'head_coach', salary: 500_000 });
+ game.staff[coach.id] = coach;
+ game.seasons[0].freeAgentStaffIds = [coach.id];
+ runStaffMarket(game, createRng('staff-market'), window);
+ expect(coach.clubHistory).toContainEqual({ seasonId: window === 'offseason' ? 'season:2026-27' : 'season:2025-26', clubId: clubA.id, role: 'head_coach' });
+});

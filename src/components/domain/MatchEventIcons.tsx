@@ -1,6 +1,18 @@
-import type { SVGProps } from 'react';
+import type { HTMLAttributes, SVGProps } from 'react';
 
 export type MatchEventIconProps = SVGProps<SVGSVGElement>;
+
+export function AssistIcon({ className, children, ...props }: HTMLAttributes<HTMLSpanElement>) {
+  return (
+    <span
+      aria-hidden="true"
+      {...props}
+      className={`inline-flex items-center justify-center rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-amber-300 underline decoration-amber-400/70 underline-offset-2 ${className ?? ''}`}
+    >
+      A{children}
+    </span>
+  );
+}
 
 /** Classic football / soccer ball icon for open-play goals. */
 export function SoccerBallIcon(props: MatchEventIconProps) {

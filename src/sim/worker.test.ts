@@ -4,12 +4,19 @@ import { applySimulationDelta } from './delta';
 
 describe('simulation worker protocol', () => {
   it('creates a complete new game', () => {
-    const response = handleSimulationRequest({ id: 1, type: 'new-game', seed: 'worker-world' });
+    const progress: unknown[] = [];
+    const handle = createSimulationHandler((message) => {
+      progress.push(message);
+    });
+    const response = handle({ id: 1, type: 'new-game', seed: 'worker-world' });
     expect(response.ok).toBe(true);
     if (!response.ok) throw new Error(response.error);
     expect(Object.keys(response.state.players)).toHaveLength(128919);
     expect(Object.values(response.state.staff).filter((s) => s.clubId !== null)).toHaveLength(5262);
     expect(response.state.seasons[0].fixtures.filter((f) => !f.isInternational)).toHaveLength(30810);
+    expect(progress.length).toBeGreaterThan(100);
+    expect(progress[0]).toMatchObject({ id: 1, type: 'progress', currentStep: 0 });
+    expect(progress.at(-1)).toMatchObject({ id: 1, type: 'progress', label: 'World created' });
   }, 60_000);
 
   it('advances one week and returns the updated career snapshot', () => {
@@ -78,6 +85,7 @@ describe('simulation worker protocol', () => {
     const handle = createSimulationHandler((msg) => progressList.push(msg));
     const created = handle({ id: 1, type: 'new-game', seed: 'worker-batch' });
     if (!created.ok) throw new Error(created.error);
+    progressList.length = 0;
 
     const response = handle({
       id: 2,

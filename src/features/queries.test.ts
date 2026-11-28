@@ -7,7 +7,7 @@ import {
 import {
   findMatch, getClubHonors, getClubSeasonHistory, getCompetitionProgress,
   getCompetitionTable, getFeaturedFixtures, getFilteredFixtures,
-  getMatchEventLabel, getPlayerInternationalHistory, getPlayerNationalHonors,
+  getMatchEventLabel, getPlayerInternationalHistory, getPlayerInternationalTotals, getPlayerNationalHonors,
   getPlayerNationalTeamIds, getPlayerRecentRatings, getRefereeStats,
   getStaffNationalHonors, getStaffNationalTeamIds, getTopAssists,
   getTopScorers, getTransferWindowStatus, getUpcomingFixtures,
@@ -665,6 +665,42 @@ describe('international history and honors read models', () => {
     ]);
     // Unused bench player (not in playerRatings) has no appearances
     expect(getPlayerInternationalHistory(intlState, unusedBench.id)).toEqual([]);
+  });
+
+  it('recovers missing international counters from saved matches without double counting existing career totals', () => {
+    expect(getPlayerInternationalTotals(intlState, star.id)).toEqual({
+      internationalCaps: 2, internationalGoals: 2, internationalAssists: 1, u20Caps: 1, u20Goals: 1,
+    });
+    const imported = { ...intlState, players: { ...intlState.players, [star.id]: {
+      ...star, internationalCaps: 112, internationalGoals: 68, internationalAssists: 41, u20Caps: 8, u20Goals: 3,
+    } } };
+    expect(getPlayerInternationalTotals(imported, star.id)).toEqual({
+      internationalCaps: 112, internationalGoals: 68, internationalAssists: 41, u20Caps: 8, u20Goals: 3,
+    });
+  });
+
+  it('includes finals, qualifiers, regional cups, friendlies and U20 matches across saved seasons using match ratings', () => {
+    const types = ['international_tournament', 'international_qualifier', 'international_regional', 'international_friendly', 'international_u20'] as const;
+    const competitions = types.map((type, i) => makeCompetition({ id: `competition:intl:${i}`, type }));
+    const matches = competitions.map((competition, i) => makeMatch({
+      ...seniorMatch2026, id: `match:sync:${i}`, competitionId: competition.id,
+      homeClubId: 'nt:senior:country:fra',
+      awayClubId: i === 4 ? 'nt:u20:country:eng' : 'nt:senior:country:eng',
+      playerRatings: { [star.id]: 7 + i / 10 },
+    }));
+    const oldSeason = makeSeason({ id: 'season:2024-25', year: 2024,
+      matches: { old: { ...seniorMatch2025, id: 'match:old', date: '2024-10-01' } } });
+    const state = makeGameState({ ...intlState,
+      competitions: Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
+      seasons: [oldSeason, { ...intlSeason, matches: Object.fromEntries(matches.map((match) => [match.id, match])) }],
+    });
+    const history = getPlayerInternationalHistory(state, star.id);
+    expect(history.find((row) => row.year === 2026 && row.tier === 'senior'))
+      .toMatchObject({ appearances: 4, assists: 4, ratingSum: 28.6 });
+    expect(history.find((row) => row.year === 2026 && row.tier === 'u20'))
+      .toMatchObject({ appearances: 1, ratingSum: 7.4 });
+    expect(history.find((row) => row.year === 2024)).toMatchObject({ appearances: 1, goals: 2, ratingSum: 8.4 });
+    expect(getPlayerInternationalHistory(state, unusedBench.id)).toEqual([]);
   });
 
   it('attributes national team honors only to players who appeared in the tournament', () => {

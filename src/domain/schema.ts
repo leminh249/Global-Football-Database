@@ -25,6 +25,7 @@ const competitionTypeSchema = z.enum([
   'domestic_super_cup',
   'continental',
   'continental_super_cup',
+  'club_world_cup',
   'youth',
   'international_tournament',
   'international_qualifier',

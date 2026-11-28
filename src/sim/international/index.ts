@@ -9,6 +9,7 @@ import {
 import { initializeWorldCupQualifiersForSeason } from './qualifiers';
 import { bootstrapNationalTeams } from './squads';
 import { ensureNationalTeamStaff } from './staff';
+import { registerClubWorldCup } from '../schedule/clubWorldCup';
 
 export function registerInternationalCompetitions(state: GameState): void {
   for (const comp of INTERNATIONAL_COMPETITIONS) {
@@ -21,6 +22,7 @@ export function registerInternationalCompetitions(state: GameState): void {
 }
 
 export function ensureInternationalState(state: GameState): void {
+  registerClubWorldCup(state);
   registerInternationalCompetitions(state);
   const season = currentSeason(state);
   const onDate = `${season.year}-09-01`;

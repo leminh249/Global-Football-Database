@@ -15,6 +15,14 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
 
   if (!draw) {
     const summerYear = season.year + 1;
+    if (competition.type === 'club_world_cup') {
+      const nextYear = Math.max(2025, 2025 + Math.ceil((summerYear - 2025) / 4) * 4);
+      return (
+        <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
+          Club World Cup draw: available at the start of the {nextYear} off-season after continental qualification is complete.
+        </p>
+      );
+    }
     const isScheduledThisSummer = getSummerTournamentsForYear(summerYear).some(
       (spec) => spec.competitionId === competition.id,
     );
@@ -35,7 +43,7 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
         </h3>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {draw.hosts.map((hostId) => {
-            const host = game.nationalTeams?.[hostId];
+            const host = game.nationalTeams?.[hostId] ?? game.clubs[hostId];
             if (!host) return null;
             const country = getCountryDisplay(game, host.countryId);
             return (
@@ -43,13 +51,15 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
                 key={hostId}
                 className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
               >
-                <NationalTeamLogo country={country} tier={host.tier} size={40} />
+                {game.nationalTeams?.[hostId] ? (
+                  <NationalTeamLogo country={country} tier={game.nationalTeams[hostId].tier} size={40} />
+                ) : <ClubLogo club={getClubDisplay(game, hostId)} size={40} />}
                 <div className="min-w-0">
                   <Link
                     to={getTeamHref(hostId)}
                     className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
                   >
-                    {country.name}
+                    {competition.type === 'club_world_cup' ? getClubDisplay(game, hostId).name : country.name}
                   </Link>
                   <p className="truncate text-xs text-[var(--muted)]">
                     {[host.stadium, host.city].filter(Boolean).join(' · ')}

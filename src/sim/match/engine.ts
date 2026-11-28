@@ -102,6 +102,7 @@ const POSITION_ASSIST_WEIGHT: Record<Position, number> = {
 };
 
 const UNASSISTED_GOAL_CHANCE = 0.2;
+const OWN_GOAL_CHANCE = 0.03;
 
 const INJURY_TYPES = ['Hamstring', 'Ankle', 'Knee', 'Groin', 'Calf', 'Shoulder'];
 const MAX_SUBSTITUTIONS = 5;
@@ -447,6 +448,19 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     });
   };
 
+  const recordOwnGoal = (attacking: SideState, defending: SideState, minute: number): void => {
+    const outfield = defending.active.filter((candidate) => candidate.position !== 'GK');
+    const scorer = rng.pick(outfield.length > 0 ? outfield : defending.active);
+    attacking.goals += 1;
+    pushEvent({
+      minute,
+      type: 'own_goal',
+      clubId: defending.club.id,
+      playerId: scorer.id,
+      scoreAfter: scoreAfter(),
+    });
+  };
+
   const takePenalty = (attacking: SideState, defending: SideState, minute: number): void => {
     if (attacking.active.length === 0) return;
     penaltiesAwarded += 1;
@@ -492,6 +506,11 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
 
     if (!rng.chance(goalChance)) {
       if (rng.chance(0.3)) attacking.stats.corners += 1;
+      return;
+    }
+
+    if (defending.active.length > 0 && rng.chance(OWN_GOAL_CHANCE)) {
+      recordOwnGoal(attacking, defending, minute);
       return;
     }
 

@@ -32,7 +32,12 @@ const INITIAL_SEASON_YEAR = 2025;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
 const REFEREE_COUNT = 240;
 
-export function createNewGame(seed: string, template?: WorldTemplate): GameState {
+export function createNewGame(
+  seed: string,
+  template?: WorldTemplate,
+  onProgress?: (currentStep: number, totalSteps: number, label: string) => void,
+): GameState {
+  onProgress?.(0, 1, 'Loading world data');
   if (template) {
     assertTemplateReadyForNewGame(template);
   }
@@ -69,6 +74,8 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
 
   const players: Record<PlayerId, Player> = {};
   const staff: Record<StaffId, Staff> = {};
+  const totalSteps = clubList.length + 7;
+  let completedClubs = 0;
 
   for (const club of clubList) {
     const squad = generateSquad({
@@ -117,6 +124,11 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
       );
       staff[withHistory.id] = withHistory;
     }
+    completedClubs += 1;
+    // Keep the client's inactivity timer alive on slower devices.
+    if (completedClubs % 25 === 0 || completedClubs === clubList.length) {
+      onProgress?.(completedClubs, totalSteps, `Generating clubs ${completedClubs}/${clubList.length}`);
+    }
   }
 
   const referees = Object.fromEntries(
@@ -126,6 +138,7 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
       rng: createRng(`${seed}:referees`),
     }).map((referee) => [referee.id, referee]),
   ) as Record<Referee['id'], Referee>;
+  onProgress?.(completedClubs + 1, totalSteps, 'Generating domestic fixtures');
 
   const competitionClubs: Season['competitionClubs'] = {};
   for (const competition of competitionList) {
@@ -194,11 +207,17 @@ export function createNewGame(seed: string, template?: WorldTemplate): GameState
       rng: createRng(`${seed}:domestic:${competition.id}`),
     }));
   }
+  onProgress?.(completedClubs + 2, totalSteps, 'Generating continental competitions');
   initializeContinentalCompetitions(game, createRng(`${seed}:continental`));
+  onProgress?.(completedClubs + 3, totalSteps, 'Generating domestic cups');
   initializeDomesticCups(game, createRng(`${seed}:cups`));
+  onProgress?.(completedClubs + 4, totalSteps, 'Generating super cups');
   initializeSuperCups(game, createRng(`${seed}:supercups`));
+  onProgress?.(completedClubs + 5, totalSteps, 'Generating youth leagues');
   initializeYouthLeague(game, createRng(`${seed}:youth-league`));
+  onProgress?.(completedClubs + 6, totalSteps, 'Generating national teams');
   ensureInternationalState(game);
+  onProgress?.(totalSteps, totalSteps, 'World created');
   return game;
 }
 

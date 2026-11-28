@@ -3,6 +3,19 @@ import { makeCountry, makeGameState, makePlayer } from '../test/fixtures';
 import { normalizeCareerDisplayNames } from './personNames';
 
 describe('normalizeCareerDisplayNames', () => {
+  it('keeps a Brazilian football mononym and a four-part Vietnamese name after loading', () => {
+    const mononym = makePlayer({ id: 'player:bra-mononym', firstName: 'Caio',
+      lastName: 'Almeida', fullName: 'Caio Almeida', displayName: 'Caio', birthCountryId: 'country:bra' });
+    const vietnamese = makePlayer({ id: 'player:vie-compound', firstName: 'Tuấn Anh',
+      lastName: 'Nguyễn', fullName: 'Nguyễn Văn Tuấn Anh', displayName: 'Nguyễn Văn Tuấn Anh',
+      birthCountryId: 'country:vie' });
+    const state = makeGameState({ players: { [mononym.id]: mononym, [vietnamese.id]: vietnamese } });
+    normalizeCareerDisplayNames(state);
+    normalizeCareerDisplayNames(state);
+    expect(state.players[mononym.id].displayName).toBe('Caio');
+    expect(state.players[vietnamese.id].displayName).toBe('Nguyễn Văn Tuấn Anh');
+  });
+
   it('normalizes abbreviated player, staff, and referee names and is idempotent', () => {
     const state = makeGameState();
     state.players['player:eng-001'].displayName = 'S. Green';

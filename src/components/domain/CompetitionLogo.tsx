@@ -4,7 +4,7 @@ import { cn, getInitials } from '../../domain/format';
 import { getCompetitionLogoSrc } from '../../lib/assets';
 
 export interface CompetitionLogoProps {
-  competition: Pick<Competition, 'name' | 'shortName' | 'logo'>;
+  competition: Pick<Competition, 'name' | 'shortName' | 'logo'> & Partial<Pick<Competition, 'id'>>;
   size?: number;
   className?: string;
 }
@@ -39,7 +39,11 @@ export function CompetitionLogo({ competition, size = 28, className }: Competiti
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
-      className={cn('shrink-0 rounded-md object-contain', className)}
+      className={cn(
+        'shrink-0 rounded-md object-contain',
+        (src === '/assets/competitions/fifa-world-cup.png' || src === '/assets/competitions/fifa-club-world-cup.svg') && 'bg-white p-0.5',
+        className,
+      )}
     />
   );
 }

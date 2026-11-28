@@ -1,0 +1,58 @@
+{
+  "measurements": [
+    {
+      "label": "cold welcome",
+      "elapsedMs": 157,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "create full world and save",
+      "elapsedMs": 6659,
+      "maxLongTaskMs": 1028,
+      "blockingMs": 1293
+    },
+    {
+      "label": "mobile 4x CPU navigate players",
+      "elapsedMs": 4813,
+      "maxLongTaskMs": 1490,
+      "blockingMs": 2942
+    },
+    {
+      "label": "mobile 4x CPU player search",
+      "elapsedMs": 5310,
+      "maxLongTaskMs": 666,
+      "blockingMs": 869
+    },
+    {
+      "label": "4x CPU global search",
+      "elapsedMs": 2311,
+      "maxLongTaskMs": 508,
+      "blockingMs": 467
+    }
+  ],
+  "resources": [
+    {
+      "url": "index-CDRTP7w_.js",
+      "bytes": 285937
+    },
+    {
+      "url": "clubs-Bt-6IMmY.js",
+      "bytes": 612
+    },
+    {
+      "url": "normalize-8egEhqWA.js",
+      "bytes": 106
+    },
+    {
+      "url": "careerStore-u7IJa_Oh.js",
+      "bytes": 222704
+    },
+    {
+      "url": "storage-BwPM22nz.js",
+      "bytes": 349400
+    }
+  ],
+  "errors": [],
+  "mobileOverflow": false
+}

@@ -22,7 +22,17 @@ export function createSimulationHandler(
     try {
       switch (request.type) {
         case 'new-game':
-          heldState = createNewGame(request.seed, request.template);
+          heldState = createNewGame(request.seed, request.template, (currentStep, totalSteps, label) => {
+            postProgress?.({
+              id: request.id,
+              type: 'progress',
+              currentStep,
+              totalSteps,
+              currentWeek: 1,
+              phase: 'regular',
+              label,
+            });
+          });
           return { id: request.id, ok: true, state: heldState };
         case 'advance-week': {
           const state = request.state ?? heldState;
@@ -239,7 +249,9 @@ export function createWorkerWireHandler(
   };
 }
 
-const ctx = (typeof self !== 'undefined' ? self : undefined) as unknown as DedicatedWorkerGlobalScope | undefined;
+const ctx = (
+  typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope ? self : undefined
+) as DedicatedWorkerGlobalScope | undefined;
 
 const postWorkerProgress = (message: SimulationProgressMessage) => {
   if (ctx && typeof ctx.postMessage === 'function') {

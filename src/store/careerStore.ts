@@ -13,7 +13,6 @@ import {
   hasCustomWorldTemplate,
   listSavedWorlds,
   loadCareer,
-  loadWorld,
   loadWorldTemplate,
   saveCareer,
   saveWorld,
@@ -25,6 +24,7 @@ import type { SimulationDelta } from '../sim/delta';
 import type { SimulationCommand } from '../sim/workerProtocol';
 import { useAuthStore } from './authStore';
 import { useCloudStore } from './cloudStore';
+import { loadWorldForBrowser as loadWorld } from '../lib/worldLoader';
 
 export type CareerStatus = 'loading' | 'ready' | 'simulating' | 'error';
 

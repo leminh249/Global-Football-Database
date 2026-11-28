@@ -996,6 +996,26 @@ export function getPlayerInternationalHistory(
   return getInternationalIndex(state).playerYears.get(playerId) ?? EMPTY_YEAR_ROWS;
 }
 
+export function getPlayerInternationalTotals(state: GameState, playerId: PlayerId) {
+  const player = state.players[playerId];
+  const totals = { internationalCaps: 0, internationalGoals: 0, internationalAssists: 0, u20Caps: 0, u20Goals: 0 };
+  for (const row of getPlayerInternationalHistory(state, playerId)) {
+    if (row.tier === 'u20') {
+      totals.u20Caps += row.appearances;
+      totals.u20Goals += row.goals;
+    } else {
+      totals.internationalCaps += row.appearances;
+      totals.internationalGoals += row.goals;
+      totals.internationalAssists += row.assists;
+    }
+  }
+  // Older saves can miss worker counter updates; preserve any totals from before recorded matches.
+  for (const field of Object.keys(totals) as Array<keyof typeof totals>) {
+    totals[field] = Math.max(totals[field], player?.[field] ?? 0);
+  }
+  return totals;
+}
+
 export function getPlayerNationalHonors(
   state: GameState,
   playerId: PlayerId,

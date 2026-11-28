@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo, SeasonSelector } from '../../components/domain';
 import {
   Badge,
   Button,
@@ -19,6 +19,7 @@ import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
 import { getFilteredFixtures } from '../queries';
 import { formatMatchScore } from './scoreFormat';
+import { getFixtureTeamOptions } from './fixtureTeams';
 
 const PAGE_STEP = 100;
 const WEEKS = Array.from({ length: 34 }, (_, index) => index + 1);
@@ -147,10 +148,6 @@ export function FixturesPage() {
     () => Object.values(game?.competitions ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
     [game?.competitions],
   );
-  const clubs = useMemo(
-    () => Object.values(game?.clubs ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
-    [game?.clubs],
-  );
 
   const competitionOptions = useMemo(
     () =>
@@ -167,20 +164,11 @@ export function FixturesPage() {
     [competitions, game?.countries],
   );
 
-  const clubOptions = useMemo(
-    () =>
-      clubs.map((c) => {
-        const comp = c.competitionId ? game?.competitions[c.competitionId] : null;
-        return {
-          value: c.id,
-          label: c.name,
-          sublabel: comp?.name,
-          icon: <ClubLogo club={c} size={18} />,
-          keywords: [c.shortName, c.city].filter(Boolean),
-        };
-      }),
-    [clubs, game?.competitions],
-  );
+  const teamOptions = useMemo(() => {
+    if (!game) return [];
+    const selectedSeason = seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game);
+    return getFixtureTeamOptions(game, selectedSeason, competitionId === 'all' ? undefined : competitionId);
+  }, [game, seasons, seasonId, competitionId]);
 
   if (!game) return null;
 
@@ -193,30 +181,27 @@ export function FixturesPage() {
       : 'all')
     : week;
 
-  const activeFilters = useMemo(() => {
-    const list: Array<{ label: string; onRemove: () => void }> = [];
-    if (competitionId !== 'all') {
-      const comp = game?.competitions[competitionId];
-      list.push({
-        label: `Competition: ${comp?.name ?? competitionId}`,
-        onRemove: () => { setCompetitionId('all'); resetVisible(); },
-      });
-    }
-    if (clubId !== 'all') {
-      const c = game?.clubs[clubId];
-      list.push({
-        label: `Club: ${c?.name ?? clubId}`,
-        onRemove: () => { setClubId('all'); resetVisible(); },
-      });
-    }
-    if (effectiveWeek !== 'all') {
-      list.push({
-        label: `Week ${effectiveWeek}`,
-        onRemove: () => { setWeek('all'); resetVisible(); },
-      });
-    }
-    return list;
-  }, [competitionId, clubId, effectiveWeek, game]);
+  const activeFilters: Array<{ label: string; onRemove: () => void }> = [];
+  if (competitionId !== 'all') {
+    const comp = game.competitions[competitionId];
+    activeFilters.push({
+      label: `Competition: ${comp?.name ?? competitionId}`,
+      onRemove: () => { setCompetitionId('all'); setClubId('all'); resetVisible(); },
+    });
+  }
+  if (clubId !== 'all') {
+    const c = getClubDisplay(game, clubId);
+    activeFilters.push({
+      label: `Team: ${c.name}`,
+      onRemove: () => { setClubId('all'); resetVisible(); },
+    });
+  }
+  if (effectiveWeek !== 'all') {
+    activeFilters.push({
+      label: `Week ${effectiveWeek}`,
+      onRemove: () => { setWeek('all'); resetVisible(); },
+    });
+  }
   const fixtures = getFilteredFixtures(game, {
     seasonId: season.id,
     competitionId: competitionId === 'all' ? undefined : competitionId,
@@ -239,22 +224,16 @@ export function FixturesPage() {
 
       <Card>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <Select
-            label="Season"
+          <SeasonSelector
+            seasons={seasons}
             value={season.id}
-            onChange={(event) => {
-              setSeasonId(event.target.value);
-              setWeek(null);
+            onChange={(value) => {
+              setSeasonId(value);
+              setWeek('all');
+              setClubId('all');
               resetVisible();
             }}
-          >
-            {seasons.map((candidate) => (
-              <option key={candidate.id} value={candidate.id}>
-                {formatSeasonLabel(candidate.year)}
-                {candidate.id === game.currentSeasonId ? ' (current)' : ''}
-              </option>
-            ))}
-          </Select>
+          />
           <Combobox
             label="Competition"
             value={competitionId}
@@ -263,6 +242,8 @@ export function FixturesPage() {
             options={competitionOptions}
             onChange={(val) => {
               setCompetitionId(val);
+              setClubId('all');
+              setWeek('all');
               resetVisible();
             }}
           />
@@ -281,13 +262,14 @@ export function FixturesPage() {
             ))}
           </Select>
           <Combobox
-            label="Club"
+            label="Team"
             value={clubId}
-            allOptionLabel="All clubs"
-            placeholder="Search club..."
-            options={clubOptions}
+            allOptionLabel="All teams"
+            placeholder="Search club or national team..."
+            options={teamOptions}
             onChange={(val) => {
               setClubId(val);
+              setWeek('all');
               resetVisible();
             }}
           />
@@ -334,7 +316,7 @@ export function FixturesPage() {
       {fixtures.length === 0 ? (
         <EmptyState
           title="No fixtures match these filters."
-          description="Try another season, competition, week, or club."
+          description="Try another season, competition, week, or team."
         />
       ) : (
         <div className="space-y-5">

@@ -1,0 +1,65 @@
+{
+  "label": "after",
+  "namesPerRound": 200000,
+  "players": 128919,
+  "namesMs": [
+    475.67699999999604,
+    489.9898000000103,
+    495.3777000000118,
+    492.18060000000696,
+    471.7048000000068
+  ],
+  "worldMs": [
+    10783.873899999991,
+    11519.731199999995,
+    11161.281400000007
+  ],
+  "samples": {
+    "country:bra": {
+      "total": 1159,
+      "mononyms": 76,
+      "fourParts": 37,
+      "examples": [
+        "Felipe",
+        "Josué",
+        "Wesley",
+        "David"
+      ]
+    },
+    "country:idn": {
+      "total": 818,
+      "mononyms": 22,
+      "fourParts": 0,
+      "examples": [
+        "Bambang",
+        "Indra",
+        "Teguh",
+        "Taufik"
+      ]
+    },
+    "country:vie": {
+      "total": 952,
+      "mononyms": 0,
+      "fourParts": 81,
+      "examples": [
+        "Lưu Hồng Gia Huy",
+        "Cao Xuân Minh Khang",
+        "Mạch Ngọc Quang Huy",
+        "Vũ Minh Hoàng Nam"
+      ]
+    },
+    "country:esp": {
+      "total": 1743,
+      "mononyms": 0,
+      "fourParts": 66,
+      "examples": [
+        "Juan Unai Mora Belmonte",
+        "Mateo Samuel Olmedo Tapia",
+        "Miguel Gorka Belmonte Alegre",
+        "Joan Raúl Yanes Romero"
+      ]
+    }
+  },
+  "namesMedianMs": 489.9898000000103,
+  "worldMedianMs": 11161.281400000007
+}

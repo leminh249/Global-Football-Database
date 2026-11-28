@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import {
   makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makeSeason,
 } from '../../test/fixtures';
@@ -41,6 +42,27 @@ beforeEach(() => {
 });
 
 describe('FixturesPage', () => {
+  it('filters participating teams across weeks and clears the team', async () => {
+    const c = makeClub({ id: 'club:c', name: 'Gamma' });
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: {
+      ...career, clubs: { ...career.clubs, [c.id]: c },
+      seasons: [makeSeason({ ...season, fixtures: [
+        makeFixture({ ...fixture, id: 'fixture:r16', stage: 'round_of_16', week: 20 }),
+        makeFixture({ ...fixture, id: 'fixture:final', homeClubId: b.id, awayClubId: c.id, week: 30, date: '2026-05-01' }),
+      ] })],
+    } });
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+    const user = userEvent.setup();
+    expect(screen.queryByRole('combobox', { name: 'Round' })).not.toBeInTheDocument();
+    await user.type(screen.getByRole('combobox', { name: 'Team' }), 'Alpha');
+    await user.click(screen.getByRole('option', { name: 'Alpha' }));
+    expect(screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' })).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' })).queryByText(/Round/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Fixtures for 01 May 2026' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Clear all' }));
+    expect(screen.getByRole('list', { name: 'Fixtures for 01 May 2026' })).toBeInTheDocument();
+  });
   it('lists fixtures and links completed matches', () => {
     render(<MemoryRouter><FixturesPage /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'Fixtures' })).toBeInTheDocument();
@@ -78,7 +100,7 @@ describe('FixturesPage', () => {
     expect(screen.getByRole('list', { name: 'Fixtures for 04 Apr 2026' })).toBeInTheDocument();
   });
 
-  it('links national-team fixtures to the national-team page', () => {
+  it('searches national teams within the selected competition and links their fixtures', async () => {
     const arg = makeCountry({
       id: 'country:arg', name: 'Argentina', code: 'ARG', flagCode: 'ar', confederation: 'CONMEBOL',
     });
@@ -111,8 +133,8 @@ describe('FixturesPage', () => {
     useCareerStore.setState({
       career: makeGameState({
         countries: { [arg.id]: arg, [bra.id]: bra },
-        competitions: { [friendly.id]: friendly },
-        clubs: {},
+        competitions: { [friendly.id]: friendly, [competition.id]: competition },
+        clubs: { [a.id]: a, [b.id]: b },
         nationalTeams: { [argTeam.id]: argTeam, [braTeam.id]: braTeam },
         seasons: [ntSeason], currentSeasonId: ntSeason.id,
       }),
@@ -125,5 +147,13 @@ describe('FixturesPage', () => {
       .toHaveAttribute('href', '/national-teams/nt:senior:country:arg');
     expect(screen.getByRole('link', { name: 'Brazil' }))
       .toHaveAttribute('href', '/national-teams/nt:senior:country:bra');
+    const user = userEvent.setup();
+    await user.type(screen.getByRole('combobox', { name: 'Competition' }), 'Friendlies');
+    await user.click(screen.getByRole('option', { name: 'International Friendlies' }));
+    await user.click(screen.getByRole('combobox', { name: 'Team' }));
+    expect(screen.queryByRole('option', { name: 'Alpha' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('option', { name: 'Brazil' }));
+    expect(screen.getByText('Team: Brazil')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Argentina' })).toBeInTheDocument();
   });
 });

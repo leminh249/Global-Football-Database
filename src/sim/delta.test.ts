@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../data/seedData';
 import { currentSeason } from '../domain/selectors';
 import type { GameState } from '../domain/types';
-import { makeCompetition, makeFixture, makeGameState, makeSeason } from '../test/fixtures';
+import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason } from '../test/fixtures';
 import { generateSquad, generateYouthSquad } from './generation/players';
 import { generateReferees } from './generation/referees';
 import { generateClubStaff } from './generation/staff';
@@ -114,6 +114,24 @@ function makeMiniCareer(seed = 'delta-test'): GameState {
 }
 
 describe('simulation delta round-trip', () => {
+  it('transfers international career totals, eligibility and bans to the UI and persisted replay', () => {
+    const player = makePlayer();
+    const workerState = makeGameState({ players: { [player.id]: player } });
+    const base = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    Object.assign(player, { internationalCaps: 3, internationalGoals: 2, internationalAssists: 1,
+      u20Caps: 4, u20Goals: 2, capTiedCountryId: player.nationalityId, internationalSuspensionMatches: 1 });
+    const delta = buildSimulationDelta(workerState, checkpoint)!;
+    const next = applySimulationDelta(structuredClone(base), structuredClone(delta));
+    expect(next.players[player.id]).toEqual(player);
+    const { stored } = stripPlayerScalars(delta);
+    const replay = applySimulationDelta(structuredClone(base), JSON.parse(JSON.stringify(stored)));
+    expect(replay.players[player.id]).toEqual(player);
+    const nextCheckpoint = captureStateCheckpoint(workerState);
+    player.internationalSuspensionMatches = 0;
+    const nextDelta = buildSimulationDelta(workerState, nextCheckpoint)!;
+    expect(applySimulationDelta(next, nextDelta).players[player.id].internationalSuspensionMatches).toBe(0);
+  });
   it('reproduces exact GameState after regular advanceWeek via structuredClone-transferred delta', () => {
     const workerState = makeMiniCareer('delta-reg');
     const mainState = structuredClone(workerState);

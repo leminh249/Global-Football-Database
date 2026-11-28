@@ -99,10 +99,10 @@ describe('DataPage', () => {
 
     try {
       render(<MemoryRouter><DataPage /></MemoryRouter>);
-      fireEvent.click(screen.getByRole('button', { name: /export world to json/i }));
+      fireEvent.click(screen.getByRole('button', { name: /export world \(\.json\.gz\)/i }));
 
       await waitFor(() => {
-        expect(screen.getByRole('status')).toHaveTextContent(/exported gfd-career-seed-123-\d{8}\.json/i);
+        expect(screen.getByRole('status')).toHaveTextContent(/exported gfd-career-seed-123-\d{8}\.json\.gz/i);
       });
       expect(click).toHaveBeenCalledTimes(1);
     } finally {

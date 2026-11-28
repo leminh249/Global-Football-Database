@@ -6,6 +6,7 @@ import {
   BackButton,
   Badge,
   Card,
+  Combobox,
   DataTable,
   EmptyState,
   PageHeader,
@@ -45,6 +46,8 @@ import {
   getTopScorers,
 } from '../queries';
 import type { ScorerRow } from '../queries';
+import { formatMatchScore } from '../matches/scoreFormat';
+import { getFixtureTeamOptions } from '../matches/fixtureTeams';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
 import { hasQualificationPathway, QualificationPathwayPanel } from './QualificationPathwayPanel';
@@ -382,7 +385,7 @@ function TablePanel({
     );
   }
 
-  if (competition.type === 'youth' || isInternationalCompetition(competition)) {
+  if (competition.type === 'youth' || competition.type === 'club_world_cup' || isInternationalCompetition(competition)) {
     const isIntl = isInternationalCompetition(competition);
     const isSingleElimPlayoff = competition.format === 'single_elimination';
     const isConfedQualifier = competition.format === 'wc_qualifier';
@@ -580,6 +583,8 @@ function TablePanel({
     const subtitleText =
       isSingleElimPlayoff
         ? 'Single-match intercontinental play-offs. Winners qualify for the FIFA World Cup.'
+        : competition.type === 'club_world_cup'
+          ? `Every 4 years from 2025 (2025, 2029, 2033…). 32 clubs in 8 groups of 4. Top 2 advance to the Round of 16. Single-leg knockout rounds; no third-place match. ${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}.`
         : competition.format === 'world_cup_32'
           ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
           : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
@@ -847,10 +852,12 @@ function TablePanel({
   );
 }
 
-function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
+function FixtureRow({ game, season, fixture }: { game: GameState; season: Season; fixture: Fixture }) {
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
   const completed = fixture.status === 'completed';
+  const match = fixture.matchId ? season.matches[fixture.matchId] : undefined;
+  const formatted = formatMatchScore(match, fixture);
   const venue = getFixtureVenueLabel(game, fixture);
 
   const content = (
@@ -865,8 +872,11 @@ function FixtureRow({ game, fixture }: { game: GameState; fixture: Fixture }) {
           <ClubLogo club={home} size={20} />
           <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
         </div>
-        <span className="min-w-12 text-center text-sm font-semibold tabular-nums text-[var(--text)]">
-          {completed ? `${fixture.homeScore ?? 0}–${fixture.awayScore ?? 0}` : 'vs'}
+        <span className="flex min-w-12 flex-col items-center text-center text-sm font-semibold tabular-nums text-[var(--text)]">
+          <span>{formatted.score}</span>
+          {formatted.suffix ? (
+            <span className="mt-0.5 text-[10px] leading-tight text-[var(--muted)]">{formatted.suffix}</span>
+          ) : null}
         </span>
         <div className="flex min-w-0 items-center justify-end gap-2 text-right">
           <span className="truncate text-sm font-medium text-[var(--text)]">{away.name}</span>
@@ -900,25 +910,30 @@ function FixturesPanel({
   competition,
   week,
   onWeekChange,
+  teamId,
+  onTeamChange,
 }: {
   game: GameState;
   season: Season;
   competition: Competition;
   week: string;
   onWeekChange: (nextWeek: string) => void;
+  teamId: string;
+  onTeamChange: (nextTeam: string) => void;
 }) {
   const allFixtures = useMemo(
     () => getCompetitionFixtures(season, competition.id),
     [season, competition.id],
   );
+  const teamOptions = useMemo(() => getFixtureTeamOptions(game, season, competition.id), [game, season, competition.id]);
   const weekOptions = useMemo(() => [...new Set([
     ...Array.from({ length: 34 }, (_, index) => index + 1),
     ...allFixtures.map((fixture) => fixture.week),
   ])].sort((a, b) => a - b), [allFixtures]);
   const grouped = useMemo(() => {
-    const fixtures = week === 'all'
-      ? allFixtures
-      : allFixtures.filter((fixture) => fixture.week === Number(week));
+    const fixtures = allFixtures.filter((fixture) =>
+      (week === 'all' || fixture.week === Number(week))
+      && (teamId === 'all' || fixture.homeClubId === teamId || fixture.awayClubId === teamId));
     const groups = new Map<number, Fixture[]>();
     for (const fixture of fixtures) {
       const list = groups.get(fixture.week) ?? [];
@@ -926,12 +941,12 @@ function FixturesPanel({
       groups.set(fixture.week, list);
     }
     return groups;
-  }, [allFixtures, week]);
+  }, [allFixtures, week, teamId]);
   const weeks = useMemo(() => [...grouped.keys()].sort((a, b) => a - b), [grouped]);
 
   return (
     <div className="space-y-5">
-      <div className="max-w-56">
+      <div className="grid gap-4 sm:max-w-lg sm:grid-cols-2">
         <Select label="Week" value={week} onChange={(event) => onWeekChange(event.target.value)}>
           <option value="all">All weeks</option>
           {weekOptions.map((weekNumber) => (
@@ -940,12 +955,20 @@ function FixturesPanel({
             </option>
           ))}
         </Select>
+        <Combobox
+          label="Team"
+          value={teamId}
+          onChange={onTeamChange}
+          options={teamOptions}
+          allOptionLabel="All teams"
+          placeholder="Search club or national team..."
+        />
       </div>
 
       {weeks.length === 0 ? (
         <EmptyState
-          title="No fixtures for this week."
-          description="Choose another week or return to all fixtures."
+          title="No fixtures match these filters."
+          description="Choose another week or team, or return to all fixtures."
         />
       ) : (
         weeks.map((weekNumber) => (
@@ -955,7 +978,7 @@ function FixturesPanel({
             </h2>
             <div className="space-y-2">
               {grouped.get(weekNumber)?.map((fixture) => (
-                <FixtureRow key={fixture.id} game={game} fixture={fixture} />
+                <FixtureRow key={fixture.id} game={game} season={season} fixture={fixture} />
               ))}
             </div>
           </section>
@@ -1159,7 +1182,9 @@ export function CompetitionPage() {
   const countryName = competition.countryId
     ? game.countries[competition.countryId]?.name ?? confederationLabel(competition.id)
     : confederationLabel(competition.id);
-  const competitionKind = competition.type === 'continental'
+  const competitionKind = competition.type === 'club_world_cup'
+    ? 'Club World Cup'
+    : competition.type === 'continental'
     ? 'Continental'
     : competition.type === 'continental_super_cup'
       ? 'Continental Super Cup'
@@ -1200,10 +1225,12 @@ export function CompetitionPage() {
     next.set('season', seasonId);
     next.delete('stage');
     next.delete('week');
+    next.delete('round');
+    next.delete('team');
     setSearchParams(next, { replace: true });
   };
 
-  const hasDrawTab = isDrawnTournament(competition.id);
+  const hasDrawTab = competition.type === 'club_world_cup' || isDrawnTournament(competition.id);
   const hasPathwayTab = hasQualificationPathway(competition.id);
   const validTabs = new Set([
     'table',
@@ -1217,6 +1244,7 @@ export function CompetitionPage() {
   const activeTab = rawTab && validTabs.has(rawTab) ? rawTab : 'table';
   const activeStage = searchParams.get('stage');
   const activeWeek = searchParams.get('week') ?? 'all';
+  const activeTeam = searchParams.get('team') ?? 'all';
 
   const changeTab = (nextTab: string) => {
     const next = new URLSearchParams(searchParams);
@@ -1238,6 +1266,15 @@ export function CompetitionPage() {
     setSearchParams(next, { replace: true });
   };
 
+  const changeTeam = (nextTeam: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextTeam === 'all') next.delete('team');
+    else next.set('team', nextTeam);
+    next.delete('round');
+    next.delete('week');
+    setSearchParams(next, { replace: true });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-4">
@@ -1254,7 +1291,7 @@ export function CompetitionPage() {
                 seasons={game.seasons}
                 value={season.id}
                 onChange={changeSeason}
-                className="w-36"
+                className="w-48"
               />
               <Link
                 to="/fixtures"
@@ -1310,6 +1347,8 @@ export function CompetitionPage() {
                 competition={competition}
                 week={activeWeek}
                 onWeekChange={changeWeek}
+                teamId={activeTeam}
+                onTeamChange={changeTeam}
               />
             ),
           },

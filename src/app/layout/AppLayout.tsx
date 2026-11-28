@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useCareerStore } from '../../store/careerStore';
 import { ErrorBanner } from './ErrorBanner';
@@ -12,13 +12,14 @@ export function AppLayout() {
   const status = useCareerStore((state) => state.status);
   const init = useCareerStore((state) => state.init);
   const initialized = useRef(false);
+  const [initializing, setInitializing] = useState(!career);
   const location = useLocation();
   const dataRoute = location.pathname === '/data';
 
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
-    void init();
+    void init().finally(() => setInitializing(false));
   }, [init]);
 
   return (
@@ -41,7 +42,7 @@ export function AppLayout() {
         >
           <div className="mx-auto w-full max-w-7xl">
             <ErrorBanner />
-            {status === 'loading' ? (
+            {status === 'loading' || initializing ? (
               <LoadingCareer />
             ) : !career && !dataRoute && status !== 'error' ? (
               <Navigate to="/" replace />

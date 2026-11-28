@@ -60,7 +60,7 @@ function CareerSummary({ career }: { career: GameState }) {
           </p>
           <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
             Saved in this browser&apos;s local storage. Clearing browser data or changing the address
-            removes it — keep a JSON copy to move it.
+            removes it — keep a .json.gz copy to move it.
           </p>
         </div>
       </div>
@@ -332,8 +332,10 @@ export function DataPage() {
         {career ? (
           <Card title="Send this world">
             <p className="text-sm leading-6 text-[var(--muted)]">
-              Make one JSON file of the world you are playing. Nothing changes here. On a PC the file
-              downloads; on a phone it opens Android&apos;s share sheet so you can send it to a PC.
+              Make one compressed <code>.json.gz</code> file of the world you are playing. It keeps
+              every match, player and history while being roughly ten times smaller than JSON. Nothing
+              changes here. On a PC the file downloads; on a phone it opens Android&apos;s share sheet
+              so you can send it to a PC.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Button
@@ -343,7 +345,7 @@ export function DataPage() {
                 disabled={busy}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                Export world to JSON
+                Export world (.json.gz)
               </Button>
               <span className="text-xs text-[var(--muted)]">
                 Estimated size: {estimate === null ? 'Calculating…' : formatBytes(estimate)}
@@ -365,14 +367,15 @@ export function DataPage() {
 
         <Card title="Open another world">
           <p className="text-sm leading-6 text-[var(--muted)]">
-            Pick a JSON file from another device. We check it and show a preview before anything is replaced.
+            Pick a <code>.json.gz</code> or legacy <code>.json</code> file from another device. We
+            check it and show a preview before anything is replaced.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input
               ref={fileInputRef}
               id="import-file"
               type="file"
-              accept="application/json,.json"
+              accept="application/json,application/gzip,application/x-gzip,.json,.json.gz,.gz"
               onChange={handleFileInput}
               disabled={busy}
               tabIndex={-1}
@@ -388,7 +391,7 @@ export function DataPage() {
               <Upload className="h-4 w-4" aria-hidden="true" />
               Choose career file
             </Button>
-            <span className="text-xs text-[var(--muted)]">JSON exported from this app</span>
+            <span className="text-xs text-[var(--muted)]">.json.gz or .json exported from this app</span>
           </div>
           <div
             onDragOver={(event) => event.preventDefault()}
@@ -396,7 +399,7 @@ export function DataPage() {
             className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)]/40 px-4 py-6 text-center"
           >
             <Upload className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <p className="mt-2 text-sm font-medium text-[var(--text)]">Drop a career JSON file here</p>
+            <p className="mt-2 text-sm font-medium text-[var(--text)]">Drop a career .json.gz or .json file here</p>
             <p className="mt-1 text-xs text-[var(--muted)]">The file is validated before it can replace your career.</p>
           </div>
           {importBusy ? (
@@ -517,7 +520,7 @@ export function DataPage() {
                   </div>
                   <div>
                     <dt className="text-[var(--muted)]">Storage</dt>
-                    <dd className="font-medium text-[var(--text)]">IndexedDB · JSON export</dd>
+                    <dd className="font-medium text-[var(--text)]">IndexedDB · .json.gz export</dd>
                   </div>
                 </dl>
               </div>

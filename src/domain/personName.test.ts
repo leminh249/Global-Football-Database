@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { buildDisplayName } from './personName';
 
 describe('buildDisplayName', () => {
+  it('preserves an explicitly chosen football mononym across normalization', () => {
+    expect(buildDisplayName({
+      firstName: 'Caio', lastName: 'Almeida', fullName: 'Caio Almeida', displayName: 'Caio',
+    }, 'given-first')).toBe('Caio');
+  });
+
   it('builds a two-part given-first name', () => {
     expect(buildDisplayName({
       firstName: 'Alex', lastName: 'Moreno', fullName: 'Alex Moreno',

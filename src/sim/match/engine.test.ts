@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
+import type { Match, MatchEvent } from '../../domain/types';
 import { makeFixture } from '../../test/fixtures';
 import { createRng } from '../rng';
 import { generateClubStaff } from '../generation/staff';
@@ -28,6 +29,14 @@ function input(seed: string) {
     referee: referees[0],
     rng: createRng(seed),
   };
+}
+
+function goalsFor(match: Match, clubId: string): number {
+  return match.events.filter((event) => (
+    event.type === 'own_goal'
+      ? event.clubId !== clubId
+      : event.clubId === clubId && (event.type === 'goal' || event.type === 'penalty_goal')
+  )).length;
 }
 
 describe('simulateMatch', () => {
@@ -71,14 +80,40 @@ describe('simulateMatch', () => {
 
   it('keeps goal events consistent with the final score', () => {
     const { match } = simulateMatch(input('engine-2'));
-    const homeGoals = match.events.filter((event) => event.clubId === match.homeClubId && ['goal', 'penalty_goal'].includes(event.type)).length;
-    const awayGoals = match.events.filter((event) => event.clubId === match.awayClubId && ['goal', 'penalty_goal'].includes(event.type)).length;
-    expect(homeGoals).toBe(match.homeScore);
-    expect(awayGoals).toBe(match.awayScore);
-    for (const goal of match.events.filter((event) => ['goal', 'penalty_goal'].includes(event.type))) {
+    expect(goalsFor(match, match.homeClubId)).toBe(match.homeScore);
+    expect(goalsFor(match, match.awayClubId)).toBe(match.awayScore);
+    for (const goal of match.events.filter((event) => ['goal', 'penalty_goal', 'own_goal'].includes(event.type))) {
       expect(goal.scoreAfter).toBeDefined();
       expect(goal.playerId).toBeDefined();
     }
+  });
+
+  it('records rare own goals for the opponent without crediting the scorer', () => {
+    let found: {
+      base: ReturnType<typeof input>;
+      result: ReturnType<typeof simulateMatch>;
+      event: MatchEvent;
+    } | null = null;
+    for (let i = 0; i < 300 && !found; i += 1) {
+      const base = input(`own-goal-${i}`);
+      const result = simulateMatch(base);
+      const event = result.match.events.find((candidate) => candidate.type === 'own_goal');
+      if (event) found = { base, result, event };
+    }
+
+    expect(found).not.toBeNull();
+    const { base, result, event } = found!;
+    const { match, playerUpdates } = result;
+    const scorerId = event.playerId!;
+    const original = [...base.home.players, ...base.away.players].find((player) => player.id === scorerId)!;
+
+    expect(original.clubId).toBe(event.clubId);
+    expect(playerUpdates[scorerId].seasonStats.goals).toBe(original.seasonStats.goals);
+
+    const beneficiary = event.clubId === match.homeClubId ? match.awayClubId : match.homeClubId;
+    expect(goalsFor(match, beneficiary)).toBe(
+      beneficiary === match.homeClubId ? match.homeScore : match.awayScore,
+    );
   });
 
   it('is deterministic for the same seed and rewards a stronger side over many matches', () => {
@@ -170,14 +205,8 @@ describe('simulateMatch', () => {
     const seenTypes = new Set<string>();
     for (let i = 0; i < 160; i += 1) {
       const { match } = simulateMatch({ ...input(`var-sim-${i}`), varEnabled: true });
-      const homeGoals = match.events.filter(
-        (event) => event.clubId === match.homeClubId && ['goal', 'penalty_goal'].includes(event.type),
-      ).length;
-      const awayGoals = match.events.filter(
-        (event) => event.clubId === match.awayClubId && ['goal', 'penalty_goal'].includes(event.type),
-      ).length;
-      expect(homeGoals).toBe(match.homeScore);
-      expect(awayGoals).toBe(match.awayScore);
+      expect(goalsFor(match, match.homeClubId)).toBe(match.homeScore);
+      expect(goalsFor(match, match.awayClubId)).toBe(match.awayScore);
 
       for (const event of match.events) {
         if (isVarEventType(event.type)) {

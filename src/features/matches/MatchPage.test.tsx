@@ -178,6 +178,8 @@ describe('MatchPage', () => {
     expect(screen.getByText(/Hamstring/i)).toBeInTheDocument();
     expect(screen.getByText(/Penalty missed/i)).toBeInTheDocument();
     expect(screen.getByText(/Own goal/i)).toBeInTheDocument();
+    const ownGoalIcon = screen.getByText(/Own goal/i).closest('li')?.querySelector('svg');
+    expect(ownGoalIcon?.getAttribute('class')).toContain('text-rose-400');
 
     // Legacy match without addedTime should not render Additional time pills
     expect(timeline.querySelector('[aria-label*="video" i]')).toBeNull();

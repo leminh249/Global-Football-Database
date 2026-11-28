@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import {
   makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
 } from '../../test/fixtures';
@@ -58,6 +59,61 @@ beforeEach(() => {
 });
 
 describe('CompetitionPage', () => {
+  it('searches participating clubs and filters home and away fixtures instead of rounds', async () => {
+    const c = makeClub({ id: 'club:c', name: 'Gamma' });
+    const fixtures = [
+      makeFixture({ id: 'fixture:group', competitionId: competition.id, stage: 'group_stage', round: 1, week: 1, homeClubId: a.id, awayClubId: b.id }),
+      makeFixture({ id: 'fixture:away', competitionId: competition.id, week: 20, homeClubId: c.id, awayClubId: a.id }),
+      makeFixture({ id: 'fixture:other', competitionId: competition.id, week: 20, homeClubId: b.id, awayClubId: c.id }),
+    ];
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: { ...career, clubs: { ...career.clubs, [c.id]: c }, seasons: [{ ...season, fixtures }] } });
+    render(<MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures&week=1`]}>
+      <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+    </MemoryRouter>);
+    expect(screen.queryByRole('combobox', { name: 'Round' })).not.toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.type(screen.getByRole('combobox', { name: 'Team' }), 'Alpha');
+    await user.click(screen.getByRole('option', { name: 'Alpha' }));
+    expect(screen.getByRole('combobox', { name: 'Week' })).toHaveValue('all');
+    expect(screen.getAllByText('Alpha')).toHaveLength(2);
+    expect(screen.getAllByText('Beta')).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Clear team selection' }));
+    await user.keyboard('{Escape}');
+    expect(screen.getAllByText('Beta')).toHaveLength(2);
+  });
+  it.each([
+    { duration: 90 as const, homeScore: 2, awayScore: 1, homePenaltyScore: null, awayPenaltyScore: null, suffix: null },
+    { duration: 120 as const, homeScore: 3, awayScore: 2, homePenaltyScore: null, awayPenaltyScore: null, suffix: 'AET' },
+    { duration: 120 as const, homeScore: 1, awayScore: 1, homePenaltyScore: 4, awayPenaltyScore: 3, suffix: '4–3 pens' },
+  ])('shows knockout result $homeScore–$awayScore $suffix in archived competition fixtures', (result) => {
+    const knockoutMatch = makeMatch({ ...match, ...result });
+    const fixture = makeFixture({
+      id: knockoutMatch.fixtureId, competitionId: competition.id,
+      homeClubId: a.id, awayClubId: b.id, status: 'completed',
+      homeScore: result.homeScore, awayScore: result.awayScore, matchId: knockoutMatch.id,
+      stage: 'final',
+    });
+    const archived = makeSeason({ ...season, fixtures: [fixture], matches: { [knockoutMatch.id]: knockoutMatch } });
+    const current = makeSeason({ id: 'season:2026-27', year: 2026 });
+    useCareerStore.setState({ career: {
+      ...useCareerStore.getState().career!, seasons: [archived, current], currentSeasonId: current.id,
+    } });
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures&season=${archived.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    const scoreLink = screen.getByRole('link', { name: /Alpha.*Beta/ });
+    expect(scoreLink).toHaveAttribute('href', `/matches/${knockoutMatch.id}`);
+    expect(scoreLink).toHaveTextContent(`${result.homeScore}–${result.awayScore}`);
+    if (result.suffix) expect(scoreLink).toHaveTextContent(result.suffix);
+    else {
+      expect(scoreLink).not.toHaveTextContent('AET');
+      expect(scoreLink).not.toHaveTextContent('pens');
+    }
+  });
+
   it('shows the league table, stats with flags and club logos, and switches to the clubs tab', () => {
     render(
       <MemoryRouter initialEntries={['/competitions/competition:mini']}>

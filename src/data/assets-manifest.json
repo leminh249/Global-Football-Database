@@ -2713,6 +2713,8 @@
     "/assets/clubs/vin-besco-pastures.png": "https://upload.wikimedia.org/wikipedia/en/3/39/Camdonia_Chelsea_Sports_Club.png"
   },
   "competitions": {
+    "/assets/competitions/fifa-world-cup.png": "https://upload.wikimedia.org/wikipedia/en/thumb/1/17/2026_FIFA_World_Cup_emblem.svg/250px-2026_FIFA_World_Cup_emblem.svg.png",
+    "/assets/competitions/fifa-club-world-cup.svg": "https://upload.wikimedia.org/wikipedia/commons/4/4e/FIFA_Club_World_Cup_logo.svg",
     "/assets/competitions/eng-premier-league.png": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/Premier_League_Logo.svg/250px-Premier_League_Logo.svg.png",
     "/assets/competitions/esp-la-liga.svg": "https://en.wikipedia.org/wiki/Special:FilePath/LaLiga_EA_Sports_2023_Vertical_Logo.svg",
     "/assets/competitions/fra-ligue-1.svg": "https://en.wikipedia.org/wiki/Special:FilePath/Logo_Ligue_1_McDonald's_2024.svg",

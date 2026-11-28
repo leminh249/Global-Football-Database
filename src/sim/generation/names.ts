@@ -19,6 +19,32 @@ const HIGH_HYPHEN_CHANCE = 0.14;
 const MEDIUM_HYPHEN_CHANCE = 0.06;
 const LOW_HYPHEN_CHANCE = 0.03;
 
+// Naming structures: https://www.w3.org/International/questions/qa-personal-names
+// These conservative simulation rates keep the exceptional football names rare.
+const FOUR_PART_COUNTRIES = new Set<CountryId>([
+  'country:bra', 'country:por', 'country:esp', 'country:arg', 'country:mex',
+  'country:uru', 'country:chi', 'country:col', 'country:ecu', 'country:par',
+  'country:per', 'country:bol', 'country:ven',
+]);
+// FIFA's Brazilian player lists use single-word football names; Indonesia also
+// has a mononym tradition (HM Passport Office, Indonesia: Knowledge Base profile).
+// https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/brazilian-players-champions
+// https://www.gov.uk/government/publications/indonesia-knowledge-base-profile/indonesia-knowledge-base-profile
+const MONONYM_CHANCE: Readonly<Record<CountryId, number>> = {
+  'country:bra': 0.06,
+  'country:idn': 0.03,
+};
+// IES, Getting It Right (2017), Vietnamese guide: family + middle + compound given.
+// https://ies.ed.gov/sites/default/files/migrated/rel/regions/northwest/pdf/REL_2016158.pdf
+const VIETNAMESE_COMPOUND_GIVEN_NAMES = [
+  'Tuấn Anh', 'Đức Anh', 'Quang Huy', 'Gia Huy',
+  'Minh Khang', 'Hoàng Nam', 'Quốc Bảo', 'Thành Đạt',
+];
+
+function wordCount(name: string): number {
+  return name.split(/\s+/).length;
+}
+
 // Real-world tiered prevalence of double-barrelled hyphenated surnames
 // (e.g. "Callum Lewis-Potter"). Countries with space-separated dual surnames
 // (Spain, Portugal, Latin America) or single-surname/family-first traditions
@@ -106,8 +132,12 @@ export function generatePersonName(
   rng: Rng,
   options?: GeneratePersonNameOptions,
 ): GeneratedName {
-  const firstName = rng.pick(pool.firstNames);
+  let firstName = rng.pick(pool.firstNames);
   const baseLastName = rng.pick(pool.lastNames);
+  if (country.id === 'country:vie' && !options?.naturalized
+    && pool.middleNames?.length && rng.chance(0.08)) {
+    firstName = rng.pick(VIETNAMESE_COMPOUND_GIVEN_NAMES);
+  }
   const middleName = pickMiddleName(pool, firstName, baseLastName, rng);
 
   const countryChance = hyphenatedSurnameChanceFor(country.id, pool);
@@ -125,8 +155,11 @@ export function generatePersonName(
     && !baseLastName.includes('-')
     && rng.chance(hyphenChance)
   ) {
+    const partnerWordBudget = 5 - wordCount(firstName) - wordCount(baseLastName)
+      - (middleName ? wordCount(middleName) : 0);
     const partnerCandidates = pool.lastNames.filter(
-      (surname) => surname !== baseLastName && !surname.includes('-'),
+      (surname) => surname !== baseLastName && !surname.includes('-')
+        && wordCount(surname) <= partnerWordBudget,
     );
     if (partnerCandidates.length > 0) {
       lastName = `${baseLastName}-${rng.pick(partnerCandidates)}`;
@@ -134,11 +167,24 @@ export function generatePersonName(
     }
   }
 
+  if (FOUR_PART_COUNTRIES.has(country.id) && !middleName
+    && wordCount(`${firstName} ${lastName}`) === 2 && rng.chance(0.005)) {
+    const givenCandidates = pool.firstNames.filter((name) => name !== firstName && !name.includes(' '));
+    const surnameCandidates = pool.lastNames.filter((name) => name !== lastName && !name.includes(' '));
+    if (givenCandidates.length > 0 && surnameCandidates.length > 0) {
+      firstName = `${firstName} ${rng.pick(givenCandidates)}`;
+      lastName = `${lastName} ${rng.pick(surnameCandidates)}`;
+    }
+  }
+
   let secondLastName: string | null = null;
   if (options?.naturalized && !hyphenated) {
     // Naturalized names use a second surname from the same country pool when
     // one is available; the primary surname stays in `lastName`.
-    const secondLastNameCandidates = pool.lastNames.filter((surname) => surname !== lastName);
+    const usedWords = wordCount(`${firstName} ${lastName}${middleName ? ` ${middleName}` : ''}`);
+    const secondLastNameCandidates = usedWords < 4
+      ? pool.lastNames.filter((surname) => surname !== lastName && usedWords + wordCount(surname) <= 4)
+      : [];
     if (secondLastNameCandidates.length > 0) {
       secondLastName = rng.pick(secondLastNameCandidates);
     }
@@ -149,13 +195,16 @@ export function generatePersonName(
     ? [lastName, secondLastName, middleName, firstName]
     : [firstName, middleName, lastName, secondLastName];
   const fullName = parts.filter((part): part is string => part !== null).join(' ');
+  const mononymChance = MONONYM_CHANCE[country.id] ?? 0;
+  const displayName = mononymChance > 0 && !familyFirst && !firstName.includes(' ')
+    && rng.chance(mononymChance) ? firstName : undefined;
 
   return {
     firstName,
     lastName,
     fullName,
     displayName: buildDisplayName(
-      { firstName, lastName, fullName, naturalized: secondLastName !== null },
+      { firstName, lastName, fullName, displayName, naturalized: secondLastName !== null },
       pool.nameOrder ?? 'given-first',
     ),
   };
@@ -170,7 +219,8 @@ function pickMiddleName(
   if (!pool.middleNames || pool.middleNames.length === 0) {
     return null;
   }
-  const candidates = pool.middleNames.filter((name) => name !== firstName && name !== lastName);
+  const givenParts = firstName.split(' ');
+  const candidates = pool.middleNames.filter((name) => !givenParts.includes(name) && name !== lastName);
   // A pool whose every middle name matches a drawn part still needs a middle
   // name, so fall back to the unfiltered pool in that edge case.
   return rng.pick(candidates.length > 0 ? candidates : pool.middleNames);

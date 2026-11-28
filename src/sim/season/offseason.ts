@@ -25,6 +25,7 @@ import {
 } from '../international';
 import { createRng } from '../rng';
 import { initializeContinentalCompetitions } from '../schedule/continental';
+import { advanceClubWorldCup, initializeClubWorldCup } from '../schedule/clubWorldCup';
 import { initializeDomesticCups } from '../schedule/cup';
 import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
@@ -107,6 +108,7 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
     // fixtures are not duplicated, so a resumed career can safely re-enter here.
     simulatePromotionPlayoffs(state, createRng(`${state.seed}:${season.id}:playoffs`));
     finalizeSeasonHistory(state);
+    initializeClubWorldCup(state, season, createRng(`${state.seed}:${season.id}:club-world-cup`));
     if (state.nationalTeams) {
       const summerYear = season.year + 1;
       const targetSizes = buildSummerTargetSquadSizes(state, summerYear);
@@ -151,6 +153,7 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
       }
     }
     advanceSummerTournamentStages(state, season, week, createRng(`${state.seed}:${season.id}:summer-stage:${week}`));
+    advanceClubWorldCup(state, season, week);
   }
 
   const transfers = [

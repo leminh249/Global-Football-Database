@@ -1,7 +1,8 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as ratings from '../../domain/ratings';
 import { useCareerStore } from '../../store/careerStore';
 import {
   makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason,
@@ -54,6 +55,20 @@ beforeEach(() => {
 });
 
 describe('PlayersPage', () => {
+  it('calculates overall ratings once per candidate when sorting a large player list', () => {
+    const players = Array.from({ length: 200 }, (_, i) => makePlayer({
+      ...alice, id: `player:perf-${i}`, displayName: `Performance ${i}`,
+      attributes: { ...alice.attributes, shooting: 1 + (i * 37) % 99 },
+    }));
+    useCareerStore.setState({ career: { ...useCareerStore.getState().career!, players: Object.fromEntries(players.map(p => [p.id, p])) } });
+    const overall = vi.spyOn(ratings, 'getOverallRating');
+    try {
+      render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+      expect(overall.mock.calls.length).toBeLessThanOrEqual(players.length + 50);
+    } finally {
+      overall.mockRestore();
+    }
+  });
   it('filters by full name after the debounce and updates the count', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><PlayersPage /></MemoryRouter>);

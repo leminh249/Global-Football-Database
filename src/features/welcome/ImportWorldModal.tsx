@@ -92,7 +92,7 @@ export function ImportWorldModal({ onClose }: ImportWorldModalProps) {
         ref={fileInputRef}
         id="welcome-import-file"
         type="file"
-        accept="application/json,.json"
+        accept="application/json,application/gzip,application/x-gzip,.json,.json.gz,.gz"
         onChange={(event) => void handleFileInput(event)}
         disabled={busy}
         tabIndex={-1}
@@ -102,7 +102,7 @@ export function ImportWorldModal({ onClose }: ImportWorldModalProps) {
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" onClick={() => fileInputRef.current?.click()} disabled={busy}>
           <Upload className="h-4 w-4" aria-hidden="true" />
-          Choose JSON file
+          Choose .json.gz or .json file
         </Button>
         <span className="text-xs text-[var(--muted)]">
           Exported from Global Football Database

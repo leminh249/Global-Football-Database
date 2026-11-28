@@ -56,6 +56,35 @@ beforeEach(async () => {
 });
 
 describe('career storage', () => {
+  it('round-trips a chunked world through load, cloud metadata and incremental saves', async () => {
+    const state = career('chunked');
+    const original = Object.values(state.players)[0];
+    state.players = Object.fromEntries(Array.from({ length: 501 }, (_, i) => {
+      const player = makePlayer({ ...original, id: `player:chunk-${i}` });
+      return [player.id, player];
+    }));
+    await saveWorld('chunked', 'Chunked', state);
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    expect(await db.count('worldChunks')).toBe(2);
+    expect(Object.keys((await db.get('worlds', 'chunked')).state.players)).toHaveLength(0);
+    db.close();
+    expect((await loadWorld('chunked'))?.record.state.players).toEqual(state.players);
+    await markWorldCloudSynced('chunked', 1, 1, 'user:chunked');
+    expect((await getWorldRecord('chunked'))?.state.players).toEqual(state.players);
+    const checkpoint = captureStateCheckpoint(state);
+    state.players['player:chunk-0'].fitness = 42;
+    state.seasons[0].currentWeek = 2;
+    const delta = buildSimulationDelta(state, checkpoint)!;
+    await saveWorld('chunked', 'Chunked', state, delta);
+    const reloaded = await loadWorld('chunked');
+    expect(reloaded?.record.state.players['player:chunk-0'].fitness).toBe(42);
+    expect(reloaded?.record.state.seasons[0].currentWeek).toBe(2);
+    expect(Object.keys(reloaded!.record.state.players)).toEqual(Object.keys(state.players));
+    await deleteWorld('chunked');
+    const cleaned = await openDB('gfd', STORAGE_DB_VERSION);
+    expect(await cleaned.count('worldChunks')).toBe(0);
+    cleaned.close();
+  });
   it('round-trips the current career and keeps the previous save as backup', async () => {
     await saveCareer(career('first'));
     await saveCareer(career('second'));

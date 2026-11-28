@@ -411,6 +411,7 @@ export function advanceContinentalStages(
   }
 
   for (const [competitionId, stage] of Object.entries(season.continentalStages)) {
+    if (state.competitions[competitionId]?.type === 'club_world_cup') continue;
     if (!stage || stage === 'complete' || stage === 'preliminary') continue;
     const ranking = season.standings[competitionId];
     if (!ranking || ranking.length === 0) continue;

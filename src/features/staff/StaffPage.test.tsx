@@ -214,3 +214,23 @@ describe('StaffPage', () => {
     expect(screen.queryByText('Free Assistant')).not.toBeInTheDocument();
   });
 });
+
+ describe('current club history after transfers', () => {
+  it.each(['midseason', 'offseason'] as const)('shows the destination immediately during %s', (phase) => {
+    const game = useCareerStore.getState().career!;
+    const nextClub = makeClub({ id: 'club:new', name: 'New FC', competitionId: competition.id });
+    game.clubs[nextClub.id] = nextClub;
+    game.seasons[0].phase = phase;
+    game.seasons[0].offseasonWeek = phase === 'offseason' ? 1 : 0;
+    const person = game.staff[activeCoach.id];
+    person.clubId = nextClub.id;
+    person.clubHistory = [{ seasonId: season.id, clubId: club.id, role: 'head_coach' }];
+    useCareerStore.setState({ career: { ...game } });
+    render(<MemoryRouter initialEntries={['/staff/staff:active']}><Routes><Route path="/staff/:staffId" element={<StaffMemberPage />} /></Routes></MemoryRouter>);
+    const table = screen.getByRole('table', { name: /Active Coach.*history/i });
+    const currentRow = Array.from(table.querySelectorAll('tbody tr')).find(row => row.textContent?.includes('Current'));
+    expect(currentRow).toHaveTextContent('New FC');
+    expect(currentRow).toHaveTextContent(phase === 'offseason' ? '2026/27' : '2025/26');
+    expect(table).toHaveTextContent('Alpha FC');
+  });
+ });

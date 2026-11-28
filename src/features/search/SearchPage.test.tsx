@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as display from '../display';
 import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
 import { SearchPage } from './SearchPage';
@@ -25,6 +26,17 @@ beforeEach(() => {
 });
 
 describe('SearchPage', () => {
+  it('counts every match but only builds the visible twenty player results', async () => {
+    const players = Array.from({ length: 1501 }, (_, i) => makePlayer({ ...player, id: `player:many-${i}`, displayName: `Common ${String(i).padStart(4, '0')}` }));
+    useCareerStore.setState({ career: { ...useCareerStore.getState().career!, players: Object.fromEntries(players.map(p => [p.id, p])) } });
+    const lookup = vi.spyOn(display, 'getClubDisplay');
+    try {
+      render(<MemoryRouter initialEntries={['/search?q=common']}><SearchPage /></MemoryRouter>);
+      expect(await screen.findByText('1,501 results across 1 group')).toBeInTheDocument();
+      expect(screen.getByText('Showing 20 of 1501')).toBeInTheDocument();
+      expect(lookup.mock.calls.length).toBeLessThanOrEqual(20);
+    } finally { lookup.mockRestore(); }
+  });
   it('uses singular labels for one result in one group', () => {
     render(<MemoryRouter initialEntries={['/search?q=nico']}><SearchPage /></MemoryRouter>);
     expect(screen.getByText('1 result across 1 group')).toBeInTheDocument();

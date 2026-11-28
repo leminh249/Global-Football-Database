@@ -195,7 +195,7 @@ export function WelcomePage() {
             disabled={status === 'simulating' || isSubmitting}
             className="whitespace-nowrap text-left hover:text-[var(--accent)] disabled:pointer-events-none disabled:opacity-40"
           >
-            Import World <span className="text-[var(--muted)]">· JSON backup</span>
+            Import World <span className="text-[var(--muted)]">· .json.gz or .json backup</span>
           </button>
           <button
             type="button"

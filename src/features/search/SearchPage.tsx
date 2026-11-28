@@ -6,10 +6,14 @@ import { formatSeasonLabel } from '../../domain/format';
 import type { GameState } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
+import { useCooperativeQuery } from '../../lib/useCooperativeQuery';
+import { sortedPage } from '../../lib/sortedPage';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
 
 const GROUP_LIMIT = 20;
+const compareNames = new Intl.Collator().compare;
+const EMPTY_GROUPS: SearchGroup[] = [];
 
 type ResultKind = 'club' | 'player' | 'staff' | 'referee' | 'competition';
 
@@ -33,7 +37,18 @@ function includesQuery(values: string[], query: string): boolean {
   return values.some((value) => normalizeText(value).includes(query));
 }
 
-function buildGroups(game: GameState, query: string): SearchGroup[] {
+function* collectMatches<T>(items: T[], matches: (item: T) => boolean): Generator<void, T[]> {
+  if (items.length > 1000) yield;
+  const found: T[] = [];
+  let start = performance.now();
+  for (let i = 0; i < items.length; i++) {
+    if (i % 64 === 0 && performance.now() - start > 8) { yield; start = performance.now(); }
+    if (matches(items[i])) found.push(items[i]);
+  }
+  return found;
+}
+
+function* buildGroups(game: GameState, query: string): Generator<void, SearchGroup[]> {
   if (!query) return [];
   const clubs = Object.values(game.clubs)
     .filter((club) => includesQuery([club.name, club.shortName, club.city, club.stadium], query))
@@ -49,10 +64,8 @@ function buildGroups(game: GameState, query: string): SearchGroup[] {
       };
     });
 
-  const players = Object.values(game.players)
-    .filter((player) => !player.retired)
-    .filter((player) => includesQuery([player.displayName, player.fullName], query))
-    .sort((a, b) => a.displayName.localeCompare(b.displayName))
+  const matchingPlayers = yield* collectMatches(Object.values(game.players), player => !player.retired && includesQuery([player.displayName, player.fullName], query));
+  const players = sortedPage(matchingPlayers, (a, b) => compareNames(a.displayName, b.displayName), 1, GROUP_LIMIT)
     .map<SearchResult>((player) => ({
       id: player.id,
       label: player.displayName,
@@ -62,10 +75,8 @@ function buildGroups(game: GameState, query: string): SearchGroup[] {
       countryId: player.nationalityId,
     }));
 
-  const staff = Object.values(game.staff)
-    .filter((member) => !member.retired)
-    .filter((member) => includesQuery([member.displayName, member.fullName], query))
-    .sort((a, b) => a.displayName.localeCompare(b.displayName))
+  const matchingStaff = yield* collectMatches(Object.values(game.staff), member => !member.retired && includesQuery([member.displayName, member.fullName], query));
+  const staff = sortedPage(matchingStaff, (a, b) => compareNames(a.displayName, b.displayName), 1, GROUP_LIMIT)
     .map<SearchResult>((member) => ({
       id: member.id,
       label: member.displayName,
@@ -107,8 +118,8 @@ function buildGroups(game: GameState, query: string): SearchGroup[] {
 
   return [
     { key: 'clubs', title: 'Clubs', total: clubs.length, results: clubs.slice(0, GROUP_LIMIT) },
-    { key: 'players', title: 'Players', total: players.length, results: players.slice(0, GROUP_LIMIT) },
-    { key: 'staff', title: 'Staff', total: staff.length, results: staff.slice(0, GROUP_LIMIT) },
+    { key: 'players', title: 'Players', total: matchingPlayers.length, results: players },
+    { key: 'staff', title: 'Staff', total: matchingStaff.length, results: staff },
     { key: 'referees', title: 'Referees', total: referees.length, results: referees.slice(0, GROUP_LIMIT) },
     {
       key: 'competitions',
@@ -138,7 +149,8 @@ export function SearchPage() {
   const [params] = useSearchParams();
   const rawQuery = (params.get('q') ?? '').trim();
   const query = normalizeText(useDebouncedValue(rawQuery, 200));
-  const groups = useMemo(() => (game ? buildGroups(game, query) : []), [game, query]);
+  const createQuery = useMemo(() => function* () { return game ? yield* buildGroups(game, query) : EMPTY_GROUPS; }, [game, query]);
+  const { result: groups, pending } = useCooperativeQuery(createQuery, EMPTY_GROUPS);
 
   if (!game) return null;
 
@@ -146,7 +158,7 @@ export function SearchPage() {
   const totalResults = groups.reduce((total, group) => total + group.total, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" aria-busy={pending}>
       <PageHeader
         title="Search"
         description={
@@ -161,6 +173,8 @@ export function SearchPage() {
           title="Search the database"
           description="Try a player name such as “Nico”, a club such as “Arsenal”, or a competition such as “Serie A”."
         />
+      ) : pending ? (
+        <p role="status" className="text-sm text-[var(--muted)]">Searching database…</p>
       ) : groups.length === 0 ? (
         <EmptyState
           title={`No results for “${rawQuery}”.`}

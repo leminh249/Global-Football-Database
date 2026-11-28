@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
-import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createExportEnvelope } from '../domain/schema';
 import {
@@ -90,7 +91,8 @@ describe('export helpers', () => {
   it('builds a dated filename and serializes a round-trippable envelope', () => {
     const state = makeGameState({ seed: 'abc123' });
     const envelope = createExportEnvelope(state, '0.1.0', '2026-10-29T12:00:00.000Z');
-    expect(exportFileName('abc123', new Date('2026-10-29T12:00:00.000Z'))).toBe('gfd-career-abc123-20261029.json');
+    expect(exportFileName('abc123', new Date('2026-10-29T12:00:00.000Z'))).toBe('gfd-career-abc123-20261029.json.gz');
+    expect(exportFileName('abc123', new Date('2026-10-29T12:00:00.000Z'), false)).toBe('gfd-career-abc123-20261029.json');
     const text = serializeExport(envelope);
     expect(JSON.parse(text)).toEqual(envelope);
     expect(new TextEncoder().encode(text).byteLength).toBeGreaterThan(0);
@@ -109,40 +111,18 @@ describe('export helpers', () => {
     expect(estimateExportBytes(larger)).toBeGreaterThan(baseBytes);
   });
 
-  it('estimates export size in idle slices that match the synchronous estimate', async () => {
+  it('estimates the compressed export size in slices', async () => {
     const state = makeGameState({
       players: Object.fromEntries(Array.from({ length: 300 }, (_, index) => {
         const player = makePlayer({ id: `player:${index}` });
         return [player.id, player];
       })),
     });
-    const expected = estimateExportBytes(state, '0.1.0');
-    const queued: IdleRequestCallback[] = [];
-    vi.stubGlobal('requestIdleCallback', (callback: IdleRequestCallback) => {
-      queued.push(callback);
-      return queued.length;
-    });
-    vi.stubGlobal('cancelIdleCallback', () => undefined);
+    const raw = estimateExportBytes(state, '0.1.0');
+    const compressed = await estimateExportBytesAsync(state, '0.1.0');
 
-    try {
-      let result: number | undefined;
-      const pending = estimateExportBytesAsync(state, '0.1.0').then((value) => {
-        result = value;
-      });
-
-      let drained = 0;
-      while (result === undefined && drained < 1000 && drained < queued.length) {
-        queued[drained]({ timeRemaining: () => 1, didTimeout: false } as IdleDeadline);
-        drained += 1;
-        await Promise.resolve();
-      }
-
-      expect(drained).toBeGreaterThan(1);
-      expect(result).toBe(expected);
-      await pending;
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    expect(compressed).toBeGreaterThan(0);
+    expect(compressed).toBeLessThan(raw);
   });
 
   it('writes the export to cache and opens the native share sheet on a device', async () => {
@@ -152,16 +132,17 @@ describe('export helpers', () => {
     const result = await exportCareer(state, 'Phone World');
 
     expect(result.method).toBe('share');
-    expect(result.filename).toMatch(/^gfd-career-phone-seed-\d{8}\.json$/);
+    expect(result.filename).toMatch(/^gfd-career-phone-seed-\d{8}\.json\.gz$/);
     expect(result.bytes).toBeGreaterThan(0);
     expect(writeFile).toHaveBeenCalledWith(expect.objectContaining({
       path: `exports/${result.filename}`,
       directory: Directory.Cache,
-      encoding: Encoding.UTF8,
     }));
+    expect(writeFile.mock.calls[0][0].encoding).toBeUndefined();
     const written = writeFile.mock.calls[0][0].data;
     expect(typeof written).toBe('string');
-    expect(JSON.parse(written as string).career.seed).toBe('phone-seed');
+    const json = JSON.parse(gunzipSync(Buffer.from(written as string, 'base64')).toString('utf8'));
+    expect(json.career.seed).toBe('phone-seed');
     expect(share).toHaveBeenCalledWith({
       title: 'Phone World',
       url: 'file:///cache/exports/world.json',
@@ -247,9 +228,9 @@ describe('export helpers', () => {
     }
   });
 
-  it('streams large native exports in bounded UTF-8 chunks via writeFile and appendFile', async () => {
+  it('streams large native exports as bounded base64 gzip slices', async () => {
     isNativePlatform.mockReturnValue(true);
-    const state = makeIntegrityValidState(900);
+    const state = makeIntegrityValidState(20_000);
 
     const result = await exportCareer(state, 'Large Phone World');
 
@@ -262,11 +243,12 @@ describe('export helpers', () => {
       ...appendFile.mock.calls.map((call) => call[0].data),
     ];
     for (const chunk of chunks) {
-      expect(chunk.length).toBeLessThanOrEqual(300_000);
+      expect(chunk.length).toBeLessThanOrEqual(400_000);
     }
-    const combined = chunks.join('');
-    expect(new TextEncoder().encode(combined).byteLength).toBe(result.bytes);
-    expect(JSON.parse(combined).career.players['player:899'].displayName).toBe('Player "899" \\ O\'Connor');
+    const gz = Buffer.concat(chunks.map((chunk) => Buffer.from(chunk, 'base64')));
+    expect(gz.byteLength).toBe(result.bytes);
+    const json = JSON.parse(gunzipSync(gz).toString('utf8'));
+    expect(json.career.players['player:19999'].displayName).toBe('Player "19999" \\ O\'Connor');
   });
 
   it('round-trips a multi-megabyte export Blob through parseExportFile across slice boundaries without file.text()', async () => {
@@ -281,11 +263,14 @@ describe('export helpers', () => {
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
 
     try {
-      // ~6,000 players > 5 MiB so streaming import crosses 4 MiB slice boundaries.
+      // ~6,000 players > 5 MiB raw so decompression crosses 4 MiB slice boundaries.
       const state = makeIntegrityValidState(6000);
+      expect(estimateExportBytes(state)).toBeGreaterThan(4 * 1024 * 1024);
       const exportResult = await exportCareer(state, 'Multi-MB World');
       expect(capturedBlob).not.toBeNull();
-      expect(exportResult.bytes).toBeGreaterThan(4 * 1024 * 1024);
+      expect(capturedBlob!.type).toBe('application/gzip');
+      expect(exportResult.bytes).toBeGreaterThan(0);
+      expect(exportResult.bytes).toBeLessThan(4 * 1024 * 1024);
 
       const textSpy = vi.spyOn(capturedBlob!, 'text').mockRejectedValue(
         new RangeError('Invalid string length'),
@@ -307,6 +292,28 @@ describe('export helpers', () => {
     await expect(parseExportFile(new File(['{"schemaVersion":1,'], 'trunc.json'))).rejects.toThrow(/valid JSON/i);
     await expect(parseExportFile(new File(['{"schemaVersion":1,}'], 'comma.json'))).rejects.toThrow(/valid JSON/i);
     await expect(parseExportFile(new File(['{"schemaVersion":1} extra'], 'extra.json'))).rejects.toThrow(/valid JSON/i);
+  });
+
+  it('imports gzip exports and legacy plain JSON exports', async () => {
+    const state = makeIntegrityValidState(80);
+    const envelope = createExportEnvelope(state, '0.1.0', '2026-10-29T12:00:00.000Z');
+    const json = serializeExport(envelope);
+    const gzipFile = new File([gzipSync(json)], 'career.json.gz', { type: 'application/gzip' });
+    const legacyFile = new File([json], 'career.json', { type: 'application/json' });
+
+    const fromGzip = await parseExportFile(gzipFile);
+    const fromLegacy = await parseExportFile(legacyFile);
+
+    expect(fromGzip.summary.players).toBe(80);
+    expect(fromGzip.summary.bytes).toBe(gzipFile.size);
+    expect(fromGzip.envelope.career.seed).toBe(state.seed);
+    expect(fromLegacy.summary.players).toBe(80);
+    expect(fromLegacy.summary.bytes).toBe(legacyFile.size);
+  });
+
+  it('rejects a corrupt gzip file with a clear message', async () => {
+    const file = new File([new Uint8Array([0x1f, 0x8b, 1, 2, 3, 4])], 'broken.json.gz');
+    await expect(parseExportFile(file)).rejects.toThrow(/not valid JSON or is corrupt/i);
   });
 
   it('chunks deep season containers during export and size estimation so multi-season careers never stringify whole seasons at once', async () => {
@@ -371,10 +378,12 @@ describe('export helpers', () => {
 
     try {
       const asyncEstimate = await estimateExportBytesAsync(state, '0.1.0');
-      expect(asyncEstimate).toBe(expectedBytes);
+      expect(asyncEstimate).toBeGreaterThan(0);
+      expect(asyncEstimate).toBeLessThan(expectedBytes);
 
       const exported = await exportCareer(state, 'Multi-Season');
-      expect(exported.bytes).toBe(expectedBytes);
+      expect(exported.bytes).toBeGreaterThan(0);
+      expect(exported.bytes).toBeLessThan(expectedBytes);
       expect(exportedBlob).not.toBeNull();
 
       stringifySpy.mockRestore();

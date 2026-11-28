@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
+  AssistIcon,
   ClubLogo,
   Flag,
   InjuryCrossIcon,
@@ -149,9 +150,9 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
           <span
             aria-label={summary.assists === 1 ? '1 assist' : `${summary.assists} assists`}
             title={summary.assists === 1 ? '1 assist' : `${summary.assists} assists`}
-            className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-amber-300 underline decoration-amber-400/70 underline-offset-2"
+            className="inline-flex items-center"
           >
-            A{summary.assists > 1 ? summary.assists : null}
+            <AssistIcon>{summary.assists > 1 ? summary.assists : null}</AssistIcon>
           </span>
         ) : null}
         {summary.secondYellow ? (

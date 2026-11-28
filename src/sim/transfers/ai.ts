@@ -6,7 +6,7 @@ import {
 } from '../../domain/constants';
 import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
 import type {
   ClubId,
   GameState,
@@ -743,13 +743,13 @@ function refillVacatedHeadCoach(
   const assistant = sellerStaff.find((s) => s.role === 'assistant' && !s.retired);
   if (assistant) {
     assistant.role = 'head_coach';
-    assistant.clubHistory.push({ seasonId: season.id, clubId: vacatedClubId, role: 'head_coach' });
+    assistant.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId: vacatedClubId, role: 'head_coach' });
     return;
   }
   const freeCoach = findFreeStaff(state, season, 'head_coach');
   if (freeCoach) {
     freeCoach.clubId = vacatedClubId;
-    freeCoach.clubHistory.push({ seasonId: season.id, clubId: vacatedClubId, role: 'head_coach' });
+    freeCoach.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId: vacatedClubId, role: 'head_coach' });
     removeId(season.freeAgentStaffIds, freeCoach.id);
     sellerStaff.push(freeCoach);
     staffByClub.set(vacatedClubId, sellerStaff);
@@ -837,7 +837,7 @@ export function runStaffMarket(
         staffByClub.set(fromClubId, sellerList.filter((s) => s.id !== candidate!.id));
 
         candidate.clubId = clubId;
-        candidate.clubHistory.push({ seasonId: season.id, clubId, role });
+        candidate.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role });
         staff.push(candidate);
         transfers.push(
           recordStaffTransfer(season, candidate, fromClubId, clubId, window, week, rng, fee, existingTransferIds),
@@ -856,7 +856,7 @@ export function runStaffMarket(
         );
       } else {
         candidate.clubId = clubId;
-        candidate.clubHistory.push({ seasonId: season.id, clubId, role });
+        candidate.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role });
         removeId(season.freeAgentStaffIds, candidate.id);
         staff.push(candidate);
         transfers.push(
@@ -911,7 +911,7 @@ export function runStaffMarket(
       staffByClub.set(replacementFromClubId, sellerList.filter((s) => s.id !== replacement!.id));
 
       replacement.clubId = clubId;
-      replacement.clubHistory.push({ seasonId: season.id, clubId, role: 'head_coach' });
+      replacement.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role: 'head_coach' });
       staff.push(replacement);
       transfers.push(
         recordStaffTransfer(
@@ -940,7 +940,7 @@ export function runStaffMarket(
       );
     } else {
       replacement.clubId = clubId;
-      replacement.clubHistory.push({ seasonId: season.id, clubId, role: 'head_coach' });
+      replacement.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role: 'head_coach' });
       removeId(season.freeAgentStaffIds, replacement.id);
       staff.push(replacement);
       transfers.push(

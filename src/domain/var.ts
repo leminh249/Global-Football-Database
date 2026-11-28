@@ -49,6 +49,7 @@ export function isVarCompetition(
   country?: Country | null,
 ): boolean {
   if (!competition) return false;
+  if (competition.type === 'club_world_cup') return true;
   if (competition.type === 'youth') return false;
 
   if (competition.type === 'continental' || competition.type === 'continental_super_cup') {

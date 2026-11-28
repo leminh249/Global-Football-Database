@@ -1,4 +1,5 @@
-import { Trophy } from 'lucide-react';
+import { CalendarDays, Clock, Star, Trophy, Users } from 'lucide-react';
+import type { ComponentType, ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   BackButton,
@@ -13,11 +14,18 @@ import {
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import {
+  AssistIcon,
   ClubLogo,
+  CompetitionLogo,
   Flag,
+  NationalTeamLogo,
+  OvrBadge,
   PlayerAvailabilityBadges,
   PositionBadge,
   RatingBadge,
+  RedCardIcon,
+  SoccerBallIcon,
+  YellowCardIcon,
 } from '../../components/domain';
 import {
   cn,
@@ -30,7 +38,7 @@ import {
   getOverallRating,
   getPositionRating,
 } from '../../domain/ratings';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
 import type {
   GameState,
   Player,
@@ -42,6 +50,7 @@ import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay, getHonorPlacementMeta } from '../display';
 import {
   getPlayerInternationalHistory,
+  getPlayerInternationalTotals,
   getPlayerNationalHonors,
   getPlayerRecentRatings,
 } from '../queries';
@@ -76,10 +85,10 @@ function PlayerAttributesCard({ player }: { player: Player }) {
     <Card title="Attributes">
       <div className="grid gap-4 sm:grid-cols-2">
         {ATTRIBUTE_ROWS.map(({ key, label }) => (
-          <div key={key}>
+          <div key={key} role="group" aria-label={label}>
             <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
               <span className="font-medium text-[var(--text)]">{label}</span>
-              <span className="tabular-nums text-[var(--muted)]">{player.attributes[key]}</span>
+              <OvrBadge value={player.attributes[key]} />
             </div>
             <ProgressBar
               label={`${label}: ${player.attributes[key]}`}
@@ -90,8 +99,8 @@ function PlayerAttributesCard({ player }: { player: Player }) {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
-        <Badge tone="info">Overall {getOverallRating(player)}</Badge>
-        <Badge tone="info">Position rating {getPositionRating(player, player.position)}</Badge>
+        <span className="inline-flex items-center gap-2">Overall <OvrBadge value={getOverallRating(player)} size="md" /></span>
+        <span className="inline-flex items-center gap-2">Position rating <OvrBadge value={getPositionRating(player, player.position)} /></span>
         <span>Preferred foot: {player.foot}</span>
         <span aria-hidden="true" className="hidden sm:inline">·</span>
         <span>{player.heightCm} cm</span>
@@ -103,37 +112,44 @@ function PlayerAttributesCard({ player }: { player: Player }) {
 }
 
 function PlayerInternationalStatsCard({ game, player }: { game: GameState; player: Player }) {
-  const caps = player.internationalCaps ?? 0;
-  const goals = player.internationalGoals ?? 0;
-  const assists = player.internationalAssists ?? 0;
-  const u20Caps = player.u20Caps ?? 0;
-  const u20Goals = player.u20Goals ?? 0;
+  const { internationalCaps: caps, internationalGoals: goals, internationalAssists: assists,
+    u20Caps, u20Goals } = getPlayerInternationalTotals(game, player.id);
   const capTied = player.capTiedCountryId ? getCountryDisplay(game, player.capTiedCountryId) : null;
   const honors = getPlayerNationalHonors(game, player.id);
+  const history = getPlayerInternationalHistory(game, player.id);
+  const averageFor = (tier: 'senior' | 'u20') => {
+    const rows = history.filter((row) => row.tier === tier);
+    const appearances = rows.reduce((total, row) => total + row.appearances, 0);
+    return appearances > 0
+      ? <RatingBadge rating={rows.reduce((total, row) => total + row.ratingSum, 0) / appearances} />
+      : '—';
+  };
+  const country = capTied ?? getCountryDisplay(game, player.nationalityId);
+  const items = [
+    { label: 'Senior Caps', value: caps, icon: Users },
+    { label: 'Goals', value: goals, icon: SoccerBallIcon },
+    { label: 'Assists', value: assists, icon: AssistIcon },
+    { label: 'Senior avg rating', value: averageFor('senior'), icon: Star },
+    { label: 'U20 Caps', value: u20Caps, icon: Users },
+    { label: 'U20 Goals', value: u20Goals, icon: SoccerBallIcon },
+    { label: 'U20 avg rating', value: averageFor('u20'), icon: Star },
+  ];
 
   return (
-    <Card title="International career">
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Senior Caps</dt>
-          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{caps}</dd>
-        </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Goals</dt>
-          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{goals}</dd>
-        </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">Assists</dt>
-          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{assists}</dd>
-        </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">U20 Caps</dt>
-          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{u20Caps}</dd>
-        </div>
-        <div>
-          <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">U20 Goals</dt>
-          <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{u20Goals}</dd>
-        </div>
+    <Card title={<span className="inline-flex items-center gap-2"><Trophy className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />International career</span>}>
+      <Link to={`/national-teams/nt:senior:${country.id}`} className="mb-5 inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]">
+        <NationalTeamLogo country={country} tier="senior" size={36} />
+        {country.name}
+      </Link>
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+        {items.map(({ label, value, icon: Icon }) => (
+          <div key={label}>
+            <dt className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+              <Icon className={cn('shrink-0', Icon !== AssistIcon && 'h-3.5 w-3.5', Icon === SoccerBallIcon && 'text-emerald-300')} aria-hidden={true} />{label}
+            </dt>
+            <dd className="mt-2 text-lg font-semibold tabular-nums text-[var(--text)]">{value}</dd>
+          </div>
+        ))}
       </dl>
       {honors.length > 0 ? (
         <div className="mt-4 border-t border-[var(--border)] pt-3">
@@ -153,13 +169,16 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
                 >
                   <span className="inline-flex items-center gap-2 text-[var(--text)]">
                     <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
-                    <span className="font-medium">{honor.competitionName}</span>
+                    <Link to={`/competitions/${honor.competitionId}?season=${honor.seasonId}`} className="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]">
+                      <CompetitionLogo competition={game.competitions[honor.competitionId] ?? { name: honor.competitionName, shortName: honor.competitionName, logo: null }} size={22} />
+                      <span>{honor.competitionName}</span>
+                    </Link>
                     <span className="tabular-nums text-[var(--muted)]">({honor.year})</span>
                     <Link
                       to={`/national-teams/${honor.nationalTeamId}`}
                       className="inline-flex items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
                     >
-                      {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+                      {ntCountry ? <NationalTeamLogo country={ntCountry} tier={nt?.tier} size={20} /> : null}
                       <span>{ntDisplay.name}</span>
                     </Link>
                   </span>
@@ -214,7 +233,7 @@ function InternationalHistoryCard({ game, player }: { game: GameState; player: P
             to={`/national-teams/${row.nationalTeamId}`}
             className="inline-flex items-center gap-2 text-[var(--text)] transition-colors hover:text-[var(--accent)]"
           >
-            {ntCountry ? <Flag country={ntCountry} width={20} /> : null}
+            {ntCountry ? <NationalTeamLogo country={ntCountry} tier={nt?.tier} size={24} /> : null}
             <span className="whitespace-nowrap">{ntDisplay.name}</span>
           </Link>
         );
@@ -250,27 +269,35 @@ function InternationalHistoryCard({ game, player }: { game: GameState; player: P
   );
 }
 
-function PlayerSeasonStatsCard({ player }: { player: Player }) {
+function PlayerSeasonStatsCard({ game, player }: { game: GameState; player: Player }) {
   const stats = player.seasonStats;
-  const items: Array<{ label: string; value: string | number }> = [
-    { label: 'Appearances', value: stats.appearances },
-    { label: 'Goals', value: stats.goals },
-    { label: 'Assists', value: stats.assists },
-    { label: 'Yellow cards', value: stats.yellowCards },
-    { label: 'Red cards', value: stats.redCards },
-    { label: 'Minutes', value: stats.minutes.toLocaleString('en-GB') },
-    { label: 'Average rating', value: stats.appearances === 0 ? '—' : getAverageRating(stats).toFixed(1) },
+  const club = player.clubId ? game.clubs[player.clubId] : undefined;
+  const competition = club?.competitionId ? game.competitions[club.competitionId] : undefined;
+  const items: Array<{ label: string; value: ReactNode; icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }> = [
+    { label: 'Appearances', value: stats.appearances, icon: Users },
+    { label: 'Goals', value: stats.goals, icon: SoccerBallIcon },
+    { label: 'Assists', value: stats.assists, icon: AssistIcon },
+    { label: 'Yellow cards', value: stats.yellowCards, icon: YellowCardIcon },
+    { label: 'Red cards', value: stats.redCards, icon: RedCardIcon },
+    { label: 'Minutes', value: stats.minutes.toLocaleString('en-GB'), icon: Clock },
+    { label: 'Average rating', value: stats.appearances > 0 && stats.ratingSum > 0 ? <RatingBadge rating={getAverageRating(stats)} /> : '—', icon: Star },
   ];
 
   return (
-    <Card title="Season stats">
+    <Card title={<span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />Season stats</span>}>
+      <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        {club ? <Link to={`/clubs/${club.id}`} className="inline-flex items-center gap-2 font-medium text-[var(--text)] hover:text-[var(--accent)]"><ClubLogo club={club} size={28} />{club.name}</Link> : null}
+        {competition ? <Link to={`/competitions/${competition.id}?season=${currentSeason(game).id}`} className="inline-flex items-center gap-2 text-[var(--muted)] hover:text-[var(--accent)]"><CompetitionLogo competition={competition} size={24} />{competition.name}</Link> : null}
+      </div>
+      <p className="mb-4 text-xs text-[var(--muted)]">{formatSeasonLabel(currentSeason(game).year)} · All club competitions</p>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {items.map((item) => (
-          <div key={item.label}>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-              {item.label}
+        {items.map(({ label, value, icon: Icon }) => (
+          <div key={label}>
+            <dt className="flex items-center gap-1.5 text-xs text-[var(--muted)]">
+              <Icon className={cn('shrink-0', Icon !== AssistIcon && 'h-3.5 w-3.5', Icon === SoccerBallIcon && 'text-emerald-300', label === 'Yellow cards' && 'text-[var(--warning)]', label === 'Red cards' && 'text-[var(--danger)]')} aria-hidden={true} />
+              {label}
             </dt>
-            <dd className="mt-1 text-lg font-semibold tabular-nums text-[var(--text)]">{item.value}</dd>
+            <dd className="mt-2 text-lg font-semibold tabular-nums text-[var(--text)]">{value}</dd>
           </div>
         ))}
       </dl>
@@ -320,13 +347,14 @@ interface ClubHistoryRow extends PlayerClubHistory {
 
 function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) {
   const activeSeason = currentSeason(game);
+  const historySeasonId = getClubHistorySeasonId(activeSeason);
   const rows: ClubHistoryRow[] = [];
 
   if (player.clubId) {
-    const hasArchivedCurrent = player.clubHistory.some((h) => h.seasonId === activeSeason.id && h.clubId === player.clubId);
+    const hasArchivedCurrent = player.clubHistory.some((h) => h.seasonId === historySeasonId && h.clubId === player.clubId);
     if (!hasArchivedCurrent) {
       rows.push({
-        seasonId: activeSeason.id,
+        seasonId: historySeasonId,
         clubId: player.clubId,
         appearances: player.seasonStats.appearances,
         goals: player.seasonStats.goals,
@@ -597,15 +625,15 @@ export function PlayerPage() {
         <StatCard label="Contract" value={player.contractUntilSeason} detail="Until end of season" />
         <StatCard
           label="Overall"
-          value={getOverallRating(player)}
-          detail={`Potential ${player.attributes.potential}`}
+          value={<OvrBadge value={getOverallRating(player)} size="lg" />}
+          detail={<span className="inline-flex items-center gap-2">Potential <OvrBadge value={player.attributes.potential} /></span>}
         />
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
         <PlayerAttributesCard player={player} />
         <div className="space-y-5">
-          <PlayerSeasonStatsCard player={player} />
+          <PlayerSeasonStatsCard game={game} player={player} />
           <PlayerInternationalStatsCard game={game} player={player} />
           <RecentForm game={game} player={player} />
         </div>
