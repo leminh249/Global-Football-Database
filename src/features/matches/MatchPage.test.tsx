@@ -185,6 +185,53 @@ describe('MatchPage', () => {
     expect(timeline.querySelector('[aria-label*="video" i]')).toBeNull();
   });
 
+  it('places shootout kicks after the AET divider under a PEN divider showing the shootout score', () => {
+    const shootoutMatch = makeMatch({
+      ...match,
+      id: 'match:shootout',
+      duration: 120,
+      homeScore: 2,
+      awayScore: 2,
+      homePenaltyScore: 4,
+      awayPenaltyScore: 3,
+      addedTime: { firstHalf: 1, secondHalf: 2, extraFirstHalf: 1, extraSecondHalf: 2 },
+      events: [
+        { id: 'ev:et-stop', minute: 120, stoppageMinute: 2, type: 'yellow_card', clubId: away.id, playerId: awayPlayers[2].id },
+        { id: 'ev:aet', minute: 120, type: 'extra_time_end', scoreAfter: { home: 2, away: 2 } },
+        { id: 'ev:pen1', minute: 120, type: 'penalty_shootout_goal', clubId: home.id, playerId: homePlayers[1].id, shootoutKick: 1 },
+        { id: 'ev:pen2', minute: 120, type: 'penalty_shootout_miss', clubId: away.id, playerId: awayPlayers[1].id, shootoutKick: 2 },
+        { id: 'ev:pen-end', minute: 120, type: 'penalty_shootout_end', clubId: home.id, detail: 'Alpha win 4-3 on penalties' },
+        { id: 'ev:ft', minute: 120, type: 'full_time', scoreAfter: { home: 2, away: 2 } },
+      ],
+    });
+    const shootoutSeason = makeSeason({
+      ...season,
+      matches: { [shootoutMatch.id]: shootoutMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players, staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [shootoutSeason], currentSeasonId: shootoutSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:shootout']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    const timeline = screen.getByRole('list', { name: 'Match timeline' });
+    const text = timeline.textContent ?? '';
+    expect(screen.getByText('PEN').closest('li')).toHaveTextContent('4 - 3');
+    expect(text.indexOf('Additional time 2')).toBeLessThan(text.indexOf('AET'));
+    expect(text.indexOf('AET')).toBeLessThan(text.indexOf('PEN'));
+    expect(text.indexOf('PEN')).toBeLessThan(text.indexOf('Pen #1'));
+  });
+
   it('renders Injuries & Suspensions section in MatchLineups when lineup absences are present', () => {
     const injuredHome = makePlayer({
       id: 'player:h-inj',

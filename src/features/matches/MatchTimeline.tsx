@@ -28,12 +28,18 @@ const NEUTRAL_EVENTS = new Set<MatchEvent['type']>([
   'penalty_shootout_end',
 ]);
 
+const SHOOTOUT_KICK_EVENTS = new Set<MatchEvent['type']>([
+  'penalty_shootout_goal',
+  'penalty_shootout_miss',
+]);
+
 const PERIOD_END_EVENTS = new Set<MatchEvent['type']>([
   'half_time',
   'extra_time_start',
   'extra_time_end',
   'penalty_shootout_end',
   'full_time',
+  ...SHOOTOUT_KICK_EVENTS,
 ]);
 
 const SCORE_EVENTS = new Set<MatchEvent['type']>(['goal', 'penalty_goal', 'own_goal']);
@@ -116,6 +122,14 @@ function eventOrderBucket(event: MatchEvent): number {
   return 0;
 }
 
+// Within a period boundary: AET, then the PEN divider, then the kicks, then FT.
+function periodEndOrder(event: MatchEvent): number {
+  if (event.type === 'penalty_shootout_end') return 1;
+  if (SHOOTOUT_KICK_EVENTS.has(event.type)) return 2;
+  if (event.type === 'full_time') return 3;
+  return 0;
+}
+
 type TimelineItem =
   | { kind: 'event'; event: MatchEvent }
   | { kind: 'additional_time'; id: string; minutes: number };
@@ -126,6 +140,7 @@ function buildChronologicalItems(match: Match): TimelineItem[] {
     .sort((a, b) => (
       a.event.minute - b.event.minute
       || eventOrderBucket(a.event) - eventOrderBucket(b.event)
+      || periodEndOrder(a.event) - periodEndOrder(b.event)
       || (a.event.stoppageMinute ?? 0) - (b.event.stoppageMinute ?? 0)
       || a.index - b.index
     ))
@@ -393,6 +408,10 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
 
         if (NEUTRAL_EVENTS.has(event.type) || (!event.clubId && event.type === 'note')) {
           const shortLabel = getNeutralShortLabel(event.type, getMatchEventLabel(event, state));
+          const dividerScore = event.type === 'penalty_shootout_end'
+            && match.homePenaltyScore !== null && match.awayPenaltyScore !== null
+            ? { home: match.homePenaltyScore, away: match.awayPenaltyScore }
+            : event.scoreAfter;
           return (
             <li key={event.id} className="py-2.5">
               <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
@@ -402,9 +421,9 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span>{shortLabel}</span>
-                  {event.scoreAfter ? (
+                  {dividerScore ? (
                     <span className="tabular-nums text-[var(--text)]">
-                      {event.scoreAfter.home} - {event.scoreAfter.away}
+                      {dividerScore.home} - {dividerScore.away}
                     </span>
                   ) : null}
                 </span>
