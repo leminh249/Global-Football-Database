@@ -117,7 +117,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mad-usca-foot.jpg",
+    "logo": "/assets/clubs/mad-usca-foot.svg",
     "reputation": 51,
     "transferBudget": 745000,
     "wageBudget": 1860000,
@@ -243,7 +243,7 @@
       "primary": "#FDB913",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/mad-cffa.jpg",
+    "logo": "/assets/clubs/mad-cffa.svg",
     "reputation": 45,
     "transferBudget": 495000,
     "wageBudget": 1240000,

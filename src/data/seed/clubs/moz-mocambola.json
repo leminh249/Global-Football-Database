@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/moz-ferroviario-nacala.jpg",
+    "logo": "/assets/clubs/moz-ferroviario-nacala.svg",
     "reputation": 47,
     "transferBudget": 590000,
     "wageBudget": 1475000,
@@ -243,7 +243,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/moz-incomati-xinavane.jpg",
+    "logo": "/assets/clubs/moz-incomati-xinavane.svg",
     "reputation": 43,
     "transferBudget": 495000,
     "wageBudget": 1245000,

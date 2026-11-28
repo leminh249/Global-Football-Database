@@ -75,7 +75,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mwi-blue-eagles.jpg",
+    "logo": "/assets/clubs/mwi-blue-eagles.svg",
     "reputation": 44,
     "transferBudget": 620000,
     "wageBudget": 1550000,
@@ -180,7 +180,7 @@
       "primary": "#FDB913",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/mwi-mighty-tigers.jpg",
+    "logo": "/assets/clubs/mwi-mighty-tigers.svg",
     "reputation": 39,
     "transferBudget": 460000,
     "wageBudget": 1150000,

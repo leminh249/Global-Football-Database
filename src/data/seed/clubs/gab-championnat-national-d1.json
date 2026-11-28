@@ -96,7 +96,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/gab-us-oyem.jpg",
+    "logo": "/assets/clubs/gab-us-oyem.svg",
     "reputation": 61,
     "transferBudget": 1500000,
     "wageBudget": 3750000,
@@ -159,7 +159,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/gab-cercle-mberi-sportif.jpg",
+    "logo": "/assets/clubs/gab-cercle-mberi-sportif.svg",
     "reputation": 57,
     "transferBudget": 1300000,
     "wageBudget": 3250000,

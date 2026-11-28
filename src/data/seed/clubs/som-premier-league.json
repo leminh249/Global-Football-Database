@@ -33,7 +33,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/som-horseed-fc.jpg",
+    "logo": "/assets/clubs/som-horseed-fc.svg",
     "reputation": 35,
     "transferBudget": 90000,
     "wageBudget": 210000,
@@ -117,7 +117,7 @@
       "primary": "#FFDE00",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/som-elman-fc.jpg",
+    "logo": "/assets/clubs/som-elman-fc.svg",
     "reputation": 32,
     "transferBudget": 65000,
     "wageBudget": 155000,
@@ -159,7 +159,7 @@
       "primary": "#007A33",
       "secondary": "#FFDE00"
     },
-    "logo": "/assets/clubs/som-badbaado-fc.jpg",
+    "logo": "/assets/clubs/som-badbaado-fc.svg",
     "reputation": 30,
     "transferBudget": 55000,
     "wageBudget": 130000,
@@ -180,7 +180,7 @@
       "primary": "#FF8000",
       "secondary": "#000000"
     },
-    "logo": "/assets/clubs/som-raadsan-sc.jpg",
+    "logo": "/assets/clubs/som-raadsan-sc.svg",
     "reputation": 29,
     "transferBudget": 50000,
     "wageBudget": 120000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/som-midnimo-fc.jpg",
+    "logo": "/assets/clubs/som-midnimo-fc.svg",
     "reputation": 28,
     "transferBudget": 45000,
     "wageBudget": 110000,

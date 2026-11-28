@@ -96,7 +96,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mtn-asc-snim.jpg",
+    "logo": "/assets/clubs/mtn-asc-snim.svg",
     "reputation": 51,
     "transferBudget": 815000,
     "wageBudget": 2040000,
@@ -201,7 +201,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mtn-chemal.jpg",
+    "logo": "/assets/clubs/mtn-chemal.svg",
     "reputation": 47,
     "transferBudget": 585000,
     "wageBudget": 1460000,
@@ -222,7 +222,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/mtn-adk-moderne-kaedi.jpg",
+    "logo": "/assets/clubs/mtn-adk-moderne-kaedi.svg",
     "reputation": 46,
     "transferBudget": 545000,
     "wageBudget": 1360000,

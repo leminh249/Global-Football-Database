@@ -117,7 +117,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cgo-as-cheminots.jpg",
+    "logo": "/assets/clubs/cgo-as-cheminots.svg",
     "reputation": 43,
     "transferBudget": 520000,
     "wageBudget": 1300000,
@@ -159,7 +159,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cgo-cs-la-mancha.jpg",
+    "logo": "/assets/clubs/cgo-cs-la-mancha.svg",
     "reputation": 41,
     "transferBudget": 455000,
     "wageBudget": 1145000,
@@ -222,7 +222,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/cgo-munisport.jpg",
+    "logo": "/assets/clubs/cgo-munisport.svg",
     "reputation": 41,
     "transferBudget": 380000,
     "wageBudget": 955000,

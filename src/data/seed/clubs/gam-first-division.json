@@ -96,7 +96,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/gam-brikama-united.jpg",
+    "logo": "/assets/clubs/gam-brikama-united.svg",
     "reputation": 50,
     "transferBudget": 940000,
     "wageBudget": 2350000,
@@ -180,7 +180,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/gam-augustinians.jpg",
+    "logo": "/assets/clubs/gam-augustinians.svg",
     "reputation": 45,
     "transferBudget": 695000,
     "wageBudget": 1740000,

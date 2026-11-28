@@ -33,7 +33,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/blz-belmopan.png",
+    "logo": "/assets/clubs/blz-belmopan.svg",
     "reputation": 40,
     "transferBudget": 245000,
     "wageBudget": 620000,
@@ -96,7 +96,7 @@
       "primary": "#000000",
       "secondary": "#E30613"
     },
-    "logo": "/assets/clubs/blz-placencia-assassins.jpg",
+    "logo": "/assets/clubs/blz-placencia-assassins.svg",
     "reputation": 38,
     "transferBudget": 185000,
     "wageBudget": 460000,

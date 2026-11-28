@@ -54,7 +54,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-el-merriekh.jpg",
+    "logo": "/assets/clubs/ssd-el-merriekh.svg",
     "reputation": 40,
     "transferBudget": 390000,
     "wageBudget": 980000,
@@ -75,7 +75,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-holy-family.jpg",
+    "logo": "/assets/clubs/ssd-holy-family.svg",
     "reputation": 39,
     "transferBudget": 365000,
     "wageBudget": 915000,
@@ -159,7 +159,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-al-hilal-wau.jpg",
+    "logo": "/assets/clubs/ssd-al-hilal-wau.svg",
     "reputation": 36,
     "transferBudget": 275000,
     "wageBudget": 685000,
@@ -201,7 +201,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-young-stars.jpg",
+    "logo": "/assets/clubs/ssd-young-stars.svg",
     "reputation": 35,
     "transferBudget": 235000,
     "wageBudget": 595000,
@@ -222,7 +222,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-lion-hunters.jpg",
+    "logo": "/assets/clubs/ssd-lion-hunters.svg",
     "reputation": 35,
     "transferBudget": 220000,
     "wageBudget": 550000,
@@ -243,7 +243,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/ssd-bentiu-city.jpg",
+    "logo": "/assets/clubs/ssd-bentiu-city.svg",
     "reputation": 35,
     "transferBudget": 205000,
     "wageBudget": 515000,

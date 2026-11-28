@@ -4615,7 +4615,7 @@
     "type": "league",
     "countryId": "country:eth",
     "tier": 1,
-    "logo": "/assets/competitions/eth-premier-league.jpg",
+    "logo": "/assets/competitions/eth-premier-league.svg",
     "teamCount": 12,
     "format": "double_round_robin"
   },
@@ -4714,7 +4714,7 @@
     "type": "cup",
     "countryId": "country:nam",
     "tier": null,
-    "logo": "/assets/competitions/nam-fa-cup.jpg",
+    "logo": "/assets/competitions/nam-fa-cup.svg",
     "teamCount": 12,
     "format": "single_elimination"
   },
@@ -4725,7 +4725,7 @@
     "type": "league",
     "countryId": "country:rwa",
     "tier": 1,
-    "logo": "/assets/competitions/rwa-premier-league.png",
+    "logo": "/assets/competitions/rwa-premier-league.svg",
     "teamCount": 12,
     "format": "double_round_robin"
   },
@@ -4890,7 +4890,7 @@
     "type": "cup",
     "countryId": "country:guy",
     "tier": null,
-    "logo": "/assets/competitions/guy-mayors-cup.jpg",
+    "logo": "/assets/competitions/guy-mayors-cup.svg",
     "teamCount": 10,
     "format": "single_elimination"
   },
@@ -5110,7 +5110,7 @@
     "type": "cup",
     "countryId": "country:ben",
     "tier": null,
-    "logo": "/assets/competitions/ben-cup.png",
+    "logo": "/assets/competitions/ben-cup.svg",
     "teamCount": 12,
     "format": "single_elimination"
   },
@@ -5473,7 +5473,7 @@
     "type": "league",
     "countryId": "country:gib",
     "tier": 1,
-    "logo": "/assets/competitions/gib-football-league.jpg",
+    "logo": "/assets/competitions/gib-football-league.svg",
     "teamCount": 10,
     "format": "double_round_robin"
   },
