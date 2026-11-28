@@ -1,31 +1,48 @@
-# Global Football Database
+<p align="center">
+  <img src="public/assets/brand/logo.svg" width="112" height="112" alt="Global Football Database football-globe crest" />
+</p>
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.3-61dafb.svg?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646cff.svg?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38bdf8.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Zustand](https://img.shields.io/badge/Zustand-5.0-brown.svg)](https://zustand.docs.pmnd.rs/)
-[![Vitest](https://img.shields.io/badge/Vitest-5.0-729b1b.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
+<h1 align="center">Global Football Database</h1>
 
-Global Football Database is a local-first football simulation and management game that runs in your browser. It generates a world from bundled seed data, simulates matches in a Web Worker, and saves every world to IndexedDB. Local play needs no account, no server, and no network connection after assets load. Cloud sync between devices is an optional, opt-in add-on.
+<p align="center"><em>Build a world. Pick a club. Play every match.</em></p>
+
+<p align="center">
+  <img alt="211 nations" src="https://img.shields.io/badge/211-nations-10b981?style=for-the-badge" />
+  <img alt="585 competitions" src="https://img.shields.io/badge/585-competitions-f59e0b?style=for-the-badge" />
+  <img alt="2631 clubs" src="https://img.shields.io/badge/2631-clubs-0b1e15?style=for-the-badge" />
+  <img alt="34 week season" src="https://img.shields.io/badge/34--week-season-10b981?style=for-the-badge" />
+  <img alt="100 percent deterministic" src="https://img.shields.io/badge/100%25-deterministic-f59e0b?style=for-the-badge" />
+</p>
+
+<p align="center">
+  <img alt="TypeScript 6.0" src="https://img.shields.io/badge/TypeScript-6.0-3178c6?logo=typescript&logoColor=white" />
+  <img alt="React 19.3" src="https://img.shields.io/badge/React-19.3-61dafb?logo=react&logoColor=black" />
+  <img alt="Vite 8.3" src="https://img.shields.io/badge/Vite-8.3-646cff?logo=vite&logoColor=white" />
+  <img alt="Tailwind CSS 4.3" src="https://img.shields.io/badge/Tailwind_CSS-4.3-38bdf8?logo=tailwindcss&logoColor=white" />
+  <img alt="Vitest 5.0" src="https://img.shields.io/badge/Vitest-5.0-729b1b?logo=vitest&logoColor=white" />
+</p>
+
+Global Football Database is a local-first football simulation and management game that runs in your browser. It generates a world from bundled seed data, simulates matches in a Web Worker, and saves every career to IndexedDB. Local play needs no account, no server, and no network connection after assets load. Cloud sync between devices is an optional, opt-in add-on.
 
 ## Contents
 
-- [Project at a glance](#project-at-a-glance)
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Tech stack](#tech-stack)
-- [Get started](#get-started)
-- [Play the game](#play-the-game)
-- [Project structure](#project-structure)
-- [Optional cloud sync](#optional-cloud-sync)
-- [Privacy](#privacy)
-- [Desktop, Android, and Docker](#desktop-android-and-docker)
-- [Disclaimer and license](#disclaimer-and-license)
+- [⚽ What is this?](#-what-is-this)
+- [🏆 What's in the world](#-whats-in-the-world)
+- [🧠 How it works](#-how-it-works)
+- [🛠 Tech stack](#-tech-stack)
+- [🚀 Get started](#-get-started)
+- [🎮 Match plan: how to play](#-match-plan-how-to-play)
+- [🧱 Project structure](#-project-structure)
+- [☁️ Optional cloud sync](#-optional-cloud-sync)
+- [🔐 Privacy](#-privacy)
+- [📦 Desktop, Android, and Docker](#-desktop-android-and-docker)
+- [⚖️ Disclaimer and license](#-disclaimer-and-license)
 
-## Project at a glance
+## ⚽ What is this?
 
-The numbers below come from the seed files in `src/data/seed/`. They replace the earlier, outdated counts in this README.
+Global Football Database is a single-player football management sandbox. You create a world, pick a club to follow, and simulate a full season week by week. Every club has a senior squad, a U19 academy, staff, finances, and a fixture list. You can watch matches unfold, browse every player profile, and move players between clubs during transfer windows.
+
+The game is deterministic. A numeric seed drives world generation and simulation, so the same seed always produces the same players, the same fixtures, and the same results. That makes worlds shareable, replayable, and testable.
 
 | Area | Detail |
 | --- | --- |
@@ -35,76 +52,73 @@ The numbers below come from the seed files in `src/data/seed/`. They replace the
 | Season shape | 34 league weeks plus an 8-week off-season |
 | International breaks | Weeks 4, 8, 14, and 25 |
 | Mid-season transfer window | Weeks 18 to 21 |
-| Simulation | Seeded, reproducible, runs in a Web Worker |
+| Squad size | 22 to 26 senior players |
 | Local storage | IndexedDB database `gfd` in your browser |
 | Cloud sync | Opt-in snapshot sync through an Express API and PostgreSQL |
 
-## Features
+## 🏆 What's in the world
 
-### Worldwide coverage
+### 🌍 Global coverage
 
 The seed data spans six confederations: UEFA, CONMEBOL, CONCACAF, AFC, CAF, and OFC. Each country has domestic leagues, cups, and national team data. Top-flight and second-tier pyramids include promotion, play-offs, and relegation.
 
-### Competitions and calendar
+### 🏆 Competitions and calendar
 
 Domestic leagues run alongside national cups, super cups, and continental tournaments. Continental club events use a 36-team league phase with eight matches, play-offs, two-legged ties, and neutral-venue finals. The calendar engine schedules fixtures without date clashes and keeps at least two rest days between matches for every club.
 
 Youth competitions field academy squads, including a 32-club UEFA Youth League with groups, two-legged knockouts, and a single-leg final.
 
-### Players and staff
+### 👥 Players and staff
 
 Every club has a senior squad and a U19 academy squad. Generation follows nationality distributions, dual nationalities, and birthplace metadata. Players aged 20 and older and coaching staff start with multi-year career histories. Current-season statistics update as matches finish. A pool of rated referees brings distinct strictness and card tendencies to each match.
 
-### Transfers
+### 🔁 Transfers
 
 Clubs evaluate squad depth, finances, wage caps, and positional needs. They buy, sell, loan, release, and poach managers on their own. You can also open the direct transfer modal on a player or staff profile and move them between clubs, within squad limits, wage budgets, and window rules.
 
-### Simulation and determinism
+### ⚡ Simulation and determinism
 
 The same seed always produces the same world and the same match results. Match generation and calendar progression run in a Web Worker, so the interface stays responsive. You can advance one week, a batch of three or five weeks, or a custom span with progress updates.
 
 After week 34, the off-season handles contracts, retirements, academy promotions, staff changes, and league movement. You then archive the season into history and start the next campaign.
 
-### Saves and portability
+### 💾 Saves and portability
 
-Create multiple independent worlds, switch between them, or start fresh with a new seed. Each simulation step autosaves to IndexedDB. You can export a world as JSON and import it later. Import validates the file with Zod and checks referential integrity before replacing anything.
+Create multiple independent worlds, switch between them, or start fresh with a new seed. Each simulation step autosaves to IndexedDB. You can export a career as a gzip-compressed `.json.gz` file and import it later; the importer also accepts plain `.json`. Import validates the file with Zod and checks referential integrity before replacing anything.
 
-### National teams and world editor
+### 🌐 National teams and world editor
 
-The national team section covers senior and U20 squads, rankings, and international fixtures. The world editor at `/editor` lets you adjust world data before or during a career.
+The national team section covers senior and U20 squads, rankings, and international fixtures. The world editor at `/editor` edits the global template that new careers start from, so you can add clubs and leagues before you create a world.
 
-## How it works
+## 🧠 How it works
 
-```text
-src/data/seed/*.json          bundled clubs, competitions, countries, names
-        |
-        v
-seeded generator              deterministic world, players, staff, calendars
-        |
-        v
-Zustand store                 active world, UI state, actions
-        |
-        +--> Web Worker       match engines, week batches, transfer AI
-        |          |
-        |          v
-        +--> IndexedDB        autosaved world snapshots (database gfd)
-                   |
-                   v  (opt-in only)
-           cloud worker       gzip snapshot + SHA-256 hashes
-                   |
-                   v
-           Express /api       PostgreSQL snapshot store
+```mermaid
+flowchart TD
+    A["Seed JSON<br/>clubs, competitions, countries"] --> B["Seeded generator<br/>deterministic world"]
+    B --> C["Zustand store<br/>active career"]
+    C --> D["Web Worker<br/>match engine and week batches"]
+    D --> E["IndexedDB<br/>autosaved worlds"]
+    E -.->|opt-in| F["Cloud worker<br/>gzip and SHA-256"]
+    F --> G["Express API<br/>PostgreSQL snapshots"]
+    classDef data fill:#0b1e15,stroke:#10b981,color:#d1fae5
+    classDef game fill:#064e3b,stroke:#34d399,color:#ecfdf5
+    classDef save fill:#78350f,stroke:#f59e0b,color:#fffbeb
+    classDef cloud fill:#0c4a6e,stroke:#38bdf8,color:#e0f2fe
+    class A data
+    class B,D game
+    class C,E save
+    class F,G cloud
 ```
 
 The app loads seed files as ordinary JSON with `import.meta.glob`. No game data comes from a live API at runtime. Maintenance scripts fetch club crests and competition logos from Wikipedia and Wikimedia Commons, and the resulting files live in `public/assets/`.
 
 World generation uses a seeded random number generator. Given the same seed, the generator produces the same clubs, people, and fixtures. The store holds the active world and exposes actions to the interface. Heavy work goes to a Web Worker through `src/lib/simulationClient.ts`, which keeps long batches off the main thread.
 
-Every world lives in IndexedDB. Autosave runs after each simulation step, so a reload restores the active world. Export and import use strict schemas, and a failed validation leaves the current world untouched.
+Every world lives in IndexedDB. Autosave runs after each simulation step, so a reload restores the active career. Export and import use strict schemas, and a failed validation leaves the current world untouched.
 
 Cloud sync is separate. When you enable it, a worker compresses the world, computes two SHA-256 hashes, and uploads the bytes. The server stores bytes and hashes without reading or interpreting game state. Downloads verify both hashes before anything changes locally.
 
-## Tech stack
+## 🛠 Tech stack
 
 | Layer | Technology |
 | --- | --- |
@@ -121,7 +135,7 @@ Cloud sync is separate. When you enable it, a worker compresses the world, compu
 | Optional server | Express 5, PostgreSQL 16, node-postgres |
 | Packaging | Tauri 2, Capacitor 8, Docker |
 
-## Get started
+## 🚀 Get started
 
 ### Prerequisites
 
@@ -158,17 +172,96 @@ Open `http://localhost:5173`. The Vite dev server proxies `/api` to port 3001, s
 | `npm run desktop:dev` | Open the Tauri development window |
 | `npm run desktop:build` | Build the Windows portable EXE and NSIS installer |
 
-## Play the game
+## 🎮 Match plan: how to play
 
-1. Open the welcome screen and click **New Game**. Enter a world name and an optional numeric seed, or load an existing world from the **Data** page.
-2. Browse clubs, competitions, players, staff, referees, and national teams through the sidebar or **Global Search** at `/search`.
-3. Open any club and switch between the **Senior Squad** and **U19 Academy** tabs.
-4. Click **Simulate week** in the top bar, or enter a week count and run a batch.
-5. Watch AI deals on the **Transfers** page during weeks 18 to 21 and the off-season. Use the direct transfer modal on a profile to arrange your own move.
-6. Follow domestic cups and continental brackets. After week 34, work through the 8-week off-season and click **Start Next Season** to archive the year.
-7. Export your world from the **Data** page whenever you want a backup.
+This walkthrough follows one season from kick-off to full-time. Menu names match the buttons in the app.
 
-## Project structure
+### Kick-off: create your world
+
+1. Open the app. The welcome screen shows **Current world** and **Saved worlds**.
+2. Click **Create new world**.
+3. Enter a **World name**, for example "Premier League Glory".
+4. Keep the suggested **World seed** or click **Randomize**. Note the seed if you want to replay this exact world later.
+5. Click **Start career**. The generator builds every league, club, squad, and fixture, then opens the dashboard.
+6. Return to the welcome screen at any time and open **Saved worlds** to continue a career. Use **Switch world** in the top bar to change careers without reloading the page.
+
+A custom seed is the fastest way to share a world with a friend: send the seed, and they get the same starting universe.
+
+### The top bar, explained
+
+The top bar is your touchline. It shows the season year and current phase, a **Transfer window** badge when deals are allowed, and a global search box for players, clubs, and staff. On the right, **Switch world** returns to the career hub, and the simulation controls advance the calendar.
+
+Simulation controls change with the season phase:
+
+| Control | When it appears | What it does |
+| --- | --- | --- |
+| **Simulate week** | Regular season | Plays one week of fixtures |
+| **Simulate 3 weeks** or **Simulate 5 weeks** | Regular season | Plays a batch and shows progress |
+| **Simulate transfer week** | Transfer window | Advances one week during the window |
+| **Advance off-season week** | Off-season | Moves through the 8-week break |
+| **Start next season** | Off-season week 8 | Archives the season and starts the new campaign |
+
+### First half: weeks 1 to 17
+
+Use the early season to learn your squad. Open your club page and check the senior squad, the U19 academy, staff, and honors. Read player profiles for attributes, career history, and suspensions. Browse the fixture list and league table to see where you stand.
+
+Simulate one week at a time if you want to follow results closely, or run three-week batches when you want to move faster. Match pages show the minute-by-minute timeline, lineups, and statistics. The dashboard tracks standings and top scorers.
+
+### Transfer window: weeks 18 to 21
+
+The **Transfer window** badge appears in weeks 18 to 21. Open the **Transfers** page to see AI deals, then filter by season, window, type, or club. To make your own move, open a player or staff profile and use the direct transfer action.
+
+Keep these rules in mind:
+
+- Senior squads hold 22 to 26 players. Add depth before you sell.
+- Wage budget and club finances constrain every deal.
+- The window closes after week 21, so resolve key moves early.
+- Loans and free agents are valid ways to fill gaps without a large fee.
+
+### Second half: weeks 22 to 34
+
+The run-in decides the table. Watch suspensions, injuries, and fatigue before big matches. Rotate the squad when the calendar gets crowded, and check the U19 academy for players ready to promote.
+
+Continental and cup brackets run alongside the league. A deep cup run adds fixtures, so squad depth matters more than ever in this stretch.
+
+### Half-time: the 8-week off-season
+
+After week 34, the season enters an 8-week off-season. Use **Advance off-season week** to move through it. Contracts roll over, players retire, academy players promote, staff change clubs, and promotions and relegations reshape the leagues.
+
+This is the best time to plan the next season: review expiring contracts, clear surplus players, and decide which academy prospects deserve a senior spot. At week 8, click **Start next season** to archive the finished year and begin the new campaign.
+
+### Full-time: start the next season
+
+Starting a new season keeps your career history. Past tables, cup winners, and player records remain in the archive. Your squad, finances, and staff carry forward, with retirements and promotions applied.
+
+### Manager tips
+
+- Write down your seed. It is the only way to rebuild the exact same world.
+- Simulate weekly during transfer windows so you do not miss deals.
+- Keep at least 22 senior players. The squad cap is 26.
+- Use the Transfers filters to compare mid-season and off-season deals before you commit.
+- Check the fixture calendar before selling depth. A cup run can add matches quickly.
+- Export a `.json.gz` backup from the **Data** page before a major rebuild.
+- Use global search to find expiring contracts and free agents fast.
+
+### Page guide
+
+| Page | What you do there |
+| --- | --- |
+| Dashboard | Season status, standings snapshot, top scorers, next action |
+| Competitions | League tables, continental phases, cup brackets |
+| Clubs | Senior squad, U19 academy, staff, honors |
+| National teams | Senior and U20 squads, rankings, international fixtures |
+| Players | Attributes, career history, suspensions, transfer action |
+| Staff | Coach profiles and career paths |
+| Referees | Official profiles and card tendencies |
+| Fixtures | Calendar and results by week |
+| Transfers | AI transfer feed with season, window, type, and club filters |
+| Search | Global search across clubs, players, staff, and competitions |
+| Data | Export, import, storage usage, cloud sync, delete career |
+| World Editor | Edit the global template used for new careers |
+
+## 🧱 Project structure
 
 ```text
 global-football-database/
@@ -193,7 +286,7 @@ global-football-database/
 └── compose.yaml            local app plus Postgres on port 3001
 ```
 
-## Optional cloud sync
+## ☁️ Optional cloud sync
 
 Cloud sync moves compressed world snapshots between devices. You opt in from **Data** to **Cloud sync**. Local worlds, the simulator, and export or import work with no account and no server. The server is a snapshot store, not a game authority: it stores gzip bytes and two hashes, never interprets game state, and never deletes local saves.
 
@@ -285,13 +378,13 @@ For the restored world, `encode(sha256(state),'hex')` must equal `content_sha256
 
 To disable cloud sync, stop the server or block `/api` at the proxy. IndexedDB database `gfd` and its local worlds stay untouched. Cloud deletion never removes local data, and a failed validation never overwrites a local save. To roll back cloud data, restore a backup into a new database and repoint the server.
 
-## Privacy
+## 🔐 Privacy
 
 Local play sends nothing anywhere. No save, account, or gameplay statistic leaves your device unless you enable cloud sync, and then only the snapshots you choose to sync reach the server you configure.
 
 Offline means app assets are already available, either loaded in the tab, cached by a host, or served locally. Every local feature works with `/api` unreachable: create, simulate, switch worlds, export, import, and autosave. Sync status becomes `offline` and retries on the next local save or **Sync now**. A cold reload needs a static host or the Express app because there is no service worker shell in this phase.
 
-## Desktop, Android, and Docker
+## 📦 Desktop, Android, and Docker
 
 ### Windows desktop
 
@@ -329,7 +422,7 @@ The release workflow publishes the image to a private GitHub Container Registry 
 
 Pushing a `v*` tag runs the pipeline in `.github/workflows/release.yml`. It verifies the build and tests, then publishes a Windows installer, a Windows portable executable, an Android debug APK, and the container image. The repository is private, so releases and the image are visible only to accounts with access.
 
-## Disclaimer and license
+## ⚖️ Disclaimer and license
 
 Every player, manager, staff member, and referee is fictional and generated from deterministic seeds. Any resemblance to a real person is coincidental.
 
