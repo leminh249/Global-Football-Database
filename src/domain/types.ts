@@ -302,6 +302,20 @@ export interface SeasonAwards {
   legendTopScorer: AwardEntry[];
 }
 
+export interface TournamentXIEntry {
+  playerId: PlayerId;
+  position: Position;
+  score: number;
+  detail: string;
+}
+
+export interface TournamentXI {
+  seasonId: SeasonId;
+  competitionId: CompetitionId;
+  formation: Formation;
+  players: TournamentXIEntry[];
+}
+
 export interface NationalTeam {
   id: NationalTeamId;
   countryId: CountryId;
@@ -551,6 +565,7 @@ export interface GameState {
   seasons: Season[];
   currentSeasonId: SeasonId;
   awards?: Record<SeasonId, SeasonAwards>;
+  teamOfTournament?: Record<SeasonId, Record<CompetitionId, TournamentXI>>;
 }
 
 export interface TeamStrength {

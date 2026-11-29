@@ -566,6 +566,32 @@ describe('schema and referential integrity', () => {
     expect(parsed.envelope.career.awards?.[seasonId]?.ballonDor[0]?.personId).toBe('player:a');
   });
 
+  it('accepts team-of-tournament snapshots and states without them', () => {
+    const state = validState();
+    expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+    const seasonId = state.seasons[0].id;
+    const withXI = structuredClone(state);
+    withXI.teamOfTournament = {
+      [seasonId]: {
+        'competition:eng-premier-league': {
+          seasonId,
+          competitionId: 'competition:eng-premier-league',
+          formation: '4-5-1',
+          players: [
+            { playerId: 'player:a', position: 'GK', score: 8.4, detail: '8.40 avg rating · 0 goals · 0 assists' },
+          ],
+        },
+      },
+    };
+    expect(gameStateSchema.safeParse(withXI).success).toBe(true);
+
+    const envelope = createExportEnvelope(withXI, '0.1.0', '2026-10-29T12:00:00.000Z');
+    expect(exportEnvelopeSchema.safeParse(envelope).success).toBe(true);
+    const parsed = parseExportJson(JSON.stringify(envelope));
+    expect(parsed.envelope.career.teamOfTournament?.[seasonId]?.['competition:eng-premier-league']?.players[0]?.playerId).toBe('player:a');
+  });
+
   it('accepts transfers with optional national-team origin and destination', () => {
     const state = validState();
     const withNt = structuredClone(state);

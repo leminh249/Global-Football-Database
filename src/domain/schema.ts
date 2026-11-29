@@ -620,6 +620,20 @@ const seasonAwardsSchema = z.object({
   legendTopScorer: z.array(awardEntrySchema),
 });
 
+const tournamentXIEntrySchema = z.object({
+  playerId: idSchema,
+  position: positionSchema,
+  score: z.number().finite(),
+  detail: z.string(),
+});
+
+const tournamentXISchema = z.object({
+  seasonId: idSchema,
+  competitionId: idSchema,
+  formation: formationSchema,
+  players: z.array(tournamentXIEntrySchema),
+});
+
 const gameStateObjectSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   seed: z.string().min(1),
@@ -636,6 +650,7 @@ const gameStateObjectSchema = z.object({
   seasons: z.array(seasonSchema).min(1),
   currentSeasonId: idSchema,
   awards: z.record(z.string(), seasonAwardsSchema).optional(),
+  teamOfTournament: z.record(z.string(), z.record(z.string(), tournamentXISchema)).optional(),
 });
 
 export const gameStateSchema = gameStateObjectSchema.superRefine((state, ctx) => {
