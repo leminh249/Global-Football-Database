@@ -93,7 +93,7 @@ describe('WelcomePage', () => {
     );
 
     expect(screen.getByText('Global Football Database')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /\+ New Game/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /New Game/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Load Game/i })).toBeInTheDocument();
   });
 
@@ -104,7 +104,7 @@ describe('WelcomePage', () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /\+ New Game/i }));
+    fireEvent.click(screen.getByRole('button', { name: /New Game/i }));
     expect(screen.getByRole('heading', { name: /Create new world/i })).toBeInTheDocument();
 
     const nameInput = screen.getByLabelText(/World name/i);
@@ -138,7 +138,7 @@ describe('WelcomePage', () => {
       </MemoryRouter>,
     );
 
-    fireEvent.click(screen.getByRole('button', { name: /\+ New Game/i }));
+    fireEvent.click(screen.getByRole('button', { name: /New Game/i }));
     fireEvent.click(screen.getByRole('button', { name: /Start career/i }));
 
     await waitFor(() => {

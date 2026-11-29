@@ -70,7 +70,7 @@ describe('AppLayout', () => {
     const routerWelcome = createMemoryRouter(appRoutes, { initialEntries: ['/welcome'] });
     render(<RouterProvider router={routerWelcome} />);
     expect(screen.getByRole('heading', { name: 'Global Football Database' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /\+ New Game/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /New Game/i })).toBeInTheDocument();
   });
 
   it('renders /editor as a standalone global page without in-game sidebar or top bar', async () => {

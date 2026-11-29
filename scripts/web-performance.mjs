@@ -49,10 +49,10 @@ async function measure(label, action) {
 try {
   await measure('cold welcome', async () => {
     await page.goto(process.env.AUDIT_URL || 'http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: '+ New Game', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'New Game', exact: true }).waitFor();
   });
   const resources = await page.evaluate(() => performance.getEntriesByType('resource').filter(r => r.name.endsWith('.js')).map(r => ({ url: r.name.split('/').pop(), bytes: r.decodedBodySize })));
-  await page.getByRole('button', { name: '+ New Game', exact: true }).click();
+  await page.getByRole('button', { name: 'New Game', exact: true }).click();
   await page.getByLabel(/^World name/).fill('Performance Audit');
   await page.getByLabel('World seed', { exact: true }).fill('web-performance-audit');
   await measure('create full world and save', async () => {

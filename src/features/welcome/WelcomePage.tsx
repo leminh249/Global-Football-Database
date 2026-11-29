@@ -160,7 +160,7 @@ export function WelcomePage() {
             className="flex items-center gap-3 rounded-md bg-[var(--accent-strong)] px-4 py-3 text-left text-sm text-[var(--bg)] transition-opacity hover:opacity-90 disabled:pointer-events-none disabled:opacity-40"
           >
             <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-            + New Game
+            New Game
           </button>
 
           <button
@@ -329,7 +329,7 @@ export function WelcomePage() {
             <div className="mt-4 flex-1 overflow-y-auto pr-1">
               {savedWorlds.length === 0 ? (
                 <div className="py-12 text-center text-sm text-emerald-300/60">
-                  No saved worlds yet. Choose &quot;+ New Game&quot; to get started!
+                  No saved worlds yet. Choose &quot;New Game&quot; to get started!
                 </div>
               ) : (
                 <ul className="space-y-3">
