@@ -572,6 +572,24 @@ const internationalCycleSchema = z.object({
   u20Qualifiers: z.record(z.string(), z.array(idSchema)).optional(),
 });
 
+const awardEntrySchema = z.object({
+  personId: idSchema,
+  score: z.number().finite(),
+  detail: z.string(),
+});
+
+const seasonAwardsSchema = z.object({
+  seasonId: idSchema,
+  year: z.number().int(),
+  ballonDor: z.array(awardEntrySchema),
+  goldenBoot: z.array(awardEntrySchema),
+  youngPlayer: z.array(awardEntrySchema),
+  bestGoalkeeper: z.array(awardEntrySchema),
+  managerOfYear: z.array(awardEntrySchema),
+  legends: z.array(awardEntrySchema),
+  legendTopScorer: z.array(awardEntrySchema),
+});
+
 const gameStateObjectSchema = z.object({
   schemaVersion: z.literal(SCHEMA_VERSION),
   seed: z.string().min(1),
@@ -587,6 +605,7 @@ const gameStateObjectSchema = z.object({
   referees: z.record(z.string(), refereeSchema),
   seasons: z.array(seasonSchema).min(1),
   currentSeasonId: idSchema,
+  awards: z.record(z.string(), seasonAwardsSchema).optional(),
 });
 
 export const gameStateSchema = gameStateObjectSchema.superRefine((state, ctx) => {
