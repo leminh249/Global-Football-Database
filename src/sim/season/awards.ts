@@ -14,6 +14,12 @@ interface PlayerTally {
   assists: number;
 }
 
+interface CoachTally {
+  matches: number;
+  wins: number;
+  draws: number;
+}
+
 interface Ranked {
   personId: string;
   score: number;
@@ -49,8 +55,24 @@ function averageRating(tally: PlayerTally): number {
   return Math.round((tally.ratingSum / tally.apps) * 100) / 100;
 }
 
+function matchOutcome(match: Season['matches'][string], side: 'home' | 'away'): 'W' | 'D' | 'L' {
+  if (match.homeScore !== match.awayScore) {
+    const sideWon = side === 'home' ? match.homeScore > match.awayScore : match.awayScore > match.homeScore;
+    return sideWon ? 'W' : 'L';
+  }
+  if (match.homePenaltyScore !== null && match.awayPenaltyScore !== null
+    && match.homePenaltyScore !== match.awayPenaltyScore) {
+    const sideWon = side === 'home'
+      ? match.homePenaltyScore > match.awayPenaltyScore
+      : match.awayPenaltyScore > match.homePenaltyScore;
+    return sideWon ? 'W' : 'L';
+  }
+  return 'D';
+}
+
 export function computeSeasonAwards(state: GameState, season: Season): SeasonAwards {
   const playerTallies = new Map<string, PlayerTally>();
+  const coachTallies = new Map<string, CoachTally>();
 
   for (const match of Object.values(season.matches)) {
     for (const [playerId, rating] of Object.entries(match.playerRatings)) {
@@ -62,6 +84,18 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
       if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
       if (event.playerId) playerTally(playerTallies, event.playerId).goals += 1;
       if (event.relatedPlayerId) playerTally(playerTallies, event.relatedPlayerId).assists += 1;
+    }
+    for (const [coachId, side] of [[match.homeCoachId, 'home'], [match.awayCoachId, 'away']] as const) {
+      if (!coachId) continue;
+      let tally = coachTallies.get(coachId);
+      if (!tally) {
+        tally = { matches: 0, wins: 0, draws: 0 };
+        coachTallies.set(coachId, tally);
+      }
+      tally.matches += 1;
+      const result = matchOutcome(match, side);
+      if (result === 'W') tally.wins += 1;
+      else if (result === 'D') tally.draws += 1;
     }
   }
 
@@ -79,6 +113,25 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
     };
   });
 
+  const legends = finalize(Object.values(state.players)
+    .map((player) => {
+      const clubGoals = player.clubHistory.reduce((sum, row) => sum + row.goals, 0);
+      const clubApps = player.clubHistory.reduce((sum, row) => sum + row.appearances, 0);
+      const intlCaps = player.internationalCaps ?? 0;
+      const intlGoals = player.internationalGoals ?? 0;
+      return { personId: player.id, clubGoals, clubApps, intlCaps, intlGoals };
+    })
+    .filter((row) => row.clubGoals >= LEGEND_MIN_CLUB_GOALS
+      && row.clubApps >= LEGEND_MIN_CLUB_APPS
+      && row.intlCaps >= LEGEND_MIN_INTL_CAPS
+      && row.intlGoals >= LEGEND_MIN_INTL_GOALS)
+    .map((row) => ({
+      personId: row.personId,
+      score: row.clubGoals + row.intlGoals,
+      detail: `${row.clubApps} club apps · ${row.clubGoals} club goals · ${row.intlCaps} caps · ${row.intlGoals} goals`,
+      tie: [],
+    })), Number.POSITIVE_INFINITY);
+
   return {
     seasonId: season.id,
     year: season.year,
@@ -95,8 +148,15 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
     bestGoalkeeper: finalize(ratingRows(eligible.filter(({ personId }) => (
       state.players[personId].position === 'GK'
     )))),
-    managerOfYear: [],
-    legends: [],
-    legendTopScorer: [],
+    managerOfYear: finalize([...coachTallies.entries()]
+      .filter(([personId, tally]) => tally.matches >= AWARD_MIN_APPEARANCES && Boolean(state.staff[personId]))
+      .map(([personId, tally]) => ({
+        personId,
+        score: tally.wins * 3 + tally.draws,
+        detail: `${tally.wins} wins · ${tally.draws} draws · ${tally.matches} matches`,
+        tie: [tally.wins / tally.matches],
+      }))),
+    legends: legends,
+    legendTopScorer: legends.slice(0, 1),
   };
 }

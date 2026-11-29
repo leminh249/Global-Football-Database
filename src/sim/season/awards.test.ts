@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Match, Player, Season, Staff } from '../../domain/types';
-import { makeGameState, makeMatch, makePlayer, makeSeason } from '../../test/fixtures';
+import { makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { computeSeasonAwards } from './awards';
 
 function seasonWith(matches: Match[]): Season {
@@ -90,5 +90,81 @@ describe('computeSeasonAwards', () => {
     const season = seasonWith(matches);
     const awards = computeSeasonAwards(gameFor([keeper, striker], season), season);
     expect(awards.bestGoalkeeper.map((entry) => entry.personId)).toEqual([keeper.id]);
+  });
+
+  it('ranks managers by points with shootouts resolved and a 10-match floor', () => {
+    const coach = makeStaff({ id: 'staff:a', role: 'head_coach' });
+    const rival = makeStaff({ id: 'staff:b', role: 'head_coach' });
+    const bench = makeStaff({ id: 'staff:bench', role: 'assistant' });
+    const matches = Array.from({ length: 10 }, (_, i) => (i === 9
+      ? makeMatch({
+        id: `match:${i}`,
+        homeCoachId: coach.id,
+        awayCoachId: rival.id,
+        homeScore: 1,
+        awayScore: 1,
+        homePenaltyScore: 5,
+        awayPenaltyScore: 4,
+      })
+      : makeMatch({
+        id: `match:${i}`,
+        homeCoachId: coach.id,
+        awayCoachId: rival.id,
+        homeScore: 2,
+        awayScore: 0,
+      })));
+    matches.push(makeMatch({ id: 'match:bench', homeCoachId: bench.id, awayCoachId: rival.id }));
+    const season = seasonWith(matches);
+
+    const awards = computeSeasonAwards(gameFor([], season, [coach, rival, bench]), season);
+    expect(awards.managerOfYear[0].personId).toBe(coach.id);
+    expect(awards.managerOfYear[0].score).toBe(30);
+    expect(awards.managerOfYear.map((entry) => entry.personId)).not.toContain(bench.id);
+  });
+
+  it('awards Legendary only to players meeting all four lifetime thresholds', () => {
+    const legend = makePlayer({
+      id: 'player:legend',
+      birthDate: '1985-01-01',
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: 'club:eng-arsenal', appearances: 200, goals: 100, assists: 0 }],
+      internationalCaps: 20,
+      internationalGoals: 10,
+    });
+    const nearly = makePlayer({
+      id: 'player:nearly',
+      birthDate: '1985-01-01',
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: 'club:eng-arsenal', appearances: 200, goals: 99, assists: 0 }],
+      internationalCaps: 20,
+      internationalGoals: 10,
+    });
+    const season = seasonWith([]);
+    const awards = computeSeasonAwards(gameFor([legend, nearly], season), season);
+
+    expect(awards.legends.map((entry) => entry.personId)).toEqual([legend.id]);
+    expect(awards.legendTopScorer[0].personId).toBe(legend.id);
+    expect(awards.legendTopScorer[0].score).toBe(110);
+  });
+
+  it('produces identical results for repeated calls with the same state', () => {
+    const player = makePlayer({ id: 'player:a', birthDate: '1995-01-01' });
+    const season = seasonWith([matchAt(0, { [player.id]: 8 })]);
+    const game = gameFor([player], season);
+    expect(computeSeasonAwards(game, season)).toEqual(computeSeasonAwards(game, season));
+  });
+
+  it('counts penalty goals and their assister, and caps the Golden Boot at ten players', () => {
+    const players = Array.from({ length: 11 }, (_, i) => makePlayer({ id: `player:p${i}`, birthDate: '1995-01-01' }));
+    const [scorer, assister] = players;
+    const ratings = Object.fromEntries(players.map((player) => [player.id, 7]));
+    const events: Match['events'] = [{
+      id: 'event:pen', minute: 50, type: 'penalty_goal', playerId: scorer.id, relatedPlayerId: assister.id,
+    }];
+    const matches = Array.from({ length: 10 }, (_, i) => matchAt(i, ratings, events));
+    const season = seasonWith(matches);
+
+    const awards = computeSeasonAwards(gameFor(players, season), season);
+    expect(awards.goldenBoot).toHaveLength(10);
+    expect(awards.goldenBoot[0]).toMatchObject({ personId: scorer.id, score: 10 });
+    expect(awards.goldenBoot[1]).toMatchObject({ personId: assister.id, detail: '0 goals · 10 assists' });
   });
 });
