@@ -592,6 +592,32 @@ describe('schema and referential integrity', () => {
     expect(parsed.envelope.career.teamOfTournament?.[seasonId]?.['competition:eng-premier-league']?.players[0]?.playerId).toBe('player:a');
   });
 
+  it('preserves the historical club id on a tournament XI entry through export and import', () => {
+    const state = validState();
+    const seasonId = state.seasons[0].id;
+    const withXI = structuredClone(state);
+    withXI.teamOfTournament = {
+      [seasonId]: {
+        'competition:eng-premier-league': {
+          seasonId,
+          competitionId: 'competition:eng-premier-league',
+          formation: '4-3-3',
+          players: [
+            { playerId: 'player:a', position: 'GK', score: 8.4, detail: '8.40 avg rating · 0 goals · 0 assists' },
+          ],
+        },
+      },
+    };
+    Object.assign(withXI.teamOfTournament[seasonId]['competition:eng-premier-league'].players[0], {
+      clubId: 'club:eng-arsenal',
+    });
+
+    const envelope = createExportEnvelope(withXI, '0.1.0', '2026-10-29T12:00:00.000Z');
+    const parsed = parseExportJson(JSON.stringify(envelope));
+    const entry = parsed.envelope.career.teamOfTournament?.[seasonId]?.['competition:eng-premier-league']?.players[0] as { clubId?: string } | undefined;
+    expect(entry?.clubId).toBe('club:eng-arsenal');
+  });
+
   it('accepts transfers with optional national-team origin and destination', () => {
     const state = validState();
     const withNt = structuredClone(state);

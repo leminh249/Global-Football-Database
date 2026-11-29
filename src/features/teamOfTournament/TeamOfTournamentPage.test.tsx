@@ -21,7 +21,7 @@ const snapshots = {
       seasonId: season.id,
       competitionId: competition.id,
       formation: '4-3-3' as const,
-      players: [{ playerId: player.id, position: 'GK' as const, score: 8.4, detail: '8.40 avg rating · 0 goals · 0 assists' }],
+      players: [{ playerId: player.id, position: 'GK' as const, score: 8.4, detail: '8.40 avg rating · 0 goals · 0 assists', clubId: club.id }],
     },
   },
 };
@@ -56,6 +56,36 @@ describe('TeamOfTournamentPage', () => {
     expect(screen.getByText('ARS')).toBeInTheDocument();
     expect(screen.getByText('GK')).toBeInTheDocument();
     expect(screen.getByLabelText('Rating 8.4')).toBeInTheDocument();
+  });
+
+  it('uses the historical club from the snapshot instead of the player current club', () => {
+    const oldClub = makeClub({ id: 'club:old-team', name: 'Old Team', shortName: 'OLD', logo: '/assets/clubs/old.png' });
+    const newClub = makeClub({ id: 'club:new-team', name: 'New Team', shortName: 'NEW', logo: '/assets/clubs/new.png' });
+    const historicalSnapshots = structuredClone(snapshots);
+    Object.assign(historicalSnapshots[season.id][competition.id].players[0], { clubId: oldClub.id });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [player.id]: { ...player, clubId: newClub.id } },
+        countries: { [country.id]: country },
+        clubs: { [oldClub.id]: oldClub, [newClub.id]: newClub },
+        competitions: { [competition.id]: competition },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: historicalSnapshots,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    expect(screen.getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'New Team logo' })).not.toBeInTheDocument();
+    expect(screen.getByText('OLD')).toBeInTheDocument();
+    expect(screen.queryByText('NEW')).not.toBeInTheDocument();
   });
 
   it('shows the empty state when no snapshots exist', () => {
@@ -201,6 +231,7 @@ describe('TeamOfTournamentPage', () => {
                 position: FORMATION_SLOTS['4-3-3'][index],
                 score: index === 9 ? 9.1 : 7.8,
                 detail: `${index === 9 ? '9.10' : '7.80'} avg rating · ${index === 9 ? 18 : 1} goals · ${index === 8 ? 11 : 0} assists`,
+                clubId: p.clubId ?? undefined,
               })),
             },
             [otherCompetition.id]: {
@@ -212,6 +243,7 @@ describe('TeamOfTournamentPage', () => {
                 position: FORMATION_SLOTS['3-5-2'][index],
                 score: 8.2,
                 detail: '8.20 avg rating · 4 goals · 3 assists',
+                clubId: clubB.id,
               })),
             },
           },

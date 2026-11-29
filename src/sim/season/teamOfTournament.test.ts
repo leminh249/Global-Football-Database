@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FORMATION_SLOTS } from '../../domain/constants';
 import type { Match, Player } from '../../domain/types';
-import { makeCompetition, makeGameState, makeMatch, makePlayer, makeSeason } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeGameState, makeMatch, makePlayer, makeSeason } from '../../test/fixtures';
 import { computeTeamOfTournament, TEAM_XI_MIN_APPEARANCES } from './teamOfTournament';
 
 const LEAGUE = 'competition:eng-premier-league';
@@ -204,5 +204,61 @@ describe('computeTeamOfTournament', () => {
     const roster = playersFor(FORMATION_SLOTS['4-3-3']);
     const { game, season } = worldFor(roster, matchesFor(LEAGUE, roster, 3));
     expect(computeTeamOfTournament(game, season)).toEqual(computeTeamOfTournament(game, season));
+  });
+
+  const HISTORICAL_CLUB = 'club:old-team';
+  const CURRENT_CLUB = 'club:new-team';
+
+  function clubMatches(competitionId: string, sideId: string, roster: Player[]): Match[] {
+    return Array.from({ length: TEAM_XI_MIN_APPEARANCES }, (_, week) => makeMatch({
+      id: `match:${competitionId}:club:${week}`,
+      competitionId,
+      homeClubId: sideId,
+      awayClubId: 'club:opponent',
+      homeLineup: {
+        formation: '4-3-3',
+        starters: roster.map((player) => player.id),
+        bench: [],
+        captainId: roster[0].id,
+      },
+      playerRatings: Object.fromEntries(roster.map((player) => [player.id, 7])),
+    }));
+  }
+
+  function withClubs<T extends { clubs: Record<string, ReturnType<typeof makeClub>> }>(game: T): T {
+    game.clubs = {
+      [HISTORICAL_CLUB]: makeClub({ id: HISTORICAL_CLUB, name: 'Old Team' }),
+      [CURRENT_CLUB]: makeClub({ id: CURRENT_CLUB, name: 'New Team' }),
+    };
+    return game;
+  }
+
+  it('records the club that fielded the player in this competition, not his current club', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3']).map((player) => ({
+      ...player,
+      clubId: CURRENT_CLUB,
+      clubHistory: [{
+        seasonId: 'season:2025-26', clubId: CURRENT_CLUB, appearances: 30, goals: 0, assists: 0,
+      }],
+    }));
+    const { game, season } = worldFor(roster, clubMatches(LEAGUE, HISTORICAL_CLUB, roster));
+    const xi = computeTeamOfTournament(withClubs(game), season)[LEAGUE];
+
+    expect(xi.players.every((entry) => entry.clubId === HISTORICAL_CLUB)).toBe(true);
+  });
+
+  it('falls back to that season club history for international competitions', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3']).map((player) => ({
+      ...player,
+      clubId: CURRENT_CLUB,
+      clubHistory: [
+        { seasonId: 'season:2025-26', clubId: HISTORICAL_CLUB, appearances: 20, goals: 0, assists: 0 },
+        { seasonId: 'season:2024-25', clubId: CURRENT_CLUB, appearances: 30, goals: 0, assists: 0 },
+      ],
+    }));
+    const { game, season } = worldFor(roster, clubMatches(U20, 'nt:senior:country:eng', roster));
+    const xi = computeTeamOfTournament(withClubs(game), season)[U20];
+
+    expect(xi.players.every((entry) => entry.clubId === HISTORICAL_CLUB)).toBe(true);
   });
 });

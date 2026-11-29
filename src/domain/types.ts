@@ -307,6 +307,8 @@ export interface TournamentXIEntry {
   position: Position;
   score: number;
   detail: string;
+  /** Club that fielded the player in this competition and season; absent on older snapshots. */
+  clubId?: ClubId;
 }
 
 export interface TournamentXI {

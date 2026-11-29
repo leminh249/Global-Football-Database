@@ -181,7 +181,7 @@ export function TeamOfTournamentPage() {
         representationCounts.set(country.id, current);
       }
     } else {
-      const club = player?.clubId ? game.clubs[player.clubId] : undefined;
+      const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
       if (club) {
         const current = representationCounts.get(club.id) ?? {
           id: club.id,
@@ -214,7 +214,7 @@ export function TeamOfTournamentPage() {
   const inspectedPlayer = activeInspectedEntry
     ? game.players[activeInspectedEntry.playerId]
     : undefined;
-  const inspectedClub = inspectedPlayer?.clubId ? game.clubs[inspectedPlayer.clubId] : undefined;
+  const inspectedClub = activeInspectedEntry?.clubId ? game.clubs[activeInspectedEntry.clubId] : undefined;
   const inspectedCountry = inspectedPlayer?.nationalityId
     ? game.countries[inspectedPlayer.nationalityId]
     : undefined;
@@ -375,7 +375,7 @@ export function TeamOfTournamentPage() {
                     const country = player?.nationalityId
                       ? game.countries[player.nationalityId]
                       : undefined;
-                    const club = player?.clubId ? game.clubs[player.clubId] : undefined;
+                    const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
                     const parsed = parseTournamentDetail(entry.detail);
                     const isMvp = mvpEntry?.playerId === entry.playerId;
 

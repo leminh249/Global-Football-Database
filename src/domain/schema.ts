@@ -625,6 +625,7 @@ const tournamentXIEntrySchema = z.object({
   position: positionSchema,
   score: z.number().finite(),
   detail: z.string(),
+  clubId: idSchema.optional(),
 });
 
 const tournamentXISchema = z.object({

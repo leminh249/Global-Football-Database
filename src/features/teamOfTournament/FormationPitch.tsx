@@ -92,7 +92,7 @@ export function FormationPitch({
         {positioned.map(({ entry, slot, slotIndex }) => {
           const player = game.players[entry.playerId];
           const country = player?.nationalityId ? game.countries[player.nationalityId] : undefined;
-          const club = player?.clubId ? game.clubs[player.clubId] : undefined;
+          const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
           const parsed = parseTournamentDetail(entry.detail);
           const isMvp = mvpPlayerId !== null && entry.playerId === mvpPlayerId;
           const isSelected = selectedPlayerId === entry.playerId;
