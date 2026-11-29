@@ -15,7 +15,8 @@ export type Confederation = 'UEFA' | 'CONMEBOL' | 'CONCACAF' | 'CAF' | 'AFC' | '
 export type NationalTeamTier = 'senior' | 'u20';
 export type NationalTeamStrengthTier = 'strong' | 'average' | 'weak';
 export type Position = 'GK' | 'CB' | 'LB' | 'RB' | 'DM' | 'CM' | 'AM' | 'LW' | 'RW' | 'ST';
-export type Formation = '4-3-3' | '4-2-3-1' | '4-4-2' | '3-5-2' | '5-3-2' | '4-1-4-1';
+export type Formation = '4-3-3' | '4-2-3-1' | '4-4-2' | '3-5-2' | '5-3-2' | '4-1-4-1'
+  | '4-5-1' | '4-4-1-1' | '4-3-2-1' | '4-2-1-3' | '4-3-1-2' | '5-4-1';
 export type Foot = 'left' | 'right' | 'both';
 export type CompetitionType =
   | 'league'

@@ -5,7 +5,8 @@ import { generateClubStaff } from '../generation/staff';
 import { generateSquad, generateYouthSquad } from '../generation/players';
 import { selectLineup } from './lineup';
 import { makeClub, makePlayer, makeStaff } from '../../test/fixtures';
-import type { Position } from '../../domain/types';
+import { FORMATION_SLOTS } from '../../domain/constants';
+import type { Formation, Position } from '../../domain/types';
 
 const club = loadClubs().find((c) => c.id === 'club:eng-arsenal')!;
 const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
@@ -220,5 +221,27 @@ describe('selectLineup', () => {
     expect(lineup.absences).toEqual([
       { playerId: squad[0].id, reason: 'suspended', detail: 'Intl ban (1m)' },
     ]);
+  });
+
+  it('supports twelve formations with valid 11-slot lineups', () => {
+    const formations = Object.keys(FORMATION_SLOTS) as Formation[];
+    expect(formations).toHaveLength(12);
+
+    for (const formation of formations) {
+      const slots = FORMATION_SLOTS[formation];
+      expect(slots).toHaveLength(11);
+      expect(slots.filter((slot) => slot === 'GK')).toHaveLength(1);
+
+      const squad = generateSquad({ club, countries, namePools, rng: createRng(`squad-${formation}`), seasonYear: 2025 });
+      const staff = [makeStaff({ clubId: club.id, preferredFormation: formation })];
+      const lineup = selectLineup({
+        club,
+        players: squad,
+        staff,
+        formation,
+        rng: createRng(`lineup-${formation}`),
+      });
+      expect(lineup.starters).toHaveLength(11);
+    }
   });
 });

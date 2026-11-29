@@ -16,7 +16,10 @@ const confederationSchema = z.enum(['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC'
 const nationalTeamTierSchema = z.enum(['senior', 'u20']);
 const nationalTeamStrengthTierSchema = z.enum(['strong', 'average', 'weak']);
 const positionSchema = z.enum(['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST']);
-const formationSchema = z.enum(['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '4-1-4-1']);
+const formationSchema = z.enum([
+  '4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '4-1-4-1',
+  '4-5-1', '4-4-1-1', '4-3-2-1', '4-2-1-3', '4-3-1-2', '5-4-1',
+]);
 const footSchema = z.enum(['left', 'right', 'both']);
 const competitionTypeSchema = z.enum([
   'league',
