@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadCountries } from '../../data/seedData';
 import type { Club, GameState, NationalTeam, Season, Staff } from '../../domain/types';
 import { ELITE_COACHING_NATIONS } from '../generation/staff';
@@ -140,6 +140,46 @@ function makeMinimalState(): GameState {
 }
 
 describe('sim/international/staff', () => {
+  it('gives most newly generated national staff previous jobs instead of making every replacement a career debut', () => {
+    const state = makeMinimalState();
+    state.staff = {};
+    ensureNationalTeamStaff(state, createRng('experienced-national-staff'), 2025);
+    const members = Object.values(state.staff);
+    const experienced = members.filter(member => member.clubHistory.length > 0);
+    expect(experienced.length / members.length).toBeGreaterThan(0.8);
+    expect(members.every(member => member.nationalTeamHistory?.length === 1)).toBe(true);
+  });
+
+  it.each([
+    { role: 'head_coach', hireExisting: false }, { role: 'head_coach', hireExisting: true },
+    { role: 'assistant', hireExisting: false }, { role: 'assistant', hireExisting: true },
+  ] as const)('records summer $role appointments in the coming season (hire existing: $hireExisting)', ({ role, hireExisting }) => {
+    const state = makeMinimalState();
+    state.seasons[0].phase = 'offseason';
+    state.seasons[0].offseasonWeek = 7;
+    const team = state.nationalTeams!['nt:senior:country:eng'];
+    state.nationalTeams = { [team.id]: team };
+    const occupied = {
+      ...state.staff['staff:club-coach-1'], id: 'staff:occupied', clubId: null,
+      nationalTeamId: team.id, nationalityId: 'country:fra',
+      role: role === 'head_coach' ? 'assistant' as const : 'head_coach' as const,
+    };
+    state.staff[occupied.id] = occupied;
+    if (role === 'head_coach') team.assistantCoachId = occupied.id;
+    else team.headCoachId = occupied.id;
+    const rng = createRng('summer-national-appointments');
+    vi.spyOn(rng, 'chance').mockReturnValue(hireExisting);
+    ensureNationalTeamStaff(state, rng, 2025);
+    const member = state.staff[(role === 'head_coach' ? team.headCoachId : team.assistantCoachId)!];
+    expect(member.nationalTeamHistory).toEqual([{ seasonId: 'season:2026-27', nationalTeamId: team.id, role }]);
+    if (hireExisting) {
+      expect(member.id).toBe(role === 'head_coach' ? 'staff:club-coach-1' : 'staff:club-asst-1');
+      const replacement = Object.values(state.staff).find(candidate => candidate.clubId === 'club:test-fc' && candidate.role === role)!;
+      expect(replacement.clubHistory.filter(entry => entry.seasonId === 'season:2026-27')).toEqual([{ seasonId: 'season:2026-27', clubId: 'club:test-fc', role }]);
+      expect(replacement.clubHistory.filter(entry => entry.clubId === 'club:test-fc')).toEqual([{ seasonId: 'season:2026-27', clubId: 'club:test-fc', role }]);
+    }
+  });
+
   it('assigns head coach and assistant to every active NT and skips inactive NTs', () => {
     const state = makeMinimalState();
     ensureNationalTeamStaff(state, createRng('staff-seed-1'), 2025);
@@ -268,6 +308,31 @@ describe('sim/international/staff', () => {
     expect(engTeam.headCoachId).not.toBe(oldCoachId);
     expect(state.staff[oldCoachId].nationalTeamId).toBeNull();
     expect(state.staff[engTeam.headCoachId!].nationalTeamId).toBe(engTeam.id);
+  });
+
+  it.each([false, true])('removes unstarted national history for both departing roles during summer (retired: %s)', (retired) => {
+    const state = makeMinimalState();
+    ensureNationalTeamStaff(state, createRng('summer-contracts'), 2025);
+    const team = state.nationalTeams!['nt:senior:country:eng'];
+    state.nationalTeams = { [team.id]: team };
+    state.seasons[0].phase = 'offseason';
+    state.seasons[0].offseasonWeek = 8;
+    const departing = [state.staff[team.headCoachId!], state.staff[team.assistantCoachId!]];
+    for (const member of departing) {
+      member.contractUntilSeason = 2026;
+      member.retired = retired;
+      member.nationalTeamHistory = [
+        { seasonId: 'season:2025-26', nationalTeamId: team.id, role: member.role },
+        { seasonId: 'season:2026-27', nationalTeamId: team.id, role: member.role },
+      ];
+    }
+    const rng = createRng('summer-contracts-expire');
+    vi.spyOn(rng, 'chance').mockReturnValue(false);
+    processNationalStaffContracts(state, rng, 2026);
+    for (const member of departing) {
+      expect(member.nationalTeamId).toBeNull();
+      expect(member.nationalTeamHistory).toEqual([{ seasonId: 'season:2025-26', nationalTeamId: team.id, role: member.role }]);
+    }
   });
 
   it('clears orphaned nationalTeamId pointers and removes unstarted next-season clubHistory when poaching in offseason', () => {

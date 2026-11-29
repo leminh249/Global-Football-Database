@@ -3,6 +3,7 @@ import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import { FORMATION_SLOTS } from '../../domain/constants';
 import { buildDisplayName } from '../../domain/personName';
 import type { Club } from '../../domain/types';
+import { makeStaff } from '../../test/fixtures';
 import { createRng } from '../rng';
 import {
   ELITE_COACHING_NATIONS,
@@ -230,6 +231,42 @@ describe('generateClubStaff', () => {
       expect(['head_coach', 'assistant']).toContain(entry.role);
       expect(clubs.some((c) => c.id === entry.clubId)).toBe(true);
     }
+  });
+
+  it.each(['head_coach', 'assistant'] as const)('occasionally starts a 50-year-old %s career without previous jobs', (role) => {
+    const member = makeStaff({ birthDate: '1975-01-01', role, clubId: club.id, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, role }] });
+    let debutants = 0;
+    for (let i = 0; i < 500; i += 1) {
+      const rngSeed = `late-staff-debut-${role}-${i}`;
+      const result = seedPreCareerStaffHistory(member, clubs, createRng(rngSeed), 2025);
+      if (result.clubHistory.length === 1) {
+        debutants += 1;
+        expect(result.clubHistory).toEqual(member.clubHistory);
+        expect(seedPreCareerStaffHistory(member, clubs, createRng(rngSeed), 2025)).toEqual(result);
+      }
+    }
+    expect(debutants).toBeGreaterThan(0);
+    expect(debutants).toBeLessThan(35);
+  });
+
+  it('occasionally generates a coaching career with years away between jobs', () => {
+    const member = makeStaff({ birthDate: '1975-01-01', clubId: club.id, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, role: 'head_coach' }] });
+    let careersWithBreaks = 0;
+    let sawThreeYearBreak = false;
+    let sawBreakBeforeCurrentJob = false;
+    for (let i = 0; i < 1000; i += 1) {
+      const result = seedPreCareerStaffHistory(member, clubs, createRng(`staff-break-${i}`), 2025);
+      const years = result.clubHistory.map(entry => Number(entry.seasonId.slice(7, 11)));
+      const gaps = years.slice(1).map((year, index) => year - years[index]);
+      if (gaps.some(gap => gap > 1)) careersWithBreaks += 1;
+      if (gaps.some(gap => gap === 4)) sawThreeYearBreak = true;
+      if (gaps.at(-1) === 4) sawBreakBeforeCurrentJob = true;
+      expect(years.at(-1)).toBe(2025);
+    }
+    expect(careersWithBreaks).toBeGreaterThan(0);
+    expect(careersWithBreaks).toBeLessThan(200);
+    expect(sawThreeYearBreak).toBe(true);
+    expect(sawBreakBeforeCurrentJob).toBe(true);
   });
 
   it('produces realistic occasional hyphenated surnames for club staff without flooding clubs', () => {

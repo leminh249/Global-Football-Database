@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { NationalTeam, TransferWindow } from '../../domain/types';
 import { gameStateSchema } from '../../domain/schema';
 import { loadCountries } from '../../data/seedData';
-import { makeCompetition, makeFixture, makeGameState, makeSeason, makeStaff } from '../../test/fixtures';
+import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { createRng } from '../rng';
 import { runStaffMarket } from '../transfers/ai';
 import { advanceMidseasonWeek } from '../season/midseason';
@@ -43,10 +43,35 @@ function tournamentGame() {
 }
 
 describe('post-tournament national coach review', () => {
+  it('dates missing national staff hired in the first summer week to the coming season', () => {
+    const { state, season } = tournamentGame();
+    state.staff = {};
+    state.competitions = {};
+    season.fixtures = [];
+    season.continentalStages = {};
+    season.offseasonWeek = 0;
+    for (const team of Object.values(state.nationalTeams!)) {
+      team.headCoachId = null;
+      team.assistantCoachId = null;
+      for (let i = 0; i < 23; i += 1) {
+        const player = makePlayer({ id: `player:${team.id}:${i}`, clubId: null, nationalityId: team.countryId, position: i < 3 ? 'GK' : 'CM' });
+        state.players[player.id] = player;
+      }
+    }
+    advanceOffseasonWeek(state);
+    const history = Object.values(state.staff).flatMap(member => member.nationalTeamHistory ?? []);
+    expect(history.length).toBeGreaterThan(0);
+    expect(history.every(entry => entry.seasonId === 'season:2026-27')).toBe(true);
+  });
+
   it.each(['midseason', 'offseason'] as TransferWindow[])('replaces a coach after a completed tournament during %s', (window) => {
     const { state, season, teams, rng } = tournamentGame();
     season.phase = window;
     const oldHead = teams[0].headCoachId!;
+    state.staff[oldHead].nationalTeamHistory = [
+      { seasonId: 'season:2025-26', nationalTeamId: teams[0].id, role: 'head_coach' },
+      ...(window === 'offseason' ? [{ seasonId: 'season:2026-27', nationalTeamId: teams[0].id, role: 'head_coach' as const }] : []),
+    ];
     const assistant = teams[0].assistantCoachId;
     const transfers = runStaffMarket(state, rng, window, 7);
 
@@ -54,6 +79,9 @@ describe('post-tournament national coach review', () => {
     expect(teams[0].assistantCoachId).toBe(assistant);
     expect(teams[1].headCoachId).toBe('staff:fra');
     expect(state.staff[oldHead].nationalTeamId).toBeNull();
+    expect(state.staff[oldHead].nationalTeamHistory).toEqual([
+      { seasonId: 'season:2025-26', nationalTeamId: teams[0].id, role: 'head_coach' },
+    ]);
     expect(season.freeAgentStaffIds).toContain(oldHead);
     const replacement = state.staff[teams[0].headCoachId!];
     expect(replacement.nationalTeamId).toBe(teams[0].id);

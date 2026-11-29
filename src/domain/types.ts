@@ -489,6 +489,8 @@ export interface Match {
   awayLineup: Lineup;
   homeCoachId: StaffId;
   awayCoachId: StaffId;
+  homeAssistantCoachId?: StaffId;
+  awayAssistantCoachId?: StaffId;
   refereeId: RefereeId;
   events: MatchEvent[];
   stats: { home: MatchStats; away: MatchStats };

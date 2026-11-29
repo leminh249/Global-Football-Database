@@ -518,8 +518,10 @@ describe('runStaffMarket', () => {
     expect(historyEntry?.goals).toBe(9);
   });
 
-  it('allows a high-reputation club to poach an employed head coach and leaves no club coachless', () => {
+  it.each(['midseason', 'offseason'] as const)('preserves outgoing coach and promoted assistant history when poaching during %s', (window) => {
     const game = gameWith(22, 22, 0);
+    game.seasons[0].phase = window;
+    game.seasons[0].offseasonWeek = window === 'offseason' ? 1 : 0;
     game.clubs[clubA.id].reputation = 85;
     game.clubs[clubB.id].reputation = 60;
 
@@ -528,12 +530,14 @@ describe('runStaffMarket', () => {
       clubId: clubB.id,
       role: 'head_coach',
       salary: 200_000,
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: clubB.id, role: 'head_coach' }],
     });
     const assistantB = makeStaff({
       id: 'staff:asst-b',
       clubId: clubB.id,
       role: 'assistant',
       salary: 100_000,
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: clubB.id, role: 'assistant' }],
     });
     const freeCoach = makeStaff({
       id: 'staff:free-replacement',
@@ -548,12 +552,17 @@ describe('runStaffMarket', () => {
     game.seasons[0].freeAgentStaffIds = [freeCoach.id];
 
     // Club A has no head coach
-    const transfers = runStaffMarket(game, deterministicRng(), 'offseason');
+    const transfers = runStaffMarket(game, deterministicRng(), window);
 
     // Head coach was poached from Club B to Club A
     const poached = transfers.find((t) => t.staffId === coachB.id && t.fromClubId === clubB.id && t.toClubId === clubA.id);
     expect(poached).toBeDefined();
     expect(game.staff[coachB.id].clubId).toBe(clubA.id);
+    if (window === 'midseason') {
+      expect(coachB.clubHistory).toContainEqual({ seasonId: 'season:2025-26', clubId: clubB.id, role: 'head_coach' });
+      expect(coachB.clubHistory).toContainEqual({ seasonId: 'season:2025-26', clubId: clubA.id, role: 'head_coach' });
+      expect(assistantB.clubHistory).toContainEqual({ seasonId: 'season:2025-26', clubId: clubB.id, role: 'assistant' });
+    }
 
     // Club B is NOT left without a head coach (either assistant promoted or free replacement hired)
     const clubBCoaches = Object.values(game.staff).filter((s) => s.clubId === clubB.id && s.role === 'head_coach');
@@ -645,9 +654,15 @@ describe('runStaffMarket', () => {
     return { game, coach };
   }
 
-  it('lets a club sign a head coach away from a national team and refills the national team', () => {
+  it.each(['midseason', 'offseason'] as const)('keeps national history accurate when a club poaches its coach during %s', (window) => {
     const { game, coach } = gameWithNationalCoach();
-    const transfers = runStaffMarket(game, createRng('nt-poach-2'), 'midseason');
+    game.seasons[0].phase = window;
+    game.seasons[0].offseasonWeek = window === 'offseason' ? 7 : 0;
+    coach.nationalTeamHistory = [{ seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:bra', role: 'head_coach' }];
+    if (window === 'offseason') {
+      coach.nationalTeamHistory.push({ seasonId: 'season:2026-27', nationalTeamId: 'nt:senior:country:bra', role: 'head_coach' });
+    }
+    const transfers = runStaffMarket(game, createRng('nt-poach-2'), window);
 
     const move = transfers.find((t) => (
       t.staffId === coach.id && t.fromNationalTeamId === 'nt:senior:country:bra' && t.toClubId === clubA.id
@@ -655,6 +670,11 @@ describe('runStaffMarket', () => {
     expect(move).toBeDefined();
     expect(game.staff[coach.id].clubId).toBe(clubA.id);
     expect(game.staff[coach.id].nationalTeamId).toBeNull();
+    if (window === 'midseason') {
+      expect(coach.nationalTeamHistory).toContainEqual({ seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:bra', role: 'head_coach' });
+    } else {
+      expect(coach.nationalTeamHistory).toEqual([{ seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:bra', role: 'head_coach' }]);
+    }
     expect(game.nationalTeams!['nt:senior:country:bra'].headCoachId).toBeTruthy();
     expect(game.nationalTeams!['nt:senior:country:bra'].headCoachId).not.toBe(coach.id);
     for (const member of Object.values(game.staff)) {

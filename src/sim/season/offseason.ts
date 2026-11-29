@@ -159,7 +159,7 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
       // Even-year continental U-19/U-20 championships qualify for the next odd-year U-20 World Cup.
       const u20EditionYear = summerYear % 2 === 0 ? summerYear + 1 : summerYear;
       refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes, u20EditionYear);
-      ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:summer-nt-staff`), season.year);
+      ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:summer-nt-staff`), summerYear);
       initializeSummerTournaments(state, season, createRng(`${state.seed}:${season.id}:summer-tournaments`));
     }
   }

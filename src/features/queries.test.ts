@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../domain/types';
+import { gameStateSchema } from '../domain/schema';
 import {
   makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer,
   makeReferee, makeSeason, makeStaff, makeStanding,
@@ -767,6 +768,22 @@ describe('international history and honors read models', () => {
     ];
     expect(getStaffNationalHonors(intlState, headCoach.id)).toEqual(expected);
     expect(getStaffNationalHonors(intlState, assistantCoach.id)).toEqual(expected);
+  });
+
+  it('keeps summer assistant honors through save/load and departure without backdating employment history', () => {
+    const state = structuredClone(intlState);
+    const assistant = state.staff[assistantCoach.id];
+    assistant.nationalTeamId = null;
+    assistant.nationalTeamHistory = [];
+    const match = state.seasons[0].matches[seniorMatch2025.id];
+    Object.assign(match, { homeAssistantCoachId: assistant.id });
+    state.seasons[0].matches = { [match.id]: { ...match, homeLineup: makeMatch().homeLineup, awayLineup: makeMatch().awayLineup } };
+    const restored = gameStateSchema.parse(JSON.parse(JSON.stringify(state)));
+    expect(getStaffNationalHonors(restored, assistant.id)).toEqual([
+      expect.objectContaining({ competitionId: worldCup.id, seasonId: 'season:2025-26', placement: 'winner' }),
+    ]);
+    expect(assistant.nationalTeamHistory).toEqual([]);
+    expect(getStaffNationalTeamIds(restored, assistant.id)).toContain('nt:senior:country:eng');
   });
 
   it('resolves national team IDs for players and staff', () => {

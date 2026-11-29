@@ -96,11 +96,16 @@ export function getReferee(state: GameState, refereeId: RefereeId): Referee | nu
   return state.referees[refereeId] ?? null;
 }
 
-// Club employment in the summer belongs to the coming domestic season.
-export function getClubHistorySeasonId(season: Season): SeasonId {
+// Summer employment belongs to the coming season once offseason processing starts.
+export function getEmploymentSeasonYear(season: Season): number {
   return season.phase === 'offseason' && season.offseasonWeek > 0
-    ? seasonIdFor(season.year + 1)
-    : season.id;
+    ? season.year + 1
+    : season.year;
+}
+
+export function getClubHistorySeasonId(season: Season): SeasonId {
+  const year = getEmploymentSeasonYear(season);
+  return year === season.year ? season.id : seasonIdFor(year);
 }
 
 export function getActiveNationalTeamId(state: GameState, member: Staff): NationalTeamId | null {

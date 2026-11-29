@@ -813,15 +813,16 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
         }
       }
 
-      const sides: Array<{ ntId: NationalTeamId; lineup: Match['homeLineup']; coachId: StaffId }> = [];
-      if (homeIsNt) sides.push({ ntId: match.homeClubId, lineup: match.homeLineup, coachId: match.homeCoachId });
-      if (awayIsNt) sides.push({ ntId: match.awayClubId, lineup: match.awayLineup, coachId: match.awayCoachId });
+      const sides: Array<{ ntId: NationalTeamId; lineup: Match['homeLineup']; coachIds: Array<StaffId | undefined> }> = [];
+      if (homeIsNt) sides.push({ ntId: match.homeClubId, lineup: match.homeLineup, coachIds: [match.homeCoachId, match.homeAssistantCoachId] });
+      if (awayIsNt) sides.push({ ntId: match.awayClubId, lineup: match.awayLineup, coachIds: [match.awayCoachId, match.awayAssistantCoachId] });
 
-      for (const { ntId, lineup, coachId } of sides) {
+      for (const { ntId, lineup, coachIds } of sides) {
         const tier = tierForNationalTeam(state, ntId);
         const tournamentKey = `${season.id}|${match.competitionId}|${ntId}`;
 
-        if (coachId) {
+        for (const coachId of coachIds) {
+          if (!coachId) continue;
           let set = staffTournaments.get(coachId);
           if (!set) {
             set = new Set();

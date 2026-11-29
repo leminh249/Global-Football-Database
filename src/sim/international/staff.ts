@@ -1,6 +1,7 @@
 import { loadNamePools } from '../../data/namePools';
 import { FORMATION_SLOTS } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
+import { currentSeason, getEmploymentSeasonYear } from '../../domain/selectors';
 import type {
   Country,
   CountryId,
@@ -13,9 +14,10 @@ import type {
   StaffId,
 } from '../../domain/types';
 import { generatePersonName } from '../generation/names';
-import { removeUpcomingClubHistory } from '../season/lifecycle';
+import { seedPreCareerStaffHistory } from '../generation/staff';
+import { recordStaffSeasonHistory, removeUpcomingStaffHistory } from '../season/lifecycle';
 import { foreignCoachSourceWeights, getNationalCoachPolicy } from './coachPolicy';
-import type { Rng } from '../rng';
+import { createRng, type Rng } from '../rng';
 
 type StaffRole = Staff['role'];
 
@@ -118,7 +120,7 @@ function generateNationalStaffMember(
     team.strengthTier === 'strong' ? 350_000 : team.strengthTier === 'average' ? 140_000 : 50_000;
   const salary = Math.round((salaryBase * (role === 'head_coach' ? 1 : 0.45)) / 1000) * 1000;
 
-  return {
+  return seedPreCareerStaffHistory({
     id,
     clubId: null,
     nationalTeamId: team.id,
@@ -137,7 +139,7 @@ function generateNationalStaffMember(
     contractUntilSeason: seasonYear + rng.int(2, 4),
     clubHistory: [],
     nationalTeamHistory: [{ seasonId, nationalTeamId: team.id, role }],
-  };
+  }, Object.values(state.clubs), createRng(`${state.seed}:staff-history:${id}`), seasonYear);
 }
 
 function tryHireExistingStaff(
@@ -174,8 +176,9 @@ function tryHireExistingStaff(
   if (!chosen) return null;
 
   const previousClubId = chosen.clubId;
+  recordStaffSeasonHistory(state, chosen);
   const season = state.seasons.find((s) => s.id === state.currentSeasonId);
-  if (previousClubId && season) removeUpcomingClubHistory(chosen, season, previousClubId);
+  if (season) removeUpcomingStaffHistory(chosen, season);
   chosen.clubId = null;
   chosen.nationalTeamId = team.id;
   chosen.contractUntilSeason = seasonYear + rng.int(2, 4);
@@ -206,7 +209,7 @@ function tryHireExistingStaff(
         repId = `${baseId}-${idx}`;
         idx += 1;
       }
-      state.staff[repId] = {
+      state.staff[repId] = seedPreCareerStaffHistory({
         id: repId,
         clubId: club.id,
         nationalTeamId: null,
@@ -229,7 +232,7 @@ function tryHireExistingStaff(
         salary: Math.max(15_000, Math.round((club.wageBudget * (role === 'head_coach' ? 0.02 : 0.01)) / 1000) * 1000),
         contractUntilSeason: seasonYear + rng.int(1, 3),
         clubHistory: [{ seasonId, clubId: club.id, role }],
-      };
+      }, Object.values(state.clubs).filter(candidate => candidate.id !== club.id), createRng(`${state.seed}:staff-history:${repId}`), seasonYear);
     }
   }
 
@@ -243,6 +246,7 @@ export function ensureNationalTeamStaff(
   excludedStaffIds: ReadonlySet<StaffId> = new Set(),
 ): void {
   if (!state.nationalTeams) return;
+  seasonYear = Math.max(seasonYear, getEmploymentSeasonYear(currentSeason(state)));
   const namePools = loadNamePools();
 
   const teams = Object.values(state.nationalTeams).sort((a, b) =>
@@ -312,7 +316,10 @@ export function processNationalStaffContracts(
       if (!staffId) continue;
       const member = state.staff[staffId];
       if (!member || member.retired) {
-        if (member) member.nationalTeamId = null;
+        if (member) {
+          removeUpcomingStaffHistory(member, currentSeason(state));
+          member.nationalTeamId = null;
+        }
         team[key] = null;
         continue;
       }
@@ -322,6 +329,7 @@ export function processNationalStaffContracts(
           member.contractUntilSeason = seasonYear + rng.int(2, 4);
           assignedStaffIds.add(member.id);
         } else {
+          removeUpcomingStaffHistory(member, currentSeason(state));
           member.nationalTeamId = null;
           team[key] = null;
           departedIds.add(member.id);

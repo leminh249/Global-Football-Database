@@ -47,6 +47,10 @@ export function seedPreCareerHistory(
   if (!Number.isFinite(age) || age < MIN_HISTORY_AGE) {
     return { ...player, clubHistory: [], transferHistory: [] };
   }
+  // Late professional debuts exist, but become much rarer with age.
+  if (rng.chance(age < 25 ? 0.03 : age < 30 ? 0.01 : 0.002)) {
+    return { ...player, clubHistory: [], transferHistory: [] };
+  }
 
   const pastYears = Math.min(MAX_HISTORY_YEARS, age - DEBUT_AGE);
   if (pastYears <= 0) {
@@ -59,10 +63,17 @@ export function seedPreCareerHistory(
   const rating = getOverallRating(player);
 
   // Divide past years into 1-3 distinct stints of 2-4 seasons each
-  const stints: Array<{ club: Club; seasons: number }> = [];
-  let remainingYears = pastYears;
+  const stints: Array<{ club: Club; seasons: number; gapBefore: number }> = [];
+  const gapBeforeCurrent = pastYears > 1 && rng.chance(0.05)
+    ? rng.int(1, Math.min(3, pastYears - 1))
+    : 0;
+  let remainingYears = pastYears - gapBeforeCurrent;
 
   while (remainingYears > 0) {
+    const gapBefore = stints.length > 0 && remainingYears > 1 && rng.chance(0.05)
+      ? rng.int(1, Math.min(3, remainingYears - 1))
+      : 0;
+    remainingYears -= gapBefore;
     const stintLength = Math.min(remainingYears, rng.int(2, 4));
     remainingYears -= stintLength;
 
@@ -83,7 +94,7 @@ export function seedPreCareerHistory(
       if (alt.length > 0) selectedClub = rng.pick(alt);
     }
 
-    stints.push({ club: selectedClub, seasons: stintLength });
+    stints.push({ club: selectedClub, seasons: stintLength, gapBefore });
   }
 
   const history: PlayerClubHistory[] = [];
@@ -94,11 +105,13 @@ export function seedPreCareerHistory(
   for (let sIdx = 0; sIdx < stints.length; sIdx += 1) {
     const stint = stints[sIdx];
     const stintClub = stint.club;
+    seasonYear += stint.gapBefore;
+    if (stint.gapBefore > 0) previousClubId = null;
 
     // Record transfer into this stint
     const transferSeasonId = seasonIdFor(seasonYear);
-    const estimatedFee = sIdx === 0
-      ? 0 // Youth / initial professional contract
+    const estimatedFee = previousClubId === null
+      ? 0 // Initial contract or return after a career break.
       : Math.round(Math.max(50_000, player.value * (0.4 + rng.next() * 0.7)) / 10_000) * 10_000;
 
     transferHistory.push({
@@ -140,15 +153,16 @@ export function seedPreCareerHistory(
     }
   }
 
-  // If the last historical club differs from current club, log transfer to current club
-  if (player.clubId && previousClubId && previousClubId !== player.clubId) {
+  // A return after years away is a free-agent signing, even at the same club.
+  if (gapBeforeCurrent > 0) previousClubId = null;
+  if (player.clubId && (gapBeforeCurrent > 0 || (previousClubId && previousClubId !== player.clubId))) {
     const joinSeasonId = seasonIdFor(currentSeasonYear);
     transferHistory.push({
-      transferId: `pre-transfer:${player.id}:${previousClubId}:${player.clubId}:${joinSeasonId}`,
+      transferId: `pre-transfer:${player.id}:${previousClubId ?? 'free'}:${player.clubId}:${joinSeasonId}`,
       seasonId: joinSeasonId,
       fromClubId: previousClubId,
       toClubId: player.clubId,
-      fee: Math.round(Math.max(100_000, player.value * (0.8 + rng.next() * 0.5)) / 10_000) * 10_000,
+      fee: previousClubId === null ? 0 : Math.round(Math.max(100_000, player.value * (0.8 + rng.next() * 0.5)) / 10_000) * 10_000,
     });
   }
 
@@ -162,10 +176,13 @@ export function seedPreCareerHistory(
       && currentClub.countryId !== player.secondNationalityId
     ) {
       let consecutive = 0;
+      let expectedYear = currentSeasonYear - 1;
       for (let i = history.length - 1; i >= 0; i -= 1) {
+        if (history[i].seasonId !== seasonIdFor(expectedYear)) break;
         const entryClub = index.byId.get(history[i].clubId);
         if (entryClub?.countryId === currentClub.countryId) {
           consecutive += 1;
+          expectedYear -= 1;
         } else {
           break;
         }

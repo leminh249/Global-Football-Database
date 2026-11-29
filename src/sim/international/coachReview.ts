@@ -1,6 +1,7 @@
 import { currentSeason } from '../../domain/selectors';
 import type { ClubId, GameState, NationalTeamId, Staff, StaffId, TransferWindow } from '../../domain/types';
 import type { Rng } from '../rng';
+import { removeUpcomingStaffHistory } from '../season/lifecycle';
 import { ensureNationalTeamStaff } from './staff';
 
 interface CoachChange {
@@ -39,6 +40,7 @@ export function reviewNationalCoachesInWindow(
     const previous = team?.headCoachId ? state.staff[team.headCoachId] : undefined;
     if (!team?.active || !previous || previous.retired || previous.nationalTeamId !== teamId) return;
     if (!rng.chance(probability)) return;
+    removeUpcomingStaffHistory(previous, season);
     previous.nationalTeamId = null;
     team.headCoachId = null;
     excluded.add(previous.id);

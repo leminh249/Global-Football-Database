@@ -317,24 +317,34 @@ export function seedPreCareerStaffHistory(
   const debutAge = 35;
   const pastYears = Math.min(10, Math.max(0, age - debutAge));
   if (pastYears <= 0) return staff;
+  // A first coaching job is possible in midlife, even after 50.
+  if (rng.chance(age >= 60 ? 0.005 : 0.03)) return staff;
 
   const domesticClubs = getDomesticStaffClubs(clubs, staff.nationalityId);
   const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
-  const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant' }> = [];
-  let remainingYears = pastYears;
+  const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant'; gapBefore: number }> = [];
+  const gapBeforeCurrent = pastYears > 1 && rng.chance(0.05)
+    ? rng.int(1, Math.min(3, pastYears - 1))
+    : 0;
+  let remainingYears = pastYears - gapBeforeCurrent;
 
   while (remainingYears > 0) {
+    const gapBefore = stints.length > 0 && remainingYears > 1 && rng.chance(0.05)
+      ? rng.int(1, Math.min(3, remainingYears - 1))
+      : 0;
+    remainingYears -= gapBefore;
     const stintLength = Math.min(remainingYears, rng.int(2, 4));
     remainingYears -= stintLength;
     const selectedClub = rng.pick(pool);
     const role: 'head_coach' | 'assistant' = stints.length === 0 && rng.chance(0.5) ? 'assistant' : 'head_coach';
-    stints.push({ club: selectedClub, seasons: stintLength, role });
+    stints.push({ club: selectedClub, seasons: stintLength, role, gapBefore });
   }
 
   const history: StaffClubHistory[] = [];
   let seasonYear = currentSeasonYear - pastYears;
 
   for (const stint of stints) {
+    seasonYear += stint.gapBefore;
     for (let yr = 0; yr < stint.seasons; yr += 1) {
       history.push({
         seasonId: seasonIdFor(seasonYear),

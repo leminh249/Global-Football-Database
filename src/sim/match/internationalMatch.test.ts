@@ -155,6 +155,8 @@ describe('international match engine integration', () => {
     const awayPlayers = makeSquad('vie', 'country:vie', 85);
     const homeCoach = makeStaff('staff:bra-head', 'country:bra', 'nt:senior:country:bra');
     const awayCoach = makeStaff('staff:vie-head', 'country:vie', 'nt:senior:country:vie');
+    const homeAssistant = { ...makeStaff('staff:bra-asst', 'country:bra', 'nt:senior:country:bra'), role: 'assistant' as const };
+    const awayAssistant = { ...makeStaff('staff:vie-asst', 'country:vie', 'nt:senior:country:vie'), role: 'assistant' as const };
     const referee: Referee = {
       id: 'ref:1', firstName: 'Ref', lastName: 'One', displayName: 'R. One', fullName: 'Ref One',
       birthDate: '1980-01-01', nationalityId: 'country:eng', strictness: 50, consistency: 80,
@@ -256,13 +258,13 @@ describe('international match engine integration', () => {
       home: {
         club: homePseudoClub as Club,
         players: homePlayers,
-        staff: [homeCoach],
+        staff: [homeCoach, homeAssistant],
         internationalContext: { strengthTier: ntHome.strengthTier, isNeutralVenue: true },
       },
       away: {
         club: awayPseudoClub as Club,
         players: awayPlayers,
-        staff: [awayCoach],
+        staff: [awayCoach, awayAssistant],
         internationalContext: { strengthTier: ntAway.strengthTier, isNeutralVenue: true },
       },
       referee,
@@ -271,6 +273,7 @@ describe('international match engine integration', () => {
       isInternational: true,
     });
 
+    expect(result.match).toMatchObject({ homeAssistantCoachId: homeAssistant.id, awayAssistantCoachId: awayAssistant.id });
     applyMatchResult(state, fixture, result);
 
     // Club seasonStats untouched!

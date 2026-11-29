@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
+import type { NationalTeam } from '../../domain/types';
 import {
   makeClub, makeCompetition, makeCountry, makeGameState, makeSeason, makeStaff,
 } from '../../test/fixtures';
@@ -26,6 +27,15 @@ const season = makeSeason({
   id: 'season:2025-26', year: 2025,
   competitionClubs: { [competition.id]: [club.id] },
 });
+
+function makeNationalTeam(overrides: Partial<NationalTeam>): NationalTeam {
+  return {
+    id: 'nt:eng', countryId: 'country:eng', tier: 'senior', active: true,
+    fifaPoints: 1850, fifaRank: 3, previousFifaRank: 4, strengthTier: 'strong',
+    headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    ...overrides,
+  };
+}
 
 beforeEach(() => {
   useCareerStore.setState({
@@ -216,6 +226,47 @@ describe('StaffPage', () => {
 });
 
  describe('current club history after transfers', () => {
+  it.each(['head_coach', 'assistant'] as const)('keeps a new national %s appointment in the upcoming season during offseason', (role) => {
+    const team = makeNationalTeam({ id: 'nt:eng', headCoachId: role === 'head_coach' ? activeCoach.id : null, assistantCoachId: role === 'assistant' ? activeCoach.id : null });
+    const member = makeStaff({
+      ...activeCoach, role, clubId: null, nationalTeamId: team.id,
+      clubHistory: [{ seasonId: season.id, clubId: club.id, role }],
+      nationalTeamHistory: [{ seasonId: 'season:2026-27', nationalTeamId: team.id, role }],
+    });
+    const game = makeGameState({
+      clubs: { [club.id]: club }, staff: { [member.id]: member }, nationalTeams: { [team.id]: team },
+      seasons: [makeSeason({ ...season, phase: 'offseason', offseasonWeek: 7 })], currentSeasonId: season.id,
+    });
+    useCareerStore.setState({ career: game });
+    render(<MemoryRouter initialEntries={['/staff/staff:active']}><Routes><Route path="/staff/:staffId" element={<StaffMemberPage />} /></Routes></MemoryRouter>);
+    const table = screen.getByRole('table', { name: /Active Coach.*history/i });
+    const rows = within(table).getAllByRole('row').slice(1);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveTextContent('2026/27');
+    expect(rows[0]).toHaveTextContent('Current');
+    expect(rows[0]).toHaveTextContent(role === 'head_coach' ? 'Head coach' : 'Assistant');
+    expect(rows[1]).toHaveTextContent('2025/26');
+    expect(rows[1]).not.toHaveTextContent('Current');
+  });
+
+  it('marks only the active role current after promotion from national assistant to head coach', () => {
+    const team = makeNationalTeam({ id: 'nt:eng', headCoachId: activeCoach.id, assistantCoachId: null });
+    const member = makeStaff({
+      ...activeCoach, clubId: null, nationalTeamId: team.id, role: 'head_coach', clubHistory: [],
+      nationalTeamHistory: [{ seasonId: season.id, nationalTeamId: team.id, role: 'assistant' }],
+    });
+    useCareerStore.setState({ career: makeGameState({
+      staff: { [member.id]: member }, nationalTeams: { [team.id]: team },
+      seasons: [makeSeason({ ...season, phase: 'regular', offseasonWeek: 0 })], currentSeasonId: season.id,
+    }) });
+    render(<MemoryRouter initialEntries={['/staff/staff:active']}><Routes><Route path="/staff/:staffId" element={<StaffMemberPage />} /></Routes></MemoryRouter>);
+    const table = screen.getByRole('table', { name: /Active Coach.*history/i });
+    const rows = within(table).getAllByRole('row').slice(1);
+    expect(rows).toHaveLength(2);
+    expect(rows.find(row => row.textContent?.includes('Current'))).toHaveTextContent('Head coach');
+    expect(rows.find(row => row.textContent?.includes('Assistant'))).not.toHaveTextContent('Current');
+  });
+
   it.each(['midseason', 'offseason'] as const)('shows the destination immediately during %s', (phase) => {
     const game = useCareerStore.getState().career!;
     const nextClub = makeClub({ id: 'club:new', name: 'New FC', competitionId: competition.id });

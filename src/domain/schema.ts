@@ -453,6 +453,8 @@ const matchSchema = z.object({
   awayLineup: lineupSchema,
   homeCoachId: idSchema,
   awayCoachId: idSchema,
+  homeAssistantCoachId: idSchema.optional(),
+  awayAssistantCoachId: idSchema.optional(),
   refereeId: idSchema,
   events: z.array(matchEventSchema),
   stats: z.object({
@@ -1045,6 +1047,8 @@ export function assertReferentialIntegrity(state: GameState): void {
       if (!refereeIds.has(match.refereeId)) add(`matches.${match.id}.refereeId: referee does not exist`);
       if (!staffIds.has(match.homeCoachId)) add(`matches.${match.id}.homeCoachId: staff does not exist`);
       if (!staffIds.has(match.awayCoachId)) add(`matches.${match.id}.awayCoachId: staff does not exist`);
+      if (match.homeAssistantCoachId && !staffIds.has(match.homeAssistantCoachId)) add(`matches.${match.id}.homeAssistantCoachId: staff does not exist`);
+      if (match.awayAssistantCoachId && !staffIds.has(match.awayAssistantCoachId)) add(`matches.${match.id}.awayAssistantCoachId: staff does not exist`);
 
       checkLineup(match.homeLineup, `matches.${match.id}.homeLineup`);
       checkLineup(match.awayLineup, `matches.${match.id}.awayLineup`);

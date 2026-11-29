@@ -92,7 +92,7 @@ export function StaffMemberPage() {
       teamId: row.nationalTeamId,
       kind: 'national_team',
       role: row.role,
-      isCurrent: row.seasonId === season.id && row.nationalTeamId === activeNationalTeamId,
+      isCurrent: row.seasonId === clubSeasonId && row.nationalTeamId === activeNationalTeamId && row.role === member.role,
     })),
   ];
 
@@ -102,10 +102,10 @@ export function StaffMemberPage() {
 
   if (
     activeNationalTeamId
-    && !rawHistory.some((row) => row.kind === 'national_team' && row.seasonId === season.id && row.teamId === activeNationalTeamId)
+    && !rawHistory.some((row) => row.kind === 'national_team' && row.seasonId === clubSeasonId && row.teamId === activeNationalTeamId && row.role === member.role)
   ) {
     rawHistory.push({
-      seasonId: season.id,
+      seasonId: clubSeasonId,
       teamId: activeNationalTeamId,
       kind: 'national_team',
       role: member.role,

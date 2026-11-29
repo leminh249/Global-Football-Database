@@ -38,6 +38,36 @@ function gameWith(players: ReturnType<typeof makePlayer>[], staff: ReturnType<ty
 }
 
 describe('lifecycle', () => {
+  it('keeps unemployed years empty when a coach and player return after three seasons away', () => {
+    const staff = makeStaff({ clubId: null, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, role: 'head_coach' }] });
+    const player = makePlayer({ clubId: null, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, appearances: 1, goals: 0, assists: 0, ratingSum: 7 }] });
+    const game = gameWith([player], [staff]);
+    for (const year of [2026, 2027, 2028, 2029]) {
+      const season = makeSeason({ id: `season:${year}-${String(year + 1).slice(2)}`, year });
+      game.seasons.push(season);
+      game.currentSeasonId = season.id;
+      if (year === 2029) {
+        staff.clubId = club.id;
+        player.clubId = club.id;
+        player.seasonStats.appearances = 1;
+      }
+      finalizeSeasonHistory(game);
+    }
+    expect(staff.clubHistory.map(entry => entry.seasonId)).toEqual(['season:2025-26', 'season:2029-30']);
+    expect(player.clubHistory.map(entry => entry.seasonId)).toEqual(['season:2025-26', 'season:2029-30']);
+  });
+
+  it.each(['head_coach', 'assistant'] as const)('generates a replacement club %s for the upcoming season during offseason', (role) => {
+    const otherRole = role === 'head_coach' ? 'assistant' : 'head_coach';
+    const game = gameWith([], [makeStaff({ clubId: club.id, role: otherRole })]);
+    game.seasons[0].phase = 'offseason';
+    game.seasons[0].offseasonWeek = 8;
+    ensureClubStaff(game, createRng('summer-replacement'));
+    const replacement = Object.values(game.staff).find(member => member.clubId === club.id && member.role === role)!;
+    expect(replacement.clubHistory.filter(entry => entry.seasonId === 'season:2026-27')).toEqual([{ seasonId: 'season:2026-27', clubId: club.id, role }]);
+    expect(replacement.clubHistory.filter(entry => entry.clubId === club.id)).toEqual([{ seasonId: 'season:2026-27', clubId: club.id, role }]);
+  });
+
   it('archives the borrowing club stats with a persistent loan marker', () => {
     const player = makePlayer({ clubId: club.id, loan: { fromClubId: 'club:parent', untilSeason: 2025, transferId: 'transfer:loan' } });
     player.seasonStats = { appearances: 10, goals: 4, assists: 2, minutes: 900, yellowCards: 1, redCards: 0, ratingSum: 75 };
@@ -108,6 +138,7 @@ describe('lifecycle', () => {
   it('fills squads to 22–26 and creates staff when missing', () => {
     const players = Array.from({ length: 21 }, (_, index) => makePlayer({ id: `player:${index}`, clubId: club.id, birthDate: '2002-01-01' }));
     const game = gameWith(players);
+    game.clubs['club:previous'] = makeClub({ id: 'club:previous', countryId: club.countryId, competitionId: competition.id });
     processYouthIntake(game, createRng('youth'));
     const seniorCount = Object.values(game.players).filter(
       (player) => player.clubId === club.id && (player.squad ?? 'senior') === 'senior',
@@ -121,6 +152,7 @@ describe('lifecycle', () => {
     expect(u19Count).toBeLessThanOrEqual(23);
     ensureClubStaff(game, createRng('staff'));
     expect(Object.values(game.staff).filter((member) => member.clubId === club.id)).toHaveLength(2);
+    expect(Object.values(game.staff).some(member => member.clubHistory.some(entry => entry.seasonId === 'season:2024-25'))).toBe(true);
   });
 
   it('trims an overfull squad to 26 and releases the lowest-rated players', () => {

@@ -1057,6 +1057,10 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     awayLineup,
     homeCoachId: homeCoach.id,
     awayCoachId: awayCoach.id,
+    ...(isInternational ? {
+      homeAssistantCoachId: input.home.staff.find((member) => member.role === 'assistant' && !member.retired)?.id,
+      awayAssistantCoachId: input.away.staff.find((member) => member.role === 'assistant' && !member.retired)?.id,
+    } : {}),
     refereeId: input.referee.id,
     events: [...events],
     stats: { home: home.stats, away: away.stats },

@@ -1,10 +1,68 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs } from '../../data/seedData';
-import { makePlayer } from '../../test/fixtures';
+import { makeClub, makePlayer } from '../../test/fixtures';
 import { createRng } from '../rng';
 import { seedPreCareerHistory } from './history';
 
 describe('seedPreCareerHistory', () => {
+  it('occasionally leaves multi-season career breaks without inventing appearances during the gap', () => {
+    const clubs = loadClubs();
+    let careersWithBreaks = 0;
+    let sawThreeYearBreak = false;
+    let sawBreakBeforeCurrentJob = false;
+    for (let i = 0; i < 1000; i += 1) {
+      const result = seedPreCareerHistory(makePlayer({ birthDate: '1990-01-01' }), clubs, createRng(`player-break-${i}`), 2025);
+      const years = result.clubHistory.map(entry => Number(entry.seasonId.slice(7, 11)));
+      const gaps = years.slice(1).map((year, index) => year - years[index]);
+      if (gaps.some(gap => gap > 1)) careersWithBreaks += 1;
+      if (gaps.some(gap => gap === 4)) sawThreeYearBreak = true;
+      for (let j = 0; j < gaps.length; j += 1) {
+        if (gaps[j] <= 1) continue;
+        const returnSeasonId = result.clubHistory[j + 1].seasonId;
+        expect(result.transferHistory.find(transfer => transfer.seasonId === returnSeasonId)).toMatchObject({ fromClubId: null, fee: 0 });
+      }
+      if (years.at(-1) === 2021) {
+        sawBreakBeforeCurrentJob = true;
+        expect(result.transferHistory.at(-1)).toMatchObject({ seasonId: 'season:2025-26', fromClubId: null, fee: 0 });
+      }
+    }
+    expect(careersWithBreaks).toBeGreaterThan(0);
+    expect(careersWithBreaks).toBeLessThan(150);
+    expect(sawThreeYearBreak).toBe(true);
+    expect(sawBreakBeforeCurrentJob).toBe(true);
+  });
+
+  it('does not count years before a career break toward continuous foreign residency', () => {
+    const club = makeClub({ id: 'club:foreign', countryId: 'country:fra' });
+    const clubs = [club];
+    let checked = 0;
+    for (let i = 0; i < 1000; i += 1) {
+      const result = seedPreCareerHistory(makePlayer({ birthDate: '1990-01-01', nationalityId: 'country:eng', clubId: club.id }), clubs, createRng(`residency-break-${i}`), 2025);
+      const history = result.clubHistory;
+      if (history.length < 2 || history.at(-1)!.seasonId !== 'season:2024-25' || history.at(-2)!.seasonId === 'season:2023-24') continue;
+      expect(result.residencySeasons).toBe(1);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it.each(['2002-01-01', '1993-01-01'])('allows rare adult career debuts for a player born %s', (birthDate) => {
+    const clubs = loadClubs();
+    const player = makePlayer({ birthDate });
+    let debutants = 0;
+    for (let i = 0; i < 2000; i += 1) {
+      const rngSeed = `adult-player-debut-${i}`;
+      const result = seedPreCareerHistory(player, clubs, createRng(rngSeed), 2025);
+      if (result.clubHistory.length === 0) {
+        debutants += 1;
+        expect(result.transferHistory).toEqual([]);
+        expect(seedPreCareerHistory(player, clubs, createRng(rngSeed), 2025)).toEqual(result);
+      }
+    }
+    expect(debutants).toBeGreaterThan(0);
+    expect(debutants).toBeLessThan(100);
+  });
+
   it('adds prior seasons and transfer records for players aged 20+ and no history for younger players', () => {
     const clubs = loadClubs();
     const rng = createRng('history-seed');
@@ -54,7 +112,7 @@ describe('seedPreCareerHistory', () => {
     }
   });
 
-  it('keeps entries chronological and ends at the most recent prior season', () => {
+  it('keeps entries chronological with at most three years away before the current job', () => {
     const clubs = loadClubs();
     for (let seedIndex = 0; seedIndex < 20; seedIndex += 1) {
       const result = seedPreCareerHistory(
@@ -66,7 +124,9 @@ describe('seedPreCareerHistory', () => {
       if (result.clubHistory.length === 0) {
         continue;
       }
-      expect(result.clubHistory[result.clubHistory.length - 1].seasonId).toBe('season:2024-25');
+      const lastYear = Number(result.clubHistory.at(-1)!.seasonId.slice(7, 11));
+      expect(lastYear).toBeGreaterThanOrEqual(2021);
+      expect(lastYear).toBeLessThanOrEqual(2024);
       const years = result.clubHistory.map((entry) => Number(entry.seasonId.slice(7, 11)));
       expect(years).toEqual([...years].sort((a, b) => a - b));
     }
