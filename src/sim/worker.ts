@@ -71,6 +71,7 @@ export function createSimulationHandler(
             referees: state.referees,
             nationalTeams: state.nationalTeams,
             internationalCycle: state.internationalCycle,
+            awards: state.awards,
           };
           const delta = buildSimulationDelta(state, checkpoint, rollover);
           state.currentSeasonId = rolledSeasonId;
