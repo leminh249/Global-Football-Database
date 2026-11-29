@@ -103,10 +103,19 @@ function buildTie(season: Season, fixtures: Fixture[]): Tie {
   };
 }
 
-function tieLabel(tie: Tie): string {
-  if (tie.singleLeg && tie.legs[0]?.stage === 'final') return 'Final';
-  if (tie.singleLeg && tie.legs[0]?.stage === 'third_place') return 'Third-place play-off';
-  return `Tie ${tie.round}`;
+function tieLabel(tie: Tie, index: number): string {
+  const stage = tie.legs[0]?.stage;
+  if (stage === 'final' || stage === 'third_place') {
+    return stage === 'final' ? 'Final' : 'Third-place play-off';
+  }
+  return tie.singleLeg ? `Tie ${index + 1}` : `Tie ${tie.round}`;
+}
+
+function tieKey(fixture: Fixture): string {
+  if (fixture.leg === null) {
+    return `single:${[fixture.homeClubId, fixture.awayClubId].sort().join('|')}`;
+  }
+  return `legs:${fixture.round}`;
 }
 
 function ClubRow({
@@ -162,6 +171,7 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
     && match.awayPenaltyScore !== null
     ? ` (${match.homePenaltyScore}–${match.awayPenaltyScore} pens)`
     : '';
+  const extraTime = match?.duration === 120 && !penalty ? ' AET' : '';
 
   return (
     <div className="flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
@@ -173,7 +183,7 @@ function LegRow({ season, fixture }: { season: Season; fixture: Fixture }) {
       {match ? (
         <span className="flex items-center gap-3">
           <span className="tabular-nums">
-            {match.homeScore}–{match.awayScore}{penalty}
+            {match.homeScore}–{match.awayScore}{penalty}{extraTime}
           </span>
           <Link
             to={`/matches/${match.id}`}
@@ -193,10 +203,12 @@ function TieCard({
   game,
   season,
   tie,
+  index,
 }: {
   game: GameState;
   season: Season;
   tie: Tie;
+  index: number;
 }) {
   const homeScore = tie.scores?.[0] ?? null;
   const awayScore = tie.scores?.[1] ?? null;
@@ -205,7 +217,7 @@ function TieCard({
     <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
       <header className="mb-3 flex items-center justify-between gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-          {tieLabel(tie)}
+          {tieLabel(tie, index)}
         </span>
         {tie.winner ? <Badge tone="success">Winner</Badge> : <Badge>Pending</Badge>}
       </header>
@@ -263,12 +275,19 @@ export function KnockoutBracket({
 
   const stages = STAGES.map(({ stage, label }) => {
     const stageFixtures = knockoutFixtures.filter((fixture) => fixture.stage === stage);
+    const grouped = new Map<string, Fixture[]>();
+    for (const fixture of stageFixtures) {
+      const key = tieKey(fixture);
+      const group = grouped.get(key) ?? [];
+      group.push(fixture);
+      grouped.set(key, group);
+    }
     return {
       key: stage,
       label,
-      ties: [...new Set(stageFixtures.map((fixture) => fixture.round))]
-        .sort((a, b) => a - b)
-        .map((round) => buildTie(season, stageFixtures.filter((fixture) => fixture.round === round))),
+      ties: [...grouped.values()]
+        .sort((a, b) => a[0].round - b[0].round || a[0].id.localeCompare(b[0].id))
+        .map((legs) => buildTie(season, legs)),
     };
   }).filter((group) => group.ties.length > 0);
 
@@ -365,8 +384,14 @@ export function KnockoutBracket({
           <section className="space-y-3" aria-label={active.label}>
             <h3 className="text-sm font-semibold text-[var(--text)]">{active.label}</h3>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {active.ties.map((tie) => (
-                <TieCard key={tie.round} game={game} season={season} tie={tie} />
+              {active.ties.map((tie, index) => (
+                <TieCard
+                  key={tie.legs.map((leg) => leg.id).join('|')}
+                  game={game}
+                  season={season}
+                  tie={tie}
+                  index={index}
+                />
               ))}
             </div>
           </section>

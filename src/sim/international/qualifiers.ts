@@ -13,6 +13,7 @@ import type {
 } from '../../domain/types';
 import { createRng, type Rng } from '../rng';
 import { getInternationalBreakDate } from '../schedule/calendar';
+import { getMatchWinner } from '../match/knockout';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
 import {
@@ -1738,19 +1739,41 @@ export function scheduleIntercontinentalPlayoffs(
   }
 
   if (pool.length < 2) return;
-  const shuffled = rng.shuffle(pool);
+
+  // 2022 FIFA pairings: AFC v CONMEBOL and CONCACAF v OFC. RNG only decides
+  // nominal home side; an unmatched world falls back to a shuffled pairing.
+  const candidateByConf = new Map<Confederation, NationalTeamId>();
+  for (const id of pool) {
+    const countryId = state.nationalTeams?.[id]?.countryId;
+    const conf = countryId ? state.countries[countryId]?.confederation : undefined;
+    if (conf && !candidateByConf.has(conf)) candidateByConf.set(conf, id);
+  }
+  const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+  const paired = new Set<NationalTeamId>();
+  for (const [left, right] of [
+    ['AFC', 'CONMEBOL'],
+    ['CONCACAF', 'OFC'],
+  ] as Array<[Confederation, Confederation]>) {
+    const a = candidateByConf.get(left);
+    const b = candidateByConf.get(right);
+    if (!a || !b) continue;
+    pairs.push(rng.next() < 0.5 ? [a, b] : [b, a]);
+    paired.add(a);
+    paired.add(b);
+  }
+  const leftovers = rng.shuffle(pool.filter((id) => !paired.has(id)));
+  for (let i = 0; i + 1 < leftovers.length; i += 2) {
+    pairs.push([leftovers[i], leftovers[i + 1]]);
+  }
 
   const date = getInternationalBreakDate(season.year, week, 1);
-  for (let i = 0; i + 1 < shuffled.length; i += 2) {
-    const home = shuffled[i];
-    const away = shuffled[i + 1];
-    const tieRound = Math.floor(i / 2) + 1;
+  pairs.forEach(([home, away], index) => {
     season.fixtures.push({
-      id: `fixture:${season.id}:${PLAYOFF_COMPETITION_ID}:${tieRound}:${home}:${away}`,
+      id: `fixture:${season.id}:${PLAYOFF_COMPETITION_ID}:${index + 1}:${home}:${away}`,
       seasonId: season.id,
       competitionId: PLAYOFF_COMPETITION_ID,
       week,
-      round: tieRound,
+      round: index + 1,
       date,
       homeClubId: home,
       awayClubId: away,
@@ -1763,7 +1786,7 @@ export function scheduleIntercontinentalPlayoffs(
       isInternational: true,
       isNeutralVenue: true,
     });
-  }
+  });
 }
 
 export function recordIntercontinentalPlayoffWinners(
@@ -1787,7 +1810,10 @@ export function recordIntercontinentalPlayoffWinners(
     (f) => f.competitionId === PLAYOFF_COMPETITION_ID && f.status === 'completed',
   );
   for (const f of playoffFixtures) {
-    const winner = getSingleMatchWinner(season, f);
+    const match = f.matchId ? season.matches[f.matchId] : undefined;
+    const winner = match
+      ? (getMatchWinner(match) ?? getSingleMatchWinner(season, f))
+      : getSingleMatchWinner(season, f);
     add(winner);
   }
 
@@ -1830,6 +1856,8 @@ export function resolveWorldCupQualifiedTeams(
   // 3. Intercontinental play-off winners (including any bye winner)
   for (const winner of recordIntercontinentalPlayoffWinners(state, season)) {
     add(winner);
+    const cycle = state.internationalCycle;
+    if (cycle && !cycle.playoffWinners.includes(winner)) cycle.playoffWinners.push(winner);
   }
 
   // 4. Fill any remaining slots up to targetCount from highest FIFA-ranked active senior nations

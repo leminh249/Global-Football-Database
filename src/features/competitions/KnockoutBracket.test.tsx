@@ -98,6 +98,92 @@ describe('KnockoutBracket', () => {
     expect(screen.queryByText('Alpha FC')).toBeNull();
   });
 
+  it('shows each single-leg playoff fixture as its own tie when both share a round', () => {
+    const teams = [
+      club('club:alpha', 'Alpha FC'),
+      club('club:beta', 'Beta FC'),
+      club('club:gamma', 'Gamma FC'),
+      club('club:delta', 'Delta FC'),
+    ];
+    const competition = makeCompetition({ id: COMPETITION_ID, name: 'Test Cup' });
+    const fixtures = [
+      makeFixture({
+        id: 'fixture:playoff-1', competitionId: COMPETITION_ID, stage: 'playoff',
+        round: 1, leg: null, homeClubId: teams[0].id, awayClubId: teams[1].id,
+      }),
+      makeFixture({
+        id: 'fixture:playoff-2', competitionId: COMPETITION_ID, stage: 'playoff',
+        round: 1, leg: null, homeClubId: teams[2].id, awayClubId: teams[3].id,
+      }),
+    ];
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [COMPETITION_ID]: teams.map((c) => c.id) },
+      fixtures,
+    });
+    const game = makeGameState({
+      competitions: { [COMPETITION_ID]: competition },
+      clubs: Object.fromEntries(teams.map((c) => [c.id, c])),
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    expect(document.querySelectorAll('article')).toHaveLength(2);
+    expect(screen.getByText('Tie 1')).toBeTruthy();
+    expect(screen.getByText('Tie 2')).toBeTruthy();
+  });
+
+  it('shows the World Cup third-place play-off as its own stage', () => {
+    const teams = [club('club:alpha', 'Alpha FC'), club('club:beta', 'Beta FC')];
+    const competition = makeCompetition({ id: COMPETITION_ID, name: 'Test Cup' });
+    const fixture = makeFixture({
+      id: 'fixture:third-place', competitionId: COMPETITION_ID, stage: 'third_place',
+      round: 1, leg: null, homeClubId: teams[0].id, awayClubId: teams[1].id,
+    });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [COMPETITION_ID]: teams.map((c) => c.id) },
+      fixtures: [fixture],
+    });
+    const game = makeGameState({
+      competitions: { [COMPETITION_ID]: competition },
+      clubs: Object.fromEntries(teams.map((c) => [c.id, c])),
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Third-place play-off' }));
+    expect(screen.getByText('Alpha FC')).toBeTruthy();
+    expect(screen.getAllByText('Third-place play-off').length).toBeGreaterThan(0);
+  });
+
+  it('shows AET on a single-leg tie decided in extra time', () => {
+    const { game, season } = makeBracketState(true);
+    const final = season.fixtures.find((f) => f.stage === 'final')!;
+    final.status = 'completed';
+    season.matches[final.matchId!].duration = 120;
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={COMPETITION_ID} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/AET/)).toBeTruthy();
+  });
+
   it('keeps the hint copy and shows the empty state without fixtures', () => {
     const { game, season } = makeBracketState(false);
     season.fixtures = [];

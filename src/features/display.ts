@@ -1,5 +1,5 @@
 import { isNationalTeamId } from '../domain/teams';
-import type { Club, ClubId, Country, Fixture, GameState, NationalTeamHonor, TeamId } from '../domain/types';
+import type { Club, ClubId, Country, Fixture, FixtureStage, GameState, NationalTeamHonor, TeamId } from '../domain/types';
 import { getFlagUrl } from '../lib/assets';
 
 export type ClubDisplay = Pick<Club, 'name' | 'shortName' | 'logo' | 'colors'>;
@@ -33,6 +33,23 @@ export function getClubDisplay(state: GameState, clubId: ClubId): ClubDisplay {
   }
 
   return UNKNOWN_CLUB;
+}
+
+const FIXTURE_STAGE_LABELS: Partial<Record<FixtureStage, string>> = {
+  preliminary: 'Preliminary round',
+  round_of_32: 'Round of 32',
+  league_phase: 'League phase',
+  group_stage: 'Group stage',
+  playoff: 'Play-off',
+  round_of_16: 'Round of 16',
+  quarter_final: 'Quarter-final',
+  semi_final: 'Semi-final',
+  third_place: 'Third-place play-off',
+  final: 'Final',
+};
+
+export function getFixtureStageLabel(stage: FixtureStage | null): string | null {
+  return stage ? (FIXTURE_STAGE_LABELS[stage] ?? null) : null;
 }
 
 export function getFixtureVenueLabel(game: GameState, fixture: Fixture): string | null {

@@ -22,6 +22,7 @@ import type {
   ContinentalStage,
   Fixture,
   GameState,
+  Match,
   Season,
   Standing,
 } from '../../domain/types';
@@ -40,7 +41,7 @@ import {
   isInternationalCompetition,
   type BestRankedRow,
 } from '../../sim/international';
-import { getClubDisplay, getCountryDisplay, getFixtureVenueLabel, getTeamHref } from '../display';
+import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
 import {
   getCompetitionFixtures,
   getCompetitionProgress,
@@ -70,19 +71,9 @@ interface Zone {
   tone: ZoneTone;
 }
 
-const STAGE_LABELS: Record<ContinentalStage, string> = {
-  preliminary: 'Preliminary round',
-  round_of_32: 'Round of 32',
-  league_phase: 'League phase',
-  group_stage: 'Group stage',
-  playoff: 'Play-off round',
-  round_of_16: 'Round of 16',
-  quarter_final: 'Quarter-finals',
-  semi_final: 'Semi-finals',
-  third_place: 'Third-place play-off',
-  final: 'Final',
-  complete: 'Complete',
-};
+function stageLabel(stage: ContinentalStage): string {
+  return stage === 'complete' ? 'Complete' : (getFixtureStageLabel(stage) ?? 'Preliminary round');
+}
 
 function confederationLabel(competitionId: string): string {
   const slug = competitionId.replace(/^competition:/, '');
@@ -371,7 +362,7 @@ function TablePanel({
     return (
       <div className="space-y-4">
         <p className="text-xs leading-5 text-[var(--muted)]">
-          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'preliminary']}.
+          {stageLabel(season.continentalStages[competition.id] ?? 'preliminary')}.
           {' '}Single-leg knockout across all Tier 1 and Tier 2 clubs in the country.
         </p>
         <Card title="Knockout bracket">
@@ -587,18 +578,18 @@ function TablePanel({
       isSingleElimPlayoff
         ? 'Single-match intercontinental play-offs. Winners qualify for the FIFA World Cup.'
         : competition.type === 'club_world_cup'
-          ? `Every 4 years from 2025 (2025, 2029, 2033…). 32 clubs in 8 groups of 4. Top 2 advance to the Round of 16. Single-leg knockout rounds; no third-place match. ${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}.`
+          ? `Every 4 years from 2025 (2025, 2029, 2033…). 32 clubs in 8 groups of 4. Top 2 advance to the Round of 16. Single-leg knockout rounds; no third-place match. ${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}.`
         : competition.format === 'world_cup_32'
-          ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
+          ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
           : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
-            ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
+            ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
             : competition.type === 'international_friendly'
               ? 'FIFA Days international friendlies across and within confederations.'
               : isConfedQualifier
                 ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                 : isIntl
-                  ? `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
-                  : `${STAGE_LABELS[season.continentalStages[competition.id] ?? 'group_stage']}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
+                  ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                  : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
 
     return (
       <div className="space-y-6">
@@ -809,7 +800,7 @@ function TablePanel({
     <div className="space-y-4">
       {competition.type === 'continental' ? (
         <p className="text-xs leading-5 text-[var(--muted)]">
-          {STAGE_LABELS[season.continentalStages[competition.id] ?? 'preliminary']}.
+          {stageLabel(season.continentalStages[competition.id] ?? 'preliminary')}.
           {' '}
           {season.continentalStages[competition.id] === 'preliminary'
             ? 'Two-legged Qualification ties in Weeks 1–2 determine the final League Phase entrants; C1 losers transfer to C2, C2 losers transfer to C3, and C3 losers are eliminated.'
@@ -855,11 +846,10 @@ function TablePanel({
   );
 }
 
-function FixtureRow({ game, season, fixture }: { game: GameState; season: Season; fixture: Fixture }) {
+function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixture; match?: Match | null }) {
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
   const completed = fixture.status === 'completed';
-  const match = fixture.matchId ? season.matches[fixture.matchId] : undefined;
   const formatted = formatMatchScore(match, fixture);
   const venue = getFixtureVenueLabel(game, fixture);
 
@@ -875,10 +865,10 @@ function FixtureRow({ game, season, fixture }: { game: GameState; season: Season
           <ClubLogo club={home} size={20} />
           <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
         </div>
-        <span className="flex min-w-12 flex-col items-center text-center text-sm font-semibold tabular-nums text-[var(--text)]">
-          <span>{formatted.score}</span>
+        <span className="inline-flex min-w-12 flex-col items-center text-center">
+          <span className="text-sm font-semibold tabular-nums text-[var(--text)]">{formatted.score}</span>
           {formatted.suffix ? (
-            <span className="mt-0.5 text-[10px] leading-tight text-[var(--muted)]">{formatted.suffix}</span>
+            <span className="text-[10px] font-semibold tabular-nums text-[var(--muted)]">{formatted.suffix}</span>
           ) : null}
         </span>
         <div className="flex min-w-0 items-center justify-end gap-2 text-right">
@@ -981,7 +971,12 @@ function FixturesPanel({
             </h2>
             <div className="space-y-2">
               {grouped.get(weekNumber)?.map((fixture) => (
-                <FixtureRow key={fixture.id} game={game} season={season} fixture={fixture} />
+                <FixtureRow
+                  key={fixture.id}
+                  game={game}
+                  fixture={fixture}
+                  match={fixture.matchId ? season.matches[fixture.matchId] : null}
+                />
               ))}
             </div>
           </section>

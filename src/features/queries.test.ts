@@ -440,6 +440,35 @@ describe('match and fixture read models', () => {
     expect(getFilteredFixtures(state, { seasonId: 'season:missing' })).toEqual([]);
   });
 
+  it('filters fixtures by stage and by free-text team or competition name', () => {
+    const groupFixture = makeFixture({
+      id: 'fixture:stage-group', seasonId: matchSeason.id, competitionId: competition.id,
+      week: 1, date: '2025-08-09', homeClubId: home.id, awayClubId: away.id,
+      stage: 'group_stage',
+    });
+    const knockoutFixture = makeFixture({
+      id: 'fixture:stage-ko', seasonId: matchSeason.id, competitionId: competition.id,
+      week: 2, date: '2025-08-16', homeClubId: home.id, awayClubId: neutral.id,
+      stage: 'round_of_16',
+    });
+    const stagedState = makeGameState({
+      competitions: { [competition.id]: competition },
+      clubs: { [home.id]: home, [away.id]: away, [neutral.id]: neutral },
+      seasons: [{ ...matchSeason, fixtures: [groupFixture, knockoutFixture] }],
+      currentSeasonId: matchSeason.id,
+    });
+
+    expect(getFilteredFixtures(stagedState, { seasonId: matchSeason.id, stage: 'group_stage' }))
+      .toEqual([groupFixture]);
+    expect(getFilteredFixtures(stagedState, { seasonId: matchSeason.id, search: 'neutral' }))
+      .toEqual([knockoutFixture]);
+    expect(getFilteredFixtures(stagedState, { seasonId: matchSeason.id, search: 'MATCH LEAGUE' }))
+      .toEqual([groupFixture, knockoutFixture]);
+    expect(getFilteredFixtures(stagedState, {
+      seasonId: matchSeason.id, stage: 'round_of_16', clubId: home.id, search: 'neutral',
+    })).toEqual([knockoutFixture]);
+  });
+
   it('labels goals with the scorer and the score after', () => {
     const label = getMatchEventLabel({
       id: 'event:goal', minute: 12, type: 'goal', clubId: home.id,
