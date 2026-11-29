@@ -167,6 +167,7 @@ export interface PlayerSeasonStats {
 export interface PlayerClubHistory {
   seasonId: SeasonId;
   clubId: ClubId;
+  isLoan?: boolean;
   appearances: number;
   goals: number;
   assists: number;

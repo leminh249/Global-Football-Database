@@ -56,6 +56,44 @@ function gameWith(countA: number, countB: number, freeAgents = 0) {
 }
 
 describe('runTransferWeek', () => {
+  it.each(['release', 'sale'] as const)('protects the only owned keeper from %s even with a borrowed backup', (action) => {
+    const game = gameWith(action === 'release' ? 27 : 23, 22);
+    const keeper = game.players['player:a-0'];
+    if (action === 'release') {
+      for (const key of Object.keys(keeper.attributes) as Array<keyof typeof keeper.attributes>) keeper.attributes[key] = 10;
+    }
+    game.players['player:a-1'].loan = { fromClubId: clubB.id, untilSeason: 2026, transferId: 'transfer:backup' };
+    game.players['player:b-0'].position = 'CB';
+    game.players['player:b-1'].position = 'CB';
+    const transfers = runTransferWeek({ state: game, window: action === 'release' ? 'offseason' : 'midseason', week: action === 'release' ? 1 : 18, rng: deterministicRng() });
+    expect(keeper.clubId).toBe(clubA.id);
+    expect(transfers.some((t) => t.playerId === keeper.id)).toBe(false);
+  });
+
+  it.each(['midseason', 'offseason'] as const)('loans for a positional deficit in a full squad during %s', (window) => {
+    const game = gameWith(25, 26);
+    game.clubs[clubB.id].transferBudget = 0;
+    const transfers = runTransferWeek({ state: game, window, week: window === 'midseason' ? 18 : 1, rng: deterministicRng() });
+    expect(transfers.some((t) => t.type === 'loan' && t.toClubId === clubB.id)).toBe(true);
+  });
+
+  it('counts existing loanees in squad size and payroll without selling them', () => {
+    const game = gameWith(25, 22);
+    game.clubs[clubB.id].transferBudget = 0;
+    game.clubs[clubB.id].wageBudget = 2_200_000;
+    for (const player of Object.values(game.players)) {
+      if (player.clubId !== clubB.id) continue;
+      player.position = 'ST';
+    }
+    const keeper = game.players['player:b-0'];
+    keeper.position = 'GK';
+    keeper.loan = { fromClubId: clubA.id, untilSeason: 2026, transferId: 'transfer:existing' };
+    const transfers = runTransferWeek({ state: game, window: 'midseason', week: 18, rng: deterministicRng() });
+    expect(transfers.filter((t) => t.toClubId === clubB.id)).toHaveLength(0);
+    expect(keeper.clubId).toBe(clubB.id);
+    expect(transfers.some((t) => t.playerId === keeper.id)).toBe(false);
+  });
+
   it('signs a free agent for a club below the 22-player floor without going negative', () => {
     const game = gameWith(21, 22, 1);
     const transfers = runTransferWeek({ state: game, window: 'midseason', week: 18, rng: createRng('transfer-1') });
@@ -224,7 +262,7 @@ describe('runTransferWeek', () => {
     expect(releases).toHaveLength(1);
     expect(releases[0].playerId).not.toBe(keeper.id);
     expect(squadA.length).toBeGreaterThanOrEqual(22);
-    expect(squadA.filter((player) => player.position === 'GK')).toHaveLength(1);
+    expect(squadA.filter((player) => player.position === 'GK').length).toBeGreaterThanOrEqual(1);
     expect(keeper.clubId).toBe(clubA.id);
   });
 

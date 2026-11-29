@@ -494,6 +494,7 @@ export function finalizeSeasonHistory(state: GameState, players?: readonly Playe
       const entry = {
         seasonId: season.id,
         clubId: player.clubId,
+        ...(player.loan ? { isLoan: true } : {}),
         appearances: player.seasonStats.appearances,
         goals: player.seasonStats.goals,
         assists: player.seasonStats.assists,

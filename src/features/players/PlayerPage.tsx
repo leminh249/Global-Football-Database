@@ -356,6 +356,7 @@ function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) 
       rows.push({
         seasonId: historySeasonId,
         clubId: player.clubId,
+        isLoan: Boolean(player.loan),
         appearances: player.seasonStats.appearances,
         goals: player.seasonStats.goals,
         assists: player.seasonStats.assists,
@@ -395,6 +396,7 @@ function ClubHistoryCard({ game, player }: { game: GameState; player: Player }) 
           >
             <ClubLogo club={club} size={20} />
             <span className="whitespace-nowrap">{club.name}</span>
+            {row.isLoan ? <Badge tone="info">Loan</Badge> : null}
           </Link>
         );
       },

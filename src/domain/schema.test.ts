@@ -44,6 +44,14 @@ function validState(): ReturnType<typeof makeGameState> {
 }
 
 describe('schema and referential integrity', () => {
+  it('preserves loan markers in archived club history through export and import', () => {
+    const state = validState();
+    const player = Object.values(state.players)[0];
+    player.clubHistory.push({ seasonId: state.currentSeasonId, clubId: player.clubId!, appearances: 8, goals: 3, assists: 2, isLoan: true });
+    const restored = parseExportJson(JSON.stringify(createExportEnvelope(state, '1.4.0')));
+    expect(restored.envelope.career.players[player.id].clubHistory[0].isLoan).toBe(true);
+  });
+
   it('accepts a valid career and rejects broken references', () => {
     const state = validState();
     expect(gameStateSchema.safeParse(state).success).toBe(true);

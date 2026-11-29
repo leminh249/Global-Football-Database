@@ -123,6 +123,7 @@ function recordClubStint(season: Season, player: Player, clubId: ClubId): void {
   const entry = {
     seasonId: season.id,
     clubId,
+    ...(player.loan ? { isLoan: true } : {}),
     appearances: player.seasonStats.appearances,
     goals: player.seasonStats.goals,
     assists: player.seasonStats.assists,
@@ -222,7 +223,8 @@ function removeId(ids: string[], id: string): void {
 function goalkeeperCount(squad: readonly Player[]): number {
   let count = 0;
   for (const player of squad) {
-    if (player.position === 'GK') count += 1;
+    // A borrowed keeper cannot replace the club's only owned keeper permanently.
+    if (player.position === 'GK' && !player.loan) count += 1;
   }
   return count;
 }
@@ -273,7 +275,6 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
   for (const player of Object.values(state.players)) {
     if (player.retired) continue;
-    if (player.loan) continue;
     if (player.clubId === null) {
       if (freeAgentIds.has(player.id) && isSenior(player)) pushFreeAgentCandidate(player);
       continue;
@@ -282,6 +283,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const squad = squadByClub.get(player.clubId);
     if (squad) squad.push(player);
     else squadByClub.set(player.clubId, [player]);
+    if (player.loan) continue;
     const age = getAge(player.birthDate, anchor);
     if (!isMidseason && age > MAX_TRANSFER_AGE) continue;
     const rating = getOverallRating(player);
@@ -523,7 +525,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
         const playerGroup = POSITION_GROUP[player.position];
         const hasSurplus = sellerCounts[playerGroup] > SQUAD_POSITION_QUOTA[playerGroup];
         if (sellerSquad.length <= MIN_SQUAD && !hasSurplus) continue;
-        if (player.position === 'GK' && sellerCounts.GK <= 1) continue;
+        if (isOnlyGoalkeeper(sellerSquad, player)) continue;
 
         cursor.head = candidate;
         cursor.headScore = (candidate.baseScore + cursor.deficitBonus) + 2.5;
@@ -600,7 +602,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
         const playerGroup = POSITION_GROUP[player.position];
         const hasSurplus = sellerCounts[playerGroup] > SQUAD_POSITION_QUOTA[playerGroup];
         if (sellerSquad.length <= MIN_SQUAD && !hasSurplus) continue;
-        if (player.position === 'GK' && sellerCounts.GK <= 1) continue;
+        if (isOnlyGoalkeeper(sellerSquad, player)) continue;
       }
 
       const newSalary = Math.round(player.salary * (1.05 + rng.next() * 0.2));
@@ -671,28 +673,35 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   }
 
   // One loan per needy club keeps this pass bounded on a 133k-player world.
-  const borrowers = rng.shuffle(clubIds.filter((clubId) => (
-    (squadByClub.get(clubId) ?? []).length < MIN_SQUAD
-  )));
+  const loanCandidates = { ...candidatesByGroup };
+  for (const group of POSITION_GROUPS) {
+    loanCandidates[group] = [...candidatesByGroup[group]].sort((a, b) => (
+      a.player.seasonStats.appearances - b.player.seasonStats.appearances
+      || a.age - b.age
+      || a.player.id.localeCompare(b.player.id)
+    ));
+  }
+  const borrowers = rng.shuffle(clubIds.filter((clubId) => {
+    const counts = countsFor(clubId);
+    return (squadByClub.get(clubId) ?? []).length < MIN_SQUAD
+      || POSITION_GROUPS.some((group) => counts[group] < SQUAD_POSITION_QUOTA[group]);
+  }));
   for (const borrowerId of borrowers) {
     if (!rng.chance(0.5)) continue;
     const group = largestDeficit(countsFor(borrowerId));
-    const lenderCandidates = candidatesByGroup[group]
-      .filter((candidate) => {
+    const borrower = state.clubs[borrowerId];
+    const wageRoom = borrower.wageBudget - squadPayroll(squadByClub.get(borrowerId) ?? []);
+    const candidate = loanCandidates[group]
+      .find((candidate) => {
         const lenderId = candidate.fromClubId;
         const player = candidate.player;
         if (!lenderId || lenderId === borrowerId) return false;
         if (player.loan || player.clubId !== lenderId) return false;
+        if (player.salary > wageRoom) return false;
         const lenderSquad = squadByClub.get(lenderId) ?? [];
         if (lenderSquad.length <= MIN_SQUAD) return false;
-        return !(player.position === 'GK' && isOnlyGoalkeeper(lenderSquad, player));
-      })
-      .sort((a, b) => (
-        a.player.seasonStats.appearances - b.player.seasonStats.appearances
-        || a.age - b.age
-        || a.player.id.localeCompare(b.player.id)
-      ));
-    const candidate = lenderCandidates[0];
+        return !isOnlyGoalkeeper(lenderSquad, player);
+      });
     if (!candidate) continue;
 
     const player = candidate.player;

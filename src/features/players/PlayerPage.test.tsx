@@ -54,6 +54,20 @@ beforeEach(() => {
 });
 
 describe('PlayerPage Club History', () => {
+  it('marks current and archived borrowing club stints as Loan', () => {
+    const career = structuredClone(useCareerStore.getState().career!);
+    career.players[alice.id].loan = { fromClubId: 'club:parent', untilSeason: 2025, transferId: 'transfer:loan' };
+    Object.assign(career.players[alice.id].clubHistory[0], { isLoan: true });
+    useCareerStore.setState({ career });
+    render(<MemoryRouter initialEntries={['/players/player:alice']}>
+      <Routes><Route path="/players/:playerId" element={<PlayerPage />} /></Routes>
+    </MemoryRouter>);
+    const history = screen.getByRole('table', { name: 'Alice Smith club history' });
+    expect(within(history).getAllByText('Loan')).toHaveLength(2);
+    expect(within(history).getByText('12')).toBeInTheDocument();
+    expect(within(history).getByText('20')).toBeInTheDocument();
+  });
+
   it('uses match rating badges, national-team-style attribute badges, and club context in season stats', () => {
     render(<MemoryRouter initialEntries={['/players/player:alice']}>
       <Routes><Route path="/players/:playerId" element={<PlayerPage />} /></Routes>

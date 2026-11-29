@@ -38,6 +38,15 @@ function gameWith(players: ReturnType<typeof makePlayer>[], staff: ReturnType<ty
 }
 
 describe('lifecycle', () => {
+  it('archives the borrowing club stats with a persistent loan marker', () => {
+    const player = makePlayer({ clubId: club.id, loan: { fromClubId: 'club:parent', untilSeason: 2025, transferId: 'transfer:loan' } });
+    player.seasonStats = { appearances: 10, goals: 4, assists: 2, minutes: 900, yellowCards: 1, redCards: 0, ratingSum: 75 };
+    const game = gameWith([player]);
+    finalizeSeasonHistory(game);
+    expect(player.clubHistory).toContainEqual(expect.objectContaining({ clubId: club.id, appearances: 10, goals: 4, assists: 2, isLoan: true }));
+    expect(player.seasonStats.appearances).toBe(0);
+  });
+
   it('develops young players and declines old ones', () => {
     const young = makePlayer({ id: 'player:young', clubId: club.id, birthDate: '2007-01-01', attributes: { pace: 50, shooting: 50, passing: 50, dribbling: 50, defending: 50, physical: 50, goalkeeping: 5, potential: 92 } });
     const old = makePlayer({ id: 'player:old', clubId: club.id, birthDate: '1990-01-01', attributes: { pace: 80, shooting: 70, passing: 70, dribbling: 70, defending: 60, physical: 80, goalkeeping: 5, potential: 80 } });

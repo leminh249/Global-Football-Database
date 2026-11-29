@@ -173,6 +173,7 @@ const playerSeasonStatsSchema = z.object({
 const playerClubHistorySchema = z.object({
   seasonId: idSchema,
   clubId: idSchema,
+  isLoan: z.boolean().optional(),
   appearances: countSchema,
   goals: countSchema,
   assists: countSchema,
