@@ -172,6 +172,7 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
       player.salary = Math.round(player.salary * 1.1);
     } else {
       player.clubId = null;
+      delete player.loan;
       pushUnique(season.freeAgentPlayerIds, player.id);
     }
   }

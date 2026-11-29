@@ -60,6 +60,23 @@ describe('lifecycle', () => {
     expect(Object.values(game.players).every((player) => player.clubId === null || player.contractUntilSeason > 2026)).toBe(true);
   });
 
+  it('clears a loan when an expiring contract releases the player to free agency', () => {
+    const loaned = makePlayer({
+      id: 'player:expiring-loanee',
+      clubId: club.id,
+      birthDate: '2000-01-01',
+      contractUntilSeason: 2026,
+      salary: 100_000,
+      loan: { fromClubId: 'club:parent', untilSeason: 2027, transferId: 'transfer:expiring-loanee' },
+    });
+    const game = gameWith([loaned]);
+    processContracts(game, constantRng(0.999));
+
+    expect(loaned.clubId).toBeNull();
+    expect(game.seasons[0].freeAgentPlayerIds).toContain(loaned.id);
+    expect(loaned.loan).toBeUndefined();
+  });
+
   it('renews an expiring contract instead of releasing the player', () => {
     const expiring = makePlayer({ id: 'player:renew', clubId: club.id, birthDate: '2002-01-01', contractUntilSeason: 2026, salary: 100_000 });
     const game = gameWith([expiring]);
