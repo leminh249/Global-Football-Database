@@ -11,17 +11,17 @@ import { createNewGame } from './world';
 const namePools = loadNamePools();
 
 describe('createNewGame', () => {
-  it('builds the full 2,631-club, 128,919-player world with senior and U19 squads', () => {
+  it('builds the full 2,727-club, 133,623-player world with senior and U19 squads', () => {
     const game = createNewGame('world-seed');
-    expect(Object.keys(game.clubs)).toHaveLength(2631);
-    expect(Object.keys(game.players)).toHaveLength(128919);
-    expect(Object.values(game.staff).filter((s) => s.clubId !== null)).toHaveLength(5262);
+    expect(Object.keys(game.clubs)).toHaveLength(2727);
+    expect(Object.keys(game.players)).toHaveLength(133623);
+    expect(Object.values(game.staff).filter((s) => s.clubId !== null)).toHaveLength(5454);
     expect(Object.keys(game.staff).length).toBeGreaterThanOrEqual(2836);
     expect(Object.keys(game.referees)).toHaveLength(240);
     const tier1Clubs = Object.values(game.clubs).filter((c) => c.tier === 1);
     const tier2Clubs = Object.values(game.clubs).filter((c) => c.tier === 2);
     expect(tier1Clubs).toHaveLength(2355);
-    expect(tier2Clubs).toHaveLength(276);
+    expect(tier2Clubs).toHaveLength(372);
     // All 211 FIFA senior national teams have enough domestic/abroad players to activate
     const activeSenior = Object.values(game.nationalTeams ?? {}).filter((t) => t.tier === 'senior' && t.active);
     expect(activeSenior.length).toBe(211);
@@ -163,7 +163,7 @@ describe('createNewGame', () => {
         case 'strong':
           expect(seniorForeigners.length).toBeGreaterThanOrEqual(7);
           expect(seniorForeigners.length).toBeLessThanOrEqual(11);
-          expect(seniorNaturalized.length === 0 || (seniorNaturalized.length >= 1 && seniorNaturalized.length <= 3)).toBe(true);
+          expect(seniorNaturalized.length).toBeLessThanOrEqual(2);
           expect(youthForeigners.length).toBeGreaterThanOrEqual(2);
           expect(youthForeigners.length).toBeLessThanOrEqual(4);
           expect(youthNaturalized.length).toBeLessThanOrEqual(1);
@@ -171,23 +171,23 @@ describe('createNewGame', () => {
         case 'mid':
           expect(seniorForeigners.length).toBeGreaterThanOrEqual(4);
           expect(seniorForeigners.length).toBeLessThanOrEqual(7);
-          expect(seniorNaturalized.length === 0 || (seniorNaturalized.length >= 3 && seniorNaturalized.length <= 5)).toBe(true);
+          expect(seniorNaturalized.length).toBeLessThanOrEqual(2);
           expect(youthForeigners.length).toBeGreaterThanOrEqual(1);
           expect(youthForeigners.length).toBeLessThanOrEqual(3);
-          expect(youthNaturalized.length).toBeLessThanOrEqual(2);
+          expect(youthNaturalized.length).toBeLessThanOrEqual(1);
           break;
         case 'lower':
           if (club.reputation < 50) {
             expect(seniorForeigners.length).toBeGreaterThanOrEqual(0);
             expect(seniorForeigners.length).toBeLessThanOrEqual(2);
-            expect(seniorNaturalized.length === 0 || (seniorNaturalized.length >= 1 && seniorNaturalized.length <= 2)).toBe(true);
+            expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
             expect(youthForeigners.length).toBeGreaterThanOrEqual(0);
             expect(youthForeigners.length).toBeLessThanOrEqual(1);
             expect(youthNaturalized.length).toBeLessThanOrEqual(1);
           } else {
             expect(seniorForeigners.length).toBeGreaterThanOrEqual(2);
             expect(seniorForeigners.length).toBeLessThanOrEqual(4);
-            expect(seniorNaturalized.length === 0 || (seniorNaturalized.length >= 1 && seniorNaturalized.length <= 3)).toBe(true);
+            expect(seniorNaturalized.length).toBeLessThanOrEqual(1);
             expect(youthForeigners.length).toBeGreaterThanOrEqual(0);
             expect(youthForeigners.length).toBeLessThanOrEqual(2);
             expect(youthNaturalized.length).toBeLessThanOrEqual(1);
@@ -251,12 +251,12 @@ describe('createNewGame', () => {
       expect(midLowerNonLeagueForeign).toBe(0);
     }
 
-    // Naturalized players appear in ~30-40% of clubs, leaving 60-70% with zero.
-    expect(seniorClubsWithNaturalized / totalClubs).toBeGreaterThanOrEqual(0.28);
-    expect(seniorClubsWithNaturalized / totalClubs).toBeLessThanOrEqual(0.42);
+    // Most clubs have no naturalized players; their global population stays below 1%.
+    expect(seniorClubsWithNaturalized / totalClubs).toBeGreaterThanOrEqual(0.10);
+    expect(seniorClubsWithNaturalized / totalClubs).toBeLessThanOrEqual(0.25);
     const naturalized = players.filter((player) => player.naturalized);
-    expect(naturalized.length / players.length).toBeGreaterThanOrEqual(0.01);
-    expect(naturalized.length / players.length).toBeLessThanOrEqual(0.05);
+    expect(naturalized.length / players.length).toBeGreaterThanOrEqual(0.002);
+    expect(naturalized.length / players.length).toBeLessThanOrEqual(0.01);
     expect(naturalized.every((player) => Boolean(player.secondNationalityId) && player.birthCountryId !== player.nationalityId)).toBe(true);
   }, 60_000);
 
@@ -268,14 +268,14 @@ describe('createNewGame', () => {
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
-    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(30810);
+    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(31486);
     expect(season.matches).toEqual({});
     expect(season.transfers).toEqual([]);
     expect(season.freeAgentPlayerIds).toEqual([]);
     expect(season.freeAgentStaffIds).toEqual([]);
 
     const domestic = Object.values(game.competitions).filter((competition) => competition.type === 'league');
-    expect(domestic).toHaveLength(237);
+    expect(domestic).toHaveLength(249);
     for (const competition of domestic) {
       const clubIds = Object.values(game.clubs)
         .filter((club) => club.competitionId === competition.id)
@@ -323,7 +323,7 @@ describe('createNewGame', () => {
   it('transitions from qualification to all three 36-team UEFA league phases after Week 2', () => {
     const game = createNewGame('world-seed');
     const season = game.seasons[0];
-    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(30810);
+    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(31486);
     advanceWeek(game);
     advanceWeek(game);
     expect(season.continentalStages['competition:uefa-champions-league']).toBe('league_phase');
@@ -373,7 +373,7 @@ describe('createNewGame', () => {
     }
   }, 60_000);
 
-  it('keeps the generated combined calendar free of date clashes and short rests across all 2,631 clubs', () => {
+  it('keeps the generated combined calendar free of date clashes and short rests across all 2,727 clubs', () => {
     const game = createNewGame('world-calendar');
     const fixtures = game.seasons[0].fixtures.filter((fixture) => {
       const type = game.competitions[fixture.competitionId]?.type;
@@ -387,7 +387,7 @@ describe('createNewGame', () => {
         byClub.set(clubId, [...(byClub.get(clubId) ?? []), fixture.date]);
       }
     }
-    expect(byClub.size).toBe(2631);
+    expect(byClub.size).toBe(2727);
     for (const dates of byClub.values()) {
       const unique = [...new Set(dates)].sort();
       expect(dates).toHaveLength(unique.length);

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:fij-lami",
+    "name": "Lami Football Club",
+    "shortName": "Lami",
+    "countryId": "country:fij",
+    "city": "Lami",
+    "stadium": "Lami Soccer Ground",
+    "capacity": 1000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#EAC117",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-lami.svg",
+    "reputation": 37,
+    "transferBudget": 120000,
+    "wageBudget": 280000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-tailevu-north",
+    "name": "Tailevu North Football Club",
+    "shortName": "Tailevu North",
+    "countryId": "country:fij",
+    "city": "Korovou",
+    "stadium": "Korovou Ground",
+    "capacity": 1000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#4CC417",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-tailevu-north.svg",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 265000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-bua",
+    "name": "Bua Football Club",
+    "shortName": "Bua",
+    "countryId": "country:fij",
+    "city": "Bua",
+    "stadium": "Bua Primary School Ground",
+    "capacity": 1000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#F88017",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-bua.png",
+    "reputation": 40,
+    "transferBudget": 150000,
+    "wageBudget": 330000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-dreketi",
+    "name": "Dreketi Football Club",
+    "shortName": "Dreketi",
+    "countryId": "country:fij",
+    "city": "Labasa",
+    "stadium": "Subrail Park",
+    "capacity": 10000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-dreketi.svg",
+    "reputation": 39,
+    "transferBudget": 140000,
+    "wageBudget": 310000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-nadogo",
+    "name": "Nadogo Football Club",
+    "shortName": "Nadogo",
+    "countryId": "country:fij",
+    "city": "Wainikoro",
+    "stadium": "Nadogo Central College Ground",
+    "capacity": 350,
+    "founded": 1960,
+    "colors": {
+      "primary": "#CCFB5D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fij-nadogo.svg",
+    "reputation": 35,
+    "transferBudget": 100000,
+    "wageBudget": 255000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-seaqaqa",
+    "name": "Seaqaqa Football Association",
+    "shortName": "Seaqaqa",
+    "countryId": "country:fij",
+    "city": "Seaqaqa",
+    "stadium": "Seaqaqa Muslim Primary School Ground",
+    "capacity": 1000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#2554C7",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-seaqaqa.svg",
+    "reputation": 38,
+    "transferBudget": 130000,
+    "wageBudget": 295000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-savusavu",
+    "name": "Savusavu Football Club",
+    "shortName": "Savusavu",
+    "countryId": "country:fij",
+    "city": "Savusavu",
+    "stadium": "Ganilau Park",
+    "capacity": 1000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-savusavu.svg",
+    "reputation": 38,
+    "transferBudget": 130000,
+    "wageBudget": 290000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fij-taveuni",
+    "name": "Taveuni Football Club",
+    "shortName": "Taveuni",
+    "countryId": "country:fij",
+    "city": "Waiyevo",
+    "stadium": "Waiyevo Ground",
+    "capacity": 1000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#FDD017",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/fij-taveuni.svg",
+    "reputation": 36,
+    "transferBudget": 105000,
+    "wageBudget": 260000,
+    "competitionId": "competition:fij-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

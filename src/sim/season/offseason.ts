@@ -38,6 +38,7 @@ import {
   developPlayers,
   ensureClubStaff,
   finalizeSeasonHistory,
+  getSortedPlayers,
   processContracts,
   processResidencyNaturalization,
   processRetirements,
@@ -79,7 +80,9 @@ function removeId(ids: string[], id: string): void {
 }
 
 function healInjuries(state: GameState): void {
-  for (const player of Object.values(state.players)) {
+  // The injury object is shared with injuryHistory, so never mutate it in place.
+  for (const id in state.players) {
+    const player = state.players[id];
     if (player.injury === null) continue;
     const weeksOut = player.injury.weeksOut - 1;
     player.injury = weeksOut > 0 ? { ...player.injury, weeksOut } : null;
@@ -328,10 +331,13 @@ export function startNextSeason(state: GameState): Season {
   assertWorldReadyForNextSeason(state);
 
   const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
-  developPlayers(state, createRng(`${rolloverSeed}:develop`));
-  processResidencyNaturalization(state, createRng(`${rolloverSeed}:naturalization`));
-  processContracts(state, createRng(`${rolloverSeed}:contracts`));
-  processRetirements(state, createRng(`${rolloverSeed}:retirements`));
+  // One deterministic player order is reused by all rollover steps; sorting 133k ids
+  // per step dominated this phase before wave 7.
+  const players = getSortedPlayers(state);
+  developPlayers(state, createRng(`${rolloverSeed}:develop`), players);
+  processResidencyNaturalization(state, createRng(`${rolloverSeed}:naturalization`), players);
+  processContracts(state, createRng(`${rolloverSeed}:contracts`), players);
+  processRetirements(state, createRng(`${rolloverSeed}:retirements`), players);
   fillSquadsFromFreeAgents(state);
   processYouthIntake(state, createRng(`${rolloverSeed}:youth`));
   ensureClubStaff(state, createRng(`${rolloverSeed}:staff`));

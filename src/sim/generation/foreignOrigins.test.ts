@@ -10,6 +10,7 @@ import {
   getLeagueCountryIds,
   getRecruitmentTier,
   physicalityWeight,
+  naturalizedOriginChoices,
   type RecruitmentTier,
 } from './foreignOrigins';
 
@@ -52,6 +53,40 @@ function weightShare(
 }
 
 describe('foreign origin policy & recruitment tiers', () => {
+  it.each([
+    ['country:ita', ['country:bra', 'country:arg'], 0.50],
+    ['country:por', ['country:bra'], 0.50],
+    ['country:idn', ['country:ned'], 0.50],
+    ['country:esp', ['country:fra'], 0.20],
+    ['country:mar', ['country:esp', 'country:fra', 'country:ned', 'country:bel'], 0.50],
+  ] as const)('uses established birth-country corridors for naturalization in %s', (host, origins, minimum) => {
+    const club = { ...clubs[0], countryId: host, reputation: 65 } as Club;
+    const choices = naturalizedOriginChoices({ club, countries: countryMap, namePools });
+    expect(weightShare(choices, (choice) => (origins as readonly string[]).includes(choice.value))).toBeGreaterThan(minimum);
+    expect(choices.some((choice) => choice.value === host)).toBe(false);
+    expect(new Set(choices.map((choice) => choice.value)).size).toBe(choices.length);
+  });
+
+  it('normalizes sparse naturalization pools and preserves rare eligible birth countries', () => {
+    const club = { ...clubs[0], countryId: 'country:vie', reputation: 40 } as Club;
+    const input = { club, countries: countryMap, namePools };
+    const choices = naturalizedOriginChoices(input);
+    expect(choices.reduce((sum, choice) => sum + choice.weight, 0)).toBeCloseTo(1);
+    expect(weightShare(choices, (choice) => choice.value === 'country:fij')).toBeGreaterThan(0);
+    for (const confederation of ['AFC', 'CONCACAF', 'OFC']) {
+      const share = weightShare(choices, (choice) => countryMap[choice.value]?.confederation === confederation);
+      expect(share).toBeGreaterThan(0);
+      expect(share).toBeLessThan(0.10);
+    }
+    expect(weightShare(choices, (choice) => !['UEFA', 'CAF', 'CONMEBOL'].includes(countryMap[choice.value]!.confederation))).toBeLessThanOrEqual(0.10);
+    const rareOnly = naturalizedOriginChoices({ ...input, namePools: { 'country:fij': namePools['country:fij']! } });
+    expect(rareOnly).toEqual([{ value: 'country:fij', weight: 1 }]);
+    const commonOnly = naturalizedOriginChoices({ ...input, namePools: { 'country:bra': namePools['country:bra']! } });
+    expect(commonOnly).toEqual([{ value: 'country:bra', weight: 1 }]);
+    expect(naturalizedOriginChoices({ ...input, namePools: {} })).toEqual([]);
+    expect(naturalizedOriginChoices(input)).toBe(choices);
+  });
+
   it('correctly maps club reputation to recruitment tier', () => {
     expect(getRecruitmentTier(95)).toBe('elite');
     expect(getRecruitmentTier(85)).toBe('elite');

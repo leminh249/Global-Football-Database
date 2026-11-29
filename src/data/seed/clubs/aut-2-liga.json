@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:aut-admira-wacker",
+    "name": "FC Admira Wacker Mödling",
+    "shortName": "Admira",
+    "countryId": "country:aut",
+    "city": "Mödling",
+    "stadium": "Datenpol Arena",
+    "capacity": 10600,
+    "founded": 1905,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-admira-wacker.svg",
+    "reputation": 61,
+    "transferBudget": 1600000,
+    "wageBudget": 3800000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-ask-voitsberg",
+    "name": "ASK Voitsberg",
+    "shortName": "Voitsberg",
+    "countryId": "country:aut",
+    "city": "Voitsberg",
+    "stadium": "Hans Blümel Stadion",
+    "capacity": 1635,
+    "founded": 1921,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-ask-voitsberg.svg",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-floridsdorfer-ac",
+    "name": "Floridsdorfer AC",
+    "shortName": "FAC",
+    "countryId": "country:aut",
+    "city": "Vienna",
+    "stadium": "FAC-Platz",
+    "capacity": 3000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-floridsdorfer-ac.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-austria-lustenau",
+    "name": "SC Austria Lustenau",
+    "shortName": "Lustenau",
+    "countryId": "country:aut",
+    "city": "Lustenau",
+    "stadium": "Reichshofstadion",
+    "capacity": 5138,
+    "founded": 1914,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-austria-lustenau.svg",
+    "reputation": 60,
+    "transferBudget": 1400000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-skn-st-polten",
+    "name": "SKN St. Pölten",
+    "shortName": "St. Pölten",
+    "countryId": "country:aut",
+    "city": "Sankt Pölten",
+    "stadium": "NV Arena",
+    "capacity": 8000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/aut-skn-st-polten.png",
+    "reputation": 59,
+    "transferBudget": 1300000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-sku-amstetten",
+    "name": "SKU Amstetten",
+    "shortName": "Amstetten",
+    "countryId": "country:aut",
+    "city": "Amstetten",
+    "stadium": "Ertl Glas Stadion",
+    "capacity": 3000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-sku-amstetten.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-sv-ried",
+    "name": "SV Ried",
+    "shortName": "Ried",
+    "countryId": "country:aut",
+    "city": "Ried im Innkreis",
+    "stadium": "Josko Arena",
+    "capacity": 7680,
+    "founded": 1912,
+    "colors": {
+      "primary": "#175C49",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aut-sv-ried.svg",
+    "reputation": 62,
+    "transferBudget": 1700000,
+    "wageBudget": 4000000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aut-sv-stripfing",
+    "name": "SV Stripfing",
+    "shortName": "Stripfing",
+    "countryId": "country:aut",
+    "city": "Weikendorf",
+    "stadium": "FAC-Platz",
+    "capacity": 500,
+    "founded": 1951,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aut-sv-stripfing.png",
+    "reputation": 55,
+    "transferBudget": 1000000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:aut-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

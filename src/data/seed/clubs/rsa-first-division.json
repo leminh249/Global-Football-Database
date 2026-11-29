@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:rsa-baroka",
+    "name": "Baroka Football Club",
+    "shortName": "Baroka",
+    "countryId": "country:rsa",
+    "city": "Polokwane",
+    "stadium": "Old Peter Mokaba Stadium",
+    "capacity": 15000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#119E50",
+      "secondary": "#F5DE2D"
+    },
+    "logo": "/assets/clubs/rsa-baroka.svg",
+    "reputation": 50,
+    "transferBudget": 550000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-black-leopards",
+    "name": "Black Leopards Football Club",
+    "shortName": "Black Leopards",
+    "countryId": "country:rsa",
+    "city": "Thohoyandou",
+    "stadium": "Thohoyandou Stadium",
+    "capacity": 20000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#FFD700",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rsa-black-leopards.svg",
+    "reputation": 52,
+    "transferBudget": 600000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-magesi",
+    "name": "Magesi Football Club",
+    "shortName": "Magesi",
+    "countryId": "country:rsa",
+    "city": "Moletši",
+    "stadium": "Seshego Stadium",
+    "capacity": 15000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#0000FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-magesi.png",
+    "reputation": 51,
+    "transferBudget": 520000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-university-of-pretoria",
+    "name": "University of Pretoria Football Club",
+    "shortName": "AmaTuks",
+    "countryId": "country:rsa",
+    "city": "Pretoria",
+    "stadium": "Tuks Stadium",
+    "capacity": 12000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-university-of-pretoria.svg",
+    "reputation": 49,
+    "transferBudget": 480000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-pretoria-callies",
+    "name": "Pretoria Callies Football Club",
+    "shortName": "Pretoria Callies",
+    "countryId": "country:rsa",
+    "city": "Pretoria",
+    "stadium": "Lucas Masterpieces Moripe Stadium",
+    "capacity": 28900,
+    "founded": 1898,
+    "colors": {
+      "primary": "#0000FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-pretoria-callies.png",
+    "reputation": 47,
+    "transferBudget": 450000,
+    "wageBudget": 980000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-orbit-college",
+    "name": "Orbit College Football Club",
+    "shortName": "Orbit College",
+    "countryId": "country:rsa",
+    "city": "Rustenburg",
+    "stadium": "Olympia Park",
+    "capacity": 32000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-orbit-college.jpg",
+    "reputation": 48,
+    "transferBudget": 460000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-marumo-gallants",
+    "name": "Marumo Gallants Football Club",
+    "shortName": "Marumo Gallants",
+    "countryId": "country:rsa",
+    "city": "Polokwane",
+    "stadium": "Royal Bafokeng Stadium",
+    "capacity": 46000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#191970",
+      "secondary": "#CCFF00"
+    },
+    "logo": "/assets/clubs/rsa-marumo-gallants.jpg",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rsa-milford",
+    "name": "Milford Football Club",
+    "shortName": "Milford",
+    "countryId": "country:rsa",
+    "city": "Richards Bay",
+    "stadium": "uMhlathuze Sports Complex Stadium",
+    "capacity": 10000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#008000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rsa-milford.jpg",
+    "reputation": 46,
+    "transferBudget": 430000,
+    "wageBudget": 950000,
+    "competitionId": "competition:rsa-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

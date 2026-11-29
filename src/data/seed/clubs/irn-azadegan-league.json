@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:irn-saipa-tehran",
+    "name": "Saipa Football Club",
+    "shortName": "Saipa",
+    "countryId": "country:irn",
+    "city": "Tehran",
+    "stadium": "Shahid Dastgerdi Stadium",
+    "capacity": 8250,
+    "founded": 1989,
+    "colors": {
+      "primary": "#F28500",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-saipa-tehran.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-fajr-sepasi-shiraz",
+    "name": "Fajr Shahid Sepasi Shiraz Football Club",
+    "shortName": "Fajr Sepasi",
+    "countryId": "country:irn",
+    "city": "Shiraz",
+    "stadium": "Pars Shiraz Stadium",
+    "capacity": 50000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-fajr-sepasi-shiraz.png",
+    "reputation": 57,
+    "transferBudget": 1050000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-chadormalou-ardakan",
+    "name": "Chadormalou Ardakan Sports Club",
+    "shortName": "Chadormalou",
+    "countryId": "country:irn",
+    "city": "Ardakan",
+    "stadium": "Shahid Nassiri Stadium",
+    "capacity": 15000,
+    "founded": 2021,
+    "colors": {
+      "primary": "#00BFFF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-chadormalou-ardakan.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-mes-shahr-e-babak",
+    "name": "Sanat Mes Shahr-e Babak Football Club",
+    "shortName": "Mes Shahr-e Babak",
+    "countryId": "country:irn",
+    "city": "Shahr-e Babak",
+    "stadium": "Shohada-ye Mes Shahr-e Babak Stadium",
+    "capacity": 15000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FF5800",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irn-mes-shahr-e-babak.png",
+    "reputation": 54,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-kheybar-khorramabad",
+    "name": "Football Club Kheybar Khorramabad",
+    "shortName": "Kheybar",
+    "countryId": "country:irn",
+    "city": "Khorramabad",
+    "stadium": "Takhti Stadium (Khorramabad)",
+    "capacity": 8000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#238E23",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irn-kheybar-khorramabad.svg",
+    "reputation": 55,
+    "transferBudget": 980000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-sanat-mes-kerman",
+    "name": "Sanat Mes Kerman Football Club",
+    "shortName": "Mes Kerman",
+    "countryId": "country:irn",
+    "city": "Kerman",
+    "stadium": "Shohadaye Mes Kerman Stadium",
+    "capacity": 30000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#F1771D",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irn-sanat-mes-kerman.svg",
+    "reputation": 53,
+    "transferBudget": 900000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-pars-jonoubi-jam",
+    "name": "Football Club Pars Jonoubi Jam",
+    "shortName": "Pars Jonoubi",
+    "countryId": "country:irn",
+    "city": "Jam",
+    "stadium": "Takhti Stadium (Jam)",
+    "capacity": 15000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irn-pars-jonoubi-jam.png",
+    "reputation": 52,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irn-naft-masjed-soleyman",
+    "name": "Naft Masjed Soleyman Football Club",
+    "shortName": "Naft MIS",
+    "countryId": "country:irn",
+    "city": "Masjed Soleyman",
+    "stadium": "Behnam Mohammadi Stadium",
+    "capacity": 8000,
+    "founded": 1935,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/irn-naft-masjed-soleyman.png",
+    "reputation": 52,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:irn-azadegan-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

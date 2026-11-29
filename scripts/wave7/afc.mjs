@@ -1,0 +1,32 @@
+export const wave7Afc = [
+  {
+    countryId: 'country:chn',
+    cupId: 'competition:chn-fa-cup',
+    league: { id: 'competition:chn-league-one', slug: 'chn-league-one', name: 'China League One', shortName: 'League One', tier: 2, teamCount: 8, wikiTitle: 'China League One', wikiFile: '' },
+    clubs: [
+      { slug: 'qingdao-west-coast', name: 'Qingdao West Coast Football Club', shortName: 'Qingdao West Coast', city: 'Qingdao', stadium: 'Guzhenkou University City Sports Center', capacity: 20000, founded: 2007, colors: { primary: '#FFDD00', secondary: '#000000' }, reputation: 56, transferBudget: 950000, wageBudget: 2200000, wikiTitle: 'Qingdao West Coast F.C.', wikiFile: '' },
+      { slug: 'nanjing-city', name: 'Nanjing City Football Club', shortName: 'Nanjing City', city: 'Nanjing', stadium: 'Wutaishan Stadium', capacity: 22000, founded: 2014, colors: { primary: '#0000FF', secondary: '#FFF000' }, reputation: 54, transferBudget: 900000, wageBudget: 2100000, wikiTitle: 'Nanjing City F.C.', wikiFile: '' },
+      { slug: 'shijiazhuang-gongfu', name: 'Shijiazhuang Gongfu Football Club', shortName: 'Shijiazhuang Gongfu', city: 'Shijiazhuang', stadium: 'Yutong International Sports Center', capacity: 29000, founded: 2020, colors: { primary: '#2554C7', secondary: '#FFFFFF' }, reputation: 52, transferBudget: 850000, wageBudget: 2000000, wikiTitle: 'Shijiazhuang Gongfu F.C.', wikiFile: '' },
+      { slug: 'suzhou-dongwu', name: 'Suzhou Dongwu Football Club', shortName: 'Suzhou Dongwu', city: 'Suzhou', stadium: 'Suzhou Sports Center', capacity: 35000, founded: 2008, colors: { primary: '#FF0000', secondary: '#FFFFFF' }, reputation: 53, transferBudget: 880000, wageBudget: 2050000, wikiTitle: 'Suzhou Dongwu F.C.', wikiFile: '' },
+      { slug: 'jiangxi-lushan', name: 'Jiangxi Lushan Football Club', shortName: 'Jiangxi Lushan', city: 'Ruichang', stadium: 'Ruichang Sports Park Stadium', capacity: 13188, founded: 2002, colors: { primary: '#F87431', secondary: '#0000FF' }, reputation: 50, transferBudget: 750000, wageBudget: 1800000, wikiTitle: 'Jiangxi Lushan F.C.', wikiFile: '' },
+      { slug: 'dandong-tengyue', name: 'Dandong Tengyue Football Club', shortName: 'Dandong Tengyue', city: 'Huludao', stadium: 'Huludao Sports Centre Stadium', capacity: 32000, founded: 1999, colors: { primary: '#D6152A', secondary: '#0224AC' }, reputation: 49, transferBudget: 700000, wageBudget: 1700000, wikiTitle: 'Dandong Tengyue F.C.', wikiFile: '' },
+      { slug: 'yanbian-longding', name: 'Yanbian Longding Football Club', shortName: 'Yanbian Longding', city: 'Yanji', stadium: 'Yanji Stadium', capacity: 30000, founded: 2017, colors: { primary: '#D6152A', secondary: '#FFFFFF' }, reputation: 51, transferBudget: 800000, wageBudget: 1900000, wikiTitle: 'Yanbian Longding F.C.', wikiFile: '' },
+      { slug: 'wuxi-wugo', name: 'Wuxi Wugo Football Club', shortName: 'Wuxi Wugo', city: 'Wuxi', stadium: 'Wuxi Sports Center', capacity: 28000, founded: 2011, colors: { primary: '#000080', secondary: '#FFFFFF' }, reputation: 50, transferBudget: 720000, wageBudget: 1750000, wikiTitle: 'Wuxi Wugo F.C.', wikiFile: '' },
+    ],
+  },
+  {
+    countryId: 'country:irn',
+    cupId: 'competition:irn-hazfi-cup',
+    league: { id: 'competition:irn-azadegan-league', slug: 'irn-azadegan-league', name: 'Azadegan League', shortName: 'Azadegan', tier: 2, teamCount: 8, wikiTitle: 'Azadegan League', wikiFile: 'Iran Football Federation Logo 1970s.jpg' },
+    clubs: [
+      { slug: 'saipa-tehran', name: 'Saipa Football Club', shortName: 'Saipa', city: 'Tehran', stadium: 'Shahid Dastgerdi Stadium', capacity: 8250, founded: 1989, colors: { primary: '#F28500', secondary: '#FFFFFF' }, reputation: 58, transferBudget: 1100000, wageBudget: 2500000, wikiTitle: 'Saipa F.C.', wikiFile: 'Saipa Football Club de Tehran.svg' },
+      { slug: 'fajr-sepasi-shiraz', name: 'Fajr Shahid Sepasi Shiraz Football Club', shortName: 'Fajr Sepasi', city: 'Shiraz', stadium: 'Pars Shiraz Stadium', capacity: 50000, founded: 1988, colors: { primary: '#FFFF00', secondary: '#FFFFFF' }, reputation: 57, transferBudget: 1050000, wageBudget: 2400000, wikiTitle: 'Fajr Sepasi Shiraz F.C.', wikiFile: 'FAJR SEPASI NEW LOGO.png' },
+      { slug: 'chadormalou-ardakan', name: 'Chadormalou Ardakan Sports Club', shortName: 'Chadormalou', city: 'Ardakan', stadium: 'Shahid Nassiri Stadium', capacity: 15000, founded: 2021, colors: { primary: '#00BFFF', secondary: '#FFFFFF' }, reputation: 56, transferBudget: 1000000, wageBudget: 2300000, wikiTitle: 'Chadormalou Ardakan S.C.', wikiFile: 'Logo Chadormalu Ardakan.png' },
+      { slug: 'mes-shahr-e-babak', name: 'Sanat Mes Shahr-e Babak Football Club', shortName: 'Mes Shahr-e Babak', city: 'Shahr-e Babak', stadium: 'Shohada-ye Mes Shahr-e Babak Stadium', capacity: 15000, founded: 2010, colors: { primary: '#FF5800', secondary: '#000000' }, reputation: 54, transferBudget: 950000, wageBudget: 2200000, wikiTitle: 'Mes Shahr-e Babak F.C.', wikiFile: 'Mes Shahr-e Babak.png' },
+      { slug: 'kheybar-khorramabad', name: 'Football Club Kheybar Khorramabad', shortName: 'Kheybar', city: 'Khorramabad', stadium: 'Takhti Stadium (Khorramabad)', capacity: 8000, founded: 1984, colors: { primary: '#238E23', secondary: '#FFFFFF' }, reputation: 55, transferBudget: 980000, wageBudget: 2250000, wikiTitle: 'F.C. Kheybar Khorramabad', wikiFile: '' },
+      { slug: 'sanat-mes-kerman', name: 'Sanat Mes Kerman Football Club', shortName: 'Mes Kerman', city: 'Kerman', stadium: 'Shohadaye Mes Kerman Stadium', capacity: 30000, founded: 1998, colors: { primary: '#F1771D', secondary: '#000000' }, reputation: 53, transferBudget: 900000, wageBudget: 2100000, wikiTitle: 'Sanat Mes Kerman F.C.', wikiFile: '' },
+      { slug: 'pars-jonoubi-jam', name: 'Football Club Pars Jonoubi Jam', shortName: 'Pars Jonoubi', city: 'Jam', stadium: 'Takhti Stadium (Jam)', capacity: 15000, founded: 2007, colors: { primary: '#FFFF00', secondary: '#000000' }, reputation: 52, transferBudget: 850000, wageBudget: 2000000, wikiTitle: 'F.C. Pars Jonoubi Jam', wikiFile: '' },
+      { slug: 'naft-masjed-soleyman', name: 'Naft Masjed Soleyman Football Club', shortName: 'Naft MIS', city: 'Masjed Soleyman', stadium: 'Behnam Mohammadi Stadium', capacity: 8000, founded: 1935, colors: { primary: '#FFFF00', secondary: '#0000FF' }, reputation: 52, transferBudget: 850000, wageBudget: 2000000, wikiTitle: 'Naft Masjed Soleyman F.C.', wikiFile: '' },
+    ],
+  },
+];

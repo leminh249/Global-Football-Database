@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ecu-9-de-octubre",
+    "name": "9 de Octubre Fútbol Club",
+    "shortName": "9 de Octubre",
+    "countryId": "country:ecu",
+    "city": "Guayaquil",
+    "stadium": "Estadio Alejandro Ponce Noboa",
+    "capacity": 5000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#00531F",
+      "secondary": "#96C7E2"
+    },
+    "logo": "/assets/clubs/ecu-9-de-octubre.png",
+    "reputation": 60,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-ldu-portoviejo",
+    "name": "Liga Deportiva Universitaria de Portoviejo",
+    "shortName": "LDU Portoviejo",
+    "countryId": "country:ecu",
+    "city": "Portoviejo",
+    "stadium": "Estadio Reales Tamarindos",
+    "capacity": 18000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#008000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ecu-ldu-portoviejo.png",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-gualaceo",
+    "name": "Gualaceo Sporting Club",
+    "shortName": "Gualaceo",
+    "countryId": "country:ecu",
+    "city": "Gualaceo",
+    "stadium": "Estadio Gerardo León Pozo",
+    "capacity": 2791,
+    "founded": 2000,
+    "colors": {
+      "primary": "#FFF200",
+      "secondary": "#0625B9"
+    },
+    "logo": "/assets/clubs/ecu-gualaceo.png",
+    "reputation": 57,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-imbabura",
+    "name": "Imbabura Sporting Club",
+    "shortName": "Imbabura",
+    "countryId": "country:ecu",
+    "city": "Ibarra",
+    "stadium": "Estadio Olímpico de Ibarra",
+    "capacity": 18600,
+    "founded": 1993,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/ecu-imbabura.png",
+    "reputation": 59,
+    "transferBudget": 1100000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-vinotinto-ecuador",
+    "name": "Vinotinto Fútbol Club Ecuador",
+    "shortName": "Vinotinto",
+    "countryId": "country:ecu",
+    "city": "Cayambe",
+    "stadium": "Estadio Olímpico Atahualpa",
+    "capacity": 38258,
+    "founded": 1992,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ecu-vinotinto-ecuador.svg",
+    "reputation": 58,
+    "transferBudget": 1200000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-guayaquil-city",
+    "name": "Guayaquil City Fútbol Club",
+    "shortName": "Guayaquil City",
+    "countryId": "country:ecu",
+    "city": "Guayaquil",
+    "stadium": "Estadio Christian Benítez Betancourt",
+    "capacity": 10152,
+    "founded": 2007,
+    "colors": {
+      "primary": "#99D4FE",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ecu-guayaquil-city.svg",
+    "reputation": 61,
+    "transferBudget": 1500000,
+    "wageBudget": 3600000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-cumbaya",
+    "name": "Cumbayá Fútbol Club",
+    "shortName": "Cumbayá",
+    "countryId": "country:ecu",
+    "city": "Cumbayá",
+    "stadium": "Estadio Olímpico Atahualpa",
+    "capacity": 38258,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#08E8DE"
+    },
+    "logo": "/assets/clubs/ecu-cumbaya.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ecu-independiente-juniors",
+    "name": "Club Deportivo Independiente Juniors",
+    "shortName": "Independiente Juniors",
+    "countryId": "country:ecu",
+    "city": "Sangolquí",
+    "stadium": "Estadio Banco Guayaquil",
+    "capacity": 12000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#1C39BB",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ecu-independiente-juniors.png",
+    "reputation": 56,
+    "transferBudget": 1000000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:ecu-serie-b",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

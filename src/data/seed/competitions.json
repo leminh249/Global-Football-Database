@@ -689,7 +689,7 @@
     "countryId": "country:crc",
     "tier": null,
     "logo": "/assets/competitions/crc-torneo-de-copa.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -953,7 +953,7 @@
     "countryId": "country:rsa",
     "tier": null,
     "logo": "/assets/competitions/rsa-nedbank-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -986,7 +986,7 @@
     "countryId": "country:alg",
     "tier": null,
     "logo": "/assets/competitions/alg-algerian-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1052,7 +1052,7 @@
     "countryId": "country:fij",
     "tier": null,
     "logo": "/assets/competitions/fij-fiji-fact.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1459,7 +1459,7 @@
     "countryId": "country:aut",
     "tier": null,
     "logo": "/assets/competitions/aut-austrian-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1525,7 +1525,7 @@
     "countryId": "country:swe",
     "tier": null,
     "logo": "/assets/competitions/swe-svenska-cupen.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1624,7 +1624,7 @@
     "countryId": "country:ecu",
     "tier": null,
     "logo": "/assets/competitions/ecu-copa-ecuador.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1723,7 +1723,7 @@
     "countryId": "country:per",
     "tier": null,
     "logo": "/assets/competitions/per-copa-bicentenario.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1855,7 +1855,7 @@
     "countryId": "country:hon",
     "tier": null,
     "logo": "/assets/competitions/hon-copa-presidente.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1987,7 +1987,7 @@
     "countryId": "country:irn",
     "tier": null,
     "logo": "/assets/competitions/irn-hazfi-cup.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2812,7 +2812,7 @@
     "countryId": "country:chn",
     "tier": null,
     "logo": "/assets/competitions/chn-fa-cup.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -3043,7 +3043,7 @@
     "countryId": "country:tah",
     "tier": null,
     "logo": "/assets/competitions/tah-tahiti-cup.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -6433,5 +6433,137 @@
     "logo": "/assets/competitions/sey-fa-cup.png",
     "teamCount": 10,
     "format": "single_elimination"
+  },
+  {
+    "id": "competition:aut-2-liga",
+    "name": "2. Liga",
+    "shortName": "2. Liga",
+    "type": "league",
+    "countryId": "country:aut",
+    "tier": 2,
+    "logo": "/assets/competitions/aut-2-liga.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:swe-superettan",
+    "name": "Superettan",
+    "shortName": "Superettan",
+    "type": "league",
+    "countryId": "country:swe",
+    "tier": 2,
+    "logo": "/assets/competitions/swe-superettan.webp",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ecu-serie-b",
+    "name": "Ecuadorian Serie B",
+    "shortName": "Serie B",
+    "type": "league",
+    "countryId": "country:ecu",
+    "tier": 2,
+    "logo": "/assets/competitions/ecu-serie-b.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:per-liga-2",
+    "name": "Liga 2",
+    "shortName": "Liga 2",
+    "type": "league",
+    "countryId": "country:per",
+    "tier": 2,
+    "logo": "/assets/competitions/per-liga-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:crc-segunda-division",
+    "name": "Segunda División de Costa Rica",
+    "shortName": "Segunda División",
+    "type": "league",
+    "countryId": "country:crc",
+    "tier": 2,
+    "logo": "/assets/competitions/crc-segunda-division.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:hon-liga-de-ascenso",
+    "name": "Liga de Ascenso",
+    "shortName": "Liga de Ascenso",
+    "type": "league",
+    "countryId": "country:hon",
+    "tier": 2,
+    "logo": "/assets/competitions/hon-liga-de-ascenso.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:chn-league-one",
+    "name": "China League One",
+    "shortName": "League One",
+    "type": "league",
+    "countryId": "country:chn",
+    "tier": 2,
+    "logo": "/assets/competitions/chn-league-one.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:irn-azadegan-league",
+    "name": "Azadegan League",
+    "shortName": "Azadegan",
+    "type": "league",
+    "countryId": "country:irn",
+    "tier": 2,
+    "logo": "/assets/competitions/irn-azadegan-league.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:rsa-first-division",
+    "name": "National First Division",
+    "shortName": "NFD",
+    "type": "league",
+    "countryId": "country:rsa",
+    "tier": 2,
+    "logo": "/assets/competitions/rsa-first-division.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:alg-ligue-2",
+    "name": "Algerian Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:alg",
+    "tier": 2,
+    "logo": "/assets/competitions/alg-ligue-2.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:tah-ligue-2",
+    "name": "Tahiti Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:tah",
+    "tier": 2,
+    "logo": "/assets/competitions/tah-ligue-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:fij-second-division",
+    "name": "Fiji Second Division",
+    "shortName": "Second Division",
+    "type": "league",
+    "countryId": "country:fij",
+    "tier": 2,
+    "logo": "/assets/competitions/fij-second-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
   }
 ]

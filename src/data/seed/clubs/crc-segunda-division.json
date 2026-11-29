@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:crc-barrio-mexico",
+    "name": "Barrio México Fútbol Club",
+    "shortName": "Barrio México",
+    "countryId": "country:crc",
+    "city": "Guadalupe",
+    "stadium": "Estadio José Joaquín \"Coyella\" Fonseca",
+    "capacity": 4500,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000099"
+    },
+    "logo": "/assets/clubs/crc-barrio-mexico.svg",
+    "reputation": 52,
+    "transferBudget": 500000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-municipal-turrialba",
+    "name": "Asociación Deportiva Municipal Turrialba Club de Fútbol",
+    "shortName": "Turrialba",
+    "countryId": "country:crc",
+    "city": "Turrialba",
+    "stadium": "Estadio Rafael Ángel Camacho",
+    "capacity": 4500,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-municipal-turrialba.svg",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-carmelita",
+    "name": "Asociación Deportiva Carmelita",
+    "shortName": "Carmelita",
+    "countryId": "country:crc",
+    "city": "Alajuela",
+    "stadium": "Estadio Rafael Bolaños",
+    "capacity": 2400,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-carmelita.svg",
+    "reputation": 51,
+    "transferBudget": 480000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-ucr",
+    "name": "Club de Fútbol Universidad de Costa Rica",
+    "shortName": "UCR",
+    "countryId": "country:crc",
+    "city": "San José",
+    "stadium": "Estadio Ecológico",
+    "capacity": 1800,
+    "founded": 1941,
+    "colors": {
+      "primary": "#81B9F1",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-ucr.svg",
+    "reputation": 49,
+    "transferBudget": 430000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-guadalupe",
+    "name": "Guadalupe Fútbol Club",
+    "shortName": "Guadalupe",
+    "countryId": "country:crc",
+    "city": "Guadalupe",
+    "stadium": "Estadio José Joaquín \"Colleya\" Fonseca",
+    "capacity": 5500,
+    "founded": 2017,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#001B48"
+    },
+    "logo": "/assets/clubs/crc-guadalupe.svg",
+    "reputation": 55,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-escorpiones-belen",
+    "name": "Escorpiones de Belén Fútbol Club",
+    "shortName": "Escorpiones",
+    "countryId": "country:crc",
+    "city": "Belén",
+    "stadium": "Estadio Polideportivo de Belén",
+    "capacity": 4500,
+    "founded": 2021,
+    "colors": {
+      "primary": "#323232",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-escorpiones-belen.svg",
+    "reputation": 48,
+    "transferBudget": 420000,
+    "wageBudget": 950000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-ad-municipal-santa-ana",
+    "name": "Asociación Deportiva Municipal Santa Ana",
+    "shortName": "Santa Ana",
+    "countryId": "country:crc",
+    "city": "Santa Ana",
+    "stadium": "Estadio de Piedades de Santa Ana",
+    "capacity": 2000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#0055A4",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-ad-municipal-santa-ana.svg",
+    "reputation": 53,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:crc-ad-santa-barbara",
+    "name": "Asociación Deportiva Santa Bárbara",
+    "shortName": "Santa Bárbara",
+    "countryId": "country:crc",
+    "city": "Santa Bárbara de Heredia",
+    "stadium": "Estadio Carlos Alvarado Villalobos",
+    "capacity": 1500,
+    "founded": 1943,
+    "colors": {
+      "primary": "#DA291C",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/crc-ad-santa-barbara.jpg",
+    "reputation": 46,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:crc-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

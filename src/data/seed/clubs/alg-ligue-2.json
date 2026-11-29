@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:alg-cr-temouchent",
+    "name": "Chabab Riadhi Témouchent",
+    "shortName": "CR Témouchent",
+    "countryId": "country:alg",
+    "city": "Aïn Témouchent",
+    "stadium": "Omar Oucief Stadium",
+    "capacity": 11500,
+    "founded": 1961,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-cr-temouchent.png",
+    "reputation": 50,
+    "transferBudget": 520000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-mo-constantine",
+    "name": "Mouloudia Olympic of Constantine",
+    "shortName": "MO Constantine",
+    "countryId": "country:alg",
+    "city": "Constantine",
+    "stadium": "Ramadane Ben Abdelmalek Stadium",
+    "capacity": 8000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#191970"
+    },
+    "logo": "/assets/clubs/alg-mo-constantine.png",
+    "reputation": 51,
+    "transferBudget": 540000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-jsm-tiaret",
+    "name": "Jeunesse Sportive Madinet Tiaret",
+    "shortName": "JSM Tiaret",
+    "countryId": "country:alg",
+    "city": "Tiaret",
+    "stadium": "Ahmed Kaïd Stadium",
+    "capacity": 35000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#0050C0",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-jsm-tiaret.png",
+    "reputation": 49,
+    "transferBudget": 500000,
+    "wageBudget": 1080000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-msp-batna",
+    "name": "Mouloudia Sportive Populaire de Batna",
+    "shortName": "MSP Batna",
+    "countryId": "country:alg",
+    "city": "Batna",
+    "stadium": "1 November 1954 Stadium",
+    "capacity": 20000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#006600",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-msp-batna.png",
+    "reputation": 48,
+    "transferBudget": 470000,
+    "wageBudget": 1020000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-olympique-medea",
+    "name": "Olympique de Médéa",
+    "shortName": "O Médéa",
+    "countryId": "country:alg",
+    "city": "Médéa",
+    "stadium": "Lyes Imam Stadium",
+    "capacity": 12000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FF8000",
+      "secondary": "#0000CF"
+    },
+    "logo": "/assets/clubs/alg-olympique-medea.png",
+    "reputation": 47,
+    "transferBudget": 450000,
+    "wageBudget": 980000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-e-sour-el-ghozlane",
+    "name": "Entente de Sour El Ghozlane",
+    "shortName": "Sour El Ghozlane",
+    "countryId": "country:alg",
+    "city": "Sour El-Ghozlane",
+    "stadium": "Mohamed Derradji Stadium",
+    "capacity": 5000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#0033FF",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-e-sour-el-ghozlane.png",
+    "reputation": 45,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-wa-mostaganem",
+    "name": "Widad Amel Mostaganem",
+    "shortName": "WA Mostaganem",
+    "countryId": "country:alg",
+    "city": "Mostaganem",
+    "stadium": "Mohamed Bensaïd Stadium",
+    "capacity": 18000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/alg-wa-mostaganem.png",
+    "reputation": 52,
+    "transferBudget": 580000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:alg-ca-batna",
+    "name": "Chabab Aurès de Batna",
+    "shortName": "CA Batna",
+    "countryId": "country:alg",
+    "city": "Batna",
+    "stadium": "1 November 1954 Stadium",
+    "capacity": 20000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#E00000",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/alg-ca-batna.png",
+    "reputation": 50,
+    "transferBudget": 530000,
+    "wageBudget": 1120000,
+    "competitionId": "competition:alg-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

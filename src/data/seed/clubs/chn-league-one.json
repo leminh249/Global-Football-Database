@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:chn-qingdao-west-coast",
+    "name": "Qingdao West Coast Football Club",
+    "shortName": "Qingdao West Coast",
+    "countryId": "country:chn",
+    "city": "Qingdao",
+    "stadium": "Guzhenkou University City Sports Center",
+    "capacity": 20000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#FFDD00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/chn-qingdao-west-coast.svg",
+    "reputation": 56,
+    "transferBudget": 950000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-nanjing-city",
+    "name": "Nanjing City Football Club",
+    "shortName": "Nanjing City",
+    "countryId": "country:chn",
+    "city": "Nanjing",
+    "stadium": "Wutaishan Stadium",
+    "capacity": 22000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#0000FF",
+      "secondary": "#FFF000"
+    },
+    "logo": "/assets/clubs/chn-nanjing-city.svg",
+    "reputation": 54,
+    "transferBudget": 900000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-shijiazhuang-gongfu",
+    "name": "Shijiazhuang Gongfu Football Club",
+    "shortName": "Shijiazhuang Gongfu",
+    "countryId": "country:chn",
+    "city": "Shijiazhuang",
+    "stadium": "Yutong International Sports Center",
+    "capacity": 29000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#2554C7",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-shijiazhuang-gongfu.svg",
+    "reputation": 52,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-suzhou-dongwu",
+    "name": "Suzhou Dongwu Football Club",
+    "shortName": "Suzhou Dongwu",
+    "countryId": "country:chn",
+    "city": "Suzhou",
+    "stadium": "Suzhou Sports Center",
+    "capacity": 35000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-suzhou-dongwu.svg",
+    "reputation": 53,
+    "transferBudget": 880000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-jiangxi-lushan",
+    "name": "Jiangxi Lushan Football Club",
+    "shortName": "Jiangxi Lushan",
+    "countryId": "country:chn",
+    "city": "Ruichang",
+    "stadium": "Ruichang Sports Park Stadium",
+    "capacity": 13188,
+    "founded": 2002,
+    "colors": {
+      "primary": "#F87431",
+      "secondary": "#0000FF"
+    },
+    "logo": "/assets/clubs/chn-jiangxi-lushan.svg",
+    "reputation": 50,
+    "transferBudget": 750000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-dandong-tengyue",
+    "name": "Dandong Tengyue Football Club",
+    "shortName": "Dandong Tengyue",
+    "countryId": "country:chn",
+    "city": "Huludao",
+    "stadium": "Huludao Sports Centre Stadium",
+    "capacity": 32000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#D6152A",
+      "secondary": "#0224AC"
+    },
+    "logo": "/assets/clubs/chn-dandong-tengyue.svg",
+    "reputation": 49,
+    "transferBudget": 700000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-yanbian-longding",
+    "name": "Yanbian Longding Football Club",
+    "shortName": "Yanbian Longding",
+    "countryId": "country:chn",
+    "city": "Yanji",
+    "stadium": "Yanji Stadium",
+    "capacity": 30000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#D6152A",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-yanbian-longding.svg",
+    "reputation": 51,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:chn-wuxi-wugo",
+    "name": "Wuxi Wugo Football Club",
+    "shortName": "Wuxi Wugo",
+    "countryId": "country:chn",
+    "city": "Wuxi",
+    "stadium": "Wuxi Sports Center",
+    "capacity": 28000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#000080",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/chn-wuxi-wugo.svg",
+    "reputation": 50,
+    "transferBudget": 720000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:chn-league-one",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

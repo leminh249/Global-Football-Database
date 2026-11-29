@@ -312,4 +312,18 @@ describe('lifecycle', () => {
     expect(naturalized).toBeGreaterThan(0);
     expect(naturalized).toBeLessThan(40);
   });
+
+  it('stops residency naturalization at two active senior players per club across repeated seasons', () => {
+    const players = Array.from({ length: 8 }, (_, i) => makePlayer({
+      id: `player:res-limit-${i}`, clubId: club.id,
+      nationalityId: i === 0 ? club.countryId : 'country:bra',
+      birthCountryId: 'country:bra', birthDate: '1999-05-01',
+      naturalized: i === 0, residencyCountryId: club.countryId, residencySeasons: 4,
+    }));
+    const game = gameWith(players);
+    expect(processResidencyNaturalization(game, constantRng(0.01))).toBe(1);
+    expect(processResidencyNaturalization(game, constantRng(0.01))).toBe(0);
+    expect(Object.values(game.players).filter((player) => player.naturalized)).toHaveLength(2);
+    expect(game.players['player:res-limit-7'].residencySeasons).toBe(6);
+  });
 });

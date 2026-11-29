@@ -677,20 +677,20 @@ describe('editor smoke test on full createNewGame world', () => {
   it('creates a league + club, edits, deletes a club, and passes referential integrity', () => {
     const state = createNewGame('editor-smoke');
     const tier = suggestLeagueTier(state, 'country:aut');
-    expect(tier).toBe(2);
+    expect(tier).toBe(3);
 
     const newLeague = createLeague(state, {
-      name: '2. Liga',
+      name: '3. Liga',
       logo: null,
       countryId: 'country:aut',
-      tier: 2,
+      tier: 3,
       teamCount: 3,
     });
     const newClub = createClub(state, {
       name: 'Sporting B',
       logo: null,
       competitionId: newLeague.id,
-      strength: 'average',
+      strength: 'weak',
     });
     expect(state.clubs[newClub.id]).toBeDefined();
 

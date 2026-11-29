@@ -23,8 +23,12 @@ export function formatRating(value: number): string {
 }
 
 export function getAge(birthDate: string, onDate: string): number {
-  const [by, bm, bd] = birthDate.slice(0, 10).split('-').map(Number);
-  const [oy, om, od] = onDate.slice(0, 10).split('-').map(Number);
+  const by = Number(birthDate.slice(0, 4));
+  const bm = Number(birthDate.slice(5, 7));
+  const bd = Number(birthDate.slice(8, 10));
+  const oy = Number(onDate.slice(0, 4));
+  const om = Number(onDate.slice(5, 7));
+  const od = Number(onDate.slice(8, 10));
   let age = oy - by;
   if (om < bm || (om === bm && od < bd)) age -= 1;
   return age;

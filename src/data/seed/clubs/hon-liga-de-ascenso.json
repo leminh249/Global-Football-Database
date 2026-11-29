@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:hon-cds-vida",
+    "name": "Club Deportivo y Social Vida",
+    "shortName": "Vida",
+    "countryId": "country:hon",
+    "city": "La Ceiba",
+    "stadium": "Estadio Nilmo Edwards",
+    "capacity": 18000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-cds-vida.png",
+    "reputation": 55,
+    "transferBudget": 650000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-tela-fc",
+    "name": "Tela Fútbol Club",
+    "shortName": "Tela",
+    "countryId": "country:hon",
+    "city": "Tela",
+    "stadium": "Estadio León Gómez",
+    "capacity": 7000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#FE1927",
+      "secondary": "#141927"
+    },
+    "logo": "/assets/clubs/hon-tela-fc.png",
+    "reputation": 49,
+    "transferBudget": 440000,
+    "wageBudget": 1000000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-comayagua-fc",
+    "name": "Comayagua Fútbol Club",
+    "shortName": "Comayagua",
+    "countryId": "country:hon",
+    "city": "Comayagua",
+    "stadium": "Estadio Carlos Miranda",
+    "capacity": 10000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#002147",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-comayagua-fc.png",
+    "reputation": 50,
+    "transferBudget": 460000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-municipal-valencia",
+    "name": "Futbol Club Municipal Valencia",
+    "shortName": "Valencia",
+    "countryId": "country:hon",
+    "city": "Tegucigalpa",
+    "stadium": "Estadio El Birichiche",
+    "capacity": 3500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#F1771D",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hon-municipal-valencia.png",
+    "reputation": 48,
+    "transferBudget": 420000,
+    "wageBudget": 950000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-atletico-independiente",
+    "name": "Club Atlético Independiente",
+    "shortName": "Independiente",
+    "countryId": "country:hon",
+    "city": "Siguatepeque",
+    "stadium": "Estadio Roberto Martínez Ávila",
+    "capacity": 7000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hon-atletico-independiente.svg",
+    "reputation": 52,
+    "transferBudget": 520000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-deportes-savio",
+    "name": "Deportes Savio Fútbol Club",
+    "shortName": "Deportes Savio",
+    "countryId": "country:hon",
+    "city": "Santa Rosa de Copán",
+    "stadium": "Estadio Sergio Antonio Reyes",
+    "capacity": 3000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FF0000",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hon-deportes-savio.svg",
+    "reputation": 53,
+    "transferBudget": 550000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-real-juventud",
+    "name": "Club Deportivo Real Juventud",
+    "shortName": "Real Juventud",
+    "countryId": "country:hon",
+    "city": "Santa Bárbara",
+    "stadium": "Estadio Argelio Sabillón",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#00885A"
+    },
+    "logo": "/assets/clubs/hon-real-juventud.png",
+    "reputation": 51,
+    "transferBudget": 500000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hon-atletico-esperanzano",
+    "name": "Club Atlético Esperanzano",
+    "shortName": "Esperanzano",
+    "countryId": "country:hon",
+    "city": "La Esperanza",
+    "stadium": "Estadio Romualdo Bueso",
+    "capacity": 3000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FFFF00",
+      "secondary": "#2E8B57"
+    },
+    "logo": "/assets/clubs/hon-atletico-esperanzano.jpg",
+    "reputation": 47,
+    "transferBudget": 400000,
+    "wageBudget": 900000,
+    "competitionId": "competition:hon-liga-de-ascenso",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

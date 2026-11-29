@@ -17,7 +17,7 @@ import type {
 } from '../../domain/types';
 import type { Rng } from '../rng';
 import { getCountryAttributeBias, getCountryPlaystyleProfile } from '../match/profiles';
-import { foreignOriginChoices, getRecruitmentTier, type RecruitmentTier } from './foreignOrigins';
+import { foreignOriginChoices, getRecruitmentTier, naturalizedOriginChoices, type RecruitmentTier } from './foreignOrigins';
 import {
   CLUB_HYPHENATED_SURNAME_GATE,
   generatePersonName,
@@ -60,26 +60,25 @@ interface NaturalizedSpec {
   max: number;
 }
 
-// Naturalized players appear in ~30-40% of clubs across domestic and foreign
-// leagues, leaving 60-70% of clubs with zero naturalized players.
+// Naturalization stays uncommon: most clubs have none, and no squad starts with more than two.
 const SENIOR_NATURALIZED: Record<RecruitmentTier, NaturalizedSpec> = {
-  elite: { chance: 0.30, min: 1, max: 2 },
-  strong: { chance: 0.35, min: 1, max: 3 },
-  mid: { chance: 0.38, min: 3, max: 5 },
-  lower: { chance: 0.32, min: 1, max: 3 },
+  elite: { chance: 0.18, min: 1, max: 2 },
+  strong: { chance: 0.20, min: 1, max: 2 },
+  mid: { chance: 0.22, min: 1, max: 2 },
+  lower: { chance: 0.15, min: 1, max: 1 },
 };
 
 const SENIOR_NATURALIZED_LOW_REP: NaturalizedSpec = {
-  chance: 0.32,
+  chance: 0.12,
   min: 1,
-  max: 2,
+  max: 1,
 };
 
 const YOUTH_NATURALIZED: Record<RecruitmentTier, NaturalizedSpec> = {
-  elite: { chance: 0.15, min: 1, max: 1 },
-  strong: { chance: 0.15, min: 1, max: 1 },
-  mid: { chance: 0.15, min: 1, max: 2 },
-  lower: { chance: 0.10, min: 1, max: 1 },
+  elite: { chance: 0.06, min: 1, max: 1 },
+  strong: { chance: 0.06, min: 1, max: 1 },
+  mid: { chance: 0.06, min: 1, max: 1 },
+  lower: { chance: 0.03, min: 1, max: 1 },
 };
 
 // Fixed 26-slot opening distribution: the group totals are 3/8/8/7.
@@ -217,7 +216,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
     let namePool: NamePool;
 
     if (naturalized) {
-      birthCountryId = rng.weighted(foreignOrigins);
+      birthCountryId = rng.weighted(naturalizedOriginChoices(input));
       secondNationalityId = birthCountryId;
       nationalityId = club.countryId;
       nameCountry = requireCountry(countries, birthCountryId);
@@ -379,7 +378,7 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
     let namePool: NamePool;
 
     if (naturalized) {
-      birthCountryId = rng.weighted(foreignOrigins);
+      birthCountryId = rng.weighted(naturalizedOriginChoices(input));
       secondNationalityId = birthCountryId;
       nationalityId = club.countryId;
       nameCountry = requireCountry(countries, birthCountryId);

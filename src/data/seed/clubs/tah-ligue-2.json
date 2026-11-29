@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tah-as-excelsior",
+    "name": "Association Sportive Excelsior Football",
+    "shortName": "Excelsior",
+    "countryId": "country:tah",
+    "city": "Papeete",
+    "stadium": "Stade Mission",
+    "capacity": 1000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#C00000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-excelsior.png",
+    "reputation": 40,
+    "transferBudget": 150000,
+    "wageBudget": 320000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-olympique-de-mahina",
+    "name": "Association Sportive Olympique de Mahina",
+    "shortName": "Olympique Mahina",
+    "countryId": "country:tah",
+    "city": "Mahina",
+    "stadium": "Stade Municipal de Mahina",
+    "capacity": 1000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#002868",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-olympique-de-mahina.png",
+    "reputation": 37,
+    "transferBudget": 120000,
+    "wageBudget": 280000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-mataiea",
+    "name": "Association Sportive Mataiea",
+    "shortName": "Mataiea",
+    "countryId": "country:tah",
+    "city": "Teva I Uta",
+    "stadium": "Stade Municipal de Mataiea",
+    "capacity": 1000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#008000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-mataiea.jpg",
+    "reputation": 38,
+    "transferBudget": 130000,
+    "wageBudget": 300000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-taiarapu",
+    "name": "Association Sportive Taiarapu Football Club",
+    "shortName": "Taiarapu",
+    "countryId": "country:tah",
+    "city": "Taiarapu-Ouest",
+    "stadium": "Stade Teahupo'o",
+    "capacity": 1000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#0047AB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-taiarapu.png",
+    "reputation": 39,
+    "transferBudget": 140000,
+    "wageBudget": 310000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-papenoo",
+    "name": "Association Sportive de Papenoo",
+    "shortName": "Papenoo",
+    "countryId": "country:tah",
+    "city": "Papenoo",
+    "stadium": "Stade Tetiamana",
+    "capacity": 1000,
+    "founded": 1985,
+    "colors": {
+      "primary": "#008000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-papenoo.jpg",
+    "reputation": 36,
+    "transferBudget": 110000,
+    "wageBudget": 260000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-papara",
+    "name": "Association Sportive Papara FC",
+    "shortName": "Papara",
+    "countryId": "country:tah",
+    "city": "Papara",
+    "stadium": "Stade Hotumaru",
+    "capacity": 1000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#006400",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-papara.jpg",
+    "reputation": 36,
+    "transferBudget": 115000,
+    "wageBudget": 270000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-temanava",
+    "name": "Association Sportive Tamarii Temanava",
+    "shortName": "Temanava",
+    "countryId": "country:tah",
+    "city": "Ma'atea",
+    "stadium": "Stade de Maatea",
+    "capacity": 2000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#008000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-temanava.png",
+    "reputation": 41,
+    "transferBudget": 160000,
+    "wageBudget": 340000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tah-as-arue",
+    "name": "Association Sportive Arue Football Club",
+    "shortName": "Arue",
+    "countryId": "country:tah",
+    "city": "Arue",
+    "stadium": "Stade Boris Leontieff",
+    "capacity": 1000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tah-as-arue.jpg",
+    "reputation": 40,
+    "transferBudget": 150000,
+    "wageBudget": 330000,
+    "competitionId": "competition:tah-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

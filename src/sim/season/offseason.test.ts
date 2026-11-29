@@ -50,7 +50,7 @@ describe('off-season and season rollover', () => {
       expect(oldSeason.phase).toBe('offseason');
     }
 
-    expect(oldSeason.fixtures.filter((fixture) => fixture.stage === 'playoff')).toHaveLength(78);
+    expect(oldSeason.fixtures.filter((fixture) => fixture.stage === 'playoff')).toHaveLength(114);
     expect(() => advanceOffseasonWeek(game)).toThrow(/start next season/i);
 
     const oldMatchCount = Object.keys(oldSeason.matches).length;
@@ -69,7 +69,7 @@ describe('off-season and season rollover', () => {
     expect(oldSeason.offseasonWeek).toBe(8);
     expect(() => startNextSeason(game)).toThrow(/Start next season is only available/);
 
-    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(30810);
+    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(31486);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UCL)).toHaveLength(14);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UEL)).toHaveLength(16);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UECL)).toHaveLength(16);
@@ -106,7 +106,7 @@ describe('off-season and season rollover', () => {
         record.seasonId === oldSeason.id && record.type === 'relegated'
       )))
       .map((club) => club.id));
-    expect(relegated.size).toBe(78);
+    expect(relegated.size).toBe(114);
     for (const clubId of relegated) {
       expect(allEuropeanClubs.has(clubId)).toBe(false);
     }

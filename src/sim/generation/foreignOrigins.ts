@@ -123,6 +123,47 @@ export function physicalityWeight(country: Country): number {
 
 type WeightedChoice = { value: CountryId; weight: number };
 
+// Simulation weights, not measured population shares; see docs/naturalized-origins.md.
+const NATURALIZED_ORIGIN_WEIGHTS: Partial<Record<CountryId, number>> = {
+  'country:bra': 24, 'country:arg': 14, 'country:uru': 4,
+  'country:col': 3, 'country:par': 2,
+  'country:nga': 6, 'country:gha': 4, 'country:cmr': 3,
+  'country:sen': 3, 'country:civ': 3,
+  'country:esp': 6, 'country:por': 5, 'country:fra': 5,
+  'country:eng': 4, 'country:ned': 4, 'country:ger': 3,
+  'country:bel': 2, 'country:ita': 2, 'country:srb': 1,
+  'country:cro': 1, 'country:bih': 1,
+};
+
+const NATURALIZED_HOST_WEIGHTS: Partial<Record<CountryId, Partial<Record<CountryId, number>>>> = {
+  'country:ita': { 'country:bra': 40, 'country:arg': 45, 'country:uru': 10 },
+  'country:por': { 'country:bra': 100 },
+  'country:idn': { 'country:ned': 150 },
+  'country:esp': { 'country:fra': 35 },
+  'country:mar': { 'country:esp': 35, 'country:fra': 35, 'country:ned': 30, 'country:bel': 20 },
+};
+
+const naturalizedChoicesCache = new WeakMap<WeightedChoice[], WeightedChoice[]>();
+
+export function naturalizedOriginChoices(input: ForeignOriginInput): WeightedChoice[] {
+  // Reuse eligibility and its cache, but never the foreign recruitment weights.
+  const foreignChoices = foreignOriginChoices(input);
+  const cached = naturalizedChoicesCache.get(foreignChoices);
+  if (cached) return cached;
+
+  const hostWeights = NATURALIZED_HOST_WEIGHTS[input.club.countryId];
+  const common: WeightedChoice[] = [];
+  const rare: WeightedChoice[] = [];
+  for (const value of new Set(foreignChoices.map((choice) => choice.value))) {
+    const weight = hostWeights?.[value] ?? NATURALIZED_ORIGIN_WEIGHTS[value];
+    if (weight !== undefined) common.push({ value, weight });
+    else rare.push({ value, weight: 1 });
+  }
+  const result = combinePools(scaleToTotal(common, 0.90), scaleToTotal(rare, 0.10));
+  naturalizedChoicesCache.set(foreignChoices, result);
+  return result;
+}
+
 function originWeight(country: Country, tier: RecruitmentTier): number {
   return fifaRankWeight(country.fifaRank, tier)
     * developmentWeight(country.strength)

@@ -85,11 +85,15 @@ function staffRenewalProbability(age: number, staff: Staff): number {
   return clamp(ageFactor + qualityFactor, 0.05, AUTOMATIC_RENEWAL);
 }
 
-function iteratePlayers(state: GameState): Player[] {
+export function getSortedPlayers(state: GameState): Player[] {
   return Object.keys(state.players)
     .sort()
     .map((id) => state.players[id])
     .filter((player): player is Player => Boolean(player));
+}
+
+function iteratePlayers(state: GameState, players?: readonly Player[]): readonly Player[] {
+  return players ?? getSortedPlayers(state);
 }
 
 function emptySeasonStats(): Player['seasonStats'] {
@@ -104,11 +108,11 @@ function emptySeasonStats(): Player['seasonStats'] {
   };
 }
 
-export function developPlayers(state: GameState, rng: Rng): void {
+export function developPlayers(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
 
-  for (const player of iteratePlayers(state)) {
+  for (const player of iteratePlayers(state, players)) {
     if (player.retired) continue;
     const age = getAge(player.birthDate, onDate);
     const attributes = player.attributes;
@@ -154,12 +158,12 @@ export function developPlayers(state: GameState, rng: Rng): void {
   }
 }
 
-export function processContracts(state: GameState, rng: Rng): void {
+export function processContracts(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
   const expirySeason = season.year + 1;
 
-  for (const player of iteratePlayers(state)) {
+  for (const player of iteratePlayers(state, players)) {
     if (player.retired || player.clubId === null) continue;
     if (player.contractUntilSeason > expirySeason) continue;
 
@@ -187,11 +191,11 @@ export function processContracts(state: GameState, rng: Rng): void {
   }
 }
 
-export function processRetirements(state: GameState, rng: Rng): void {
+export function processRetirements(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
 
-  for (const player of iteratePlayers(state)) {
+  for (const player of iteratePlayers(state, players)) {
     if (player.retired) continue;
     const age = getAge(player.birthDate, onDate);
     const retires = age >= RETIREMENT_ALWAYS_AGE
@@ -421,12 +425,23 @@ function residencyNaturalizationChance(
  * non-naturalized player reaches 5 continuous seasons (and age >= 21), rolls
  * probabilistically whether they choose to naturalize for the host country.
  */
-export function processResidencyNaturalization(state: GameState, rng: Rng): number {
+export function processResidencyNaturalization(
+  state: GameState,
+  rng: Rng,
+  players?: readonly Player[],
+): number {
   const season = currentSeason(state);
   const onDate = ageDate(season);
   let naturalizedCount = 0;
+  const countsByClub = new Map<string, number>();
+  const sortedPlayers = iteratePlayers(state, players);
+  for (const player of sortedPlayers) {
+    if (!player.retired && player.clubId && player.naturalized) {
+      countsByClub.set(player.clubId, (countsByClub.get(player.clubId) ?? 0) + 1);
+    }
+  }
 
-  for (const player of iteratePlayers(state)) {
+  for (const player of sortedPlayers) {
     if (player.retired || player.clubId === null) continue;
     if (player.naturalized || player.capTiedCountryId) continue;
 
@@ -449,6 +464,8 @@ export function processResidencyNaturalization(state: GameState, rng: Rng): numb
 
     if (player.residencySeasons < MIN_RESIDENCY_SEASONS) continue;
     if (getAge(player.birthDate, onDate) < MIN_RESIDENCY_AGE) continue;
+    // A simulation guard against accumulating naturalized squads over many seasons.
+    if ((countsByClub.get(club.id) ?? 0) >= 2) continue;
 
     const homeRank = state.countries[player.nationalityId]?.fifaRank ?? 211;
     const hostRank = state.countries[hostCountryId]?.fifaRank ?? 211;
@@ -458,6 +475,7 @@ export function processResidencyNaturalization(state: GameState, rng: Rng): numb
       player.secondNationalityId = player.nationalityId;
       player.nationalityId = hostCountryId;
       player.naturalized = true;
+      countsByClub.set(club.id, (countsByClub.get(club.id) ?? 0) + 1);
       delete player.residencyCountryId;
       delete player.residencySeasons;
       naturalizedCount += 1;
@@ -467,10 +485,10 @@ export function processResidencyNaturalization(state: GameState, rng: Rng): numb
   return naturalizedCount;
 }
 
-export function finalizeSeasonHistory(state: GameState): void {
+export function finalizeSeasonHistory(state: GameState, players?: readonly Player[]): void {
   const season = currentSeason(state);
 
-  for (const player of iteratePlayers(state)) {
+  for (const player of iteratePlayers(state, players)) {
     if (player.seasonStats.appearances > 0 && player.clubId !== null) {
       const entry = {
         seasonId: season.id,
