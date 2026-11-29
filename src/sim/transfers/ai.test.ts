@@ -227,6 +227,90 @@ describe('runTransferWeek', () => {
     expect(squadA.filter((player) => player.position === 'GK')).toHaveLength(1);
     expect(keeper.clubId).toBe(clubA.id);
   });
+
+  it('loans a young fringe player to a short club without a fee or budget change', () => {
+    const game = gameWith(25, 21, 0);
+    for (const player of Object.values(game.players).filter((p) => p.clubId === clubB.id)) {
+      player.value = 100_000_000; // no affordable permanent signing
+    }
+    game.clubs[clubB.id].transferBudget = 0;
+    const budgets = {
+      a: game.clubs[clubA.id].transferBudget,
+      b: game.clubs[clubB.id].transferBudget,
+    };
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+
+    const loan = transfers.find((transfer) => transfer.type === 'loan');
+    expect(loan).toBeDefined();
+    expect(loan).toMatchObject({
+      fromClubId: clubA.id,
+      toClubId: clubB.id,
+      fee: 0,
+      loanUntilSeason: 2025,
+    });
+    const loaned = game.players[loan!.playerId!];
+    expect(loaned.clubId).toBe(clubB.id);
+    expect(loaned.loan).toEqual({
+      fromClubId: clubA.id,
+      untilSeason: 2025,
+      transferId: loan!.id,
+    });
+    expect(game.clubs[clubA.id].transferBudget).toBe(budgets.a);
+    expect(game.clubs[clubB.id].transferBudget).toBe(budgets.b);
+  });
+
+  it('uses a two-season loan only for a young squad in the off-season', () => {
+    const young = gameWith(25, 21, 0);
+    young.clubs[clubB.id].transferBudget = 0;
+    for (const player of Object.values(young.players)) {
+      if (player.clubId === clubA.id) player.birthDate = '2005-06-01';
+    }
+    runTransferWeek({
+      state: young,
+      window: 'offseason',
+      week: 1,
+      rng: deterministicRng(),
+    });
+    const loan = young.seasons[0].transfers.find((transfer) => transfer.type === 'loan');
+    expect(loan?.loanUntilSeason).toBe(2027);
+
+    const older = gameWith(25, 21, 0);
+    older.clubs[clubB.id].transferBudget = 0;
+    for (const player of Object.values(older.players)) {
+      if (player.clubId === clubA.id) player.birthDate = '1999-06-01';
+    }
+    runTransferWeek({
+      state: older,
+      window: 'offseason',
+      week: 1,
+      rng: deterministicRng(),
+    });
+    expect(older.seasons[0].transfers.find((t) => t.type === 'loan')?.loanUntilSeason).toBe(2026);
+  });
+
+  it('never loans a player who is already on loan', () => {
+    const game = gameWith(25, 21, 0);
+    game.clubs[clubB.id].transferBudget = 0;
+    const first = Object.values(game.players).find(
+      (p) => p.clubId === clubA.id && p.position === 'CB',
+    )!;
+    first.loan = { fromClubId: clubA.id, untilSeason: 2025, transferId: 'transfer:existing' };
+
+    const transfers = runTransferWeek({
+      state: game,
+      window: 'midseason',
+      week: 18,
+      rng: deterministicRng(),
+    });
+    expect(transfers.some((t) => t.type === 'loan' && t.playerId === first.id)).toBe(false);
+    expect(first.clubId).toBe(clubA.id);
+  });
 });
 
 describe('releasePlayer', () => {

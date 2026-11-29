@@ -62,6 +62,7 @@ interface TransferInput {
   toClubId: ClubId | null;
   fee: number;
   salary: number;
+  loanUntilSeason?: number;
 }
 
 function ageDate(season: Season): string {
@@ -113,6 +114,35 @@ function pushTransfer(
   return transfer;
 }
 
+function recordClubStint(season: Season, player: Player, clubId: ClubId): void {
+  if (player.seasonStats.appearances === 0) return;
+  const entry = {
+    seasonId: season.id,
+    clubId,
+    appearances: player.seasonStats.appearances,
+    goals: player.seasonStats.goals,
+    assists: player.seasonStats.assists,
+    ratingSum: Math.round(player.seasonStats.ratingSum * 10) / 10,
+  };
+  const existingIndex = player.clubHistory.findIndex(
+    (history) => history.seasonId === season.id && history.clubId === clubId,
+  );
+  if (existingIndex >= 0) player.clubHistory[existingIndex] = entry;
+  else player.clubHistory.push(entry);
+}
+
+function resetSeasonStats(player: Player): void {
+  player.seasonStats = {
+    appearances: 0,
+    goals: 0,
+    assists: 0,
+    yellowCards: 0,
+    redCards: 0,
+    minutes: 0,
+    ratingSum: 0,
+  };
+}
+
 function releaseToFreeAgency(
   state: GameState,
   season: Season,
@@ -123,7 +153,7 @@ function releaseToFreeAgency(
   existingIds?: Set<string>,
 ): Transfer | null {
   const player = state.players[playerId];
-  if (!player || player.clubId === null) return null;
+  if (!player || player.clubId === null || player.loan) return null;
 
   const fromClubId = player.clubId;
   player.clubId = null;
@@ -239,6 +269,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
   for (const player of Object.values(state.players)) {
     if (player.retired) continue;
+    if (player.loan) continue;
     if (player.clubId === null) {
       if (freeAgentIds.has(player.id) && isSenior(player)) pushFreeAgentCandidate(player);
       continue;
@@ -342,7 +373,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     if (squad.length <= MAX_SQUAD) continue;
     const releasedPlayer = [...squad]
       // A club must keep one senior keeper or the match engine cannot field a XI.
-      .filter((player) => !isOnlyGoalkeeper(squad, player))
+      .filter((player) => !player.loan && !isOnlyGoalkeeper(squad, player))
       .sort((a, b) => getOverallRating(a) - getOverallRating(b) || a.id.localeCompare(b.id))[0];
     if (!releasedPlayer) {
       releasedClubs.add(clubId);
@@ -586,33 +617,8 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       if (seller) seller.transferBudget = Math.max(0, seller.transferBudget + fee);
 
       if (fromClubId !== null) {
-        if (player.seasonStats.appearances > 0) {
-          const existingIndex = player.clubHistory.findIndex(
-            (h) => h.seasonId === season.id && h.clubId === fromClubId,
-          );
-          const entry = {
-            seasonId: season.id,
-            clubId: fromClubId,
-            appearances: player.seasonStats.appearances,
-            goals: player.seasonStats.goals,
-            assists: player.seasonStats.assists,
-            ratingSum: Math.round(player.seasonStats.ratingSum * 10) / 10,
-          };
-          if (existingIndex >= 0) {
-            player.clubHistory[existingIndex] = entry;
-          } else {
-            player.clubHistory.push(entry);
-          }
-        }
-        player.seasonStats = {
-          appearances: 0,
-          goals: 0,
-          assists: 0,
-          yellowCards: 0,
-          redCards: 0,
-          minutes: 0,
-          ratingSum: 0,
-        };
+        recordClubStint(season, player, fromClubId);
+        resetSeasonStats(player);
       }
 
       player.clubId = clubId;
@@ -658,6 +664,77 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
 
   if (signedAnyFreeAgent) {
     season.freeAgentPlayerIds = season.freeAgentPlayerIds.filter((id) => freeAgentIds.has(id));
+  }
+
+  // One loan per needy club keeps this pass bounded on a 133k-player world.
+  const borrowers = rng.shuffle(clubIds.filter((clubId) => (
+    (squadByClub.get(clubId) ?? []).length < MIN_SQUAD
+  )));
+  for (const borrowerId of borrowers) {
+    if (!rng.chance(0.5)) continue;
+    const group = largestDeficit(countsFor(borrowerId));
+    const lenderCandidates = candidatesByGroup[group]
+      .filter((candidate) => {
+        const lenderId = candidate.fromClubId;
+        const player = candidate.player;
+        if (!lenderId || lenderId === borrowerId) return false;
+        if (player.loan || player.clubId !== lenderId) return false;
+        const lenderSquad = squadByClub.get(lenderId) ?? [];
+        if (lenderSquad.length <= MIN_SQUAD) return false;
+        return !(player.position === 'GK' && isOnlyGoalkeeper(lenderSquad, player));
+      })
+      .sort((a, b) => (
+        a.player.seasonStats.appearances - b.player.seasonStats.appearances
+        || a.age - b.age
+        || a.player.id.localeCompare(b.player.id)
+      ));
+    const candidate = lenderCandidates[0];
+    if (!candidate) continue;
+
+    const player = candidate.player;
+    const fromClubId = candidate.fromClubId!;
+    const twoSeasons = !isMidseason && candidate.age <= 23 && rng.chance(0.2);
+    const untilSeason = twoSeasons
+      ? season.year + 2
+      : isMidseason
+        ? season.year
+        : season.year + 1;
+
+    recordClubStint(season, player, fromClubId);
+    resetSeasonStats(player);
+
+    const transfer = pushTransfer(season, {
+      type: 'loan',
+      window,
+      week,
+      playerId: player.id,
+      fromClubId,
+      toClubId: borrowerId,
+      fee: 0,
+      salary: player.salary,
+      loanUntilSeason: untilSeason,
+    }, rng, existingTransferIds);
+
+    player.transferHistory.push({
+      transferId: transfer.id,
+      seasonId: season.id,
+      fromClubId,
+      toClubId: borrowerId,
+      fee: 0,
+    });
+    player.loan = { fromClubId, untilSeason, transferId: transfer.id };
+    player.clubId = borrowerId;
+
+    squadByClub.set(
+      fromClubId,
+      (squadByClub.get(fromClubId) ?? []).filter((member) => member.id !== player.id),
+    );
+    countsFor(fromClubId)[POSITION_GROUP[player.position]] -= 1;
+    const borrowerSquad = squadByClub.get(borrowerId) ?? [];
+    borrowerSquad.push(player);
+    squadByClub.set(borrowerId, borrowerSquad);
+    countsFor(borrowerId)[POSITION_GROUP[player.position]] += 1;
+    transfers.push(transfer);
   }
 
   return transfers;
