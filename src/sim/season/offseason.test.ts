@@ -216,6 +216,62 @@ describe('off-season and season rollover', () => {
     });
     expect(season.freeAgentPlayerIds).not.toContain(freeAgent.id);
   });
+
+  it('returns a one-season loan to its parent club at rollover', () => {
+    const game = createNewGame('loan-return');
+    setOffseason(game);
+    const oldSeason = currentSeason(game);
+    const [parent, borrower] = Object.values(game.clubs);
+    const loaned = Object.values(game.players).find(
+      (p) => p.clubId === parent.id && !p.retired && (p.squad ?? 'senior') === 'senior'
+        && getAge(p.birthDate, '2026-08-09') < 30 && p.contractUntilSeason > oldSeason.year + 1,
+    )!;
+    loaned.clubId = borrower.id;
+    loaned.loan = {
+      fromClubId: parent.id,
+      untilSeason: oldSeason.year,
+      transferId: 'transfer:loan-return-test',
+    };
+
+    for (let week = 0; week < 8; week += 1) advanceOffseasonWeek(game);
+    startNextSeason(game);
+
+    expect(loaned.clubId).toBe(parent.id);
+    expect(loaned.loan).toBeUndefined();
+    const returnRow = oldSeason.transfers.find(
+      (t) => t.type === 'loan' && t.playerId === loaned.id && t.toClubId === parent.id,
+    );
+    expect(returnRow).toMatchObject({
+      fromClubId: borrower.id,
+      toClubId: parent.id,
+      fee: 0,
+      loanUntilSeason: oldSeason.year,
+    });
+    expect(loaned.transferHistory.some((entry) => entry.transferId === returnRow!.id)).toBe(true);
+  }, 240_000);
+
+  it('does not return a two-season loan early', () => {
+    const game = createNewGame('loan-return-two-years');
+    setOffseason(game);
+    const oldSeason = currentSeason(game);
+    const [parent, borrower] = Object.values(game.clubs);
+    const loaned = Object.values(game.players).find(
+      (p) => p.clubId === parent.id && !p.retired && (p.squad ?? 'senior') === 'senior'
+        && getAge(p.birthDate, '2026-08-09') < 30 && p.contractUntilSeason > oldSeason.year + 1,
+    )!;
+    loaned.clubId = borrower.id;
+    loaned.loan = {
+      fromClubId: parent.id,
+      untilSeason: oldSeason.year + 2,
+      transferId: 'transfer:loan-two-year-test',
+    };
+
+    for (let week = 0; week < 8; week += 1) advanceOffseasonWeek(game);
+    startNextSeason(game);
+
+    expect(loaned.clubId).toBe(borrower.id);
+    expect(loaned.loan).toBeDefined();
+  }, 240_000);
 });
 
 function makeRolloverWorld(

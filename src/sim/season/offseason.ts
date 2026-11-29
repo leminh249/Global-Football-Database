@@ -98,6 +98,39 @@ function uniqueTransferId(season: Season, playerId: PlayerId, clubId: ClubId): s
   return `${base}:${suffix}`;
 }
 
+function returnExpiredLoans(state: GameState, oldSeason: Season): void {
+  for (const player of Object.values(state.players)) {
+    const loan = player.loan;
+    if (!loan || oldSeason.year < loan.untilSeason) continue;
+    const fromClubId = player.clubId;
+    if (fromClubId === null) continue;
+
+    const id = uniqueTransferId(oldSeason, player.id, loan.fromClubId);
+    oldSeason.transfers.push({
+      id,
+      seasonId: oldSeason.id,
+      type: 'loan',
+      window: 'offseason',
+      week: 8,
+      playerId: player.id,
+      fromClubId,
+      toClubId: loan.fromClubId,
+      fee: 0,
+      salary: player.salary,
+      loanUntilSeason: loan.untilSeason,
+    });
+    player.transferHistory.push({
+      transferId: id,
+      seasonId: oldSeason.id,
+      fromClubId,
+      toClubId: loan.fromClubId,
+      fee: 0,
+    });
+    player.clubId = loan.fromClubId;
+    delete player.loan;
+  }
+}
+
 export function advanceOffseasonWeek(state: GameState): Transfer[] {
   const season = currentSeason(state);
   if (season.phase !== 'offseason') {
@@ -330,6 +363,7 @@ export function startNextSeason(state: GameState): Season {
     throw new Error('Start next season is only available after all 8 off-season weeks');
   }
   assertWorldReadyForNextSeason(state);
+  returnExpiredLoans(state, oldSeason);
 
   const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
   // One deterministic player order is reused by all rollover steps; sorting 133k ids
