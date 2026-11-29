@@ -349,7 +349,76 @@ describe('runTransferWeek', () => {
     expect(transfers.some((t) => t.type === 'loan' && t.playerId === first.id)).toBe(false);
     expect(first.clubId).toBe(clubA.id);
   });
+
+  it('never loans a weak-nation player to an elite club', () => {
+    const game = loanFitGame({
+      borrowerReputation: 90,
+      lenderReputation: 40,
+      lenderNationality: 'country:weak',
+      form: 0.5,
+    });
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(game.seasons[0].transfers.some((transfer) => transfer.type === 'loan')).toBe(false);
+  });
+
+  it('loans an in-form domestic player from a strong club', () => {
+    const game = loanFitGame({
+      borrowerReputation: 90,
+      lenderReputation: 80,
+      lenderNationality: 'country:eng',
+      form: 9,
+      appearances: 10,
+    });
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    const loan = game.seasons[0].transfers.find((transfer) => transfer.type === 'loan');
+    expect(loan?.toClubId).toBe('club:borrower');
+    expect(game.players[loan!.playerId!].nationalityId).toBe('country:eng');
+  });
 });
+
+function loanFitGame(input: {
+  borrowerReputation: number;
+  lenderReputation: number;
+  lenderNationality: string;
+  form: number;
+  appearances?: number;
+}) {
+  const eng = makeCountry({ id: 'country:eng' });
+  const weak = makeCountry({ id: 'country:weak', confederation: 'AFC', strength: 1, fifaRank: 210 });
+  const borrower = makeClub({ id: 'club:borrower', countryId: eng.id, reputation: input.borrowerReputation, transferBudget: 0, wageBudget: 5_000_000 });
+  const lender = makeClub({ id: 'club:lender', countryId: eng.id, reputation: input.lenderReputation, transferBudget: 5_000_000, wageBudget: 5_000_000 });
+  const shortSquad = Array.from({ length: 21 }, (_, index) => makePlayer({
+    id: `player:borrower-${index}`,
+    clubId: borrower.id,
+    position: index < 3 ? 'GK' : index < 11 ? 'CM' : 'ST',
+  }));
+  const lenderSquad = Array.from({ length: 25 }, (_, index) => makePlayer({
+    id: `player:lender-${index}`,
+    clubId: lender.id,
+    position: 'CB',
+    nationalityId: input.lenderNationality,
+    birthCountryId: input.lenderNationality,
+    form: input.form,
+    fitness: 90,
+    seasonStats: {
+      appearances: input.appearances ?? 0,
+      goals: 0,
+      assists: 0,
+      minutes: 0,
+      yellowCards: 0,
+      redCards: 0,
+      ratingSum: 0,
+    },
+  }));
+  const season = makeSeason({ id: 'season:loan-fit', year: 2025 });
+  return makeGameState({
+    countries: { [eng.id]: eng, [weak.id]: weak },
+    clubs: { [borrower.id]: borrower, [lender.id]: lender },
+    players: Object.fromEntries([...shortSquad, ...lenderSquad].map((player) => [player.id, player])),
+    seasons: [season],
+    currentSeasonId: season.id,
+  });
+}
 
 describe('releasePlayer', () => {
   it('moves a player to free agency once and records the transfer', () => {

@@ -8,6 +8,7 @@ import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
 import type {
+  Club,
   ClubId,
   GameState,
   NationalTeamId,
@@ -21,6 +22,7 @@ import type {
   TransferWindow,
 } from '../../domain/types';
 import type { Rng } from '../rng';
+import { getRecruitmentTier, originWeight } from '../generation/foreignOrigins';
 import { ensureNationalTeamStaff } from '../international/staff';
 import { reviewNationalCoachesInWindow } from '../international/coachReview';
 import { ensureClubStaff, removeUpcomingClubHistory } from '../season/lifecycle';
@@ -240,6 +242,48 @@ function squadPayroll(squad: readonly Player[]): number {
     if ((player.squad ?? 'senior') === 'senior') total += player.salary;
   }
   return total;
+}
+
+// Bounds the loan search on a 133k-player world while still sampling fringe
+// players from several clubs instead of always taking the first name in a list.
+const LOAN_SCAN_LIMIT = 128;
+
+/**
+ * How plausible it is for a club to borrow a player. Reuses the same
+ * country/FIFA/development/physicality weights as player generation, so an
+ * elite side never takes a player from a weak football nation, plus the
+ * player's own fitness and OVR relative to the borrower's level.
+ */
+function loanFitWeight(
+  player: Player,
+  borrower: Club,
+  lender: Club,
+  countries: GameState['countries'],
+): number {
+  const domestic = player.nationalityId === borrower.countryId;
+  let countryWeight: number;
+  if (domestic) {
+    countryWeight = 8; // domestic loans are always plausible
+  } else {
+    const country = countries[player.nationalityId];
+    if (!country) return 0;
+    countryWeight = originWeight(country, getRecruitmentTier(borrower.reputation));
+    const borrowerCountry = countries[borrower.countryId];
+    if (borrowerCountry && country.confederation === borrowerCountry.confederation) {
+      countryWeight *= 1.5;
+    }
+  }
+  if (countryWeight <= 0) return 0;
+
+  const fitnessFactor = 0.3 + 0.7 * (Math.max(0, Math.min(100, player.fitness)) / 100);
+  const ovrFactor = Math.max(0.2, 1 - Math.abs(getOverallRating(player) - borrower.reputation) / 45);
+  const formFactor = 0.8 + 0.4 * (Math.max(0, Math.min(10, player.form)) / 10);
+  // Favour fringe players, but keep in-form starters available too.
+  const fringeFactor = 1 / (1 + player.seasonStats.appearances * 0.1);
+  const inForm = player.form >= 7;
+  const strongOrMidLender = getRecruitmentTier(lender.reputation) !== 'lower';
+  const domesticBoost = domestic && inForm && strongOrMidLender ? 2 : 1;
+  return countryWeight * fitnessFactor * ovrFactor * formFactor * fringeFactor * domesticBoost;
 }
 
 export function runTransferWeek(input: TransferWeekInput): Transfer[] {
@@ -692,18 +736,22 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const group = largestDeficit(countsFor(borrowerId));
     const borrower = state.clubs[borrowerId];
     const wageRoom = borrower.wageBudget - squadPayroll(squadByClub.get(borrowerId) ?? []);
-    const candidate = loanCandidates[group]
-      .find((candidate) => {
-        const lenderId = candidate.fromClubId;
-        const player = candidate.player;
-        if (!lenderId || lenderId === borrowerId) return false;
-        if (player.loan || player.clubId !== lenderId) return false;
-        if (player.salary > wageRoom) return false;
-        const lenderSquad = squadByClub.get(lenderId) ?? [];
-        if (lenderSquad.length <= MIN_SQUAD) return false;
-        return !isOnlyGoalkeeper(lenderSquad, player);
-      });
-    if (!candidate) continue;
+    const pool: Array<{ value: Candidate; weight: number }> = [];
+    for (const candidate of loanCandidates[group]) {
+      if (pool.length >= LOAN_SCAN_LIMIT) break;
+      const lenderId = candidate.fromClubId;
+      const player = candidate.player;
+      if (!lenderId || lenderId === borrowerId) continue;
+      if (player.loan || player.clubId !== lenderId) continue;
+      if (player.salary > wageRoom) continue;
+      const lenderSquad = squadByClub.get(lenderId) ?? [];
+      if (lenderSquad.length <= MIN_SQUAD) continue;
+      if (isOnlyGoalkeeper(lenderSquad, player)) continue;
+      const weight = loanFitWeight(player, borrower, state.clubs[lenderId], state.countries);
+      if (weight > 0) pool.push({ value: candidate, weight });
+    }
+    if (pool.length === 0) continue;
+    const candidate = rng.weighted(pool);
 
     const player = candidate.player;
     const fromClubId = candidate.fromClubId!;

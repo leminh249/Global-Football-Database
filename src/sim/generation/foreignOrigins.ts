@@ -164,7 +164,7 @@ export function naturalizedOriginChoices(input: ForeignOriginInput): WeightedCho
   return result;
 }
 
-function originWeight(country: Country, tier: RecruitmentTier): number {
+export function originWeight(country: Country, tier: RecruitmentTier): number {
   return fifaRankWeight(country.fifaRank, tier)
     * developmentWeight(country.strength)
     * clubFit(tier, country.strength)
