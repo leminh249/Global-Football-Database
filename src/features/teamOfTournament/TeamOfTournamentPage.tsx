@@ -9,7 +9,7 @@ import {
   RatingBadge,
   SoccerBallIcon,
 } from '../../components/domain';
-import { BackButton, EmptyState, PageHeader, Select } from '../../components/ui';
+import { BackButton, Combobox, EmptyState, PageHeader } from '../../components/ui';
 import { POSITION_GROUP, POSITION_GROUP_ORDER } from '../../domain/constants';
 import { cn, formatRating, formatSeasonLabel, getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
@@ -82,8 +82,68 @@ export function TeamOfTournamentPage() {
   const [viewMode, setViewMode] = useState<ViewMode>('pitch');
   const [inspectedPlayerId, setInspectedPlayerId] = useState<string | null>(null);
 
-  const activeSnapshots: Record<string, TournamentXI> =
-    snapshots.find(([id]) => id === selectedSeasonId)?.[1] ?? snapshots[0]?.[1] ?? {};
+  const activeSnapshots: Record<string, TournamentXI> = useMemo(
+    () => snapshots.find(([id]) => id === selectedSeasonId)?.[1] ?? snapshots[0]?.[1] ?? {},
+    [snapshots, selectedSeasonId],
+  );
+
+  const grouped = useMemo(() => {
+    if (!game) return [];
+    return CATEGORIES.map(([category, label]) => ({
+      label,
+      items: Object.values(activeSnapshots)
+        .filter((xi) => {
+          const competition = game.competitions[xi.competitionId];
+          return (
+            competition &&
+            matchesCategory(competition, category) &&
+            !(category === 'international' && competition.type === 'international_u20')
+          );
+        })
+        .sort((a, b) =>
+          (game.competitions[a.competitionId]?.name ?? '').localeCompare(
+            game.competitions[b.competitionId]?.name ?? '',
+          ),
+        ),
+    })).filter((group) => group.items.length > 0);
+  }, [game, activeSnapshots]);
+
+  const seasonOptions = useMemo(() => {
+    if (!game) return [];
+    return snapshots.map(([seasonId]) => {
+      const year = seasonYear(game, seasonId);
+      return {
+        value: seasonId,
+        label: formatSeasonLabel(year),
+        keywords: [String(year), String(year + 1)],
+      };
+    });
+  }, [game, snapshots]);
+
+  const competitionOptions = useMemo(() => {
+    if (!game) return [];
+    return grouped.flatMap((group) =>
+      group.items.map((xi) => {
+        const comp = game.competitions[xi.competitionId];
+        const isDomestic =
+          comp &&
+          comp.type !== 'international_tournament' &&
+          comp.type !== 'international_u20' &&
+          comp.type !== 'continental' &&
+          comp.type !== 'club_world_cup';
+        const country = isDomestic && comp.countryId ? game.countries[comp.countryId] : undefined;
+        return {
+          value: xi.competitionId,
+          label: comp?.name ?? xi.competitionId,
+          sublabel: country?.name,
+          group: group.label,
+          icon: comp ? <CompetitionLogo competition={comp} size={20} /> : undefined,
+          keywords: [comp?.shortName ?? '', country?.name ?? '', group.label].filter(Boolean),
+        };
+      }),
+    );
+  }, [game, grouped]);
+
   const backButton = (
     <BackButton
       fallbackTo={originCompetitionId ? `/competitions/${originCompetitionId}` : '/dashboard'}
@@ -110,24 +170,6 @@ export function TeamOfTournamentPage() {
       </div>
     );
   }
-
-  const grouped = CATEGORIES.map(([category, label]) => ({
-    label,
-    items: Object.values(activeSnapshots)
-      .filter((xi) => {
-        const competition = game.competitions[xi.competitionId];
-        return (
-          competition &&
-          matchesCategory(competition, category) &&
-          !(category === 'international' && competition.type === 'international_u20')
-        );
-      })
-      .sort((a, b) =>
-        (game.competitions[a.competitionId]?.name ?? '').localeCompare(
-          game.competitions[b.competitionId]?.name ?? '',
-        ),
-      ),
-  })).filter((group) => group.items.length > 0);
 
   const activeXI = activeSnapshots[selectedCompetitionId] ?? grouped[0]?.items[0];
   const activeSeasonId = snapshots.find(([id]) => id === selectedSeasonId)?.[0] ?? snapshots[0][0];
@@ -243,39 +285,33 @@ export function TeamOfTournamentPage() {
         className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5"
       >
         <div className="grid gap-4 md:grid-cols-2">
-          <Select
+          <Combobox
             label="Season"
             value={activeSeasonId}
-            onChange={(event) => {
-              setSelectedSeasonId(event.target.value);
-              setSelectedCompetitionId('');
+            options={seasonOptions}
+            placeholder="Type a season year..."
+            clearable={false}
+            onChange={(nextSeasonId) => {
+              const nextSnapshots = snapshots.find(([id]) => id === nextSeasonId)?.[1] ?? {};
+              const preservedCompId = activeXI && nextSnapshots[activeXI.competitionId]
+                ? activeXI.competitionId
+                : '';
+              setSelectedSeasonId(nextSeasonId);
+              setSelectedCompetitionId(preservedCompId);
               setInspectedPlayerId(null);
             }}
-          >
-            {snapshots.map(([seasonId]) => (
-              <option key={seasonId} value={seasonId}>
-                {formatSeasonLabel(seasonYear(game, seasonId))}
-              </option>
-            ))}
-          </Select>
-          <Select
+          />
+          <Combobox
             label="Competition"
             value={activeXI?.competitionId ?? ''}
-            onChange={(event) => {
-              setSelectedCompetitionId(event.target.value);
+            options={competitionOptions}
+            placeholder="Type competition, country, or tier..."
+            clearable={false}
+            onChange={(nextCompetitionId) => {
+              setSelectedCompetitionId(nextCompetitionId);
               setInspectedPlayerId(null);
             }}
-          >
-            {grouped.map((group) => (
-              <optgroup key={group.label} label={group.label}>
-                {group.items.map((xi) => (
-                  <option key={xi.competitionId} value={xi.competitionId}>
-                    {game.competitions[xi.competitionId]?.name ?? xi.competitionId}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-          </Select>
+          />
         </div>
       </section>
 

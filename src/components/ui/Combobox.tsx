@@ -8,6 +8,7 @@ export interface ComboboxOption {
   value: string;
   label: string;
   sublabel?: string;
+  group?: string;
   icon?: ReactNode;
   keywords?: string[];
 }
@@ -31,7 +32,7 @@ export interface ComboboxProps {
 }
 
 const FIELD =
-  'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] pl-3 pr-16 text-sm text-[var(--text)] placeholder:text-[var(--muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] aria-invalid:border-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-50';
+  'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] pl-3 text-sm text-[var(--text)] placeholder:text-[var(--muted)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] aria-invalid:border-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-50';
 
 const MAX_DISPLAY_RESULTS = 100;
 
@@ -61,7 +62,6 @@ export function Combobox({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -81,12 +81,18 @@ export function Combobox({
     if (!trimmed || !isTyping) {
       return options;
     }
-    const normalizedQuery = normalizeText(trimmed);
+    const tokens = normalizeText(trimmed).split(/\s+/).filter(Boolean);
+    if (tokens.length === 0) return options;
     return options.filter((opt) => {
-      if (normalizeText(opt.label).includes(normalizedQuery)) return true;
-      if (opt.sublabel && normalizeText(opt.sublabel).includes(normalizedQuery)) return true;
-      if (opt.keywords && opt.keywords.some((kw) => normalizeText(kw).includes(normalizedQuery))) return true;
-      return false;
+      const haystack = [
+        opt.label,
+        opt.sublabel ?? '',
+        opt.group ?? '',
+        ...(opt.keywords ?? []),
+      ]
+        .map(normalizeText)
+        .join(' ');
+      return tokens.every((token) => haystack.includes(token));
     });
   }, [options, query, isTyping]);
 
@@ -100,18 +106,65 @@ export function Combobox({
     );
   }, [allOptionLabel, isTyping, query]);
 
-  // Determine what value to show in the input
+  const visibleOptions = useMemo(
+    () => filteredOptions.slice(0, MAX_DISPLAY_RESULTS),
+    [filteredOptions],
+  );
+
+  const groupedVisible = useMemo(() => {
+    if (!visibleOptions.some((opt) => Boolean(opt.group))) return null;
+    const buckets = new Map<string, ComboboxOption[]>();
+    for (const opt of visibleOptions) {
+      const key = opt.group ?? '';
+      const existing = buckets.get(key);
+      if (existing) {
+        existing.push(opt);
+      } else {
+        buckets.set(key, [opt]);
+      }
+    }
+    const groups: Array<{ label: string; items: Array<{ option: ComboboxOption; flatIndex: number }> }> = [];
+    let flatIndex = 0;
+    for (const [groupLabel, items] of buckets.entries()) {
+      groups.push({
+        label: groupLabel,
+        items: items.map((option) => ({ option, flatIndex: flatIndex++ })),
+      });
+    }
+    return groups;
+  }, [visibleOptions]);
+
+  const orderedVisibleOptions = useMemo(
+    () =>
+      groupedVisible
+        ? groupedVisible.flatMap((group) => group.items.map((item) => item.option))
+        : visibleOptions,
+    [groupedVisible, visibleOptions],
+  );
+
+  const activeOptionId = useMemo(() => {
+    if (!isOpen) return undefined;
+    if (showAllOptionInList && highlightedIndex === 0) return `${inputId}-option-all`;
+    const targetIndex = showAllOptionInList ? highlightedIndex - 1 : highlightedIndex;
+    const targetOption = orderedVisibleOptions[targetIndex];
+    return targetOption ? `${inputId}-option-${targetOption.value}` : undefined;
+  }, [isOpen, showAllOptionInList, highlightedIndex, inputId, orderedVisibleOptions]);
+
+  // Determine what value to show in the input: show current selection when closed,
+  // and yield to an empty search field while open so typing immediately filters.
   const displayValue = useMemo(() => {
     if (isTyping) return query;
+    if (isOpen) return '';
     if (selectedOption) return selectedOption.label;
     return '';
-  }, [isTyping, query, selectedOption]);
+  }, [isTyping, isOpen, query, selectedOption]);
 
   const effectivePlaceholder = useMemo(() => {
+    if (isOpen && selectedOption) return selectedOption.label;
     if (placeholder) return placeholder;
     if (allOptionLabel) return allOptionLabel;
     return `Search ${label.toLowerCase()}...`;
-  }, [placeholder, allOptionLabel, label]);
+  }, [isOpen, selectedOption, placeholder, allOptionLabel, label]);
 
   // Close when clicking outside
   useEffect(() => {
@@ -119,6 +172,7 @@ export function Combobox({
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
         setIsTyping(false);
+        setQuery('');
       }
     }
     if (isOpen) {
@@ -133,11 +187,10 @@ export function Combobox({
 
   // Scroll active item into view
   useEffect(() => {
-    if (isOpen && listRef.current) {
-      const activeEl = listRef.current.children[highlightedIndex] as HTMLElement | undefined;
-      activeEl?.scrollIntoView?.({ block: 'nearest' });
+    if (isOpen && activeOptionId) {
+      document.getElementById(activeOptionId)?.scrollIntoView?.({ block: 'nearest' });
     }
-  }, [highlightedIndex, isOpen]);
+  }, [activeOptionId, isOpen]);
 
   function handleSelect(optionValue: string) {
     onChange(optionValue);
@@ -184,12 +237,11 @@ export function Combobox({
 
   function handleInputFocus() {
     setIsOpen(true);
-    // Select text on focus so user can immediately replace by typing or view current
-    inputRef.current?.select();
+    setHighlightedIndex(0);
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    const totalOptions = (showAllOptionInList ? 1 : 0) + Math.min(filteredOptions.length, MAX_DISPLAY_RESULTS);
+    const totalOptions = (showAllOptionInList ? 1 : 0) + orderedVisibleOptions.length;
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
@@ -214,7 +266,7 @@ export function Combobox({
           handleSelect(allOptionValue);
         } else {
           const targetIndex = showAllOptionInList ? highlightedIndex - 1 : highlightedIndex;
-          const targetOption = filteredOptions[targetIndex];
+          const targetOption = orderedVisibleOptions[targetIndex];
           if (targetOption) {
             handleSelect(targetOption.value);
           }
@@ -228,7 +280,49 @@ export function Combobox({
     } else if (event.key === 'Tab') {
       setIsOpen(false);
       setIsTyping(false);
+      setQuery('');
     }
+  }
+
+  function renderOption(option: ComboboxOption, flatIndex: number) {
+    const actualIndex = showAllOptionInList ? flatIndex + 1 : flatIndex;
+    const isHighlighted = highlightedIndex === actualIndex;
+    const isSelected = option.value === value;
+
+    return (
+      <li
+        key={option.value}
+        role="option"
+        id={`${inputId}-option-${option.value}`}
+        aria-selected={isSelected}
+        onClick={() => handleSelect(option.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            handleSelect(option.value);
+          }
+        }}
+        onMouseEnter={() => setHighlightedIndex(actualIndex)}
+        className={cn(
+          'flex cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors',
+          isHighlighted ? 'bg-[var(--surface-2)] text-[var(--accent)]' : 'text-[var(--text)]',
+          isSelected && 'font-semibold text-[var(--accent)]',
+        )}
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          {option.icon ? (
+            <div className="shrink-0" aria-hidden="true">
+              {option.icon}
+            </div>
+          ) : null}
+          <span className="truncate">{option.label}</span>
+          {option.sublabel ? (
+            <span className="truncate text-xs text-[var(--muted)]">({option.sublabel})</span>
+          ) : null}
+        </div>
+        {isSelected && <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />}
+      </li>
+    );
   }
 
 
@@ -250,6 +344,7 @@ export function Combobox({
           aria-expanded={isOpen}
           aria-controls={listboxId}
           aria-autocomplete="list"
+          aria-activedescendant={activeOptionId}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
           disabled={disabled}
@@ -261,7 +356,7 @@ export function Combobox({
             if (!isOpen) setIsOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className={cn(FIELD, className)}
+          className={cn(FIELD, clearable ? 'pr-16' : 'pr-9', className)}
         />
 
         <div className="absolute inset-y-0 right-0 flex items-center gap-1 pr-2">
@@ -283,6 +378,7 @@ export function Combobox({
               if (isOpen) {
                 setIsOpen(false);
                 setIsTyping(false);
+                setQuery('');
               } else {
                 setIsOpen(true);
                 inputRef.current?.focus();
@@ -300,7 +396,6 @@ export function Combobox({
 
       {isOpen && (
         <ul
-          ref={listRef}
           id={listboxId}
           role="listbox"
           aria-label={label}
@@ -312,47 +407,42 @@ export function Combobox({
               id={`${inputId}-option-all`}
               aria-selected={isAllSelected}
               onClick={() => handleSelect(allOptionValue)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  handleSelect(allOptionValue);
+                }
+              }}
               className={cn(
-                'flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm cursor-pointer transition-colors',
+                'flex cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-2 text-sm transition-colors',
                 highlightedIndex === 0 ? 'bg-[var(--surface-2)] text-[var(--accent)]' : 'text-[var(--text)]',
                 isAllSelected && 'font-semibold text-[var(--accent)]',
               )}
             >
               <span className="truncate">{allOptionLabel}</span>
-              {isAllSelected && <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" />}
+              {isAllSelected && <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />}
             </li>
           )}
 
-          {filteredOptions.slice(0, MAX_DISPLAY_RESULTS).map((option, idx) => {
-            const actualIndex = showAllOptionInList ? idx + 1 : idx;
-            const isHighlighted = highlightedIndex === actualIndex;
-            const isSelected = option.value === value;
-
-            return (
-              <li
-                key={option.value}
-                role="option"
-                id={`${inputId}-option-${option.value}`}
-                aria-selected={isSelected}
-                onClick={() => handleSelect(option.value)}
-                onMouseEnter={() => setHighlightedIndex(actualIndex)}
-                className={cn(
-                  'flex items-center justify-between gap-2 rounded-md px-3 py-2 text-sm cursor-pointer transition-colors',
-                  isHighlighted ? 'bg-[var(--surface-2)] text-[var(--accent)]' : 'text-[var(--text)]',
-                  isSelected && 'font-semibold text-[var(--accent)]',
-                )}
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  {option.icon ? <div className="shrink-0">{option.icon}</div> : null}
-                  <span className="truncate">{option.label}</span>
-                  {option.sublabel ? (
-                    <span className="truncate text-xs text-[var(--muted)]">({option.sublabel})</span>
-                  ) : null}
-                </div>
-                {isSelected && <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" />}
-              </li>
-            );
-          })}
+          {groupedVisible
+            ? groupedVisible.map((group) =>
+                group.label ? (
+                  <li key={group.label} role="presentation">
+                    <ul role="group" aria-label={group.label} className="space-y-0.5">
+                      <li
+                        role="presentation"
+                        className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]"
+                      >
+                        {group.label}
+                      </li>
+                      {group.items.map(({ option, flatIndex }) => renderOption(option, flatIndex))}
+                    </ul>
+                  </li>
+                ) : (
+                  group.items.map(({ option, flatIndex }) => renderOption(option, flatIndex))
+                ),
+              )
+            : visibleOptions.map((option, idx) => renderOption(option, idx))}
 
           {filteredOptions.length === 0 && !showAllOptionInList && (
             <li className="px-3 py-4 text-center text-xs text-[var(--muted)]">
@@ -361,7 +451,7 @@ export function Combobox({
           )}
 
           {filteredOptions.length > MAX_DISPLAY_RESULTS && (
-            <li className="px-3 py-1.5 text-center text-[11px] text-[var(--muted)] border-t border-[var(--border)]">
+            <li className="border-t border-[var(--border)] px-3 py-1.5 text-center text-[11px] text-[var(--muted)]">
               Showing 100 of {filteredOptions.length} results. Type to narrow down.
             </li>
           )}

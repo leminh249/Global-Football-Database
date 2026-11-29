@@ -161,4 +161,37 @@ describe('Combobox', () => {
 
     expect(onChange).toHaveBeenCalledWith('all');
   });
+
+  it('renders grouped options, filters by group or multi-token query, and navigates with keyboard', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const groupedOptions = [
+      { value: 'epl', label: 'Premier League', sublabel: 'England', group: 'Top leagues' },
+      { value: 'fa_cup', label: 'FA Cup', sublabel: 'England', group: 'Domestic cups' },
+      { value: 'u20_wc', label: 'U20 World Cup', group: 'Youth' },
+    ];
+
+    render(
+      <Combobox
+        label="Competition"
+        value="epl"
+        clearable={false}
+        options={groupedOptions}
+        onChange={onChange}
+      />,
+    );
+
+    const input = screen.getByRole('combobox', { name: 'Competition' });
+    await user.click(input);
+
+    const u20Option = screen.getByRole('option', { name: 'U20 World Cup' });
+    expect(u20Option.closest('[role="group"]')).toHaveAttribute('aria-label', 'Youth');
+
+    await user.type(input, 'eng cup');
+    expect(screen.queryByRole('option', { name: /Premier League/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('option', { name: /FA Cup/ })).toBeInTheDocument();
+
+    await user.keyboard('{Enter}');
+    expect(onChange).toHaveBeenCalledWith('fa_cup');
+  });
 });

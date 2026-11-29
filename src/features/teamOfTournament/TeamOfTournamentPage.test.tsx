@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FORMATION_SLOTS } from '../../domain/constants';
@@ -50,7 +51,7 @@ describe('TeamOfTournamentPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Team of the Tournament' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Alpha Star' })).toHaveAttribute('href', '/players/player:a');
-    expect(screen.getByRole('option', { name: 'Premier League' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Competition' })).toHaveValue('Premier League');
     expect(screen.getByRole('img', { name: 'England' })).toHaveAttribute('src', 'https://flagcdn.com/w20/gb-eng.png');
     expect(screen.getByRole('img', { name: 'Arsenal logo' })).toBeInTheDocument();
     expect(screen.getByText('ARS')).toBeInTheDocument();
@@ -161,12 +162,13 @@ describe('TeamOfTournamentPage', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole('combobox', { name: 'Season' })).toHaveValue(otherSeason.id);
-    expect(screen.getByRole('combobox', { name: 'Competition' })).toHaveValue(otherCompetition.id);
+    expect(screen.getByRole('combobox', { name: 'Season' })).toHaveValue('2024/25');
+    expect(screen.getByRole('combobox', { name: 'Competition' })).toHaveValue('Championship');
     expect(screen.getByRole('heading', { name: '4-4-2 · Best XI' })).toBeInTheDocument();
   });
 
-  it('lists an international U20 XI once, under Youth', () => {
+  it('lists an international U20 XI once, under Youth', async () => {
+    const user = userEvent.setup();
     const u20 = makeCompetition({ id: 'competition:fifa-u20-world-cup', name: 'U20 World Cup', type: 'international_u20' });
     useCareerStore.setState({
       career: makeGameState({
@@ -190,9 +192,69 @@ describe('TeamOfTournamentPage', () => {
 
     render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
 
+    await user.click(screen.getByRole('combobox', { name: 'Competition' }));
     const options = screen.getAllByRole('option', { name: 'U20 World Cup' });
     expect(options).toHaveLength(1);
-    expect(options[0].closest('optgroup')).toHaveAttribute('label', 'Youth');
+    expect(options[0].closest('[role="group"]')).toHaveAttribute('aria-label', 'Youth');
+  });
+
+  it('filters seasons and competitions by typing and selecting from suggestions', async () => {
+    const user = userEvent.setup();
+    const italy = makeCountry({ id: 'country:ita', name: 'Italy', flagCode: 'it' });
+    const serieA = makeCompetition({
+      id: 'competition:ita-serie-a',
+      name: 'Serie A',
+      shortName: 'SA',
+      countryId: italy.id,
+      type: 'league',
+    });
+    const olderSeason = makeSeason({ id: 'season:2024-25', year: 2024 });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [player.id]: player },
+        countries: { [country.id]: country, [italy.id]: italy },
+        clubs: { [club.id]: club },
+        competitions: { [competition.id]: competition, [serieA.id]: serieA },
+        seasons: [season, olderSeason],
+        currentSeasonId: season.id,
+        teamOfTournament: {
+          [season.id]: {
+            [competition.id]: snapshots[season.id][competition.id],
+            [serieA.id]: {
+              seasonId: season.id,
+              competitionId: serieA.id,
+              formation: '3-5-2',
+              players: [{ playerId: player.id, position: 'GK', score: 8.1, detail: '8.10 avg rating', clubId: club.id }],
+            },
+          },
+          [olderSeason.id]: {
+            [competition.id]: {
+              seasonId: olderSeason.id,
+              competitionId: competition.id,
+              formation: '4-4-2',
+              players: [{ playerId: player.id, position: 'GK', score: 7.7, detail: '7.70 avg rating', clubId: club.id }],
+            },
+          },
+        },
+      }),
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    const compInput = screen.getByRole('combobox', { name: 'Competition' });
+    await user.click(compInput);
+    await user.type(compInput, 'Italy');
+
+    expect(screen.queryByRole('option', { name: /Premier League/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('option', { name: /Serie A/ }));
+    expect(screen.getByRole('heading', { name: '3-5-2 · Best XI' })).toBeInTheDocument();
+
+    const seasonInput = screen.getByRole('combobox', { name: 'Season' });
+    await user.click(seasonInput);
+    await user.type(seasonInput, '2024');
+    await user.click(screen.getByRole('option', { name: '2024/25' }));
+    expect(screen.getByRole('heading', { name: '4-4-2 · Best XI' })).toBeInTheDocument();
   });
 
   it('shows the empty state for a snapshot with no eligible players', () => {
