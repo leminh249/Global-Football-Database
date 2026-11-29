@@ -13,6 +13,7 @@ import type {
   Player,
   PlayerClubHistory,
   PlayerId,
+  PlayerLoan,
   PlayerTransferHistory,
   Referee,
   Season,
@@ -64,6 +65,7 @@ export interface PlayerFieldPatch {
   injuryHistory?: Injury[];
   clubHistory?: PlayerClubHistory[];
   transferHistory?: PlayerTransferHistory[];
+  loan?: PlayerLoan | null;
 }
 
 export interface PlayerScalarSnapshot {
@@ -155,6 +157,7 @@ export interface StateCheckpoint {
   prevPlayerInjuryHistoryLen: Int32Array;
   prevPlayerClubHistoryLen: Int32Array;
   prevPlayerTransferHistoryLen: Int32Array;
+  prevPlayerLoans: (PlayerLoan | null)[];
   prevPlayerInternational: PlayerInternationalFields[];
 }
 
@@ -236,6 +239,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
   const prevPlayerInjuryHistoryLen = new Int32Array(n);
   const prevPlayerClubHistoryLen = new Int32Array(n);
   const prevPlayerTransferHistoryLen = new Int32Array(n);
+  const prevPlayerLoans: (PlayerLoan | null)[] = new Array(n);
   const prevPlayerInternational: PlayerInternationalFields[] = new Array(n);
   let hash = 2166136261;
 
@@ -253,6 +257,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerInjuryHistoryLen[i] = player.injuryHistory.length;
     prevPlayerClubHistoryLen[i] = player.clubHistory.length;
     prevPlayerTransferHistoryLen[i] = player.transferHistory.length;
+    prevPlayerLoans[i] = player.loan ?? null;
     prevPlayerInternational[i] = internationalFields(player);
   }
 
@@ -290,6 +295,7 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerInjuryHistoryLen,
     prevPlayerClubHistoryLen,
     prevPlayerTransferHistoryLen,
+    prevPlayerLoans,
     prevPlayerInternational,
   };
 }
@@ -444,6 +450,16 @@ export function buildSimulationDelta(
     if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
       patch = patch ?? {};
       patch.clubId = player.clubId;
+    }
+    const prevLoan = checkpoint.prevPlayerLoans[i] ?? null;
+    const currentLoan = player.loan ?? null;
+    if (
+      currentLoan?.fromClubId !== prevLoan?.fromClubId
+      || currentLoan?.untilSeason !== prevLoan?.untilSeason
+      || currentLoan?.transferId !== prevLoan?.transferId
+    ) {
+      patch = patch ?? {};
+      patch.loan = currentLoan;
     }
     if ((player.retired ? 1 : 0) !== checkpoint.prevPlayerRetired[i]) {
       patch = patch ?? {};
@@ -690,6 +706,7 @@ export function applySimulationDelta(
     if (patch.injuryHistory !== undefined) player.injuryHistory = patch.injuryHistory;
     if (patch.clubHistory !== undefined) player.clubHistory = patch.clubHistory;
     if (patch.transferHistory !== undefined) player.transferHistory = patch.transferHistory;
+    if ('loan' in patch) player.loan = patch.loan ?? undefined;
   }
 
   if ('playerFloats' in delta && 'playerInts' in delta) {

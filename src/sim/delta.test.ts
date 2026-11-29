@@ -186,6 +186,36 @@ describe('simulation delta round-trip', () => {
     expect(nextMain).toEqual(workerState);
   });
 
+  it('reproduces exact GameState when a midseason loan starts', () => {
+    const workerState = makeMiniCareer('delta-loan');
+    const season = currentSeason(workerState);
+    season.currentWeek = 17;
+    season.phase = 'midseason';
+    season.midseasonWeek = 0;
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+
+    const lenderId = clubs[0].id;
+    const borrowerId = clubs[1].id;
+    const loaned = Object.values(workerState.players).find(
+      (p) => p.clubId === lenderId && (p.squad ?? 'senior') === 'senior',
+    )!;
+    loaned.loan = {
+      fromClubId: lenderId,
+      untilSeason: season.year,
+      transferId: 'transfer:loan-delta',
+    };
+    loaned.clubId = borrowerId;
+    advanceMidseasonWeek(workerState);
+
+    const delta = buildSimulationDelta(workerState, checkpoint);
+    expect(delta).not.toBeNull();
+    expect(delta!.playerPatches[loaned.id]?.loan).toEqual(loaned.loan);
+
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+    expect(nextMain).toEqual(workerState);
+  });
+
   it('reproduces exact GameState across offseason week 0 -> 1 (finalizeSeasonHistory + healInjuries + transfers)', () => {
     const workerState = makeMiniCareer('delta-offseason');
     advanceWeek(workerState);
