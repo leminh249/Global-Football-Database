@@ -17,7 +17,7 @@ import type { GameState, TournamentXI, TournamentXIEntry } from '../../domain/ty
 import { matchesCategory, type CompetitionCategory } from '../competitions/competitionFilters';
 import { useCareerStore } from '../../store/careerStore';
 import { FormationPitch } from './FormationPitch';
-import { parseTournamentDetail, POSITION_FULL_LABELS } from './formationLayout';
+import { parseTournamentDetail, POSITION_FULL_LABELS, seasonClubIdFor } from './formationLayout';
 
 type ViewMode = 'pitch' | 'list';
 type UnitKey = (typeof POSITION_GROUP_ORDER)[number];
@@ -181,7 +181,8 @@ export function TeamOfTournamentPage() {
         representationCounts.set(country.id, current);
       }
     } else {
-      const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
+      const seasonClubId = seasonClubIdFor(game, entry, activeSeasonId);
+      const club = seasonClubId ? game.clubs[seasonClubId] : undefined;
       if (club) {
         const current = representationCounts.get(club.id) ?? {
           id: club.id,
@@ -214,7 +215,10 @@ export function TeamOfTournamentPage() {
   const inspectedPlayer = activeInspectedEntry
     ? game.players[activeInspectedEntry.playerId]
     : undefined;
-  const inspectedClub = activeInspectedEntry?.clubId ? game.clubs[activeInspectedEntry.clubId] : undefined;
+  const inspectedSeasonClubId = activeInspectedEntry
+    ? seasonClubIdFor(game, activeInspectedEntry, activeSeasonId)
+    : undefined;
+  const inspectedClub = inspectedSeasonClubId ? game.clubs[inspectedSeasonClubId] : undefined;
   const inspectedCountry = inspectedPlayer?.nationalityId
     ? game.countries[inspectedPlayer.nationalityId]
     : undefined;
@@ -363,6 +367,7 @@ export function TeamOfTournamentPage() {
                 <FormationPitch
                   game={game}
                   formation={activeXI.formation}
+                  seasonId={activeSeasonId}
                   players={entries}
                   mvpPlayerId={mvpEntry?.playerId ?? null}
                   selectedPlayerId={activeInspectedEntry?.playerId ?? null}
@@ -375,7 +380,8 @@ export function TeamOfTournamentPage() {
                     const country = player?.nationalityId
                       ? game.countries[player.nationalityId]
                       : undefined;
-                    const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
+                    const seasonClubId = seasonClubIdFor(game, entry, activeSeasonId);
+      const club = seasonClubId ? game.clubs[seasonClubId] : undefined;
                     const parsed = parseTournamentDetail(entry.detail);
                     const isMvp = mvpEntry?.playerId === entry.playerId;
 

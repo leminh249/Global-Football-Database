@@ -88,6 +88,45 @@ describe('TeamOfTournamentPage', () => {
     expect(screen.queryByText('NEW')).not.toBeInTheDocument();
   });
 
+  it('derives the season club from club history for snapshots without a clubId', () => {
+    const oldClub = makeClub({ id: 'club:old-team', name: 'Old Team', shortName: 'OLD', logo: '/assets/clubs/old.png' });
+    const newClub = makeClub({ id: 'club:new-team', name: 'New Team', shortName: 'NEW', logo: '/assets/clubs/new.png' });
+    const travelledPlayer = {
+      ...player,
+      clubId: newClub.id,
+      clubHistory: [{
+        seasonId: season.id,
+        clubId: oldClub.id,
+        appearances: 24,
+        goals: 0,
+        assists: 0,
+      }],
+    };
+    const legacySnapshots = structuredClone(snapshots);
+    Reflect.deleteProperty(legacySnapshots[season.id][competition.id].players[0], 'clubId');
+
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [player.id]: travelledPlayer },
+        countries: { [country.id]: country },
+        clubs: { [oldClub.id]: oldClub, [newClub.id]: newClub },
+        competitions: { [competition.id]: competition },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: legacySnapshots,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    expect(screen.getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: 'New Team logo' })).not.toBeInTheDocument();
+  });
+
   it('shows the empty state when no snapshots exist', () => {
     useCareerStore.setState({ career: makeGameState({ teamOfTournament: undefined }) });
     render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);

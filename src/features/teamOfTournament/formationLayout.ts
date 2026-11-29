@@ -1,5 +1,12 @@
 import { FORMATION_SLOTS } from '../../domain/constants';
-import type { Formation, Position, TournamentXIEntry } from '../../domain/types';
+import type { Formation, GameState, Position, TournamentXIEntry } from '../../domain/types';
+
+/** Older snapshots have no clubId; recover the club from that season's history, never the current club. */
+export function seasonClubIdFor(game: GameState, entry: TournamentXIEntry, seasonId: string): string | undefined {
+  if (entry.clubId) return entry.clubId;
+  const history = game.players[entry.playerId]?.clubHistory.filter((row) => row.seasonId === seasonId) ?? [];
+  return [...history].sort((a, b) => b.appearances - a.appearances || a.clubId.localeCompare(b.clubId))[0]?.clubId;
+}
 
 export interface PitchSlot {
   position: Position;

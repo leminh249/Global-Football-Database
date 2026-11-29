@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { ClubLogo, Flag, PositionBadge, RatingBadge, SoccerBallIcon } from '../../components/domain';
 import { cn } from '../../domain/format';
 import type { Formation, GameState, TournamentXIEntry } from '../../domain/types';
-import { assignPlayersToFormation, parseTournamentDetail } from './formationLayout';
+import { assignPlayersToFormation, parseTournamentDetail, seasonClubIdFor } from './formationLayout';
 
 export interface FormationPitchProps {
   game: GameState;
   formation: Formation;
+  seasonId: string;
   players: readonly TournamentXIEntry[];
   mvpPlayerId: string | null;
   selectedPlayerId: string | null;
@@ -70,6 +71,7 @@ const TURF_SURFACE_STYLE = {
 export function FormationPitch({
   game,
   formation,
+  seasonId,
   players,
   mvpPlayerId,
   selectedPlayerId,
@@ -92,7 +94,8 @@ export function FormationPitch({
         {positioned.map(({ entry, slot, slotIndex }) => {
           const player = game.players[entry.playerId];
           const country = player?.nationalityId ? game.countries[player.nationalityId] : undefined;
-          const club = entry.clubId ? game.clubs[entry.clubId] : undefined;
+          const seasonClubId = seasonClubIdFor(game, entry, seasonId);
+          const club = seasonClubId ? game.clubs[seasonClubId] : undefined;
           const parsed = parseTournamentDetail(entry.detail);
           const isMvp = mvpPlayerId !== null && entry.playerId === mvpPlayerId;
           const isSelected = selectedPlayerId === entry.playerId;
