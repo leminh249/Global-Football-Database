@@ -65,7 +65,8 @@ export function TeamOfTournamentPage() {
       items: Object.values(activeSnapshots)
         .filter((xi) => {
           const competition = game.competitions[xi.competitionId];
-          return competition && matchesCategory(competition, category);
+          return competition && matchesCategory(competition, category)
+            && !(category === 'international' && competition.type === 'international_u20');
         })
         .sort((a, b) => (game.competitions[a.competitionId]?.name ?? '').localeCompare(game.competitions[b.competitionId]?.name ?? '')),
     }))
@@ -103,7 +104,7 @@ export function TeamOfTournamentPage() {
           </Select>
         </div>
       </Card>
-      {activeXI ? (
+      {activeXI && activeXI.players.length > 0 ? (
         <Card title={`${activeXI.formation} · Best XI`}>
           <ol className="space-y-2">
             {activeXI.players.map((entry, index) => {

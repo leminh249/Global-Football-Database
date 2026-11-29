@@ -1,5 +1,5 @@
 import { FORMATION_SLOTS } from '../../domain/constants';
-import { getPositionRating } from '../../domain/ratings';
+import { getOverallRating, getPositionRating } from '../../domain/ratings';
 import type { Formation, GameState, Position, Season, TournamentXI, TournamentXIEntry } from '../../domain/types';
 
 export const TEAM_XI_MIN_APPEARANCES = 3;
@@ -14,6 +14,7 @@ interface Tally {
 interface Candidate {
   playerId: string;
   rating: number;
+  overall: number;
   goals: number;
   assists: number;
   detail: string;
@@ -69,6 +70,7 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
       candidates.push({
         playerId,
         rating,
+        overall: getOverallRating(state.players[playerId]),
         goals: tally.goals,
         assists: tally.assists,
         detail: `${rating.toFixed(2)} avg rating · ${tally.goals} goals · ${tally.assists} assists`,
@@ -83,7 +85,7 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
 
       for (const position of slots) {
         const options = remaining
-          .map((candidate) => ({ candidate, fit: getPositionRating(state.players[candidate.playerId], position) }))
+          .map((candidate) => ({ candidate, fit: getPositionRating(state.players[candidate.playerId], position, candidate.overall) }))
           .sort((a, b) => b.fit - a.fit || compareCandidates(a.candidate, b.candidate));
         const chosen = options[0];
         if (!chosen) break;

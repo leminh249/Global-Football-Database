@@ -96,6 +96,56 @@ describe('TeamOfTournamentPage', () => {
     expect(screen.getByRole('heading', { name: '4-4-2 · Best XI' })).toBeInTheDocument();
   });
 
+  it('lists an international U20 XI once, under Youth', () => {
+    const u20 = makeCompetition({ id: 'competition:fifa-u20-world-cup', name: 'U20 World Cup', type: 'international_u20' });
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [player.id]: player },
+        competitions: { [competition.id]: competition, [u20.id]: u20 },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: {
+          [season.id]: {
+            [competition.id]: snapshots[season.id][competition.id],
+            [u20.id]: {
+              seasonId: season.id,
+              competitionId: u20.id,
+              formation: '4-3-3',
+              players: [{ playerId: player.id, position: 'ST' as const, score: 7, detail: '7.00 avg rating' }],
+            },
+          },
+        },
+      }),
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    const options = screen.getAllByRole('option', { name: 'U20 World Cup' });
+    expect(options).toHaveLength(1);
+    expect(options[0].closest('optgroup')).toHaveAttribute('label', 'Youth');
+  });
+
+  it('shows the empty state for a snapshot with no eligible players', () => {
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [player.id]: player },
+        competitions: { [competition.id]: competition },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: {
+          [season.id]: {
+            [competition.id]: { ...snapshots[season.id][competition.id], players: [] },
+          },
+        },
+      }),
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    expect(screen.getByText('No XI for this competition')).toBeInTheDocument();
+    expect(screen.queryByText('4-3-3 · Best XI')).not.toBeInTheDocument();
+  });
+
   it('links back to the originating competition', () => {
     render(
       <MemoryRouter initialEntries={['/team-of-tournament?competitionId=competition:eng-premier-league&seasonId=season:2025-26']}>

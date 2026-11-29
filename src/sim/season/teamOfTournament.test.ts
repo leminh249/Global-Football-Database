@@ -47,6 +47,29 @@ function worldFor(roster: Player[], matches: Match[]) {
   return { game, season };
 }
 
+function matchesWithRatings(competitionId: string, ratings: Record<string, number>, events: Match['events'] = []): Match[] {
+  return Array.from({ length: TEAM_XI_MIN_APPEARANCES }, (_, week) => makeMatch({
+    id: `match:${competitionId}:${week}`,
+    competitionId,
+    playerRatings: ratings,
+    events: week === 0 ? events : [],
+  }));
+}
+
+function flatRatings(roster: Player[], overrides: Record<string, number> = {}): Record<string, number> {
+  return { ...Object.fromEntries(roster.map((player) => [player.id, 7])), ...overrides };
+}
+
+// Identical ST players give every candidate the same position fit, so slot order follows ranking order.
+function samePositionWorld(overrides: Record<string, number> = {}, events: Match['events'] = []) {
+  const roster = playersFor(Array<Player['position']>(11).fill('ST'));
+  return { roster, ...worldFor(roster, matchesWithRatings(LEAGUE, flatRatings(roster, overrides), events)) };
+}
+
+function xiOrder(world: ReturnType<typeof worldFor>): string[] {
+  return computeTeamOfTournament(world.game, world.season)[LEAGUE].players.map((entry) => entry.playerId);
+}
+
 describe('computeTeamOfTournament', () => {
   it('returns an empty map for a season with no matches', () => {
     const { game, season } = worldFor([], []);
@@ -90,6 +113,91 @@ describe('computeTeamOfTournament', () => {
     expect(xi.formation).toBe('4-3-3');
     expect(xi.players).toHaveLength(11);
     expect(xi.players.map((entry) => entry.position)).toEqual(FORMATION_SLOTS['4-3-3']);
+  });
+
+  it('credits goals and penalty goals, with assists from relatedPlayerId', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3']);
+    const [scorer, assister] = roster;
+    const events: Match['events'] = [
+      { id: 'e1', minute: 10, type: 'goal', playerId: scorer.id, relatedPlayerId: assister.id },
+      { id: 'e2', minute: 20, type: 'penalty_goal', playerId: scorer.id },
+    ];
+    const { game, season } = worldFor(roster, matchesWithRatings(LEAGUE, flatRatings(roster), events));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.players.find((entry) => entry.playerId === scorer.id)?.detail)
+      .toBe('7.00 avg rating · 2 goals · 0 assists');
+    expect(xi.players.find((entry) => entry.playerId === assister.id)?.detail)
+      .toBe('7.00 avg rating · 0 goals · 1 assists');
+    expect(xi.players.map((entry) => entry.position)).toEqual(FORMATION_SLOTS[xi.formation]);
+  });
+
+  it('ignores own goals, shootout goals and penalty misses like awards do', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3']);
+    const [scorer, assister] = roster;
+    const events: Match['events'] = [
+      { id: 'e1', minute: 10, type: 'own_goal', playerId: scorer.id },
+      { id: 'e2', minute: 20, type: 'penalty_shootout_goal', playerId: scorer.id },
+      { id: 'e3', minute: 30, type: 'penalty_miss', playerId: scorer.id, relatedPlayerId: assister.id },
+    ];
+    const { game, season } = worldFor(roster, matchesWithRatings(LEAGUE, flatRatings(roster), events));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.players.find((entry) => entry.playerId === scorer.id)?.detail)
+      .toBe('7.00 avg rating · 0 goals · 0 assists');
+    expect(xi.players.find((entry) => entry.playerId === assister.id)?.detail)
+      .toBe('7.00 avg rating · 0 goals · 0 assists');
+  });
+
+  it('ranks by average rating before goals, assists and playerId', () => {
+    expect(xiOrder(samePositionWorld({ 'player:p0': 9 }))[0]).toBe('player:p0');
+  });
+
+  it('breaks rating ties with goals', () => {
+    const world = samePositionWorld({}, [
+      { id: 'e1', minute: 10, type: 'goal', playerId: 'player:p0' },
+    ]);
+    expect(xiOrder(world)[0]).toBe('player:p0');
+  });
+
+  it('breaks goal ties with assists', () => {
+    const world = samePositionWorld({}, [
+      { id: 'e1', minute: 10, type: 'goal', playerId: 'player:outside', relatedPlayerId: 'player:p0' },
+    ]);
+    expect(xiOrder(world)[0]).toBe('player:p0');
+  });
+
+  it('breaks final ties by playerId ascending', () => {
+    const world = samePositionWorld();
+    expect(xiOrder(world)).toEqual(world.roster.map((player) => player.id).sort((a, b) => a.localeCompare(b)));
+  });
+
+  it('skips players rated in matches but missing from state.players', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3']);
+    const missing = 'player:missing';
+    const ratings = flatRatings(roster, { [missing]: 10 });
+    const events: Match['events'] = [{ id: 'e1', minute: 10, type: 'goal', playerId: missing }];
+    const { game, season } = worldFor(roster, matchesWithRatings(LEAGUE, ratings, events));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.players).toHaveLength(11);
+    expect(xi.players.map((entry) => entry.playerId).sort()).toEqual(roster.map((player) => player.id).sort());
+    expect(xi.players.map((entry) => entry.position)).toEqual(FORMATION_SLOTS[xi.formation]);
+  });
+
+  it('fills only available slots when fewer than 11 players qualify', () => {
+    const roster = playersFor(FORMATION_SLOTS['4-3-3'].slice(0, 5));
+    const { game, season } = worldFor(roster, matchesWithRatings(LEAGUE, flatRatings(roster)));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.competitionId).toBe(LEAGUE);
+    expect(xi.players.map((entry) => [entry.playerId, entry.position])).toEqual([
+      ['player:p0', 'GK'],
+      ['player:p1', 'LB'],
+      ['player:p2', 'CB'],
+      ['player:p3', 'CB'],
+      ['player:p4', 'RB'],
+    ]);
   });
 
   it('produces identical results for repeated calls with the same state', () => {
