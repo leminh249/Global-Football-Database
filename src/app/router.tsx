@@ -34,6 +34,7 @@ export const appRoutes: RouteObject[] = [
       { path: 'competitions', ...lazyRoute(async () => (await import('../features/competitions/CompetitionsPage')).CompetitionsPage, 'competitions') },
       { path: 'competitions/:competitionId', ...lazyRoute(async () => (await import('../features/competitions/CompetitionPage')).CompetitionPage, 'competition') },
       { path: 'awards', ...lazyRoute(async () => (await import('../features/awards/AwardsPage')).AwardsPage, 'awards') },
+      { path: 'team-of-tournament', ...lazyRoute(async () => (await import('../features/teamOfTournament/TeamOfTournamentPage')).TeamOfTournamentPage, 'team of the tournament') },
       { path: 'clubs', ...lazyRoute(async () => (await import('../features/clubs/ClubsPage')).ClubsPage, 'clubs') },
       { path: 'clubs/:clubId', ...lazyRoute(async () => (await import('../features/clubs/ClubPage')).ClubPage, 'club') },
       { path: 'national-teams', ...lazyRoute(async () => (await import('../features/nationalTeams/NationalTeamsPage')).NationalTeamsPage, 'national teams') },

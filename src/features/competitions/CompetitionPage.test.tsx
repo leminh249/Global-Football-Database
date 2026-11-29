@@ -162,6 +162,19 @@ describe('CompetitionPage', () => {
     expect(screen.getByRole('link', { name: /Alpha/ })).toBeInTheDocument();
   });
 
+  it('links to the competition team of the tournament', () => {
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${competition.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Team of the Tournament' })).toHaveAttribute(
+      'href',
+      `/team-of-tournament?competitionId=${encodeURIComponent(competition.id)}&seasonId=${encodeURIComponent(season.id)}`,
+    );
+  });
+
   it('shows AET on a drawn knockout fixture decided in extra time', () => {
     const cup = makeCompetition({
       id: 'competition:fifa-world-cup', name: 'FIFA World Cup', shortName: 'World Cup',

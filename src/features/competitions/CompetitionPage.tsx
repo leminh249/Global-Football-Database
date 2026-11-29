@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react';
+import { Award, CalendarDays } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ClubLogo, CompetitionLogo, Flag, FormBadge, NationalTeamLogo, SeasonSelector } from '../../components/domain';
@@ -1302,6 +1302,13 @@ export function CompetitionPage() {
               >
                 <CalendarDays className="h-4 w-4" aria-hidden="true" />
                 Fixtures
+              </Link>
+              <Link
+                to={`/team-of-tournament?competitionId=${encodeURIComponent(competition.id)}&seasonId=${encodeURIComponent(season.id)}`}
+                className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+              >
+                <Award className="h-4 w-4" aria-hidden="true" />
+                Team of the Tournament
               </Link>
             </>
           }
