@@ -22,6 +22,7 @@ import type {
 } from '../../domain/types';
 import type { Rng } from '../rng';
 import { ensureNationalTeamStaff } from '../international/staff';
+import { reviewNationalCoachesInWindow } from '../international/coachReview';
 import { ensureClubStaff } from '../season/lifecycle';
 import { sortStandings } from '../season/standings';
 
@@ -1089,6 +1090,13 @@ export function runStaffMarket(
     staffByClub.set(clubId, updatedClubStaff);
   }
 
+  for (const change of reviewNationalCoachesInWindow(state, rng, window, poachedNationalCoachIds)) {
+    transfers.push(
+      recordStaffTransfer(season, change.previous, null, null, window, week, rng, 0, existingTransferIds, change.teamId),
+      recordStaffTransfer(season, change.replacement, change.fromClubId, null, window, week, rng, 0, existingTransferIds, null, change.teamId),
+    );
+    poachedNationalCoachIds.add(change.previous.id);
+  }
   ensureNationalTeamStaff(state, rng, season.year, poachedNationalCoachIds);
 
   return transfers;

@@ -512,6 +512,9 @@ export interface Season {
   offseasonWeek: number;
   competitionClubs: Record<CompetitionId, ClubId[]>;
   continentalStages: Record<CompetitionId, ContinentalStage>;
+  /** Completed international tournaments whose head coaches have been reviewed. */
+  nationalCoachReviewedTournaments?: CompetitionId[];
+  nationalCoachReviewedWindows?: TransferWindow[];
   /** Host nations for this season's summer international tournaments. */
   tournamentHosts?: Record<CompetitionId, NationalTeamId[]>;
   /** Groups drawn before the summer tournaments begin. */
