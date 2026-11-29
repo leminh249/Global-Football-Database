@@ -411,7 +411,7 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
       if (!member) continue;
       member.clubId = clubId;
       state.staff[member.id] = seedPreCareerStaffHistory(
-        member, previousClubs, createRng(`${state.seed}:staff-history:${member.id}`), getEmploymentSeasonYear(season),
+        member, previousClubs, createRng(`${state.seed}:staff-history:${member.id}`), getEmploymentSeasonYear(season), countries,
       );
     }
   }

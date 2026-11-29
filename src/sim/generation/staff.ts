@@ -11,7 +11,7 @@ import type {
   StaffClubHistory,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { getRecruitmentTier } from './foreignOrigins';
+import { developmentWeight, getRecruitmentTier, physicalityWeight } from './foreignOrigins';
 import {
   CLUB_HYPHENATED_SURNAME_GATE,
   generatePersonName,
@@ -55,14 +55,136 @@ export const ESTABLISHED_UEFA_COACHING_NATIONS: readonly CountryId[] = [
 ];
 
 const ELITE_COACHING_SET = new Set<CountryId>(ELITE_COACHING_NATIONS);
+const ESTABLISHED_UEFA_COACHING_SET = new Set<CountryId>(ESTABLISHED_UEFA_COACHING_NATIONS);
+// Real-world CONMEBOL -> CONCACAF (MLS / Liga MX) coaching corridor beyond ARG/BRA/URU.
+const ESTABLISHED_CONMEBOL_FOR_CONCACAF = new Set<CountryId>([
+  'country:col', 'country:chi', 'country:ecu', 'country:par',
+]);
 
 export type CoachMarketTier = 'elite' | 'strong' | 'mid' | 'lower';
 
+export const DOMESTIC_COACH_WEIGHT = 30;
+
+export function coachFifaWeight(rank: number | null | undefined): number {
+  const r = rank ?? 211;
+  if (r <= 10) return 4.0;
+  if (r <= 20) return 3.2;
+  if (r <= 35) return 2.5;
+  if (r <= 60) return 1.6;
+  if (r <= 100) return 0.9;
+  if (r <= 140) return 0.45;
+  return 0.2;
+}
+
 /**
- * Realistic foreign coach nationality pool gated by football prestige and
- * confederation affinity. Prevents unrealistic cross-confederation appointments
- * (e.g. a non-elite AFC/CAF coach hired by Brazil, Spain, or Bayern Munich, or
- * a weak out-of-region coach hired by a lower-tier domestic club).
+ * Coaching export strength for a nation based on FIFA ranking, football
+ * development tier (`strength`), and physicality/stamina profile.
+ */
+export function coachCountryQualityWeight(country: Country): number {
+  return coachFifaWeight(country.fifaRank)
+    * developmentWeight(country.strength)
+    * physicalityWeight(country);
+}
+
+/**
+ * O(1) plausibility weight for a host country/tier hiring a foreign coach from
+ * `coachCountry`. Returns 0 when the cross-confederation or prestige pairing is
+ * unrealistic (e.g. an AFC/CAF/CONCACAF/OFC coach moving to a UEFA club).
+ */
+export function foreignCoachCountryWeight(
+  coachCountry: Country,
+  hostCountry: Country,
+  tier: CoachMarketTier,
+): number {
+  if (coachCountry.id === hostCountry.id) return 0;
+
+  const hostRank = hostCountry.fifaRank ?? 211;
+  const hostConf = hostCountry.confederation;
+  const rank = coachCountry.fifaRank ?? 211;
+  const baseQuality = coachCountryQualityWeight(coachCountry);
+  let weight = 0;
+
+  // 1. Same-confederation coaching pool (regional football powers & neighbors)
+  if (coachCountry.confederation === hostConf) {
+    const sameConfRankCap = tier === 'elite'
+      ? Math.min(30, Math.max(20, hostRank + 10))
+      : tier === 'strong'
+        ? Math.max(60, hostRank + 10)
+        : tier === 'mid'
+          ? Math.max(100, hostRank + 15)
+          : Math.max(120, hostRank + 10);
+    const sameConfStrengthFloor = tier === 'elite' ? 4 : tier === 'strong' ? 2 : 1;
+
+    if (rank <= sameConfRankCap && coachCountry.strength >= sameConfStrengthFloor) {
+      weight = Math.max(weight, baseQuality * (tier === 'elite' ? 2.5 : 1.8));
+    }
+    if (tier !== 'elite' && ESTABLISHED_UEFA_COACHING_SET.has(coachCountry.id)) {
+      weight = Math.max(weight, baseQuality * 1.2);
+    }
+    if (ELITE_COACHING_SET.has(coachCountry.id)) {
+      weight = Math.max(weight, baseQuality * (tier === 'elite' ? 2.5 : 1.8));
+    }
+    return weight;
+  }
+
+  // 2. World-elite coaching nations (UEFA & CONMEBOL global coaching schools)
+  if (ELITE_COACHING_SET.has(coachCountry.id)) {
+    const eliteCrossScale = tier === 'elite'
+      ? 0.06
+      : tier === 'strong'
+        ? 0.35
+        : tier === 'mid'
+          ? 0.30
+          : 0.22;
+    weight = Math.max(weight, baseQuality * eliteCrossScale);
+  }
+
+  // 3. Established UEFA coaching schools for non-elite tiers outside CONMEBOL
+  if (
+    tier !== 'elite'
+    && hostConf !== 'CONMEBOL'
+    && ESTABLISHED_UEFA_COACHING_SET.has(coachCountry.id)
+    && !ELITE_COACHING_SET.has(coachCountry.id)
+  ) {
+    const uefaEstScale = tier === 'strong' ? 0.15 : tier === 'mid' ? 0.18 : 0.14;
+    weight = Math.max(weight, baseQuality * uefaEstScale);
+  }
+
+  // 4. Real-world regional cross-confederation corridors (CONMEBOL -> CONCACAF, AUS <-> NZL)
+  if (tier !== 'elite' && hostConf === 'CONCACAF' && ESTABLISHED_CONMEBOL_FOR_CONCACAF.has(coachCountry.id)) {
+    weight = Math.max(weight, baseQuality * 0.28);
+  }
+  if (
+    (hostConf === 'OFC' && coachCountry.id === 'country:aus')
+    || (hostCountry.id === 'country:aus' && coachCountry.id === 'country:nzl')
+  ) {
+    weight = Math.max(weight, baseQuality * 0.60);
+  }
+
+  return weight;
+}
+
+/**
+ * Compatibility weight for a club hiring a coach of `coachCountryId`.
+ * Domestic coaches always receive the strongest weight; foreign coaches use the
+ * exact same confederation, FIFA ranking, development, and physicality gate as
+ * staff generation.
+ */
+export function clubCoachNationalityWeight(
+  coachCountryId: CountryId,
+  club: Club,
+  countries: Record<CountryId, Country>,
+): number {
+  if (coachCountryId === club.countryId) return DOMESTIC_COACH_WEIGHT;
+  const coachCountry = countries[coachCountryId];
+  const hostCountry = countries[club.countryId];
+  if (!coachCountry || !hostCountry) return 0;
+  return foreignCoachCountryWeight(coachCountry, hostCountry, getRecruitmentTier(club.reputation));
+}
+
+/**
+ * Realistic foreign coach nationality pool gated by football prestige,
+ * confederation affinity, FIFA ranking, development, and physicality/stamina.
  */
 export function foreignCoachOriginChoices(input: {
   hostCountryId: CountryId;
@@ -74,73 +196,23 @@ export function foreignCoachOriginChoices(input: {
   const hostCountry = countries[hostCountryId];
   if (!hostCountry) return [];
 
-  const hostRank = hostCountry.fifaRank ?? 211;
-  const hostConf = hostCountry.confederation;
-  const weights = new Map<CountryId, number>();
-
-  const add = (countryId: CountryId, weight: number) => {
-    if (countryId === hostCountryId || weight <= 0) return;
-    if (!countries[countryId] || !namePools[countryId]) return;
-    weights.set(countryId, Math.max(weights.get(countryId) ?? 0, weight));
-  };
-
-  // 1. Same-confederation coaching pool (regional football powers & neighbors)
-  const sameConfRankCap = tier === 'elite'
-    ? Math.min(30, Math.max(20, hostRank + 10))
-    : tier === 'strong'
-      ? Math.max(60, hostRank + 10)
-      : tier === 'mid'
-        ? Math.max(100, hostRank + 15)
-        : Math.max(120, hostRank + 10);
-  const sameConfStrengthFloor = tier === 'elite' ? 4 : tier === 'strong' ? 2 : 1;
-
+  const choices: Array<{ value: CountryId; weight: number }> = [];
   for (const country of Object.values(countries)) {
-    if (country.id === hostCountryId || country.confederation !== hostConf) continue;
-    const rank = country.fifaRank ?? 211;
-    if (rank > sameConfRankCap) continue;
-    if (country.strength < sameConfStrengthFloor) continue;
-
-    // Strongly favor higher-ranked regional coaching nations
-    const regionalWeight = tier === 'elite'
-      ? 8.0 + Math.max(0, 25 - rank) * 0.12
-      : 5.0 + Math.max(0, 120 - rank) * 0.04;
-    add(country.id, regionalWeight);
+    if (country.id === hostCountryId || !namePools[country.id]) continue;
+    const weight = foreignCoachCountryWeight(country, hostCountry, tier);
+    if (weight > 0) choices.push({ value: country.id, weight });
   }
 
-  // 2. World-elite coaching nations (UEFA & CONMEBOL coaching schools)
-  // Elite teams strongly prefer regional peers first, with world-elite cross-region
-  // coaches as a realistic secondary option (e.g. Italian/Spanish coach for Brazil).
-  const eliteCrossWeight = tier === 'elite'
-    ? 0.35
-    : tier === 'strong'
-      ? 3.0
-      : tier === 'mid'
-        ? 2.8
-        : 2.0;
-  for (const countryId of ELITE_COACHING_NATIONS) {
-    const c = countries[countryId];
-    if (!c) continue;
-    const w = c.confederation === hostConf ? Math.max(6.0, eliteCrossWeight * 2) : eliteCrossWeight;
-    add(countryId, w);
-  }
-
-  // 3. Established UEFA coaching schools for non-elite tiers
-  if (tier !== 'elite') {
-    const uefaEstWeight = tier === 'strong' ? 1.0 : tier === 'mid' ? 1.4 : 1.1;
-    for (const countryId of ESTABLISHED_UEFA_COACHING_NATIONS) {
-      if (ELITE_COACHING_SET.has(countryId)) continue;
-      add(countryId, uefaEstWeight);
-    }
-  }
-
-  // 4. Fallback if a custom/minimal world has no matching pool
-  if (weights.size === 0) {
+  // Fallback if a custom/minimal world has no matching pool
+  if (choices.length === 0) {
     for (const country of Object.values(countries)) {
-      add(country.id, 1);
+      if (country.id !== hostCountryId && namePools[country.id]) {
+        choices.push({ value: country.id, weight: 1 });
+      }
     }
   }
 
-  return [...weights.entries()].map(([value, weight]) => ({ value, weight }));
+  return choices;
 }
 
 const ROLE_OFFSETS: Record<StaffRole, StaffAttributes> = {
@@ -310,6 +382,7 @@ export function seedPreCareerStaffHistory(
   clubs: Club[],
   rng: Rng,
   currentSeasonYear: number,
+  countries?: Record<CountryId, Country>,
 ): Staff {
   if (clubs.length === 0) return staff;
   const birthYear = Number(staff.birthDate.slice(0, 4));
@@ -321,7 +394,14 @@ export function seedPreCareerStaffHistory(
   if (rng.chance(age >= 60 ? 0.005 : 0.03)) return staff;
 
   const domesticClubs = getDomesticStaffClubs(clubs, staff.nationalityId);
-  const pool = domesticClubs.length > 0 ? domesticClubs : clubs;
+  const eligibleForeignClubs = domesticClubs.length === 0 && countries
+    ? clubs.filter((club) => clubCoachNationalityWeight(staff.nationalityId, club, countries) > 0)
+    : [];
+  const pool = domesticClubs.length > 0
+    ? domesticClubs
+    : eligibleForeignClubs.length > 0
+      ? eligibleForeignClubs
+      : clubs;
   const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant'; gapBefore: number }> = [];
   const gapBeforeCurrent = pastYears > 1 && rng.chance(0.05)
     ? rng.int(1, Math.min(3, pastYears - 1))

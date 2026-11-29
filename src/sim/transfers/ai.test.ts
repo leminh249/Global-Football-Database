@@ -746,3 +746,190 @@ it('removes unstarted next-season clubHistory when a coach leaves a club during 
     { seasonId: 'season:2025-26', clubId: clubA.id, role: 'head_coach' },
   ]);
 });
+
+describe('runStaffMarket regional & realism destination rules', () => {
+  function multiContinentCountries() {
+    return {
+      'country:eng': makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', confederation: 'UEFA', strength: 5, fifaRank: 4 }),
+      'country:kor': makeCountry({ id: 'country:kor', name: 'South Korea', code: 'KOR', confederation: 'AFC', strength: 4, fifaRank: 30 }),
+      'country:jpn': makeCountry({ id: 'country:jpn', name: 'Japan', code: 'JPN', confederation: 'AFC', strength: 4, fifaRank: 17 }),
+      'country:afg': makeCountry({ id: 'country:afg', name: 'Afghanistan', code: 'AFG', confederation: 'AFC', strength: 1, fifaRank: 168 }),
+      'country:sen': makeCountry({ id: 'country:sen', name: 'Senegal', code: 'SEN', confederation: 'CAF', strength: 4, fifaRank: 18 }),
+      'country:mar': makeCountry({ id: 'country:mar', name: 'Morocco', code: 'MAR', confederation: 'CAF', strength: 4, fifaRank: 5 }),
+    };
+  }
+
+  it('leaves a Korean free-agent coach unemployed instead of sending them to a European club', () => {
+    const game = gameWith(22, 22, 0);
+    game.countries = multiContinentCountries();
+    const korCoach = makeStaff({
+      id: 'staff:kor-free',
+      clubId: null,
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      attributes: { tactics: 84, motivation: 82, youth: 75, negotiation: 76 },
+    });
+    game.staff[korCoach.id] = korCoach;
+    game.seasons[0].freeAgentStaffIds = [korCoach.id];
+
+    const transfers = runStaffMarket(game, deterministicRng(), 'offseason', 1);
+
+    expect(korCoach.clubId).toBeNull();
+    expect(game.seasons[0].freeAgentStaffIds).toContain(korCoach.id);
+    expect(transfers.some((t) => t.staffId === korCoach.id)).toBe(false);
+  });
+
+  it('prevents European clubs from poaching a Korean coach from a Korean club or South Korea national team', () => {
+    const game = gameWith(22, 22, 0);
+    game.countries = multiContinentCountries();
+    game.clubs[clubA.id].countryId = 'country:eng';
+    game.clubs[clubA.id].reputation = 92;
+    game.clubs[clubB.id].countryId = 'country:kor';
+    game.clubs[clubB.id].reputation = 70;
+
+    const korClubCoach = makeStaff({
+      id: 'staff:kor-club-hc',
+      clubId: clubB.id,
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      salary: 150_000,
+    });
+    const korNtCoach = makeStaff({
+      id: 'staff:kor-nt-hc',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:kor',
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      salary: 200_000,
+    });
+    game.staff[korClubCoach.id] = korClubCoach;
+    game.staff[korNtCoach.id] = korNtCoach;
+    game.nationalTeams = {
+      'nt:senior:country:kor': {
+        id: 'nt:senior:country:kor',
+        countryId: 'country:kor',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1520,
+        fifaRank: 30,
+        previousFifaRank: 30,
+        strengthTier: 'average',
+        headCoachId: korNtCoach.id,
+        assistantCoachId: null,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+    };
+    game.seasons[0].nationalCoachReviewedWindows = ['offseason'];
+
+    const transfers = runStaffMarket(game, deterministicRng(), 'offseason', 1);
+
+    expect(korClubCoach.clubId).toBe(clubB.id);
+    expect(korNtCoach.nationalTeamId).toBe('nt:senior:country:kor');
+    expect(korNtCoach.clubId).toBeNull();
+    expect(transfers.some((t) => t.toClubId === clubA.id && (t.staffId === korClubCoach.id || t.staffId === korNtCoach.id))).toBe(false);
+  });
+
+  it('routes a Korean free-agent coach to a Korean club or another Asian club, preferring domestic', () => {
+    const game = gameWith(22, 22, 0);
+    game.countries = multiContinentCountries();
+    game.clubs[clubA.id].countryId = 'country:eng';
+    game.clubs[clubA.id].reputation = 90;
+    game.clubs[clubB.id].countryId = 'country:jpn';
+    game.clubs[clubB.id].reputation = 72;
+    const korClub = makeClub({
+      id: 'club:kor-ulsan',
+      name: 'Ulsan',
+      countryId: 'country:kor',
+      competitionId: competition.id,
+      reputation: 72,
+    });
+    game.clubs[korClub.id] = korClub;
+
+    const korCoach = makeStaff({
+      id: 'staff:kor-free-1',
+      clubId: null,
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      attributes: { tactics: 76, motivation: 74, youth: 70, negotiation: 70 },
+    });
+    const jpnCoach = makeStaff({
+      id: 'staff:jpn-free-1',
+      clubId: null,
+      nationalityId: 'country:jpn',
+      role: 'head_coach',
+      attributes: { tactics: 76, motivation: 74, youth: 70, negotiation: 70 },
+    });
+    game.staff[korCoach.id] = korCoach;
+    game.staff[jpnCoach.id] = jpnCoach;
+    game.seasons[0].freeAgentStaffIds = [korCoach.id, jpnCoach.id];
+
+    runStaffMarket(game, deterministicRng(), 'offseason', 1);
+
+    // Domestic preference: Japan club picks Japanese coach, Korea club picks Korean coach, England hires neither
+    expect(jpnCoach.clubId).toBe(clubB.id);
+    expect(korCoach.clubId).toBe(korClub.id);
+
+    // When only another Asian club has an opening (no Korean club open), Korean coach can join another Asian club
+    const asiaOnly = gameWith(22, 22, 0);
+    asiaOnly.countries = multiContinentCountries();
+    asiaOnly.clubs[clubA.id].countryId = 'country:eng';
+    asiaOnly.clubs[clubB.id].countryId = 'country:jpn';
+    asiaOnly.clubs[clubB.id].reputation = 72;
+    const korCoach2 = makeStaff({
+      id: 'staff:kor-free-2',
+      clubId: null,
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      attributes: { tactics: 74, motivation: 72, youth: 70, negotiation: 70 },
+    });
+    asiaOnly.staff[korCoach2.id] = korCoach2;
+    asiaOnly.seasons[0].freeAgentStaffIds = [korCoach2.id];
+
+    runStaffMarket(asiaOnly, deterministicRng(), 'offseason', 1);
+    expect(korCoach2.clubId).toBe(clubB.id);
+  });
+
+  it('applies the same continental and level-fit rules to African coaches and weak clubs', () => {
+    const game = gameWith(22, 22, 0);
+    game.countries = multiContinentCountries();
+    game.clubs[clubA.id].countryId = 'country:eng';
+    game.clubs[clubA.id].reputation = 88;
+    game.clubs[clubB.id].countryId = 'country:mar';
+    game.clubs[clubB.id].reputation = 68;
+    const weakAfcClub = makeClub({
+      id: 'club:afg-kabul',
+      name: 'Kabul',
+      countryId: 'country:afg',
+      competitionId: competition.id,
+      reputation: 32,
+    });
+    game.clubs[weakAfcClub.id] = weakAfcClub;
+
+    const senCoach = makeStaff({
+      id: 'staff:sen-free',
+      clubId: null,
+      nationalityId: 'country:sen',
+      role: 'head_coach',
+      attributes: { tactics: 76, motivation: 74, youth: 70, negotiation: 70 },
+    });
+    const topKorCoach = makeStaff({
+      id: 'staff:kor-elite-free',
+      clubId: null,
+      nationalityId: 'country:kor',
+      role: 'head_coach',
+      attributes: { tactics: 84, motivation: 82, youth: 78, negotiation: 78 },
+    });
+    game.staff[senCoach.id] = senCoach;
+    game.staff[topKorCoach.id] = topKorCoach;
+    game.seasons[0].freeAgentStaffIds = [senCoach.id, topKorCoach.id];
+
+    runStaffMarket(game, deterministicRng(), 'offseason', 1);
+
+    // Senegalese coach goes to Moroccan (CAF) club, never England
+    expect(senCoach.clubId).toBe(clubB.id);
+    // Top Korean coach is not signed by a rep-32 Afghanistan club or England -> stays unemployed
+    expect(topKorCoach.clubId).toBeNull();
+  });
+});

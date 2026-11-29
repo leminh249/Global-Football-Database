@@ -6,8 +6,11 @@ import type { Club } from '../../domain/types';
 import { makeStaff } from '../../test/fixtures';
 import { createRng } from '../rng';
 import {
+  clubCoachNationalityWeight,
+  coachCountryQualityWeight,
   ELITE_COACHING_NATIONS,
   ESTABLISHED_UEFA_COACHING_NATIONS,
+  foreignCoachCountryWeight,
   foreignCoachOriginChoices,
   foreignStaffChance,
   generateClubStaff,
@@ -299,5 +302,74 @@ describe('generateClubStaff', () => {
     const rate = hyphenatedStaff / totalStaff;
     expect(rate).toBeGreaterThanOrEqual(0.03);
     expect(rate).toBeLessThanOrEqual(0.15);
+  });
+
+  it('weights coach origins by FIFA ranking, football development, and physicality across continents', () => {
+    const kor = countryMap['country:kor']!;
+    const jpn = countryMap['country:jpn']!;
+    const bhr = countryMap['country:bhr']!;
+    const sen = countryMap['country:sen']!;
+    const dji = countryMap['country:dji']!;
+    const usa = countryMap['country:usa']!;
+    const aia = countryMap['country:aia']!;
+    const esp = countryMap['country:esp']!;
+    const and = countryMap['country:and']!;
+
+    // Within each continent, stronger FIFA rank + development + physicality/stamina scores clearly higher
+    expect(coachCountryQualityWeight(kor)).toBeGreaterThan(coachCountryQualityWeight(bhr) * 4);
+    expect(coachCountryQualityWeight(jpn)).toBeGreaterThan(coachCountryQualityWeight(bhr) * 4);
+    expect(coachCountryQualityWeight(sen)).toBeGreaterThan(coachCountryQualityWeight(dji) * 10);
+    expect(coachCountryQualityWeight(usa)).toBeGreaterThan(coachCountryQualityWeight(aia) * 10);
+    expect(coachCountryQualityWeight(esp)).toBeGreaterThan(coachCountryQualityWeight(and) * 10);
+
+    // Korean coaches are strictly ineligible at European & South American clubs, strongly domestic in Korea, and welcome across AFC
+    const engClub = findClub((c) => c.countryId === 'country:eng' && c.reputation >= 80);
+    const braClub = findClub((c) => c.countryId === 'country:bra' && c.reputation >= 75);
+    const korClub = findClub((c) => c.countryId === 'country:kor');
+    const vieClub = findClub((c) => c.countryId === 'country:vie');
+    const jpnClub = findClub((c) => c.countryId === 'country:jpn');
+    const mexClub = findClub((c) => c.countryId === 'country:mex');
+    const nzlClub = findClub((c) => c.countryId === 'country:nzl');
+    const ausClub = findClub((c) => c.countryId === 'country:aus');
+
+    expect(clubCoachNationalityWeight('country:kor', engClub, countryMap)).toBe(0);
+    expect(clubCoachNationalityWeight('country:kor', braClub, countryMap)).toBe(0);
+    expect(clubCoachNationalityWeight('country:sen', engClub, countryMap)).toBe(0);
+    expect(clubCoachNationalityWeight('country:mex', engClub, countryMap)).toBe(0);
+    expect(clubCoachNationalityWeight('country:nzl', engClub, countryMap)).toBe(0);
+
+    const korAtKor = clubCoachNationalityWeight('country:kor', korClub, countryMap);
+    const korAtJpn = clubCoachNationalityWeight('country:kor', jpnClub, countryMap);
+    const korAtVie = clubCoachNationalityWeight('country:kor', vieClub, countryMap);
+    expect(korAtKor).toBeGreaterThan(korAtJpn);
+    expect(korAtJpn).toBeGreaterThan(0);
+    expect(korAtVie).toBeGreaterThan(0);
+
+    // Real-world regional corridors: CONMEBOL -> CONCACAF, Australia <-> New Zealand, and CONMEBOL excludes random non-elite UEFA
+    expect(clubCoachNationalityWeight('country:col', mexClub, countryMap)).toBeGreaterThan(0);
+    expect(clubCoachNationalityWeight('country:aus', nzlClub, countryMap)).toBeGreaterThan(0);
+    expect(clubCoachNationalityWeight('country:nzl', ausClub, countryMap)).toBeGreaterThan(0);
+    expect(foreignCoachCountryWeight(countryMap['country:hun']!, countryMap['country:bra']!, 'mid')).toBe(0);
+  });
+
+  it('prefers eligible same-confederation clubs over European clubs in pre-career history when a coach has no domestic league', () => {
+    const engClub = findClub((c) => c.countryId === 'country:eng');
+    const jpnClub = findClub((c) => c.countryId === 'country:jpn');
+    const korCoach = makeStaff({
+      id: 'staff:kor-no-dom',
+      nationalityId: 'country:kor',
+      birthDate: '1978-06-15',
+      clubId: null,
+      clubHistory: [],
+    });
+    const withHistory = seedPreCareerStaffHistory(
+      korCoach,
+      [engClub, jpnClub],
+      createRng('kor-precareer-conf'),
+      2025,
+      countryMap,
+    );
+    expect(withHistory.clubHistory.length).toBeGreaterThan(0);
+    expect(withHistory.clubHistory.every((entry) => entry.clubId === jpnClub.id)).toBe(true);
   });
 });

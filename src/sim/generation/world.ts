@@ -121,6 +121,7 @@ export function createNewGame(
         clubList,
         createRng(`${seed}:staff-history:${member.id}`),
         INITIAL_SEASON_YEAR,
+        countries,
       );
       staff[withHistory.id] = withHistory;
     }

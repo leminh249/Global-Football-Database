@@ -139,7 +139,7 @@ function generateNationalStaffMember(
     contractUntilSeason: seasonYear + rng.int(2, 4),
     clubHistory: [],
     nationalTeamHistory: [{ seasonId, nationalTeamId: team.id, role }],
-  }, Object.values(state.clubs), createRng(`${state.seed}:staff-history:${id}`), seasonYear);
+  }, Object.values(state.clubs), createRng(`${state.seed}:staff-history:${id}`), seasonYear, state.countries);
 }
 
 function tryHireExistingStaff(
@@ -232,7 +232,7 @@ function tryHireExistingStaff(
         salary: Math.max(15_000, Math.round((club.wageBudget * (role === 'head_coach' ? 0.02 : 0.01)) / 1000) * 1000),
         contractUntilSeason: seasonYear + rng.int(1, 3),
         clubHistory: [{ seasonId, clubId: club.id, role }],
-      }, Object.values(state.clubs).filter(candidate => candidate.id !== club.id), createRng(`${state.seed}:staff-history:${repId}`), seasonYear);
+      }, Object.values(state.clubs).filter(candidate => candidate.id !== club.id), createRng(`${state.seed}:staff-history:${repId}`), seasonYear, state.countries);
     }
   }
 

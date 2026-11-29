@@ -23,6 +23,7 @@ import type {
 } from '../../domain/types';
 import type { Rng } from '../rng';
 import { getRecruitmentTier, originWeight } from '../generation/foreignOrigins';
+import { clubCoachNationalityWeight } from '../generation/staff';
 import { ensureNationalTeamStaff } from '../international/staff';
 import { reviewNationalCoachesInWindow } from '../international/coachReview';
 import { ensureClubStaff, recordStaffSeasonHistory, removeUpcomingStaffHistory } from '../season/lifecycle';
@@ -802,6 +803,8 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   return transfers;
 }
 
+const STAFF_MARKET_TOP_K = 16;
+
 function staffScore(staff: Staff): number {
   return staff.attributes.tactics * 0.4
     + staff.attributes.motivation * 0.25
@@ -809,14 +812,67 @@ function staffScore(staff: Staff): number {
     + staff.attributes.negotiation * 0.15;
 }
 
-function findFreeStaff(state: GameState, season: Season, role: StaffRole): Staff | null {
-  const candidates = season.freeAgentStaffIds
-    .map((staffId) => state.staff[staffId])
-    .filter((staff): staff is Staff => (
-      Boolean(staff) && !staff.retired && staff.clubId === null && staff.role === role
-    ))
-    .sort((a, b) => staffScore(b) - staffScore(a) || a.id.localeCompare(b.id));
-  return candidates[0] ?? null;
+/**
+ * Plausibility & fit weight for a club hiring or poaching a staff member.
+ * Enforces the same continental, FIFA-ranking, development, and physicality
+ * gate as staff generation, plus a level-fit guard so foreign coaches are not
+ * pulled into vastly weaker or mismatched leagues.
+ */
+function staffFitWeight(
+  staff: Staff,
+  club: Club,
+  countries: GameState['countries'],
+  originCountryId?: string,
+  originReputation?: number,
+): number {
+  const natWeight = clubCoachNationalityWeight(staff.nationalityId, club, countries);
+  if (natWeight <= 0) return 0;
+
+  const score = staffScore(staff);
+  const expectedScore = 42 + club.reputation * 0.32 + (staff.role === 'head_coach' ? 4 : 0);
+  const domestic = staff.nationalityId === club.countryId;
+  if (!domestic && (score - expectedScore > 16 || expectedScore - score > 18)) {
+    return 0;
+  }
+
+  const qualityFactor = Math.max(0.25, 1 + (score - expectedScore) * 0.03);
+  let originAffinity = 1;
+  if (originCountryId) {
+    if (originCountryId === club.countryId) {
+      originAffinity = 2.0;
+    } else {
+      const originConf = countries[originCountryId]?.confederation;
+      const clubConf = countries[club.countryId]?.confederation;
+      originAffinity = originConf && originConf === clubConf ? 1.3 : 0.5;
+    }
+  }
+  const repProximity = originReputation === undefined
+    ? 1
+    : Math.max(0.25, 1 - Math.max(0, club.reputation - originReputation - 15) / 50);
+
+  return natWeight * qualityFactor * originAffinity * repProximity;
+}
+
+function findFreeStaff(
+  state: GameState,
+  season: Season,
+  role: StaffRole,
+  club: Club,
+  rng: Rng,
+): Staff | null {
+  const candidates: Array<{ value: Staff; weight: number; score: number }> = [];
+  for (const staffId of season.freeAgentStaffIds) {
+    const staff = state.staff[staffId];
+    if (!staff || staff.retired || staff.clubId !== null || staff.nationalTeamId || staff.role !== role) continue;
+    const weight = staffFitWeight(staff, club, state.countries);
+    if (weight <= 0) continue;
+    candidates.push({ value: staff, weight, score: staffScore(staff) });
+  }
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => (
+    b.weight - a.weight || b.score - a.score || a.value.id.localeCompare(b.value.id)
+  ));
+  return rng.weighted(candidates.slice(0, STAFF_MARKET_TOP_K));
 }
 
 function recordStaffTransfer(
@@ -857,10 +913,11 @@ function findPoachableCoach(
   state: GameState,
   buyerClubId: ClubId,
   staffByClub: Map<ClubId, Staff[]>,
+  rng: Rng,
 ): PoachCandidate | null {
   const buyer = state.clubs[buyerClubId];
   if (!buyer) return null;
-  const candidates: Array<PoachCandidate & { score: number }> = [];
+  const candidates: Array<{ value: PoachCandidate; weight: number; score: number }> = [];
 
   for (const [sellerClubId, staffList] of staffByClub.entries()) {
     if (sellerClubId === buyerClubId) continue;
@@ -870,7 +927,13 @@ function findPoachableCoach(
     if (!coach) continue;
     const fee = Math.round(coach.salary * 1.5);
     if (buyer.transferBudget < fee) continue;
-    candidates.push({ coach, fromClubId: sellerClubId, fee, score: staffScore(coach) });
+    const weight = staffFitWeight(coach, buyer, state.countries, seller.countryId, seller.reputation);
+    if (weight <= 0) continue;
+    candidates.push({
+      value: { coach, fromClubId: sellerClubId, fee },
+      weight,
+      score: staffScore(coach),
+    });
   }
 
   for (const team of Object.values(state.nationalTeams ?? {})) {
@@ -879,12 +942,20 @@ function findPoachableCoach(
     if (!coach || coach.retired || coach.nationalTeamId !== team.id) continue;
     const nationalRep = team.strengthTier === 'strong' ? 88 : team.strengthTier === 'average' ? 70 : 52;
     if (buyer.reputation < nationalRep + 8) continue;
-    candidates.push({ coach, fromNationalTeamId: team.id, fee: 0, score: staffScore(coach) });
+    const weight = staffFitWeight(coach, buyer, state.countries, team.countryId, nationalRep);
+    if (weight <= 0) continue;
+    candidates.push({
+      value: { coach, fromNationalTeamId: team.id, fee: 0 },
+      weight,
+      score: staffScore(coach),
+    });
   }
 
   if (candidates.length === 0) return null;
-  candidates.sort((a, b) => b.score - a.score || a.coach.id.localeCompare(b.coach.id));
-  return candidates[0];
+  candidates.sort((a, b) => (
+    b.weight - a.weight || b.score - a.score || a.value.coach.id.localeCompare(b.value.coach.id)
+  ));
+  return rng.weighted(candidates.slice(0, STAFF_MARKET_TOP_K));
 }
 
 function releaseNationalTeamCoach(state: GameState, nationalTeamId: NationalTeamId, coach: Staff): void {
@@ -912,7 +983,8 @@ function refillVacatedHeadCoach(
     assistant.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId: vacatedClubId, role: 'head_coach' });
     return;
   }
-  const freeCoach = findFreeStaff(state, season, 'head_coach');
+  const vacatedClub = state.clubs[vacatedClubId];
+  const freeCoach = vacatedClub ? findFreeStaff(state, season, 'head_coach', vacatedClub, rng) : null;
   if (freeCoach) {
     freeCoach.clubId = vacatedClubId;
     freeCoach.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId: vacatedClubId, role: 'head_coach' });
@@ -968,8 +1040,14 @@ export function runStaffMarket(
     else staffByClub.set(member.clubId, [member]);
   }
 
-  for (const clubId of Object.keys(state.clubs).sort()) {
-    if (!state.clubs[clubId]) continue;
+  const orderedClubIds = Object.keys(state.clubs).sort((a, b) => (
+    (state.clubs[b]?.reputation ?? 0) - (state.clubs[a]?.reputation ?? 0)
+    || a.localeCompare(b)
+  ));
+
+  for (const clubId of orderedClubIds) {
+    const club = state.clubs[clubId];
+    if (!club) continue;
     const staff = staffByClub.get(clubId) ?? [];
     let filledHeadCoach = false;
 
@@ -981,8 +1059,8 @@ export function runStaffMarket(
       let fromNationalTeamId: NationalTeamId | null = null;
       let fee = 0;
 
-      if (role === 'head_coach' && (state.clubs[clubId]?.reputation ?? 0) >= 65 && rng.chance(0.6)) {
-        const poachable = findPoachableCoach(state, clubId, staffByClub);
+      if (role === 'head_coach' && club.reputation >= 65 && rng.chance(0.6)) {
+        const poachable = findPoachableCoach(state, clubId, staffByClub, rng);
         if (poachable) {
           candidate = poachable.coach;
           fromClubId = poachable.fromClubId ?? null;
@@ -992,7 +1070,7 @@ export function runStaffMarket(
       }
 
       if (!candidate) {
-        candidate = findFreeStaff(state, season, role);
+        candidate = findFreeStaff(state, season, role, club, rng);
       }
 
       if (!candidate) continue;
@@ -1057,8 +1135,8 @@ export function runStaffMarket(
     let replacementFromNationalTeamId: NationalTeamId | null = null;
     let fee = 0;
 
-    if (window === 'offseason' && (state.clubs[clubId]?.reputation ?? 0) >= 70 && rng.chance(0.5)) {
-      const poachable = findPoachableCoach(state, clubId, staffByClub);
+    if (window === 'offseason' && club.reputation >= 70 && rng.chance(0.5)) {
+      const poachable = findPoachableCoach(state, clubId, staffByClub, rng);
       if (poachable && poachable.coach.id !== headCoach.id) {
         replacement = poachable.coach;
         replacementFromClubId = poachable.fromClubId ?? null;
@@ -1068,7 +1146,7 @@ export function runStaffMarket(
     }
 
     if (!replacement) {
-      replacement = findFreeStaff(state, season, 'head_coach');
+      replacement = findFreeStaff(state, season, 'head_coach', club, rng);
     }
     if (!replacement || replacement.id === headCoach.id) continue;
 
