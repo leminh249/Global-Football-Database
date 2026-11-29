@@ -58,6 +58,8 @@ describe('off-season and season rollover', () => {
 
     expect(game.awards?.[oldSeason.id]).toBeDefined();
     expect(game.awards?.[nextSeason.id]).toBeUndefined();
+    expect(game.teamOfTournament?.[oldSeason.id]).toBeDefined();
+    expect(game.teamOfTournament?.[nextSeason.id]).toBeUndefined();
 
     expect(game.seasons).toHaveLength(2);
     expect(nextSeason.id).toBe('season:2026-27');

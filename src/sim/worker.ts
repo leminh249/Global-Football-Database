@@ -72,6 +72,7 @@ export function createSimulationHandler(
             nationalTeams: state.nationalTeams,
             internationalCycle: state.internationalCycle,
             awards: state.awards,
+            teamOfTournament: state.teamOfTournament,
           };
           const delta = buildSimulationDelta(state, checkpoint, rollover);
           state.currentSeasonId = rolledSeasonId;

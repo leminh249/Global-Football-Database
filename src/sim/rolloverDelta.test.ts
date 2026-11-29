@@ -74,6 +74,8 @@ describe('season rollover delta', () => {
     expect(actual.awards).toEqual(expected.awards);
     expect(actual.awards?.[oldSeasonId]).toBeDefined();
     expect(actual.awards?.[oldSeasonId]?.legends).toHaveLength(1);
+    expect(actual.teamOfTournament).toEqual(expected.teamOfTournament);
+    expect(actual.teamOfTournament?.[oldSeasonId]).toBeDefined();
   }, 300_000);
 
   it('persists a rollover delta and restores the new season on load', async () => {

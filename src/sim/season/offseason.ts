@@ -35,6 +35,7 @@ import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
 import { computeSeasonAwards } from './awards';
 import { buildClubRosterBuckets, simulateFixture } from './advance';
+import { computeTeamOfTournament } from './teamOfTournament';
 import { createStandings } from './standings';
 import {
   developPlayers,
@@ -373,6 +374,9 @@ export function startNextSeason(state: GameState): Season {
 
   state.awards ??= {};
   state.awards[oldSeason.id] = computeSeasonAwards(state, oldSeason);
+
+  state.teamOfTournament ??= {};
+  state.teamOfTournament[oldSeason.id] = computeTeamOfTournament(state, oldSeason);
 
   const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
   // One deterministic player order is reused by all rollover steps; sorting 133k ids
