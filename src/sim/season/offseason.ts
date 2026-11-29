@@ -101,9 +101,14 @@ function uniqueTransferId(season: Season, playerId: PlayerId, clubId: ClubId): s
 function returnExpiredLoans(state: GameState, oldSeason: Season): void {
   for (const player of Object.values(state.players)) {
     const loan = player.loan;
-    if (!loan || oldSeason.year < loan.untilSeason) continue;
+    if (!loan) continue;
+    if (player.clubId === null) {
+      // A released player cannot stay on loan, due or not.
+      delete player.loan;
+      continue;
+    }
+    if (oldSeason.year < loan.untilSeason) continue;
     const fromClubId = player.clubId;
-    if (fromClubId === null) continue;
 
     const id = uniqueTransferId(oldSeason, player.id, loan.fromClubId);
     oldSeason.transfers.push({

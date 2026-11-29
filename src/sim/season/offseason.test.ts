@@ -272,6 +272,30 @@ describe('off-season and season rollover', () => {
     expect(loaned.clubId).toBe(borrower.id);
     expect(loaned.loan).toBeDefined();
   }, 240_000);
+
+  it('clears a stale loan left on a free agent at rollover', () => {
+    const game = createNewGame('loan-free-agent-stale');
+    setOffseason(game);
+    const oldSeason = currentSeason(game);
+    const [parent] = Object.values(game.clubs);
+    const loaned = Object.values(game.players).find(
+      (p) => p.clubId === parent.id && !p.retired && (p.squad ?? 'senior') === 'senior'
+        && getAge(p.birthDate, '2026-08-09') < 30 && p.contractUntilSeason > oldSeason.year + 1,
+    )!;
+    // A lapsed contract at rollover can release a long-term loanee to free agency.
+    loaned.clubId = null;
+    loaned.loan = {
+      fromClubId: parent.id,
+      untilSeason: oldSeason.year + 2,
+      transferId: 'transfer:loan-free-agent-stale-test',
+    };
+
+    for (let week = 0; week < 8; week += 1) advanceOffseasonWeek(game);
+    startNextSeason(game);
+
+    // A free agent must never carry a loan, due or not.
+    expect(loaned.loan).toBeUndefined();
+  }, 240_000);
 });
 
 function makeRolloverWorld(
