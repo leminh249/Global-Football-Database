@@ -347,4 +347,58 @@ describe('MatchPage', () => {
       'Bench Keeper', 'Bench Defender', 'Bench Mid', 'Bench Striker',
     ]);
   });
+
+  it('renders balanced 44x44 club logos in the match header regardless of crest aspect ratio', () => {
+    const manUtd = makeClub({
+      id: 'club:mu',
+      name: 'Manchester United',
+      shortName: 'Man Utd',
+      logo: '/assets/clubs/eng-manchester-united.svg',
+      competitionId: competition.id,
+    });
+    const spurs = makeClub({
+      id: 'club:spurs',
+      name: 'Tottenham Hotspur',
+      shortName: 'Spurs',
+      logo: '/assets/clubs/eng-tottenham-hotspur.svg',
+      competitionId: competition.id,
+    });
+    const clubMatch = makeMatch({
+      ...match,
+      id: 'match:mu-spurs',
+      homeClubId: manUtd.id,
+      awayClubId: spurs.id,
+    });
+    const clubSeason = makeSeason({
+      ...season,
+      competitionClubs: { [competition.id]: [manUtd.id, spurs.id] },
+      matches: { [clubMatch.id]: clubMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [manUtd.id]: manUtd, [spurs.id]: spurs },
+        players,
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [clubSeason],
+        currentSeasonId: clubSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:mu-spurs']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    const muLogo = screen.getByRole('img', { name: 'Manchester United logo' });
+    const spursLogo = screen.getByRole('img', { name: 'Tottenham Hotspur logo' });
+    for (const logo of [muLogo, spursLogo]) {
+      expect(logo).toHaveAttribute('width', '44');
+      expect(logo).toHaveAttribute('height', '44');
+      expect(logo).toHaveStyle({ width: '44px', height: '44px' });
+      expect(logo.className).toContain('object-contain');
+    }
+  });
 });

@@ -9,10 +9,13 @@ export interface ClubLogoProps {
   className?: string;
 }
 
+const SIZE_CLASS_RE = /(?:^|\s)(?:[a-z0-9-]+:)*(?:w|h|size)-/;
+
 export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
   const [failed, setFailed] = useState(false);
   const src = getClubLogoSrc(club);
   const name = club.shortName || club.name;
+  const hasSizeClass = Boolean(className && SIZE_CLASS_RE.test(className));
 
   if (!src || failed) {
     return (
@@ -20,8 +23,7 @@ export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
         aria-label={`${club.name} badge`}
         title={club.name}
         style={{
-          width: size,
-          height: size,
+          ...(hasSizeClass ? undefined : { width: size, height: size }),
           backgroundColor: club.colors.primary,
           color: club.colors.secondary,
           fontSize: Math.max(9, Math.round(size * 0.34)),
@@ -45,6 +47,8 @@ export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
       loading="lazy"
       decoding="async"
       onError={() => setFailed(true)}
+      // Override Tailwind preflight's `img { height: auto }` so crests of any aspect ratio share an equal bounding box.
+      style={hasSizeClass ? undefined : { width: size, height: size }}
       className={cn('shrink-0 rounded-md object-contain', className)}
     />
   );

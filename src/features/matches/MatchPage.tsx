@@ -125,7 +125,7 @@ export function MatchPage() {
       />
 
       <Card>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 sm:gap-8">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-4 sm:gap-8">
           <Link
             to={getTeamHref(match.homeClubId)}
             className="flex min-w-0 flex-col items-center gap-2 text-center transition-colors hover:text-[var(--accent)]"
@@ -137,13 +137,13 @@ export function MatchPage() {
                 size={56}
               />
             ) : (
-              <ClubLogo club={home} size={56} />
+              <ClubLogo club={home} size={44} />
             )}
             <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
               {home.name}
             </span>
           </Link>
-          <div role="group" aria-label="Match score" className="text-center">
+          <div role="group" aria-label="Match score" className="self-center text-center">
             <p className="text-3xl font-semibold tabular-nums tracking-tight text-[var(--text)] sm:text-4xl">
               {match.homeScore}–{match.awayScore}
             </p>
@@ -172,7 +172,7 @@ export function MatchPage() {
                 size={56}
               />
             ) : (
-              <ClubLogo club={away} size={56} />
+              <ClubLogo club={away} size={44} />
             )}
             <span className="line-clamp-2 max-w-full text-sm font-semibold leading-5 text-[var(--text)]">
               {away.name}
