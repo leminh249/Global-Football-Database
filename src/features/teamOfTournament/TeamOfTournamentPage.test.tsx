@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { FORMATION_SLOTS } from '../../domain/constants';
 import { useCareerStore } from '../../store/careerStore';
 import { makeClub, makeCompetition, makeCountry, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
 import { TeamOfTournamentPage } from './TeamOfTournamentPage';
@@ -157,5 +158,88 @@ describe('TeamOfTournamentPage', () => {
       'href',
       '/competitions/competition:eng-premier-league',
     );
+  });
+
+  it('renders a full 11-player XI on the formation pitch and adapts when switching formations', () => {
+    const clubB = makeClub({ id: 'club:eng-city', name: 'Manchester City', shortName: 'MCI' });
+    const otherCompetition = makeCompetition({ id: 'competition:ita-serie-a', name: 'Serie A', type: 'league' });
+    const roster433 = FORMATION_SLOTS['4-3-3'].map((position, index) =>
+      makePlayer({
+        id: `player:p${index}`,
+        displayName: `Star ${index + 1}`,
+        position,
+        nationalityId: country.id,
+        clubId: index % 2 === 0 ? club.id : clubB.id,
+      }),
+    );
+    const roster352 = FORMATION_SLOTS['3-5-2'].map((position, index) =>
+      makePlayer({
+        id: `player:q${index}`,
+        displayName: `Tactical ${index + 1}`,
+        position,
+        nationalityId: country.id,
+        clubId: clubB.id,
+      }),
+    );
+
+    useCareerStore.setState({
+      career: makeGameState({
+        players: Object.fromEntries([...roster433, ...roster352].map((p) => [p.id, p])),
+        countries: { [country.id]: country },
+        clubs: { [club.id]: club, [clubB.id]: clubB },
+        competitions: { [competition.id]: competition, [otherCompetition.id]: otherCompetition },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: {
+          [season.id]: {
+            [competition.id]: {
+              seasonId: season.id,
+              competitionId: competition.id,
+              formation: '4-3-3',
+              players: roster433.map((p, index) => ({
+                playerId: p.id,
+                position: FORMATION_SLOTS['4-3-3'][index],
+                score: index === 9 ? 9.1 : 7.8,
+                detail: `${index === 9 ? '9.10' : '7.80'} avg rating · ${index === 9 ? 18 : 1} goals · ${index === 8 ? 11 : 0} assists`,
+              })),
+            },
+            [otherCompetition.id]: {
+              seasonId: season.id,
+              competitionId: otherCompetition.id,
+              formation: '3-5-2',
+              players: roster352.map((p, index) => ({
+                playerId: p.id,
+                position: FORMATION_SLOTS['3-5-2'][index],
+                score: 8.2,
+                detail: '8.20 avg rating · 4 goals · 3 assists',
+              })),
+            },
+          },
+        },
+      }),
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    const pitch433 = screen.getByRole('region', { name: '4-3-3 formation pitch' });
+    expect(pitch433).toHaveAttribute('data-formation', '4-3-3');
+    expect(within(pitch433).getAllByRole('listitem')).toHaveLength(11);
+    expect(screen.getByText('Best rated')).toBeInTheDocument();
+    expect(screen.getByText('9.10')).toBeInTheDocument();
+
+    fireEvent.focus(screen.getByRole('link', { name: 'Star 9' }));
+    expect(screen.getByText('Left Winger · Arsenal')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Competition' }), {
+      target: { value: otherCompetition.id },
+    });
+
+    const pitch352 = screen.getByRole('region', { name: '3-5-2 formation pitch' });
+    expect(pitch352).toHaveAttribute('data-formation', '3-5-2');
+    expect(within(pitch352).getAllByRole('listitem')).toHaveLength(11);
+
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    expect(screen.queryByRole('region', { name: '3-5-2 formation pitch' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Tactical 1' })).toBeInTheDocument();
   });
 });
