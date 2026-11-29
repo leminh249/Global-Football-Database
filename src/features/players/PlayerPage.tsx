@@ -435,8 +435,26 @@ function TransferHistoryCard({ game, player }: { game: GameState; player: Player
     const bYear = seasonYear(game, b.seasonId) ?? 0;
     return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
   });
+  const loanUntilById = new Map<string, number>();
+  for (const candidate of game.seasons) {
+    for (const transfer of candidate.transfers) {
+      if (transfer.type === 'loan' && transfer.loanUntilSeason !== undefined) {
+        loanUntilById.set(transfer.id, transfer.loanUntilSeason);
+      }
+    }
+  }
   const columns: Array<DataTableColumn<PlayerTransferHistory>> = [
     { key: 'season', header: 'Season', render: (row) => seasonLabel(game, row.seasonId) },
+    {
+      key: 'kind',
+      header: 'Kind',
+      render: (row) => {
+        const until = loanUntilById.get(row.transferId);
+        return until === undefined
+          ? <span className="text-[var(--muted)]">Transfer</span>
+          : <span>Loan · until {formatSeasonLabel(until)}</span>;
+      },
+    },
     {
       key: 'from',
       header: 'From',

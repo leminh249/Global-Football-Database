@@ -143,25 +143,27 @@ export function TransfersPage() {
   }, [clubId, game, search, seasonId, seasons, typeFilter, windowFilter]);
 
   const totals = useMemo(() => {
-    if (!game) return { totalFees: 0, playerTransfers: 0, transferCount: 0 };
+    if (!game) return { totalFees: 0, playerTransfers: 0, loanCount: 0, transferCount: 0 };
     let totalFees = 0;
     let playerTransfers = 0;
+    let loanCount = 0;
     let transferCount = 0;
     for (const candidate of game.seasons) {
       for (const transfer of candidate.transfers) {
         transferCount += 1;
         totalFees += transfer.fee;
         if (transfer.type === 'player') playerTransfers += 1;
+        if (transfer.type === 'loan') loanCount += 1;
       }
     }
-    return { totalFees, playerTransfers, transferCount };
+    return { totalFees, playerTransfers, loanCount, transferCount };
   }, [game]);
 
   if (!game) return null;
 
   const season = currentSeason(game);
   const windowStatus = getTransferWindowStatus(season);
-  const { totalFees, playerTransfers, transferCount } = totals;
+  const { totalFees, playerTransfers, loanCount, transferCount } = totals;
 
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -238,6 +240,14 @@ export function TransfersPage() {
       render: (transfer) => (transfer.fee > 0 ? formatMoney(transfer.fee) : 'Free'),
     },
     {
+      key: 'loanUntil',
+      header: 'Loan until',
+      align: 'right',
+      render: (transfer) => (transfer.loanUntilSeason === undefined
+        ? <span className="text-[var(--muted)]">—</span>
+        : formatSeasonLabel(transfer.loanUntilSeason)),
+    },
+    {
       key: 'salary',
       header: 'Salary',
       align: 'right',
@@ -265,7 +275,7 @@ export function TransfersPage() {
         <StatCard
           label="Transfers"
           value={transferCount.toLocaleString('en-GB')}
-          detail={`${playerTransfers.toLocaleString('en-GB')} player moves`}
+          detail={`${playerTransfers.toLocaleString('en-GB')} player moves · ${loanCount.toLocaleString('en-GB')} loans`}
         />
         <StatCard label="Total fees" value={formatMoney(totalFees)} detail="Across all seasons" />
         <StatCard
@@ -325,6 +335,7 @@ export function TransfersPage() {
             <option value="all">All types</option>
             <option value="player">Players</option>
             <option value="staff">Staff</option>
+            <option value="loan">Loans</option>
           </Select>
           <Combobox
             label="Club"

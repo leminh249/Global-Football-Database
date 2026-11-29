@@ -56,4 +56,40 @@ describe('TransfersPage', () => {
     fireEvent.change(screen.getByLabelText('Club'), { target: { value: from.id } });
     expect(screen.getByText('Moved Player')).toBeInTheDocument();
   });
+
+  it('filters loan transfers and shows the loan-until season', () => {
+    const loanPlayer = makePlayer({ id: 'player:loan', clubId: to.id, displayName: 'Loaned Player' });
+    const loanTransfer = {
+      ...transfer,
+      id: 'transfer:loan',
+      type: 'loan' as const,
+      playerId: loanPlayer.id,
+      loanUntilSeason: 2026,
+      fee: 0,
+    };
+    const loanSeason = makeSeason({
+      ...season,
+      transfers: [loanTransfer],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [from.id]: from, [to.id]: to },
+        players: { [loanPlayer.id]: loanPlayer },
+        seasons: [loanSeason],
+        currentSeasonId: loanSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+    expect(screen.getByText('Loaned Player')).toBeInTheDocument();
+    expect(screen.getByText('2026/27')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'player' } });
+    expect(screen.getByText('No transfers match these filters.')).toBeInTheDocument();
+  });
 });
