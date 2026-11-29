@@ -14,6 +14,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
+import type { ClubPrizeRow } from './prizeMoney';
 import { ClubLogo, Flag, OvrBadge, PlayerAvailabilityBadges, PositionBadge } from '../../components/domain';
 import { POSITION_GROUP } from '../../domain/constants';
 import {
@@ -51,6 +52,7 @@ import {
   getClubScoreBadgeClasses,
 } from '../matches/scoreFormat';
 import { ClubStrengthBadge } from './ClubStrengthBadge';
+import { estimateClubSeasonPrizes } from './prizeMoney';
 
 const POSITION_GROUPS: Array<{ key: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
   { key: 'GK', label: 'Goalkeepers' },
@@ -458,6 +460,57 @@ function StaffCard({
   );
 }
 
+function ClubPrizeEstimate({
+  game,
+  club,
+  season,
+}: {
+  game: GameState;
+  club: Club;
+  season: Season;
+}) {
+  const { rows, total } = estimateClubSeasonPrizes(game, club.id, season);
+  const columns: Array<DataTableColumn<ClubPrizeRow>> = [
+    { key: 'competition', header: 'Competition', render: (row) => row.competitionName },
+    { key: 'quality', header: 'Quality', render: (row) => row.quality },
+    { key: 'progress', header: 'Progress', render: (row) => row.progress },
+    {
+      key: 'prize',
+      header: 'Estimate',
+      align: 'right',
+      render: (row) => <span className="font-medium text-emerald-400">{formatMoney(row.amount)}</span>,
+    },
+  ];
+
+  return (
+    <Card
+      title="Season prize estimate"
+      actions={
+        <span className="text-xs text-[var(--muted)]">
+          Estimate only · based on competition quality and progress
+        </span>
+      }
+    >
+      {rows.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">No prize estimate for this season.</p>
+      ) : (
+        <div className="space-y-3">
+          <DataTable
+            caption={`${club.name} season prize estimate`}
+            columns={columns}
+            rows={rows}
+            getRowKey={(row) => row.competitionId}
+          />
+          <div className="flex items-center justify-end gap-3 border-t border-[var(--border)] pt-3 text-sm">
+            <span className="text-[var(--muted)]">Total</span>
+            <span className="font-semibold tabular-nums text-[var(--text)]">{formatMoney(total)}</span>
+          </div>
+        </div>
+      )}
+    </Card>
+  );
+}
+
 const CLUB_TABS = new Set(['squad', 'fixtures', 'history']);
 
 export function ClubPage() {
@@ -566,6 +619,8 @@ export function ClubPage() {
           detail={`Tier ${club.tier} · Reputation ${club.reputation}`}
         />
       </div>
+
+      <ClubPrizeEstimate game={game} club={club} season={season} />
 
       <StaffCard game={game} club={club} season={season} />
 

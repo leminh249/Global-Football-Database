@@ -182,9 +182,45 @@ describe('ClubPage', () => {
 
     expect(screen.getByText('Strength')).toBeInTheDocument();
     expect(screen.getByText('Average')).toBeInTheDocument();
-    expect(screen.getByText(/Tier 1/)).toBeInTheDocument();
-    expect(screen.getByText(/Reputation 70/)).toBeInTheDocument();
+    expect(screen.getByText(/Tier 1 · Reputation 70/)).toBeInTheDocument();
     expect(screen.getByText(/Mini League\s*→\s*Second League/)).toBeInTheDocument();
+  });
+
+  it('shows a season prize estimate with a breakdown per competition and a total', () => {
+    const cup = makeCompetition({
+      id: 'competition:mini-cup', name: 'Mini Cup', shortName: 'Mini Cup',
+      type: 'domestic_cup', tier: null, countryId: 'country:eng', teamCount: 2,
+    });
+    const cupFixture = makeFixture({
+      id: 'fixture:mini-cup', competitionId: cup.id, week: 2,
+      homeClubId: club.id, awayClubId: opponent.id, status: 'completed',
+      homeScore: 1, awayScore: 0, stage: 'quarter_final',
+    });
+    const currentState = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...currentState,
+        competitions: { ...currentState.competitions, [cup.id]: cup },
+        seasons: [{
+          ...season,
+          competitionClubs: { ...season.competitionClubs, [cup.id]: [club.id] },
+          fixtures: [...season.fixtures, cupFixture],
+        }],
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    const table = screen.getByRole('table', { name: 'Honor Alpha season prize estimate' });
+    expect(within(table).getByText('Mini League')).toBeInTheDocument();
+    expect(within(table).getByText('Mini Cup')).toBeInTheDocument();
+    expect(within(table).getByText('€25.0m')).toBeInTheDocument();
+    expect(within(table).getByText('€5.5m')).toBeInTheDocument();
+    expect(screen.getByText('€30.5m')).toBeInTheDocument();
   });
 
   it('shows injury and club suspension badges in the club squad tables', () => {
