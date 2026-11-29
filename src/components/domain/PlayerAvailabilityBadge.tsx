@@ -1,3 +1,4 @@
+import { formatSeasonLabel } from '../../domain/format';
 import type { Player } from '../../domain/types';
 import { InjuryCrossIcon, RedCardIcon } from './MatchEventIcons';
 
@@ -5,7 +6,7 @@ export type AvailabilityScope = 'all' | 'club' | 'international';
 
 type PlayerAvailabilitySlice = Pick<
   Player,
-  'injury' | 'suspensionMatches' | 'internationalSuspensionMatches'
+  'injury' | 'suspensionMatches' | 'internationalSuspensionMatches' | 'loan'
 >;
 
 export function hasPlayerAvailabilityIssue(
@@ -33,12 +34,21 @@ export function PlayerAvailabilityBadges({
   const intlBan = player.internationalSuspensionMatches ?? 0;
   const showIntlBan = scope !== 'club' && intlBan > 0;
 
-  if (!player.injury && !showClubBan && !showIntlBan) {
+  if (!player.injury && !showClubBan && !showIntlBan && !player.loan) {
     return null;
   }
 
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
+      {player.loan ? (
+        <span
+          title={`On loan until ${formatSeasonLabel(player.loan.untilSeason)}`}
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-sky-500/35 bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-300"
+        >
+          <span>{compact ? 'Loan' : 'On loan'}</span>
+        </span>
+      ) : null}
+
       {player.injury ? (
         <span
           title={`Injured: ${player.injury.type} (${player.injury.weeksOut} ${player.injury.weeksOut === 1 ? 'week' : 'weeks'} out) — unavailable to play`}
