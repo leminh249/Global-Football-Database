@@ -113,24 +113,26 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
     };
   });
 
-  const legends = finalize(Object.values(state.players)
+  const careerRows = Object.values(state.players)
     .map((player) => {
-      const clubGoals = player.clubHistory.reduce((sum, row) => sum + row.goals, 0);
-      const clubApps = player.clubHistory.reduce((sum, row) => sum + row.appearances, 0);
+      const clubGoals = player.clubHistory.reduce((sum, row) => sum + row.goals, 0) + player.seasonStats.goals;
+      const clubApps = player.clubHistory.reduce((sum, row) => sum + row.appearances, 0) + player.seasonStats.appearances;
       const intlCaps = player.internationalCaps ?? 0;
       const intlGoals = player.internationalGoals ?? 0;
       return { personId: player.id, clubGoals, clubApps, intlCaps, intlGoals };
-    })
-    .filter((row) => row.clubGoals >= LEGEND_MIN_CLUB_GOALS
+    });
+  const qualified = careerRows.filter((row) => row.clubGoals >= LEGEND_MIN_CLUB_GOALS
       && row.clubApps >= LEGEND_MIN_CLUB_APPS
       && row.intlCaps >= LEGEND_MIN_INTL_CAPS
-      && row.intlGoals >= LEGEND_MIN_INTL_GOALS)
+      && row.intlGoals >= LEGEND_MIN_INTL_GOALS);
+  const contenders = qualified.length === 0;
+  const legends = finalize((contenders ? careerRows.filter((row) => row.clubApps > 0 || row.intlCaps > 0) : qualified)
     .map((row) => ({
       personId: row.personId,
       score: row.clubGoals + row.intlGoals,
-      detail: `${row.clubApps} club apps · ${row.clubGoals} club goals · ${row.intlCaps} caps · ${row.intlGoals} goals`,
+      detail: `${contenders ? 'Contender · ' : ''}${row.clubApps} club apps · ${row.clubGoals} club goals · ${row.intlCaps} caps · ${row.intlGoals} goals`,
       tie: [],
-    })), Number.POSITIVE_INFINITY);
+    })), contenders ? 10 : Number.POSITIVE_INFINITY);
 
   return {
     seasonId: season.id,
@@ -157,6 +159,6 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
         tie: [tally.wins / tally.matches],
       }))),
     legends: legends,
-    legendTopScorer: legends.slice(0, 1),
+    legendTopScorer: legends.slice(0, 10),
   };
 }

@@ -27,6 +27,7 @@ import { advanceSuperCups } from '../schedule/supercup';
 import { ALL_YOUTH_LEAGUES, advanceYouthLeague } from '../schedule/youth';
 import { applyMatchResult } from './apply';
 import { advanceContinentalStages } from './continentalProgression';
+import { computeSeasonAwards } from './awards';
 
 function knockoutContext(state: GameState, fixture: Fixture): KnockoutContext | undefined {
   if (fixture.stage === null || fixture.stage === 'league_phase' || fixture.stage === 'group_stage') return undefined;
@@ -121,7 +122,7 @@ function simulateInternationalFixture(
       .map((id) => state.players[id])
       .filter((p): p is Player => Boolean(p && !p.retired));
     let fitCount = called.filter(isFit).length;
-    let hasFitGk = called.some((p) => isFit(p) && p.position === 'GK');
+    const hasFitGk = called.some((p) => isFit(p) && p.position === 'GK');
     if (fitCount >= 11 && hasFitGk) return called;
 
     // Emergency backfill if injuries/suspensions depleted fit players in the called-up squad.
@@ -149,7 +150,6 @@ function simulateInternationalFixture(
         called.push(gk);
         seen.add(gk.id);
         fitCount += 1;
-        hasFitGk = true;
       }
     }
 
@@ -422,6 +422,8 @@ export function advanceWeek(state: GameState): void {
   if (week === 34) {
     season.phase = 'offseason';
     season.offseasonWeek = 0;
+    state.awards ??= {};
+    state.awards[season.id] = computeSeasonAwards(state, season);
   } else if (week === 17) {
     season.phase = 'midseason';
     season.midseasonWeek = 0;

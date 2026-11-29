@@ -114,6 +114,21 @@ function makeMiniCareer(seed = 'delta-test'): GameState {
 }
 
 describe('simulation delta round-trip', () => {
+  it('publishes awards to the UI and persisted replay as soon as off-season begins', () => {
+    const workerState = makeMiniCareer('awards-publication');
+    currentSeason(workerState).currentWeek = 34;
+    const base = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    advanceWeek(workerState);
+    const delta = buildSimulationDelta(workerState, checkpoint)!;
+    const next = applySimulationDelta(structuredClone(base), structuredClone(delta));
+    expect(next.awards).toBeDefined();
+    expect(next.awards).toEqual(workerState.awards);
+    const { stored } = stripPlayerScalars(delta);
+    const replayed = applySimulationDelta(structuredClone(base), JSON.parse(JSON.stringify(stored)));
+    expect(replayed.awards).toEqual(workerState.awards);
+  });
+
   it('transfers international career totals, eligibility and bans to the UI and persisted replay', () => {
     const player = makePlayer();
     const workerState = makeGameState({ players: { [player.id]: player } });

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Match, Player, Season, Staff } from '../../domain/types';
 import { makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { computeSeasonAwards } from './awards';
+import { advanceOffseasonWeek } from './offseason';
 
 function seasonWith(matches: Match[]): Season {
   return makeSeason({
@@ -150,6 +151,60 @@ describe('computeSeasonAwards', () => {
     const season = seasonWith([matchAt(0, { [player.id]: 8 })]);
     const game = gameFor([player], season);
     expect(computeSeasonAwards(game, season)).toEqual(computeSeasonAwards(game, season));
+  });
+
+  it('shows first-season career contenders when nobody qualifies as a legend yet', () => {
+    const a = makePlayer({ id: 'player:a' });
+    const b = makePlayer({ id: 'player:b' });
+    a.seasonStats = { ...a.seasonStats, appearances: 34, goals: 25 };
+    b.seasonStats = { ...b.seasonStats, appearances: 30, goals: 18 };
+    const season = seasonWith([]);
+    const awards = computeSeasonAwards(gameFor([a, b], season), season);
+    expect(awards.legends.map((entry) => entry.personId)).toEqual([a.id, b.id]);
+    expect(awards.legendTopScorer.map((entry) => entry.personId)).toEqual([a.id, b.id]);
+    expect(awards.legends[0].detail).toContain('Contender');
+    expect(awards.legends[0].detail).toContain('34 club apps');
+    expect(awards.legends[0].score).toBe(25);
+  });
+
+  it('includes unarchived club totals and keeps totals stable after archiving', () => {
+    const player = makePlayer({
+      id: 'player:threshold', internationalCaps: 20, internationalGoals: 10,
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: 'club:eng-arsenal', appearances: 190, goals: 90, assists: 0 }],
+    });
+    player.seasonStats = { ...player.seasonStats, appearances: 10, goals: 10 };
+    const season = seasonWith([]);
+    const game = gameFor([player], season);
+    const before = computeSeasonAwards(game, season);
+    expect(before.legends[0].score).toBe(110);
+    expect(before.legends[0].detail).not.toContain('Contender');
+    player.clubHistory.push({ seasonId: season.id, clubId: player.clubId!, appearances: 10, goals: 10, assists: 0 });
+    player.seasonStats = { ...player.seasonStats, appearances: 0, goals: 0 };
+    expect(computeSeasonAwards(game, season)).toEqual(before);
+  });
+
+  it('lists multiple legendary top scorers in career-goal order', () => {
+    const players = [110, 150].map((goals, index) => makePlayer({
+      id: `player:legend-${index}`, internationalCaps: 20, internationalGoals: 10,
+      clubHistory: [{ seasonId: 'season:2024-25', clubId: 'club:eng-arsenal', appearances: 200, goals, assists: 0 }],
+    }));
+    const season = seasonWith([]);
+    const awards = computeSeasonAwards(gameFor(players, season), season);
+    expect(awards.legendTopScorer.map((entry) => entry.score)).toEqual([160, 120]);
+  });
+
+  it('refreshes published awards with summer results during the off-season', () => {
+    const player = makePlayer({ id: 'player:summer' });
+    const season = seasonWith(Array.from({ length: 10 }, (_, index) => matchAt(index, { [player.id]: 8 }, [goalBy(player.id)])));
+    season.phase = 'offseason';
+    season.offseasonWeek = 1;
+    const game = gameFor([player], season);
+    game.clubs = {};
+    game.awards = { [season.id]: computeSeasonAwards(game, season) };
+    season.matches['match:summer'] = matchAt(11, { [player.id]: 9 }, [goalBy(player.id)]);
+    advanceOffseasonWeek(game);
+    expect(game.awards[season.id].goldenBoot[0].score).toBe(11);
+    expect(game.currentSeasonId).toBe(season.id);
   });
 
   it('counts penalty goals and their assister, and caps the Golden Boot at ten players', () => {

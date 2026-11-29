@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
-import { makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { makeCountry, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { AwardsPage } from './AwardsPage';
 
 const player = makePlayer({ id: 'player:a', displayName: 'Alpha Star' });
@@ -54,5 +54,43 @@ describe('AwardsPage', () => {
     useCareerStore.setState({ career: makeGameState({ awards: undefined }) });
     render(<MemoryRouter><AwardsPage /></MemoryRouter>);
     expect(screen.getByText('No awards yet')).toBeInTheDocument();
+  });
+
+  it('shows FlagCDN nationality flags for players and managers', () => {
+    const game = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: {
+      ...game,
+      countries: {
+        ...game.countries,
+        'country:bra': makeCountry({ id: 'country:bra', name: 'Brazil', flagCode: 'br' }),
+      },
+      players: { [player.id]: { ...player, nationalityId: 'country:bra' } },
+    } });
+    render(<MemoryRouter><AwardsPage /></MemoryRouter>);
+    expect(screen.getByRole('img', { name: 'Brazil' })).toHaveAttribute('src', 'https://flagcdn.com/w20/br.png');
+    expect(screen.getByRole('img', { name: 'England' })).toHaveAttribute('src', 'https://flagcdn.com/w20/gb-eng.png');
+    fireEvent.error(screen.getByRole('img', { name: 'Brazil' }));
+    expect(screen.getByTitle('Brazil')).toHaveTextContent('BR');
+    expect(screen.getByRole('link', { name: 'Alpha Star' })).toHaveAttribute('href', '/players/player:a');
+  });
+
+  it('still renders an award recipient when their country is missing', () => {
+    const game = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: { ...game, countries: {} } });
+    render(<MemoryRouter><AwardsPage /></MemoryRouter>);
+    expect(screen.getByRole('link', { name: 'Alpha Star' })).toBeInTheDocument();
+  });
+
+  it('shows current awards and career contenders for an older save already in off-season', () => {
+    const game = useCareerStore.getState().career!;
+    const current = { ...season, phase: 'offseason' as const };
+    useCareerStore.setState({ career: {
+      ...game, awards: undefined, seasons: [current],
+      players: { [player.id]: { ...player, seasonStats: { ...player.seasonStats, appearances: 34, goals: 25 } } },
+    } });
+    render(<MemoryRouter><AwardsPage /></MemoryRouter>);
+    expect(screen.queryByText('No awards yet')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Alpha Star' })).toHaveLength(2);
+    expect(screen.getAllByText(/Contender.*34 club apps/)).toHaveLength(2);
   });
 });

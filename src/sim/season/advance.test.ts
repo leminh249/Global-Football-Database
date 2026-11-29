@@ -120,6 +120,7 @@ describe('advanceWeek', () => {
     advanceWeek(game);
     expect(season.phase).toBe('offseason');
     expect(season.offseasonWeek).toBe(0);
+    expect(game.awards?.[season.id]?.seasonId).toBe(season.id);
   });
 
   it('recovers fitness, injuries, and suspensions after the week', () => {

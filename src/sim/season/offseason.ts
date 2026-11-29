@@ -204,6 +204,8 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
     ...runTransferWeek({ state, window: 'offseason', week, rng }),
     ...runStaffMarket(state, rng, 'offseason', week),
   ];
+  state.awards ??= {};
+  state.awards[season.id] = computeSeasonAwards(state, season);
   state.updatedAt = new Date().toISOString();
   return transfers;
 }

@@ -97,6 +97,7 @@ export interface StoredSimulationDelta {
   midseasonWeek: number;
   offseasonWeek: number;
   updatedAt: string;
+  awards?: GameState['awards'];
   playerCount: number;
   playerOrderHash: number;
   newMatches: Record<MatchId, Match>;
@@ -528,6 +529,7 @@ export function buildSimulationDelta(
     midseasonWeek: season.midseasonWeek,
     offseasonWeek: season.offseasonWeek,
     updatedAt: state.updatedAt,
+    ...(season.phase === 'offseason' && state.awards ? { awards: state.awards } : {}),
     playerCount: playerOrder.playerCount,
     playerOrderHash: playerOrder.playerOrderHash,
     newMatches,
@@ -740,7 +742,7 @@ export function applySimulationDelta(
     internationalCycle: rollover
       ? (rollover.internationalCycle ?? base.internationalCycle)
       : (delta.internationalCycle ?? base.internationalCycle),
-    awards: rollover ? (rollover.awards ?? base.awards) : base.awards,
+    awards: rollover ? (rollover.awards ?? base.awards) : (delta.awards ?? base.awards),
     teamOfTournament: rollover
       ? (rollover.teamOfTournament ?? base.teamOfTournament)
       : base.teamOfTournament,
