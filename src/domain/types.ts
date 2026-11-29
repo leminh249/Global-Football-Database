@@ -60,7 +60,7 @@ export type FixtureStage =
   | 'third_place'
   | 'final';
 export type ContinentalStage = FixtureStage | 'complete';
-export type TransferType = 'player' | 'staff';
+export type TransferType = 'player' | 'staff' | 'loan';
 export type TransferWindow = 'midseason' | 'offseason';
 export type FormResult = 'W' | 'D' | 'L';
 export type MatchEventType =
@@ -180,6 +180,12 @@ export interface PlayerTransferHistory {
   fee: number;
 }
 
+export interface PlayerLoan {
+  fromClubId: ClubId;
+  untilSeason: number;
+  transferId: TransferId;
+}
+
 export type SquadType = 'senior' | 'u19';
 
 export interface Player {
@@ -225,6 +231,7 @@ export interface Player {
   seasonStats: PlayerSeasonStats;
   clubHistory: PlayerClubHistory[];
   transferHistory: PlayerTransferHistory[];
+  loan?: PlayerLoan;
 }
 
 export interface StaffAttributes {
@@ -465,6 +472,7 @@ export interface Transfer {
   toClubId: ClubId | null;
   fee: number;
   salary: number;
+  loanUntilSeason?: number;
 }
 
 export interface TournamentDraw {

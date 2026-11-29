@@ -62,6 +62,39 @@ describe('schema and referential integrity', () => {
     expect(gameStateSchema.safeParse(wrongKey).success).toBe(false);
   });
 
+  it('accepts an active loan and a loan transfer, and rejects malformed loans', () => {
+    const state = validState();
+    const season = state.seasons[0];
+    const player = state.players['player:a'];
+    player.loan = {
+      fromClubId: player.clubId!,
+      untilSeason: 2026,
+      transferId: 'transfer:loan-1',
+    };
+    season.transfers.push({
+      id: 'transfer:loan-1',
+      seasonId: season.id,
+      type: 'loan',
+      window: 'offseason',
+      week: 8,
+      playerId: player.id,
+      fromClubId: player.clubId!,
+      toClubId: player.clubId!,
+      fee: 0,
+      salary: player.salary,
+      loanUntilSeason: 2026,
+    });
+    expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+    const missingDuration = structuredClone(state);
+    (missingDuration.seasons[0].transfers[0] as { loanUntilSeason?: number }).loanUntilSeason = undefined;
+    expect(gameStateSchema.safeParse(missingDuration).success).toBe(false);
+
+    const badLoan = structuredClone(state);
+    badLoan.players['player:a'].loan!.untilSeason = -1;
+    expect(gameStateSchema.safeParse(badLoan).success).toBe(false);
+  });
+
   it('creates and parses a valid export envelope', () => {
     const state = validState();
     const envelope = createExportEnvelope(state, '0.1.0', '2026-10-29T12:00:00.000Z');

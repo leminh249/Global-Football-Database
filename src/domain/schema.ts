@@ -55,7 +55,7 @@ const fixtureStageSchema = z.enum([
   'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
 ]);
 const continentalStageSchema = z.union([fixtureStageSchema, z.literal('complete')]);
-const transferTypeSchema = z.enum(['player', 'staff']);
+const transferTypeSchema = z.enum(['player', 'staff', 'loan']);
 const transferWindowSchema = z.enum(['midseason', 'offseason']);
 const formResultSchema = z.enum(['W', 'D', 'L']);
 const matchEventTypeSchema = z.enum([
@@ -184,6 +184,12 @@ const playerTransferHistorySchema = z.object({
   fee: amountSchema,
 });
 
+const playerLoanSchema = z.object({
+  fromClubId: idSchema,
+  untilSeason: z.number().int().min(1900).max(2200),
+  transferId: idSchema,
+});
+
 const playerSchema = z.object({
   id: idSchema,
   clubId: idSchema.nullable(),
@@ -225,6 +231,7 @@ const playerSchema = z.object({
   seasonStats: playerSeasonStatsSchema,
   clubHistory: z.array(playerClubHistorySchema),
   transferHistory: z.array(playerTransferHistorySchema),
+  loan: playerLoanSchema.optional(),
 });
 
 const staffAttributesSchema = z.object({
@@ -472,6 +479,7 @@ const transferSchema = z.object({
   toClubId: idSchema.nullable(),
   fee: amountSchema,
   salary: amountSchema,
+  loanUntilSeason: z.number().int().min(1900).max(2200).optional(),
 }).superRefine((transfer, ctx) => {
   if (!transfer.playerId && !transfer.staffId) {
     ctx.addIssue({
@@ -492,6 +500,20 @@ const transferSchema = z.object({
       code: 'custom',
       message: 'staff transfer needs a staffId',
       path: ['staffId'],
+    });
+  }
+  if (transfer.type === 'loan' && (!transfer.playerId || transfer.loanUntilSeason === undefined)) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'loan transfer needs a playerId and loanUntilSeason',
+      path: ['playerId'],
+    });
+  }
+  if (transfer.type !== 'loan' && transfer.loanUntilSeason !== undefined) {
+    ctx.addIssue({
+      code: 'custom',
+      message: 'only loan transfers may set loanUntilSeason',
+      path: ['loanUntilSeason'],
     });
   }
 });

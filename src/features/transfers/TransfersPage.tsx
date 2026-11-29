@@ -23,6 +23,7 @@ const WINDOW_LABELS: Record<TransferWindow, string> = {
 const TYPE_LABELS: Record<TransferType, string> = {
   player: 'Player',
   staff: 'Staff',
+  loan: 'Loan',
 };
 
 interface TransferRow {
