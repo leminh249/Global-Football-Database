@@ -557,4 +557,19 @@ describe('schema and referential integrity', () => {
     const parsed = parseExportJson(JSON.stringify(envelope));
     expect(parsed.envelope.career.awards?.[seasonId]?.ballonDor[0]?.personId).toBe('player:a');
   });
+
+  it('accepts transfers with optional national-team origin and destination', () => {
+    const state = validState();
+    const withNt = structuredClone(state);
+    const head = withNt.staff['staff:a'];
+    withNt.seasons[0].transfers.push({
+      id: 'transfer:nt', seasonId: withNt.seasons[0].id, type: 'staff', window: 'offseason', week: 1,
+      staffId: head.id, fromClubId: null, toClubId: head.clubId,
+      fromNationalTeamId: 'nt:senior:country:eng', toNationalTeamId: null,
+      fee: 0, salary: head.salary,
+    });
+    const parsed = gameStateSchema.safeParse(withNt);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.seasons[0].transfers.find(t => t.id === 'transfer:nt')).toMatchObject({ fromNationalTeamId: 'nt:senior:country:eng', toNationalTeamId: null });
+  });
 });

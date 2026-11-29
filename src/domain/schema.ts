@@ -477,6 +477,8 @@ const transferSchema = z.object({
   staffId: idSchema.optional(),
   fromClubId: idSchema.nullable(),
   toClubId: idSchema.nullable(),
+  fromNationalTeamId: idSchema.nullable().optional(),
+  toNationalTeamId: idSchema.nullable().optional(),
   fee: amountSchema,
   salary: amountSchema,
   loanUntilSeason: z.number().int().min(1900).max(2200).optional(),
