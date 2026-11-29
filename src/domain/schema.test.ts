@@ -530,4 +530,31 @@ describe('schema and referential integrity', () => {
       expect(gameStateSchema.safeParse(zeroStoppage).success).toBe(false);
     });
   });
+
+  it('accepts award snapshots and still accepts states without awards', () => {
+    const state = validState();
+    expect(gameStateSchema.safeParse(state).success).toBe(true);
+
+    const seasonId = state.seasons[0].id;
+    const withAwards = structuredClone(state);
+    withAwards.awards = {
+      [seasonId]: {
+        seasonId,
+        year: 2025,
+        ballonDor: [{ personId: 'player:a', score: 8.4, detail: '8.40 avg rating' }],
+        goldenBoot: [],
+        youngPlayer: [],
+        bestGoalkeeper: [],
+        managerOfYear: [],
+        legends: [],
+        legendTopScorer: [],
+      },
+    };
+    expect(gameStateSchema.safeParse(withAwards).success).toBe(true);
+
+    const envelope = createExportEnvelope(withAwards, '0.1.0', '2026-10-29T12:00:00.000Z');
+    expect(exportEnvelopeSchema.safeParse(envelope).success).toBe(true);
+    const parsed = parseExportJson(JSON.stringify(envelope));
+    expect(parsed.envelope.career.awards?.[seasonId]?.ballonDor[0]?.personId).toBe('player:a');
+  });
 });

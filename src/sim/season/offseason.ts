@@ -33,6 +33,7 @@ import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
 import { runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
+import { computeSeasonAwards } from './awards';
 import { buildClubRosterBuckets, simulateFixture } from './advance';
 import { createStandings } from './standings';
 import {
@@ -369,6 +370,9 @@ export function startNextSeason(state: GameState): Season {
   }
   assertWorldReadyForNextSeason(state);
   returnExpiredLoans(state, oldSeason);
+
+  state.awards ??= {};
+  state.awards[oldSeason.id] = computeSeasonAwards(state, oldSeason);
 
   const rolloverSeed = `${state.seed}:${oldSeason.id}:rollover`;
   // One deterministic player order is reused by all rollover steps; sorting 133k ids

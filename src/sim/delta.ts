@@ -86,6 +86,7 @@ export interface RolloverDelta {
   referees: GameState['referees'];
   nationalTeams?: GameState['nationalTeams'];
   internationalCycle?: GameState['internationalCycle'];
+  awards?: GameState['awards'];
 }
 
 export interface StoredSimulationDelta {
@@ -738,6 +739,7 @@ export function applySimulationDelta(
     internationalCycle: rollover
       ? (rollover.internationalCycle ?? base.internationalCycle)
       : (delta.internationalCycle ?? base.internationalCycle),
+    awards: rollover ? (rollover.awards ?? base.awards) : base.awards,
     currentSeasonId: rollover ? rollover.newSeason.id : base.currentSeasonId,
     seasons: nextSeasons,
   };

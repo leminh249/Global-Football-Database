@@ -6,6 +6,7 @@ import { deleteCareerDatabase, loadWorld, saveWorld } from '../lib/storage';
 import { applySimulationDelta } from './delta';
 import { createNewGame } from './generation/world';
 import { startNextSeason } from './season/offseason';
+import { makePlayer } from '../test/fixtures';
 import { createWorkerWireHandler } from './worker';
 
 function atRollover(seed: string): GameState {
@@ -35,15 +36,31 @@ function rolloverSignature(game: GameState): string {
   });
 }
 
+function addLegend(game: GameState): void {
+  game.players['player:test-legend'] = makePlayer({
+    id: 'player:test-legend',
+    birthDate: '1985-01-01',
+    clubId: null,
+    clubHistory: [
+      { seasonId: 'season:prior', clubId: 'club:eng-arsenal', appearances: 250, goals: 150, assists: 0 },
+    ],
+    internationalCaps: 30,
+    internationalGoals: 15,
+  });
+}
+
 describe('season rollover delta', () => {
   it('transfers a rollover as a compact delta that reproduces a local rollover', () => {
     const expected = atRollover('rollover-delta');
+    addLegend(expected);
+    const oldSeasonId = currentSeason(expected).id;
     startNextSeason(expected);
 
     const handle = createWorkerWireHandler();
     const created = handle({ id: 1, type: 'new-game', seed: 'rollover-delta' });
     if (!created.message.ok || !('state' in created.message)) throw new Error('create failed');
     const base = structuredClone(created.message.state);
+    addLegend(base);
     const baseSeason = currentSeason(base);
     baseSeason.phase = 'offseason';
     baseSeason.offseasonWeek = 8;
@@ -54,6 +71,9 @@ describe('season rollover delta', () => {
     const delta = structuredClone(result.message.delta, { transfer: result.transfer });
     const actual = applySimulationDelta(base, delta);
     expect(rolloverSignature(actual)).toBe(rolloverSignature(expected));
+    expect(actual.awards).toEqual(expected.awards);
+    expect(actual.awards?.[oldSeasonId]).toBeDefined();
+    expect(actual.awards?.[oldSeasonId]?.legends).toHaveLength(1);
   }, 300_000);
 
   it('persists a rollover delta and restores the new season on load', async () => {

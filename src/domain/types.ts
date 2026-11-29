@@ -282,6 +282,24 @@ export interface NationalTeamHonor {
   placement: 'winner' | 'runner_up' | 'third_place';
 }
 
+export interface AwardEntry {
+  personId: PlayerId | StaffId;
+  score: number;
+  detail: string;
+}
+
+export interface SeasonAwards {
+  seasonId: SeasonId;
+  year: number;
+  ballonDor: AwardEntry[];
+  goldenBoot: AwardEntry[];
+  youngPlayer: AwardEntry[];
+  bestGoalkeeper: AwardEntry[];
+  managerOfYear: AwardEntry[];
+  legends: AwardEntry[];
+  legendTopScorer: AwardEntry[];
+}
+
 export interface NationalTeam {
   id: NationalTeamId;
   countryId: CountryId;
@@ -525,6 +543,7 @@ export interface GameState {
   referees: Record<RefereeId, Referee>;
   seasons: Season[];
   currentSeasonId: SeasonId;
+  awards?: Record<SeasonId, SeasonAwards>;
 }
 
 export interface TeamStrength {

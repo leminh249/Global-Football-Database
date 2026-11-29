@@ -56,6 +56,9 @@ describe('off-season and season rollover', () => {
     const oldMatchCount = Object.keys(oldSeason.matches).length;
     const nextSeason = startNextSeason(game);
 
+    expect(game.awards?.[oldSeason.id]).toBeDefined();
+    expect(game.awards?.[nextSeason.id]).toBeUndefined();
+
     expect(game.seasons).toHaveLength(2);
     expect(nextSeason.id).toBe('season:2026-27');
     expect(nextSeason.year).toBe(2026);

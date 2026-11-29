@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  Award,
   CalendarDays,
   Database,
   Gavel,
@@ -29,6 +30,7 @@ const NAV_GROUPS: NavItem[][] = [
   ],
   [
     { to: '/competitions', label: 'Competitions', icon: Trophy },
+    { to: '/awards', label: 'Awards', icon: Award },
     { to: '/national-teams', label: 'National Teams', icon: Globe },
     { to: '/clubs', label: 'Clubs', icon: Shield },
     { to: '/players', label: 'Players', icon: Users },
