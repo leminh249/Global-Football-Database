@@ -233,4 +233,83 @@ describe('StaffPage', () => {
     expect(currentRow).toHaveTextContent(phase === 'offseason' ? '2026/27' : '2025/26');
     expect(table).toHaveTextContent('Alpha FC');
   });
+
+  it('does not show 2026/27 as current on StaffMemberPage or StaffPage after a coach leaves a national team even with a stale nationalTeamId', () => {
+    const england = makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', flagCode: 'gb-eng' });
+    const formerCoach = makeStaff({
+      id: 'staff:former-nt',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng', // stale pointer from an earlier save/delta
+      role: 'head_coach',
+      displayName: 'Former Manager',
+      fullName: 'Former Manager',
+      nationalityId: england.id,
+      nationalTeamHistory: [
+        { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const newCoach = makeStaff({
+      id: 'staff:new-nt',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      displayName: 'New Manager',
+      fullName: 'New Manager',
+      nationalityId: england.id,
+      nationalTeamHistory: [
+        { seasonId: 'season:2025-26', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const nextSeason = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      competitionClubs: { [competition.id]: [club.id] },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [competition.id]: competition },
+        clubs: { [club.id]: club },
+        nationalTeams: {
+          'nt:senior:country:eng': {
+            id: 'nt:senior:country:eng',
+            countryId: england.id,
+            tier: 'senior',
+            active: true,
+            fifaPoints: 1850,
+            fifaRank: 3,
+            previousFifaRank: 4,
+            strengthTier: 'strong',
+            headCoachId: newCoach.id,
+            assistantCoachId: null,
+            squadPlayerIds: [],
+            form: ['W'],
+            honors: [],
+          },
+        },
+        staff: { [formerCoach.id]: formerCoach, [newCoach.id]: newCoach },
+        seasons: [season, nextSeason],
+        currentSeasonId: nextSeason.id,
+      }),
+    });
+
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/staff/staff:former-nt']}>
+        <Routes>
+          <Route path="/staff/:staffId" element={<StaffMemberPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const table = screen.getByRole('table', { name: /Former Manager.*history/i });
+    expect(table).toHaveTextContent('2025/26');
+    expect(table).not.toHaveTextContent('2026/27');
+    expect(table).not.toHaveTextContent('Current');
+    expect(screen.getByText('Free agent')).toBeInTheDocument();
+
+    unmount();
+    render(<MemoryRouter><StaffPage /></MemoryRouter>);
+    expect(screen.getAllByText('Free agent')).toHaveLength(1);
+  });
  });

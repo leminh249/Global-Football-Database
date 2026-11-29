@@ -266,6 +266,46 @@ describe('sim/international/staff', () => {
 
     expect(engTeam.headCoachId).toBeTruthy();
     expect(engTeam.headCoachId).not.toBe(oldCoachId);
+    expect(state.staff[oldCoachId].nationalTeamId).toBeNull();
     expect(state.staff[engTeam.headCoachId!].nationalTeamId).toBe(engTeam.id);
+  });
+
+  it('clears orphaned nationalTeamId pointers and removes unstarted next-season clubHistory when poaching in offseason', () => {
+    const state = makeMinimalState();
+    ensureNationalTeamStaff(state, createRng('staff-seed-orphan'), 2025);
+    const engTeam = state.nationalTeams!['nt:senior:country:eng'];
+
+    // Orphaned coach who still carries stale nationalTeamId even though another coach leads England
+    state.staff['staff:stale-nt-coach'] = {
+      ...state.staff[engTeam.headCoachId!],
+      id: 'staff:stale-nt-coach',
+      nationalTeamId: engTeam.id,
+    };
+
+    processNationalStaffContracts(state, createRng('staff-seed-orphan-2'), 2026);
+    expect(state.staff['staff:stale-nt-coach'].nationalTeamId).toBeNull();
+
+    // Club coach hired during 2025/26 offseason, then poached by a national team before 2026/27 begins
+    const offseasonState = makeMinimalState();
+    offseasonState.seasons[0].phase = 'offseason';
+    offseasonState.seasons[0].offseasonWeek = 7;
+    offseasonState.staff['staff:club-coach-1'].clubHistory.push({
+      seasonId: 'season:2026-27',
+      clubId: 'club:test-fc',
+      role: 'head_coach',
+    });
+    const engOnly = offseasonState.nationalTeams!['nt:senior:country:eng'];
+    offseasonState.nationalTeams = { [engOnly.id]: engOnly };
+    for (let i = 0; i < 20; i += 1) {
+      const attempt = structuredClone(offseasonState);
+      ensureNationalTeamStaff(attempt, createRng(`poach-offseason-${i}`), 2025);
+      if (attempt.staff['staff:club-coach-1'].nationalTeamId === engOnly.id) {
+        expect(attempt.staff['staff:club-coach-1'].clubHistory).not.toContainEqual(
+          expect.objectContaining({ seasonId: 'season:2026-27', clubId: 'club:test-fc' }),
+        );
+        return;
+      }
+    }
+    throw new Error('Expected at least one seed to poach the English club coach');
   });
 });

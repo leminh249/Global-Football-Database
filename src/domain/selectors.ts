@@ -5,6 +5,7 @@ import type {
   Competition,
   CompetitionId,
   GameState,
+  NationalTeamId,
   Player,
   PlayerId,
   Referee,
@@ -100,4 +101,13 @@ export function getClubHistorySeasonId(season: Season): SeasonId {
   return season.phase === 'offseason' && season.offseasonWeek > 0
     ? seasonIdFor(season.year + 1)
     : season.id;
+}
+
+export function getActiveNationalTeamId(state: GameState, member: Staff): NationalTeamId | null {
+  if (member.retired || !member.nationalTeamId) return null;
+  const team = state.nationalTeams?.[member.nationalTeamId];
+  if (!team) return state.nationalTeams ? null : member.nationalTeamId;
+  return team.headCoachId === member.id || team.assistantCoachId === member.id
+    ? team.id
+    : null;
 }

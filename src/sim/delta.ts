@@ -10,6 +10,7 @@ import type {
   Injury,
   Match,
   MatchId,
+  NationalTeamId,
   Player,
   PlayerClubHistory,
   PlayerId,
@@ -24,6 +25,7 @@ import type {
   StaffId,
   Standing,
   Transfer,
+  TransferWindow,
 } from '../domain/types';
 
 export const PLAYER_FLOAT_STRIDE = 4;
@@ -110,6 +112,8 @@ export interface StoredSimulationDelta {
   tournamentHosts?: Season['tournamentHosts'];
   nationalTeams?: GameState['nationalTeams'];
   internationalCycle?: GameState['internationalCycle'];
+  nationalCoachReviewedTournaments?: CompetitionId[];
+  nationalCoachReviewedWindows?: TransferWindow[];
   appendedTransfers: Transfer[];
   freeAgentPlayerIds?: PlayerId[];
   freeAgentStaffIds?: StaffId[];
@@ -135,6 +139,8 @@ export interface StateCheckpoint {
   prevTransferCount: number;
   prevFreeAgentPlayerLen: number;
   prevFreeAgentStaffLen: number;
+  prevReviewedTournamentsLen: number;
+  prevReviewedWindowsLen: number;
   prevStandings: Record<CompetitionId, Standing[]>;
   prevCompetitionClubs: Record<CompetitionId, ClubId[]>;
   clubIds: ClubId[];
@@ -144,11 +150,13 @@ export interface StateCheckpoint {
   staffIds: StaffId[];
   staffIndex: Map<StaffId, number>;
   prevStaffClubIds: (ClubId | null)[];
+  prevStaffNationalTeamIds: (NationalTeamId | null)[];
   prevStaffRoles: Staff['role'][];
   prevStaffRetired: Uint8Array;
   prevStaffSalaries: Float64Array;
   prevStaffContracts: Int32Array;
   prevStaffHistoryLen: Int32Array;
+  prevStaffNationalTeamHistoryLen: Int32Array;
   playerIds: PlayerId[];
   playerOrderHash: number;
   prevPlayerClubIds: (ClubId | null)[];
@@ -214,21 +222,25 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
   const staffIds = Object.keys(state.staff);
   const staffIndex = new Map<StaffId, number>();
   const prevStaffClubIds: (ClubId | null)[] = new Array(staffIds.length);
+  const prevStaffNationalTeamIds: (NationalTeamId | null)[] = new Array(staffIds.length);
   const prevStaffRoles: Staff['role'][] = new Array(staffIds.length);
   const prevStaffRetired = new Uint8Array(staffIds.length);
   const prevStaffSalaries = new Float64Array(staffIds.length);
   const prevStaffContracts = new Int32Array(staffIds.length);
   const prevStaffHistoryLen = new Int32Array(staffIds.length);
+  const prevStaffNationalTeamHistoryLen = new Int32Array(staffIds.length);
   for (let i = 0; i < staffIds.length; i += 1) {
     const id = staffIds[i];
     const member = state.staff[id];
     staffIndex.set(id, i);
     prevStaffClubIds[i] = member.clubId;
+    prevStaffNationalTeamIds[i] = member.nationalTeamId ?? null;
     prevStaffRoles[i] = member.role;
     prevStaffRetired[i] = member.retired ? 1 : 0;
     prevStaffSalaries[i] = member.salary;
     prevStaffContracts[i] = member.contractUntilSeason;
     prevStaffHistoryLen[i] = member.clubHistory.length;
+    prevStaffNationalTeamHistoryLen[i] = member.nationalTeamHistory?.length ?? 0;
   }
 
   const playerIds = Object.keys(state.players);
@@ -273,6 +285,8 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevTransferCount: season.transfers.length,
     prevFreeAgentPlayerLen: season.freeAgentPlayerIds.length,
     prevFreeAgentStaffLen: season.freeAgentStaffIds.length,
+    prevReviewedTournamentsLen: season.nationalCoachReviewedTournaments?.length ?? 0,
+    prevReviewedWindowsLen: season.nationalCoachReviewedWindows?.length ?? 0,
     prevStandings: { ...season.standings },
     prevCompetitionClubs: { ...season.competitionClubs },
     clubIds,
@@ -282,11 +296,13 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     staffIds,
     staffIndex,
     prevStaffClubIds,
+    prevStaffNationalTeamIds,
     prevStaffRoles,
     prevStaffRetired,
     prevStaffSalaries,
     prevStaffContracts,
     prevStaffHistoryLen,
+    prevStaffNationalTeamHistoryLen,
     playerIds,
     playerOrderHash: hash >>> 0,
     prevPlayerClubIds,
@@ -396,21 +412,32 @@ export function buildSimulationDelta(
 
   const ranFinalizeHistory = checkpoint.prevOffseasonWeek === 0 && season.offseasonWeek > 0;
   const updatedStaff: Record<StaffId, Staff> = {};
+  let staffNationalTeamChanged = false;
   for (const id in state.staff) {
     const member = state.staff[id];
     const prevIdx = checkpoint.staffIndex.get(id);
     if (prevIdx === undefined) {
       updatedStaff[id] = member;
+      if (member.nationalTeamId) staffNationalTeamChanged = true;
       continue;
     }
+    const ntChanged = (member.nationalTeamId ?? null) !== checkpoint.prevStaffNationalTeamIds[prevIdx];
+    if (ntChanged) staffNationalTeamChanged = true;
+    const ntHistoryChanged =
+      (member.nationalTeamHistory?.length ?? 0) !== checkpoint.prevStaffNationalTeamHistoryLen[prevIdx];
     const changed =
       member.clubId !== checkpoint.prevStaffClubIds[prevIdx]
+      || ntChanged
       || member.role !== checkpoint.prevStaffRoles[prevIdx]
       || (member.retired ? 1 : 0) !== checkpoint.prevStaffRetired[prevIdx]
       || member.salary !== checkpoint.prevStaffSalaries[prevIdx]
       || member.contractUntilSeason !== checkpoint.prevStaffContracts[prevIdx]
       || member.clubHistory.length !== checkpoint.prevStaffHistoryLen[prevIdx]
-      || (ranFinalizeHistory && member.clubHistory.some((h) => h.seasonId === season.id));
+      || ntHistoryChanged
+      || (ranFinalizeHistory && (
+        member.clubHistory.some((h) => h.seasonId === season.id)
+        || Boolean(member.nationalTeamHistory?.some((h) => h.seasonId === season.id))
+      ));
     if (changed) {
       updatedStaff[id] = member;
     }
@@ -518,9 +545,14 @@ export function buildSimulationDelta(
       Object.values(newMatches).some((m) => Boolean(state.nationalTeams?.[m.homeClubId]))
       || appendedFixtures.some((f) => Boolean(f.isInternational))
       || season.offseasonWeek !== checkpoint.prevOffseasonWeek
+      || staffNationalTeamChanged
       || Boolean(season.tournamentDraws && Object.keys(season.tournamentDraws).length > 0)
       || Boolean(season.tournamentHosts && Object.keys(season.tournamentHosts).length > 0)
     );
+  const reviewedTournamentsChanged =
+    (season.nationalCoachReviewedTournaments?.length ?? 0) !== checkpoint.prevReviewedTournamentsLen;
+  const reviewedWindowsChanged =
+    (season.nationalCoachReviewedWindows?.length ?? 0) !== checkpoint.prevReviewedWindowsLen;
 
   return {
     seasonId: season.id,
@@ -549,6 +581,12 @@ export function buildSimulationDelta(
       : {}),
     ...(hasInternationalActivity && state.internationalCycle
       ? { internationalCycle: state.internationalCycle }
+      : {}),
+    ...(reviewedTournamentsChanged && season.nationalCoachReviewedTournaments
+      ? { nationalCoachReviewedTournaments: [...season.nationalCoachReviewedTournaments] }
+      : {}),
+    ...(reviewedWindowsChanged && season.nationalCoachReviewedWindows
+      ? { nationalCoachReviewedWindows: [...season.nationalCoachReviewedWindows] }
       : {}),
     appendedTransfers,
     ...(freeAgentPlayerIds ? { freeAgentPlayerIds } : {}),
@@ -674,6 +712,12 @@ export function applySimulationDelta(
       : {}),
     ...(delta.tournamentHosts !== undefined
       ? { tournamentHosts: delta.tournamentHosts }
+      : {}),
+    ...(delta.nationalCoachReviewedTournaments !== undefined
+      ? { nationalCoachReviewedTournaments: delta.nationalCoachReviewedTournaments }
+      : {}),
+    ...(delta.nationalCoachReviewedWindows !== undefined
+      ? { nationalCoachReviewedWindows: delta.nationalCoachReviewedWindows }
       : {}),
     transfers: nextTransfers,
     freeAgentPlayerIds: delta.freeAgentPlayerIds ?? prevSeason.freeAgentPlayerIds,

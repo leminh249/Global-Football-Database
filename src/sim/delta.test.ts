@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../data/seedData';
 import { currentSeason } from '../domain/selectors';
 import type { GameState } from '../domain/types';
-import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason } from '../test/fixtures';
+import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason, makeStaff } from '../test/fixtures';
 import { generateSquad, generateYouthSquad } from './generation/players';
 import { generateReferees } from './generation/referees';
 import { generateClubStaff } from './generation/staff';
@@ -13,6 +13,7 @@ import { advanceWeek } from './season/advance';
 import { advanceMidseasonWeek } from './season/midseason';
 import { advanceOffseasonWeek } from './season/offseason';
 import { createStandings } from './season/standings';
+import { runStaffMarket } from './transfers/ai';
 import {
   initializeWorldCupQualifiersForSeason,
   registerInternationalCompetitions,
@@ -329,5 +330,139 @@ describe('simulation delta round-trip', () => {
     expect(mainR1).toEqual(workerR1);
     expect(nextMain.internationalCycle).toEqual(workerState.internationalCycle);
     expect(nextMain.nationalTeams).toEqual(workerState.nationalTeams);
+  });
+
+  it('propagates post-tournament national team coach departure and review state through simulation delta', () => {
+    const workerState = makeMiniCareer('delta-wc-coach-exit');
+    const worldCup = makeCompetition({ id: 'competition:fifa-world-cup', type: 'international_tournament' });
+    workerState.competitions[worldCup.id] = worldCup;
+    const season = currentSeason(workerState);
+    season.phase = 'offseason';
+    season.offseasonWeek = 7;
+    season.continentalStages[worldCup.id] = 'complete';
+    season.fixtures.push(makeFixture({
+      id: 'fixture:wc-group',
+      competitionId: worldCup.id,
+      homeClubId: 'nt:senior:country:eng',
+      awayClubId: 'nt:senior:country:fra',
+      isInternational: true,
+      stage: 'group_stage',
+      status: 'completed',
+      matchId: null,
+    }));
+
+    const engCoach = makeStaff({
+      id: 'staff:wc-eng-head',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      nationalityId: 'country:eng',
+      contractUntilSeason: 2030,
+      nationalTeamHistory: [
+        { seasonId: season.id, nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const engAsst = makeStaff({
+      id: 'staff:wc-eng-asst',
+      role: 'assistant',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      nationalityId: 'country:eng',
+      contractUntilSeason: 2030,
+    });
+    workerState.staff[engCoach.id] = engCoach;
+    workerState.staff[engAsst.id] = engAsst;
+    workerState.nationalTeams = {
+      'nt:senior:country:eng': {
+        id: 'nt:senior:country:eng',
+        countryId: 'country:eng',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1850,
+        fifaRank: 4,
+        previousFifaRank: 4,
+        strengthTier: 'strong',
+        headCoachId: engCoach.id,
+        assistantCoachId: engAsst.id,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+    };
+
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    const rng = createRng('delta-wc-review');
+    vi.spyOn(rng, 'chance').mockImplementation((probability) => probability >= 0.5);
+    runStaffMarket(workerState, rng, 'offseason', 7);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+    expect(nextMain.staff[engCoach.id].nationalTeamId).toBeNull();
+    expect(nextMain.nationalTeams).toEqual(workerState.nationalTeams);
+    expect(currentSeason(nextMain).nationalCoachReviewedTournaments).toEqual(
+      currentSeason(workerState).nationalCoachReviewedTournaments,
+    );
+    expect(currentSeason(nextMain).nationalCoachReviewedWindows).toEqual(
+      currentSeason(workerState).nationalCoachReviewedWindows,
+    );
+    expect(nextMain).toEqual(workerState);
+  });
+
+  it('propagates midseason national team coach changes even without international fixtures', () => {
+    const workerState = makeMiniCareer('delta-midseason-nt-coach');
+    const season = currentSeason(workerState);
+    season.phase = 'midseason';
+    season.midseasonWeek = 1;
+    const engCoach = makeStaff({
+      id: 'staff:mid-eng-head',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      nationalityId: 'country:eng',
+      contractUntilSeason: 2030,
+      nationalTeamHistory: [
+        { seasonId: season.id, nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const engAsst = makeStaff({
+      id: 'staff:mid-eng-asst',
+      role: 'assistant',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      nationalityId: 'country:eng',
+      contractUntilSeason: 2030,
+    });
+    workerState.staff[engCoach.id] = engCoach;
+    workerState.staff[engAsst.id] = engAsst;
+    workerState.nationalTeams = {
+      'nt:senior:country:eng': {
+        id: 'nt:senior:country:eng',
+        countryId: 'country:eng',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1850,
+        fifaRank: 4,
+        previousFifaRank: 4,
+        strengthTier: 'strong',
+        headCoachId: engCoach.id,
+        assistantCoachId: engAsst.id,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+    };
+
+    const mainState = structuredClone(workerState);
+    const checkpoint = captureStateCheckpoint(workerState);
+    const rng = createRng('delta-midseason-review');
+    vi.spyOn(rng, 'chance').mockReturnValue(true);
+    runStaffMarket(workerState, rng, 'midseason', 1);
+    const delta = buildSimulationDelta(workerState, checkpoint);
+
+    expect(delta).not.toBeNull();
+    const nextMain = applySimulationDelta(mainState, structuredClone(delta!));
+    expect(nextMain.staff[engCoach.id].nationalTeamId).toBeNull();
+    expect(nextMain.nationalTeams).toEqual(workerState.nationalTeams);
+    expect(nextMain).toEqual(workerState);
   });
 });

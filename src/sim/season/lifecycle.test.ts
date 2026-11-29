@@ -255,6 +255,29 @@ describe('lifecycle', () => {
     expect(history.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
   });
 
+  it('clears nationalTeamId when a national team coach retires and skips retired staff in finalizeSeasonHistory', () => {
+    const retiringNtCoach = makeStaff({
+      id: 'staff:nt-retiring',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      birthDate: '1958-01-01',
+      nationalTeamHistory: [
+        { seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+      ],
+    });
+    const game = gameWith([], [retiringNtCoach]);
+    processRetirements(game, constantRng(0));
+
+    expect(game.staff[retiringNtCoach.id].retired).toBe(true);
+    expect(game.staff[retiringNtCoach.id].nationalTeamId).toBeNull();
+
+    finalizeSeasonHistory(game);
+    expect(game.staff[retiringNtCoach.id].nationalTeamHistory).toEqual([
+      { seasonId: 'season:2024-25', nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+    ]);
+  });
+
   it('naturalizes foreign players probabilistically after 5 continuous seasons at clubs in a host country', () => {
     const braInEng = makePlayer({
       id: 'player:res-5yr',

@@ -14,7 +14,7 @@ import {
 import type { DataTableColumn } from '../../components/ui';
 import { ClubLogo, Flag } from '../../components/domain';
 import { cn, formatMoney, formatSeasonLabel } from '../../domain/format';
-import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
+import { currentSeason, getActiveNationalTeamId, getClubHistorySeasonId } from '../../domain/selectors';
 import type { GameState, StaffAttributes, TeamId } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay, getHonorPlacementMeta } from '../display';
@@ -71,9 +71,11 @@ export function StaffMemberPage() {
 
   const season = currentSeason(game);
   const country = getCountryDisplay(game, member.nationalityId);
-  const club = member.clubId ? getClubDisplay(game, member.clubId) : null;
-  const nationalTeam = member.nationalTeamId ? game.nationalTeams?.[member.nationalTeamId] ?? null : null;
-  const nationalTeamDisplay = member.nationalTeamId ? getClubDisplay(game, member.nationalTeamId) : null;
+  const activeClubId = !member.retired ? member.clubId : null;
+  const activeNationalTeamId = getActiveNationalTeamId(game, member);
+  const club = activeClubId ? getClubDisplay(game, activeClubId) : null;
+  const nationalTeam = activeNationalTeamId ? game.nationalTeams?.[activeNationalTeamId] ?? null : null;
+  const nationalTeamDisplay = activeNationalTeamId ? getClubDisplay(game, activeNationalTeamId) : null;
   const nationalHonors = getStaffNationalHonors(game, member.id);
 
   const clubSeasonId = getClubHistorySeasonId(season);
@@ -83,28 +85,28 @@ export function StaffMemberPage() {
       teamId: row.clubId,
       kind: 'club',
       role: row.role,
-      isCurrent: row.seasonId === clubSeasonId && row.clubId === member.clubId && row.role === member.role,
+      isCurrent: row.seasonId === clubSeasonId && row.clubId === activeClubId && row.role === member.role,
     })),
     ...(member.nationalTeamHistory ?? []).map((row): StaffHistoryRow => ({
       seasonId: row.seasonId,
       teamId: row.nationalTeamId,
       kind: 'national_team',
       role: row.role,
-      isCurrent: row.seasonId === season.id && row.nationalTeamId === member.nationalTeamId,
+      isCurrent: row.seasonId === season.id && row.nationalTeamId === activeNationalTeamId,
     })),
   ];
 
-  if (member.clubId && !rawHistory.some(row => row.kind === 'club' && row.seasonId === clubSeasonId && row.teamId === member.clubId && row.role === member.role)) {
-    rawHistory.push({ seasonId: clubSeasonId, teamId: member.clubId, kind: 'club', role: member.role, isCurrent: true });
+  if (activeClubId && !rawHistory.some(row => row.kind === 'club' && row.seasonId === clubSeasonId && row.teamId === activeClubId && row.role === member.role)) {
+    rawHistory.push({ seasonId: clubSeasonId, teamId: activeClubId, kind: 'club', role: member.role, isCurrent: true });
   }
 
   if (
-    member.nationalTeamId
-    && !rawHistory.some((row) => row.seasonId === season.id && row.teamId === member.nationalTeamId)
+    activeNationalTeamId
+    && !rawHistory.some((row) => row.kind === 'national_team' && row.seasonId === season.id && row.teamId === activeNationalTeamId)
   ) {
     rawHistory.push({
       seasonId: season.id,
-      teamId: member.nationalTeamId,
+      teamId: activeNationalTeamId,
       kind: 'national_team',
       role: member.role,
       isCurrent: true,
@@ -184,12 +186,12 @@ export function StaffMemberPage() {
                 {country.name}
               </span>
               {member.retired ? <Badge tone="neutral">Retired</Badge> : null}
-              {!member.retired && !member.clubId && !member.nationalTeamId ? <Badge tone="warning">Free agent</Badge> : null}
-              {club && member.clubId ? (
+              {!member.retired && !activeClubId && !activeNationalTeamId ? <Badge tone="warning">Free agent</Badge> : null}
+              {club && activeClubId ? (
                 <>
                   <span aria-hidden="true" className="hidden sm:inline">·</span>
                   <Link
-                    to={`/clubs/${member.clubId}`}
+                    to={`/clubs/${activeClubId}`}
                     className="inline-flex items-center gap-1.5 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-strong)]"
                   >
                     <ClubLogo club={club} size={18} />

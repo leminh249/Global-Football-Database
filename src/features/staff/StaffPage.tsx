@@ -14,7 +14,7 @@ import {
 import type { DataTableColumn } from '../../components/ui';
 import { formatMoney } from '../../domain/format';
 import { getStaffOverallRating } from '../../domain/ratings';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getActiveNationalTeamId } from '../../domain/selectors';
 import type { Staff } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
@@ -203,13 +203,14 @@ export function StaffPage() {
       key: 'club',
       header: 'Team',
       render: (member) => {
-        if (member.nationalTeamId) {
-          const nt = game.nationalTeams?.[member.nationalTeamId];
-          const ntDisplay = getClubDisplay(game, member.nationalTeamId);
+        const activeNtId = getActiveNationalTeamId(game, member);
+        if (activeNtId) {
+          const nt = game.nationalTeams?.[activeNtId];
+          const ntDisplay = getClubDisplay(game, activeNtId);
           const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
           return (
             <Link
-              to={`/national-teams/${member.nationalTeamId}`}
+              to={`/national-teams/${activeNtId}`}
               className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
             >
               {ntCountry ? <Flag country={ntCountry} width={20} /> : null}

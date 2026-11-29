@@ -1,3 +1,4 @@
+import { getActiveNationalTeamId } from '../domain/selectors';
 import { isNationalTeamId, nationalTeamIdFor } from '../domain/teams';
 import type {
   ClubId,
@@ -898,8 +899,9 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
   // Include nationalTeamId & nationalTeamHistory for staff
   const staffSeasonTeamSets = new Map<StaffId, Set<string>>();
   for (const member of Object.values(state.staff)) {
-    if (member.nationalTeamId) {
-      addStaffTeam(member.id, member.nationalTeamId);
+    const activeNtId = getActiveNationalTeamId(state, member);
+    if (activeNtId) {
+      addStaffTeam(member.id, activeNtId);
     }
     for (const entry of member.nationalTeamHistory ?? []) {
       addStaffTeam(member.id, entry.nationalTeamId);

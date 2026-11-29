@@ -23,7 +23,7 @@ import type {
 import type { Rng } from '../rng';
 import { ensureNationalTeamStaff } from '../international/staff';
 import { reviewNationalCoachesInWindow } from '../international/coachReview';
-import { ensureClubStaff } from '../season/lifecycle';
+import { ensureClubStaff, removeUpcomingClubHistory } from '../season/lifecycle';
 import { sortStandings } from '../season/standings';
 
 type PositionGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
@@ -961,6 +961,7 @@ export function runStaffMarket(
         const sellerList = staffByClub.get(fromClubId) ?? [];
         staffByClub.set(fromClubId, sellerList.filter((s) => s.id !== candidate!.id));
 
+        removeUpcomingClubHistory(candidate, season, fromClubId);
         candidate.clubId = clubId;
         candidate.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role });
         staff.push(candidate);
@@ -1026,6 +1027,7 @@ export function runStaffMarket(
       poachedNationalCoachIds.add(replacement.id);
     }
 
+    removeUpcomingClubHistory(headCoach, season, clubId);
     headCoach.clubId = null;
     if (!season.freeAgentStaffIds.includes(headCoach.id)) {
       season.freeAgentStaffIds.push(headCoach.id);
@@ -1042,6 +1044,7 @@ export function runStaffMarket(
       const sellerList = staffByClub.get(replacementFromClubId) ?? [];
       staffByClub.set(replacementFromClubId, sellerList.filter((s) => s.id !== replacement!.id));
 
+      removeUpcomingClubHistory(replacement, season, replacementFromClubId);
       replacement.clubId = clubId;
       replacement.clubHistory.push({ seasonId: getClubHistorySeasonId(season), clubId, role: 'head_coach' });
       staff.push(replacement);

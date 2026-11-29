@@ -612,3 +612,48 @@ it.each(['midseason', 'offseason'] as const)('records staff hiring in the correc
  runStaffMarket(game, createRng('staff-market'), window);
  expect(coach.clubHistory).toContainEqual({ seasonId: window === 'offseason' ? 'season:2026-27' : 'season:2025-26', clubId: clubA.id, role: 'head_coach' });
 });
+
+it('removes unstarted next-season clubHistory when a coach leaves a club during offseason', () => {
+  const game = gameWith(22, 22);
+  game.seasons[0].phase = 'offseason';
+  game.seasons[0].offseasonWeek = 3;
+  const oldCoach = makeStaff({
+    id: 'staff:departing-club-coach',
+    clubId: clubA.id,
+    role: 'head_coach',
+    clubHistory: [
+      { seasonId: 'season:2025-26', clubId: clubA.id, role: 'head_coach' },
+      { seasonId: 'season:2026-27', clubId: clubA.id, role: 'head_coach' },
+    ],
+  });
+  const clubBCoach = makeStaff({
+    id: 'staff:club-b-coach',
+    clubId: clubB.id,
+    role: 'head_coach',
+  });
+  const replacement = makeStaff({
+    id: 'staff:free-replacement',
+    clubId: null,
+    role: 'head_coach',
+  });
+  game.staff[oldCoach.id] = oldCoach;
+  game.staff[clubBCoach.id] = clubBCoach;
+  game.staff[replacement.id] = replacement;
+  game.seasons[0].freeAgentStaffIds = [replacement.id];
+
+  const rng = createRng('sack-offseason');
+  let sacked = false;
+  rng.chance = (p) => {
+    if (p === 0.08 && !sacked) {
+      sacked = true;
+      return true;
+    }
+    return false;
+  };
+  runStaffMarket(game, rng, 'offseason', 3);
+
+  expect(game.staff[oldCoach.id].clubId).toBeNull();
+  expect(game.staff[oldCoach.id].clubHistory).toEqual([
+    { seasonId: 'season:2025-26', clubId: clubA.id, role: 'head_coach' },
+  ]);
+});

@@ -1,8 +1,9 @@
 import { loadCountries, loadNamePools } from '../../data/seedData';
 import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
-import { currentSeason } from '../../domain/selectors';
+import { currentSeason, getActiveNationalTeamId, getClubHistorySeasonId } from '../../domain/selectors';
 import type {
+  ClubId,
   GameState,
   Player,
   PlayerAttributes,
@@ -158,6 +159,14 @@ export function developPlayers(state: GameState, rng: Rng, players?: readonly Pl
   }
 }
 
+export function removeUpcomingClubHistory(staff: Staff, season: Season, clubId: ClubId): void {
+  if (season.phase !== 'offseason' || season.offseasonWeek <= 0) return;
+  const upcomingSeasonId = getClubHistorySeasonId(season);
+  staff.clubHistory = staff.clubHistory.filter(
+    (entry) => !(entry.seasonId === upcomingSeasonId && entry.clubId === clubId),
+  );
+}
+
 export function processContracts(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
@@ -186,6 +195,7 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
       staff.contractUntilSeason = season.year + 2 + rng.int(0, 2);
       staff.salary = Math.round(staff.salary * 1.1);
     } else {
+      removeUpcomingClubHistory(staff, season, staff.clubId);
       staff.clubId = null;
       pushUnique(season.freeAgentStaffIds, staff.id);
     }
@@ -214,8 +224,10 @@ export function processRetirements(state: GameState, rng: Rng, players?: readonl
     if (!staff || staff.retired) continue;
     if (getAge(staff.birthDate, onDate) < STAFF_RETIREMENT_AGE) continue;
 
+    if (staff.clubId) removeUpcomingClubHistory(staff, season, staff.clubId);
     staff.retired = true;
     staff.clubId = null;
+    staff.nationalTeamId = null;
     removeId(season.freeAgentStaffIds, staff.id);
   }
 }
@@ -511,7 +523,7 @@ export function finalizeSeasonHistory(state: GameState, players?: readonly Playe
 
   for (const id of Object.keys(state.staff).sort()) {
     const staff = state.staff[id];
-    if (!staff) continue;
+    if (!staff || staff.retired) continue;
     if (staff.clubId !== null) {
       const exists = staff.clubHistory.some((history) => (
         history.seasonId === season.id && history.clubId === staff.clubId
@@ -524,11 +536,12 @@ export function finalizeSeasonHistory(state: GameState, players?: readonly Playe
         });
       }
     }
-    if (staff.nationalTeamId) {
+    const activeNtId = getActiveNationalTeamId(state, staff);
+    if (activeNtId) {
       const ntHistory = staff.nationalTeamHistory ?? [];
       const ntExists = ntHistory.some((history) => (
         history.seasonId === season.id
-        && history.nationalTeamId === staff.nationalTeamId
+        && history.nationalTeamId === activeNtId
         && history.role === staff.role
       ));
       if (!ntExists) {
@@ -536,7 +549,7 @@ export function finalizeSeasonHistory(state: GameState, players?: readonly Playe
           ...ntHistory,
           {
             seasonId: season.id,
-            nationalTeamId: staff.nationalTeamId,
+            nationalTeamId: activeNtId,
             role: staff.role,
           },
         ];

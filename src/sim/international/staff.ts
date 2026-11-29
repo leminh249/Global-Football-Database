@@ -13,6 +13,7 @@ import type {
   StaffId,
 } from '../../domain/types';
 import { generatePersonName } from '../generation/names';
+import { removeUpcomingClubHistory } from '../season/lifecycle';
 import { foreignCoachSourceWeights, getNationalCoachPolicy } from './coachPolicy';
 import type { Rng } from '../rng';
 
@@ -173,6 +174,8 @@ function tryHireExistingStaff(
   if (!chosen) return null;
 
   const previousClubId = chosen.clubId;
+  const season = state.seasons.find((s) => s.id === state.currentSeasonId);
+  if (previousClubId && season) removeUpcomingClubHistory(chosen, season, previousClubId);
   chosen.clubId = null;
   chosen.nationalTeamId = team.id;
   chosen.contractUntilSeason = seasonYear + rng.int(2, 4);
@@ -183,7 +186,6 @@ function tryHireExistingStaff(
   ];
 
   // Remove from current season freeAgentStaffIds if present
-  const season = state.seasons.find((s) => s.id === state.currentSeasonId);
   if (season) {
     const idx = season.freeAgentStaffIds.indexOf(chosen.id);
     if (idx >= 0) season.freeAgentStaffIds.splice(idx, 1);
@@ -301,12 +303,16 @@ export function processNationalStaffContracts(
 ): void {
   if (!state.nationalTeams) return;
 
+  const departedIds = new Set<StaffId>();
+  const assignedStaffIds = new Set<StaffId>();
+
   for (const team of Object.values(state.nationalTeams)) {
     for (const key of ['headCoachId', 'assistantCoachId'] as const) {
       const staffId = team[key];
       if (!staffId) continue;
       const member = state.staff[staffId];
       if (!member || member.retired) {
+        if (member) member.nationalTeamId = null;
         team[key] = null;
         continue;
       }
@@ -314,13 +320,23 @@ export function processNationalStaffContracts(
         // 50% renewal if active, else move on and let ensureNationalTeamStaff hire new staff
         if (team.active && rng.chance(0.5)) {
           member.contractUntilSeason = seasonYear + rng.int(2, 4);
+          assignedStaffIds.add(member.id);
         } else {
           member.nationalTeamId = null;
           team[key] = null;
+          departedIds.add(member.id);
         }
+      } else {
+        assignedStaffIds.add(member.id);
       }
     }
   }
 
-  ensureNationalTeamStaff(state, rng, seasonYear);
+  for (const member of Object.values(state.staff)) {
+    if (member.nationalTeamId && (member.retired || !assignedStaffIds.has(member.id))) {
+      member.nationalTeamId = null;
+    }
+  }
+
+  ensureNationalTeamStaff(state, rng, seasonYear, departedIds);
 }
