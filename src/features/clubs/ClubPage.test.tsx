@@ -114,6 +114,17 @@ describe('ClubPage', () => {
     expect(screen.getByText('2025/26 · Mini League')).toBeInTheDocument();
   });
 
+  it('shows the wage room left after payroll', () => {
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Wage room')).toBeInTheDocument();
+    expect(screen.getByText('€700k')).toBeInTheDocument();
+  });
+
   it('allows switching between senior squad and U19 academy tabs', () => {
     render(
       <MemoryRouter initialEntries={['/clubs/club:a']}>

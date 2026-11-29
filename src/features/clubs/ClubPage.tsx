@@ -614,6 +614,11 @@ export function ClubPage() {
         <StatCard label="Transfer budget" value={formatMoney(club.transferBudget)} detail="Available funds" />
         <StatCard label="Wage budget" value={formatMoney(club.wageBudget)} detail="Weekly ceiling" />
         <StatCard
+          label="Wage room"
+          value={formatMoney(Math.max(0, club.wageBudget - payroll))}
+          detail="Weekly headroom"
+        />
+        <StatCard
           label="Strength"
           value={<ClubStrengthBadge club={club} />}
           detail={`Tier ${club.tier} · Reputation ${club.reputation}`}
