@@ -1,0 +1,138 @@
+import { describe, expect, it } from 'vitest';
+import type { InternationalCycleState, NationalTeam } from '../../domain/types';
+import { makeCompetition, makeCountry, makeFixture, makeGameState, makeSeason, makeStanding } from '../../test/fixtures';
+import { getTournamentTeamIds } from './participants';
+import { getConfirmedQualifierTeams } from './qualifiers';
+
+function setup(year = 2025) {
+  const season = makeSeason({ year });
+  const cycle: InternationalCycleState = {
+    targetWorldCupYear: 2026, worldCupHostId: null, lastHostConfederationIndex: -1,
+    qualifierStandings: {}, qualifierGroups: {}, playoffParticipants: [], playoffWinners: [],
+    completedTournaments: {},
+  };
+  const nationalTeams = Object.fromEntries(Array.from({ length: 10 }, (_, i) => {
+    const id = `nt:senior:country:${i}`;
+    return [id, { id, countryId: `country:${i}`, active: true, tier: 'senior', fifaRank: i + 1 } as NationalTeam];
+  }));
+  const countries = Object.fromEntries(Object.values(nationalTeams).map((team) => [
+    team.countryId, makeCountry({ id: team.countryId, confederation: 'CONMEBOL' }),
+  ]));
+  const game = makeGameState({ seasons: [season], currentSeasonId: season.id, nationalTeams, countries, internationalCycle: cycle });
+  return { game, season, cycle, ids: Object.keys(nationalTeams) };
+}
+
+describe('getTournamentTeamIds', () => {
+  it('shows locked direct qualifiers and playoff winners before fixtures, without projected entrants', () => {
+    const { game, season, cycle, ids } = setup();
+    cycle.qualifierDirectQualified = { UEFA: [ids[0]] };
+    cycle.playoffWinners = [ids[1]];
+    cycle.qualifierPlayoffCandidate = { AFC: ids[2] };
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([ids[0], ids[1]]);
+  });
+
+  it('lists hosts first, automatically qualified and without duplicates, including during OST', () => {
+    const { game, season, cycle, ids } = setup();
+    season.phase = 'offseason';
+    season.tournamentHosts = { 'competition:fifa-world-cup': [ids[2], ids[1]] };
+    cycle.qualifierDirectQualified = { UEFA: [ids[0], ids[1]] };
+    cycle.playoffWinners = [ids[0]];
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([ids[2], ids[1], ids[0]]);
+  });
+
+  it('shows a mathematically secured direct berth while the group is still playing', () => {
+    const { game, season, cycle, ids } = setup();
+    const compId = 'competition:wcq-conmebol';
+    cycle.qualifierGroups[compId] = { A: ids };
+    season.standings[compId] = ids.map((clubId, i) => makeStanding({
+      competitionId: compId, clubId, group: 'A', played: 17, points: i === 0 ? 40 : 10,
+    }));
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([ids[0]]);
+  });
+
+  it('does not treat provisional leaders or advancement to round two as qualification', () => {
+    const { game, season, cycle, ids } = setup();
+    const compId = 'competition:wcq-conmebol';
+    cycle.qualifierGroups[compId] = { A: ids };
+    season.standings[compId] = ids.map((clubId, i) => makeStanding({
+      competitionId: compId, clubId, group: 'A', played: 1, points: i === 0 ? 3 : 0,
+    }));
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([]);
+  });
+
+  it('recognizes a secured best-group-winner berth when the quota cuts across groups', () => {
+    const { game, season, cycle, ids } = setup();
+    const compId = 'competition:wcq-concacaf';
+    cycle.qualifierGroups[compId] = { A: ids.slice(0, 2), B: ids.slice(2, 4), C: ids.slice(4, 6), D: ids.slice(6, 8) };
+    season.standings[compId] = ids.slice(0, 8).map((clubId, i) => makeStanding({
+      competitionId: compId, clubId, group: ['A', 'B', 'C', 'D'][Math.floor(i / 2)], played: i < 2 ? 2 : 1, points: i === 0 ? 6 : i === 1 ? 0 : 1,
+    }));
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([ids[0]]);
+  });
+
+  it.each(['competition:uefa-euro', 'competition:conmebol-copa-america'])('shows confirmed continental berths for %s', (competitionId) => {
+    const { game, season, cycle, ids } = setup(2027);
+    cycle.continentalQualifiers = { UEFA: [ids[0]], CONMEBOL: [ids[0]] };
+    expect(getTournamentTeamIds(game, season, competitionId)).toEqual([ids[0]]);
+  });
+
+  it('reserves automatic host places before confirming continental qualification', () => {
+    const { game, season, cycle, ids } = setup(2027);
+    cycle.continentalQualifiers = { CONMEBOL: ids };
+    expect(getConfirmedQualifierTeams(game, season, 'CONMEBOL', true, ['host-outside-ranked-field'])).toEqual(ids.slice(0, 9));
+  });
+
+  it('shows the direct-entry field for youth championships with no separate qualifier', () => {
+    const { game, season, ids } = setup();
+    for (const team of Object.values(game.nationalTeams!)) team.tier = 'u20';
+    const id = 'competition:conmebol-u20-championship';
+    expect(getTournamentTeamIds(game, season, id)).toEqual(ids);
+  });
+
+  it('excludes World Cup participants from the regional direct-entry field', () => {
+    const { game, season, ids } = setup();
+    Object.values(game.nationalTeams!).forEach((team, i) => {
+      team.countryId = ['country:vie', 'country:tha', 'country:idn', 'country:mas', 'country:sgp', 'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru'][i];
+      game.countries[team.countryId] = makeCountry({ id: team.countryId, confederation: 'AFC' });
+    });
+    game.competitions['competition:fifa-world-cup'] = makeCompetition({ id: 'competition:fifa-world-cup' });
+    season.competitionClubs['competition:fifa-world-cup'] = [ids[0], ids[1]];
+    const field = getTournamentTeamIds(game, season, 'competition:aff-championship');
+    expect(field).not.toContain(ids[0]);
+    expect(field).not.toContain(ids[1]);
+    expect(field).toHaveLength(8);
+  });
+
+  it('limits U20 qualification to the confederation quota and tournament year', () => {
+    const { game, season, cycle, ids } = setup(2026);
+    for (const team of Object.values(game.nationalTeams!)) team.tier = 'u20';
+    cycle.u20Qualifiers = { 'CONMEBOL:2027': ids, 'UEFA:2029': [ids[9]] };
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-u20-world-cup')).toEqual(ids.slice(0, 4));
+  });
+
+  it('shows U20 teams securing berths through the continental knockout rounds before the final', () => {
+    const { game, season, ids } = setup(2026);
+    for (const team of Object.values(game.nationalTeams!)) team.tier = 'u20';
+    game.seasons.unshift(makeSeason({ id: 'previous', year: 2025, phase: 'offseason', fixtures: [
+      makeFixture({ competitionId: 'competition:conmebol-u20-championship', stage: 'semi_final', homeClubId: ids[0], awayClubId: ids[1] }),
+      makeFixture({ competitionId: 'competition:conmebol-u20-championship', stage: 'semi_final', homeClubId: ids[2], awayClubId: ids[3] }),
+    ] }));
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-u20-world-cup')).toEqual(ids.slice(0, 4));
+  });
+
+  it('uses a revealed draw before OST fixtures are generated', () => {
+    const { game, season, ids } = setup();
+    season.tournamentDraws = { 'competition:aff-championship': { hosts: [], groups: { A: [ids[0]] } } };
+    expect(getTournamentTeamIds(game, season, 'competition:aff-championship')).toEqual([ids[0]]);
+  });
+
+  it('preserves registered teams, historical seasons and qualification competitions', () => {
+    const { game, season, cycle, ids } = setup();
+    season.competitionClubs['competition:fifa-world-cup'] = [ids[3]];
+    cycle.qualifierDirectQualified = { UEFA: [ids[0]] };
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-world-cup')).toEqual([ids[3]]);
+    expect(getTournamentTeamIds(game, makeSeason({ id: 'old', year: 2021 }), 'competition:fifa-world-cup')).toEqual([]);
+    expect(getTournamentTeamIds(game, season, 'competition:wcq-uefa')).toEqual([]);
+    expect(getTournamentTeamIds(game, season, 'competition:uefa-euro')).toEqual([]);
+  });
+});

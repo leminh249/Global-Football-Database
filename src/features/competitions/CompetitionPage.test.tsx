@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import userEvent from '@testing-library/user-event';
@@ -59,6 +59,35 @@ beforeEach(() => {
 });
 
 describe('CompetitionPage', () => {
+  it('shows hosts and confirmed qualifiers in Teams before OST fixtures, then updates when another team qualifies', () => {
+    const wc = makeCompetition({ id: 'competition:fifa-world-cup', name: 'FIFA World Cup', type: 'international_tournament', countryId: null });
+    const ids = ['nt:senior:country:eng', 'nt:senior:country:fra', 'nt:senior:country:ger'];
+    const countries = [england, makeCountry({ id: 'country:fra', name: 'France' }), makeCountry({ id: 'country:ger', name: 'Germany' })];
+    const selected = makeSeason({ year: 2025, phase: 'offseason', tournamentHosts: { [wc.id]: [ids[0]] } });
+    const career = makeGameState({
+      competitions: { [wc.id]: wc }, seasons: [selected], currentSeasonId: selected.id,
+      countries: Object.fromEntries(countries.map((country) => [country.id, country])),
+      nationalTeams: Object.fromEntries(countries.map((country, index) => [ids[index], {
+        id: ids[index], countryId: country.id, tier: 'senior', active: true, fifaRank: index + 1,
+      } as NationalTeam])),
+      internationalCycle: { targetWorldCupYear: 2026, worldCupHostId: ids[0], lastHostConfederationIndex: 0,
+        qualifierStandings: {}, qualifierGroups: {}, playoffParticipants: [], playoffWinners: [], completedTournaments: {},
+        qualifierDirectQualified: { UEFA: [ids[1]] },
+      },
+    });
+    useCareerStore.setState({ career });
+    render(<MemoryRouter initialEntries={[`/competitions/${wc.id}?tab=clubs`]}>
+      <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+    </MemoryRouter>);
+    expect(screen.getByRole('link', { name: /England.*Host/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /France/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Germany/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Teams' }));
+    // A store update from simulation makes later qualification visible immediately.
+    const latest = { ...career, internationalCycle: { ...career.internationalCycle!, qualifierDirectQualified: { UEFA: [ids[1], ids[2]] } } };
+    act(() => useCareerStore.setState({ career: latest }));
+    expect(screen.getByRole('link', { name: /Germany/ })).toBeInTheDocument();
+  });
   it('searches participating clubs and filters home and away fixtures instead of rounds', async () => {
     const c = makeClub({ id: 'club:c', name: 'Gamma' });
     const fixtures = [

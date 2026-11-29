@@ -7,6 +7,7 @@ import { INTERNATIONAL_COMPETITIONS } from './competitions';
 import { seedFifaPoints } from './rankings';
 import {
   advanceSummerTournamentStages,
+  ensureSummerTournamentHosts,
   initializeSummerTournaments,
   revealSummerTournamentDraws,
 } from './tournaments';
@@ -390,6 +391,41 @@ describe('sim/international/tournaments', () => {
 
 describe('sim/international/tournaments early draw', () => {
   const WC = 'competition:fifa-world-cup';
+
+  it('announces stable hosts before the draw and automatically admits a host outside the qualified field', () => {
+    const state = makeTournamentState(2027, 160);
+    const season = state.seasons[0];
+    const euro = 'competition:uefa-euro';
+    const teams = Object.values(state.nationalTeams!).filter((team) => team.active && team.tier === 'senior' && state.countries[team.countryId]?.confederation === 'UEFA');
+    const hostId = teams[teams.length - 1].id;
+    season.tournamentHosts = { [euro]: [hostId] };
+    ensureSummerTournamentHosts(state, season);
+    const announced = structuredClone(season.tournamentHosts);
+    ensureSummerTournamentHosts(state, season);
+    expect(season.tournamentHosts).toEqual(announced);
+    expect(season.tournamentDraws).toBeUndefined();
+    expect(season.fixtures).toHaveLength(0);
+
+    revealSummerTournamentDraws(state, season, createRng('early-host'));
+    expect(season.tournamentDraws![euro].hosts).toEqual([hostId]);
+    expect(Object.values(season.tournamentDraws![euro].groups).flat()).toContain(hostId);
+    initializeSummerTournaments(state, season, createRng('later-host'));
+    expect(season.competitionClubs[euro]).toHaveLength(24);
+    expect(season.competitionClubs[euro]).toContain(hostId);
+    expect(season.tournamentHosts![euro]).toEqual([hostId]);
+  });
+
+  it('keeps announced U20 hosts when the youth World Cup starts', () => {
+    const state = makeTournamentState(2026, 160);
+    const season = state.seasons[0];
+    const id = 'competition:fifa-u20-world-cup';
+    ensureSummerTournamentHosts(state, season);
+    const hosts = [...season.tournamentHosts![id]];
+    expect(hosts.length).toBeGreaterThan(0);
+    initializeSummerTournaments(state, season, createRng('u20-start'));
+    expect(season.tournamentHosts![id]).toEqual(hosts);
+    for (const host of hosts) expect(season.competitionClubs[id]).toContain(host);
+  });
 
   it('reveals World Cup hosts and groups without creating fixtures', () => {
     const state = makeTournamentState(2025, 160);

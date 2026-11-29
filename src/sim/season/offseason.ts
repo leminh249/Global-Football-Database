@@ -24,6 +24,7 @@ import {
   syncQualifierStandingsToCycle,
 } from '../international';
 import { createRng } from '../rng';
+import { ensureSummerTournamentHosts } from '../international/tournaments';
 import { initializeContinentalCompetitions } from '../schedule/continental';
 import { advanceClubWorldCup, initializeClubWorldCup } from '../schedule/clubWorldCup';
 import { initializeDomesticCups } from '../schedule/cup';
@@ -410,6 +411,7 @@ export function startNextSeason(state: GameState): Season {
       nextSeason,
       createRng(`${state.seed}:${nextSeasonId}:wcq`),
     );
+    ensureSummerTournamentHosts(state, nextSeason);
   }
   state.updatedAt = new Date().toISOString();
   return nextSeason;

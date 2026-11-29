@@ -1437,6 +1437,101 @@ export function getQualifierDetailedStatuses(
   return statuses;
 }
 
+/** Only guaranteed group places count; equal points still leave the tie-break open. */
+function getSecuredGroupBerths(
+  groups: Record<string, NationalTeamId[]>,
+  standings: Standing[],
+  quota: number,
+  singleRoundRobin: boolean,
+  excluded: ReadonlySet<string> = new Set(),
+): NationalTeamId[] {
+  const entries = Object.values(groups).filter((members) => members.some((id) => !excluded.has(id)));
+  if (entries.length === 0) return [];
+  const rows = new Map(standings.map((row) => [row.clubId, row]));
+  const minGroupSize = Math.min(...entries.map((members) => members.length));
+  return entries.flatMap((members) => {
+    const eligible = members.filter((id) => !excluded.has(id));
+    const matches = (members.length - 1) * (singleRoundRobin ? 1 : 2);
+    return eligible.filter((id) => {
+      const row = rows.get(id);
+      if (!row) return false;
+      const worstPlace = 1 + members.filter((other) => {
+        if (other === id) return false;
+        const rival = rows.get(other);
+        return !rival || rival.points + Math.max(0, matches - rival.played) * 3 >= row.points;
+      }).length;
+      // Group-tier ranking puts every higher tier ahead, then compares the same tier.
+      const minimumPoints = Math.max(0, row.points - (members.length - minGroupSize) * (singleRoundRobin ? 1 : 2) * 3);
+      const worstOverallPlace = entries.reduce((sum, group) => {
+        const rivals = group.filter((team) => !excluded.has(team));
+        let ahead = Math.min(worstPlace, rivals.length);
+        if (group !== members && rivals.length >= worstPlace) {
+          const totalMatches = (group.length - 1) * (singleRoundRobin ? 1 : 2);
+          const canMatchPoints = rivals.some((id) => {
+            const rival = rows.get(id);
+            return !rival || rival.points + Math.max(0, totalMatches - rival.played) * 3 >= minimumPoints;
+          });
+          if (!canMatchPoints) ahead -= 1;
+        }
+        return sum + ahead;
+      }, 0);
+      return worstOverallPlace <= quota;
+    });
+  });
+}
+
+export function getConfirmedQualifierTeams(
+  state: GameState,
+  season: Season,
+  conf: Confederation,
+  continental = false,
+  tournamentHosts: readonly NationalTeamId[] = [],
+): NationalTeamId[] {
+  const cycle = state.internationalCycle;
+  if (!cycle) return [];
+  const compId = WCQ_COMPETITION_BY_CONFEDERATION[conf];
+  const r1Groups = cycle.qualifierRound1Groups?.[compId] ?? cycle.qualifierGroups[compId] ?? {};
+  const hostSet = new Set(getWorldCupHostIds(state));
+  const teams = Object.values(r1Groups).flat();
+  const format = getRound1Format(conf, teams.length, teams.filter((id) => !hostSet.has(id)).length, cycle.targetWorldCupYear <= 2026);
+  const stage = cycle.qualifierStage?.[compId] ?? 'round1';
+  if (continental) {
+    const quota = Math.max(0, CONTINENTAL_CUP_QUOTA[conf].targetTeams - tournamentHosts.length);
+    const excluded = new Set(tournamentHosts);
+    const locked = cycle.continentalQualifiers?.[conf];
+    if (locked) return locked.filter((id) => !excluded.has(id)).slice(0, quota);
+    const rows = stage === 'round1' ? season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [] : cycle.qualifierRound1Standings?.[compId] ?? [];
+    return getSecuredGroupBerths(r1Groups, rows, quota, format.singleRoundRobin, excluded);
+  }
+  const confirmed = cycle.qualifierDirectQualified?.[conf] ?? [];
+  const direct = getConfederationDirectSlots(conf, getHostConfederationCounts(state));
+  const r2Groups = cycle.qualifierRound2Groups?.[compId];
+  if (stage === 'round2' && r2Groups && Object.keys(r2Groups).length > 0) {
+    return [...new Set([...confirmed, ...getSecuredGroupBerths(r2Groups, season.standings[compId] ?? cycle.qualifierRound2Standings?.[compId] ?? [], direct, false, hostSet)])];
+  }
+  if (stage !== 'round1' || (format.usesTwoRounds && conf !== 'UEFA')) return confirmed;
+  const rows = season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [];
+  // UEFA group winners qualify directly; other multiround groups only advance.
+  const quota = format.usesTwoRounds ? Math.min(direct, Object.keys(r1Groups).length) : direct;
+  if (format.usesTwoRounds) {
+    const byId = new Map(rows.map((row) => [row.clubId, row]));
+    const securedWinners = Object.values(r1Groups).slice(0, quota).flatMap((members) => {
+      const matches = (members.length - 1) * (format.singleRoundRobin ? 1 : 2);
+      const eligible = members.filter((id) => !hostSet.has(id));
+      return eligible.filter((id) => {
+        const row = byId.get(id);
+        return row && eligible.every((other) => {
+          if (other === id) return true;
+          const rival = byId.get(other);
+          return rival && row.points > rival.points + Math.max(0, matches - rival.played) * 3;
+        });
+      });
+    });
+    return [...new Set([...confirmed, ...securedWinners])];
+  }
+  return [...new Set([...confirmed, ...getSecuredGroupBerths(r1Groups, rows, quota, format.singleRoundRobin, hostSet)])];
+}
+
 export function getQualifierTeamStatuses(
   state: GameState,
   season: Season,

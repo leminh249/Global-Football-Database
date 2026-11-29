@@ -36,3 +36,13 @@ describe('lightweight name pool loader', () => {
     }
   });
 });
+
+describe('name capitalization', () => {
+  it('starts every first and last name with an uppercase letter', () => {
+    for (const pool of Object.values(loadFromSeed())) {
+      for (const name of [...pool.firstNames, ...pool.lastNames]) {
+        expect(name, `${pool.countryId} name: ${name}`).toMatch(/^\p{Lu}/u);
+      }
+    }
+  });
+});

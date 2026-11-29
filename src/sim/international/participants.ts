@@ -1,0 +1,46 @@
+import { SANCTIONED_COUNTRIES } from '../../domain/constants';
+import type { CompetitionId, GameState, NationalTeamId, Season } from '../../domain/types';
+import { getSummerTournamentsForYear, U20_WORLD_CUP_SLOTS, WCQ_COMPETITION_BY_CONFEDERATION } from './competitions';
+import { getConfirmedQualifierTeams } from './qualifiers';
+import { getDirectTournamentParticipants, getSummerTournamentHostIds } from './tournaments';
+
+/** Read-only preview: never use the seeding fallback to invent qualification. */
+export function getTournamentTeamIds(state: GameState, season: Season, competitionId: CompetitionId): NationalTeamId[] {
+  const registered = season.competitionClubs[competitionId];
+  if (registered?.length) return registered;
+  const draw = season.tournamentDraws?.[competitionId];
+  if (draw) return [...new Set([...draw.hosts, ...Object.values(draw.groups).flat()])];
+  if (season.id !== state.currentSeasonId) return registered ?? [];
+  const spec = getSummerTournamentsForYear(season.year + 1).find((entry) => entry.competitionId === competitionId);
+  if (!spec) return registered ?? [];
+  const hosts = getSummerTournamentHostIds(state, season, spec);
+  let qualified: NationalTeamId[] = [];
+  const cycle = state.internationalCycle;
+  if (spec.kind === 'world_cup' && cycle?.targetWorldCupYear === season.year + 1) {
+    qualified = [...Object.keys(WCQ_COMPETITION_BY_CONFEDERATION).flatMap((conf) =>
+      getConfirmedQualifierTeams(state, season, conf as keyof typeof WCQ_COMPETITION_BY_CONFEDERATION)), ...cycle.playoffWinners];
+  } else if (spec.kind === 'continental' && spec.confederation) {
+    qualified = getConfirmedQualifierTeams(state, season, spec.confederation, true, hosts);
+  } else if (spec.kind === 'regional' || spec.kind === 'u20_continental') {
+    qualified = getDirectTournamentParticipants(state, season, spec);
+  } else if (spec.kind === 'u20_world_cup') {
+    qualified = Object.entries(U20_WORLD_CUP_SLOTS).flatMap(([conf, quota]) => {
+      const confHosts = hosts.filter((id) => state.countries[state.nationalTeams?.[id]?.countryId ?? '']?.confederation === conf);
+      const available = Math.max(0, quota - confHosts.length);
+      const locked = cycle?.u20Qualifiers?.[`${conf}:${season.year + 1}`];
+      if (locked) return locked.filter((id) => !hosts.includes(id)).slice(0, available);
+      const continental = getSummerTournamentsForYear(season.year).find((entry) => entry.kind === 'u20_continental' && entry.confederation === conf);
+      const previous = state.seasons.find((entry) => entry.year + 1 === season.year);
+      // Reaching a knockout round guarantees its worst finishing position.
+      return (previous?.fixtures ?? []).filter((fixture) => fixture.competitionId === continental?.competitionId
+        && ((fixture.stage === 'semi_final' && available >= 4)
+          || (fixture.stage === 'final' && available >= 2)))
+        .flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId])
+        .filter((id) => !hosts.includes(id));
+    });
+  }
+  return [...new Set([...hosts, ...qualified])].filter((id) => {
+    const team = state.nationalTeams?.[id];
+    return team?.active && !SANCTIONED_COUNTRIES.has(team.countryId);
+  }).slice(0, spec.targetTeams);
+}

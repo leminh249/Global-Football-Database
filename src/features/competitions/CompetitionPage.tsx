@@ -27,12 +27,15 @@ import type {
 } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
 import { isNationalTeamId } from '../../domain/teams';
+import { getTournamentTeamIds } from '../../sim/international/participants';
+import { getSummerTournamentHostIds } from '../../sim/international/tournaments';
 import {
   getBestRankedTierRows,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpec,
   getWcqRound1Fixtures,
   getWorldCupHostIds,
+  getSummerTournamentsForYear,
   isDrawnTournament,
   isInternationalCompetition,
   type BestRankedRow,
@@ -1104,14 +1107,18 @@ function ClubsPanel({
   season: Season;
   competition: Competition;
 }) {
-  const clubIds = season.competitionClubs[competition.id] ?? [];
+  const clubIds = getTournamentTeamIds(game, season, competition.id);
+  const spec = getSummerTournamentsForYear(season.year + 1).find((entry) => entry.competitionId === competition.id);
+  const hosts = new Set(spec && season.id === game.currentSeasonId
+    ? getSummerTournamentHostIds(game, season, spec)
+    : season.tournamentHosts?.[competition.id] ?? []);
 
   if (clubIds.length === 0) {
     const isIntl = isInternationalCompetition(competition);
     return (
       <EmptyState
         title={isIntl ? 'No teams for this season.' : 'No clubs for this season.'}
-        description="The competition line-up appears when the season begins."
+        description={spec ? 'Teams appear as they secure qualification for this tournament.' : 'The competition line-up appears when the season begins.'}
       />
     );
   }
@@ -1136,6 +1143,7 @@ function ClubsPanel({
             )}
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-[var(--text)]">{club.name}</p>
+              {hosts.has(clubId) ? <Badge tone="info">Host · Automatic qualification</Badge> : null}
               <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
                 {nt ? 'National team' : game.clubs[clubId]?.stadium ?? 'Stadium unknown'}
               </p>

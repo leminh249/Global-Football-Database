@@ -7,6 +7,7 @@ import {
   INTERNATIONAL_COMPETITIONS,
 } from './competitions';
 import { initializeWorldCupQualifiersForSeason } from './qualifiers';
+import { ensureSummerTournamentHosts } from './tournaments';
 import { bootstrapNationalTeams } from './squads';
 import { ensureNationalTeamStaff } from './staff';
 import { registerClubWorldCup } from '../schedule/clubWorldCup';
@@ -37,6 +38,7 @@ export function ensureInternationalState(state: GameState): void {
       createRng(`${state.seed}:${season.id}:wcq`),
     );
   }
+  ensureSummerTournamentHosts(state, season);
 }
 
 export function buildNationalTeamClubAdapter(

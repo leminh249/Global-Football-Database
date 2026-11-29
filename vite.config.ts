@@ -16,6 +16,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    // One worker per file (128 here) starves this 12-core host and times out the heavy world-building tests.
+    maxWorkers: 4,
     // Several simulation tests build a 27k-player world; the 5 s default is
     // too tight when the full suite runs in parallel.
     testTimeout: 30_000,

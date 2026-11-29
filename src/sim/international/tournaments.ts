@@ -87,7 +87,9 @@ export function resolveU20WorldCupParticipants(
   if (target === 0) return { participants: [], hostIds: [] };
 
   const activeSet = new Set(activeU20.map((t) => t.id));
-  const hostIds = selectU20WorldCupHosts(state, activeU20, summerYear, rng);
+  const summerSeason = state.seasons.find((season) => season.year + 1 === summerYear);
+  const hostIds = summerSeason?.tournamentHosts?.['competition:fifa-u20-world-cup']
+    ?? selectU20WorldCupHosts(state, activeU20, summerYear, rng);
   const selected: NationalTeamId[] = [];
   const selectedSet = new Set<NationalTeamId>();
 
@@ -136,7 +138,7 @@ export function resolveU20WorldCupParticipants(
   return { participants: selected.slice(0, target), hostIds };
 }
 
-function selectParticipants(
+function selectParticipantsWithoutHosts(
   state: GameState,
   season: Season,
   spec: SummerTournamentSpec,
@@ -206,6 +208,71 @@ function selectParticipants(
   }
 
   return [];
+}
+
+export function getSummerTournamentHostIds(
+  state: GameState,
+  season: Season,
+  spec: SummerTournamentSpec,
+): NationalTeamId[] {
+  const stored = season.tournamentHosts?.[spec.competitionId];
+  if (stored) return stored.filter((id) => state.nationalTeams?.[id]?.active);
+  const draw = season.tournamentDraws?.[spec.competitionId];
+  if (draw) return draw.hosts;
+  if (season.fixtures.some((fixture) => fixture.competitionId === spec.competitionId)) return [];
+  if (!state.competitions[spec.competitionId]) return [];
+  if (spec.kind === 'world_cup') {
+    return season.year + 1 === state.internationalCycle?.targetWorldCupYear ? getWorldCupHostIds(state) : [];
+  }
+  const rng = createRng(`${state.seed}:${season.id}:${spec.competitionId}:hosts`);
+  if (spec.kind === 'u20_world_cup') {
+    return selectU20WorldCupHosts(state, activeTeamsForTier(state, 'u20'), season.year + 1, rng);
+  }
+  const worldCupTeams = spec.kind === 'regional' ? getRegionalWorldCupExclusions(state, season) : new Set<NationalTeamId>();
+  if (!worldCupTeams) return [];
+  const candidates = selectParticipantsWithoutHosts(state, season, spec, worldCupTeams);
+  return candidates.length >= 4 ? pickTournamentHosts(state, candidates, spec, rng) : [];
+}
+
+export function ensureSummerTournamentHosts(state: GameState, season: Season): void {
+  season.tournamentHosts ??= {};
+  for (const spec of getSummerTournamentsForYear(season.year + 1)) {
+    if (!state.competitions[spec.competitionId] || season.tournamentHosts[spec.competitionId]) continue;
+    const draw = season.tournamentDraws?.[spec.competitionId];
+    // Existing fixtures retain their recorded hosts when loading older careers.
+    if (!draw && season.fixtures.some((fixture) => fixture.competitionId === spec.competitionId)) continue;
+    const hosts = draw?.hosts ?? getSummerTournamentHostIds(state, season, spec);
+    if (hosts.length > 0) season.tournamentHosts[spec.competitionId] = hosts;
+  }
+}
+
+function getRegionalWorldCupExclusions(state: GameState, season: Season): Set<NationalTeamId> | null {
+  const worldCup = getSummerTournamentsForYear(season.year + 1).find((spec) => spec.kind === 'world_cup');
+  if (!worldCup || !state.competitions[worldCup.competitionId]) return new Set();
+  const registered = season.competitionClubs[worldCup.competitionId];
+  if (registered?.length) return new Set(registered);
+  const draw = season.tournamentDraws?.[worldCup.competitionId];
+  if (draw) return new Set(Object.values(draw.groups).flat());
+  if (!isWorldCupQualificationComplete(state, season)) return null;
+  // The resolver records playoff winners; previews isolate that write from the career.
+  const preview = { ...state, internationalCycle: state.internationalCycle ? { ...state.internationalCycle } : undefined };
+  return new Set(selectParticipantsWithoutHosts(preview, season, worldCup, new Set()));
+}
+
+export function getDirectTournamentParticipants(state: GameState, season: Season, spec: SummerTournamentSpec): NationalTeamId[] {
+  const excluded = spec.kind === 'regional' ? getRegionalWorldCupExclusions(state, season) : new Set<NationalTeamId>();
+  return excluded ? selectParticipants(state, season, spec, excluded) : [];
+}
+
+function selectParticipants(
+  state: GameState,
+  season: Season,
+  spec: SummerTournamentSpec,
+  worldCupTeams: ReadonlySet<NationalTeamId>,
+): NationalTeamId[] {
+  const participants = selectParticipantsWithoutHosts(state, season, spec, worldCupTeams);
+  const hosts = getSummerTournamentHostIds(state, season, spec);
+  return [...hosts, ...participants.filter((id) => !hosts.includes(id))].slice(0, participants.length);
 }
 
 function confedOf(state: GameState, teamId: NationalTeamId): string {
@@ -586,6 +653,7 @@ export function revealSummerTournamentDraws(
   season: Season,
   rng: Rng,
 ): void {
+  ensureSummerTournamentHosts(state, season);
   const summerYear = season.year + 1;
   season.tournamentDraws = season.tournamentDraws ?? {};
   season.tournamentHosts = season.tournamentHosts ?? {};
@@ -611,7 +679,7 @@ export function revealSummerTournamentDraws(
         .slice(0, participants.length);
       hosts = hosts.filter((id) => participants.includes(id));
     } else {
-      hosts = pickTournamentHosts(state, participants, spec, rng);
+      hosts = getSummerTournamentHostIds(state, season, spec);
     }
 
     const { groups, pots } = buildGroups(
@@ -634,6 +702,7 @@ export function initializeSummerTournaments(
   season: Season,
   rng: Rng,
 ): void {
+  ensureSummerTournamentHosts(state, season);
   const summerYear = season.year + 1;
   const specs = getSummerTournamentsForYear(summerYear);
   const worldCupTeams = new Set<NationalTeamId>();
@@ -672,7 +741,7 @@ export function initializeSummerTournaments(
       if (spec.kind === 'u20_world_cup') {
         hosts = u20HostIds.filter((id) => participants.includes(id));
       } else if (!isDrawn) {
-        hosts = [];
+        hosts = getSummerTournamentHostIds(state, season, spec);
       } else if (spec.kind === 'world_cup') {
         hosts = getWorldCupHostIds(state)
           .filter((id) => state.nationalTeams?.[id]?.active);
@@ -685,7 +754,7 @@ export function initializeSummerTournaments(
           .slice(0, participants.length);
         hosts = hosts.filter((id) => participants.includes(id));
       } else {
-        hosts = pickTournamentHosts(state, participants, spec, rng);
+        hosts = getSummerTournamentHostIds(state, season, spec);
       }
 
       const built = buildGroups(
