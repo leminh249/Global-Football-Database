@@ -531,7 +531,7 @@ const transferSchema = z.object({
   }
 });
 
-const seasonSchema = z.object({
+const seasonObjectSchema = z.object({
   id: idSchema,
   year: z.number().int().min(2000).max(2200),
   currentWeek: seasonWeekSchema,
@@ -554,7 +554,9 @@ const seasonSchema = z.object({
   transfers: z.array(transferSchema),
   freeAgentPlayerIds: uniqueIdArraySchema,
   freeAgentStaffIds: uniqueIdArraySchema,
-}).superRefine((season, ctx) => {
+});
+
+const seasonSchema = seasonObjectSchema.superRefine((season, ctx) => {
   const fixtureIds = new Set<string>();
   for (const fixture of season.fixtures) {
     if (fixtureIds.has(fixture.id)) {
@@ -759,23 +761,430 @@ export interface ImportPreview {
   summary: ImportSummary;
 }
 
+const hasOwn = Object.prototype.hasOwnProperty;
+
+const POSITION_SET = new Set<string>(['GK', 'CB', 'LB', 'RB', 'DM', 'CM', 'AM', 'LW', 'RW', 'ST']);
+const FORMATION_SET = new Set<string>([
+  '4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '4-1-4-1',
+  '4-5-1', '4-4-1-1', '4-3-2-1', '4-2-1-3', '4-3-1-2', '5-4-1',
+]);
+const FOOT_SET = new Set<string>(['left', 'right', 'both']);
+const FIXTURE_STAGE_SET = new Set<string>([
+  'preliminary', 'round_of_32', 'league_phase', 'group_stage', 'playoff', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
+]);
+const MATCH_EVENT_TYPE_SET = new Set<string>([
+  'goal', 'own_goal', 'penalty_goal', 'penalty_miss',
+  'yellow_card', 'second_yellow', 'red_card',
+  'var_goal_disallowed', 'var_goal_awarded',
+  'var_penalty_awarded', 'var_penalty_cancelled',
+  'var_red_card', 'var_card_overturned',
+  'injury', 'substitution', 'note',
+  'half_time', 'full_time', 'extra_time_start', 'extra_time_end',
+  'penalty_shootout_goal', 'penalty_shootout_miss', 'penalty_shootout_end',
+]);
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+function isNonEmptyStr(v: unknown): v is string {
+  return typeof v === 'string' && v.length > 0;
+}
+function isOptNonEmptyStr(v: unknown): boolean {
+  return v === undefined || isNonEmptyStr(v);
+}
+function isNullOrNonEmptyStr(v: unknown): boolean {
+  return v === null || isNonEmptyStr(v);
+}
+function isCount(v: unknown): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+function isOptCount(v: unknown): boolean {
+  return v === undefined || isCount(v);
+}
+function isAmount(v: unknown): boolean {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
+}
+function isAttr(v: unknown): boolean {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 99;
+}
+function isPct(v: unknown): boolean {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+}
+function isYearRange(v: unknown): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 1900 && v <= 2200;
+}
+function isWeek(v: unknown): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 42;
+}
+function isStoppageMinute(v: unknown): boolean {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 15;
+}
+
+function isValidInjury(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  return (
+    isNonEmptyStr(v.type)
+    && isCount(v.weeksOut)
+    && typeof v.occurredWeek === 'number'
+    && Number.isInteger(v.occurredWeek)
+    && v.occurredWeek >= 0
+    && v.occurredWeek <= 42
+  );
+}
+
+function isValidPlayerFast(key: string, v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  if (v.id !== key || !isNonEmptyStr(v.id)) return false;
+  if (!isNullOrNonEmptyStr(v.clubId)) return false;
+  if (v.squad !== undefined && v.squad !== 'senior' && v.squad !== 'u19') return false;
+  if (typeof v.retired !== 'boolean' || typeof v.naturalized !== 'boolean') return false;
+  if (
+    !isNonEmptyStr(v.firstName)
+    || !isNonEmptyStr(v.lastName)
+    || !isNonEmptyStr(v.displayName)
+    || !isNonEmptyStr(v.fullName)
+    || !isNonEmptyStr(v.birthDate)
+    || !isNonEmptyStr(v.nationalityId)
+    || !isNonEmptyStr(v.birthCountryId)
+    || !isOptNonEmptyStr(v.secondNationalityId)
+    || !isOptNonEmptyStr(v.residencyCountryId)
+    || !isOptCount(v.residencySeasons)
+  ) return false;
+  if (typeof v.position !== 'string' || !POSITION_SET.has(v.position)) return false;
+  if (!Array.isArray(v.secondaryPositions)) return false;
+  for (let i = 0; i < v.secondaryPositions.length; i += 1) {
+    const pos = v.secondaryPositions[i];
+    if (typeof pos !== 'string' || !POSITION_SET.has(pos)) return false;
+  }
+  if (typeof v.foot !== 'string' || !FOOT_SET.has(v.foot)) return false;
+  if (!isCount(v.heightCm) || !isCount(v.weightKg)) return false;
+
+  const attrs = v.attributes;
+  if (!isRecord(attrs)) return false;
+  if (
+    !isAttr(attrs.pace) || !isAttr(attrs.shooting) || !isAttr(attrs.passing)
+    || !isAttr(attrs.dribbling) || !isAttr(attrs.defending) || !isAttr(attrs.physical)
+    || !isAttr(attrs.goalkeeping) || !isAttr(attrs.potential)
+  ) return false;
+
+  if (
+    !isAmount(v.value) || !isAmount(v.salary) || !isYearRange(v.contractUntilSeason)
+    || !isPct(v.form) || !isPct(v.morale) || !isPct(v.fitness)
+    || !isPct(v.injuryProneness) || !isPct(v.discipline)
+  ) return false;
+
+  if (v.injury !== null && !isValidInjury(v.injury)) return false;
+  if (!Array.isArray(v.injuryHistory)) return false;
+  for (let i = 0; i < v.injuryHistory.length; i += 1) {
+    if (!isValidInjury(v.injuryHistory[i])) return false;
+  }
+  if (
+    !isCount(v.suspensionMatches)
+    || !isOptCount(v.internationalSuspensionMatches)
+    || !isOptCount(v.internationalCaps)
+    || !isOptCount(v.internationalGoals)
+    || !isOptCount(v.internationalAssists)
+    || !isOptCount(v.u20Caps)
+    || !isOptCount(v.u20Goals)
+    || !isOptCount(v.u20Assists)
+    || (v.capTiedCountryId !== undefined && !isNullOrNonEmptyStr(v.capTiedCountryId))
+  ) return false;
+
+  const stats = v.seasonStats;
+  if (!isRecord(stats)) return false;
+  if (
+    !isCount(stats.appearances) || !isCount(stats.goals) || !isCount(stats.assists)
+    || !isCount(stats.yellowCards) || !isCount(stats.redCards) || !isCount(stats.minutes)
+    || !isAmount(stats.ratingSum)
+  ) return false;
+
+  if (!Array.isArray(v.clubHistory)) return false;
+  for (let i = 0; i < v.clubHistory.length; i += 1) {
+    const h = v.clubHistory[i];
+    if (
+      !isRecord(h)
+      || !isNonEmptyStr(h.seasonId) || !isNonEmptyStr(h.clubId)
+      || (h.isLoan !== undefined && typeof h.isLoan !== 'boolean')
+      || !isCount(h.appearances) || !isCount(h.goals) || !isCount(h.assists)
+      || (h.ratingSum !== undefined && !isAmount(h.ratingSum))
+    ) return false;
+  }
+
+  if (!Array.isArray(v.transferHistory)) return false;
+  for (let i = 0; i < v.transferHistory.length; i += 1) {
+    const th = v.transferHistory[i];
+    if (
+      !isRecord(th)
+      || !isNonEmptyStr(th.transferId) || !isNonEmptyStr(th.seasonId)
+      || !isNullOrNonEmptyStr(th.fromClubId) || !isNullOrNonEmptyStr(th.toClubId)
+      || !isAmount(th.fee)
+    ) return false;
+  }
+
+  if (v.loan !== undefined) {
+    if (
+      !isRecord(v.loan)
+      || !isNonEmptyStr(v.loan.fromClubId)
+      || !isYearRange(v.loan.untilSeason)
+      || !isNonEmptyStr(v.loan.transferId)
+    ) return false;
+  }
+  return true;
+}
+
+function isValidFixtureFast(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  if (
+    !isNonEmptyStr(v.id) || !isNonEmptyStr(v.seasonId) || !isNonEmptyStr(v.competitionId)
+    || !isWeek(v.week)
+    || typeof v.round !== 'number' || !Number.isInteger(v.round) || v.round <= 0
+    || !isNonEmptyStr(v.date)
+    || !isNonEmptyStr(v.homeClubId) || !isNonEmptyStr(v.awayClubId)
+    || v.homeClubId === v.awayClubId
+    || (v.status !== 'scheduled' && v.status !== 'completed')
+    || (v.homeScore !== null && !isCount(v.homeScore))
+    || (v.awayScore !== null && !isCount(v.awayScore))
+    || !isNullOrNonEmptyStr(v.matchId)
+    || (v.stage !== null && (typeof v.stage !== 'string' || !FIXTURE_STAGE_SET.has(v.stage)))
+    || (v.leg !== null && v.leg !== 1 && v.leg !== 2)
+    || (v.group !== undefined && typeof v.group !== 'string')
+    || (v.isInternational !== undefined && typeof v.isInternational !== 'boolean')
+    || (v.isNeutralVenue !== undefined && typeof v.isNeutralVenue !== 'boolean')
+    || !isOptNonEmptyStr(v.venueHostId)
+    || !isOptNonEmptyStr(v.venueStadium)
+    || !isOptNonEmptyStr(v.venueCity)
+    || (v.wcqRound !== undefined && v.wcqRound !== 1 && v.wcqRound !== 2)
+  ) return false;
+  return true;
+}
+
+function isValidLineupFast(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  if (typeof v.formation !== 'string' || !FORMATION_SET.has(v.formation)) return false;
+  if (!Array.isArray(v.starters) || v.starters.length !== 11) return false;
+  if (!Array.isArray(v.bench) || v.bench.length > 7) return false;
+  if (!isNonEmptyStr(v.captainId)) return false;
+
+  const seen = new Set<string>();
+  let hasCaptain = false;
+  for (let i = 0; i < v.starters.length; i += 1) {
+    const id = v.starters[i];
+    if (!isNonEmptyStr(id) || seen.has(id)) return false;
+    seen.add(id);
+    if (id === v.captainId) hasCaptain = true;
+  }
+  if (!hasCaptain) return false;
+  for (let i = 0; i < v.bench.length; i += 1) {
+    const id = v.bench[i];
+    if (!isNonEmptyStr(id) || seen.has(id)) return false;
+    seen.add(id);
+  }
+  if (v.absences !== undefined) {
+    if (!Array.isArray(v.absences)) return false;
+    for (let i = 0; i < v.absences.length; i += 1) {
+      const a = v.absences[i];
+      if (
+        !isRecord(a)
+        || !isNonEmptyStr(a.playerId)
+        || (a.reason !== 'injured' && a.reason !== 'suspended')
+        || !isNonEmptyStr(a.detail)
+      ) return false;
+    }
+  }
+  return true;
+}
+
+function isValidMatchStatsFast(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  return (
+    isPct(v.possession) && isCount(v.shots) && isCount(v.shotsOnTarget)
+    && isCount(v.corners) && isCount(v.fouls) && isCount(v.offsides)
+    && isCount(v.yellowCards) && isCount(v.redCards) && isAmount(v.xg)
+  );
+}
+
+function isValidMatchFast(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  if (
+    !isNonEmptyStr(v.id) || !isNonEmptyStr(v.fixtureId) || !isNonEmptyStr(v.competitionId)
+    || !isWeek(v.week) || !isNonEmptyStr(v.date)
+    || !isNonEmptyStr(v.homeClubId) || !isNonEmptyStr(v.awayClubId)
+    || v.homeClubId === v.awayClubId
+    || !isCount(v.homeScore) || !isCount(v.awayScore)
+    || (v.homePenaltyScore !== null && !isCount(v.homePenaltyScore))
+    || (v.awayPenaltyScore !== null && !isCount(v.awayPenaltyScore))
+    || (v.duration !== 90 && v.duration !== 120)
+    || v.status !== 'completed'
+    || !isNonEmptyStr(v.homeCoachId) || !isNonEmptyStr(v.awayCoachId)
+    || !isOptNonEmptyStr(v.homeAssistantCoachId) || !isOptNonEmptyStr(v.awayAssistantCoachId)
+    || !isNonEmptyStr(v.refereeId)
+  ) return false;
+
+  if (!isValidLineupFast(v.homeLineup) || !isValidLineupFast(v.awayLineup)) return false;
+  if (!isRecord(v.stats) || !isValidMatchStatsFast(v.stats.home) || !isValidMatchStatsFast(v.stats.away)) return false;
+
+  if (!Array.isArray(v.events)) return false;
+  for (let i = 0; i < v.events.length; i += 1) {
+    const ev = v.events[i];
+    if (
+      !isRecord(ev)
+      || !isNonEmptyStr(ev.id)
+      || typeof ev.minute !== 'number' || !Number.isInteger(ev.minute) || ev.minute < 1 || ev.minute > 120
+      || (ev.stoppageMinute !== undefined && !isStoppageMinute(ev.stoppageMinute))
+      || typeof ev.type !== 'string' || !MATCH_EVENT_TYPE_SET.has(ev.type)
+      || !isOptNonEmptyStr(ev.clubId) || !isOptNonEmptyStr(ev.playerId) || !isOptNonEmptyStr(ev.relatedPlayerId)
+      || (ev.detail !== undefined && typeof ev.detail !== 'string')
+      || (ev.shootoutKick !== undefined && (typeof ev.shootoutKick !== 'number' || !Number.isInteger(ev.shootoutKick) || ev.shootoutKick < 1))
+    ) return false;
+    if (ev.scoreAfter !== undefined) {
+      if (!isRecord(ev.scoreAfter) || !isCount(ev.scoreAfter.home) || !isCount(ev.scoreAfter.away)) return false;
+    }
+  }
+
+  if (!isRecord(v.playerRatings)) return false;
+  for (const pid in v.playerRatings) {
+    const r = v.playerRatings[pid];
+    if (typeof r !== 'number' || !Number.isFinite(r) || r < 0 || r > 10) return false;
+  }
+
+  if (v.addedTime !== undefined) {
+    if (
+      !isRecord(v.addedTime)
+      || !isStoppageMinute(v.addedTime.firstHalf)
+      || !isStoppageMinute(v.addedTime.secondHalf)
+      || (v.addedTime.extraFirstHalf !== undefined && !isStoppageMinute(v.addedTime.extraFirstHalf))
+      || (v.addedTime.extraSecondHalf !== undefined && !isStoppageMinute(v.addedTime.extraSecondHalf))
+    ) return false;
+  }
+  return true;
+}
+
+function isValidTransferFast(v: unknown): boolean {
+  if (!isRecord(v)) return false;
+  if (
+    !isNonEmptyStr(v.id) || !isNonEmptyStr(v.seasonId)
+    || (v.type !== 'player' && v.type !== 'staff' && v.type !== 'loan')
+    || (v.window !== 'midseason' && v.window !== 'offseason')
+    || !isWeek(v.week)
+    || !isOptNonEmptyStr(v.playerId) || !isOptNonEmptyStr(v.staffId)
+    || !isNullOrNonEmptyStr(v.fromClubId) || !isNullOrNonEmptyStr(v.toClubId)
+    || (v.fromNationalTeamId !== undefined && !isNullOrNonEmptyStr(v.fromNationalTeamId))
+    || (v.toNationalTeamId !== undefined && !isNullOrNonEmptyStr(v.toNationalTeamId))
+    || !isAmount(v.fee) || !isAmount(v.salary)
+    || (v.loanUntilSeason !== undefined && !isYearRange(v.loanUntilSeason))
+  ) return false;
+  if (!v.playerId && !v.staffId) return false;
+  if (v.type === 'player' && !v.playerId) return false;
+  if (v.type === 'staff' && !v.staffId) return false;
+  if (v.type === 'loan' && (!v.playerId || v.loanUntilSeason === undefined)) return false;
+  if (v.type !== 'loan' && v.loanUntilSeason !== undefined) return false;
+  return true;
+}
+
+const seasonMetaSchema = seasonObjectSchema.omit({
+  fixtures: true,
+  matches: true,
+  transfers: true,
+});
+
+const gameStateMetaSchema = gameStateObjectSchema.omit({
+  players: true,
+  seasons: true,
+});
+
+/**
+ * Validates a GameState with the exact same rules as gameStateSchema without
+ * deep-cloning the 133k+ players and tens of thousands of matches/fixtures/transfers.
+ */
+export function parseGameStateFast(value: unknown): GameState | null {
+  if (!isRecord(value)) return null;
+  if (!isRecord(value.players) || !Array.isArray(value.seasons) || value.seasons.length === 0) {
+    return null;
+  }
+
+  const meta = gameStateMetaSchema.safeParse(value);
+  if (!meta.success) return null;
+
+  const metaData = meta.data;
+  const smallMaps: Array<Record<string, { id: string }>> = [
+    metaData.countries,
+    metaData.competitions,
+    metaData.clubs,
+    metaData.staff,
+    metaData.referees,
+  ];
+  for (const map of smallMaps) {
+    for (const key in map) {
+      if (key !== map[key].id) return null;
+    }
+  }
+
+  const players = value.players;
+  for (const key in players) {
+    if (!isValidPlayerFast(key, players[key])) return null;
+  }
+
+  let foundCurrentSeason = false;
+  for (let sIdx = 0; sIdx < value.seasons.length; sIdx += 1) {
+    const rawSeason = value.seasons[sIdx];
+    if (!isRecord(rawSeason)) return null;
+    if (!Array.isArray(rawSeason.fixtures) || !isRecord(rawSeason.matches) || !Array.isArray(rawSeason.transfers)) {
+      return null;
+    }
+    const seasonMeta = seasonMetaSchema.safeParse(rawSeason);
+    if (!seasonMeta.success) return null;
+    if (rawSeason.midseasonWeek === undefined) {
+      rawSeason.midseasonWeek = 0;
+    }
+    if (rawSeason.id === metaData.currentSeasonId) foundCurrentSeason = true;
+
+    const fixtureIds = new Set<string>();
+    for (let i = 0; i < rawSeason.fixtures.length; i += 1) {
+      const f = rawSeason.fixtures[i];
+      if (!isValidFixtureFast(f)) return null;
+      const fid = (f as { id: string }).id;
+      if (fixtureIds.has(fid)) return null;
+      fixtureIds.add(fid);
+    }
+
+    const matches = rawSeason.matches;
+    for (const key in matches) {
+      if (!isValidMatchFast(matches[key])) return null;
+    }
+
+    const transferIds = new Set<string>();
+    for (let i = 0; i < rawSeason.transfers.length; i += 1) {
+      const t = rawSeason.transfers[i];
+      if (!isValidTransferFast(t)) return null;
+      const tid = (t as { id: string }).id;
+      if (transferIds.has(tid)) return null;
+      transferIds.add(tid);
+    }
+  }
+
+  if (!foundCurrentSeason) return null;
+  return value as unknown as GameState;
+}
+
 export function assertReferentialIntegrity(state: GameState): void {
   const issues: string[] = [];
   const add = (message: string): void => {
     issues.push(message);
   };
 
-  const countryIds = new Set(Object.keys(state.countries));
-  const competitionIds = new Set(Object.keys(state.competitions));
-  const clubIds = new Set(Object.keys(state.clubs));
-  const nationalTeamIds = new Set(Object.keys(state.nationalTeams ?? {}));
-  const teamIds = new Set<string>([...clubIds, ...nationalTeamIds]);
-  const playerIds = new Set(Object.keys(state.players));
-  const staffIds = new Set(Object.keys(state.staff));
-  const refereeIds = new Set(Object.keys(state.referees));
+  const hasCountry = (id: string): boolean => hasOwn.call(state.countries, id);
+  const hasCompetition = (id: string): boolean => hasOwn.call(state.competitions, id);
+  const hasClub = (id: string): boolean => hasOwn.call(state.clubs, id);
+  const hasTeam = (id: string): boolean =>
+    hasOwn.call(state.clubs, id)
+    || (state.nationalTeams !== undefined && hasOwn.call(state.nationalTeams, id));
+  const hasPlayer = (id: string): boolean => hasOwn.call(state.players, id);
+  const hasStaff = (id: string): boolean => hasOwn.call(state.staff, id);
+  const hasReferee = (id: string): boolean => hasOwn.call(state.referees, id);
 
   const checkMapKeys = <T extends { id: string }>(name: string, map: Record<string, T>): void => {
-    for (const [key, entity] of Object.entries(map)) {
+    for (const key in map) {
+      const entity = map[key];
       if (key !== entity.id) add(`${name}.${key}: record key does not match id ${entity.id}`);
     }
   };
@@ -791,16 +1200,17 @@ export function assertReferentialIntegrity(state: GameState): void {
   checkMapKeys('referees', state.referees);
 
   const checkCountry = (id: string | null | undefined, context: string): void => {
-    if (id !== null && id !== undefined && !countryIds.has(id)) add(`${context}: ${id} does not exist`);
+    if (id !== null && id !== undefined && !hasCountry(id)) add(`${context}: ${id} does not exist`);
   };
   const checkClub = (id: string | null, context: string): void => {
-    if (id !== null && !clubIds.has(id)) add(`${context}: ${id} does not exist`);
+    if (id !== null && !hasClub(id)) add(`${context}: ${id} does not exist`);
   };
   const checkCompetition = (id: string | null, context: string): void => {
-    if (id !== null && !competitionIds.has(id)) add(`${context}: ${id} does not exist`);
+    if (id !== null && !hasCompetition(id)) add(`${context}: ${id} does not exist`);
   };
 
-  for (const [id, player] of Object.entries(state.players)) {
+  for (const id in state.players) {
+    const player = state.players[id];
     checkClub(player.clubId, `players.${id}.clubId`);
     checkCountry(player.nationalityId, `players.${id}.nationalityId`);
     checkCountry(player.secondNationalityId, `players.${id}.secondNationalityId`);
@@ -808,16 +1218,19 @@ export function assertReferentialIntegrity(state: GameState): void {
     checkCountry(player.residencyCountryId, `players.${id}.residencyCountryId`);
   }
 
-  for (const [id, staff] of Object.entries(state.staff)) {
+  for (const id in state.staff) {
+    const staff = state.staff[id];
     checkClub(staff.clubId, `staff.${id}.clubId`);
     checkCountry(staff.nationalityId, `staff.${id}.nationalityId`);
   }
 
-  for (const [id, referee] of Object.entries(state.referees)) {
+  for (const id in state.referees) {
+    const referee = state.referees[id];
     checkCountry(referee.nationalityId, `referees.${id}.nationalityId`);
   }
 
-  for (const [id, club] of Object.entries(state.clubs)) {
+  for (const id in state.clubs) {
+    const club = state.clubs[id];
     checkCompetition(club.competitionId, `clubs.${id}.competitionId`);
     checkCountry(club.countryId, `clubs.${id}.countryId`);
 
@@ -913,7 +1326,7 @@ export function assertReferentialIntegrity(state: GameState): void {
           add(`seasons.${season.id}.competitionClubs.${competitionId}: duplicate club ${clubId}`);
         }
         seenClubs.add(clubId);
-        if (!teamIds.has(clubId)) {
+        if (!hasTeam(clubId)) {
           add(`seasons.${season.id}.competitionClubs.${competitionId}: club ${clubId} does not exist`);
           continue;
         }
@@ -965,14 +1378,15 @@ export function assertReferentialIntegrity(state: GameState): void {
       }
     }
 
-    for (const competitionId of Object.keys(season.continentalStages)) {
-      if (!competitionIds.has(competitionId)) {
+    for (const competitionId in season.continentalStages) {
+      if (!hasCompetition(competitionId)) {
         add(`seasons.${season.id}.continentalStages.${competitionId}: competition does not exist`);
       }
     }
 
     const fixtureById = new Map<string, (typeof season.fixtures)[number]>();
-    for (const fixture of season.fixtures) {
+    for (let i = 0; i < season.fixtures.length; i += 1) {
+      const fixture = season.fixtures[i];
       if (globalFixtureIds.has(fixture.id)) add(`fixtures: duplicate id ${fixture.id}`);
       globalFixtureIds.add(fixture.id);
       if (fixtureById.has(fixture.id)) add(`seasons.${season.id}.fixtures: duplicate id ${fixture.id}`);
@@ -981,19 +1395,19 @@ export function assertReferentialIntegrity(state: GameState): void {
       if (fixture.seasonId !== season.id) {
         add(`fixtures.${fixture.id}.seasonId: ${fixture.seasonId} does not match ${season.id}`);
       }
-      if (!competitionIds.has(fixture.competitionId)) {
+      if (!hasCompetition(fixture.competitionId)) {
         add(`fixtures.${fixture.id}.competitionId: ${fixture.competitionId} does not exist`);
       }
-      if (!teamIds.has(fixture.homeClubId)) {
+      if (!hasTeam(fixture.homeClubId)) {
         add(`fixtures.${fixture.id}.homeClubId: ${fixture.homeClubId} does not exist`);
       }
-      if (!teamIds.has(fixture.awayClubId)) {
+      if (!hasTeam(fixture.awayClubId)) {
         add(`fixtures.${fixture.id}.awayClubId: ${fixture.awayClubId} does not exist`);
       }
       if (fixture.status === 'completed') {
         if (!fixture.matchId) {
           add(`fixtures.${fixture.id}: completed fixture has no matchId`);
-        } else if (!season.matches[fixture.matchId]) {
+        } else if (!hasOwn.call(season.matches, fixture.matchId)) {
           add(`fixtures.${fixture.id}.matchId: ${fixture.matchId} does not exist`);
         }
       } else if (fixture.matchId !== null) {
@@ -1001,16 +1415,18 @@ export function assertReferentialIntegrity(state: GameState): void {
       }
     }
 
-    for (const [competitionId, rows] of Object.entries(season.standings)) {
-      if (!competitionIds.has(competitionId)) {
+    for (const competitionId in season.standings) {
+      const rows = season.standings[competitionId];
+      if (!hasCompetition(competitionId)) {
         add(`seasons.${season.id}.standings.${competitionId}: competition does not exist`);
       }
       const seenClubs = new Set<string>();
-      for (const row of rows) {
+      for (let i = 0; i < rows.length; i += 1) {
+        const row = rows[i];
         if (row.competitionId !== competitionId) {
           add(`standings.${competitionId}.${row.clubId}.competitionId: ${row.competitionId} does not match`);
         }
-        if (!teamIds.has(row.clubId)) {
+        if (!hasTeam(row.clubId)) {
           add(`standings.${competitionId}.${row.clubId}: club does not exist`);
         }
         if (seenClubs.has(row.clubId)) {
@@ -1021,12 +1437,18 @@ export function assertReferentialIntegrity(state: GameState): void {
     }
 
     const checkLineup = (lineup: { starters: string[]; bench: string[] }, context: string): void => {
-      for (const playerId of [...lineup.starters, ...lineup.bench]) {
-        if (!playerIds.has(playerId)) add(`${context}: player ${playerId} does not exist`);
+      for (let i = 0; i < lineup.starters.length; i += 1) {
+        const playerId = lineup.starters[i];
+        if (!hasPlayer(playerId)) add(`${context}: player ${playerId} does not exist`);
+      }
+      for (let i = 0; i < lineup.bench.length; i += 1) {
+        const playerId = lineup.bench[i];
+        if (!hasPlayer(playerId)) add(`${context}: player ${playerId} does not exist`);
       }
     };
 
-    for (const [matchKey, match] of Object.entries(season.matches)) {
+    for (const matchKey in season.matches) {
+      const match = season.matches[matchKey];
       if (matchKey !== match.id) add(`matches.${matchKey}: record key does not match id ${match.id}`);
       if (globalMatchIds.has(match.id)) add(`matches: duplicate id ${match.id}`);
       globalMatchIds.add(match.id);
@@ -1046,41 +1468,43 @@ export function assertReferentialIntegrity(state: GameState): void {
         }
       }
 
-      if (!competitionIds.has(match.competitionId)) {
+      if (!hasCompetition(match.competitionId)) {
         add(`matches.${match.id}.competitionId: ${match.competitionId} does not exist`);
       }
-      if (!teamIds.has(match.homeClubId)) add(`matches.${match.id}.homeClubId: club does not exist`);
-      if (!teamIds.has(match.awayClubId)) add(`matches.${match.id}.awayClubId: club does not exist`);
-      if (!refereeIds.has(match.refereeId)) add(`matches.${match.id}.refereeId: referee does not exist`);
-      if (!staffIds.has(match.homeCoachId)) add(`matches.${match.id}.homeCoachId: staff does not exist`);
-      if (!staffIds.has(match.awayCoachId)) add(`matches.${match.id}.awayCoachId: staff does not exist`);
-      if (match.homeAssistantCoachId && !staffIds.has(match.homeAssistantCoachId)) add(`matches.${match.id}.homeAssistantCoachId: staff does not exist`);
-      if (match.awayAssistantCoachId && !staffIds.has(match.awayAssistantCoachId)) add(`matches.${match.id}.awayAssistantCoachId: staff does not exist`);
+      if (!hasTeam(match.homeClubId)) add(`matches.${match.id}.homeClubId: club does not exist`);
+      if (!hasTeam(match.awayClubId)) add(`matches.${match.id}.awayClubId: club does not exist`);
+      if (!hasReferee(match.refereeId)) add(`matches.${match.id}.refereeId: referee does not exist`);
+      if (!hasStaff(match.homeCoachId)) add(`matches.${match.id}.homeCoachId: staff does not exist`);
+      if (!hasStaff(match.awayCoachId)) add(`matches.${match.id}.awayCoachId: staff does not exist`);
+      if (match.homeAssistantCoachId && !hasStaff(match.homeAssistantCoachId)) add(`matches.${match.id}.homeAssistantCoachId: staff does not exist`);
+      if (match.awayAssistantCoachId && !hasStaff(match.awayAssistantCoachId)) add(`matches.${match.id}.awayAssistantCoachId: staff does not exist`);
 
       checkLineup(match.homeLineup, `matches.${match.id}.homeLineup`);
       checkLineup(match.awayLineup, `matches.${match.id}.awayLineup`);
 
-      for (const event of match.events) {
-        if (event.clubId && !teamIds.has(event.clubId)) {
+      for (let i = 0; i < match.events.length; i += 1) {
+        const event = match.events[i];
+        if (event.clubId && !hasTeam(event.clubId)) {
           add(`matches.${match.id}.events.${event.id}.clubId: club does not exist`);
         }
-        if (event.playerId && !playerIds.has(event.playerId)) {
+        if (event.playerId && !hasPlayer(event.playerId)) {
           add(`matches.${match.id}.events.${event.id}.playerId: player ${event.playerId} does not exist`);
         }
-        if (event.relatedPlayerId && !playerIds.has(event.relatedPlayerId)) {
+        if (event.relatedPlayerId && !hasPlayer(event.relatedPlayerId)) {
           add(`matches.${match.id}.events.${event.id}.relatedPlayerId: player ${event.relatedPlayerId} does not exist`);
         }
       }
 
-      for (const playerId of Object.keys(match.playerRatings)) {
-        if (!playerIds.has(playerId)) {
+      for (const playerId in match.playerRatings) {
+        if (!hasPlayer(playerId)) {
           add(`matches.${match.id}.playerRatings: player ${playerId} does not exist`);
         }
       }
     }
 
     const transferIds = new Set<string>();
-    for (const transfer of season.transfers) {
+    for (let i = 0; i < season.transfers.length; i += 1) {
+      const transfer = season.transfers[i];
       if (transferIds.has(transfer.id)) add(`seasons.${season.id}.transfers: duplicate id ${transfer.id}`);
       transferIds.add(transfer.id);
       if (transfer.seasonId !== season.id) {
@@ -1095,10 +1519,10 @@ export function assertReferentialIntegrity(state: GameState): void {
       if (transfer.type === 'staff' && !transfer.staffId) {
         add(`transfers.${transfer.id}: staff transfer needs a staffId`);
       }
-      if (transfer.playerId && !playerIds.has(transfer.playerId)) {
+      if (transfer.playerId && !hasPlayer(transfer.playerId)) {
         add(`transfers.${transfer.id}.playerId: ${transfer.playerId} does not exist`);
       }
-      if (transfer.staffId && !staffIds.has(transfer.staffId)) {
+      if (transfer.staffId && !hasStaff(transfer.staffId)) {
         add(`transfers.${transfer.id}.staffId: ${transfer.staffId} does not exist`);
       }
       checkClub(transfer.fromClubId, `transfers.${transfer.id}.fromClubId`);
@@ -1147,34 +1571,56 @@ function migrateEnvelope(raw: unknown): unknown {
 
 export function validateExportEnvelope(raw: unknown, bytes: number): ImportPreview {
   const migrated = migrateEnvelope(raw);
-  const parsed = exportEnvelopeSchema.safeParse(migrated);
-  if (!parsed.success) {
-    throw new ImportValidationError(formatZodIssues(parsed.error));
+  let envelope: ExportEnvelope | null = null;
+  if (
+    isRecord(migrated)
+    && migrated.schemaVersion === SCHEMA_VERSION
+    && isNonEmptyStr(migrated.appVersion)
+    && isNonEmptyStr(migrated.exportedAt)
+    && isNonEmptyStr(migrated.seed)
+  ) {
+    const career = parseGameStateFast(migrated.career);
+    if (career) {
+      envelope = {
+        schemaVersion: SCHEMA_VERSION,
+        appVersion: migrated.appVersion,
+        exportedAt: migrated.exportedAt,
+        seed: migrated.seed,
+        career,
+      };
+    }
+  }
+  if (!envelope) {
+    const parsed = exportEnvelopeSchema.safeParse(migrated);
+    if (!parsed.success) {
+      throw new ImportValidationError(formatZodIssues(parsed.error));
+    }
+    envelope = parsed.data;
   }
 
-  assertReferentialIntegrity(parsed.data.career);
-  const currentSeason = parsed.data.career.seasons.find(
-    (season) => season.id === parsed.data.career.currentSeasonId,
+  assertReferentialIntegrity(envelope.career);
+  const currentSeason = envelope.career.seasons.find(
+    (season) => season.id === envelope.career.currentSeasonId,
   );
   if (!currentSeason) {
     throw new ImportValidationError([
-      `currentSeasonId: ${parsed.data.career.currentSeasonId} does not match any season`,
+      `currentSeasonId: ${envelope.career.currentSeasonId} does not match any season`,
     ]);
   }
 
   return {
-    envelope: parsed.data,
+    envelope,
     summary: {
-      seed: parsed.data.seed,
+      seed: envelope.seed,
       seasonId: currentSeason.id,
       seasonYear: currentSeason.year,
       week: currentSeason.currentWeek,
       phase: currentSeason.phase,
-      clubs: Object.keys(parsed.data.career.clubs).length,
-      players: Object.keys(parsed.data.career.players).length,
-      competitions: Object.keys(parsed.data.career.competitions).length,
-      exportedAt: parsed.data.exportedAt,
-      appVersion: parsed.data.appVersion,
+      clubs: Object.keys(envelope.career.clubs).length,
+      players: Object.keys(envelope.career.players).length,
+      competitions: Object.keys(envelope.career.competitions).length,
+      exportedAt: envelope.exportedAt,
+      appVersion: envelope.appVersion,
       bytes,
     },
   };

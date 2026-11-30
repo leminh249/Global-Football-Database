@@ -11,13 +11,16 @@ function nameOrderFor(countryId: string): NameOrder {
 }
 
 export function normalizeCareerDisplayNames(state: GameState): GameState {
-  for (const player of Object.values(state.players)) {
+  for (const id in state.players) {
+    const player = state.players[id];
     player.displayName = buildDisplayName(player, nameOrderFor(player.birthCountryId));
   }
-  for (const member of Object.values(state.staff)) {
+  for (const id in state.staff) {
+    const member = state.staff[id];
     member.displayName = buildDisplayName(member, nameOrderFor(member.nationalityId));
   }
-  for (const referee of Object.values(state.referees)) {
+  for (const id in state.referees) {
+    const referee = state.referees[id];
     referee.displayName = buildDisplayName(referee, nameOrderFor(referee.nationalityId));
   }
   return state;

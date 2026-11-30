@@ -1,4 +1,4 @@
-import { assertReferentialIntegrity, gameStateSchema } from '../domain/schema';
+import { assertReferentialIntegrity, parseGameStateFast } from '../domain/schema';
 import type { CountryId, GameState } from '../domain/types';
 import { normalizeCareerDisplayNames } from './personNames';
 
@@ -8,8 +8,10 @@ import { normalizeCareerDisplayNames } from './personNames';
 function repairDroppedResidencyNaturalizations(state: GameState): void {
   const squadCountryByPlayer = new Map<string, CountryId>();
   if (state.nationalTeams) {
-    for (const nt of Object.values(state.nationalTeams)) {
-      for (const playerId of nt.squadPlayerIds) {
+    for (const ntId in state.nationalTeams) {
+      const nt = state.nationalTeams[ntId];
+      for (let i = 0; i < nt.squadPlayerIds.length; i += 1) {
+        const playerId = nt.squadPlayerIds[i];
         if (nt.tier === 'senior' || !squadCountryByPlayer.has(playerId)) {
           squadCountryByPlayer.set(playerId, nt.countryId);
         }
@@ -17,7 +19,8 @@ function repairDroppedResidencyNaturalizations(state: GameState): void {
     }
   }
 
-  for (const player of Object.values(state.players)) {
+  for (const playerId in state.players) {
+    const player = state.players[playerId];
     if (player.naturalized) continue;
     const representedCountryId =
       (player.capTiedCountryId && state.countries[player.capTiedCountryId]
@@ -42,14 +45,14 @@ function repairDroppedResidencyNaturalizations(state: GameState): void {
 
 export function validateCareer(value: unknown): GameState | null {
   if (value === undefined || value === null) return null;
-  const parsed = gameStateSchema.safeParse(value);
-  if (!parsed.success) return null;
+  const parsed = parseGameStateFast(value);
+  if (!parsed) return null;
   try {
-    assertReferentialIntegrity(parsed.data);
+    assertReferentialIntegrity(parsed);
   } catch {
     return null;
   }
-  normalizeCareerDisplayNames(parsed.data);
-  repairDroppedResidencyNaturalizations(parsed.data);
-  return parsed.data;
+  normalizeCareerDisplayNames(parsed);
+  repairDroppedResidencyNaturalizations(parsed);
+  return parsed;
 }
