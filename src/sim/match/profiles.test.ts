@@ -3,9 +3,12 @@ import { loadClubs, loadCountries, loadNamePools } from '../../data/seedData';
 import type { Confederation } from '../../domain/types';
 import { createRng } from '../rng';
 import { generateSquad } from '../generation/players';
+import { makePlayer } from '../../test/fixtures';
 import {
   CONTINENTAL_PROFILES,
   getCountryAttributeBias,
+  getCountryPhysiqueBias,
+  getTeamDuelBias,
   getPlayerStaminaDrain,
   getTeamPlaystyleProfile,
 } from './profiles';
@@ -15,6 +18,34 @@ const clubs = loadClubs();
 const namePools = loadNamePools();
 
 describe('continental and country football profiles', () => {
+  it('keeps regional physique tendencies small with overlapping individual ranges', () => {
+    const biases = Object.values(countries).map(getCountryPhysiqueBias);
+    expect(new Set(biases.map((b) => `${b.heightCm}/${b.weightKg}`)).size).toBe(6);
+    expect(biases.every((b) => Math.abs(b.heightCm) <= 2 && Math.abs(b.weightKg) <= 2)).toBe(true);
+    expect(getCountryPhysiqueBias(undefined)).toEqual({ heightCm: 0, weightKg: 0 });
+  });
+
+  it('uses outfield physique and physical ability for a small, symmetric duel advantage', () => {
+    const small = makePlayer({ heightCm: 170, weightKg: 65 });
+    const tall = { ...small, heightCm: 190, weightKg: 85 };
+    const bias = getTeamDuelBias([tall], [small]);
+    expect(bias).toBeGreaterThan(0);
+    expect(bias).toBeLessThanOrEqual(0.012);
+    expect(getTeamDuelBias([small], [tall])).toBeCloseTo(-bias);
+    expect(getTeamDuelBias([tall], [tall])).toBe(0);
+    expect(getTeamDuelBias([], [tall])).toBe(0);
+    expect(getTeamDuelBias([small, { ...tall, position: 'GK' }], [small])).toBe(0);
+    expect(getTeamDuelBias([{ ...tall, heightCm: 300, weightKg: 300 }], [small])).toBeLessThanOrEqual(0.012);
+    expect(getTeamDuelBias([{ ...small, attributes: { ...small.attributes, physical: 95 } }], [small])).toBeGreaterThan(0);
+  });
+
+  it('adds only a small stamina cost for heavier builds at the same height', () => {
+    const player = makePlayer({ heightCm: 180, weightKg: 70 });
+    const base = getPlayerStaminaDrain(player, countries, 'balanced');
+    const heavy = getPlayerStaminaDrain({ ...player, weightKg: 90 }, countries, 'balanced');
+    expect(heavy).toBeGreaterThan(base);
+    expect(heavy / base).toBeLessThan(1.07);
+  });
   it('defines distinct playstyle and stamina profiles for all 6 confederations', () => {
     const confederations: Confederation[] = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'];
     const signatures = new Set<string>();

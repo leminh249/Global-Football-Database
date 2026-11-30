@@ -307,17 +307,20 @@ describe('createNewGame', () => {
   it('applies pre-career history only to players aged 20 or older', () => {
     const game = createNewGame('history-world');
     let olderPlayers = 0;
+    let olderPlayersWithHistory = 0;
     for (const player of Object.values(game.players)) {
       const age = 2025 - Number(player.birthDate.slice(0, 4));
       if (age < 20) {
         expect(player.clubHistory).toEqual([]);
       } else {
         olderPlayers += 1;
-        expect(player.clubHistory.length).toBeGreaterThan(0);
+        if (player.clubHistory.length > 0) olderPlayersWithHistory += 1;
         expect(player.clubHistory.every((entry) => Boolean(game.clubs[entry.clubId]))).toBe(true);
       }
     }
     expect(olderPlayers).toBeGreaterThan(0);
+    // Rare adult debuts deliberately start without pre-career appearances.
+    expect(olderPlayersWithHistory / olderPlayers).toBeGreaterThan(0.9);
   }, 60_000);
 
   it('transitions from qualification to all three 36-team UEFA league phases after Week 2', () => {

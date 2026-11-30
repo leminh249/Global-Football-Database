@@ -17,6 +17,9 @@ import { createRng } from '../rng';
 import { applyMatchResult } from '../season/apply';
 import { simulateMatch } from './engine';
 import { calculateTeamStrength } from './strength';
+import { loadCountries } from '../../data/seedData';
+import { makeCompetition, makeFixture, makeGameState, makeReferee } from '../../test/fixtures';
+import { simulateFixture } from '../season/advance';
 
 function makePlayer(id: string, nationalityId: string, position: Position, fitness = 90): Player {
   return {
@@ -99,6 +102,55 @@ function makeStaff(id: string, countryId: string, nationalTeamId: string): Staff
 }
 
 describe('international match engine integration', () => {
+  it.each(['senior', 'u20'] as const)('uses regional physique through the %s fixture path while keeping player quality decisive', (tier) => {
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const homeId = `nt:${tier}:country:sen`;
+    const awayId = `nt:${tier}:country:ger`;
+    const homeCoach = makeStaff('staff:home', 'country:sen', homeId);
+    const awayCoach = makeStaff('staff:away', 'country:ger', awayId);
+    const team = (id: string, countryId: string, strong: boolean): NationalTeam => ({
+      id, countryId, tier, active: true, fifaPoints: strong ? 1800 : 1000,
+      fifaRank: strong ? 10 : 150, previousFifaRank: strong ? 10 : 150,
+      strengthTier: strong ? 'strong' : 'weak', headCoachId: strong ? homeCoach.id : awayCoach.id,
+      assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    });
+    const home = team(homeId, 'country:sen', true);
+    const away = team(awayId, 'country:ger', false);
+    const competition = makeCompetition({ id: 'competition:regional-test', type: 'international_friendly' });
+    const fixture = makeFixture({ homeClubId: homeId, awayClubId: awayId, competitionId: competition.id,
+      isInternational: true, isNeutralVenue: true, date: '2025-10-01' });
+    const run = (seed: number, homeHeight: number, homeWeight: number) => {
+      const squad = (prefix: string, country: string, ability: number, heightCm: number, weightKg: number) =>
+        makeSquad(prefix, country, 95).map((p) => ({ ...p, heightCm, weightKg, birthDate: '2007-01-01',
+          attributes: { pace: ability, shooting: ability, passing: ability, dribbling: ability,
+            defending: ability, physical: ability, goalkeeping: p.position === 'GK' ? ability : 20, potential: 95 },
+        }));
+      const homePlayers = squad('home', home.countryId, 88, homeHeight, homeWeight);
+      const awayPlayers = squad('away', away.countryId, 55, 190, 85);
+      const state = makeGameState({ countries, clubs: {}, competitions: { [competition.id]: competition },
+        players: Object.fromEntries([...homePlayers, ...awayPlayers].map((p) => [p.id, p])),
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { 'referee:test': makeReferee({ id: 'referee:test' }) },
+        nationalTeams: {
+          [homeId]: { ...home, squadPlayerIds: homePlayers.map((p) => p.id) },
+          [awayId]: { ...away, squadPlayerIds: awayPlayers.map((p) => p.id) },
+        },
+      });
+      return simulateFixture(state, fixture, createRng(`regional-national-${seed}`)).match;
+    };
+    let wins = 0;
+    let losses = 0;
+    let physiqueChanges = 0;
+    for (let seed = 0; seed < 60; seed += 1) {
+      const small = run(seed, 170, 65);
+      const tall = run(seed, 190, 85);
+      if (small.homeScore > small.awayScore) wins += 1;
+      if (small.homeScore < small.awayScore) losses += 1;
+      if (small.homeScore !== tall.homeScore || small.awayScore !== tall.awayScore) physiqueChanges += 1;
+    }
+    expect(wins).toBeGreaterThan(losses * 2);
+    expect(physiqueChanges).toBeGreaterThan(0);
+  });
   it('applies FIFA strengthTier bonus and disables home advantage on neutral venues', () => {
     const squad = makeSquad('t', 'country:bra', 90);
     const players = Object.fromEntries(squad.map((p) => [p.id, p]));

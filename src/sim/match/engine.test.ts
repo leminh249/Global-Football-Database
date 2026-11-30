@@ -40,6 +40,24 @@ function goalsFor(match: Match, clubId: string): number {
 }
 
 describe('simulateMatch', () => {
+  it('lets physique change shots and occasional club match scores', () => {
+    let changedScores = 0;
+    let changedShots = 0;
+    for (let i = 0; i < 80; i += 1) {
+      const base = input(`physique-club-${i}`);
+      const run = (heightCm: number, weightKg: number) => simulateMatch({
+        ...base, countries, rng: createRng(`physique-${i}`),
+        home: { ...base.home, players: base.home.players.map((p) => ({ ...p, heightCm, weightKg })) },
+      }).match;
+      const small = run(170, 65);
+      const tall = run(190, 85);
+      if (small.homeScore !== tall.homeScore || small.awayScore !== tall.awayScore) changedScores += 1;
+      if (small.stats.home.shots !== tall.stats.home.shots) changedShots += 1;
+    }
+    expect(changedScores).toBeGreaterThan(0);
+    expect(changedShots).toBeGreaterThan(0);
+    expect(changedScores).toBeLessThan(70);
+  });
   it('records a complete 90-minute league match', () => {
     const result = simulateMatch(input('engine-1'));
     const { match } = result;
@@ -123,21 +141,33 @@ describe('simulateMatch', () => {
 
     let homeWins = 0;
     let awayWins = 0;
+    const regionalCountries = ['country:ger', 'country:bra', 'country:usa', 'country:nga', 'country:jpn', 'country:nzl'];
     for (let i = 0; i < 120; i += 1) {
       const base = input(`strength-${i}`);
+      const homeCountry = regionalCountries[i % regionalCountries.length];
+      const awayCountry = regionalCountries[(i + 3) % regionalCountries.length];
       const boosted = {
         ...base,
+        countries,
         home: {
           ...base.home,
+          club: { ...base.home.club, countryId: homeCountry },
           players: base.home.players.map((player) => ({
             ...player,
+            nationalityId: homeCountry,
+            heightCm: 170,
+            weightKg: 65,
             attributes: Object.fromEntries(Object.entries(player.attributes).map(([key, value]) => [key, key === 'potential' ? value : Math.min(95, value + 20)])) as typeof player.attributes,
           })),
         },
         away: {
           ...base.away,
+          club: { ...base.away.club, countryId: awayCountry },
           players: base.away.players.map((player) => ({
             ...player,
+            nationalityId: awayCountry,
+            heightCm: 190,
+            weightKg: 85,
             attributes: Object.fromEntries(Object.entries(player.attributes).map(([key, value]) => [key, key === 'potential' ? value : Math.max(30, value - 15)])) as typeof player.attributes,
           })),
         },

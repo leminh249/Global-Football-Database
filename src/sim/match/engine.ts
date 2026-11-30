@@ -21,6 +21,7 @@ import { selectLineup } from './lineup';
 import {
   getPlayerStaminaDrain,
   getTeamPlaystyleProfile,
+  getTeamDuelBias,
   type PlaystyleProfile,
 } from './profiles';
 import { calculateTeamStrength, type InternationalStrengthContext } from './strength';
@@ -882,7 +883,8 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     const effDef = defendingStrength.defense * (homeAttacks ? awayLive : homeLive);
     const attDefDiff = effAtt - effDef;
     const shotChance = clamp(
-      0.22 + attDefDiff / 250 + attacking.profile.shotTempoBias - defending.profile.defensiveStructureBias,
+      0.22 + attDefDiff / 250 + attacking.profile.shotTempoBias - defending.profile.defensiveStructureBias
+        + getTeamDuelBias(attacking.active, defending.active),
       0.05,
       0.42,
     );

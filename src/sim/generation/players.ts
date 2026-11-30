@@ -16,7 +16,7 @@ import type {
   SquadType,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { getCountryAttributeBias, getCountryPlaystyleProfile } from '../match/profiles';
+import { getCountryAttributeBias, getCountryPhysiqueBias, getCountryPlaystyleProfile } from '../match/profiles';
 import { foreignOriginChoices, getRecruitmentTier, naturalizedOriginChoices, type RecruitmentTier } from './foreignOrigins';
 import {
   CLUB_HYPHENATED_SURNAME_GATE,
@@ -252,6 +252,7 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       potential: potentialFor(overall, age, rng),
     };
     const physique = PHYSIQUE[position];
+    const physiqueBias = getCountryPhysiqueBias(countries[birthCountryId]);
     const disciplineBias = getCountryAttributeBias(nationalityCountry).discipline;
 
     const player: Player = {
@@ -271,8 +272,8 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       position,
       secondaryPositions: secondaryPositionsFor(position, group, rng),
       foot: pickFoot(position, rng),
-      heightCm: rng.int(physique.height[0], physique.height[1]),
-      weightKg: rng.int(physique.weight[0], physique.weight[1]),
+      heightCm: rng.int(physique.height[0], physique.height[1]) + physiqueBias.heightCm,
+      weightKg: rng.int(physique.weight[0], physique.weight[1]) + physiqueBias.weightKg,
       attributes,
       value: calculateValue(overall, age, club),
       salary: 0,
@@ -414,6 +415,7 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
       potential: clamp(overall + rng.int(10, 24), Math.max(overall, 65), 94),
     };
     const physique = PHYSIQUE[position];
+    const physiqueBias = getCountryPhysiqueBias(countries[birthCountryId]);
     const disciplineBias = getCountryAttributeBias(nationalityCountry).discipline;
 
     const player: Player = {
@@ -433,8 +435,8 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
       position,
       secondaryPositions: secondaryPositionsFor(position, group, rng),
       foot: pickFoot(position, rng),
-      heightCm: rng.int(physique.height[0] - 2, physique.height[1] - 1),
-      weightKg: rng.int(physique.weight[0] - 4, physique.weight[1] - 2),
+      heightCm: rng.int(physique.height[0] - 2, physique.height[1] - 1) + physiqueBias.heightCm,
+      weightKg: rng.int(physique.weight[0] - 4, physique.weight[1] - 2) + physiqueBias.weightKg,
       attributes,
       value: Math.max(MIN_VALUE, Math.round((calculateValue(overall, age, club) * 0.4) / 1000) * 1000),
       salary: Math.max(1_000, Math.min(rng.int(5_000, 25_000), Math.max(1_000, Math.round((club.wageBudget * 0.01) / 1000) * 1000))),
@@ -478,11 +480,12 @@ export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
   const position = input.position ?? rng.pick(GROUP_SLOTS[group]);
   const isU19 = input.squad === 'u19';
   const age = isU19 ? rng.int(15, 17) : rng.int(16, 18);
-  const current = capAttributes(buildYouthAttributes(group, rng), group, countryAbilityCeiling(clubCountry));
+  const current = capAttributes(buildYouthAttributes(group, rng, clubCountry), group, countryAbilityCeiling(clubCountry));
   const overall = calculateOverall(current, group);
   const potential = Math.max(overall, rng.int(70, 95));
   const attributes: PlayerAttributes = { ...current, potential };
   const physique = PHYSIQUE[position];
+  const physiqueBias = getCountryPhysiqueBias(clubCountry);
   const name = takeUniqueName(clubCountry, clubPool, rng, false, usedNames);
   const nextId = createIdSequence(`player:${clubSlug(club)}-${isU19 ? 'u19-intake' : 'youth'}`, usedIds);
   const youthSalary = isU19
@@ -505,8 +508,8 @@ export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
     position,
     secondaryPositions: secondaryPositionsFor(position, group, rng),
     foot: pickFoot(position, rng),
-    heightCm: rng.int(physique.height[0], physique.height[1]),
-    weightKg: rng.int(physique.weight[0], physique.weight[1]),
+    heightCm: rng.int(physique.height[0], physique.height[1]) + physiqueBias.heightCm,
+    weightKg: rng.int(physique.weight[0], physique.weight[1]) + physiqueBias.weightKg,
     attributes,
     value: calculateValue(overall, age, club),
     salary: youthSalary,
@@ -515,7 +518,7 @@ export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
     morale: rng.int(60, 90),
     fitness: rng.int(85, 100),
     injuryProneness: rng.int(20, 80),
-    discipline: rng.int(40, 85),
+    discipline: clamp(rng.int(40, 85) + getCountryAttributeBias(clubCountry).discipline, 25, 95),
     injury: null,
     injuryHistory: [],
     suspensionMatches: 0,
@@ -657,8 +660,9 @@ function buildAttributes(target: number, group: Group, rng: Rng, country?: Count
   return attributes;
 }
 
-function buildYouthAttributes(group: Group, rng: Rng): AttributeValues {
+function buildYouthAttributes(group: Group, rng: Rng, country: Country): AttributeValues {
   const profile = ATTRIBUTE_PROFILES[group];
+  const bias = getCountryAttributeBias(country);
   const base = rng.int(40, 50);
   const attributes = {} as AttributeValues;
   for (const key of attributeKeys()) {
@@ -666,7 +670,8 @@ function buildYouthAttributes(group: Group, rng: Rng): AttributeValues {
       attributes[key] = rng.int(35, 42);
       continue;
     }
-    attributes[key] = clamp(base + profile[key] + rng.int(-4, 4), 35, 60);
+    const nationalOffset = key === 'goalkeeping' ? 0 : bias[key];
+    attributes[key] = clamp(base + profile[key] + nationalOffset + rng.int(-4, 4), 35, 60);
   }
   return attributes;
 }

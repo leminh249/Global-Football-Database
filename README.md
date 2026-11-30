@@ -78,6 +78,12 @@ Clubs evaluate squad depth, finances, wage caps, and positional needs. They buy,
 
 ### ⚡ Simulation and determinism
 
+Clubs, senior national teams, and U20 teams share six regional playstyle profiles, with country-specific variations. Club styles blend the league's football culture with the active players' nationalities. Player ability, coaching, fitness, form, and national-team FIFA strength tiers remain the main sources of match strength; league reputation and the country's FIFA rank constrain generated player quality.
+
+Height, weight, and physical attributes give outfield players a small duel advantage, capped at 1.2 percentage points of shot-creation probability. Build changes stamina drain by at most 3% in either direction. New senior and academy players have small regional physique tendencies (at most 2 cm and 2 kg), with broad individual variation. Existing saves keep their players' recorded measurements and use the new match calculations immediately. Senior international results update FIFA points through the existing ranking formula; club and U20 results do not add senior FIFA points.
+
+At season rollover, player development also considers minutes-weighted match ratings and team results from the completed season, including summer tournaments. This performance adjustment adds or removes at most one OVR point alongside existing age development, with gains limited by potential. Club performances need at least 450 minutes and international performances at least 180 minutes; short cameos carry little weight. When both samples qualify, club form contributes 80% and senior/U20 international form 20%. Average seasons receive no performance adjustment. Club and national-team OVRs are recalculated from their current players, so development and squad changes carry through to team ratings.
+
 The same seed always produces the same world and the same match results. Match generation and calendar progression run in a Web Worker, so the interface stays responsive. You can advance one week, a batch of three or five weeks, or a custom span with progress updates.
 
 After week 34, the off-season handles contracts, retirements, academy promotions, staff changes, and league movement. You then archive the season into history and start the next campaign.

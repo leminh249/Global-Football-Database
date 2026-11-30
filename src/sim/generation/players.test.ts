@@ -18,6 +18,27 @@ function findClub(predicate: (club: Club) => boolean): Club {
 }
 
 describe('generateSquad', () => {
+  it('applies regional physique and attributes to new academy intakes without changing their ability tier', () => {
+    const club = findClub((c) => c.countryId === 'country:vie');
+    const make = (confederation: 'CAF' | 'AFC', seed: number) => generateYouthPlayer({
+      club, countries: { ...countryMap, [club.countryId]: { ...countryMap[club.countryId], confederation } },
+      namePools, rng: createRng(`regional-intake-${seed}`), seasonYear: 2025, position: 'CM', squad: 'u19',
+    });
+    let physicalDiff = 0;
+    let passingDiff = 0;
+    for (let seed = 0; seed < 20; seed += 1) {
+      const caf = make('CAF', seed);
+      const afc = make('AFC', seed);
+      expect(caf.heightCm - afc.heightCm).toBe(3);
+      expect(caf.weightKg - afc.weightKg).toBe(4);
+      physicalDiff += caf.attributes.physical - afc.attributes.physical;
+      passingDiff += afc.attributes.passing - caf.attributes.passing;
+      expect(afc.discipline).toBeGreaterThan(caf.discipline);
+      expect(Math.abs(getOverallRating(caf) - getOverallRating(afc))).toBeLessThanOrEqual(3);
+    }
+    expect(physicalDiff).toBeGreaterThan(0);
+    expect(passingDiff).toBeGreaterThan(0);
+  });
   it.each([
     ['senior', generateSquad],
     ['U19', generateYouthSquad],

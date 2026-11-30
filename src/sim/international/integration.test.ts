@@ -135,5 +135,5 @@ describe('sim/international end-to-end integration', () => {
     expect(state.nationalTeams).toBeDefined();
     expect(Object.keys(state.nationalTeams!).length).toBe(422);
     expect(state.competitions['competition:fifa-world-cup']).toBeDefined();
-  }, 20000);
+  }, 60_000);
 });

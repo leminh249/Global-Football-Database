@@ -157,6 +157,39 @@ const POSITION_STAMINA_DRAIN: Record<Position, number> = {
 
 const NEUTRAL_PROFILE: PlaystyleProfile = CONTINENTAL_PROFILES.UEFA;
 
+// Small simulation tendencies; individual position ranges still overlap widely.
+const CONTINENTAL_PHYSIQUE_BIASES: Record<Confederation, { heightCm: number; weightKg: number }> = {
+  UEFA: { heightCm: 0, weightKg: 0 },
+  CONMEBOL: { heightCm: -1, weightKg: -1 },
+  CONCACAF: { heightCm: 1, weightKg: 1 },
+  CAF: { heightCm: 1, weightKg: 2 },
+  AFC: { heightCm: -2, weightKg: -2 },
+  OFC: { heightCm: 2, weightKg: 2 },
+};
+
+export function getCountryPhysiqueBias(country: Country | undefined): { heightCm: number; weightKg: number } {
+  return country ? CONTINENTAL_PHYSIQUE_BIASES[country.confederation] : { heightCm: 0, weightKg: 0 };
+}
+
+/** Outfield duels affect shot creation by at most 1.2 percentage points. */
+export function getTeamDuelBias(attacking: readonly Player[], defending: readonly Player[]): number {
+  const averageDuel = (players: readonly Player[]): number | undefined => {
+    let total = 0;
+    let count = 0;
+    for (const player of players) {
+      if (player.position === 'GK') continue;
+      total += (player.heightCm - 180) * 0.35 + (player.weightKg - 75) * 0.2
+        + (player.attributes.physical - 65) * 0.15;
+      count += 1;
+    }
+    return count === 0 ? undefined : total / count;
+  };
+  const attack = averageDuel(attacking);
+  const defense = averageDuel(defending);
+  if (attack === undefined || defense === undefined) return 0;
+  return Math.max(-0.012, Math.min(0.012, (attack - defense) / 1000));
+}
+
 export function getCountryPlaystyleProfile(country: Country | undefined): PlaystyleProfile {
   if (!country) return NEUTRAL_PROFILE;
   const base = CONTINENTAL_PROFILES[country.confederation];
@@ -241,5 +274,8 @@ export function getPlayerStaminaDrain(
     : 1.0;
   const styleFactor = coachStyle === 'attacking' ? 1.07 : coachStyle === 'defensive' ? 0.94 : 1.0;
   const subFactor = isSub ? 0.72 : 1.0;
-  return Math.max(0.05, basePosDrain * physicalFactor * nationalFactor * styleFactor * subFactor);
+  const buildFactor = 1 + Math.max(-0.03, Math.min(0.03,
+    (player.weightKg - (player.heightCm - 105)) * 0.002,
+  ));
+  return Math.max(0.05, basePosDrain * physicalFactor * nationalFactor * styleFactor * subFactor * buildFactor);
 }

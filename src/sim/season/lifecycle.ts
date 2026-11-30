@@ -13,6 +13,7 @@ import { getLeagueCountryIds } from '../generation/foreignOrigins';
 import { calculateValue, generateYouthPlayer, MIN_VALUE } from '../generation/players';
 import { generateClubStaff, seedPreCareerStaffHistory } from '../generation/staff';
 import { createRng, type Rng } from '../rng';
+import { getSeasonPerformanceChanges } from './development';
 
 type AttributeKey = keyof Omit<PlayerAttributes, 'potential'>;
 
@@ -111,6 +112,7 @@ function emptySeasonStats(): Player['seasonStats'] {
 export function developPlayers(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
+  const performanceChanges = getSeasonPerformanceChanges(season);
 
   for (const player of iteratePlayers(state, players)) {
     if (player.retired) continue;
@@ -148,6 +150,16 @@ export function developPlayers(state: GameState, rng: Rng, players?: readonly Pl
           MIN_ATTRIBUTE,
           MAX_ATTRIBUTE,
         );
+      }
+    }
+
+    const performance = performanceChanges.get(player.id) ?? 0;
+    const adjustment = performance > 0
+      ? Math.min(performance, Math.max(0, attributes.potential - getOverallRating(player)))
+      : performance;
+    if (adjustment !== 0) {
+      for (const key of ATTRIBUTE_KEYS) {
+        attributes[key] = clamp(attributes[key] + adjustment, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
       }
     }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { getOverallRating } from '../../domain/ratings';
 import { createRng, type Rng } from '../rng';
 import {
   developPlayers,
@@ -38,6 +39,90 @@ function gameWith(players: ReturnType<typeof makePlayer>[], staff: ReturnType<ty
 }
 
 describe('lifecycle', () => {
+  function performanceGame(rating: number, homeScore: number, awayScore: number, international = false, count = 10) {
+    const player = makePlayer({ id: 'player:performance', clubId: club.id, birthDate: '2000-01-01',
+      attributes: { pace: 70, shooting: 70, passing: 70, dribbling: 70, defending: 70, physical: 70, goalkeeping: 25, potential: 85 },
+    });
+    const game = gameWith([player]);
+    game.seasons[0].matches = Object.fromEntries(Array.from({ length: count }, (_, i) => {
+      const match = makeMatch({ id: `match:performance-${i}`, competitionId: competition.id,
+        homeClubId: international ? 'nt:u20:country:eng' : club.id, awayClubId: international ? 'nt:u20:country:ger' : 'club:b',
+        homeScore, awayScore, playerRatings: { [player.id]: rating },
+        homeLineup: { formation: '4-3-3', starters: [player.id], bench: [], captainId: player.id },
+        awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: '' },
+      });
+      return [match.id, match];
+    }));
+    return { game, player };
+  }
+
+  it.each([[7.8, 2, 0, 1], [6.6, 1, 1, 0], [5.3, 0, 2, -1]])(
+    'adjusts OVR by season performance after club totals were archived (%s rating)', (rating, homeScore, awayScore, delta) => {
+      const { game, player } = performanceGame(rating, homeScore, awayScore);
+      finalizeSeasonHistory(game);
+      expect(player.seasonStats.appearances).toBe(0);
+      developPlayers(game, constantRng(0.5));
+      expect(getOverallRating(player)).toBe(70 + delta);
+    },
+  );
+
+  it('uses team results to distinguish otherwise identical borderline seasons', () => {
+    const win = performanceGame(7, 2, 0);
+    const loss = performanceGame(7, 0, 2);
+    developPlayers(win.game, constantRng(0.5));
+    developPlayers(loss.game, constantRng(0.5));
+    expect(getOverallRating(win.player)).toBeGreaterThan(getOverallRating(loss.player));
+  });
+
+  it('includes U20 and senior international form without changing unused players or overreacting to cameos', () => {
+    for (const tier of ['senior', 'u20']) {
+      const { game, player } = performanceGame(8, 2, 0, true, 4);
+      for (const match of Object.values(game.seasons[0].matches)) match.homeClubId = `nt:${tier}:country:eng`;
+      const unused = structuredClone({ ...player, id: 'player:unused' });
+      game.players[unused.id] = unused;
+      developPlayers(game, constantRng(0.5));
+      expect(getOverallRating(player)).toBe(71);
+      expect(getOverallRating(unused)).toBe(70);
+    }
+    const cameo = performanceGame(10, 5, 0);
+    for (const match of Object.values(cameo.game.seasons[0].matches)) {
+      match.homeLineup.starters = [];
+      match.homeLineup.bench = [cameo.player.id];
+      match.events = [{ id: `sub:${match.id}`, minute: 89, type: 'substitution', playerId: 'player:off', relatedPlayerId: cameo.player.id }];
+    }
+    developPlayers(cameo.game, constantRng(0.5));
+    expect(getOverallRating(cameo.player)).toBe(70);
+  });
+
+  it('caps international influence when a full club season and national-team form disagree', () => {
+    const goodClub = performanceGame(7.8, 2, 0);
+    const poorInternational = performanceGame(4, 0, 3, true, 4);
+    for (const match of Object.values(poorInternational.game.seasons[0].matches)) {
+      goodClub.game.seasons[0].matches[`international:${match.id}`] = match;
+    }
+    developPlayers(goodClub.game, constantRng(0.5));
+    expect(getOverallRating(goodClub.player)).toBe(71);
+  });
+
+  it.each(['red_card', 'second_yellow', 'injury'] as const)('does not treat early %s exits as a full season of poor form', (type) => {
+    const { game, player } = performanceGame(3, 0, 3);
+    for (const match of Object.values(game.seasons[0].matches)) {
+      match.events = [{ id: `exit:${match.id}`, minute: 5, type, playerId: player.id }];
+    }
+    developPlayers(game, constantRng(0.5));
+    expect(getOverallRating(player)).toBe(70);
+  });
+
+  it('keeps performance gains within potential and skips retired players', () => {
+    const capped = performanceGame(10, 5, 0);
+    capped.player.attributes.potential = 70;
+    developPlayers(capped.game, constantRng(0.5));
+    expect(getOverallRating(capped.player)).toBe(70);
+    const retired = performanceGame(10, 5, 0);
+    retired.player.retired = true;
+    developPlayers(retired.game, constantRng(0.5));
+    expect(getOverallRating(retired.player)).toBe(70);
+  });
   it('keeps unemployed years empty when a coach and player return after three seasons away', () => {
     const staff = makeStaff({ clubId: null, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, role: 'head_coach' }] });
     const player = makePlayer({ clubId: null, clubHistory: [{ seasonId: 'season:2025-26', clubId: club.id, appearances: 1, goals: 0, assists: 0, ratingSum: 7 }] });

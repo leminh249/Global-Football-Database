@@ -5,8 +5,8 @@ import type { GameState } from '../domain/types';
 import { createNewGame } from '../sim/generation/world';
 import { advanceWeek } from '../sim/season/advance';
 
-const GOLDEN_HASH = '39c856e9342970f5eb05139f374d738f1f1a4f182a86fe829f152d3711034e81';
-const GOLDEN_BYTES = 114_524_777;
+const GOLDEN_HASH = '7ac9089ed4b8ba93322e88c0caddc59bc29681b88cae98ad23f5d85b4c47e491';
+const GOLDEN_BYTES = 114_531_058;
 
 function canonicalSnapshot(game: GameState): string {
   const season = currentSeason(game);
@@ -61,7 +61,7 @@ describe('simulation golden master', () => {
     for (let week = 0; week < 3; week += 1) advanceWeek(game);
 
     const snapshot = canonicalSnapshot(game);
-    expect(snapshot.length).toBe(GOLDEN_BYTES);
-    expect(createHash('sha256').update(snapshot).digest('hex')).toBe(GOLDEN_HASH);
+    expect({ bytes: snapshot.length, hash: createHash('sha256').update(snapshot).digest('hex') })
+      .toEqual({ bytes: GOLDEN_BYTES, hash: GOLDEN_HASH });
   }, 900_000);
 });
