@@ -16,6 +16,7 @@ import {
   revealSummerTournamentDraws,
   scheduleFriendliesForBreakWeek,
   scheduleIntercontinentalPlayoffs,
+  scheduleU20FriendliesForBreakWeek,
   syncQualifierStandingsToCycle,
 } from '../international';
 import { getInternationalBreakDate } from '../schedule/calendar';
@@ -383,6 +384,12 @@ export function advanceWeek(state: GameState): void {
       season,
       week,
       createRng(`${state.seed}:${season.id}:friendlies:w${week}`),
+    );
+    scheduleU20FriendliesForBreakWeek(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:u20-friendlies:w${week}`),
     );
   }
 

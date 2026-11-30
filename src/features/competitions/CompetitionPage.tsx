@@ -603,6 +603,8 @@ function TablePanel({
       },
     ];
 
+    const isFriendly =
+      competition.type === 'international_friendly' || competition.format === 'international_friendly';
     const hasRevealedDraw = Boolean(season.tournamentDraws?.[competition.id]);
     const isWorldCup48 = groupKeys.length === 12 || (competition.format === 'world_cup_48' && groupKeys.length === 0);
     const subtitleText =
@@ -616,8 +618,10 @@ function TablePanel({
             ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 12 groups of 4 teams. Top 2 from each group plus 8 best third-placed teams advance to Round of 32.`
           : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
             ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
-            : competition.type === 'international_friendly'
-              ? 'FIFA Days international friendlies across and within confederations.'
+            : isFriendly
+              ? competition.type === 'international_u20'
+                ? 'FIFA Days U-20 international friendlies with selective intra- and inter-continental matchmaking.'
+                : 'FIFA Days international friendlies across and within confederations.'
               : isU20Qualifier
                 ? hasU20QualifierPlayoff && groupKeys.length === 0
                   ? 'Preliminary U-20 continental play-off for the final tournament berth.'
@@ -679,7 +683,7 @@ function TablePanel({
               );
             })}
           </div>
-        ) : competition.type === 'international_friendly' || isSingleElimPlayoff || hasU20QualifierPlayoff ? null : (
+        ) : isFriendly || isSingleElimPlayoff || hasU20QualifierPlayoff ? null : (
           <EmptyState
             title="No table data for this season."
             description={
@@ -708,7 +712,7 @@ function TablePanel({
           />
         ) : null}
 
-        {competition.type !== 'international_friendly'
+        {!isFriendly
         && competition.format !== 'round_robin'
         && (!isConfedQualifier || hasWcqKnockoutFixtures)
         && (!isU20Qualifier || hasU20QualifierPlayoff) ? (
@@ -1242,7 +1246,11 @@ export function CompetitionPage() {
                 : competition.type === 'international_regional'
                   ? 'Regional tournament'
                   : competition.type === 'international_u20'
-                    ? 'International youth tournament'
+                    ? competition.format === 'international_friendly'
+                      ? 'U-20 international friendlies'
+                      : competition.format === 'u20_qualifier'
+                        ? 'U-20 continental qualifier'
+                        : 'International youth tournament'
                     : competition.type === 'international_friendly'
                       ? 'International friendlies'
                       : `Tier ${competition.tier ?? '—'}`;

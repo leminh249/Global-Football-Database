@@ -448,6 +448,17 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     teamCount: 211,
     format: 'international_friendly',
   },
+  {
+    id: 'competition:u20-international-friendlies',
+    name: 'U-20 International Friendlies',
+    shortName: 'U-20 Friendlies',
+    type: 'international_u20',
+    countryId: null,
+    tier: null,
+    logo: '/assets/competitions/fifa-international.svg',
+    teamCount: 211,
+    format: 'international_friendly',
+  },
 ];
 
 /**

@@ -143,7 +143,7 @@ export {
   sortCrossGroupStandings,
   type BestRankedRow,
 } from './crossGroup';
-export { scheduleFriendliesForBreakWeek } from './friendlies';
+export { scheduleFriendliesForBreakWeek, scheduleU20FriendliesForBreakWeek } from './friendlies';
 export {
   initializeSummerTournaments,
   advanceSummerTournamentStages,

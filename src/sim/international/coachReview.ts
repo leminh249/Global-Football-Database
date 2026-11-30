@@ -31,6 +31,7 @@ export function reviewNationalCoachesInWindow(
     if (
       (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional')
       || comp?.format === 'u20_qualifier'
+      || comp?.format === 'international_friendly'
     ) continue;
     tournamentParticipants.add(fixture.homeClubId);
     tournamentParticipants.add(fixture.awayClubId);
@@ -59,6 +60,7 @@ export function reviewNationalCoachesInWindow(
     if (
       (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional')
       || comp?.format === 'u20_qualifier'
+      || comp?.format === 'international_friendly'
     ) continue;
     const fixtures = tournamentFixtures.get(competitionId) ?? [];
     if (fixtures.length === 0 || fixtures.some((fixture) => fixture.status !== 'completed')) continue;
