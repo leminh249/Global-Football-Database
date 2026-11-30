@@ -44,11 +44,27 @@ function compareDesc(a: number[], b: number[]): number {
   return a.length - b.length;
 }
 
+function compareRanked(a: Ranked, b: Ranked): number {
+  return b.score - a.score || compareDesc(b.tie, a.tie) || a.personId.localeCompare(b.personId);
+}
+
 function finalize(rows: Ranked[], limit = 10): AwardEntry[] {
-  return rows
-    .sort((a, b) => b.score - a.score || compareDesc(b.tie, a.tie) || a.personId.localeCompare(b.personId))
-    .slice(0, limit)
-    .map(({ personId, score, detail }) => ({ personId, score, detail }));
+  if (!Number.isFinite(limit) || rows.length <= limit) {
+    return rows
+      .sort(compareRanked)
+      .slice(0, limit)
+      .map(({ personId, score, detail }) => ({ personId, score, detail }));
+  }
+  const top: Ranked[] = [];
+  for (let i = 0; i < rows.length; i += 1) {
+    const candidate = rows[i];
+    if (top.length === limit && compareRanked(candidate, top[limit - 1]) >= 0) continue;
+    let pos = top.length;
+    while (pos > 0 && compareRanked(candidate, top[pos - 1]) < 0) pos -= 1;
+    top.splice(pos, 0, candidate);
+    if (top.length > limit) top.pop();
+  }
+  return top.map(({ personId, score, detail }) => ({ personId, score, detail }));
 }
 
 function averageRating(tally: PlayerTally): number {
@@ -74,82 +90,171 @@ export function computeSeasonAwards(state: GameState, season: Season): SeasonAwa
   const playerTallies = new Map<string, PlayerTally>();
   const coachTallies = new Map<string, CoachTally>();
 
-  for (const match of Object.values(season.matches)) {
-    for (const [playerId, rating] of Object.entries(match.playerRatings)) {
+  for (const matchId in season.matches) {
+    const match = season.matches[matchId];
+    for (const playerId in match.playerRatings) {
       const tally = playerTally(playerTallies, playerId);
       tally.apps += 1;
-      tally.ratingSum += rating;
+      tally.ratingSum += match.playerRatings[playerId];
     }
     for (const event of match.events) {
       if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
       if (event.playerId) playerTally(playerTallies, event.playerId).goals += 1;
       if (event.relatedPlayerId) playerTally(playerTallies, event.relatedPlayerId).assists += 1;
     }
-    for (const [coachId, side] of [[match.homeCoachId, 'home'], [match.awayCoachId, 'away']] as const) {
-      if (!coachId) continue;
-      let tally = coachTallies.get(coachId);
+    const homeCoachId = match.homeCoachId;
+    if (homeCoachId) {
+      let tally = coachTallies.get(homeCoachId);
       if (!tally) {
         tally = { matches: 0, wins: 0, draws: 0 };
-        coachTallies.set(coachId, tally);
+        coachTallies.set(homeCoachId, tally);
       }
       tally.matches += 1;
-      const result = matchOutcome(match, side);
+      const result = matchOutcome(match, 'home');
+      if (result === 'W') tally.wins += 1;
+      else if (result === 'D') tally.draws += 1;
+    }
+    const awayCoachId = match.awayCoachId;
+    if (awayCoachId) {
+      let tally = coachTallies.get(awayCoachId);
+      if (!tally) {
+        tally = { matches: 0, wins: 0, draws: 0 };
+        coachTallies.set(awayCoachId, tally);
+      }
+      tally.matches += 1;
+      const result = matchOutcome(match, 'away');
       if (result === 'W') tally.wins += 1;
       else if (result === 'D') tally.draws += 1;
     }
   }
 
-  const eligible = [...playerTallies.entries()]
-    .filter(([personId, tally]) => tally.apps >= AWARD_MIN_APPEARANCES && Boolean(state.players[personId]))
-    .map(([personId, tally]) => ({ personId, tally }));
+  const eligible: Array<{ personId: string; tally: PlayerTally }> = [];
+  for (const [personId, tally] of playerTallies) {
+    if (tally.apps >= AWARD_MIN_APPEARANCES && state.players[personId]) {
+      eligible.push({ personId, tally });
+    }
+  }
 
-  const ratingRows = (rows: typeof eligible): Ranked[] => rows.map(({ personId, tally }) => {
-    const score = averageRating(tally);
-    return {
+  const topRatingAwards = (rows: typeof eligible): AwardEntry[] => {
+    const top: Array<{ personId: string; score: number; tally: PlayerTally }> = [];
+    const cmp = (
+      a: { personId: string; score: number; tally: PlayerTally },
+      b: { personId: string; score: number; tally: PlayerTally },
+    ) => (
+      b.score - a.score
+      || b.tally.goals - a.tally.goals
+      || b.tally.assists - a.tally.assists
+      || a.personId.localeCompare(b.personId)
+    );
+    for (let i = 0; i < rows.length; i += 1) {
+      const { personId, tally } = rows[i];
+      const score = averageRating(tally);
+      if (top.length === 10) {
+        const worst = top[9];
+        if (score < worst.score) continue;
+        if (score === worst.score && tally.goals < worst.tally.goals) continue;
+        if (score === worst.score && tally.goals === worst.tally.goals && tally.assists < worst.tally.assists) continue;
+      }
+      const entry = { personId, score, tally };
+      let pos = top.length;
+      while (pos > 0 && cmp(entry, top[pos - 1]) < 0) pos -= 1;
+      if (pos < 10) {
+        top.splice(pos, 0, entry);
+        if (top.length > 10) top.pop();
+      }
+    }
+    return top.map(({ personId, score, tally }) => ({
       personId,
       score,
       detail: `${score.toFixed(2)} avg rating · ${tally.goals} goals · ${tally.assists} assists`,
-      tie: [tally.goals, tally.assists],
-    };
-  });
+    }));
+  };
 
-  const careerRows = Object.values(state.players)
-    .map((player) => {
-      const clubGoals = player.clubHistory.reduce((sum, row) => sum + row.goals, 0) + player.seasonStats.goals;
-      const clubApps = player.clubHistory.reduce((sum, row) => sum + row.appearances, 0) + player.seasonStats.appearances;
-      const intlCaps = player.internationalCaps ?? 0;
-      const intlGoals = player.internationalGoals ?? 0;
-      return { personId: player.id, clubGoals, clubApps, intlCaps, intlGoals };
-    });
-  const qualified = careerRows.filter((row) => row.clubGoals >= LEGEND_MIN_CLUB_GOALS
-      && row.clubApps >= LEGEND_MIN_CLUB_APPS
-      && row.intlCaps >= LEGEND_MIN_INTL_CAPS
-      && row.intlGoals >= LEGEND_MIN_INTL_GOALS);
+  interface CareerRow {
+    personId: string;
+    score: number;
+    clubGoals: number;
+    clubApps: number;
+    intlCaps: number;
+    intlGoals: number;
+  }
+  const qualified: CareerRow[] = [];
+  const topContenders: CareerRow[] = [];
+  const compareCareer = (a: CareerRow, b: CareerRow) => b.score - a.score || a.personId.localeCompare(b.personId);
+
+  for (const id in state.players) {
+    const player = state.players[id];
+    let clubGoals = player.seasonStats.goals;
+    let clubApps = player.seasonStats.appearances;
+    for (let i = 0; i < player.clubHistory.length; i += 1) {
+      clubGoals += player.clubHistory[i].goals;
+      clubApps += player.clubHistory[i].appearances;
+    }
+    const intlCaps = player.internationalCaps ?? 0;
+    const intlGoals = player.internationalGoals ?? 0;
+    if (clubApps === 0 && intlCaps === 0) continue;
+    const score = clubGoals + intlGoals;
+    if (
+      clubGoals >= LEGEND_MIN_CLUB_GOALS
+      && clubApps >= LEGEND_MIN_CLUB_APPS
+      && intlCaps >= LEGEND_MIN_INTL_CAPS
+      && intlGoals >= LEGEND_MIN_INTL_GOALS
+    ) {
+      qualified.push({ personId: player.id, score, clubGoals, clubApps, intlCaps, intlGoals });
+    } else if (qualified.length === 0) {
+      if (topContenders.length === 10 && score < topContenders[9].score) continue;
+      const row: CareerRow = { personId: player.id, score, clubGoals, clubApps, intlCaps, intlGoals };
+      let pos = topContenders.length;
+      while (pos > 0 && compareCareer(row, topContenders[pos - 1]) < 0) pos -= 1;
+      if (pos < 10) {
+        topContenders.splice(pos, 0, row);
+        if (topContenders.length > 10) topContenders.pop();
+      }
+    }
+  }
   const contenders = qualified.length === 0;
-  const legends = finalize((contenders ? careerRows.filter((row) => row.clubApps > 0 || row.intlCaps > 0) : qualified)
-    .map((row) => ({
-      personId: row.personId,
-      score: row.clubGoals + row.intlGoals,
-      detail: `${contenders ? 'Contender · ' : ''}${row.clubApps} club apps · ${row.clubGoals} club goals · ${row.intlCaps} caps · ${row.intlGoals} goals`,
-      tie: [],
-    })), contenders ? 10 : Number.POSITIVE_INFINITY);
+  const legendSource = contenders ? topContenders : qualified.sort(compareCareer);
+  const legends: AwardEntry[] = legendSource.map((row) => ({
+    personId: row.personId,
+    score: row.score,
+    detail: `${contenders ? 'Contender · ' : ''}${row.clubApps} club apps · ${row.clubGoals} club goals · ${row.intlCaps} caps · ${row.intlGoals} goals`,
+  }));
+
+  const youngDate = `${season.year}-01-01`;
+  const youngEligible: typeof eligible = [];
+  const gkEligible: typeof eligible = [];
+  const topBoot: Array<{ personId: string; tally: PlayerTally }> = [];
+  const cmpBoot = (
+    a: { personId: string; tally: PlayerTally },
+    b: { personId: string; tally: PlayerTally },
+  ) => b.tally.goals - a.tally.goals || b.tally.assists - a.tally.assists || a.personId.localeCompare(b.personId);
+
+  for (let i = 0; i < eligible.length; i += 1) {
+    const entry = eligible[i];
+    const player = state.players[entry.personId];
+    if (player.position === 'GK') gkEligible.push(entry);
+    if (getAge(player.birthDate, youngDate) <= 21) youngEligible.push(entry);
+    if (topBoot.length < 10 || entry.tally.goals >= topBoot[9].tally.goals) {
+      let pos = topBoot.length;
+      while (pos > 0 && cmpBoot(entry, topBoot[pos - 1]) < 0) pos -= 1;
+      if (pos < 10) {
+        topBoot.splice(pos, 0, entry);
+        if (topBoot.length > 10) topBoot.pop();
+      }
+    }
+  }
 
   return {
     seasonId: season.id,
     year: season.year,
-    ballonDor: finalize(ratingRows(eligible)),
-    goldenBoot: finalize(eligible.map(({ personId, tally }) => ({
+    ballonDor: topRatingAwards(eligible),
+    goldenBoot: topBoot.map(({ personId, tally }) => ({
       personId,
       score: tally.goals,
       detail: `${tally.goals} goals · ${tally.assists} assists`,
-      tie: [tally.assists],
-    }))),
-    youngPlayer: finalize(ratingRows(eligible.filter(({ personId }) => (
-      getAge(state.players[personId].birthDate, `${season.year}-01-01`) <= 21
-    )))),
-    bestGoalkeeper: finalize(ratingRows(eligible.filter(({ personId }) => (
-      state.players[personId].position === 'GK'
-    )))),
+    })),
+    youngPlayer: topRatingAwards(youngEligible),
+    bestGoalkeeper: topRatingAwards(gkEligible),
     managerOfYear: finalize([...coachTallies.entries()]
       .filter(([personId, tally]) => tally.matches >= AWARD_MIN_APPEARANCES && Boolean(state.staff[personId]))
       .map(([personId, tally]) => ({

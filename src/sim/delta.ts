@@ -4,6 +4,7 @@ import type {
   ClubId,
   CompetitionId,
   ContinentalStage,
+  CountryId,
   Fixture,
   FixtureStatus,
   GameState,
@@ -31,11 +32,17 @@ import type {
 export const PLAYER_FLOAT_STRIDE = 4;
 export const PLAYER_INT_STRIDE = 7;
 
-const INTERNATIONAL_PLAYER_FIELDS = [
-  'internationalCaps', 'internationalGoals', 'internationalAssists',
-  'u20Caps', 'u20Goals', 'u20Assists', 'capTiedCountryId', 'internationalSuspensionMatches',
-] as const;
-type PlayerInternationalFields = Pick<Player, typeof INTERNATIONAL_PLAYER_FIELDS[number]>;
+type PlayerInternationalFields = Pick<
+  Player,
+  | 'internationalCaps'
+  | 'internationalGoals'
+  | 'internationalAssists'
+  | 'u20Caps'
+  | 'u20Goals'
+  | 'u20Assists'
+  | 'capTiedCountryId'
+  | 'internationalSuspensionMatches'
+>;
 
 function internationalFields(player: Player): PlayerInternationalFields {
   return {
@@ -170,7 +177,8 @@ export interface StateCheckpoint {
   prevPlayerClubHistoryLen: Int32Array;
   prevPlayerTransferHistoryLen: Int32Array;
   prevPlayerLoans: (PlayerLoan | null)[];
-  prevPlayerInternational: PlayerInternationalFields[];
+  prevPlayerIntlNums: Int32Array;
+  prevPlayerCapTied: (CountryId | null | undefined)[];
 }
 
 function hashIdInto(hash: number, id: string): number {
@@ -256,7 +264,8 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
   const prevPlayerClubHistoryLen = new Int32Array(n);
   const prevPlayerTransferHistoryLen = new Int32Array(n);
   const prevPlayerLoans: (PlayerLoan | null)[] = new Array(n);
-  const prevPlayerInternational: PlayerInternationalFields[] = new Array(n);
+  const prevPlayerIntlNums = new Int32Array(n * 7);
+  const prevPlayerCapTied: (CountryId | null | undefined)[] = new Array(n);
   let hash = 2166136261;
 
   for (let i = 0; i < n; i += 1) {
@@ -274,7 +283,15 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerClubHistoryLen[i] = player.clubHistory.length;
     prevPlayerTransferHistoryLen[i] = player.transferHistory.length;
     prevPlayerLoans[i] = player.loan ?? null;
-    prevPlayerInternational[i] = internationalFields(player);
+    const base = i * 7;
+    prevPlayerIntlNums[base] = player.internationalCaps ?? -1;
+    prevPlayerIntlNums[base + 1] = player.internationalGoals ?? -1;
+    prevPlayerIntlNums[base + 2] = player.internationalAssists ?? -1;
+    prevPlayerIntlNums[base + 3] = player.u20Caps ?? -1;
+    prevPlayerIntlNums[base + 4] = player.u20Goals ?? -1;
+    prevPlayerIntlNums[base + 5] = player.u20Assists ?? -1;
+    prevPlayerIntlNums[base + 6] = player.internationalSuspensionMatches ?? -1;
+    prevPlayerCapTied[i] = player.capTiedCountryId;
   }
 
   return {
@@ -316,7 +333,8 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerClubHistoryLen,
     prevPlayerTransferHistoryLen,
     prevPlayerLoans,
-    prevPlayerInternational,
+    prevPlayerIntlNums,
+    prevPlayerCapTied,
   };
 }
 
@@ -328,8 +346,12 @@ export function buildSimulationDelta(
   const season = currentSeason(state);
   if (season.id !== checkpoint.seasonId) return null;
 
-  const currentPlayerIds = Object.keys(state.players);
-  if (currentPlayerIds.length !== checkpoint.playerIds.length && !rollover) return null;
+  const currentPlayerIds = rollover ? Object.keys(state.players) : null;
+  if (!rollover) {
+    let currentCount = 0;
+    for (const _ in state.players) currentCount += 1;
+    if (currentCount !== checkpoint.playerIds.length) return null;
+  }
 
   const matchKeys = Object.keys(season.matches);
   if (matchKeys.length < checkpoint.prevMatchCount) return null;
@@ -447,7 +469,7 @@ export function buildSimulationDelta(
   const n = checkpoint.playerIds.length;
   // During a rollover youth intake appends players, so scalar arrays describe
   // the new order while patches still describe the players captured in the checkpoint.
-  const scalarIds = rollover ? currentPlayerIds : checkpoint.playerIds;
+  const scalarIds = currentPlayerIds ?? checkpoint.playerIds;
   const playerFloats = new Float64Array(scalarIds.length * PLAYER_FLOAT_STRIDE);
   const playerInts = new Int32Array(scalarIds.length * PLAYER_INT_STRIDE);
   for (let i = 0; i < scalarIds.length; i += 1) {
@@ -469,13 +491,25 @@ export function buildSimulationDelta(
   }
 
   const playerPatches: Record<PlayerId, PlayerFieldPatch> = {};
+  const prevIntlNums = checkpoint.prevPlayerIntlNums;
+  const prevCapTied = checkpoint.prevPlayerCapTied;
   for (let i = 0; i < n; i += 1) {
     const id = checkpoint.playerIds[i];
     const player = state.players[id];
     if (!player) return null;
 
     let patch: PlayerFieldPatch | null = null;
-    if (INTERNATIONAL_PLAYER_FIELDS.some((field) => player[field] !== checkpoint.prevPlayerInternational[i][field])) {
+    const base = i * 7;
+    if (
+      (player.internationalCaps ?? -1) !== prevIntlNums[base]
+      || (player.internationalGoals ?? -1) !== prevIntlNums[base + 1]
+      || (player.internationalAssists ?? -1) !== prevIntlNums[base + 2]
+      || (player.u20Caps ?? -1) !== prevIntlNums[base + 3]
+      || (player.u20Goals ?? -1) !== prevIntlNums[base + 4]
+      || (player.u20Assists ?? -1) !== prevIntlNums[base + 5]
+      || (player.internationalSuspensionMatches ?? -1) !== prevIntlNums[base + 6]
+      || player.capTiedCountryId !== prevCapTied[i]
+    ) {
       patch = { international: internationalFields(player) };
     }
     if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
@@ -598,7 +632,7 @@ export function buildSimulationDelta(
     playerPatches,
     playerFloats,
     playerInts,
-    ...(rollover
+    ...(rollover && currentPlayerIds
       ? {
           appendedPlayers: currentPlayerIds.slice(n).map((id) => state.players[id]),
           rollover,

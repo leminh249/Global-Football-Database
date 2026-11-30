@@ -183,53 +183,53 @@ export function FixturesPage() {
     return getFixtureTeamOptions(game, selectedSeason, competitionId === 'all' ? undefined : competitionId);
   }, [game, seasons, seasonId, competitionId]);
 
-  if (!game) return null;
-
-  const season = seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game);
-  const weeks = [...new Set([...WEEKS, ...season.fixtures.map((fixture) => fixture.week)])]
-    .sort((a, b) => a - b);
+  const season = game
+    ? (seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game))
+    : null;
   const effectiveWeek = week === null
-    ? (season.phase === 'regular' && season.currentWeek >= 1 && season.currentWeek <= 34
+    ? (season && season.phase === 'regular' && season.currentWeek >= 1 && season.currentWeek <= 34
       ? season.currentWeek
       : 'all')
     : week;
 
-  const activeFilters = useMemo(() => {
-    const list: Array<{ label: string; onRemove: () => void }> = [];
-    if (competitionId !== 'all') {
-      const comp = game.competitions[competitionId];
-      list.push({
-        label: `Competition: ${comp?.name ?? competitionId}`,
-        onRemove: () => { setCompetitionId('all'); setClubId('all'); resetVisible(); },
-      });
-    }
-    if (clubId !== 'all') {
-      const c = getClubDisplay(game, clubId);
-      list.push({
-        label: `Team: ${c.name}`,
-        onRemove: () => { setClubId('all'); resetVisible(); },
-      });
-    }
-    if (effectiveWeek !== 'all') {
-      list.push({
-        label: `Week ${effectiveWeek}`,
-        onRemove: () => { setWeek('all'); resetVisible(); },
-      });
-    }
-    if (stage !== 'all') {
-      list.push({
-        label: `Round: ${getFixtureStageLabel(stage) ?? stage}`,
-        onRemove: () => { setStage('all'); resetVisible(); },
-      });
-    }
-    if (search.trim()) {
-      list.push({
-        label: `Search: ${search.trim()}`,
-        onRemove: () => { setSearch(''); resetVisible(); },
-      });
-    }
-    return list;
-  }, [competitionId, clubId, effectiveWeek, stage, search, game]);
+  if (!game || !season) return null;
+
+  const activeFilters: Array<{ label: string; onRemove: () => void }> = [];
+  if (competitionId !== 'all') {
+    const comp = game.competitions[competitionId];
+    activeFilters.push({
+      label: `Competition: ${comp?.name ?? competitionId}`,
+      onRemove: () => { setCompetitionId('all'); setClubId('all'); setLimit(PAGE_STEP); },
+    });
+  }
+  if (clubId !== 'all') {
+    const c = getClubDisplay(game, clubId);
+    activeFilters.push({
+      label: `Team: ${c.name}`,
+      onRemove: () => { setClubId('all'); setLimit(PAGE_STEP); },
+    });
+  }
+  if (effectiveWeek !== 'all') {
+    activeFilters.push({
+      label: `Week ${effectiveWeek}`,
+      onRemove: () => { setWeek('all'); setLimit(PAGE_STEP); },
+    });
+  }
+  if (stage !== 'all') {
+    activeFilters.push({
+      label: `Round: ${getFixtureStageLabel(stage) ?? stage}`,
+      onRemove: () => { setStage('all'); setLimit(PAGE_STEP); },
+    });
+  }
+  if (search.trim()) {
+    activeFilters.push({
+      label: `Search: ${search.trim()}`,
+      onRemove: () => { setSearch(''); setLimit(PAGE_STEP); },
+    });
+  }
+
+  const weeks = [...new Set([...WEEKS, ...season.fixtures.map((fixture) => fixture.week)])]
+    .sort((a, b) => a - b);
   const fixtures = getFilteredFixtures(game, {
     seasonId: season.id,
     competitionId: competitionId === 'all' ? undefined : competitionId,

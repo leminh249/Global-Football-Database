@@ -80,11 +80,6 @@ function deficitGroup(squad: readonly Player[]): PositionGroup {
   return target;
 }
 
-function removeId(ids: string[], id: string): void {
-  const index = ids.indexOf(id);
-  if (index >= 0) ids.splice(index, 1);
-}
-
 function healInjuries(state: GameState): void {
   // The injury object is shared with injuryHistory, so never mutate it in place.
   for (const id in state.players) {
@@ -95,16 +90,31 @@ function healInjuries(state: GameState): void {
   }
 }
 
-function uniqueTransferId(season: Season, playerId: PlayerId, clubId: ClubId): string {
+function uniqueTransferId(
+  season: Season,
+  playerId: PlayerId,
+  clubId: ClubId,
+  existingIds?: Set<string>,
+): string {
   const base = `transfer:${season.id}:${FREE_AGENT_WEEK}:${playerId}:${clubId}`;
-  if (!season.transfers.some((transfer) => transfer.id === base)) return base;
+  const hasId = existingIds
+    ? (id: string) => existingIds.has(id)
+    : (id: string) => season.transfers.some((transfer) => transfer.id === id);
+  if (!hasId(base)) {
+    existingIds?.add(base);
+    return base;
+  }
   let suffix = 2;
-  while (season.transfers.some((transfer) => transfer.id === `${base}:${suffix}`)) suffix += 1;
-  return `${base}:${suffix}`;
+  while (hasId(`${base}:${suffix}`)) suffix += 1;
+  const id = `${base}:${suffix}`;
+  existingIds?.add(id);
+  return id;
 }
 
 function returnExpiredLoans(state: GameState, oldSeason: Season): void {
-  for (const player of Object.values(state.players)) {
+  let existingTransferIds: Set<string> | null = null;
+  for (const playerId in state.players) {
+    const player = state.players[playerId];
     const loan = player.loan;
     if (!loan) continue;
     if (player.clubId === null) {
@@ -114,8 +124,11 @@ function returnExpiredLoans(state: GameState, oldSeason: Season): void {
     }
     if (oldSeason.year < loan.untilSeason) continue;
     const fromClubId = player.clubId;
+    if (!existingTransferIds) {
+      existingTransferIds = new Set(oldSeason.transfers.map((transfer) => transfer.id));
+    }
 
-    const id = uniqueTransferId(oldSeason, player.id, loan.fromClubId);
+    const id = uniqueTransferId(oldSeason, player.id, loan.fromClubId, existingTransferIds);
     oldSeason.transfers.push({
       id,
       seasonId: oldSeason.id,
@@ -140,6 +153,8 @@ function returnExpiredLoans(state: GameState, oldSeason: Season): void {
     delete player.loan;
   }
 }
+
+const lastAwardsMatchCount = new WeakMap<Season, number>();
 
 export function advanceOffseasonWeek(state: GameState): Transfer[] {
   const season = currentSeason(state);
@@ -222,7 +237,11 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
     ...runStaffMarket(state, rng, 'offseason', week),
   ];
   state.awards ??= {};
-  state.awards[season.id] = computeSeasonAwards(state, season);
+  const matchCount = Object.keys(season.matches).length;
+  if (!state.awards[season.id] || intlFixtures.length > 0 || lastAwardsMatchCount.get(season) !== matchCount) {
+    state.awards[season.id] = computeSeasonAwards(state, season);
+    lastAwardsMatchCount.set(season, matchCount);
+  }
   state.updatedAt = new Date().toISOString();
   return transfers;
 }
@@ -234,12 +253,14 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     .filter((player) => player.clubId === null && !player.retired)
     .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
   const signed = new Set<PlayerId>();
+  const existingTransferIds = new Set(season.transfers.map((transfer) => transfer.id));
   const freeAgentsByGroup: Record<PositionGroup, Player[]> = { GK: [], DEF: [], MID: [], FWD: [] };
   const groupPointers: Record<PositionGroup, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
   for (const player of freeAgents) freeAgentsByGroup[POSITION_GROUP[player.position]].push(player);
   let anyPointer = 0;
   const seniorByClub = new Map<ClubId, Player[]>();
-  for (const player of Object.values(state.players)) {
+  for (const playerId in state.players) {
+    const player = state.players[playerId];
     if (!player.clubId || player.retired || (player.squad ?? 'senior') !== 'senior') continue;
     const list = seniorByClub.get(player.clubId);
     if (list) list.push(player);
@@ -270,10 +291,9 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
       player.clubId = club.id;
       player.salary = Math.max(player.salary, MIN_FREE_AGENT_SALARY);
       player.contractUntilSeason = season.year + 2;
-      removeId(season.freeAgentPlayerIds, player.id);
 
       const transfer: Transfer = {
-        id: uniqueTransferId(season, player.id, club.id),
+        id: uniqueTransferId(season, player.id, club.id, existingTransferIds),
         seasonId: season.id,
         type: 'player',
         window: 'offseason',
@@ -295,6 +315,10 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
       transfers.push(transfer);
       squad.push(player);
     }
+  }
+
+  if (signed.size > 0) {
+    season.freeAgentPlayerIds = season.freeAgentPlayerIds.filter((id) => !signed.has(id));
   }
 
   return transfers;

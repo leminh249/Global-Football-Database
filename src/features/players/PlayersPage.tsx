@@ -52,6 +52,19 @@ const POSITION_LABELS: Record<Position, string> = {
   ST: 'ST - Striker',
 };
 
+const POSITION_SEARCH_TEXT: Record<Position, string> = {
+  GK: 'gk gk - goalkeeper',
+  CB: 'cb cb - centre-back',
+  LB: 'lb lb - left-back',
+  RB: 'rb rb - right-back',
+  DM: 'dm dm - defensive midfield',
+  CM: 'cm cm - central midfield',
+  AM: 'am am - attacking midfield',
+  LW: 'lw lw - left wing',
+  RW: 'rw rw - right wing',
+  ST: 'st st - striker',
+};
+
 type PlayerSort = 'name' | 'overall' | 'value' | 'age';
 
 export function PlayersPage() {
@@ -181,6 +194,8 @@ export function PlayersPage() {
     const countryNames = queryTokens.length ? new Map(Object.values(game.countries).map(c => [c.id, normalizeText(c.name)])) : null;
     const competitionNames = queryTokens.length ? new Map(Object.values(game.competitions).map(c => [c.id, normalizeText(c.name)])) : null;
     const teamNames = queryTokens.length ? new Map(Object.keys(game.nationalTeams ?? {}).map(id => [id, normalizeText(getClubDisplay(game, id).name)])) : null;
+    const needNtIndex = nationalTeamId !== 'all' || queryTokens.length > 0;
+    const ntLookup = needNtIndex ? (id: string) => getPlayerNationalTeamIds(game, id) : null;
 
     const filtered: Player[] = [];
     let sliceStart = performance.now();
@@ -189,7 +204,7 @@ export function PlayersPage() {
       const player = candidates[i];
       if (!includeRetired && player.retired) continue;
       if (clubId !== 'all' && player.clubId !== clubId) continue;
-      if (nationalTeamId !== 'all' && !getPlayerNationalTeamIds(game, player.id).includes(nationalTeamId)) {
+      if (nationalTeamId !== 'all' && !ntLookup!(player.id).includes(nationalTeamId)) {
         continue;
       }
       if (competitionId !== 'all') {
@@ -209,11 +224,19 @@ export function PlayersPage() {
       if (queryTokens.length > 0) {
         const club = player.clubId ? game.clubs[player.clubId] : null;
         const comp = club?.competitionId ? game.competitions[club.competitionId] : null;
-        const ntNames = getPlayerNationalTeamIds(game, player.id)
-          .map((ntId) => teamNames?.get(ntId) ?? '')
-          .join(' ');
-        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)} ${club ? clubNames?.get(club.id) ?? '' : ''} ${countryNames?.get(player.nationalityId) ?? ''} ${ntNames} ${comp ? competitionNames?.get(comp.id) ?? '' : ''} ${player.position.toLowerCase()} ${POSITION_LABELS[player.position]?.toLowerCase() ?? ''}`;
-        if (!queryTokens.every((token) => haystack.includes(token))) continue;
+        const ntIds = ntLookup!(player.id);
+        let ntNames = '';
+        if (ntIds.length === 1) {
+          ntNames = teamNames?.get(ntIds[0]) ?? '';
+        } else if (ntIds.length > 1) {
+          ntNames = ntIds.map((ntId) => teamNames?.get(ntId) ?? '').join(' ');
+        }
+        const haystack = `${normalizeText(player.displayName)} ${normalizeText(player.fullName)} ${club ? clubNames?.get(club.id) ?? '' : ''} ${countryNames?.get(player.nationalityId) ?? ''} ${ntNames} ${comp ? competitionNames?.get(comp.id) ?? '' : ''} ${POSITION_SEARCH_TEXT[player.position]}`;
+        let matched = true;
+        for (let t = 0; t < queryTokens.length; t += 1) {
+          if (!haystack.includes(queryTokens[t])) { matched = false; break; }
+        }
+        if (!matched) continue;
       }
 
       filtered.push(player);
@@ -298,10 +321,14 @@ export function PlayersPage() {
     }
     return list;
   }, [search, competitionId, clubId, nationalTeamId, position, nationalityId, ageMin, ageMax, minValue, includeRetired, game]);
-  const activeCount = useMemo(
-    () => Object.values(game?.players ?? {}).filter((player) => !player.retired).length,
-    [game],
-  );
+  const activeCount = useMemo(() => {
+    if (!game) return 0;
+    let count = 0;
+    for (const id in game.players) {
+      if (!game.players[id].retired) count += 1;
+    }
+    return count;
+  }, [game]);
 
   if (!game || !season) return null;
 

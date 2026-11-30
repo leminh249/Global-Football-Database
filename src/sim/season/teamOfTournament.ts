@@ -73,7 +73,8 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
   const byCompetition = new Map<string, Map<string, Tally>>();
   const clubVotes = new Map<string, Map<string, Map<string, number>>>();
 
-  for (const match of Object.values(season.matches)) {
+  for (const matchId in season.matches) {
+    const match = season.matches[matchId];
     const competition = state.competitions[match.competitionId];
     if (
       !competition
@@ -88,75 +89,104 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
       byCompetition.set(match.competitionId, tallies);
     }
 
-    for (const [playerId, rating] of Object.entries(match.playerRatings)) {
+    const ratings = match.playerRatings;
+    for (const playerId in ratings) {
       const tally = tallyOf(tallies, playerId);
       tally.apps += 1;
-      tally.ratingSum += rating;
+      tally.ratingSum += ratings[playerId];
     }
     for (const event of match.events) {
       if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
       if (event.playerId) tallyOf(tallies, event.playerId).goals += 1;
       if (event.relatedPlayerId) tallyOf(tallies, event.relatedPlayerId).assists += 1;
     }
-    for (const [teamId, lineup] of [[match.homeClubId, match.homeLineup], [match.awayClubId, match.awayLineup]] as const) {
-      if (!teamId || isNationalTeamId(teamId)) continue;
-      const participants = new Set([...lineup.starters, ...lineup.bench]);
-      for (const playerId of Object.keys(match.playerRatings)) {
-        if (participants.has(playerId)) voteFor(clubVotes, playerId, match.competitionId, teamId);
+    const voteLineup = (teamId: string, lineup: typeof match.homeLineup) => {
+      if (!teamId || isNationalTeamId(teamId)) return;
+      for (let i = 0; i < lineup.starters.length; i += 1) {
+        const playerId = lineup.starters[i];
+        if (playerId in ratings) voteFor(clubVotes, playerId, match.competitionId, teamId);
       }
-    }
+      for (let i = 0; i < lineup.bench.length; i += 1) {
+        const playerId = lineup.bench[i];
+        if (playerId in ratings) voteFor(clubVotes, playerId, match.competitionId, teamId);
+      }
+    };
+    voteLineup(match.homeClubId, match.homeLineup);
+    voteLineup(match.awayClubId, match.awayLineup);
   }
 
+  const formations = Object.entries(FORMATION_SLOTS) as Array<[Formation, Position[]]>;
   const result: Record<string, TournamentXI> = {};
   for (const [competitionId, tallies] of byCompetition) {
     const candidates: Candidate[] = [];
     for (const [playerId, tally] of tallies) {
-      if (tally.apps < TEAM_XI_MIN_APPEARANCES || !state.players[playerId]) continue;
+      const player = state.players[playerId];
+      if (tally.apps < TEAM_XI_MIN_APPEARANCES || !player) continue;
       const rating = Math.round((tally.ratingSum / tally.apps) * 100) / 100;
       candidates.push({
         playerId,
         rating,
-        overall: getOverallRating(state.players[playerId]),
+        overall: getOverallRating(player),
         goals: tally.goals,
         assists: tally.assists,
         detail: `${rating.toFixed(2)} avg rating · ${tally.goals} goals · ${tally.assists} assists`,
       });
     }
 
-    let best: { formation: Formation; entries: TournamentXIEntry[]; total: number } | null = null;
-    for (const [formation, slots] of Object.entries(FORMATION_SLOTS) as Array<[Formation, Position[]]>) {
-      const remaining = [...candidates];
-      const entries: TournamentXIEntry[] = [];
+    const candidateCount = candidates.length;
+    const candidatePlayers = candidates.map((c) => state.players[c.playerId]);
+    const used = new Uint8Array(candidateCount);
+    let best: { formation: Formation; picks: Array<{ candidate: Candidate; position: Position }>; total: number } | null = null;
+
+    for (let fIdx = 0; fIdx < formations.length; fIdx += 1) {
+      const [formation, slots] = formations[fIdx];
+      used.fill(0);
+      const picks: Array<{ candidate: Candidate; position: Position }> = [];
       let total = 0;
 
-      for (const position of slots) {
-        const options = remaining
-          .map((candidate) => ({ candidate, fit: getPositionRating(state.players[candidate.playerId], position, candidate.overall) }))
-          .sort((a, b) => b.fit - a.fit || compareCandidates(a.candidate, b.candidate));
-        const chosen = options[0];
-        if (!chosen) break;
-        remaining.splice(remaining.indexOf(chosen.candidate), 1);
-        total += chosen.fit;
-        const seasonClubId = resolveSeasonClubId(state, season, chosen.candidate.playerId, competitionId, clubVotes);
-        entries.push({
-          playerId: chosen.candidate.playerId,
-          position,
-          score: chosen.candidate.rating,
-          detail: chosen.candidate.detail,
-          ...(seasonClubId ? { clubId: seasonClubId } : {}),
-        });
+      for (let sIdx = 0; sIdx < slots.length; sIdx += 1) {
+        const position = slots[sIdx];
+        let bestIdx = -1;
+        let bestFit = -1;
+        for (let i = 0; i < candidateCount; i += 1) {
+          if (used[i]) continue;
+          const fit = getPositionRating(candidatePlayers[i], position, candidates[i].overall);
+          if (
+            bestIdx === -1
+            || fit > bestFit
+            || (fit === bestFit && compareCandidates(candidates[i], candidates[bestIdx]) < 0)
+          ) {
+            bestIdx = i;
+            bestFit = fit;
+          }
+        }
+        if (bestIdx === -1) break;
+        used[bestIdx] = 1;
+        total += bestFit;
+        picks.push({ candidate: candidates[bestIdx], position });
       }
 
       if (!best || total > best.total || (total === best.total && formation < best.formation)) {
-        best = { formation, entries, total };
+        best = { formation, picks, total };
       }
     }
+
+    const entries: TournamentXIEntry[] = best!.picks.map(({ candidate, position }) => {
+      const seasonClubId = resolveSeasonClubId(state, season, candidate.playerId, competitionId, clubVotes);
+      return {
+        playerId: candidate.playerId,
+        position,
+        score: candidate.rating,
+        detail: candidate.detail,
+        ...(seasonClubId ? { clubId: seasonClubId } : {}),
+      };
+    });
 
     result[competitionId] = {
       seasonId: season.id,
       competitionId,
       formation: best!.formation,
-      players: best!.entries,
+      players: entries,
     };
   }
   return result;

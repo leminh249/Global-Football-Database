@@ -63,9 +63,10 @@ export interface ClubRosterBuckets {
   youth: Map<ClubId, ReturnType<typeof getClubYouthPlayers>>;
   staff: Map<ClubId, ReturnType<typeof getClubStaff>>;
   referees: ReturnType<typeof Object.values<GameState['referees'][string]>>;
+  calledUpIds?: Set<PlayerId>;
 }
 
-export function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
+export function buildClubRosterBuckets(state: GameState, includeCalledUp = false): ClubRosterBuckets {
   const senior = new Map<ClubId, ReturnType<typeof getClubPlayers>>();
   const youth = new Map<ClubId, ReturnType<typeof getClubYouthPlayers>>();
   const staff = new Map<ClubId, ReturnType<typeof getClubStaff>>();
@@ -92,11 +93,24 @@ export function buildClubRosterBuckets(state: GameState): ClubRosterBuckets {
     else staff.set(member.clubId, [member]);
   }
 
+  let calledUpIds: Set<PlayerId> | undefined;
+  if (includeCalledUp && state.nationalTeams) {
+    calledUpIds = new Set<PlayerId>();
+    for (const id in state.nationalTeams) {
+      const nt = state.nationalTeams[id];
+      if (!nt.active) continue;
+      for (let i = 0; i < nt.squadPlayerIds.length; i += 1) {
+        calledUpIds.add(nt.squadPlayerIds[i]);
+      }
+    }
+  }
+
   return {
     senior,
     youth,
     staff,
     referees: Object.values(state.referees),
+    ...(calledUpIds ? { calledUpIds } : {}),
   };
 }
 
@@ -240,10 +254,14 @@ export function simulateFixture(
   const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(fixture.week);
   let calledUpIds: Set<PlayerId> | null = null;
   if (isBreakWeek && state.nationalTeams) {
-    calledUpIds = new Set<PlayerId>();
-    for (const nt of Object.values(state.nationalTeams)) {
-      if (!nt.active) continue;
-      for (const pid of nt.squadPlayerIds) calledUpIds.add(pid);
+    if (buckets?.calledUpIds) {
+      calledUpIds = buckets.calledUpIds;
+    } else {
+      calledUpIds = new Set<PlayerId>();
+      for (const nt of Object.values(state.nationalTeams)) {
+        if (!nt.active) continue;
+        for (const pid of nt.squadPlayerIds) calledUpIds.add(pid);
+      }
     }
   }
 
@@ -407,7 +425,7 @@ export function advanceWeek(state: GameState): void {
   });
 
   const playedPlayerIds = new Set<PlayerId>();
-  const buckets = buildClubRosterBuckets(state);
+  const buckets = buildClubRosterBuckets(state, isBreakWeek);
   for (const fixture of fixtures) {
     const result = simulateFixture(state, fixture, createRng(`${state.seed}:${fixture.id}`), buckets);
     applyMatchResult(state, fixture, result);

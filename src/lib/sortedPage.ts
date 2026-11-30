@@ -16,9 +16,10 @@ export function sortedPage<T>(rows: readonly T[], compare: (a: T, b: T) => numbe
   };
   for (let i = Math.floor(heap.length / 2) - 1; i >= 0; i--) sink(i);
   for (let i = end; i < rows.length; i++) {
-    const candidate = { row: rows[i], index: i };
-    if (ordered(candidate, heap[0]) >= 0) continue;
-    heap[0] = candidate;
+    const row = rows[i];
+    const cmp = compare(row, heap[0].row);
+    if (cmp > 0 || (cmp === 0 && i >= heap[0].index)) continue;
+    heap[0] = { row, index: i };
     sink(0);
   }
   return heap.sort(ordered).slice(start).map(entry => entry.row);

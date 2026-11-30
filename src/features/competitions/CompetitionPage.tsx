@@ -358,6 +358,44 @@ function TablePanel({
     [game, season, competition],
   );
 
+  const isConfedQualifier = competition.format === 'wc_qualifier';
+  const wcqBracketSeason: Season = useMemo(() => {
+    const cycle = game.internationalCycle;
+    if (!isConfedQualifier || !cycle) return season;
+    const firstYear = cycle.targetWorldCupYear - 3;
+    const cycleSeasons = game.seasons.filter(
+      (s) => s.year >= firstYear && s.year < cycle.targetWorldCupYear,
+    );
+    if (cycleSeasons.length <= 1) return season;
+    const mergedFixtures: Fixture[] = [];
+    const mergedMatches = { ...season.matches };
+    const seenFixtureIds = new Set<string>();
+    for (const s of cycleSeasons) {
+      for (const f of s.fixtures) {
+        if (
+          f.competitionId === competition.id
+          && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff')
+          && !seenFixtureIds.has(f.id)
+        ) {
+          seenFixtureIds.add(f.id);
+          mergedFixtures.push(f);
+          if (f.matchId && s.matches[f.matchId]) {
+            mergedMatches[f.matchId] = s.matches[f.matchId];
+          }
+        }
+      }
+    }
+    if (mergedFixtures.length === 0) return season;
+    return {
+      ...season,
+      fixtures: [
+        ...season.fixtures.filter((f) => !seenFixtureIds.has(f.id)),
+        ...mergedFixtures,
+      ],
+      matches: mergedMatches,
+    };
+  }, [game.internationalCycle, game.seasons, isConfedQualifier, competition.id, season]);
+
   if (competition.type === 'cup') {
     return (
       <div className="space-y-4">
@@ -382,7 +420,6 @@ function TablePanel({
   if (competition.type === 'youth' || competition.type === 'club_world_cup' || isInternationalCompetition(competition)) {
     const isIntl = isInternationalCompetition(competition);
     const isSingleElimPlayoff = competition.format === 'single_elimination';
-    const isConfedQualifier = competition.format === 'wc_qualifier';
     const isU20Qualifier = competition.format === 'u20_qualifier';
 
     const cycle = game.internationalCycle;
@@ -461,42 +498,6 @@ function TablePanel({
           wcqR1Fixtures,
         )
       : [];
-
-    const wcqBracketSeason: Season = (() => {
-      if (!isConfedQualifier || !cycle) return season;
-      const firstYear = cycle.targetWorldCupYear - 3;
-      const cycleSeasons = game.seasons.filter(
-        (s) => s.year >= firstYear && s.year < cycle.targetWorldCupYear,
-      );
-      if (cycleSeasons.length <= 1) return season;
-      const mergedFixtures: Fixture[] = [];
-      const mergedMatches = { ...season.matches };
-      const seenFixtureIds = new Set<string>();
-      for (const s of cycleSeasons) {
-        for (const f of s.fixtures) {
-          if (
-            f.competitionId === competition.id
-            && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff')
-            && !seenFixtureIds.has(f.id)
-          ) {
-            seenFixtureIds.add(f.id);
-            mergedFixtures.push(f);
-            if (f.matchId && s.matches[f.matchId]) {
-              mergedMatches[f.matchId] = s.matches[f.matchId];
-            }
-          }
-        }
-      }
-      if (mergedFixtures.length === 0) return season;
-      return {
-        ...season,
-        fixtures: [
-          ...season.fixtures.filter((f) => !seenFixtureIds.has(f.id)),
-          ...mergedFixtures,
-        ],
-        matches: mergedMatches,
-      };
-    })();
 
     const hasWcqKnockoutFixtures = isConfedQualifier && wcqBracketSeason.fixtures.some(
       (f) =>
@@ -737,11 +738,12 @@ function TablePanel({
     : [];
   const promotionPair = activePairs.find((pair) => pair.lowerCompetitionId === competition.id) ?? null;
   const relegationPair = activePairs.find((pair) => pair.topCompetitionId === competition.id) ?? null;
-  const playoffFixtureCount = season.fixtures.filter((fixture) => (
-    fixture.competitionId === competition.id && fixture.stage === 'playoff'
-  )).length;
   const showPlayoffs = promotionPair?.kind === 'seeded-playoff'
-    && (playoffFixtureCount > 0 || season.currentWeek >= 34 || season.phase === 'offseason');
+    && (
+      season.currentWeek >= 34
+      || season.phase === 'offseason'
+      || season.fixtures.some((fixture) => fixture.competitionId === competition.id && fixture.stage === 'playoff')
+    );
   const movementHints = competition.type === 'league'
     ? buildLeagueMovementHints(game, promotionPair, relegationPair)
     : [];

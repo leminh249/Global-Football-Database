@@ -470,10 +470,13 @@ function TransferHistoryCard({ game, player }: { game: GameState; player: Player
     return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
   });
   const loanUntilById = new Map<string, number>();
-  for (const candidate of game.seasons) {
-    for (const transfer of candidate.transfers) {
-      if (transfer.type === 'loan' && transfer.loanUntilSeason !== undefined) {
-        loanUntilById.set(transfer.id, transfer.loanUntilSeason);
+  if (rows.length > 0) {
+    const needed = new Set(rows.map((r) => r.transferId));
+    for (const candidate of game.seasons) {
+      for (const transfer of candidate.transfers) {
+        if (transfer.type === 'loan' && transfer.loanUntilSeason !== undefined && needed.has(transfer.id)) {
+          loanUntilById.set(transfer.id, transfer.loanUntilSeason);
+        }
       }
     }
   }

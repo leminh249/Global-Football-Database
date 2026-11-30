@@ -49,11 +49,6 @@ function pushUnique(ids: string[], id: string): void {
   if (!ids.includes(id)) ids.push(id);
 }
 
-function removeId(ids: string[], id: string): void {
-  const index = ids.indexOf(id);
-  if (index >= 0) ids.splice(index, 1);
-}
-
 function countryMap() {
   return Object.fromEntries(loadCountries().map((country) => [country.id, country]));
 }
@@ -187,6 +182,7 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
   const season = currentSeason(state);
   const onDate = ageDate(season);
   const expirySeason = season.year + 1;
+  const freeAgentPlayers = new Set(season.freeAgentPlayerIds);
 
   for (const player of iteratePlayers(state, players)) {
     if (player.retired || player.clubId === null) continue;
@@ -198,10 +194,14 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
     } else {
       player.clubId = null;
       delete player.loan;
-      pushUnique(season.freeAgentPlayerIds, player.id);
+      if (!freeAgentPlayers.has(player.id)) {
+        freeAgentPlayers.add(player.id);
+        season.freeAgentPlayerIds.push(player.id);
+      }
     }
   }
 
+  const freeAgentStaff = new Set(season.freeAgentStaffIds);
   for (const id of Object.keys(state.staff).sort()) {
     const staff = state.staff[id];
     if (!staff || staff.retired || staff.clubId === null) continue;
@@ -213,7 +213,10 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
     } else {
       removeUpcomingStaffHistory(staff, season);
       staff.clubId = null;
-      pushUnique(season.freeAgentStaffIds, staff.id);
+      if (!freeAgentStaff.has(staff.id)) {
+        freeAgentStaff.add(staff.id);
+        season.freeAgentStaffIds.push(staff.id);
+      }
     }
   }
 }
@@ -221,6 +224,7 @@ export function processContracts(state: GameState, rng: Rng, players?: readonly 
 export function processRetirements(state: GameState, rng: Rng, players?: readonly Player[]): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
+  const retiredPlayers = new Set<string>();
 
   for (const player of iteratePlayers(state, players)) {
     if (player.retired) continue;
@@ -232,9 +236,13 @@ export function processRetirements(state: GameState, rng: Rng, players?: readonl
 
     player.retired = true;
     player.clubId = null;
-    removeId(season.freeAgentPlayerIds, player.id);
+    retiredPlayers.add(player.id);
+  }
+  if (retiredPlayers.size > 0) {
+    season.freeAgentPlayerIds = season.freeAgentPlayerIds.filter((id) => !retiredPlayers.has(id));
   }
 
+  const retiredStaff = new Set<string>();
   for (const id of Object.keys(state.staff).sort()) {
     const staff = state.staff[id];
     if (!staff || staff.retired) continue;
@@ -244,7 +252,10 @@ export function processRetirements(state: GameState, rng: Rng, players?: readonl
     staff.retired = true;
     staff.clubId = null;
     staff.nationalTeamId = null;
-    removeId(season.freeAgentStaffIds, staff.id);
+    retiredStaff.add(staff.id);
+  }
+  if (retiredStaff.size > 0) {
+    season.freeAgentStaffIds = season.freeAgentStaffIds.filter((id) => !retiredStaff.has(id));
   }
 }
 
