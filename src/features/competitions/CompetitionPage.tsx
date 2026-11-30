@@ -893,6 +893,8 @@ function TablePanel({
 function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixture; match?: Match | null }) {
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
+  const homeNt = game.nationalTeams?.[fixture.homeClubId];
+  const awayNt = game.nationalTeams?.[fixture.awayClubId];
   const completed = fixture.status === 'completed';
   const formatted = formatMatchScore(match, fixture);
   const venue = getFixtureVenueLabel(game, fixture);
@@ -906,7 +908,9 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
       </div>
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <ClubLogo club={home} size={20} />
+          {homeNt ? (
+            <NationalTeamLogo country={getCountryDisplay(game, homeNt.countryId)} tier={homeNt.tier} size={24} />
+          ) : <ClubLogo club={home} size={20} />}
           <span className="truncate text-sm font-medium text-[var(--text)]">{home.name}</span>
         </div>
         <span className="inline-flex min-w-12 flex-col items-center text-center">
@@ -917,7 +921,9 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
         </span>
         <div className="flex min-w-0 items-center justify-end gap-2 text-right">
           <span className="truncate text-sm font-medium text-[var(--text)]">{away.name}</span>
-          <ClubLogo club={away} size={20} />
+          {awayNt ? (
+            <NationalTeamLogo country={getCountryDisplay(game, awayNt.countryId)} tier={awayNt.tier} size={24} />
+          ) : <ClubLogo club={away} size={20} />}
         </div>
       </div>
     </>

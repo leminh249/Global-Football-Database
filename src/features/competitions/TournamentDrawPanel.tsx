@@ -86,13 +86,16 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
                 <ul className="space-y-1">
                   {pot.map((teamId) => {
                     const display = getClubDisplay(game, teamId);
+                    const nt = game.nationalTeams?.[teamId];
                     return (
                       <li key={teamId}>
                         <Link
                           to={getTeamHref(teamId)}
                           className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-[var(--muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                         >
-                          <ClubLogo club={display} size={22} />
+                          {nt ? (
+                            <NationalTeamLogo country={getCountryDisplay(game, nt.countryId)} tier={nt.tier} size={24} />
+                          ) : <ClubLogo club={display} size={22} />}
                           <span className="truncate">{display.name}</span>
                         </Link>
                       </li>
@@ -119,6 +122,7 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
               <ul className="space-y-1">
                 {members.map((teamId, idx) => {
                   const display = getClubDisplay(game, teamId);
+                  const nt = game.nationalTeams?.[teamId];
                   return (
                     <li key={teamId}>
                       <Link
@@ -128,7 +132,9 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
                         <span className="w-6 shrink-0 font-mono text-xs font-semibold text-[var(--muted)]">
                           {groupName}{idx + 1}
                         </span>
-                        <ClubLogo club={display} size={22} />
+                        {nt ? (
+                          <NationalTeamLogo country={getCountryDisplay(game, nt.countryId)} tier={nt.tier} size={24} />
+                        ) : <ClubLogo club={display} size={22} />}
                         <span className="truncate">{display.name}</span>
                       </Link>
                     </li>
