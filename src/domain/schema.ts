@@ -210,6 +210,8 @@ const playerSchema = z.object({
   secondNationalityId: idSchema.optional(),
   birthCountryId: idSchema,
   naturalized: z.boolean(),
+  residencyCountryId: idSchema.optional(),
+  residencySeasons: countSchema.optional(),
   position: positionSchema,
   secondaryPositions: z.array(positionSchema),
   foot: footSchema,
@@ -803,6 +805,7 @@ export function assertReferentialIntegrity(state: GameState): void {
     checkCountry(player.nationalityId, `players.${id}.nationalityId`);
     checkCountry(player.secondNationalityId, `players.${id}.secondNationalityId`);
     checkCountry(player.birthCountryId, `players.${id}.birthCountryId`);
+    checkCountry(player.residencyCountryId, `players.${id}.residencyCountryId`);
   }
 
   for (const [id, staff] of Object.entries(state.staff)) {

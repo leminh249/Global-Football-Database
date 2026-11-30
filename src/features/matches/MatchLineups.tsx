@@ -84,11 +84,12 @@ interface PlayerRowProps {
   match: Match;
   playerId: string;
   captainId: string;
+  teamCountryId?: string;
 }
 
-function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
+function PlayerRow({ state, match, playerId, captainId, teamCountryId }: PlayerRowProps) {
   const player = state.players[playerId];
-  const country = player ? getCountryDisplay(state, player.nationalityId) : null;
+  const country = player ? getCountryDisplay(state, teamCountryId ?? player.nationalityId) : null;
   const rating = match.playerRatings[playerId];
   const summary = summarizePlayerEvents(match.events, playerId);
 
@@ -279,6 +280,7 @@ function TeamLineup({
             match={match}
             playerId={playerId}
             captainId={lineup.captainId}
+            teamCountryId={nt?.countryId}
           />
         ))}
       </ul>
@@ -297,6 +299,7 @@ function TeamLineup({
               match={match}
               playerId={playerId}
               captainId={lineup.captainId}
+              teamCountryId={nt?.countryId}
             />
           ))}
         </ul>
@@ -310,7 +313,7 @@ function TeamLineup({
           <ul className="divide-y divide-[var(--border)]/50">
             {lineup.absences.map((absence) => {
               const player = state.players[absence.playerId];
-              const country = player ? getCountryDisplay(state, player.nationalityId) : null;
+              const country = player ? getCountryDisplay(state, nt?.countryId ?? player.nationalityId) : null;
               const isInjured = absence.reason === 'injured';
               return (
                 <li key={absence.playerId} className="flex items-center gap-2 py-2 text-sm">

@@ -67,6 +67,11 @@ export interface FixtureResultPatch {
 
 export interface PlayerFieldPatch {
   international?: PlayerInternationalFields;
+  nationalityId?: CountryId;
+  secondNationalityId?: CountryId | null;
+  naturalized?: boolean;
+  residencyCountryId?: CountryId | null;
+  residencySeasons?: number | null;
   clubId?: ClubId | null;
   retired?: boolean;
   salary?: number;
@@ -177,6 +182,11 @@ export interface StateCheckpoint {
   prevPlayerClubHistoryLen: Int32Array;
   prevPlayerTransferHistoryLen: Int32Array;
   prevPlayerLoans: (PlayerLoan | null)[];
+  prevPlayerNationalityIds: CountryId[];
+  prevPlayerSecondNationalityIds: (CountryId | undefined)[];
+  prevPlayerNaturalized: Uint8Array;
+  prevPlayerResidencyCountryIds: (CountryId | undefined)[];
+  prevPlayerResidencySeasons: Int16Array;
   prevPlayerIntlNums: Int32Array;
   prevPlayerCapTied: (CountryId | null | undefined)[];
 }
@@ -264,6 +274,11 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
   const prevPlayerClubHistoryLen = new Int32Array(n);
   const prevPlayerTransferHistoryLen = new Int32Array(n);
   const prevPlayerLoans: (PlayerLoan | null)[] = new Array(n);
+  const prevPlayerNationalityIds: CountryId[] = new Array(n);
+  const prevPlayerSecondNationalityIds: (CountryId | undefined)[] = new Array(n);
+  const prevPlayerNaturalized = new Uint8Array(n);
+  const prevPlayerResidencyCountryIds: (CountryId | undefined)[] = new Array(n);
+  const prevPlayerResidencySeasons = new Int16Array(n);
   const prevPlayerIntlNums = new Int32Array(n * 7);
   const prevPlayerCapTied: (CountryId | null | undefined)[] = new Array(n);
   let hash = 2166136261;
@@ -283,6 +298,11 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerClubHistoryLen[i] = player.clubHistory.length;
     prevPlayerTransferHistoryLen[i] = player.transferHistory.length;
     prevPlayerLoans[i] = player.loan ?? null;
+    prevPlayerNationalityIds[i] = player.nationalityId;
+    prevPlayerSecondNationalityIds[i] = player.secondNationalityId;
+    prevPlayerNaturalized[i] = player.naturalized ? 1 : 0;
+    prevPlayerResidencyCountryIds[i] = player.residencyCountryId;
+    prevPlayerResidencySeasons[i] = player.residencySeasons ?? -1;
     const base = i * 7;
     prevPlayerIntlNums[base] = player.internationalCaps ?? -1;
     prevPlayerIntlNums[base + 1] = player.internationalGoals ?? -1;
@@ -333,6 +353,11 @@ export function captureStateCheckpoint(state: GameState): StateCheckpoint {
     prevPlayerClubHistoryLen,
     prevPlayerTransferHistoryLen,
     prevPlayerLoans,
+    prevPlayerNationalityIds,
+    prevPlayerSecondNationalityIds,
+    prevPlayerNaturalized,
+    prevPlayerResidencyCountryIds,
+    prevPlayerResidencySeasons,
     prevPlayerIntlNums,
     prevPlayerCapTied,
   };
@@ -515,6 +540,26 @@ export function buildSimulationDelta(
     if (player.clubId !== checkpoint.prevPlayerClubIds[i]) {
       patch = patch ?? {};
       patch.clubId = player.clubId;
+    }
+    if (player.nationalityId !== checkpoint.prevPlayerNationalityIds[i]) {
+      patch = patch ?? {};
+      patch.nationalityId = player.nationalityId;
+    }
+    if (player.secondNationalityId !== checkpoint.prevPlayerSecondNationalityIds[i]) {
+      patch = patch ?? {};
+      patch.secondNationalityId = player.secondNationalityId ?? null;
+    }
+    if ((player.naturalized ? 1 : 0) !== checkpoint.prevPlayerNaturalized[i]) {
+      patch = patch ?? {};
+      patch.naturalized = player.naturalized;
+    }
+    if (player.residencyCountryId !== checkpoint.prevPlayerResidencyCountryIds[i]) {
+      patch = patch ?? {};
+      patch.residencyCountryId = player.residencyCountryId ?? null;
+    }
+    if ((player.residencySeasons ?? -1) !== checkpoint.prevPlayerResidencySeasons[i]) {
+      patch = patch ?? {};
+      patch.residencySeasons = player.residencySeasons ?? null;
     }
     const prevLoan = checkpoint.prevPlayerLoans[i] ?? null;
     const currentLoan = player.loan ?? null;
@@ -779,6 +824,23 @@ export function applySimulationDelta(
     if (!player) continue;
     const patch = delta.playerPatches[id];
     if (patch.international) Object.assign(player, patch.international);
+    if (patch.nationalityId !== undefined) player.nationalityId = patch.nationalityId;
+    if ('secondNationalityId' in patch) {
+      if (patch.secondNationalityId) player.secondNationalityId = patch.secondNationalityId;
+      else delete player.secondNationalityId;
+    }
+    if (patch.naturalized !== undefined) player.naturalized = patch.naturalized;
+    if ('residencyCountryId' in patch) {
+      if (patch.residencyCountryId) player.residencyCountryId = patch.residencyCountryId;
+      else delete player.residencyCountryId;
+    }
+    if ('residencySeasons' in patch) {
+      if (patch.residencySeasons !== null && patch.residencySeasons !== undefined) {
+        player.residencySeasons = patch.residencySeasons;
+      } else {
+        delete player.residencySeasons;
+      }
+    }
     if ('clubId' in patch) player.clubId = patch.clubId ?? null;
     if (patch.retired !== undefined) player.retired = patch.retired;
     if (patch.salary !== undefined) player.salary = patch.salary;

@@ -465,4 +465,49 @@ describe('simulation delta round-trip', () => {
     expect(nextMain.nationalTeams).toEqual(workerState.nationalTeams);
     expect(nextMain).toEqual(workerState);
   });
+
+  it('propagates residency tracking and residency naturalization fields through deltas and JSON storage', () => {
+    const workerState = makeMiniCareer('delta-naturalization');
+    const baseState = structuredClone(workerState);
+    const [playerA, playerB] = Object.values(workerState.players);
+
+    // Step 1: playerA accrues residency; playerB completes residency naturalization
+    const cp1 = captureStateCheckpoint(workerState);
+    playerA.residencyCountryId = 'country:eng';
+    playerA.residencySeasons = 3;
+
+    const originalNationality = playerB.nationalityId;
+    const hostCountryId = originalNationality === 'country:eng' ? 'country:esp' : 'country:eng';
+    playerB.residencyCountryId = hostCountryId;
+    playerB.residencySeasons = 5;
+    // Now naturalize playerB in the same rollover step (clearing residency, swapping nationality)
+    playerB.secondNationalityId = originalNationality;
+    playerB.nationalityId = hostCountryId;
+    playerB.naturalized = true;
+    delete playerB.residencyCountryId;
+    delete playerB.residencySeasons;
+
+    const delta1 = buildSimulationDelta(workerState, cp1)!;
+    const { stored: stored1 } = stripPlayerScalars(delta1);
+    const nextMain = applySimulationDelta(structuredClone(baseState), JSON.parse(JSON.stringify(stored1)));
+
+    expect(nextMain.players[playerA.id].residencyCountryId).toBe('country:eng');
+    expect(nextMain.players[playerA.id].residencySeasons).toBe(3);
+    expect(nextMain.players[playerB.id].nationalityId).toBe(hostCountryId);
+    expect(nextMain.players[playerB.id].secondNationalityId).toBe(originalNationality);
+    expect(nextMain.players[playerB.id].naturalized).toBe(true);
+    expect(nextMain.players[playerB.id].residencyCountryId).toBeUndefined();
+    expect(nextMain.players[playerB.id].residencySeasons).toBeUndefined();
+
+    // Step 2: playerA later clears residency when returning to their home country
+    const cp2 = captureStateCheckpoint(workerState);
+    delete playerA.residencyCountryId;
+    delete playerA.residencySeasons;
+    const delta2 = buildSimulationDelta(workerState, cp2)!;
+    const { stored: stored2 } = stripPlayerScalars(delta2);
+    const afterClear = applySimulationDelta(nextMain, JSON.parse(JSON.stringify(stored2)));
+
+    expect(afterClear.players[playerA.id].residencyCountryId).toBeUndefined();
+    expect(afterClear.players[playerA.id].residencySeasons).toBeUndefined();
+  });
 });

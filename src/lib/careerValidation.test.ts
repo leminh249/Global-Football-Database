@@ -59,4 +59,87 @@ describe('validateCareer', () => {
     named.players[playerId].displayName = '  Arsenal  ';
     expect(validateCareer(named)?.players[playerId].displayName).toBe('Sam Green');
   });
+
+  it('preserves player residency tracking fields through schema validation', () => {
+    const career = validCareer('residency');
+    const bra = makeCountry({ id: 'country:bra', name: 'Brazil', code: 'br', flagCode: 'br' });
+    career.countries[bra.id] = bra;
+    const playerId = Object.keys(career.players)[0];
+    career.players[playerId].nationalityId = bra.id;
+    career.players[playerId].birthCountryId = bra.id;
+    career.players[playerId].residencyCountryId = 'country:eng';
+    career.players[playerId].residencySeasons = 4;
+
+    const validated = validateCareer(career);
+    expect(validated?.players[playerId].residencyCountryId).toBe('country:eng');
+    expect(validated?.players[playerId].residencySeasons).toBe(4);
+  });
+
+  it('repairs players whose residency naturalization was dropped by older rollover deltas', () => {
+    const career = validCareer('repair-nat');
+    const tha = makeCountry({ id: 'country:tha', name: 'Thailand', code: 'th', flagCode: 'th' });
+    const bra = makeCountry({ id: 'country:bra', name: 'Brazil', code: 'br', flagCode: 'br' });
+    career.countries[tha.id] = tha;
+    career.countries[bra.id] = bra;
+
+    const capTiedId = Object.keys(career.players)[0];
+    career.players[capTiedId].nationalityId = bra.id;
+    career.players[capTiedId].birthCountryId = bra.id;
+    career.players[capTiedId].naturalized = false;
+    career.players[capTiedId].capTiedCountryId = tha.id;
+
+    const calledUp = makePlayer({
+      id: 'player:called-up-unpatched',
+      clubId: 'club:a',
+      nationalityId: bra.id,
+      birthCountryId: bra.id,
+      naturalized: false,
+    });
+    const dualNational = makePlayer({
+      id: 'player:dual-national',
+      clubId: 'club:a',
+      nationalityId: bra.id,
+      secondNationalityId: tha.id,
+      birthCountryId: bra.id,
+      naturalized: false,
+      capTiedCountryId: tha.id,
+    });
+    career.players[calledUp.id] = calledUp;
+    career.players[dualNational.id] = dualNational;
+    career.nationalTeams = {
+      'nt:senior:country:tha': {
+        id: 'nt:senior:country:tha',
+        countryId: tha.id,
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1200,
+        fifaRank: 100,
+        previousFifaRank: 100,
+        strengthTier: 'average',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: [capTiedId, calledUp.id, dualNational.id],
+        form: [],
+        honors: [],
+      },
+    };
+
+    const validated = validateCareer(career);
+    expect(validated).not.toBeNull();
+
+    // Corrupted cap-tied naturalized player is restored to Thailand + naturalized
+    expect(validated!.players[capTiedId].nationalityId).toBe(tha.id);
+    expect(validated!.players[capTiedId].secondNationalityId).toBe(bra.id);
+    expect(validated!.players[capTiedId].naturalized).toBe(true);
+
+    // Corrupted squad-called-up naturalized player is also restored to Thailand + naturalized
+    expect(validated!.players[calledUp.id].nationalityId).toBe(tha.id);
+    expect(validated!.players[calledUp.id].secondNationalityId).toBe(bra.id);
+    expect(validated!.players[calledUp.id].naturalized).toBe(true);
+
+    // Legitimate non-naturalized dual national is NOT altered
+    expect(validated!.players[dualNational.id].nationalityId).toBe(bra.id);
+    expect(validated!.players[dualNational.id].secondNationalityId).toBe(tha.id);
+    expect(validated!.players[dualNational.id].naturalized).toBe(false);
+  });
 });

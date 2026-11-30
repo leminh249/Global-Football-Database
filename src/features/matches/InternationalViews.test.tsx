@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type {
@@ -162,5 +162,103 @@ describe('International integration in MatchPage, PlayerPage, StaffMemberPage', 
     const ntLinks = screen.getAllByRole('link', { name: /Argentina/i });
     expect(ntLinks.length).toBeGreaterThanOrEqual(2);
     expect(ntLinks.every((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:arg')).toBe(true);
+  });
+
+  it('renders the national team flag for every player in an international lineup while keeping a foreign coach flag', () => {
+    seedStore();
+    const state = useCareerStore.getState().career!;
+    const countryTha: Country = {
+      id: 'country:tha', name: 'Thailand', code: 'th', flagCode: 'th', confederation: 'AFC', strength: 2, fifaRank: 100,
+    };
+    const countryBra: Country = {
+      id: 'country:bra', name: 'Brazil', code: 'br', flagCode: 'br', confederation: 'CONMEBOL', strength: 5, fifaRank: 5,
+    };
+    const countryJpn: Country = {
+      id: 'country:jpn', name: 'Japan', code: 'jp', flagCode: 'jp', confederation: 'AFC', strength: 4, fifaRank: 18,
+    };
+    const ntTha: NationalTeam = {
+      id: 'nt:senior:country:tha', countryId: countryTha.id, tier: 'senior', active: true,
+      fifaPoints: 1200, fifaRank: 100, previousFifaRank: 100, strengthTier: 'average',
+      headCoachId: 'staff:tha-head', assistantCoachId: null,
+      squadPlayerIds: ['player:tha-nat', 'player:tha-bench', 'player:tha-abs'],
+      form: [], honors: [],
+    };
+    const foreignCoach: Staff = {
+      ...coachArg,
+      id: 'staff:tha-head',
+      nationalTeamId: ntTha.id,
+      firstName: 'Masatada', lastName: 'Ishii', displayName: 'M. Ishii', fullName: 'Masatada Ishii',
+      nationalityId: countryJpn.id,
+    };
+    const starter: Player = {
+      ...playerMessi,
+      id: 'player:tha-nat',
+      displayName: 'C. Silva',
+      nationalityId: countryBra.id,
+      secondNationalityId: countryTha.id,
+      birthCountryId: countryBra.id,
+    };
+    const benchPlayer: Player = {
+      ...playerMessi,
+      id: 'player:tha-bench',
+      displayName: 'K. Tanaka',
+      nationalityId: countryJpn.id,
+      birthCountryId: countryJpn.id,
+    };
+    const absentPlayer: Player = {
+      ...playerMessi,
+      id: 'player:tha-abs',
+      displayName: 'L. Costa',
+      nationalityId: countryBra.id,
+      birthCountryId: countryBra.id,
+    };
+    const thaMatch: Match = {
+      ...match,
+      id: 'match:tha-friendly',
+      homeClubId: ntTha.id,
+      awayClubId: ntFra.id,
+      homeCoachId: foreignCoach.id,
+      homeLineup: {
+        formation: '4-3-3',
+        starters: [starter.id],
+        bench: [benchPlayer.id],
+        captainId: starter.id,
+        absences: [{ playerId: absentPlayer.id, reason: 'injured', detail: 'Hamstring (2w)' }],
+      },
+      playerRatings: { [starter.id]: 7.4, [benchPlayer.id]: 6.8 },
+    };
+
+    const nextSeason = {
+      ...state.seasons[0],
+      matches: { ...state.seasons[0].matches, [thaMatch.id]: thaMatch },
+    };
+    useCareerStore.setState({
+      career: {
+        ...state,
+        countries: { ...state.countries, [countryTha.id]: countryTha, [countryBra.id]: countryBra, [countryJpn.id]: countryJpn },
+        nationalTeams: { ...state.nationalTeams, [ntTha.id]: ntTha },
+        players: { ...state.players, [starter.id]: starter, [benchPlayer.id]: benchPlayer, [absentPlayer.id]: absentPlayer },
+        staff: { ...state.staff, [foreignCoach.id]: foreignCoach },
+        seasons: [nextSeason],
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/matches/${thaMatch.id}`]}>
+        <Routes>
+          <Route path="/matches/:matchId" element={<MatchPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
+
+    for (const name of ['C. Silva', 'K. Tanaka', 'L. Costa']) {
+      const row = screen.getByRole('link', { name }).closest('li')!;
+      expect(within(row).getByRole('img', { name: 'Thailand' })).toBeInTheDocument();
+    }
+
+    const coachRow = screen.getByRole('link', { name: 'M. Ishii' }).parentElement!;
+    expect(within(coachRow).getByRole('img', { name: 'Japan' })).toBeInTheDocument();
   });
 });
