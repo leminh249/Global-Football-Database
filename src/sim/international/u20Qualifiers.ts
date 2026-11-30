@@ -2,6 +2,7 @@ import { INTERNATIONAL_BREAK_WEEKS, SANCTIONED_COUNTRIES } from '../../domain/co
 import type {
   CompetitionId,
   Confederation,
+  CountryId,
   Fixture,
   GameState,
   InternationalCycleState,
@@ -15,6 +16,7 @@ import { getInternationalBreakDate } from '../schedule/calendar';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import {
   getSummerTournamentsForYear,
+  HOST_CAPABLE_COUNTRY_IDS,
   pickHostCount,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
   U20Q_COMPETITION_BY_CONFEDERATION,
@@ -118,13 +120,125 @@ function getContinentalTargetTeams(conf: Confederation, evenSummerYear: number):
   return spec?.targetTeams ?? 8;
 }
 
+export interface FootballInfraIndex {
+  hasClubs: boolean;
+  clubsByCountry: Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string }>>;
+  leaguesByCountry: Map<CountryId, number>;
+}
+
+export function buildFootballInfraIndex(state: GameState): FootballInfraIndex {
+  const clubsByCountry = new Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string }>>();
+  let clubTotal = 0;
+  for (const club of Object.values(state.clubs ?? {})) {
+    clubTotal += 1;
+    const list = clubsByCountry.get(club.countryId);
+    const entry = {
+      reputation: club.reputation ?? 0,
+      capacity: club.capacity ?? 0,
+      stadium: club.stadium ?? '',
+    };
+    if (list) list.push(entry);
+    else clubsByCountry.set(club.countryId, [entry]);
+  }
+  const leaguesByCountry = new Map<CountryId, number>();
+  for (const comp of Object.values(state.competitions ?? {})) {
+    if (comp.type === 'league' && comp.countryId) {
+      leaguesByCountry.set(comp.countryId, (leaguesByCountry.get(comp.countryId) ?? 0) + 1);
+    }
+  }
+  return { hasClubs: clubTotal > 0, clubsByCountry, leaguesByCountry };
+}
+
 /**
- * Picks 1-4 random active U-20 host nations from the entire confederation pool.
+ * Evaluates how developed or actively developing a country's football ecosystem is
+ * using live national-team rankings & momentum, country strength, proven hosting
+ * pedigree, domestic league pyramid depth, club reputation, and distinct stadium capacity.
+ */
+export function computeFootballDevelopmentScore(
+  state: GameState,
+  countryId: CountryId,
+  infra?: FootballInfraIndex,
+): number {
+  const country = state.countries[countryId];
+  if (!country) return 0;
+
+  const seniorNt = state.nationalTeams?.[`nt:senior:${countryId}`];
+  const u20Nt = state.nationalTeams?.[`nt:u20:${countryId}`];
+  const seniorRank = seniorNt?.fifaRank ?? country.fifaRank ?? 211;
+  const u20Rank = u20Nt?.fifaRank ?? seniorRank;
+  const effectiveRank = Math.round(seniorRank * 0.6 + u20Rank * 0.4);
+  const rankPts = Math.max(0, Math.round(((170 - effectiveRank) / 170) * 40));
+
+  const seniorGain = seniorNt ? Math.max(0, seniorNt.previousFifaRank - seniorNt.fifaRank) : 0;
+  const u20Gain = u20Nt ? Math.max(0, u20Nt.previousFifaRank - u20Nt.fifaRank) : 0;
+  const climbPts = Math.min(4, Math.floor((seniorGain + u20Gain) / 3));
+  const recentWins =
+    (seniorNt?.form.filter((r) => r === 'W').length ?? 0)
+    + (u20Nt?.form.filter((r) => r === 'W').length ?? 0);
+  const formPts = Math.min(4, Math.floor(recentWins / 2));
+
+  const strengthPts = (country.strength - 1) * 7;
+  const hostPts = HOST_CAPABLE_COUNTRY_IDS.has(countryId) ? 10 : 0;
+
+  const index = infra ?? buildFootballInfraIndex(state);
+  const countryClubs = index.clubsByCountry.get(countryId) ?? [];
+  let clubPts = 0;
+  if (countryClubs.length > 0) {
+    const topClubs = [...countryClubs]
+      .sort((a, b) => b.reputation - a.reputation)
+      .slice(0, 8);
+    const avgRep = topClubs.reduce((sum, c) => sum + c.reputation, 0) / topClubs.length;
+    const repPts = Math.max(0, Math.min(25, Math.round((avgRep - 35) * 0.65)));
+
+    const leagueCount = index.leaguesByCountry.get(countryId) ?? 0;
+    const pyramidPts = leagueCount >= 2 ? 6 : countryClubs.length >= 14 ? 3 : 0;
+
+    // Deduplicate stadium names so multiple clubs sharing one venue do not inflate venue count.
+    const distinct15k = new Set(
+      countryClubs
+        .filter((c) => c.capacity >= 15000 && c.stadium.trim().length > 0)
+        .map((c) => c.stadium.trim().toLowerCase()),
+    ).size;
+    const maxCap = Math.max(0, ...countryClubs.map((c) => c.capacity));
+    const venuePts =
+      distinct15k >= 4 ? 8
+        : distinct15k >= 2 ? 5
+          : (distinct15k >= 1 || maxCap >= 10000) ? 2
+            : 0;
+    clubPts = repPts + pyramidPts + venuePts;
+  }
+
+  return rankPts + climbPts + formPts + strengthPts + hostPts + clubPts;
+}
+
+export function pickWeightedU20Hosts(
+  candidates: readonly { team: NationalTeam; score: number }[],
+  count: number,
+  rng: Rng,
+): NationalTeamId[] {
+  const pool = [...candidates];
+  const picked: NationalTeamId[] = [];
+  const target = Math.min(count, pool.length);
+  for (let i = 0; i < target; i += 1) {
+    const chosen = rng.weighted(
+      pool.map((entry) => ({ value: entry, weight: Math.max(1, entry.score) })),
+    );
+    picked.push(chosen.team.id);
+    const idx = pool.indexOf(chosen);
+    if (idx >= 0) pool.splice(idx, 1);
+  }
+  return picked;
+}
+
+/**
+ * Picks 1-4 active U-20 host nations weighted by live football development (rankings,
+ * momentum, club reputation, league depth, and stadium infrastructure) rather than
+ * selecting undeveloped football nations blindly.
  * For OFC when more teams exist than finals spots, keeps the bottom weakest teams
  * eligible for the preliminary qualifier instead of granting them host byes.
  */
 export function selectContinentalU20Hosts(
-  _state: GameState,
+  state: GameState,
   conf: Confederation,
   activeConfU20: readonly NationalTeam[],
   targetTeams: number,
@@ -141,9 +255,29 @@ export function selectContinentalU20Hosts(
     if (nonPrelim.length > 0) candidatePool = nonPrelim;
   }
 
-  const maxHosts = Math.min(4, Math.max(1, Math.floor(targetTeams / 2)), candidatePool.length);
+  const infra = buildFootballInfraIndex(state);
+  const scored = candidatePool.map((team) => ({
+    team,
+    score: computeFootballDevelopmentScore(state, team.countryId, infra),
+  }));
+
+  const primaryMin = infra.hasClubs ? 24 : 14;
+  const regionalFallbackMin = infra.hasClubs ? 7 : 5;
+
+  let eligible = scored.filter((entry) => entry.score >= primaryMin);
+  if (eligible.length < 2) {
+    const regional = scored.filter((entry) => entry.score >= regionalFallbackMin);
+    if (regional.length > eligible.length) eligible = regional;
+  }
+  if (eligible.length === 0) {
+    eligible = [...scored]
+      .sort((a, b) => b.score - a.score || a.team.fifaRank - b.team.fifaRank)
+      .slice(0, Math.max(1, Math.ceil(scored.length / 2)));
+  }
+
+  const maxHosts = Math.min(4, Math.max(1, Math.floor(targetTeams / 2)), eligible.length);
   const count = Math.min(pickHostCount(rng), maxHosts);
-  return rng.shuffle(candidatePool).slice(0, count).map((team) => team.id);
+  return pickWeightedU20Hosts(eligible, count, rng);
 }
 
 export function getU20QualifierTargetSlots(

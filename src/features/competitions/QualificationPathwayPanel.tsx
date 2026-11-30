@@ -368,7 +368,7 @@ export function QualificationPathwayPanel({
             <span>
               <strong className="text-[var(--text)]">48 nations</strong>
               {' · '}
-              <strong className="text-[var(--text)]">1–4 random host{u20Hosts.length > 1 ? 's' : ''}</strong>
+              <strong className="text-[var(--text)]">1–4 developing/established host nations</strong>
               {u20Hosts.length > 0 ? ` (${u20Hosts.join(', ')})` : ''}
               {' (counted in confederation quota) · '}
               <strong className="text-[var(--text)]">Direct continental qualification (no intercontinental play-offs)</strong>

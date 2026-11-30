@@ -11,6 +11,7 @@ import {
 import { ensureInternationalState } from './index';
 import {
   advanceU20Qualifiers,
+  computeFootballDevelopmentScore,
   getU20QualifierQualifiedTeams,
   getU20QualifierTargetSlots,
   initializeU20QualifiersForSeason,
@@ -174,6 +175,60 @@ describe('sim/international/u20Qualifiers', () => {
 
     expect(sawOutsideTop6.size).toBeGreaterThan(0);
     expect(counts.size).toBeGreaterThan(1);
+  });
+
+  it('excludes undeveloped football nations from continental U-20 hosting and dynamically admits them once football develops', () => {
+    const state = buildU20World({ AFC: 20 }, 2025);
+    const teams = Object.values(state.nationalTeams!).sort((a, b) => a.fifaRank - b.fifaRank);
+
+    // Top 8 are developing/established (rank 15..85, strength 2..4); bottom 12 are undeveloped (rank 175..205, strength 1)
+    const developedIds = new Set<string>();
+    const undevelopedIds = new Set<string>();
+    teams.forEach((team, idx) => {
+      const country = state.countries[team.countryId];
+      if (idx < 8) {
+        country.strength = idx < 3 ? 4 : 2;
+        team.fifaRank = 15 + idx * 10;
+        team.previousFifaRank = team.fifaRank;
+        developedIds.add(team.id);
+      } else {
+        country.strength = 1;
+        team.fifaRank = 175 + (idx - 8) * 3;
+        team.previousFifaRank = team.fifaRank;
+        undevelopedIds.add(team.id);
+      }
+    });
+
+    for (let i = 0; i < 60; i += 1) {
+      const hosts = selectContinentalU20Hosts(state, 'AFC', teams, 16, createRng(`dev-filter-${i}`));
+      expect(hosts.length).toBeGreaterThanOrEqual(1);
+      expect(hosts.length).toBeLessThanOrEqual(4);
+      for (const h of hosts) {
+        expect(developedIds.has(h)).toBe(true);
+        expect(undevelopedIds.has(h)).toBe(false);
+      }
+    }
+
+    // Now simulate football genuinely developing in one formerly undeveloped country (rank climbs + winning form)
+    const risingTeam = teams[8];
+    const risingCountry = state.countries[risingTeam.countryId];
+    const scoreBefore = computeFootballDevelopmentScore(state, risingCountry.id);
+    risingTeam.previousFifaRank = 140;
+    risingTeam.fifaRank = 75;
+    risingTeam.form = ['W', 'W', 'W', 'W', 'D'];
+    risingCountry.strength = 2;
+    const scoreAfter = computeFootballDevelopmentScore(state, risingCountry.id);
+    expect(scoreAfter).toBeGreaterThan(scoreBefore + 20);
+
+    let sawRisingHost = false;
+    for (let i = 0; i < 80; i += 1) {
+      const hosts = selectContinentalU20Hosts(state, 'AFC', teams, 16, createRng(`rising-host-${i}`));
+      if (hosts.includes(risingTeam.id)) {
+        sawRisingHost = true;
+        break;
+      }
+    }
+    expect(sawRisingHost).toBe(true);
   });
 
   it('schedules and resolves group-stage U-20 qualifiers for UEFA, AFC, CAF, CONCACAF, and CONMEBOL', () => {

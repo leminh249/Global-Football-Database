@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadCountries } from '../../data/seedData';
+import { loadClubs, loadCompetitions, loadCountries } from '../../data/seedData';
 import { SEASON_WEEKS } from '../../domain/constants';
 import type { Fixture, GameState, NationalTeam, Season } from '../../domain/types';
 import { createRng } from '../rng';
@@ -13,6 +13,7 @@ import {
   resolveU20WorldCupParticipants,
   revealSummerTournamentDraws,
 } from './tournaments';
+import { computeFootballDevelopmentScore } from './u20Qualifiers';
 
 function makeTournamentState(seasonYear: number, activeCount = 120): GameState {
   const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
@@ -254,13 +255,27 @@ describe('sim/international/tournaments', () => {
     expect(winners).toHaveLength(1);
   });
 
-  it('picks 1-4 random active U-20 hosts without top-6/pedigree lock and caps OFC hosts at 3', () => {
-    let sawNonPedigreeHost = false;
+  it('picks 1-4 active U-20 World Cup hosts only from developing/established football nations and caps OFC hosts at 3', () => {
+    const undevelopedMinnows = new Set([
+      'country:smr', // San Marino
+      'country:gib', // Gibraltar
+      'country:and', // Andorra
+      'country:aia', // Anguilla
+      'country:msr', // Montserrat
+      'country:bhu', // Bhutan
+      'country:tls', // Timor-Leste
+      'country:asa', // American Samoa
+      'country:cok', // Cook Islands
+      'country:tga', // Tonga
+      'country:dji', // Djibouti
+      'country:som', // Somalia
+    ]);
+    let sawDevelopingHost = false;
     let sawMultiHost = false;
 
-    for (let i = 0; i < 40; i += 1) {
+    for (let i = 0; i < 60; i += 1) {
       const state = makeTournamentState(2026, 211);
-      state.seed = `random-u20-host-${i}`;
+      state.seed = `developing-u20-host-${i}`;
       const season = state.seasons[0];
       ensureSummerTournamentHosts(state, season);
       const hosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
@@ -269,13 +284,15 @@ describe('sim/international/tournaments', () => {
       if (hosts.length >= 2) sawMultiHost = true;
       for (const h of hosts) {
         const nt = state.nationalTeams![h];
-        const conf = state.countries[nt.countryId].confederation;
-        if (conf === 'OFC') expect(hosts.length).toBeLessThanOrEqual(3);
-        if (nt.fifaRank > 50) sawNonPedigreeHost = true;
+        const country = state.countries[nt.countryId];
+        expect(undevelopedMinnows.has(country.id), `${country.name} should not host U-20 WC`).toBe(false);
+        expect(nt.fifaRank).toBeLessThanOrEqual(140);
+        if (country.confederation === 'OFC') expect(hosts.length).toBeLessThanOrEqual(3);
+        if (nt.fifaRank > 30) sawDevelopingHost = true;
       }
     }
 
-    expect(sawNonPedigreeHost).toBe(true);
+    expect(sawDevelopingHost).toBe(true);
     expect(sawMultiHost).toBe(true);
   });
 
@@ -310,27 +327,51 @@ describe('sim/international/tournaments', () => {
       expect(members).toHaveLength(4);
     }
 
-    // 2. Deterministic OFC 4-host roll -> capped at 3 hosts, 48 total participants
+    // 2. Deterministic OFC 4-host roll (when 4 OFC nations are developed) -> capped at 3 hosts, 48 total participants
     const ofcState = makeTournamentState(2026, 211);
+    const ofcU20 = Object.values(ofcState.nationalTeams!)
+      .filter((t) => t.tier === 'u20' && ofcState.countries[t.countryId]?.confederation === 'OFC')
+      .slice(0, 4);
+    ofcU20.forEach((team, idx) => {
+      team.fifaRank = 45 + idx;
+      ofcState.countries[team.countryId].strength = 2;
+      const senior = ofcState.nationalTeams![`nt:senior:${team.countryId}`];
+      if (senior) senior.fifaRank = 45 + idx;
+    });
     const ofcHostsRng = {
       next: () => 0.99, // pickHostCount -> 4
       int: (min: number) => min,
       chance: () => true,
       pick: <T,>(items: readonly T[]) => items[0],
-      weighted: <T,>(items: readonly { value: T; weight: number }[]) => items[0].value,
-      shuffle: <T,>(items: readonly T[]) => {
-        // Put OFC first when confederations are shuffled
-        const copy = [...items];
-        const ofcIdx = copy.indexOf('OFC' as unknown as T);
-        if (ofcIdx > 0) [copy[0], copy[ofcIdx]] = [copy[ofcIdx], copy[0]];
-        return copy;
+      weighted: <T,>(items: readonly { value: T; weight: number }[]) => {
+        const ofcItem = items.find((entry) => entry.value === ('OFC' as unknown as T));
+        return ofcItem ? ofcItem.value : items[0].value;
       },
+      shuffle: <T,>(items: readonly T[]) => [...items],
     };
     const resolved = resolveU20WorldCupParticipants(ofcState, 2027, ofcHostsRng);
     expect(resolved.hostIds).toHaveLength(3);
     expect(resolved.participants).toHaveLength(48);
     for (const h of resolved.hostIds) {
       expect(ofcState.countries[ofcState.nationalTeams![h].countryId].confederation).toBe('OFC');
+    }
+
+    // 3. Real clubs + competitions development scoring separates developing/established nations from undeveloped minnows
+    const fullInfraState = makeTournamentState(2026, 211);
+    fullInfraState.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    for (const comp of loadCompetitions()) fullInfraState.competitions[comp.id] = comp;
+
+    for (const developingId of [
+      'country:vie', 'country:idn', 'country:tha', 'country:uzb',
+      'country:mar', 'country:pol', 'country:nzl',
+    ]) {
+      expect(computeFootballDevelopmentScore(fullInfraState, developingId), developingId).toBeGreaterThanOrEqual(32);
+    }
+    for (const undevelopedId of [
+      'country:smr', 'country:gib', 'country:tls', 'country:bhu',
+      'country:dji', 'country:som', 'country:aia', 'country:asa', 'country:cok',
+    ]) {
+      expect(computeFootballDevelopmentScore(fullInfraState, undevelopedId), undevelopedId).toBeLessThan(24);
     }
   });
 

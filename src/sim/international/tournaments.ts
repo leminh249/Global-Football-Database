@@ -39,7 +39,12 @@ import {
   build48TeamBracket,
   buildWorldCup32Bracket,
 } from './knockoutBracket';
-import { selectContinentalU20Hosts } from './u20Qualifiers';
+import {
+  buildFootballInfraIndex,
+  computeFootballDevelopmentScore,
+  pickWeightedU20Hosts,
+  selectContinentalU20Hosts,
+} from './u20Qualifiers';
 import { pickFixtureVenue } from './venues';
 
 const GROUP_LETTERS = 'ABCDEFGHIJKLMNOP';
@@ -55,28 +60,78 @@ const U20_CONFEDERATION_ORDER: readonly Confederation[] = [
   'UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC',
 ];
 
+function getPreviousU20HostConfederation(
+  state: GameState,
+  summerYear: number,
+): Confederation | null {
+  const prevSeasons = [...state.seasons]
+    .filter((s) => s.year + 1 < summerYear && (s.tournamentHosts?.['competition:fifa-u20-world-cup']?.length ?? 0) > 0)
+    .sort((a, b) => b.year - a.year);
+  const lastHostId = prevSeasons[0]?.tournamentHosts?.['competition:fifa-u20-world-cup']?.[0];
+  if (!lastHostId) return null;
+  const nt = state.nationalTeams?.[lastHostId];
+  return nt ? (state.countries[nt.countryId]?.confederation ?? null) : null;
+}
+
 function selectU20WorldCupHosts(
   state: GameState,
   activeU20: readonly NationalTeam[],
-  _summerYear: number,
+  summerYear: number,
   rng: Rng,
 ): NationalTeamId[] {
   if (activeU20.length === 0) return [];
 
-  const confederations = [...new Set(
-    activeU20.map((team) => state.countries[team.countryId]?.confederation).filter(Boolean),
-  )] as Confederation[];
-  if (confederations.length === 0) return [];
+  const infra = buildFootballInfraIndex(state);
+  const minScore = infra.hasClubs ? 32 : 18;
+  const byConfEligible = new Map<Confederation, Array<{ team: NationalTeam; score: number }>>();
 
-  const chosenConf = rng.shuffle(confederations)[0];
-  const byConf = activeU20
-    .filter((team) => state.countries[team.countryId]?.confederation === chosenConf)
-    .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
-  if (byConf.length === 0) return [];
+  for (const team of activeU20) {
+    const conf = state.countries[team.countryId]?.confederation;
+    if (!conf) continue;
+    const score = computeFootballDevelopmentScore(state, team.countryId, infra);
+    if (score < minScore) continue;
+    const list = byConfEligible.get(conf);
+    if (list) list.push({ team, score });
+    else byConfEligible.set(conf, [{ team, score }]);
+  }
+
+  let eligibleConfs = [...byConfEligible.keys()];
+  if (eligibleConfs.length === 0) {
+    // Fallback only for minimal synthetic worlds where no team reaches the full threshold.
+    const scoredAll = activeU20
+      .map((team) => ({ team, score: computeFootballDevelopmentScore(state, team.countryId, infra) }))
+      .sort((a, b) => b.score - a.score || a.team.fifaRank - b.team.fifaRank);
+    for (const entry of scoredAll.slice(0, Math.max(1, Math.ceil(scoredAll.length / 2)))) {
+      const conf = state.countries[entry.team.countryId]?.confederation;
+      if (!conf) continue;
+      const list = byConfEligible.get(conf);
+      if (list) list.push(entry);
+      else byConfEligible.set(conf, [entry]);
+    }
+    eligibleConfs = [...byConfEligible.keys()];
+    if (eligibleConfs.length === 0) return [];
+  }
+
+  const prevConf = getPreviousU20HostConfederation(state, summerYear);
+  const nonRepeatConfs = prevConf && eligibleConfs.length > 1
+    ? eligibleConfs.filter((conf) => conf !== prevConf)
+    : eligibleConfs;
+
+  const chosenConf = rng.weighted(
+    nonRepeatConfs.map((conf) => {
+      const entries = byConfEligible.get(conf) ?? [];
+      const totalScore = entries.reduce((sum, entry) => sum + entry.score, 0);
+      return { value: conf, weight: Math.max(1, Math.round(Math.sqrt(totalScore))) };
+    }),
+  );
+
+  const pool = (byConfEligible.get(chosenConf) ?? [])
+    .sort((a, b) => b.score - a.score || a.team.fifaRank - b.team.fifaRank || a.team.id.localeCompare(b.team.id));
+  if (pool.length === 0) return [];
 
   const confQuota = U20_WORLD_CUP_SLOTS[chosenConf] ?? 4;
-  const count = Math.min(pickHostCount(rng), confQuota, byConf.length);
-  return rng.shuffle(byConf).slice(0, count).map((team) => team.id);
+  const count = Math.min(pickHostCount(rng), confQuota, pool.length);
+  return pickWeightedU20Hosts(pool, count, rng);
 }
 
 export function resolveU20WorldCupParticipants(
