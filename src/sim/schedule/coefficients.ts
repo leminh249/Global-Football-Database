@@ -11,6 +11,11 @@ import type {
 } from '../../domain/types';
 import { SANCTIONED_COUNTRIES } from '../../domain/constants';
 import { getMatchWinner } from '../match/knockout';
+import {
+  getCountryAttributeBias,
+  getCountryPhysiqueBias,
+  getCountryPlaystyleProfile,
+} from '../match/profiles';
 import { CONFEDERATION_PYRAMIDS, type ConfederationPyramidConfig } from './continental';
 
 export interface SeasonCoefficientEntry {
@@ -54,7 +59,19 @@ function baselineSeasonPoints(
   const rankFactor = country?.fifaRank
     ? Math.max(0, 30 - Math.min(country.fifaRank, 60) * 0.5)
     : 0;
-  const raw = strength * 16 + Math.max(0, avgRep - 40) * 1.45 + rankFactor * 0.5;
+  const playstyle = getCountryPlaystyleProfile(country);
+  const physique = getCountryPhysiqueBias(country);
+  const attributes = getCountryAttributeBias(country);
+  const playstyleFactor = (
+    playstyle.possessionBias
+    + playstyle.shotTempoBias
+    + playstyle.finishingBias
+    + playstyle.defensiveStructureBias
+  ) * 60;
+  const staminaFactor = (1 - playstyle.staminaDrainMultiplier) * 20;
+  const physiqueFactor = physique.heightCm * 0.4 + physique.weightKg * 0.25 + attributes.physical * 0.4;
+  const raw = strength * 16 + Math.max(0, avgRep - 40) * 1.45 + rankFactor * 0.5
+    + playstyleFactor + staminaFactor + physiqueFactor;
   return Math.max(10, Math.round(raw));
 }
 

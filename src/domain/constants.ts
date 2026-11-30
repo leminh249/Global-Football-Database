@@ -18,8 +18,8 @@ export const CONTINENTAL_TEAM_COUNT = 36;
 export const CONTINENTAL_MATCHES = 8;
 
 // Sanctioned nations keep their league, domestic cups, FIFA ranking and
-// friendlies, but cannot enter UEFA club cups or the World Cup / Euro.
-export const SANCTIONED_COUNTRIES = new Set<CountryId>(['country:rus']);
+// friendlies, but cannot enter continental club cups or World Cup / Euro.
+export const SANCTIONED_COUNTRIES = new Set<CountryId>();
 
 export const SQUAD_POSITION_QUOTA: Record<'GK' | 'DEF' | 'MID' | 'FWD', number> = {
   GK: 3, DEF: 8, MID: 8, FWD: 7,

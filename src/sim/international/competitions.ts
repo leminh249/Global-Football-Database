@@ -463,8 +463,7 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
 
 /**
  * Nations with proven World Cup / U-20 World Cup hosting pedigree (FIFA host
- * lists plus awarded future editions). Russia is deliberately absent: it is
- * sanctioned and barred from international competitions.
+ * lists plus awarded future editions).
  * Source: https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_hosts
  *         https://en.wikipedia.org/wiki/FIFA_U-20_World_Cup
  */
@@ -472,7 +471,7 @@ export const HOST_CAPABLE_COUNTRY_IDS: ReadonlySet<CountryId> = new Set<CountryI
   // UEFA
   'country:ita', 'country:fra', 'country:ger', 'country:esp', 'country:por',
   'country:eng', 'country:ned', 'country:sui', 'country:swe', 'country:tur',
-  'country:pol', 'country:aze', 'country:arm', 'country:geo',
+  'country:pol', 'country:rus', 'country:aze', 'country:arm', 'country:geo',
   // CONMEBOL
   'country:bra', 'country:arg', 'country:uru', 'country:chi', 'country:par', 'country:col',
   // CONCACAF

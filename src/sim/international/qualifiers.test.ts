@@ -101,7 +101,7 @@ function appendSeason(state: GameState, year: number): Season {
 }
 
 describe('sim/international/qualifiers & friendlies', () => {
-  it('initializes WCQ Round 1 fixtures across FIFA Days including WC hosts for continental qualification while excluding Russia', () => {
+  it('initializes WCQ Round 1 fixtures across FIFA Days including WC hosts and Russia for continental qualification', () => {
     const state = makeQualifiersState(2025);
     const season = state.seasons[0];
 
@@ -116,7 +116,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     for (const hostId of hostIds) {
       expect(teamsInWcq.has(hostId)).toBe(true);
     }
-    expect(teamsInWcq.has('nt:senior:country:rus')).toBe(false);
+    expect(teamsInWcq.has('nt:senior:country:rus')).toBe(true);
     for (const f of wcqFixtures) {
       expect(f.isInternational).toBe(true);
     }

@@ -401,4 +401,74 @@ describe('MatchPage', () => {
       expect(logo.className).toContain('object-contain');
     }
   });
+
+  it('shows the timeline own-goal icon and count for starters and bench players in lineups', () => {
+    const awayBenchPlayer = makePlayer({
+      id: 'player:a-bench',
+      clubId: away.id,
+      position: 'CB',
+      displayName: 'Away Bench',
+      firstName: 'Away',
+      lastName: 'Bench',
+    });
+    const ogMatch = makeMatch({
+      ...match,
+      id: 'match:own-goals',
+      homeScore: 3,
+      awayScore: 0,
+      awayLineup: {
+        ...match.awayLineup,
+        bench: [awayBenchPlayer.id],
+      },
+      events: [
+        { id: 'ev:og1', minute: 18, type: 'own_goal', clubId: away.id, playerId: awayPlayers[2].id, scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:sub', minute: 60, type: 'substitution', clubId: away.id, playerId: awayPlayers[2].id, relatedPlayerId: awayBenchPlayer.id },
+        { id: 'ev:og2', minute: 71, type: 'own_goal', clubId: away.id, playerId: awayBenchPlayer.id, scoreAfter: { home: 2, away: 0 } },
+        { id: 'ev:og3', minute: 84, type: 'own_goal', clubId: away.id, playerId: awayBenchPlayer.id, scoreAfter: { home: 3, away: 0 } },
+        { id: 'ev:ft', minute: 90, type: 'full_time', scoreAfter: { home: 3, away: 0 } },
+      ],
+    });
+    const ogSeason = makeSeason({
+      ...season,
+      matches: { [ogMatch.id]: ogMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players: { ...players, [awayBenchPlayer.id]: awayBenchPlayer },
+        staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [ogSeason],
+        currentSeasonId: ogSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:own-goals']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // Grab the exact own-goal SVG markup rendered in Timeline so we prove reuse
+    const timelineOgSvg = screen.getAllByText(/Own goal/i)[0].closest('li')?.querySelector('svg');
+    expect(timelineOgSvg).not.toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Lineups' }));
+
+    // Starter with 1 own goal
+    const starterRow = screen.getByRole('link', { name: 'Away 2' }).closest('li') as HTMLElement;
+    const starterOgBadge = within(starterRow).getByLabelText('1 own goal');
+    expect(starterOgBadge).toHaveTextContent('');
+    const starterOgSvg = starterOgBadge.querySelector('svg');
+    expect(starterOgSvg?.innerHTML).toBe(timelineOgSvg?.innerHTML);
+    expect(starterOgSvg?.getAttribute('class')).toContain('text-rose-400');
+
+    // Bench substitute with 2 own goals
+    const benchRow = screen.getByRole('link', { name: 'Away Bench' }).closest('li') as HTMLElement;
+    const benchOgBadge = within(benchRow).getByLabelText('2 own goals');
+    expect(benchOgBadge).toHaveTextContent('2');
+    const benchOgSvg = benchOgBadge.querySelector('svg');
+    expect(benchOgSvg?.innerHTML).toBe(timelineOgSvg?.innerHTML);
+  });
 });

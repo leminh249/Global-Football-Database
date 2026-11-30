@@ -91,8 +91,8 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'country:hun', 'country:gre', 'country:srb', 'country:cze', 'country:rou', 'country:cyp',
       'country:wal', 'country:aze', 'country:svk', 'country:svn', 'country:irl', 'country:bih',
       'country:isl', 'country:fin',
-      // Wave 4 (Russia excluded by SANCTIONED_COUNTRIES)
-      'country:alb', 'country:arm', 'country:blr', 'country:bul', 'country:est',
+      // Wave 4
+      'country:rus', 'country:alb', 'country:arm', 'country:blr', 'country:bul', 'country:est',
       'country:geo', 'country:isr', 'country:kaz', 'country:kos', 'country:lva',
       'country:ltu', 'country:lux', 'country:mlt', 'country:mda', 'country:mne',
       'country:mkd', 'country:nir', 'country:smr', 'country:fro',
@@ -135,6 +135,7 @@ export const CONFEDERATION_PYRAMIDS: readonly ConfederationPyramidConfig[] = [
       'competition:and-primera-divisio': { c1: 0, c2: 0 },
       'competition:gib-football-league': { c1: 0, c2: 0 },
       'competition:lie-championship': { c1: 0, c2: 0 },
+      'competition:rus-premier-league': { c1: 0, c2: 0 },
     },
   },
   {

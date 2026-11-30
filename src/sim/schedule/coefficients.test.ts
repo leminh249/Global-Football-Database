@@ -176,4 +176,30 @@ describe('league coefficients and continental entry', () => {
       expect(entries.get(row.competitionId), row.competitionName).toEqual(row.slots);
     }
   });
+
+  it('weights baseline continental seeding by FIFA ranking, playstyle, physique, and stamina and includes Russia in UEFA', () => {
+    const game = makeWorld();
+    const uefaConfig = CONFEDERATION_PYRAMIDS[0];
+
+    // Equalize club reputations, strength, and FIFA rank between Russia (strong playstyle/physique/stamina override)
+    // and Poland (UEFA base profile) to verify profile traits affect initial C1/C2/C3 seeding.
+    game.countries['country:rus'] = { ...game.countries['country:rus'], strength: 3, fifaRank: 35 };
+    game.countries['country:pol'] = { ...game.countries['country:pol'], strength: 3, fifaRank: 35 };
+    for (const club of Object.values(game.clubs)) {
+      if (club.countryId === 'country:rus' || club.countryId === 'country:pol') {
+        club.reputation = 72;
+      }
+    }
+
+    const rows = rankings(game, uefaConfig, 2025);
+    const rusRow = rows.find((row) => row.countryId === 'country:rus');
+    const polRow = rows.find((row) => row.countryId === 'country:pol');
+    expect(rusRow).toBeDefined();
+    expect(polRow).toBeDefined();
+    expect(rusRow!.totalPoints).toBeGreaterThan(polRow!.totalPoints);
+    const rusTotalSlots = rusRow!.slots.c1Direct + rusRow!.slots.c1Qual
+      + rusRow!.slots.c2Direct + rusRow!.slots.c2Qual
+      + rusRow!.slots.c3Direct + rusRow!.slots.c3Qual;
+    expect(rusTotalSlots).toBeGreaterThan(0);
+  });
 });

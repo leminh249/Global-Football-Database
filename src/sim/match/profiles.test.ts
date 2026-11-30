@@ -122,4 +122,22 @@ describe('continental and country football profiles', () => {
     expect(nga.physical).toBeGreaterThan(jpn.physical);
     expect(jpn.discipline).toBeGreaterThan(bra.discipline);
   });
+
+  it('gives Russia a physical, structured playstyle, physique, and stamina profile', () => {
+    const rusAttr = getCountryAttributeBias(countries['country:rus']);
+    const polAttr = getCountryAttributeBias(countries['country:pol']);
+    expect(rusAttr.physical).toBeGreaterThan(polAttr.physical);
+    expect(rusAttr.defending).toBeGreaterThan(polAttr.defending);
+
+    const rusPhysique = getCountryPhysiqueBias(countries['country:rus']);
+    const polPhysique = getCountryPhysiqueBias(countries['country:pol']);
+    expect(rusPhysique.heightCm).toBeGreaterThan(polPhysique.heightCm);
+    expect(rusPhysique.weightKg).toBeGreaterThan(polPhysique.weightKg);
+
+    const rusCm = makePlayer({ position: 'CM', nationalityId: 'country:rus' });
+    const polCm = makePlayer({ position: 'CM', nationalityId: 'country:pol' });
+    expect(getPlayerStaminaDrain(rusCm, countries, 'balanced')).toBeLessThan(
+      getPlayerStaminaDrain(polCm, countries, 'balanced'),
+    );
+  });
 });

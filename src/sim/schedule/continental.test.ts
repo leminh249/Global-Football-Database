@@ -365,10 +365,10 @@ describe('CONFEDERATION_PYRAMIDS youth club counts', () => {
   });
 });
 
-describe('CONFEDERATION_PYRAMIDS 210-nation expansion and slot redistribution', () => {
-  it('contains all 210 non-sanctioned countries across the 6 confederation pyramids', () => {
+describe('CONFEDERATION_PYRAMIDS 211-nation expansion and slot redistribution', () => {
+  it('contains all 211 countries across the 6 confederation pyramids', () => {
     const expectedCounts: Record<string, number> = {
-      UEFA: 54,
+      UEFA: 55,
       CONMEBOL: 10,
       CONCACAF: 35,
       AFC: 46,
@@ -379,7 +379,7 @@ describe('CONFEDERATION_PYRAMIDS 210-nation expansion and slot redistribution', 
       expect(pyramid.countries).toHaveLength(expectedCounts[pyramid.confederation]);
     }
     const totalCountries = CONFEDERATION_PYRAMIDS.reduce((acc, p) => acc + p.countries.length, 0);
-    expect(totalCountries).toBe(210);
+    expect(totalCountries).toBe(211);
   });
 
   it('balances C1 and C2 slot sums to exact clubCount for all 6 confederations', () => {

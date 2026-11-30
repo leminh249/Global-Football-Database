@@ -6,6 +6,7 @@ import {
   Flag,
   InjuryCrossIcon,
   NationalTeamLogo,
+  OwnGoalIcon,
   RatingBadge,
   RedCardIcon,
   SecondYellowCardIcon,
@@ -24,6 +25,7 @@ function positionGroupRank(player: Player | undefined): number {
 
 interface PlayerMatchEventsSummary {
   goals: number;
+  ownGoals: number;
   assists: number;
   yellowCards: number;
   secondYellow: boolean;
@@ -35,6 +37,7 @@ interface PlayerMatchEventsSummary {
 
 function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMatchEventsSummary {
   let goals = 0;
+  let ownGoals = 0;
   let assists = 0;
   let yellowCards = 0;
   let secondYellow = false;
@@ -46,6 +49,9 @@ function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMa
   for (const event of events) {
     if ((event.type === 'goal' || event.type === 'penalty_goal') && event.playerId === playerId) {
       goals += 1;
+    }
+    if (event.type === 'own_goal' && event.playerId === playerId) {
+      ownGoals += 1;
     }
     if ((event.type === 'goal' || event.type === 'penalty_goal') && event.relatedPlayerId === playerId) {
       assists += 1;
@@ -70,7 +76,7 @@ function summarizePlayerEvents(events: MatchEvent[], playerId: string): PlayerMa
     }
   }
 
-  return { goals, assists, yellowCards, secondYellow, redCard, subInMinute, subOutMinute, injured };
+  return { goals, ownGoals, assists, yellowCards, secondYellow, redCard, subInMinute, subOutMinute, injured };
 }
 
 interface PlayerRowProps {
@@ -144,6 +150,16 @@ function PlayerRow({ state, match, playerId, captainId }: PlayerRowProps) {
           >
             <SoccerBallIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {summary.goals > 1 ? summary.goals : null}
+          </span>
+        ) : null}
+        {summary.ownGoals > 0 ? (
+          <span
+            aria-label={summary.ownGoals === 1 ? '1 own goal' : `${summary.ownGoals} own goals`}
+            title={summary.ownGoals === 1 ? '1 own goal' : `${summary.ownGoals} own goals`}
+            className="inline-flex items-center gap-0.5 rounded bg-rose-500/15 px-1 py-0.5 text-[11px] font-semibold tabular-nums text-rose-300"
+          >
+            <OwnGoalIcon className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+            {summary.ownGoals > 1 ? summary.ownGoals : null}
           </span>
         ) : null}
         {summary.assists > 0 ? (

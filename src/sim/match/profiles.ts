@@ -100,6 +100,7 @@ const COUNTRY_PLAYSTYLE_OVERRIDES: Partial<Record<CountryId, Partial<PlaystylePr
   'country:fra': { shotTempoBias: 0.012, finishingBias: 0.014, staminaDrainMultiplier: 0.94 },
   'country:ned': { possessionBias: 0.028, shotTempoBias: 0.010, defensiveStructureBias: 0.008 },
   'country:por': { possessionBias: 0.024, finishingBias: 0.014 },
+  'country:rus': { defensiveStructureBias: 0.018, shotTempoBias: 0.008, foulIntensity: 1.04, staminaDrainMultiplier: 0.94 },
   // CONMEBOL
   'country:bra': { possessionBias: 0.022, finishingBias: 0.022, shotTempoBias: 0.014 },
   'country:arg': { possessionBias: 0.018, finishingBias: 0.020, foulIntensity: 1.16 },
@@ -129,6 +130,7 @@ const COUNTRY_ATTRIBUTE_OVERRIDES: Partial<Record<CountryId, Partial<AttributeBi
   'country:ger': { physical: 2, defending: 2, passing: 2, discipline: 5 },
   'country:fra': { pace: 2, physical: 2, dribbling: 2, defending: 1 },
   'country:ned': { passing: 3, dribbling: 2, shooting: 1 },
+  'country:rus': { physical: 3, defending: 2, shooting: 1, discipline: 2 },
   'country:bra': { dribbling: 5, pace: 2, shooting: 2, defending: -2, physical: -1, discipline: -4 },
   'country:arg': { dribbling: 4, passing: 2, shooting: 2, defending: 0, discipline: -6 },
   'country:uru': { defending: 3, physical: 3, shooting: 1, discipline: -6 },
@@ -167,8 +169,13 @@ const CONTINENTAL_PHYSIQUE_BIASES: Record<Confederation, { heightCm: number; wei
   OFC: { heightCm: 2, weightKg: 2 },
 };
 
+const COUNTRY_PHYSIQUE_OVERRIDES: Partial<Record<CountryId, { heightCm: number; weightKg: number }>> = {
+  'country:rus': { heightCm: 1, weightKg: 1 },
+};
+
 export function getCountryPhysiqueBias(country: Country | undefined): { heightCm: number; weightKg: number } {
-  return country ? CONTINENTAL_PHYSIQUE_BIASES[country.confederation] : { heightCm: 0, weightKg: 0 };
+  if (!country) return { heightCm: 0, weightKg: 0 };
+  return COUNTRY_PHYSIQUE_OVERRIDES[country.id] ?? CONTINENTAL_PHYSIQUE_BIASES[country.confederation];
 }
 
 /** Outfield duels affect shot creation by at most 1.2 percentage points. */
