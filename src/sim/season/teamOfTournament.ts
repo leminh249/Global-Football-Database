@@ -75,7 +75,7 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
 
   for (const match of Object.values(season.matches)) {
     const competition = state.competitions[match.competitionId];
-    if (!competition || EXCLUDED_TYPES.has(competition.type)) continue;
+    if (!competition || EXCLUDED_TYPES.has(competition.type) || competition.format === 'u20_qualifier') continue;
 
     let tallies = byCompetition.get(match.competitionId);
     if (!tallies) {

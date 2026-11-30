@@ -127,16 +127,18 @@ describe('PlayerPage Club History', () => {
     const u20Match2025 = makeMatch({
       id: 'match:u20-2025',
       fixtureId: 'fixture:u20-2025',
-      competitionId: 'competition:u20',
+      competitionId: 'competition:fifa-u20-world-cup',
       date: '2025-09-10',
       homeClubId: 'nt:u20:country:eng',
       awayClubId: 'nt:u20:country:fra',
-      homeScore: 1,
+      homeScore: 2,
       awayScore: 1,
       homeLineup: { formation: '4-3-3', starters: [alice.id], bench: [], captainId: alice.id },
       awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
       playerRatings: { [alice.id]: 7.4 },
-      events: [],
+      events: [
+        { id: 'ev-u20-1', minute: 55, type: 'goal', clubId: 'nt:u20:country:eng', playerId: 'player:teammate', relatedPlayerId: alice.id },
+      ],
     });
     const intlSeason = makeSeason({
       id: 'season:2025-26',
@@ -186,7 +188,15 @@ describe('PlayerPage Club History', () => {
             assistantCoachId: null,
             squadPlayerIds: [alice.id],
             form: ['D'],
-            honors: [],
+            honors: [
+              {
+                seasonId: 'season:2025-26',
+                year: 2025,
+                competitionId: 'competition:fifa-u20-world-cup',
+                competitionName: 'FIFA U-20 World Cup',
+                placement: 'runner_up',
+              },
+            ],
           },
         },
         players: {
@@ -212,18 +222,19 @@ describe('PlayerPage Club History', () => {
     );
 
     expect(screen.getByText('FIFA World Cup')).toBeInTheDocument();
+    expect(screen.getByText('FIFA U-20 World Cup')).toBeInTheDocument();
     expect(screen.getByText('Winner')).toBeInTheDocument();
+    expect(screen.getByText('Runner-up')).toBeInTheDocument();
     expect(screen.getByText('2026')).toBeInTheDocument();
     expect(screen.getByText('2025')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /England U20/i })).toHaveAttribute(
-      'href',
-      '/national-teams/nt:u20:country:eng',
-    );
     const career = screen.getByRole('heading', { name: 'International career' }).closest('section')!;
     expect(within(career).getByText('Senior Caps').nextElementSibling).toHaveTextContent('1');
     expect(within(career).getByText('Goals').nextElementSibling).toHaveTextContent('1');
     expect(within(career).getByText('U20 Caps').nextElementSibling).toHaveTextContent('1');
+    expect(within(career).getByText('U20 Assists').nextElementSibling).toHaveTextContent('1');
+    expect(within(career).getByText(/Total: 2 caps · 1 goal · 1 assist/i)).toBeInTheDocument();
     expect(within(career).getAllByRole('link', { name: /England/ }).some((link) => link.getAttribute('href') === '/national-teams/nt:senior:country:eng')).toBe(true);
+    expect(within(career).getAllByRole('link', { name: /England U20/i }).some((link) => link.getAttribute('href') === '/national-teams/nt:u20:country:eng')).toBe(true);
     expect(within(career).getByLabelText('Rating 8.5')).toBeInTheDocument();
     expect(within(career).getByLabelText('Rating 7.4')).toBeInTheDocument();
     expect(within(career).getByRole('link', { name: /FIFA World Cup/ })).toHaveAttribute('href', `/competitions/${worldCup.id}?season=${intlSeason.id}`);

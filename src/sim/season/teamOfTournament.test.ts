@@ -8,12 +8,14 @@ const LEAGUE = 'competition:eng-premier-league';
 const WCQ = 'competition:wcq-uefa';
 const FRIENDLY = 'competition:international-friendlies';
 const U20 = 'competition:fifa-u20-world-cup';
+const U20Q = 'competition:u20q-afc';
 
 const competitions = {
   [LEAGUE]: makeCompetition({ id: LEAGUE, type: 'league' }),
   [WCQ]: makeCompetition({ id: WCQ, type: 'international_qualifier' }),
   [FRIENDLY]: makeCompetition({ id: FRIENDLY, type: 'international_friendly' }),
   [U20]: makeCompetition({ id: U20, type: 'international_u20' }),
+  [U20Q]: makeCompetition({ id: U20Q, type: 'international_u20', format: 'u20_qualifier' }),
 };
 
 function playersFor(positions: Player['position'][]): Player[] {
@@ -76,9 +78,9 @@ describe('computeTeamOfTournament', () => {
     expect(computeTeamOfTournament(game, season)).toEqual({});
   });
 
-  it('skips qualifiers and friendlies but keeps U20 and league matches', () => {
+  it('skips qualifiers, u20 qualifiers, and friendlies but keeps U20 finals and league matches', () => {
     const roster = playersFor(FORMATION_SLOTS['4-3-3']);
-    const matches = [LEAGUE, WCQ, FRIENDLY, U20].flatMap((id) => matchesFor(id, roster, TEAM_XI_MIN_APPEARANCES));
+    const matches = [LEAGUE, WCQ, FRIENDLY, U20, U20Q].flatMap((id) => matchesFor(id, roster, TEAM_XI_MIN_APPEARANCES));
     const { game, season } = worldFor(roster, matches);
 
     expect(Object.keys(computeTeamOfTournament(game, season)).sort()).toEqual([LEAGUE, U20].sort());

@@ -21,8 +21,11 @@ export function getTournamentTeamIds(state: GameState, season: Season, competiti
       getConfirmedQualifierTeams(state, season, conf as keyof typeof WCQ_COMPETITION_BY_CONFEDERATION)), ...cycle.playoffWinners];
   } else if (spec.kind === 'continental' && spec.confederation) {
     qualified = getConfirmedQualifierTeams(state, season, spec.confederation, true, hosts);
-  } else if (spec.kind === 'regional' || spec.kind === 'u20_continental') {
+  } else if (spec.kind === 'regional') {
     qualified = getDirectTournamentParticipants(state, season, spec);
+  } else if (spec.kind === 'u20_continental' && spec.confederation) {
+    const locked = cycle?.u20ContinentalQualifiers?.[`${spec.confederation}:${season.year + 1}`];
+    qualified = locked?.length ? locked : getDirectTournamentParticipants(state, season, spec);
   } else if (spec.kind === 'u20_world_cup') {
     qualified = Object.entries(U20_WORLD_CUP_SLOTS).flatMap(([conf, quota]) => {
       const confHosts = hosts.filter((id) => state.countries[state.nationalTeams?.[id]?.countryId ?? '']?.confederation === conf);

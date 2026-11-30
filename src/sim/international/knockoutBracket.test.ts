@@ -5,6 +5,7 @@ import {
   build16TeamBracket,
   build24TeamBracket,
   build2GroupBracket,
+  build48TeamBracket,
   buildWorldCup32Bracket,
   type QualifiedThird,
 } from './knockoutBracket';
@@ -170,5 +171,40 @@ describe('sim/international/knockoutBracket', () => {
       ['nt:A1', 'nt:B2'],
       ['nt:B1', 'nt:A2'],
     ]);
+  });
+
+  it('builds 48-team Round of 32 bracket (12 groups, top 2 + 8 best 3rd) with no same-group matchups and opposite halves', () => {
+    const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'] as const;
+    const groups = makeGroupStandings(letters);
+    const sampleCombos: string[][] = [
+      ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+      ['E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'],
+      ['A', 'B', 'D', 'E', 'G', 'H', 'J', 'K'],
+      ['A', 'C', 'D', 'F', 'G', 'I', 'J', 'L'],
+      ['B', 'C', 'E', 'F', 'H', 'I', 'K', 'L'],
+      ['A', 'B', 'C', 'G', 'H', 'I', 'K', 'L'],
+    ];
+
+    for (const combo of sampleCombos) {
+      const thirds: QualifiedThird[] = combo.map((g) => ({ group: g, teamId: `nt:${g}3` }));
+      const pairs = build48TeamBracket(groups, thirds);
+
+      expect(pairs).toHaveLength(16);
+      const flat = pairs.flat();
+      expect(new Set(flat).size).toBe(32);
+
+      // Zero same-group rematches in Round of 32
+      for (const [home, away] of pairs) {
+        expect(groupOf(home), `combo ${combo.join('')}: ${home} vs ${away}`).not.toBe(groupOf(away));
+      }
+
+      // Every group's 1st and 2nd sit on opposite halves (ties 0..7 vs ties 8..15)
+      const topHalf = new Set(pairs.slice(0, 8).flat());
+      for (const letter of letters) {
+        expect(topHalf.has(`nt:${letter}1`), `combo ${combo.join('')} group ${letter}`).not.toBe(
+          topHalf.has(`nt:${letter}2`),
+        );
+      }
+    }
   });
 });

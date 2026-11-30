@@ -52,6 +52,7 @@ import {
   getPlayerInternationalHistory,
   getPlayerInternationalTotals,
   getPlayerNationalHonors,
+  getPlayerNationalTeamIds,
   getPlayerRecentRatings,
 } from '../queries';
 import type { PlayerInternationalYearRow } from '../queries';
@@ -112,11 +113,21 @@ function PlayerAttributesCard({ player }: { player: Player }) {
 }
 
 function PlayerInternationalStatsCard({ game, player }: { game: GameState; player: Player }) {
-  const { internationalCaps: caps, internationalGoals: goals, internationalAssists: assists,
-    u20Caps, u20Goals } = getPlayerInternationalTotals(game, player.id);
+  const {
+    internationalCaps: caps,
+    internationalGoals: goals,
+    internationalAssists: assists,
+    u20Caps,
+    u20Goals,
+    u20Assists,
+    totalCaps,
+    totalGoals,
+    totalAssists,
+  } = getPlayerInternationalTotals(game, player.id);
   const capTied = player.capTiedCountryId ? getCountryDisplay(game, player.capTiedCountryId) : null;
   const honors = getPlayerNationalHonors(game, player.id);
   const history = getPlayerInternationalHistory(game, player.id);
+  const ntIds = getPlayerNationalTeamIds(game, player.id);
   const averageFor = (tier: 'senior' | 'u20') => {
     const rows = history.filter((row) => row.tier === tier);
     const appearances = rows.reduce((total, row) => total + row.appearances, 0);
@@ -125,6 +136,13 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
       : '—';
   };
   const country = capTied ?? getCountryDisplay(game, player.nationalityId);
+  const u20TeamId = ntIds.find((id) => id.startsWith('nt:u20:'))
+    ?? (u20Caps > 0 || honors.some((h) => h.nationalTeamId.startsWith('nt:u20:'))
+      ? `nt:u20:${country.id}`
+      : null);
+  const u20Country = u20TeamId
+    ? getCountryDisplay(game, game.nationalTeams?.[u20TeamId]?.countryId ?? country.id)
+    : null;
   const items = [
     { label: 'Senior Caps', value: caps, icon: Users },
     { label: 'Goals', value: goals, icon: SoccerBallIcon },
@@ -132,15 +150,24 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
     { label: 'Senior avg rating', value: averageFor('senior'), icon: Star },
     { label: 'U20 Caps', value: u20Caps, icon: Users },
     { label: 'U20 Goals', value: u20Goals, icon: SoccerBallIcon },
+    { label: 'U20 Assists', value: u20Assists, icon: AssistIcon },
     { label: 'U20 avg rating', value: averageFor('u20'), icon: Star },
   ];
 
   return (
     <Card title={<span className="inline-flex items-center gap-2"><Trophy className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />International career</span>}>
-      <Link to={`/national-teams/nt:senior:${country.id}`} className="mb-5 inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]">
-        <NationalTeamLogo country={country} tier="senior" size={36} />
-        {country.name}
-      </Link>
+      <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link to={`/national-teams/nt:senior:${country.id}`} className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text)] hover:text-[var(--accent)]">
+          <NationalTeamLogo country={country} tier="senior" size={36} />
+          {country.name}
+        </Link>
+        {u20TeamId && u20Country ? (
+          <Link to={`/national-teams/${u20TeamId}`} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--muted)] hover:text-[var(--accent)]">
+            <NationalTeamLogo country={u20Country} tier="u20" size={28} />
+            <span>{u20Country.name} U20</span>
+          </Link>
+        ) : null}
+      </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
         {items.map(({ label, value, icon: Icon }) => (
           <div key={label}>
@@ -151,6 +178,11 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
           </div>
         ))}
       </dl>
+      {totalCaps > 0 ? (
+        <p className="mt-4 border-t border-[var(--border)] pt-3 text-xs tabular-nums text-[var(--muted)]">
+          Total: {totalCaps} {totalCaps === 1 ? 'cap' : 'caps'} · {totalGoals} {totalGoals === 1 ? 'goal' : 'goals'} · {totalAssists} {totalAssists === 1 ? 'assist' : 'assists'} (Senior + U20)
+        </p>
+      ) : null}
       {honors.length > 0 ? (
         <div className="mt-4 border-t border-[var(--border)] pt-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">

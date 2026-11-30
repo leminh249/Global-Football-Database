@@ -148,6 +148,23 @@ describe('post-tournament national coach review', () => {
     expect(rng.chance).toHaveBeenCalledWith(0.65);
   });
 
+  it('ignores u20_qualifier competitions so completed U-20 qualifiers never trigger false post-tournament sackings', () => {
+    const { state, competition, teams, rng } = tournamentGame();
+    competition.type = 'international_u20';
+    competition.format = 'u20_qualifier';
+    teams[0].tier = 'u20';
+    teams[1].tier = 'u20';
+    teams[0].honors = [];
+    teams[1].honors = [];
+    state.seasons[0].nationalCoachReviewedWindows = ['offseason'];
+    vi.mocked(rng.chance).mockReturnValue(true);
+
+    runStaffMarket(state, rng, 'offseason', 7);
+
+    expect(teams[0].headCoachId).toBe('staff:eng');
+    expect(teams[1].headCoachId).toBe('staff:fra');
+  });
+
   it('does not judge a newly appointed coach on the previous coach tournament results', () => {
     const { state, teams, rng } = tournamentGame();
     teams[0].headCoachId = null;

@@ -6,6 +6,7 @@ import {
   U20_MIN_GK,
   U20_NT_SQUAD,
 } from '../../domain/constants';
+import { getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { getStrengthTierFromRank, nationalTeamIdFor } from '../../domain/teams';
 import type {
@@ -48,6 +49,12 @@ export function resolveU20EditionYear(onDate: string, u20EditionYear?: number): 
   return u20EditionYear ?? Number(onDate.slice(0, 4));
 }
 
+export interface CallUpScoreContext {
+  tier?: NationalTeamTier;
+  coachYouth?: number;
+  onDate?: string;
+}
+
 export function isPlayerEligibleForNationalTeam(
   player: Player,
   tier: NationalTeamTier,
@@ -62,6 +69,9 @@ export function isPlayerEligibleForNationalTeam(
     if (player.birthDate < window.minBirthDate || player.birthDate > window.maxBirthDate) {
       return false;
     }
+    if (player.capTiedCountryId) {
+      return player.capTiedCountryId === countryId;
+    }
     if (player.nationalityId === countryId) return true;
     return !player.naturalized && player.secondNationalityId === countryId;
   }
@@ -75,12 +85,29 @@ export function isPlayerEligibleForNationalTeam(
   return player.nationalityId === countryId || player.secondNationalityId === countryId;
 }
 
-export function computeCallUpScore(player: Player): number {
+export function computeCallUpScore(player: Player, context?: CallUpScoreContext): number {
   const ovr = getOverallRating(player);
   const formScore = Math.min(10, Math.max(0, player.form)) * 10;
   const fitnessScore = Math.min(100, Math.max(0, player.fitness));
   const fatiguePenalty = fitnessScore < 55 ? (55 - fitnessScore) * 0.6 : 0;
-  return ovr * 0.55 + formScore * 0.25 + fitnessScore * 0.2 - fatiguePenalty;
+  let score = ovr * 0.55 + formScore * 0.25 + fitnessScore * 0.2 - fatiguePenalty;
+
+  // Senior national coach preference for calling up U-20 players is gated strictly
+  // on current OVR and form (never raw potential).
+  if (context?.tier === 'senior' && context.onDate && getAge(player.birthDate, context.onDate) <= 20) {
+    const coachYouth = context.coachYouth ?? 50;
+    if (coachYouth >= 60 && player.form >= 6.5) {
+      const trust = Math.min(1, (coachYouth - 50) / 50);
+      const ovrFactor = Math.min(1.15, ovr / 75);
+      const formFactor = Math.min(1, (player.form - 6.0) / 3.0);
+      score += Math.min(3, trust * ovrFactor * formFactor * 2.8);
+    } else if (coachYouth < 45 && player.form < 7.0) {
+      const caution = Math.min(1, (45 - coachYouth) / 35);
+      score -= Math.min(2, caution * 2);
+    }
+  }
+
+  return score;
 }
 
 export function buildEligiblePlayerBuckets(
@@ -105,6 +132,10 @@ export function buildEligiblePlayerBuckets(
 
     if (tier === 'u20' && u20Window) {
       if (player.birthDate < u20Window.minBirthDate || player.birthDate > u20Window.maxBirthDate) {
+        continue;
+      }
+      if (player.capTiedCountryId) {
+        add(player.capTiedCountryId, player);
         continue;
       }
       add(player.nationalityId, player);
@@ -138,6 +169,7 @@ export function selectNationalSquad(
   eligible: readonly Player[],
   targetSize: number,
   excludeIds?: ReadonlySet<PlayerId>,
+  context?: CallUpScoreContext,
 ): PlayerId[] {
   const clampedTarget = Math.min(MAJOR_NT_SQUAD, Math.max(MIN_NT_SQUAD, targetSize));
   const healthy = eligible.filter(
@@ -146,7 +178,7 @@ export function selectNationalSquad(
   if (healthy.length === 0) return [];
 
   const scored = healthy
-    .map((player) => ({ player, score: computeCallUpScore(player) }))
+    .map((player) => ({ player, score: computeCallUpScore(player, context) }))
     .sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
       return a.player.id.localeCompare(b.player.id);
@@ -254,6 +286,7 @@ export function refreshNationalTeamSquads(
   onDate: string,
   targetSizeByTeam?: Record<NationalTeamId, number>,
   u20EditionYear?: number,
+  seniorBlockingTeamIds?: ReadonlySet<NationalTeamId>,
 ): void {
   if (!state.nationalTeams) return;
 
@@ -270,6 +303,7 @@ export function refreshNationalTeamSquads(
     .sort((a, b) => a.fifaRank - b.fifaRank || a.countryId.localeCompare(b.countryId));
 
   const claimedSenior = new Set<PlayerId>();
+  const claimedSeniorForU20 = new Set<PlayerId>();
 
   for (const team of seniorTeams) {
     const pool = seniorBuckets.get(team.countryId) ?? [];
@@ -281,14 +315,23 @@ export function refreshNationalTeamSquads(
       continue;
     }
 
+    const headCoach = team.headCoachId ? state.staff?.[team.headCoachId] : undefined;
     const target = targetSizeByTeam?.[team.id] ?? STANDARD_NT_SQUAD;
-    const squad = selectNationalSquad(availableHealthy, target, claimedSenior);
+    const squad = selectNationalSquad(availableHealthy, target, claimedSenior, {
+      tier: 'senior',
+      coachYouth: headCoach?.attributes.youth,
+      onDate,
+    });
     team.active = squad.length >= MIN_NT_SQUAD;
     team.squadPlayerIds = team.active ? squad : [];
-    for (const id of team.squadPlayerIds) claimedSenior.add(id);
+    const blocksU20 = !seniorBlockingTeamIds || seniorBlockingTeamIds.has(team.id);
+    for (const id of team.squadPlayerIds) {
+      claimedSenior.add(id);
+      if (blocksU20) claimedSeniorForU20.add(id);
+    }
   }
 
-  const claimedU20 = new Set<PlayerId>(claimedSenior);
+  const claimedU20 = new Set<PlayerId>(claimedSeniorForU20);
 
   for (const team of u20Teams) {
     const pool = u20Buckets.get(team.countryId) ?? [];
@@ -301,7 +344,10 @@ export function refreshNationalTeamSquads(
     }
 
     const target = targetSizeByTeam?.[team.id] ?? u20Window.squadSize;
-    const squad = selectNationalSquad(availableHealthy, target, claimedU20);
+    const squad = selectNationalSquad(availableHealthy, target, claimedU20, {
+      tier: 'u20',
+      onDate,
+    });
     const squadGkCount = squad.filter((id) => state.players[id]?.position === 'GK').length;
     team.active = squad.length >= u20Window.squadSize && squadGkCount >= u20Window.minGoalkeepers;
     team.squadPlayerIds = team.active ? squad : [];

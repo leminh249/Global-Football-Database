@@ -33,7 +33,7 @@ export const PLAYER_INT_STRIDE = 7;
 
 const INTERNATIONAL_PLAYER_FIELDS = [
   'internationalCaps', 'internationalGoals', 'internationalAssists',
-  'u20Caps', 'u20Goals', 'capTiedCountryId', 'internationalSuspensionMatches',
+  'u20Caps', 'u20Goals', 'u20Assists', 'capTiedCountryId', 'internationalSuspensionMatches',
 ] as const;
 type PlayerInternationalFields = Pick<Player, typeof INTERNATIONAL_PLAYER_FIELDS[number]>;
 
@@ -44,6 +44,7 @@ function internationalFields(player: Player): PlayerInternationalFields {
     internationalAssists: player.internationalAssists,
     u20Caps: player.u20Caps,
     u20Goals: player.u20Goals,
+    u20Assists: player.u20Assists,
     capTiedCountryId: player.capTiedCountryId,
     internationalSuspensionMatches: player.internationalSuspensionMatches,
   };

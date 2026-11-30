@@ -82,11 +82,12 @@ describe('getTournamentTeamIds', () => {
     expect(getConfirmedQualifierTeams(game, season, 'CONMEBOL', true, ['host-outside-ranked-field'])).toEqual(ids.slice(0, 9));
   });
 
-  it('shows the direct-entry field for youth championships with no separate qualifier', () => {
-    const { game, season, ids } = setup();
+  it('shows confirmed U-20 continental qualifiers before summer fixtures exist', () => {
+    const { game, season, cycle, ids } = setup();
     for (const team of Object.values(game.nationalTeams!)) team.tier = 'u20';
+    cycle.u20ContinentalQualifiers = { 'CONMEBOL:2026': ids.slice(0, 8) };
     const id = 'competition:conmebol-u20-championship';
-    expect(getTournamentTeamIds(game, season, id)).toEqual(ids);
+    expect(getTournamentTeamIds(game, season, id)).toEqual(ids.slice(0, 8));
   });
 
   it('excludes World Cup participants from the regional direct-entry field', () => {
@@ -103,11 +104,11 @@ describe('getTournamentTeamIds', () => {
     expect(field).toHaveLength(8);
   });
 
-  it('limits U20 qualification to the confederation quota and tournament year', () => {
+  it('limits U20 qualification to the 48-team confederation quota (CONMEBOL 7) and tournament year', () => {
     const { game, season, cycle, ids } = setup(2026);
     for (const team of Object.values(game.nationalTeams!)) team.tier = 'u20';
     cycle.u20Qualifiers = { 'CONMEBOL:2027': ids, 'UEFA:2029': [ids[9]] };
-    expect(getTournamentTeamIds(game, season, 'competition:fifa-u20-world-cup')).toEqual(ids.slice(0, 4));
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-u20-world-cup')).toEqual(ids.slice(0, 7));
   });
 
   it('shows U20 teams securing berths through the continental knockout rounds before the final', () => {

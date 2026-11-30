@@ -405,7 +405,14 @@ export function PlayersPage() {
           return <span className="text-[var(--muted)]">—</span>;
         }
 
-        const statLabel = caps > 0 ? `${caps} (${goals})` : `U20 ${u20Caps} (${u20Goals})`;
+        const statLabel =
+          caps > 0 && u20Caps > 0
+            ? `${caps} (${goals}) · U20 ${u20Caps} (${u20Goals})`
+            : caps > 0
+              ? `${caps} (${goals})`
+              : u20Caps > 0
+                ? `U20 ${u20Caps} (${u20Goals})`
+                : '0 (0)';
         const honorLabel = `${honors.length} international ${honors.length === 1 ? 'honor' : 'honors'}`;
 
         return (

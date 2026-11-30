@@ -196,6 +196,80 @@ describe('international match engine integration', () => {
     expect(avgHome.overall).toBeGreaterThan(avgNeutral.overall);
   });
 
+  it('records u20Caps, u20Goals, and u20Assists on U-20 matches without cap-tying players', () => {
+    const homeId = 'nt:u20:country:bra';
+    const awayId = 'nt:u20:country:arg';
+    const homeSquad = makeSquad('bra-u20', 'country:bra');
+    const awaySquad = makeSquad('arg-u20', 'country:arg');
+    const scorer = homeSquad[15];
+    const assister = homeSquad[10];
+    const competition = makeCompetition({ id: 'competition:u20q-conmebol', type: 'international_u20', format: 'u20_qualifier' });
+    const fixture = makeFixture({
+      id: 'fixture:u20q:1',
+      competitionId: competition.id,
+      homeClubId: homeId,
+      awayClubId: awayId,
+      isInternational: true,
+    });
+    const state = makeGameState({
+      competitions: { [competition.id]: competition },
+      players: Object.fromEntries([...homeSquad, ...awaySquad].map((p) => [p.id, p])),
+      referees: { 'ref:1': makeReferee({ id: 'ref:1' }) },
+      nationalTeams: {
+        [homeId]: {
+          id: homeId, countryId: 'country:bra', tier: 'u20', active: true,
+          fifaPoints: 1700, fifaRank: 5, previousFifaRank: 5, strengthTier: 'strong',
+          headCoachId: null, assistantCoachId: null, squadPlayerIds: homeSquad.map((p) => p.id), form: [], honors: [],
+        },
+        [awayId]: {
+          id: awayId, countryId: 'country:arg', tier: 'u20', active: true,
+          fifaPoints: 1750, fifaRank: 1, previousFifaRank: 1, strengthTier: 'strong',
+          headCoachId: null, assistantCoachId: null, squadPlayerIds: awaySquad.map((p) => p.id), form: [], honors: [],
+        },
+      },
+    });
+    state.seasons[0].fixtures = [fixture];
+
+    applyMatchResult(state, fixture, {
+      match: {
+        id: 'match:u20q:1',
+        fixtureId: fixture.id,
+        competitionId: competition.id,
+        week: 4,
+        date: '2025-09-04',
+        homeClubId: homeId,
+        awayClubId: awayId,
+        homeScore: 1,
+        awayScore: 0,
+        homePenaltyScore: null,
+        awayPenaltyScore: null,
+        duration: 90,
+        status: 'completed',
+        homeLineup: { formation: '4-3-3', starters: homeSquad.slice(0, 11).map((p) => p.id), bench: [scorer.id], captainId: homeSquad[0].id },
+        awayLineup: { formation: '4-3-3', starters: awaySquad.slice(0, 11).map((p) => p.id), bench: [], captainId: awaySquad[0].id },
+        homeCoachId: 'staff:1',
+        awayCoachId: 'staff:2',
+        refereeId: 'ref:1',
+        events: [{ id: 'ev:1', minute: 42, type: 'goal', clubId: homeId, playerId: scorer.id, relatedPlayerId: assister.id }],
+        stats: {
+          home: { possession: 52, shots: 10, shotsOnTarget: 4, corners: 5, fouls: 9, offsides: 1, yellowCards: 1, redCards: 0, xg: 1.3 },
+          away: { possession: 48, shots: 7, shotsOnTarget: 2, corners: 3, fouls: 10, offsides: 0, yellowCards: 1, redCards: 0, xg: 0.6 },
+        },
+        playerRatings: { [scorer.id]: 8.2, [assister.id]: 7.9, [awaySquad[0].id]: 6.5 },
+      },
+      playerUpdates: {},
+      refereeUpdate: state.referees['ref:1'],
+    });
+
+    expect(state.players[scorer.id].u20Caps).toBe(1);
+    expect(state.players[scorer.id].u20Goals).toBe(1);
+    expect(state.players[scorer.id].u20Assists).toBe(0);
+    expect(state.players[assister.id].u20Caps).toBe(1);
+    expect(state.players[assister.id].u20Assists).toBe(1);
+    expect(state.players[scorer.id].capTiedCountryId).toBeUndefined();
+    expect(state.players[assister.id].capTiedCountryId).toBeUndefined();
+  });
+
   it('isolates club seasonStats and updates international caps, cap-tying, form, and FIFA rankings', () => {
     const cHome: Country = {
       id: 'country:bra', name: 'Brazil', code: 'br', flagCode: 'br', confederation: 'CONMEBOL', strength: 5, fifaRank: 5,

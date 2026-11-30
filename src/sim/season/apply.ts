@@ -110,6 +110,7 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
         if (isU20) {
           p.u20Caps = (p.u20Caps ?? 0) + 1;
           p.u20Goals = (p.u20Goals ?? 0) + (goalsByPlayer.get(pid) ?? 0);
+          p.u20Assists = (p.u20Assists ?? 0) + (assistsByPlayer.get(pid) ?? 0);
         } else {
           p.internationalCaps = (p.internationalCaps ?? 0) + 1;
           p.internationalGoals = (p.internationalGoals ?? 0) + (goalsByPlayer.get(pid) ?? 0);

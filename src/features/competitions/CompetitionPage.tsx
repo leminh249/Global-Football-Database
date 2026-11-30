@@ -77,8 +77,8 @@ function stageLabel(stage: ContinentalStage): string {
 
 function confederationLabel(competitionId: string): string {
   const slug = competitionId.replace(/^competition:/, '');
-  if (slug.startsWith('wcq-')) {
-    const confederation = slug.slice(4);
+  if (slug.startsWith('wcq-') || slug.startsWith('u20q-')) {
+    const confederation = slug.slice(slug.indexOf('-') + 1);
     if (confederation === 'uefa') return 'UEFA';
     if (confederation === 'conmebol') return 'CONMEBOL';
     if (confederation === 'concacaf') return 'CONCACAF';
@@ -383,6 +383,7 @@ function TablePanel({
     const isIntl = isInternationalCompetition(competition);
     const isSingleElimPlayoff = competition.format === 'single_elimination';
     const isConfedQualifier = competition.format === 'wc_qualifier';
+    const isU20Qualifier = competition.format === 'u20_qualifier';
 
     const cycle = game.internationalCycle;
     const r2Standings = isConfedQualifier
@@ -413,15 +414,36 @@ function TablePanel({
     const groupKeys = [...byGroup.keys()].sort();
     const firstGroupSize = groupKeys.length > 0 ? (byGroup.get(groupKeys[0])?.length ?? 4) : 4;
 
-    const showBestThirdTable =
+    const showBestThird12 =
       !isConfedQualifier
-      && groupKeys.length === 6
-      && SIX_GROUP_BEST_THIRD_COMPETITIONS.has(competition.id);
+      && !isU20Qualifier
+      && groupKeys.length === 12
+      && (competition.format === 'world_cup_48' || competition.id === 'competition:fifa-u20-world-cup');
+    const showBestThirdTable =
+      showBestThird12
+      || (
+        !isConfedQualifier
+        && !isU20Qualifier
+        && groupKeys.length === 6
+        && SIX_GROUP_BEST_THIRD_COMPETITIONS.has(competition.id)
+      );
     const bestThirdRows = showBestThirdTable
-      ? getBestRankedTierRows(allStandings, 2, 4)
+      ? getBestRankedTierRows(allStandings, 2, showBestThird12 ? 8 : 4)
       : [];
     const bestThirdQualifiedSet = new Set(
       bestThirdRows.filter((row) => row.qualified).map((row) => row.clubId),
+    );
+    const u20QualifierFixtures = isU20Qualifier
+      ? season.fixtures.filter((f) => f.competitionId === competition.id)
+      : [];
+    const hasU20QualifierPlayoff = isU20Qualifier && u20QualifierFixtures.some(
+      (f) => f.stage === 'playoff' || f.stage === 'semi_final' || f.stage === 'final',
+    );
+    const u20ConfKey = isU20Qualifier ? confederationLabel(competition.id) : '';
+    const u20QualifiedSet = new Set(
+      isU20Qualifier
+        ? (cycle?.u20ContinentalQualifiers?.[`${u20ConfKey}:${season.year + 1}`] ?? [])
+        : [],
     );
 
     const wcqBestSpec = isConfedQualifier
@@ -565,6 +587,14 @@ function TablePanel({
             }
             return <div className="flex flex-wrap items-center gap-1">{badges}</div>;
           }
+          if (isU20Qualifier) {
+            if (u20QualifiedSet.size > 0) {
+              return u20QualifiedSet.has(row.clubId)
+                ? <Badge tone="success">Qualified</Badge>
+                : <span className="text-xs text-[var(--muted)]">—</span>;
+            }
+            return index === 0 ? <Badge tone="success">Qualifying</Badge> : <span className="text-xs text-[var(--muted)]">—</span>;
+          }
           if (index < 2 || bestThirdQualifiedSet.has(row.clubId)) {
             return <Badge tone="success">Qualified</Badge>;
           }
@@ -574,6 +604,7 @@ function TablePanel({
     ];
 
     const hasRevealedDraw = Boolean(season.tournamentDraws?.[competition.id]);
+    const isWorldCup48 = groupKeys.length === 12 || (competition.format === 'world_cup_48' && groupKeys.length === 0);
     const subtitleText =
       isSingleElimPlayoff
         ? 'Single-match intercontinental play-offs. Winners qualify for the FIFA World Cup.'
@@ -581,10 +612,16 @@ function TablePanel({
           ? `Every 4 years from 2025 (2025, 2029, 2033…). 32 clubs in 8 groups of 4. Top 2 advance to the Round of 16. Single-leg knockout rounds; no third-place match. ${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}.`
         : competition.format === 'world_cup_32'
           ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
+          : isWorldCup48
+            ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 12 groups of 4 teams. Top 2 from each group plus 8 best third-placed teams advance to Round of 32.`
           : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
             ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
             : competition.type === 'international_friendly'
               ? 'FIFA Days international friendlies across and within confederations.'
+              : isU20Qualifier
+                ? hasU20QualifierPlayoff && groupKeys.length === 0
+                  ? 'Preliminary U-20 continental play-off for the final tournament berth.'
+                  : `Continental U-20 qualification. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
               : isConfedQualifier
                 ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                 : isIntl
@@ -642,7 +679,7 @@ function TablePanel({
               );
             })}
           </div>
-        ) : competition.type === 'international_friendly' || isSingleElimPlayoff ? null : (
+        ) : competition.type === 'international_friendly' || isSingleElimPlayoff || hasU20QualifierPlayoff ? null : (
           <EmptyState
             title="No table data for this season."
             description={
@@ -673,7 +710,8 @@ function TablePanel({
 
         {competition.type !== 'international_friendly'
         && competition.format !== 'round_robin'
-        && (!isConfedQualifier || hasWcqKnockoutFixtures) ? (
+        && (!isConfedQualifier || hasWcqKnockoutFixtures)
+        && (!isU20Qualifier || hasU20QualifierPlayoff) ? (
           <Card title="Knockout bracket">
             <KnockoutBracket
               key={season.id}

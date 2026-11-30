@@ -213,3 +213,83 @@ export function build2GroupBracket(
     [sortedGroups[1][0].clubId, sortedGroups[0][1].clubId],
   ];
 }
+
+/**
+ * 48-team Round of 32 bracket (12 groups A-L, top 2 per group + 8 best 3rd-place teams).
+ * Top half (ties 0-7): winners of A-F & runners-up of G-L + 4 advancing 3rd-place teams.
+ * Bottom half (ties 8-15): winners of G-L & runners-up of A-F + 4 advancing 3rd-place teams.
+ * Guarantees zero same-group matchups in R32 and places every group's 1st & 2nd on opposite halves.
+ */
+export function build48TeamBracket(
+  sortedGroups: readonly Standing[][],
+  qualifiedThirds: readonly QualifiedThird[],
+): Array<[NationalTeamId, NationalTeamId]> {
+  const w = (i: number) => sortedGroups[i][0].clubId;
+  const r = (i: number) => sortedGroups[i][1].clubId;
+  const gLetter = (i: number) => sortedGroups[i][0].group ?? String.fromCharCode(65 + i);
+
+  const effectiveThirds: QualifiedThird[] = [...qualifiedThirds];
+  if (effectiveThirds.length < 8) {
+    const used = new Set(effectiveThirds.map((t) => t.teamId));
+    for (let i = 0; i < sortedGroups.length && effectiveThirds.length < 8; i += 1) {
+      const thirdRow = sortedGroups[i][2];
+      if (!thirdRow || used.has(thirdRow.clubId)) continue;
+      used.add(thirdRow.clubId);
+      effectiveThirds.push({
+        group: thirdRow.group ?? String.fromCharCode(65 + i),
+        teamId: thirdRow.clubId,
+      });
+    }
+  }
+
+  // 8 group winners facing the 8 advancing 3rd-place teams: 4 in top half (A-D), 4 in bottom half (G-J)
+  const winnerIndices = [0, 1, 2, 3, 6, 7, 8, 9] as const;
+  const winnerGroups = winnerIndices.map((idx) => gLetter(idx));
+  const pool = effectiveThirds.slice(0, 8);
+  const assigned: Array<QualifiedThird | null> = new Array(8).fill(null);
+  const usedThird = new Array(pool.length).fill(false);
+
+  const solve = (slotIdx: number): boolean => {
+    if (slotIdx >= pool.length) return true;
+    const forbiddenGroup = winnerGroups[slotIdx];
+    for (let tIdx = 0; tIdx < pool.length; tIdx += 1) {
+      if (usedThird[tIdx]) continue;
+      if (pool[tIdx].group === forbiddenGroup) continue;
+      assigned[slotIdx] = pool[tIdx];
+      usedThird[tIdx] = true;
+      if (solve(slotIdx + 1)) return true;
+      assigned[slotIdx] = null;
+      usedThird[tIdx] = false;
+    }
+    return false;
+  };
+
+  if (!solve(0)) {
+    for (let i = 0; i < pool.length; i += 1) {
+      assigned[i] = pool[i];
+    }
+  }
+
+  const candidatePairs: Array<[NationalTeamId, NationalTeamId | undefined]> = [
+    // Top half (ties 0-7): winners A-F + runners-up G-L
+    [w(0), assigned[0]?.teamId],
+    [w(4), r(6)],
+    [w(1), assigned[1]?.teamId],
+    [r(8), r(9)],
+    [w(2), assigned[2]?.teamId],
+    [w(5), r(7)],
+    [w(3), assigned[3]?.teamId],
+    [r(10), r(11)],
+    // Bottom half (ties 8-15): winners G-L + runners-up A-F
+    [w(6), assigned[4]?.teamId],
+    [w(10), r(0)],
+    [w(7), assigned[5]?.teamId],
+    [r(2), r(3)],
+    [w(8), assigned[6]?.teamId],
+    [w(11), r(1)],
+    [w(9), assigned[7]?.teamId],
+    [r(4), r(5)],
+  ];
+
+  return candidatePairs.filter((pair): pair is [NationalTeamId, NationalTeamId] => Boolean(pair[1]));
+}

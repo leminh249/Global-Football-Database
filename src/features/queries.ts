@@ -1025,11 +1025,19 @@ export function getPlayerInternationalHistory(
 
 export function getPlayerInternationalTotals(state: GameState, playerId: PlayerId) {
   const player = state.players[playerId];
-  const totals = { internationalCaps: 0, internationalGoals: 0, internationalAssists: 0, u20Caps: 0, u20Goals: 0 };
+  const totals = {
+    internationalCaps: 0,
+    internationalGoals: 0,
+    internationalAssists: 0,
+    u20Caps: 0,
+    u20Goals: 0,
+    u20Assists: 0,
+  };
   for (const row of getPlayerInternationalHistory(state, playerId)) {
     if (row.tier === 'u20') {
       totals.u20Caps += row.appearances;
       totals.u20Goals += row.goals;
+      totals.u20Assists += row.assists;
     } else {
       totals.internationalCaps += row.appearances;
       totals.internationalGoals += row.goals;
@@ -1040,7 +1048,12 @@ export function getPlayerInternationalTotals(state: GameState, playerId: PlayerI
   for (const field of Object.keys(totals) as Array<keyof typeof totals>) {
     totals[field] = Math.max(totals[field], player?.[field] ?? 0);
   }
-  return totals;
+  return {
+    ...totals,
+    totalCaps: totals.internationalCaps + totals.u20Caps,
+    totalGoals: totals.internationalGoals + totals.u20Goals,
+    totalAssists: totals.internationalAssists + totals.u20Assists,
+  };
 }
 
 export function getPlayerNationalHonors(

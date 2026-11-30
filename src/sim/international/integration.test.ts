@@ -114,12 +114,13 @@ describe('sim/international end-to-end integration', () => {
 
     const u20Standings = nextSeason.standings['competition:fifa-u20-world-cup'] ?? [];
     const u20Groups = new Set(u20Standings.map((r) => r.group));
-    expect(u20Standings).toHaveLength(24);
-    expect(u20Groups.size).toBe(6);
+    expect(u20Standings).toHaveLength(48);
+    expect(u20Groups.size).toBe(12);
 
     const u20Fixtures = nextSeason.fixtures.filter(
       (f) => f.competitionId === 'competition:fifa-u20-world-cup',
     );
+    expect(u20Fixtures.filter((f) => f.stage === 'round_of_32')).toHaveLength(16);
     expect(u20Fixtures.filter((f) => f.stage === 'round_of_16')).toHaveLength(8);
     expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
   }, 300000);

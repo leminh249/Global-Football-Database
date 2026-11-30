@@ -53,17 +53,35 @@ export const WORLD_CUP_SLOTS: Record<Confederation, { direct: number; playoff: n
   OFC: { direct: 0, playoff: 1 },
 };
 
+export const U20Q_COMPETITION_BY_CONFEDERATION: Record<Confederation, CompetitionId> = {
+  UEFA: 'competition:u20q-uefa',
+  CONMEBOL: 'competition:u20q-conmebol',
+  CONCACAF: 'competition:u20q-concacaf',
+  CAF: 'competition:u20q-caf',
+  AFC: 'competition:u20q-afc',
+  OFC: 'competition:u20q-ofc',
+};
+
+export const U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION: Record<Confederation, CompetitionId> = {
+  UEFA: 'competition:uefa-u19-championship',
+  CONMEBOL: 'competition:conmebol-u20-championship',
+  CONCACAF: 'competition:concacaf-u20-championship',
+  CAF: 'competition:caf-u20-afcon',
+  AFC: 'competition:afc-u20-asian-cup',
+  OFC: 'competition:ofc-u19-championship',
+};
+
 /**
- * Confederation berths for the 24-team FIFA U-20 World Cup (23 + 1 host = 24),
- * matching the 2025 FIFA U-20 World Cup qualification allocation.
+ * Confederation berths for the 48-team FIFA U-20 World Cup (no intercontinental play-offs),
+ * matching the 2026 FIFA U-17 World Cup 48-team allocation (hosts counted inside their confederation).
  */
 export const U20_WORLD_CUP_SLOTS: Record<Confederation, number> = {
-  UEFA: 5,
-  CONMEBOL: 4,
-  CONCACAF: 4,
-  CAF: 4,
-  AFC: 4,
-  OFC: 2,
+  UEFA: 11,
+  CAF: 10,
+  AFC: 9,
+  CONCACAF: 8,
+  CONMEBOL: 7,
+  OFC: 3,
 };
 
 export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
@@ -86,8 +104,8 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     countryId: null,
     tier: 1,
     logo: '/assets/competitions/fifa-u20-world-cup.png',
-    teamCount: 24,
-    format: 'group_knockout',
+    teamCount: 48,
+    format: 'world_cup_48',
   },
   {
     id: 'competition:uefa-u19-championship',
@@ -97,7 +115,7 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     countryId: null,
     tier: 1,
     logo: '/assets/competitions/uefa-euro.svg',
-    teamCount: 8,
+    teamCount: 16,
     format: 'group_knockout',
   },
   {
@@ -119,7 +137,7 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     countryId: null,
     tier: 1,
     logo: '/assets/competitions/conmebol-copa-america.svg',
-    teamCount: 10,
+    teamCount: 8,
     format: 'group_knockout',
   },
   {
@@ -130,7 +148,7 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     countryId: null,
     tier: 1,
     logo: '/assets/competitions/caf-afcon.png',
-    teamCount: 12,
+    teamCount: 16,
     format: 'group_knockout',
   },
   {
@@ -154,6 +172,72 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     logo: '/assets/competitions/ofc-nations-cup.jpg',
     teamCount: 8,
     format: 'group_knockout',
+  },
+  {
+    id: 'competition:u20q-uefa',
+    name: 'UEFA U-19 Championship Qualifiers',
+    shortName: 'UEFA U-19 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/uefa-euro.svg',
+    teamCount: 54,
+    format: 'u20_qualifier',
+  },
+  {
+    id: 'competition:u20q-afc',
+    name: 'AFC U-20 Asian Cup Qualifiers',
+    shortName: 'AFC U-20 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/afc-asian-cup.png',
+    teamCount: 46,
+    format: 'u20_qualifier',
+  },
+  {
+    id: 'competition:u20q-caf',
+    name: 'CAF U-20 AFCON Qualifiers',
+    shortName: 'CAF U-20 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/caf-afcon.png',
+    teamCount: 54,
+    format: 'u20_qualifier',
+  },
+  {
+    id: 'competition:u20q-concacaf',
+    name: 'CONCACAF U-20 Championship Qualifiers',
+    shortName: 'CONCACAF U-20 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/concacaf-gold-cup.svg',
+    teamCount: 35,
+    format: 'u20_qualifier',
+  },
+  {
+    id: 'competition:u20q-conmebol',
+    name: 'CONMEBOL U-20 Championship Qualifiers',
+    shortName: 'CONMEBOL U-20 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/conmebol-copa-america.svg',
+    teamCount: 10,
+    format: 'u20_qualifier',
+  },
+  {
+    id: 'competition:u20q-ofc',
+    name: 'OFC U-19 Championship Qualifiers',
+    shortName: 'OFC U-19 Q',
+    type: 'international_u20',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/ofc-nations-cup.jpg',
+    teamCount: 4,
+    format: 'u20_qualifier',
   },
   {
     id: 'competition:uefa-euro',
@@ -491,7 +575,7 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
       {
         competitionId: 'competition:fifa-u20-world-cup',
         kind: 'u20_world_cup',
-        targetTeams: 24,
+        targetTeams: 48,
         groupSize: 4,
         hasThirdPlace: true,
       },
@@ -506,7 +590,7 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
         competitionId: 'competition:uefa-u19-championship',
         kind: 'u20_continental',
         confederation: 'UEFA',
-        targetTeams: 8,
+        targetTeams: 16,
         groupSize: 4,
         hasThirdPlace: true,
       },
@@ -522,15 +606,15 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
         competitionId: 'competition:conmebol-u20-championship',
         kind: 'u20_continental',
         confederation: 'CONMEBOL',
-        targetTeams: 10,
-        groupSize: 5,
+        targetTeams: 8,
+        groupSize: 4,
         hasThirdPlace: true,
       },
       {
         competitionId: 'competition:caf-u20-afcon',
         kind: 'u20_continental',
         confederation: 'CAF',
-        targetTeams: 12,
+        targetTeams: 16,
         groupSize: 4,
         hasThirdPlace: true,
       },
@@ -594,11 +678,12 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
   return specs;
 }
 
-export const DRAWN_TOURNAMENT_IDS: ReadonlySet<CompetitionId> = new Set(
-  INTERNATIONAL_COMPETITIONS
+export const DRAWN_TOURNAMENT_IDS: ReadonlySet<CompetitionId> = new Set([
+  ...INTERNATIONAL_COMPETITIONS
     .filter((c) => c.type === 'international_tournament')
     .map((c) => c.id),
-);
+  'competition:fifa-u20-world-cup',
+]);
 
 export function isDrawnTournament(competitionId: CompetitionId): boolean {
   return DRAWN_TOURNAMENT_IDS.has(competitionId);

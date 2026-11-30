@@ -699,13 +699,29 @@ describe('international history and honors read models', () => {
 
   it('recovers missing international counters from saved matches without double counting existing career totals', () => {
     expect(getPlayerInternationalTotals(intlState, star.id)).toEqual({
-      internationalCaps: 2, internationalGoals: 2, internationalAssists: 1, u20Caps: 1, u20Goals: 1,
+      internationalCaps: 2,
+      internationalGoals: 2,
+      internationalAssists: 1,
+      u20Caps: 1,
+      u20Goals: 1,
+      u20Assists: 0,
+      totalCaps: 3,
+      totalGoals: 3,
+      totalAssists: 1,
     });
     const imported = { ...intlState, players: { ...intlState.players, [star.id]: {
-      ...star, internationalCaps: 112, internationalGoals: 68, internationalAssists: 41, u20Caps: 8, u20Goals: 3,
+      ...star, internationalCaps: 112, internationalGoals: 68, internationalAssists: 41, u20Caps: 8, u20Goals: 3, u20Assists: 5,
     } } };
     expect(getPlayerInternationalTotals(imported, star.id)).toEqual({
-      internationalCaps: 112, internationalGoals: 68, internationalAssists: 41, u20Caps: 8, u20Goals: 3,
+      internationalCaps: 112,
+      internationalGoals: 68,
+      internationalAssists: 41,
+      u20Caps: 8,
+      u20Goals: 3,
+      u20Assists: 5,
+      totalCaps: 120,
+      totalGoals: 71,
+      totalAssists: 46,
     });
   });
 

@@ -186,4 +186,62 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
 
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
   });
+
+  it('renders U-20 qualification pathways for 48-team FIFA U-20 World Cup, continental U-20 finals, and U-20 qualifiers', () => {
+    const jpn = makeCountry({ id: 'country:jpn', name: 'Japan', code: 'JPN', confederation: 'AFC' });
+    const nzl = makeCountry({ id: 'country:nzl', name: 'New Zealand', code: 'NZL', confederation: 'OFC' });
+    const season = makeSeason({ id: '2026-27', year: 2026 });
+    const ntJpnU20: NationalTeam = { ...makeNt('country:jpn', 15), id: 'nt:u20:country:jpn', tier: 'u20' };
+    const ntNzlU20: NationalTeam = { ...makeNt('country:nzl', 95), id: 'nt:u20:country:nzl', tier: 'u20' };
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [jpn.id]: jpn, [nzl.id]: nzl },
+        competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+        nationalTeams: { [ntJpnU20.id]: ntJpnU20, [ntNzlU20.id]: ntNzlU20 },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    // 1. 48-team FIFA U-20 World Cup pathway (no intercontinental play-offs, 11/10/9/8/7/3 slots)
+    const u20WcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-u20-world-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/Road to the FIFA U-20 World Cup.*48 Teams/i)).toBeInTheDocument();
+    expect(screen.getByText(/no intercontinental play-offs/i)).toBeInTheDocument();
+    expect(screen.getByText(/11 berths/i)).toBeInTheDocument();
+    expect(screen.getByText(/10 berths/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open UEFA U-19/i })).toBeInTheDocument();
+    u20WcView.unmount();
+
+    // 2. Continental U-20 finals pathway (AFC U-20 Asian Cup -> links to AFC U-20 Qualifiers & U-20 WC)
+    const afcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:afc-u20-asian-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/How teams qualify for AFC U-20 Asian Cup/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View AFC U-20 qualifiers/i })).toBeInTheDocument();
+    afcView.unmount();
+
+    // 3. OFC U-19 Qualifiers pathway mentions weakest-team preliminary
+    const ofcQView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:u20q-ofc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/OFC U-19 Championship Qualifiers → OFC U-19 Championship/i)).toBeInTheDocument();
+    expect(screen.getByText(/weakest/i)).toBeInTheDocument();
+    ofcQView.unmount();
+  });
 });

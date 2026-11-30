@@ -10,14 +10,27 @@ import { initializeWorldCupQualifiersForSeason } from './qualifiers';
 import { ensureSummerTournamentHosts } from './tournaments';
 import { bootstrapNationalTeams } from './squads';
 import { ensureNationalTeamStaff } from './staff';
+import { initializeU20QualifiersForSeason } from './u20Qualifiers';
 import { registerClubWorldCup } from '../schedule/clubWorldCup';
 
 export function registerInternationalCompetitions(state: GameState): void {
+  const activeSeason = state.seasons.find((s) => s.id === state.currentSeasonId);
   for (const comp of INTERNATIONAL_COMPETITIONS) {
-    if (!state.competitions[comp.id]) {
+    const existing = state.competitions[comp.id];
+    if (!existing) {
       state.competitions[comp.id] = { ...comp };
-    } else if (!state.competitions[comp.id].logo && comp.logo) {
-      state.competitions[comp.id].logo = comp.logo;
+    } else {
+      if (!existing.logo && comp.logo) {
+        existing.logo = comp.logo;
+      }
+      const hasActiveFixtures = Boolean(
+        activeSeason?.fixtures.some((fixture) => fixture.competitionId === comp.id),
+      );
+      const hasRevealedDraw = Boolean(activeSeason?.tournamentDraws?.[comp.id]);
+      if (!hasActiveFixtures && !hasRevealedDraw) {
+        existing.teamCount = comp.teamCount;
+        existing.format = comp.format;
+      }
     }
   }
 }
@@ -38,6 +51,11 @@ export function ensureInternationalState(state: GameState): void {
       createRng(`${state.seed}:${season.id}:wcq`),
     );
   }
+  initializeU20QualifiersForSeason(
+    state,
+    season,
+    createRng(`${state.seed}:${season.id}:u20q`),
+  );
   ensureSummerTournamentHosts(state, season);
 }
 
@@ -132,11 +150,22 @@ export {
   revealSummerTournamentDraws,
 } from './tournaments';
 export {
+  advanceU20Qualifiers,
+  getU20QualifierQualifiedTeams,
+  getU20QualifierTargetSlots,
+  initializeU20QualifiersForSeason,
+  isU20QualifierCompetition,
+  selectContinentalU20Hosts,
+} from './u20Qualifiers';
+export {
   DRAWN_TOURNAMENT_IDS,
   INTERNATIONAL_COMPETITIONS,
   isDrawnTournament,
   isInternationalCompetition,
   getSummerTournamentsForYear,
+  U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
+  U20_WORLD_CUP_SLOTS,
+  U20Q_COMPETITION_BY_CONFEDERATION,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
 } from './competitions';

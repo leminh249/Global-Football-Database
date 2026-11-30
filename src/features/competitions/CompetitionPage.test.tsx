@@ -1340,4 +1340,210 @@ describe('CompetitionPage', () => {
     expect(screen.getByText('Best runners-up (Round 2 qualification)')).toBeInTheDocument();
     expect(screen.getAllByText('Asian Cup').length).toBeGreaterThanOrEqual(1);
   });
+
+  it('renders 48-team FIFA U-20 World Cup with 12 groups, top-8 best third-placed table, and Round of 32 copy', () => {
+    const u20Wc = makeCompetition({
+      id: 'competition:fifa-u20-world-cup',
+      name: 'FIFA U-20 World Cup',
+      shortName: 'U-20 WC',
+      type: 'international_u20',
+      countryId: null,
+      tier: 1,
+      teamCount: 48,
+      format: 'world_cup_48',
+    });
+    const groups = 'ABCDEFGHIJKL'.split('');
+    const countries: Record<string, ReturnType<typeof makeCountry>> = {};
+    const nationalTeams: Record<string, NationalTeam> = {};
+    const standings = [];
+
+    let idx = 0;
+    for (const g of groups) {
+      for (let pos = 0; pos < 4; pos += 1) {
+        idx += 1;
+        const cid = `country:t${idx}`;
+        const ntid = `nt:u20:${cid}`;
+        countries[cid] = makeCountry({ id: cid, name: `Team ${idx}`, code: `T${idx}` });
+        nationalTeams[ntid] = {
+          id: ntid, countryId: cid, tier: 'u20', active: true,
+          fifaPoints: 1500 - idx, fifaRank: idx, previousFifaRank: idx, strengthTier: 'average',
+          headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+        };
+        standings.push(makeStanding({
+          competitionId: u20Wc.id,
+          clubId: ntid,
+          group: g,
+          played: 3,
+          won: 3 - pos,
+          lost: pos,
+          points: (3 - pos) * 3,
+          goalsFor: (4 - pos) * 2,
+          goalsAgainst: pos * 2,
+        }));
+      }
+    }
+
+    const u20Season = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      phase: 'offseason',
+      continentalStages: { [u20Wc.id]: 'group_stage' },
+      standings: { [u20Wc.id]: standings },
+      competitionClubs: { [u20Wc.id]: Object.keys(nationalTeams) },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions: { [u20Wc.id]: u20Wc },
+        nationalTeams,
+        seasons: [u20Season],
+        currentSeasonId: u20Season.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-u20-world-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText(/12 groups of 4 teams\. Top 2 from each group plus 8 best third-placed teams advance to Round of 32/i)).toBeInTheDocument();
+    expect(screen.getByText('Best third-placed teams')).toBeInTheDocument();
+    expect(screen.getByText('Group L')).toBeInTheDocument();
+  });
+
+  it('does not show 12-group Round of 32 copy when a legacy 6-group U-20 World Cup is active', () => {
+    const u20Wc = makeCompetition({
+      id: 'competition:fifa-u20-world-cup',
+      name: 'FIFA U-20 World Cup',
+      shortName: 'U-20 WC',
+      type: 'international_u20',
+      countryId: null,
+      tier: 1,
+      teamCount: 48,
+      format: 'world_cup_48',
+    });
+    const groups = 'ABCDEF'.split('');
+    const countries: Record<string, ReturnType<typeof makeCountry>> = {};
+    const nationalTeams: Record<string, NationalTeam> = {};
+    const standings = [];
+    let idx = 0;
+    for (const g of groups) {
+      for (let pos = 0; pos < 4; pos += 1) {
+        idx += 1;
+        const cid = `country:leg${idx}`;
+        const ntid = `nt:u20:${cid}`;
+        countries[cid] = makeCountry({ id: cid, name: `Legacy ${idx}`, code: `L${idx}` });
+        nationalTeams[ntid] = {
+          id: ntid, countryId: cid, tier: 'u20', active: true,
+          fifaPoints: 1500 - idx, fifaRank: idx, previousFifaRank: idx, strengthTier: 'average',
+          headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+        };
+        standings.push(makeStanding({
+          competitionId: u20Wc.id, clubId: ntid, group: g, played: 3, won: 3 - pos, lost: pos, points: (3 - pos) * 3,
+        }));
+      }
+    }
+    const legacySeason = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      phase: 'offseason',
+      continentalStages: { [u20Wc.id]: 'group_stage' },
+      standings: { [u20Wc.id]: standings },
+      competitionClubs: { [u20Wc.id]: Object.keys(nationalTeams) },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries,
+        competitions: { [u20Wc.id]: u20Wc },
+        nationalTeams,
+        seasons: [legacySeason],
+        currentSeasonId: legacySeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-u20-world-cup']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText(/12 groups of 4 teams/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/6 groups of 4 teams\. Top 2 from each group plus 4 best third-placed teams advance to Round of 16/i)).toBeInTheDocument();
+  });
+
+  it('renders OFC U-19 Qualifiers 2-legged play-off bracket cleanly when no group tables exist', () => {
+    const ofcQ = makeCompetition({
+      id: 'competition:u20q-ofc',
+      name: 'OFC U-19 Championship Qualifiers',
+      shortName: 'OFC U-19 Q',
+      type: 'international_u20',
+      countryId: null,
+      tier: 1,
+      teamCount: 4,
+      format: 'u20_qualifier',
+    });
+    const sam = makeCountry({ id: 'country:sam', name: 'Samoa', code: 'SAM', confederation: 'OFC' });
+    const tga = makeCountry({ id: 'country:tga', name: 'Tonga', code: 'TGA', confederation: 'OFC' });
+    const ntSam: NationalTeam = {
+      id: 'nt:u20:country:sam', countryId: sam.id, tier: 'u20', active: true,
+      fifaPoints: 1000, fifaRank: 189, previousFifaRank: 189, strengthTier: 'weak',
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const ntTga: NationalTeam = {
+      id: 'nt:u20:country:tga', countryId: tga.id, tier: 'u20', active: true,
+      fifaPoints: 990, fifaRank: 199, previousFifaRank: 199, strengthTier: 'weak',
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const qSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      continentalStages: { [ofcQ.id]: 'playoff' },
+      standings: { [ofcQ.id]: [] },
+      competitionClubs: { [ofcQ.id]: [ntSam.id, ntTga.id] },
+      fixtures: [
+        makeFixture({
+          id: 'fix:ofc:l1', competitionId: ofcQ.id, stage: 'playoff', leg: 1, round: 1,
+          homeClubId: ntSam.id, awayClubId: ntTga.id, isInternational: true,
+        }),
+        makeFixture({
+          id: 'fix:ofc:l2', competitionId: ofcQ.id, stage: 'playoff', leg: 2, round: 1,
+          homeClubId: ntTga.id, awayClubId: ntSam.id, isInternational: true,
+        }),
+      ],
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [sam.id]: sam, [tga.id]: tga },
+        competitions: { [ofcQ.id]: ofcQ },
+        nationalTeams: { [ntSam.id]: ntSam, [ntTga.id]: ntTga },
+        seasons: [qSeason],
+        currentSeasonId: qSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:u20q-ofc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+    expect(screen.queryByText('No table data for this season.')).not.toBeInTheDocument();
+    expect(screen.getByText(/Aggregate level after 180 minutes/i)).toBeInTheDocument();
+  });
 });

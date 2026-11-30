@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   bootstrapNationalTeams,
   computeCallUpScore,
+  isPlayerEligibleForNationalTeam,
   refreshNationalTeamSquads,
   selectNationalSquad,
 } from './squads';
@@ -383,6 +384,110 @@ describe('sim/international/squads', () => {
     expect(u20.squadPlayerIds).not.toContain(tooYoung.id);
     const gkCount = u20.squadPlayerIds.filter((id) => state.players[id].position === 'GK').length;
     expect(gkCount).toBeGreaterThanOrEqual(3);
+  });
+
+  it('lets senior coaches call up U-20 players based on current form and OVR rather than raw potential', () => {
+    const inFormU20 = makePlayer('player:u20:inform', 'country:arg', 'ST', {
+      birthDate: '2007-05-01',
+      form: 8.5,
+      fitness: 92,
+      attributes: {
+        pace: 78, shooting: 78, passing: 78, dribbling: 78, defending: 50, physical: 78, goalkeeping: 20, potential: 80,
+      },
+    });
+    const lowOvrHighPotU20 = makePlayer('player:u20:raw', 'country:arg', 'ST', {
+      birthDate: '2008-05-01',
+      form: 6.0,
+      fitness: 95,
+      attributes: {
+        pace: 62, shooting: 62, passing: 62, dribbling: 62, defending: 45, physical: 62, goalkeeping: 20, potential: 98,
+      },
+    });
+    const comparableVet = makePlayer('player:vet', 'country:arg', 'ST', {
+      birthDate: '1997-05-01',
+      form: 8.5,
+      fitness: 92,
+      attributes: {
+        pace: 78, shooting: 78, passing: 78, dribbling: 78, defending: 50, physical: 78, goalkeeping: 20, potential: 78,
+      },
+    });
+
+    const youthCoachCtx = { tier: 'senior' as const, coachYouth: 90, onDate: '2026-03-01' };
+    const veteranCoachCtx = { tier: 'senior' as const, coachYouth: 30, onDate: '2026-03-01' };
+
+    // Youth-minded coach gives an edge to an in-form, senior-caliber U-20 player over an equal veteran
+    expect(computeCallUpScore(inFormU20, youthCoachCtx)).toBeGreaterThan(
+      computeCallUpScore(comparableVet, youthCoachCtx),
+    );
+    // Veteran-minded coach prefers the established player when form is modest
+    const modestU20 = { ...inFormU20, form: 6.0 };
+    const modestVet = { ...comparableVet, form: 6.0 };
+    expect(computeCallUpScore(modestVet, veteranCoachCtx)).toBeGreaterThan(
+      computeCallUpScore(modestU20, veteranCoachCtx),
+    );
+    // High potential alone never beats clearly higher current OVR & form
+    expect(computeCallUpScore(lowOvrHighPotU20, youthCoachCtx)).toBeLessThan(
+      computeCallUpScore(comparableVet, youthCoachCtx),
+    );
+  });
+
+  it('prevents a senior cap-tied U-20 dual-national from playing U-20 for their second nationality', () => {
+    const capTiedU20 = makePlayer('player:captied-u20', 'country:fra', 'CM', {
+      birthDate: '2007-04-01',
+      secondNationalityId: 'country:mar',
+      capTiedCountryId: 'country:fra',
+    });
+
+    expect(isPlayerEligibleForNationalTeam(capTiedU20, 'u20', 'country:fra', '2026-06-01', 2027)).toBe(true);
+    expect(isPlayerEligibleForNationalTeam(capTiedU20, 'u20', 'country:mar', '2026-06-01', 2027)).toBe(false);
+  });
+
+  it('allows idle senior teams U-20 stars to join U-20 squads when seniorBlockingTeamIds scopes summer conflicts', () => {
+    const cEsp: Country = {
+      id: 'country:esp',
+      name: 'Spain',
+      code: 'es',
+      flagCode: 'es',
+      confederation: 'UEFA',
+      strength: 5,
+      fifaRank: 2,
+    };
+
+    const seniorPool = makePool('country:esp', 24, '1999-01-01');
+    const u20Pool = makePool('country:esp', 26, '2007-03-01').map((p, i) => ({
+      ...p,
+      id: `player:esp:u20:${i}`,
+      attributes: {
+        ...p.attributes,
+        pace: 66, shooting: 66, passing: 66, dribbling: 66, defending: 66, physical: 66,
+        goalkeeping: p.position === 'GK' ? 66 : 20,
+      },
+    }));
+    const u20Star = makePlayer('player:esp:star', 'country:esp', 'ST', {
+      birthDate: '2007-05-01',
+      form: 9.5,
+      fitness: 98,
+      attributes: {
+        pace: 91, shooting: 91, passing: 89, dribbling: 92, defending: 50, physical: 82, goalkeeping: 20, potential: 94,
+      },
+    });
+
+    const state = {
+      countries: { [cEsp.id]: cEsp },
+      players: Object.fromEntries([...seniorPool, ...u20Pool, u20Star].map((p) => [p.id, p])),
+    } as unknown as GameState;
+
+    bootstrapNationalTeams(state, '2025-09-01');
+
+    // Empty seniorBlockingTeamIds -> Spain senior is idle this summer, so u20Star plays U-20 World Cup!
+    refreshNationalTeamSquads(state, '2027-06-01', undefined, 2027, new Set());
+    expect(state.nationalTeams!['nt:senior:country:esp'].squadPlayerIds).toContain(u20Star.id);
+    expect(state.nationalTeams!['nt:u20:country:esp'].squadPlayerIds).toContain(u20Star.id);
+
+    // Active senior tournament -> Spain senior blocks u20Star from U-20 squad
+    refreshNationalTeamSquads(state, '2027-06-01', undefined, 2027, new Set(['nt:senior:country:esp']));
+    expect(state.nationalTeams!['nt:senior:country:esp'].squadPlayerIds).toContain(u20Star.id);
+    expect(state.nationalTeams!['nt:u20:country:esp'].squadPlayerIds).not.toContain(u20Star.id);
   });
 });
 

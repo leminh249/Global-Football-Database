@@ -5,6 +5,7 @@ import { isNationalTeamId } from '../../domain/teams';
 import type { ClubId, Fixture, GameState, Player, PlayerId, Staff } from '../../domain/types';
 import { isVarCompetition } from '../../domain/var';
 import {
+  advanceU20Qualifiers,
   advanceWorldCupQualifiers,
   buildNationalTeamClubAdapter,
   computeCallUpScore,
@@ -135,12 +136,22 @@ function simulateInternationalFixture(
       }
     }
 
+    const comp = state.competitions[fixture.competitionId];
+    const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
+    const backfillU20EditionYear =
+      nt.tier === 'u20'
+      && comp?.type === 'international_u20'
+      && comp.id !== 'competition:fifa-u20-world-cup'
+      && fixtureSeason
+        ? ((fixtureSeason.year + 1) % 2 === 0 ? fixtureSeason.year + 2 : fixtureSeason.year + 1)
+        : undefined;
+
     const candidates = Object.values(state.players)
       .filter((p) => (
         !seen.has(p.id)
         && !claimedByOtherNt.has(p.id)
         && isFit(p)
-        && isPlayerEligibleForNationalTeam(p, nt.tier, nt.countryId, fixture.date)
+        && isPlayerEligibleForNationalTeam(p, nt.tier, nt.countryId, fixture.date, backfillU20EditionYear)
       ))
       .sort((a, b) => computeCallUpScore(b) - computeCallUpScore(a) || a.id.localeCompare(b.id));
 
@@ -355,7 +366,9 @@ export function advanceWeek(state: GameState): void {
   const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(week);
   if (isBreakWeek && state.nationalTeams) {
     const breakDate = getInternationalBreakDate(season.year, week, 1);
-    refreshNationalTeamSquads(state, breakDate);
+    const summerYear = season.year + 1;
+    const u20EditionYear = summerYear % 2 === 0 ? summerYear + 1 : summerYear;
+    refreshNationalTeamSquads(state, breakDate, undefined, u20EditionYear);
     ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:nt-staff:w${week}`), season.year);
     if (week === 25) {
       scheduleIntercontinentalPlayoffs(
@@ -404,6 +417,7 @@ export function advanceWeek(state: GameState): void {
       week,
       createRng(`${state.seed}:${season.id}:wcq-advance:w${week}`),
     );
+    advanceU20Qualifiers(state, season, week);
   }
 
   if (week === 25 && state.nationalTeams) {

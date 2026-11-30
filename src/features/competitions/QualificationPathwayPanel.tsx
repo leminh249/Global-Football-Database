@@ -6,6 +6,9 @@ import {
   CONTINENTAL_CUP_QUOTA,
   getConfederationDirectSlots,
   getWorldCupHostIds,
+  U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
+  U20_WORLD_CUP_SLOTS,
+  U20Q_COMPETITION_BY_CONFEDERATION,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
 } from '../../sim/international';
@@ -47,12 +50,32 @@ const CONFEDERATION_BY_WCQ_COMP: Partial<Record<CompetitionId, Confederation>> =
   'competition:wcq-ofc': 'OFC',
 };
 
+const CONFEDERATION_BY_U20Q_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
+  Object.entries(U20Q_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
+);
+
+const CONFEDERATION_BY_U20_CONTINENTAL_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
+  Object.entries(U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
+);
+
+const U20_CONTINENTAL_META: Record<Confederation, { label: string; targetTeams: number }> = {
+  UEFA: { label: 'UEFA U-19 Championship', targetTeams: 16 },
+  CAF: { label: 'CAF U-20 AFCON', targetTeams: 16 },
+  AFC: { label: 'AFC U-20 Asian Cup', targetTeams: 16 },
+  CONCACAF: { label: 'CONCACAF U-20 Championship', targetTeams: 12 },
+  CONMEBOL: { label: 'CONMEBOL U-20 Championship', targetTeams: 8 },
+  OFC: { label: 'OFC U-19 Championship', targetTeams: 8 },
+};
+
 export function hasQualificationPathway(competitionId: CompetitionId): boolean {
   return (
     competitionId === 'competition:fifa-world-cup'
+    || competitionId === 'competition:fifa-u20-world-cup'
     || competitionId === 'competition:wcq-intercontinental-playoff'
     || Boolean(CONFEDERATION_BY_WCQ_COMP[competitionId])
     || Boolean(CONFEDERATION_BY_CONTINENTAL_COMP[competitionId])
+    || Boolean(CONFEDERATION_BY_U20Q_COMP[competitionId])
+    || Boolean(CONFEDERATION_BY_U20_CONTINENTAL_COMP[competitionId])
   );
 }
 
@@ -329,6 +352,185 @@ export function QualificationPathwayPanel({
   const hostIds = getWorldCupHostIds(game);
   const hostConfCounts = getHostConfederationCounts(game);
   const hostNames = hostIds.map((id) => getClubDisplay(game, id).name);
+
+  // 0a. FIFA U-20 World Cup (48 teams, no intercontinental play-offs)
+  if (competition.id === 'competition:fifa-u20-world-cup') {
+    const summerYear = season.year + 1;
+    const u20Year = summerYear % 2 === 1 ? summerYear : summerYear + 1;
+    const u20Hosts = (season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [])
+      .map((id) => getClubDisplay(game, id).name);
+
+    return (
+      <div className="space-y-6">
+        <Card title={`Road to the FIFA U-20 World Cup ${u20Year} (48 Teams)`}>
+          <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
+            <Globe2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            <span>
+              <strong className="text-[var(--text)]">48 nations</strong>
+              {' · '}
+              <strong className="text-[var(--text)]">1–4 random host{u20Hosts.length > 1 ? 's' : ''}</strong>
+              {u20Hosts.length > 0 ? ` (${u20Hosts.join(', ')})` : ''}
+              {' (counted in confederation quota) · '}
+              <strong className="text-[var(--text)]">Direct continental qualification (no intercontinental play-offs)</strong>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {CONFEDERATIONS.map((conf) => {
+              const finalsId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
+              const meta = U20_CONTINENTAL_META[conf];
+              const slots = U20_WORLD_CUP_SLOTS[conf];
+              const locked = Boolean(cycle?.u20Qualifiers?.[`${conf}:${u20Year}`]?.length);
+              return (
+                <div
+                  key={conf}
+                  className="flex flex-col justify-between gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-[var(--text)]">{conf}</span>
+                      <Badge tone={locked ? 'success' : 'info'}>{locked ? 'Locked' : 'Qualifying'}</Badge>
+                    </div>
+                    <p className="text-xs font-medium text-[var(--accent)]">
+                      {slots} berths (via {meta.label})
+                    </p>
+                    <p className="text-xs leading-5 text-[var(--muted)]">
+                      Top {slots} from the {meta.targetTeams}-team {meta.label} qualify directly for the 48-team FIFA U-20 World Cup (hosts included within confederation quota).
+                    </p>
+                  </div>
+                  <Link
+                    to={`/competitions/${finalsId}`}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                  >
+                    Open {meta.label}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      </div>
+    );
+  }
+
+  // 0b. U-20 Continental Qualifiers
+  const u20qConf = CONFEDERATION_BY_U20Q_COMP[competition.id];
+  if (u20qConf) {
+    const finalsId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[u20qConf];
+    const meta = U20_CONTINENTAL_META[u20qConf];
+    const wcSlots = U20_WORLD_CUP_SLOTS[u20qConf];
+    const qualDone = season.continentalStages[competition.id] === 'complete';
+
+    return (
+      <div className="space-y-6">
+        <Card title={`${competition.name} → ${meta.label}`}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Stage 1 · Qualifiers
+                </span>
+                <Badge tone={qualDone ? 'success' : 'info'}>{qualDone ? 'Complete' : 'In progress'}</Badge>
+              </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">{competition.name}</h4>
+              <p className="text-xs leading-5 text-[var(--muted)]">
+                {u20qConf === 'OFC'
+                  ? 'Stronger OFC nations receive direct byes to the 8-team finals; only the weakest excess OFC teams contest a preliminary play-off (2 weakest teams when 1 excess) or mini-group for the final berth.'
+                  : `Non-host ${u20qConf} U-20 teams compete in seeded single round-robin groups during regular-season international breaks to earn the remaining spots in the ${meta.targetTeams}-team finals.`}
+              </p>
+            </div>
+
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Stage 2 · Finals & World Cup Berths
+                </span>
+                <Badge tone="info">{wcSlots} U-20 WC berths</Badge>
+              </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">{meta.label} ({meta.targetTeams} teams)</h4>
+              <p className="text-xs leading-5 text-[var(--muted)]">
+                Qualified nations join 1–4 random host nations at the even-summer continental finals. The top {wcSlots} advance directly to the 48-team FIFA U-20 World Cup.
+              </p>
+              <Link
+                to={`/competitions/${finalsId}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Open {meta.label}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </Card>
+      </div>
+    );
+  }
+
+  // 0c. Continental U-20 Finals
+  const u20ContConf = CONFEDERATION_BY_U20_CONTINENTAL_COMP[competition.id];
+  if (u20ContConf) {
+    const u20qId = U20Q_COMPETITION_BY_CONFEDERATION[u20ContConf];
+    const meta = U20_CONTINENTAL_META[u20ContConf];
+    const wcSlots = U20_WORLD_CUP_SLOTS[u20ContConf];
+    const summerYear = season.year + 1;
+    const lockedCount = cycle?.u20ContinentalQualifiers?.[`${u20ContConf}:${summerYear}`]?.length ?? 0;
+
+    return (
+      <div className="space-y-6">
+        <Card title={`How teams qualify for ${competition.name}`}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Step 1 · Continental Qualifiers
+                </span>
+                <Badge tone={lockedCount >= meta.targetTeams ? 'success' : 'info'}>
+                  {lockedCount >= meta.targetTeams ? 'Complete' : 'Qualifying'}
+                </Badge>
+              </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">
+                {u20ContConf} U-20 Qualifiers
+              </h4>
+              <p className="text-xs leading-5 text-[var(--muted)]">
+                {u20ContConf === 'OFC'
+                  ? 'Random 1–4 hosts and higher-ranked OFC nations enter directly; the weakest OFC teams play a preliminary qualifier for the remaining berth(s) in the 8-team finals.'
+                  : `1–4 random host nations qualify automatically; all other active ${u20ContConf} U-20 teams compete in qualifiers for the remaining berths in the ${meta.targetTeams}-team tournament.`}
+              </p>
+              <Link
+                to={`/competitions/${u20qId}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                View {u20ContConf} U-20 qualifiers
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Step 2 · Road to FIFA U-20 World Cup
+                </span>
+                <Badge tone="success">{wcSlots} berths</Badge>
+              </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">
+                48-Team FIFA U-20 World Cup
+              </h4>
+              <p className="text-xs leading-5 text-[var(--muted)]">
+                The top {wcSlots} teams at {competition.name} qualify directly for the next odd-year 48-team FIFA U-20 World Cup (no intercontinental play-offs).
+              </p>
+              <Link
+                to="/competitions/competition:fifa-u20-world-cup"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Open FIFA U-20 World Cup
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </Card>
+      </div>
+    );
+  }
 
   // 1. Confederation WCQ view
   const wcqConf = CONFEDERATION_BY_WCQ_COMP[competition.id];

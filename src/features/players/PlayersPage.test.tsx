@@ -257,6 +257,31 @@ describe('PlayersPage', () => {
     expect(screen.getByText('Bob Jones')).toBeInTheDocument();
   });
 
+  it('shows both senior and U-20 caps/goals in the Intl column when a player has both', () => {
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england, [brazil.id]: brazil },
+        competitions: { [competition.id]: competition },
+        clubs: { [club.id]: club },
+        players: {
+          [alice.id]: {
+            ...alice,
+            internationalCaps: 10,
+            internationalGoals: 3,
+            u20Caps: 6,
+            u20Goals: 2,
+          },
+          [bob.id]: bob,
+        },
+        seasons: [season],
+        currentSeasonId: season.id,
+      }),
+    });
+
+    render(<MemoryRouter><PlayersPage /></MemoryRouter>);
+    expect(screen.getByText('10 (3) · U20 6 (2)')).toBeInTheDocument();
+  });
+
   it('displays injury and suspension badges in the Status column', () => {
     const injuredBob = {
       ...bob,

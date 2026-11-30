@@ -7,8 +7,10 @@ import { INTERNATIONAL_COMPETITIONS } from './competitions';
 import { seedFifaPoints } from './rankings';
 import {
   advanceSummerTournamentStages,
+  drawWorldCup48Groups,
   ensureSummerTournamentHosts,
   initializeSummerTournaments,
+  resolveU20WorldCupParticipants,
   revealSummerTournamentDraws,
 } from './tournaments';
 
@@ -188,38 +190,50 @@ describe('sim/international/tournaments', () => {
     expect(winners).toHaveLength(1);
   });
 
-  it('runs U-20 World Cup with 6 groups of 4 teams (24 teams -> R16 -> QF -> SF -> 3rd & Final) in summer 2027', () => {
-    const state = makeTournamentState(2026, 160);
+  it('runs 48-team FIFA U-20 World Cup with 12 groups of 4 (R32 -> R16 -> QF -> SF -> 3rd & Final) in summer 2027', () => {
+    const state = makeTournamentState(2026, 211);
     const season = state.seasons[0];
-    const rng = createRng('u20-2027');
+    const rng = createRng('u20-2027-48');
 
     initializeSummerTournaments(state, season, rng);
 
     const u20Teams = season.competitionClubs['competition:fifa-u20-world-cup'];
-    expect(u20Teams).toHaveLength(24);
+    expect(u20Teams).toHaveLength(48);
+
+    const hosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
+    expect(hosts.length).toBeGreaterThanOrEqual(1);
+    expect(hosts.length).toBeLessThanOrEqual(4);
+    for (const host of hosts) expect(u20Teams).toContain(host);
 
     const u20Standings = season.standings['competition:fifa-u20-world-cup'];
     const groupCounts = new Map<string, number>();
     for (const row of u20Standings) {
       groupCounts.set(row.group!, (groupCounts.get(row.group!) ?? 0) + 1);
     }
-    expect(groupCounts.size).toBe(6);
+    expect(groupCounts.size).toBe(12);
     for (const count of groupCounts.values()) {
       expect(count).toBe(4);
     }
 
-    // Confederation quotas: UEFA 5, CONMEBOL 4, CONCACAF 4, CAF 4, AFC 4, OFC 2 (+1 host = 24)
+    // No two teams from the same confederation in any of the 12 groups
+    for (const groupName of groupCounts.keys()) {
+      const members = u20Standings.filter((r) => r.group === groupName);
+      const confs = members.map((m) => state.countries[state.nationalTeams![m.clubId].countryId].confederation);
+      expect(new Set(confs).size).toBe(4);
+    }
+
+    // Exact 2026 FIFA U-17 World Cup 48-team confederation slot quotas (no intercontinental play-offs)
     const confCounts = new Map<string, number>();
     for (const id of u20Teams) {
       const conf = state.countries[state.nationalTeams![id].countryId].confederation;
       confCounts.set(conf, (confCounts.get(conf) ?? 0) + 1);
     }
-    expect(confCounts.get('UEFA')).toBeGreaterThanOrEqual(5);
-    expect(confCounts.get('CONMEBOL')).toBeGreaterThanOrEqual(4);
-    expect(confCounts.get('CONCACAF')).toBeGreaterThanOrEqual(4);
-    expect(confCounts.get('CAF')).toBeGreaterThanOrEqual(4);
-    expect(confCounts.get('AFC')).toBeGreaterThanOrEqual(4);
-    expect(confCounts.get('OFC')).toBeGreaterThanOrEqual(2);
+    expect(confCounts.get('UEFA')).toBe(11);
+    expect(confCounts.get('CAF')).toBe(10);
+    expect(confCounts.get('AFC')).toBe(9);
+    expect(confCounts.get('CONCACAF')).toBe(8);
+    expect(confCounts.get('CONMEBOL')).toBe(7);
+    expect(confCounts.get('OFC')).toBe(3);
 
     for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
       fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
@@ -227,11 +241,138 @@ describe('sim/international/tournaments', () => {
     }
 
     const u20Fixtures = season.fixtures.filter((f) => f.competitionId === 'competition:fifa-u20-world-cup');
+    expect(u20Fixtures.filter((f) => f.stage === 'round_of_32')).toHaveLength(16);
     expect(u20Fixtures.filter((f) => f.stage === 'round_of_16')).toHaveLength(8);
-    expect(u20Fixtures.some((f) => f.stage === 'quarter_final')).toBe(true);
-    expect(u20Fixtures.some((f) => f.stage === 'semi_final')).toBe(true);
-    expect(u20Fixtures.some((f) => f.stage === 'third_place')).toBe(true);
+    expect(u20Fixtures.filter((f) => f.stage === 'quarter_final')).toHaveLength(4);
+    expect(u20Fixtures.filter((f) => f.stage === 'semi_final')).toHaveLength(2);
+    expect(u20Fixtures.filter((f) => f.stage === 'third_place')).toHaveLength(1);
     expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
+
+    const winners = Object.values(state.nationalTeams!).filter((t) =>
+      t.honors.some((h) => h.competitionId === 'competition:fifa-u20-world-cup' && h.placement === 'winner'),
+    );
+    expect(winners).toHaveLength(1);
+  });
+
+  it('picks 1-4 random active U-20 hosts without top-6/pedigree lock and caps OFC hosts at 3', () => {
+    let sawNonPedigreeHost = false;
+    let sawMultiHost = false;
+
+    for (let i = 0; i < 40; i += 1) {
+      const state = makeTournamentState(2026, 211);
+      state.seed = `random-u20-host-${i}`;
+      const season = state.seasons[0];
+      ensureSummerTournamentHosts(state, season);
+      const hosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
+      expect(hosts.length).toBeGreaterThanOrEqual(1);
+      expect(hosts.length).toBeLessThanOrEqual(4);
+      if (hosts.length >= 2) sawMultiHost = true;
+      for (const h of hosts) {
+        const nt = state.nationalTeams![h];
+        const conf = state.countries[nt.countryId].confederation;
+        if (conf === 'OFC') expect(hosts.length).toBeLessThanOrEqual(3);
+        if (nt.fifaRank > 50) sawNonPedigreeHost = true;
+      }
+    }
+
+    expect(sawNonPedigreeHost).toBe(true);
+    expect(sawMultiHost).toBe(true);
+  });
+
+  it('terminates quickly in drawWorldCup48Groups even under an unsolvable Pot 4 confederation conflict and caps OFC hosts at 3', () => {
+    // 1. Adversarial unsolvable draw: 14 UEFA teams (> 12 groups) guarantees a Pot 4 conflict -> must NOT hang
+    const state = makeTournamentState(2026, 211);
+    const uefaIds = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'u20' && t.active && state.countries[t.countryId].confederation === 'UEFA')
+      .map((t) => t.id)
+      .slice(0, 14);
+    const otherIds = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'u20' && t.active && state.countries[t.countryId].confederation !== 'UEFA')
+      .map((t) => t.id)
+      .slice(0, 34);
+    // Assign ranks so 12 UEFA teams land in Pots 1-3 and 2 UEFA teams land in Pot 4
+    uefaIds.slice(0, 12).forEach((id, idx) => { state.nationalTeams![id].fifaRank = idx + 1; });
+    otherIds.slice(0, 24).forEach((id, idx) => { state.nationalTeams![id].fifaRank = 13 + idx; });
+    uefaIds.slice(12, 14).forEach((id, idx) => { state.nationalTeams![id].fifaRank = 37 + idx; });
+    otherIds.slice(24, 34).forEach((id, idx) => { state.nationalTeams![id].fifaRank = 39 + idx; });
+    const teams48 = [...uefaIds, ...otherIds];
+    expect(teams48).toHaveLength(48);
+
+    const start = performance.now();
+    const built = drawWorldCup48Groups(state, teams48, createRng('adversarial-48-draw'), [uefaIds[0]]);
+    const elapsed = performance.now() - start;
+    expect(elapsed).toBeLessThan(200);
+    expect(Object.keys(built.groups)).toHaveLength(12);
+    const placed = Object.values(built.groups).flat();
+    expect(placed).toHaveLength(48);
+    expect(new Set(placed).size).toBe(48);
+    for (const members of Object.values(built.groups)) {
+      expect(members).toHaveLength(4);
+    }
+
+    // 2. Deterministic OFC 4-host roll -> capped at 3 hosts, 48 total participants
+    const ofcState = makeTournamentState(2026, 211);
+    const ofcHostsRng = {
+      next: () => 0.99, // pickHostCount -> 4
+      int: (min: number) => min,
+      chance: () => true,
+      pick: <T,>(items: readonly T[]) => items[0],
+      weighted: <T,>(items: readonly { value: T; weight: number }[]) => items[0].value,
+      shuffle: <T,>(items: readonly T[]) => {
+        // Put OFC first when confederations are shuffled
+        const copy = [...items];
+        const ofcIdx = copy.indexOf('OFC' as unknown as T);
+        if (ofcIdx > 0) [copy[0], copy[ofcIdx]] = [copy[ofcIdx], copy[0]];
+        return copy;
+      },
+    };
+    const resolved = resolveU20WorldCupParticipants(ofcState, 2027, ofcHostsRng);
+    expect(resolved.hostIds).toHaveLength(3);
+    expect(resolved.participants).toHaveLength(48);
+    for (const h of resolved.hostIds) {
+      expect(ofcState.countries[ofcState.nationalTeams![h].countryId].confederation).toBe('OFC');
+    }
+  });
+
+  it('reveals 48-team FIFA U-20 World Cup draw (hosts, 4 pots of 12, 12 groups) before summer', () => {
+    const state = makeTournamentState(2026, 211);
+    const season = state.seasons[0];
+    revealSummerTournamentDraws(state, season, createRng('u20-draw-2027'));
+
+    const draw = season.tournamentDraws?.['competition:fifa-u20-world-cup'];
+    expect(draw).toBeDefined();
+    expect(draw!.hosts.length).toBeGreaterThanOrEqual(1);
+    expect(draw!.hosts.length).toBeLessThanOrEqual(4);
+    expect(draw!.pots).toHaveLength(4);
+    expect(draw!.pots!.every((p) => p.length === 12)).toBe(true);
+    expect(Object.keys(draw!.groups)).toHaveLength(12);
+    expect(Object.values(draw!.groups).flat()).toHaveLength(48);
+  });
+
+  it('uses u20ContinentalQualifiers to populate even-year continental U-20 finals', () => {
+    const state = makeTournamentState(2025, 211);
+    const season = state.seasons[0];
+    const afcU20 = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'u20' && t.active && state.countries[t.countryId].confederation === 'AFC')
+      .map((t) => t.id);
+    // Deliberately pick bottom 16 AFC teams as qualified to prove qualifiers override rank fallback
+    const customQualified = afcU20.slice(-16);
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: null,
+      lastHostConfederationIndex: -1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+      u20ContinentalQualifiers: { 'AFC:2026': customQualified },
+    };
+    season.tournamentHosts = { 'competition:afc-u20-asian-cup': [customQualified[0]] };
+
+    initializeSummerTournaments(state, season, createRng('u20-from-qual'));
+
+    expect(new Set(season.competitionClubs['competition:afc-u20-asian-cup'])).toEqual(new Set(customQualified));
   });
 
   it('scales down U-20 World Cup cleanly to 12 teams (3 groups of 4) when sparse', () => {
@@ -302,51 +443,40 @@ describe('sim/international/tournaments', () => {
 
     initializeSummerTournaments(state, season2026, createRng('u20-wc-2027'));
     const u20Field = season2026.competitionClubs['competition:fifa-u20-world-cup'];
-    expect(u20Field).toHaveLength(24);
+    expect(u20Field).toHaveLength(48);
     // Champions of UEFA U-19 and OFC U-19 must be in the 2027 FIFA U-20 World Cup
     expect(u20Field).toContain(state.internationalCycle!.u20Qualifiers!['UEFA:2027'][0]);
     expect(u20Field).toContain(state.internationalCycle!.u20Qualifiers!['OFC:2027'][0]);
   });
 
-  it('gives the U-20 World Cup 1-4 hosts drawn from host-capable nations', () => {
+  it('gives the U-20 World Cup 1-4 random hosts from active U-20 nations including non-pedigree countries', () => {
     const state = makeTournamentState(2026, 211);
-    // Venezuela has no FIFA youth hosting pedigree; the other three do.
     const kept = new Set([
       'nt:u20:country:ven',
-      'nt:u20:country:chi', // 1987 and 2025 U-20 host
-      'nt:u20:country:arg', // 2001 and 2023 U-20 host
-      'nt:u20:country:bra', // 1950 and 2014 World Cup host
+      'nt:u20:country:chi',
+      'nt:u20:country:arg',
+      'nt:u20:country:bra',
     ]);
     for (const team of Object.values(state.nationalTeams!)) {
       team.active = kept.has(team.id);
     }
-    const ranks: Record<string, number> = {
-      'nt:u20:country:ven': 1,
-      'nt:u20:country:chi': 10,
-      'nt:u20:country:arg': 15,
-      'nt:u20:country:bra': 20,
-    };
-    for (const [id, rank] of Object.entries(ranks)) {
-      state.nationalTeams![id].fifaRank = rank;
-    }
 
-    initializeSummerTournaments(state, state.seasons[0], createRng('u20-hosts-d'));
-
-    const season = state.seasons[0];
-    const hosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
-    const field = season.competitionClubs['competition:fifa-u20-world-cup'];
-    expect(hosts.length).toBeGreaterThanOrEqual(1);
-    expect(hosts.length).toBeLessThanOrEqual(4);
-    expect(hosts).not.toContain('nt:u20:country:ven');
-    for (const host of hosts) {
-      expect(field).toContain(host);
-      expect(['country:chi', 'country:arg', 'country:bra']).toContain(
-        state.nationalTeams![host].countryId,
-      );
+    let sawVenezuelaHost = false;
+    for (let i = 0; i < 30; i += 1) {
+      const cloned = structuredClone(state);
+      cloned.seed = `u20-random-ven-${i}`;
+      initializeSummerTournaments(cloned, cloned.seasons[0], createRng(`u20-hosts-${i}`));
+      const hosts = cloned.seasons[0].tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
+      const field = cloned.seasons[0].competitionClubs['competition:fifa-u20-world-cup'];
+      expect(hosts.length).toBeGreaterThanOrEqual(1);
+      expect(hosts.length).toBeLessThanOrEqual(4);
+      for (const host of hosts) expect(field).toContain(host);
+      if (hosts.includes('nt:u20:country:ven')) sawVenezuelaHost = true;
     }
+    expect(sawVenezuelaHost).toBe(true);
   });
 
-  it('assigns 1-4 hosts, draws, and venue stadiums to all 7 senior international tournaments, not regional/U20 cups', () => {
+  it('assigns 1-4 hosts, draws, and venue stadiums to all 7 senior international tournaments and FIFA U-20 World Cup', () => {
     const state = makeTournamentState(2027, 211);
     const season = state.seasons[0];
     initializeSummerTournaments(state, season, createRng('hosts-2028'));
@@ -388,7 +518,7 @@ describe('sim/international/tournaments', () => {
       expect(hosts.length, `${compId} host count`).toBeLessThanOrEqual(4);
       expect(asiaSeason.tournamentDraws?.[compId]).toBeDefined();
     }
-    expect(asiaSeason.tournamentDraws?.['competition:fifa-u20-world-cup']).toBeUndefined();
+    expect(asiaSeason.tournamentDraws?.['competition:fifa-u20-world-cup']).toBeDefined();
   });
 });
 

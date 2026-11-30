@@ -136,7 +136,7 @@ describe('simulation delta round-trip', () => {
     const base = structuredClone(workerState);
     const checkpoint = captureStateCheckpoint(workerState);
     Object.assign(player, { internationalCaps: 3, internationalGoals: 2, internationalAssists: 1,
-      u20Caps: 4, u20Goals: 2, capTiedCountryId: player.nationalityId, internationalSuspensionMatches: 1 });
+      u20Caps: 4, u20Goals: 2, u20Assists: 3, capTiedCountryId: player.nationalityId, internationalSuspensionMatches: 1 });
     const delta = buildSimulationDelta(workerState, checkpoint)!;
     const next = applySimulationDelta(structuredClone(base), structuredClone(delta));
     expect(next.players[player.id]).toEqual(player);

@@ -6,7 +6,8 @@ import { generateReferees } from '../generation/referees';
 import { createRng } from '../rng';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { getWeekDate } from '../schedule/calendar';
-import { makeCompetition, makeFixture, makeGameState, makeSeason } from '../../test/fixtures';
+import type { Player } from '../../domain/types';
+import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
 import { createStandings } from './standings';
 import { advanceWeek, simulateFixture } from './advance';
 
@@ -368,6 +369,85 @@ describe('advanceWeek', () => {
     for (const pid of usedIds) {
       expect(game.players[pid].birthDate >= '2005-01-01').toBe(true);
       expect(game.players[pid].birthDate <= '2009-12-31').toBe(true);
+    }
+  });
+
+  it('aligns emergency U-20 backfill during even-summer U-20 qualifiers with the upcoming odd-year U-20 World Cup cohort', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0]; // year 2025 -> even summer 2026 -> 2027 U-20 WC cohort (2007-2011)
+    game.competitions['competition:u20q-uefa'] = makeCompetition({
+      id: 'competition:u20q-uefa',
+      name: 'UEFA U-19 Championship Qualifiers',
+      shortName: 'UEFA U-19 Q',
+      type: 'international_u20',
+      countryId: null,
+      tier: 1,
+      teamCount: 54,
+      format: 'u20_qualifier',
+    });
+
+    const positions: Player['position'][] = ['GK', 'GK', 'GK', 'CB', 'CB', 'CB', 'LB', 'RB', 'DM', 'CM', 'CM', 'AM', 'LW', 'RW', 'ST', 'ST', 'CB', 'CM', 'LW', 'RW', 'ST'];
+    const makeU20Squad = (prefix: string, countryId: string) =>
+      positions.map((pos, idx) => makePlayer({
+        id: `player:${prefix}:${idx}`,
+        clubId: null,
+        nationalityId: countryId,
+        birthCountryId: countryId,
+        position: pos,
+        birthDate: '2008-06-01',
+        fitness: 95,
+      }));
+    const engPool = makeU20Squad('eng-q27', 'country:eng');
+    const espPool = makeU20Squad('esp-q27', 'country:esp');
+    // Born 2006: eligible for 2025/2026 cohort, but OVER-AGE for 2027 U-20 WC cohort (min 2007-01-01)
+    const born2006Star = makePlayer({
+      id: 'player:eng-born-2006',
+      clubId: null,
+      nationalityId: 'country:eng',
+      birthCountryId: 'country:eng',
+      position: 'ST',
+      birthDate: '2006-05-01',
+      fitness: 100,
+      form: 10,
+      attributes: { pace: 95, shooting: 95, passing: 95, dribbling: 95, defending: 60, physical: 90, goalkeeping: 20, potential: 96 },
+    });
+    for (const p of [...engPool, ...espPool, born2006Star]) game.players[p.id] = p;
+
+    const coachId = Object.keys(game.staff)[0];
+    game.nationalTeams = {
+      'nt:u20:country:eng': {
+        id: 'nt:u20:country:eng', countryId: 'country:eng', tier: 'u20', active: true,
+        fifaPoints: 1800, fifaRank: 1, previousFifaRank: 1, strengthTier: 'strong',
+        headCoachId: coachId, assistantCoachId: null,
+        squadPlayerIds: engPool.slice(0, 6).map((p) => p.id), // Force emergency backfill
+        form: [], honors: [],
+      },
+      'nt:u20:country:esp': {
+        id: 'nt:u20:country:esp', countryId: 'country:esp', tier: 'u20', active: true,
+        fifaPoints: 1790, fifaRank: 2, previousFifaRank: 2, strengthTier: 'strong',
+        headCoachId: coachId, assistantCoachId: null,
+        squadPlayerIds: espPool.map((p) => p.id),
+        form: [], honors: [],
+      },
+    };
+    season.fixtures = [makeFixture({
+      id: 'fixture:u20q-backfill',
+      seasonId: season.id,
+      competitionId: 'competition:u20q-uefa',
+      week: 1,
+      round: 1,
+      date: '2025-09-04',
+      homeClubId: 'nt:u20:country:eng',
+      awayClubId: 'nt:u20:country:esp',
+      isInternational: true,
+    })];
+
+    advanceWeek(game);
+    const match = Object.values(season.matches)[0];
+    const usedIds = [...match.homeLineup.starters, ...match.homeLineup.bench];
+    expect(usedIds).not.toContain(born2006Star.id);
+    for (const pid of usedIds) {
+      expect(game.players[pid].birthDate >= '2007-01-01').toBe(true);
     }
   });
 

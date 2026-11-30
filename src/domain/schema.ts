@@ -47,9 +47,11 @@ const competitionFormatSchema = z.enum([
   'single_match_final',
   'youth_knockout',
   'world_cup_32',
+  'world_cup_48',
   'group_knockout',
   'u20_groups_of_6',
   'wc_qualifier',
+  'u20_qualifier',
   'international_friendly',
 ]);
 const seasonPhaseSchema = z.enum(['regular', 'midseason', 'offseason']);
@@ -231,6 +233,7 @@ const playerSchema = z.object({
   internationalAssists: countSchema.optional(),
   u20Caps: countSchema.optional(),
   u20Goals: countSchema.optional(),
+  u20Assists: countSchema.optional(),
   capTiedCountryId: idSchema.nullable().optional(),
   seasonStats: playerSeasonStatsSchema,
   clubHistory: z.array(playerClubHistorySchema),
@@ -602,6 +605,7 @@ const internationalCycleSchema = z.object({
   playoffWinners: z.array(idSchema),
   completedTournaments: z.record(z.string(), idSchema),
   u20Qualifiers: z.record(z.string(), z.array(idSchema)).optional(),
+  u20ContinentalQualifiers: z.record(z.string(), z.array(idSchema)).optional(),
 });
 
 const awardEntrySchema = z.object({

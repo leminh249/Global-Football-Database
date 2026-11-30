@@ -17,12 +17,15 @@ import {
   advanceSummerTournamentStages,
   buildSummerTargetSquadSizes,
   ensureNationalTeamStaff,
+  getSummerTournamentsForYear,
   initializeSummerTournaments,
+  initializeU20QualifiersForSeason,
   initializeWorldCupQualifiersForSeason,
   processNationalStaffContracts,
   refreshNationalTeamSquads,
   syncQualifierStandingsToCycle,
 } from '../international';
+import { getTournamentTeamIds } from '../international/participants';
 import { createRng } from '../rng';
 import { ensureSummerTournamentHosts } from '../international/tournaments';
 import { initializeContinentalCompetitions } from '../schedule/continental';
@@ -158,7 +161,21 @@ export function advanceOffseasonWeek(state: GameState): Transfer[] {
       const targetSizes = buildSummerTargetSquadSizes(state, summerYear);
       // Even-year continental U-19/U-20 championships qualify for the next odd-year U-20 World Cup.
       const u20EditionYear = summerYear % 2 === 0 ? summerYear + 1 : summerYear;
-      refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes, u20EditionYear);
+      const seniorBlockingTeamIds = new Set<string>();
+      for (const spec of getSummerTournamentsForYear(summerYear)) {
+        if (spec.kind !== 'world_cup' && spec.kind !== 'continental' && spec.kind !== 'regional') continue;
+        const confirmed = getTournamentTeamIds(state, season, spec.competitionId);
+        if (confirmed.length > 0) {
+          for (const teamId of confirmed) seniorBlockingTeamIds.add(teamId);
+        } else if (spec.confederation) {
+          for (const nt of Object.values(state.nationalTeams)) {
+            if (nt.tier === 'senior' && nt.active && state.countries[nt.countryId]?.confederation === spec.confederation) {
+              seniorBlockingTeamIds.add(nt.id);
+            }
+          }
+        }
+      }
+      refreshNationalTeamSquads(state, `${summerYear}-06-01`, targetSizes, u20EditionYear, seniorBlockingTeamIds);
       ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:summer-nt-staff`), summerYear);
       initializeSummerTournaments(state, season, createRng(`${state.seed}:${season.id}:summer-tournaments`));
     }
@@ -453,12 +470,19 @@ export function startNextSeason(state: GameState): Season {
   );
   if (state.nationalTeams) {
     syncQualifierStandingsToCycle(state, oldSeason);
-    refreshNationalTeamSquads(state, `${nextYear}-09-01`);
+    const nextSummerYear = nextYear + 1;
+    const nextU20EditionYear = nextSummerYear % 2 === 0 ? nextSummerYear + 1 : nextSummerYear;
+    refreshNationalTeamSquads(state, `${nextYear}-09-01`, undefined, nextU20EditionYear);
     processNationalStaffContracts(state, createRng(`${rolloverSeed}:nt-staff`), nextYear);
     initializeWorldCupQualifiersForSeason(
       state,
       nextSeason,
       createRng(`${state.seed}:${nextSeasonId}:wcq`),
+    );
+    initializeU20QualifiersForSeason(
+      state,
+      nextSeason,
+      createRng(`${state.seed}:${nextSeasonId}:u20q`),
     );
     ensureSummerTournamentHosts(state, nextSeason);
   }

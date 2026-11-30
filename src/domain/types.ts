@@ -43,9 +43,11 @@ export type CompetitionFormat =
   | 'single_match_final'
   | 'youth_knockout'
   | 'world_cup_32'
+  | 'world_cup_48'
   | 'group_knockout'
   | 'u20_groups_of_6'
   | 'wc_qualifier'
+  | 'u20_qualifier'
   | 'international_friendly';
 export type SeasonPhase = 'regular' | 'midseason' | 'offseason';
 export type FixtureStatus = 'scheduled' | 'completed';
@@ -229,6 +231,7 @@ export interface Player {
   internationalAssists?: number;
   u20Caps?: number;
   u20Goals?: number;
+  u20Assists?: number;
   capTiedCountryId?: CountryId | null;
   seasonStats: PlayerSeasonStats;
   clubHistory: PlayerClubHistory[];
@@ -365,6 +368,8 @@ export interface InternationalCycleState {
   completedTournaments: Record<string, NationalTeamId>;
   /** Ordered U-20 World Cup qualifiers per `${confederation}:${u20Year}` from continental youth championships. */
   u20Qualifiers?: Record<string, NationalTeamId[]>;
+  /** Ordered continental U-20 championship qualifiers per `${confederation}:${evenSummerYear}` from U-20 qualifiers. */
+  u20ContinentalQualifiers?: Record<string, NationalTeamId[]>;
 }
 
 export interface Referee {

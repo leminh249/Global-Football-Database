@@ -26,8 +26,12 @@ export function reviewNationalCoachesInWindow(
   const tournamentParticipants = new Set<NationalTeamId>();
   const tournamentFixtures = new Map<string, typeof season.fixtures>();
   for (const fixture of season.fixtures) {
-    const type = state.competitions[fixture.competitionId]?.type;
-    if (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional') continue;
+    const comp = state.competitions[fixture.competitionId];
+    const type = comp?.type;
+    if (
+      (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional')
+      || comp?.format === 'u20_qualifier'
+    ) continue;
     tournamentParticipants.add(fixture.homeClubId);
     tournamentParticipants.add(fixture.awayClubId);
     const fixtures = tournamentFixtures.get(fixture.competitionId) ?? [];
@@ -50,8 +54,12 @@ export function reviewNationalCoachesInWindow(
 
   for (const competitionId of Object.keys(season.continentalStages).sort()) {
     if (reviewed.has(competitionId) || season.continentalStages[competitionId] !== 'complete') continue;
-    const type = state.competitions[competitionId]?.type;
-    if (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional') continue;
+    const comp = state.competitions[competitionId];
+    const type = comp?.type;
+    if (
+      (type !== 'international_tournament' && type !== 'international_u20' && type !== 'international_regional')
+      || comp?.format === 'u20_qualifier'
+    ) continue;
     const fixtures = tournamentFixtures.get(competitionId) ?? [];
     if (fixtures.length === 0 || fixtures.some((fixture) => fixture.status !== 'completed')) continue;
     const participants = new Set(fixtures.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
