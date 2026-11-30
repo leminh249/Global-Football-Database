@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { loadNamePools } from '../../data/seedData';
 import { buildDisplayName } from '../../domain/personName';
+import { getOverallRating } from '../../domain/ratings';
+import type { GameState } from '../../domain/types';
 import { CONFEDERATION_PYRAMIDS } from '../schedule/continental';
 import { getTieLoser, getTieWinner } from '../season/continentalProgression';
 import { advanceWeek } from '../season/advance';
 import { recalculateAllFifaRanks } from '../international/rankings';
+import { createRng } from '../rng';
+import { developPlayers } from '../season/lifecycle';
 import { getLeagueCountryIds, getRecruitmentTier } from './foreignOrigins';
 import { createNewGame } from './world';
 
@@ -76,6 +80,50 @@ describe('createNewGame', () => {
     expect(fresh.countries['country:arg']).not.toBe(simulated.countries['country:arg']);
     expect(fresh.countries['country:arg'].fifaRank).toBe(2);
     expect(fresh.nationalTeams!['nt:senior:country:arg'].fifaRank).toBe(2);
+  }, 240_000);
+
+  it('preserves starting OVR and resets a second world after the first world develops', () => {
+    const ratingsOf = (game: GameState) => Object.fromEntries(
+      Object.values(game.players).map((player) => [player.id, getOverallRating(player)]),
+    );
+    const teamRatingsOf = (game: GameState) => {
+      const clubTotals = new Map<string, { sum: number; count: number }>();
+      for (const player of Object.values(game.players)) {
+        if (!player.clubId || player.retired || player.squad === 'u19') continue;
+        const total = clubTotals.get(player.clubId) ?? { sum: 0, count: 0 };
+        total.sum += getOverallRating(player);
+        total.count += 1;
+        clubTotals.set(player.clubId, total);
+      }
+      return {
+        clubs: Object.fromEntries([...clubTotals].map(([id, total]) => [id, total.sum / total.count])),
+        nationalTeams: Object.fromEntries(Object.values(game.nationalTeams ?? {}).map((team) => {
+          const squad = team.squadPlayerIds.map((id) => game.players[id]);
+          return [team.id, squad.length ? squad.reduce((sum, player) => sum + getOverallRating(player), 0) / squad.length : 0];
+        })),
+      };
+    };
+    const first = createNewGame('initial-ovr-isolation');
+    const initialRatings = ratingsOf(first);
+    const initialTeamRatings = teamRatingsOf(first);
+    expect(Object.keys(first.seasons[0].matches)).toHaveLength(0);
+
+    advanceWeek(first);
+    expect(Object.keys(first.seasons[0].matches).length).toBeGreaterThan(0);
+    expect(ratingsOf(first)).toEqual(initialRatings);
+
+    // Exercise the development routine called at season rollover.
+    developPlayers(first, createRng('initial-ovr-isolation:development'));
+    const evolvedRatings = ratingsOf(first);
+    expect(Object.keys(evolvedRatings).some((id) => evolvedRatings[id] !== initialRatings[id])).toBe(true);
+
+    const second = createNewGame('initial-ovr-isolation');
+    expect(Object.keys(second.seasons[0].matches)).toHaveLength(0);
+    expect(ratingsOf(second)).toEqual(initialRatings);
+    expect(teamRatingsOf(second)).toEqual(initialTeamRatings);
+    expect(ratingsOf(first)).toEqual(evolvedRatings);
+    const playerId = Object.keys(second.players)[0];
+    expect(second.players[playerId].attributes).not.toBe(first.players[playerId].attributes);
   }, 240_000);
 
   it('meets squad, nationality, and naming invariants across the world', () => {
