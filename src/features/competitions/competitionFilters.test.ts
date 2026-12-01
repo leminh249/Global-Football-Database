@@ -128,6 +128,29 @@ describe('competitionFilters', () => {
       expect(matchesCategory(ucl, 'continental')).toBe(true);
       expect(matchesCategory(uefayouth, 'youth')).toBe(true);
     });
+
+    it('matches Nations League under international and resolves its confederation', () => {
+      const uefaNl = makeCompetition({
+        id: 'competition:uefa-nations-league',
+        name: 'UEFA Nations League',
+        shortName: 'UEFA NL',
+        type: 'international_nations_league',
+        format: 'nations_league',
+        countryId: null,
+      });
+      const afcNl = makeCompetition({
+        id: 'competition:afc-nations-league',
+        name: 'AFC Nations League',
+        shortName: 'AFC NL',
+        type: 'international_nations_league',
+        format: 'nations_league',
+        countryId: null,
+      });
+      expect(matchesCategory(uefaNl, 'international')).toBe(true);
+      expect(matchesCategory(afcNl, 'international')).toBe(true);
+      expect(getCompetitionConfederation(uefaNl, countries)).toBe('UEFA');
+      expect(getCompetitionConfederation(afcNl, countries)).toBe('AFC');
+    });
   });
 
   describe('filterCompetitions', () => {

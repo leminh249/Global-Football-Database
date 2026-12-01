@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCompetitions, loadCountries } from '../../data/seedData';
 import { SEASON_WEEKS } from '../../domain/constants';
-import type { Fixture, GameState, NationalTeam, Season } from '../../domain/types';
+import type { Fixture, GameState, NationalTeam, Position, Season } from '../../domain/types';
+import { makePlayer, makeReferee, makeStaff } from '../../test/fixtures';
 import { createRng } from '../rng';
+import { simulateFixture } from '../season/advance';
 import { INTERNATIONAL_COMPETITIONS } from './competitions';
 import { seedFifaPoints } from './rankings';
 import {
@@ -969,5 +971,98 @@ describe('sim/international/tournaments early draw', () => {
     verifyOppositeHalves(2025, 'competition:fifa-world-cup', 'round_of_16', 8);
     verifyOppositeHalves(2027, 'competition:uefa-euro', 'round_of_16', 8);
     verifyOppositeHalves(2026, 'competition:concacaf-gold-cup', 'quarter_final', 4);
+  });
+
+  it('keeps World Cup nations in overlapping regional cups (e.g. Korea in EAFF) with a disjoint alternate squad while keeping the World Cup squad on the NT roster', () => {
+    const state = makeTournamentState(2025, 211);
+    const season = state.seasons[0];
+    const korId = 'nt:senior:country:kor';
+    const positions: Position[] = [
+      'GK', 'GK', 'GK',
+      'CB', 'CB', 'CB', 'CB', 'LB', 'LB', 'RB', 'RB',
+      'DM', 'DM', 'CM', 'CM', 'CM', 'CM', 'AM', 'AM',
+      'LW', 'LW', 'RW', 'RW', 'ST', 'ST', 'ST',
+    ];
+
+    // Seed 60 South Korean players (26 senior WC squad + 34 other senior/U20 players)
+    // and 26 players each for China & Japan (opponents in EAFF)
+    const seedNationPlayers = (countryId: string, count: number, prefix: string) => {
+      const ids: string[] = [];
+      for (let i = 0; i < count; i += 1) {
+        const pid = `player:${prefix}:${i}`;
+        const pos = positions[i % positions.length];
+        const rating = Math.max(55, 86 - Math.floor(i / 2));
+        const isYouth = i >= 40;
+        state.players[pid] = makePlayer({
+          id: pid,
+          nationalityId: countryId,
+          birthCountryId: countryId,
+          birthDate: isYouth ? '2007-05-01' : '1999-05-01',
+          position: pos,
+          fitness: 95,
+          form: 7,
+          morale: 75,
+          attributes: {
+            pace: rating, shooting: rating, passing: rating, dribbling: rating,
+            defending: rating, physical: rating, goalkeeping: pos === 'GK' ? rating : 20, potential: rating,
+          },
+        });
+        ids.push(pid);
+      }
+      return ids;
+    };
+
+    const korPlayers = seedNationPlayers('country:kor', 60, 'kor');
+    const jpnPlayers = seedNationPlayers('country:jpn', 60, 'jpn');
+    const chnPlayers = seedNationPlayers('country:chn', 30, 'chn');
+    const prkPlayers = seedNationPlayers('country:prk', 30, 'prk');
+
+    // Give every national team a coach and referee for match simulation
+    state.referees['ref:1'] = makeReferee({ id: 'ref:1' });
+    for (const nt of Object.values(state.nationalTeams!)) {
+      const sid = `staff:${nt.id}`;
+      state.staff[sid] = makeStaff({ id: sid, clubId: null, nationalTeamId: nt.id });
+      nt.headCoachId = sid;
+    }
+
+    // Top 26 players form South Korea's World Cup squad on the NT roster
+    const korWcSquad = korPlayers.slice(0, 26);
+    state.nationalTeams![korId].squadPlayerIds = [...korWcSquad];
+    state.nationalTeams!['nt:senior:country:jpn'].squadPlayerIds = jpnPlayers.slice(0, 26);
+    state.nationalTeams!['nt:senior:country:chn'].squadPlayerIds = chnPlayers.slice(0, 26);
+    state.nationalTeams!['nt:senior:country:prk'].squadPlayerIds = prkPlayers.slice(0, 26);
+
+    // Ensure South Korea is in World Cup 2026
+    state.nationalTeams![korId].fifaRank = 10;
+
+    initializeSummerTournaments(state, season, createRng('wc-eaff-overlap'));
+
+    const wcTeams = season.competitionClubs['competition:fifa-world-cup'] ?? [];
+    const eaffTeams = season.competitionClubs['competition:eaff-e1-championship'] ?? [];
+    expect(wcTeams).toContain(korId);
+    expect(eaffTeams).toContain(korId);
+
+    // World Cup squad stays prioritized on the National Team roster
+    expect(state.nationalTeams![korId].squadPlayerIds).toEqual(korWcSquad);
+
+    // Disjoint alternate squad is built for South Korea's EAFF campaign
+    const altSquad = season.regionalAlternateSquads?.[korId] ?? [];
+    expect(altSquad.length).toBeGreaterThanOrEqual(21);
+    const wcSet = new Set(korWcSquad);
+    for (const pid of altSquad) {
+      expect(wcSet.has(pid), `regional alternate player ${pid} must not be in WC squad`).toBe(false);
+    }
+
+    // Simulating an EAFF fixture for South Korea fields ONLY non-WC players
+    const korEaffFixture = season.fixtures.find(
+      (f) => f.competitionId === 'competition:eaff-e1-championship'
+        && (f.homeClubId === korId || f.awayClubId === korId),
+    )!;
+    expect(korEaffFixture).toBeDefined();
+    const res = simulateFixture(state, korEaffFixture, createRng('sim-kor-eaff'));
+    const korLineup = korEaffFixture.homeClubId === korId ? res.match.homeLineup : res.match.awayLineup;
+    for (const pid of [...korLineup.starters, ...korLineup.bench]) {
+      expect(wcSet.has(pid), `EAFF match player ${pid} must not overlap with WC squad`).toBe(false);
+    }
   });
 });

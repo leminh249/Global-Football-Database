@@ -90,7 +90,7 @@ describe('getTournamentTeamIds', () => {
     expect(getTournamentTeamIds(game, season, id)).toEqual(ids.slice(0, 8));
   });
 
-  it('excludes World Cup participants from the regional direct-entry field', () => {
+  it('includes World Cup participants in the regional direct-entry field (using alternate squads during WC summers)', () => {
     const { game, season, ids } = setup();
     Object.values(game.nationalTeams!).forEach((team, i) => {
       team.countryId = ['country:vie', 'country:tha', 'country:idn', 'country:mas', 'country:sgp', 'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru'][i];
@@ -99,9 +99,9 @@ describe('getTournamentTeamIds', () => {
     game.competitions['competition:fifa-world-cup'] = makeCompetition({ id: 'competition:fifa-world-cup' });
     season.competitionClubs['competition:fifa-world-cup'] = [ids[0], ids[1]];
     const field = getTournamentTeamIds(game, season, 'competition:aff-championship');
-    expect(field).not.toContain(ids[0]);
-    expect(field).not.toContain(ids[1]);
-    expect(field).toHaveLength(8);
+    expect(field).toContain(ids[0]);
+    expect(field).toContain(ids[1]);
+    expect(field).toHaveLength(10);
   });
 
   it('limits U20 qualification to the 48-team confederation quota (CONMEBOL 7) and tournament year', () => {

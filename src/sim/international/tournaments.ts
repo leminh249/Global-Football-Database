@@ -1,4 +1,4 @@
-import { SANCTIONED_COUNTRIES, SEASON_WEEKS } from '../../domain/constants';
+import { SANCTIONED_COUNTRIES, SEASON_WEEKS, STANDARD_NT_SQUAD } from '../../domain/constants';
 import type {
   CompetitionId,
   Confederation,
@@ -8,10 +8,12 @@ import type {
   NationalTeam,
   NationalTeamId,
   NationalTeamTier,
+  PlayerId,
   Season,
   Standing,
   TournamentDraw,
 } from '../../domain/types';
+import { nationalTeamIdFor } from '../../domain/teams';
 import { createRng, type Rng } from '../rng';
 import { getOffseasonDate } from '../schedule/calendar';
 import { generateRoundRobin } from '../schedule/roundRobin';
@@ -39,6 +41,7 @@ import {
   build48TeamBracket,
   buildWorldCup32Bracket,
 } from './knockoutBracket';
+import { buildEligiblePlayerBuckets, selectNationalSquad } from './squads';
 import {
   buildFootballInfraIndex,
   computeFootballDevelopmentScore,
@@ -207,7 +210,6 @@ function selectParticipantsWithoutHosts(
   state: GameState,
   season: Season,
   spec: SummerTournamentSpec,
-  worldCupTeams: ReadonlySet<NationalTeamId>,
 ): NationalTeamId[] {
   if (spec.kind === 'world_cup') {
     const activeCount = activeTeamsForTier(state, 'senior').length;
@@ -266,8 +268,9 @@ function selectParticipantsWithoutHosts(
 
   if (spec.kind === 'regional' && spec.regionalZone) {
     const members = new Set(REGIONAL_MEMBERSHIP[spec.regionalZone]);
+    // World Cup nations remain eligible for overlapping regional cups and field a disjoint alternate squad.
     const activeRegional = activeTeamsForTier(state, 'senior')
-      .filter((t) => members.has(t.countryId) && !worldCupTeams.has(t.id))
+      .filter((t) => members.has(t.countryId))
       .map((t) => t.id);
     if (activeRegional.length < 4) return [];
     if (spec.roundRobinOnly) return activeRegional.slice(0, Math.min(4, activeRegional.length));
@@ -306,9 +309,7 @@ export function getSummerTournamentHostIds(
       ? selectContinentalU20Hosts(state, spec.confederation, activeConfU20, spec.targetTeams, rng)
       : [];
   }
-  const worldCupTeams = spec.kind === 'regional' ? getRegionalWorldCupExclusions(state, season) : new Set<NationalTeamId>();
-  if (!worldCupTeams) return [];
-  const candidates = selectParticipantsWithoutHosts(state, season, spec, worldCupTeams);
+  const candidates = selectParticipantsWithoutHosts(state, season, spec);
   return candidates.length >= 4 ? pickTournamentHosts(state, candidates, spec, rng) : [];
 }
 
@@ -324,31 +325,16 @@ export function ensureSummerTournamentHosts(state: GameState, season: Season): v
   }
 }
 
-function getRegionalWorldCupExclusions(state: GameState, season: Season): Set<NationalTeamId> | null {
-  const worldCup = getSummerTournamentsForYear(season.year + 1).find((spec) => spec.kind === 'world_cup');
-  if (!worldCup || !state.competitions[worldCup.competitionId]) return new Set();
-  const registered = season.competitionClubs[worldCup.competitionId];
-  if (registered?.length) return new Set(registered);
-  const draw = season.tournamentDraws?.[worldCup.competitionId];
-  if (draw) return new Set(Object.values(draw.groups).flat());
-  if (!isWorldCupQualificationComplete(state, season)) return null;
-  // The resolver records playoff winners; previews isolate that write from the career.
-  const preview = { ...state, internationalCycle: state.internationalCycle ? { ...state.internationalCycle } : undefined };
-  return new Set(selectParticipantsWithoutHosts(preview, season, worldCup, new Set()));
-}
-
 export function getDirectTournamentParticipants(state: GameState, season: Season, spec: SummerTournamentSpec): NationalTeamId[] {
-  const excluded = spec.kind === 'regional' ? getRegionalWorldCupExclusions(state, season) : new Set<NationalTeamId>();
-  return excluded ? selectParticipants(state, season, spec, excluded) : [];
+  return selectParticipants(state, season, spec);
 }
 
 function selectParticipants(
   state: GameState,
   season: Season,
   spec: SummerTournamentSpec,
-  worldCupTeams: ReadonlySet<NationalTeamId>,
 ): NationalTeamId[] {
-  const participants = selectParticipantsWithoutHosts(state, season, spec, worldCupTeams);
+  const participants = selectParticipantsWithoutHosts(state, season, spec);
   const hosts = getSummerTournamentHostIds(state, season, spec);
   return [...hosts, ...participants.filter((id) => !hosts.includes(id))].slice(0, participants.length);
 }
@@ -865,7 +851,7 @@ export function revealSummerTournamentDraws(
       if (participants.length < 4) continue;
       hosts = resolved.hostIds.filter((id) => participants.includes(id));
     } else {
-      participants = selectParticipants(state, season, spec, new Set());
+      participants = selectParticipants(state, season, spec);
       if (participants.length < 4) continue;
       if (spec.kind === 'world_cup') {
         hosts = getWorldCupHostIds(state).filter((id) => state.nationalTeams?.[id]?.active);
@@ -905,7 +891,6 @@ export function initializeSummerTournaments(
   ensureSummerTournamentHosts(state, season);
   const summerYear = season.year + 1;
   const specs = getSummerTournamentsForYear(summerYear);
-  const worldCupTeams = new Set<NationalTeamId>();
 
   for (const spec of specs) {
     if (!state.competitions[spec.competitionId]) continue;
@@ -936,7 +921,7 @@ export function initializeSummerTournaments(
         participants = resolved.participants;
         u20HostIds = resolved.hostIds;
       } else {
-        participants = selectParticipants(state, season, spec, worldCupTeams);
+        participants = selectParticipants(state, season, spec);
       }
       if (participants.length < 4) continue;
 
@@ -981,9 +966,6 @@ export function initializeSummerTournaments(
     if (isDrawn && !storedDraw) {
       season.tournamentDraws = season.tournamentDraws ?? {};
       season.tournamentDraws[spec.competitionId] = { hosts, ...(pots ? { pots } : {}), groups };
-    }
-    if (spec.kind === 'world_cup') {
-      for (const id of participants) worldCupTeams.add(id);
     }
     season.competitionClubs[spec.competitionId] = participants;
     season.continentalStages[spec.competitionId] = 'group_stage';
@@ -1037,6 +1019,78 @@ export function initializeSummerTournaments(
           season.fixtures.push(fixture);
         }
       }
+    }
+  }
+
+  buildRegionalAlternateSquadsForSeason(state, season);
+}
+
+/**
+ * Builds disjoint alternate squads for World Cup nations competing concurrently in
+ * summer regional cups (AFF, WAFF, SAFF, EAFF, CAFA). Keeps the primary World Cup
+ * squad on `nt.squadPlayerIds` so the National Team roster prioritizes the World Cup.
+ */
+export function buildRegionalAlternateSquadsForSeason(state: GameState, season: Season): void {
+  if (!state.nationalTeams) return;
+  const worldCupTeams = new Set<NationalTeamId>(season.competitionClubs['competition:fifa-world-cup'] ?? []);
+  if (worldCupTeams.size === 0) return;
+
+  const overlappingTeams = new Set<NationalTeamId>();
+  for (const [compId, participants] of Object.entries(season.competitionClubs)) {
+    if (state.competitions[compId]?.type !== 'international_regional') continue;
+    for (const teamId of participants) {
+      if (worldCupTeams.has(teamId)) overlappingTeams.add(teamId);
+    }
+  }
+  if (overlappingTeams.size === 0) return;
+
+  const onDate = `${season.year + 1}-06-01`;
+  const eligibleBuckets = buildEligiblePlayerBuckets(state.players, 'senior', onDate);
+
+  // Track players called up by any active national team so dual nationals are never double-booked.
+  const u20InSummer = new Set<NationalTeamId>();
+  for (const [compId, participants] of Object.entries(season.competitionClubs)) {
+    if (state.competitions[compId]?.type === 'international_u20') {
+      for (const teamId of participants) u20InSummer.add(teamId);
+    }
+  }
+
+  season.regionalAlternateSquads = season.regionalAlternateSquads ?? {};
+  const claimedAlt = new Set<PlayerId>();
+
+  for (const teamId of [...overlappingTeams].sort()) {
+    const nt = state.nationalTeams[teamId];
+    if (!nt?.active) continue;
+
+    // Hard exclusion: never reuse any player from the World Cup squad or another country's squad.
+    const hardExcluded = new Set<PlayerId>(nt.squadPlayerIds);
+    for (const pid of claimedAlt) hardExcluded.add(pid);
+    for (const other of Object.values(state.nationalTeams)) {
+      if (!other.active || other.countryId === nt.countryId) continue;
+      for (const pid of other.squadPlayerIds) hardExcluded.add(pid);
+    }
+
+    const ownU20Id = nationalTeamIdFor(nt.countryId, 'u20');
+    const ownU20 = state.nationalTeams[ownU20Id];
+    const softExcluded = new Set<PlayerId>(hardExcluded);
+    if (ownU20?.active && u20InSummer.has(ownU20Id)) {
+      for (const pid of ownU20.squadPlayerIds) softExcluded.add(pid);
+    }
+
+    const pool = eligibleBuckets.get(nt.countryId) ?? [];
+    const headCoach = nt.headCoachId ? state.staff?.[nt.headCoachId] : undefined;
+    const context = { tier: 'senior' as const, coachYouth: headCoach?.attributes.youth, onDate };
+
+    let squad = selectNationalSquad(pool, STANDARD_NT_SQUAD, softExcluded, context);
+    const hasGk = squad.some((id) => state.players[id]?.position === 'GK');
+    if (squad.length < 18 || !hasGk) {
+      // Allow calling up own U-20 players when non-U20 reserves are thin, while still keeping WC squad disjoint.
+      squad = selectNationalSquad(pool, STANDARD_NT_SQUAD, hardExcluded, context);
+    }
+
+    if (squad.length > 0) {
+      season.regionalAlternateSquads[teamId] = squad;
+      for (const pid of squad) claimedAlt.add(pid);
     }
   }
 }

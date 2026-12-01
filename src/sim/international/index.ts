@@ -6,6 +6,7 @@ import {
   getSummerTournamentsForYear,
   INTERNATIONAL_COMPETITIONS,
 } from './competitions';
+import { initializeNationsLeagueForSeason } from './nationsLeague';
 import { initializeWorldCupQualifiersForSeason } from './qualifiers';
 import { ensureSummerTournamentHosts } from './tournaments';
 import { bootstrapNationalTeams } from './squads';
@@ -55,6 +56,11 @@ export function ensureInternationalState(state: GameState): void {
     state,
     season,
     createRng(`${state.seed}:${season.id}:u20q`),
+  );
+  initializeNationsLeagueForSeason(
+    state,
+    season,
+    createRng(`${state.seed}:${season.id}:nations-league`),
   );
   ensureSummerTournamentHosts(state, season);
 }
@@ -145,8 +151,17 @@ export {
 } from './crossGroup';
 export { scheduleFriendliesForBreakWeek, scheduleU20FriendliesForBreakWeek } from './friendlies';
 export {
+  advanceNationsLeagueStages,
+  getNationsLeaguePositionZone,
+  getNationsLeagueTierSizes,
+  initializeNationsLeagueForSeason,
+  isNationsLeagueSeason,
+  type NationsLeagueTier,
+} from './nationsLeague';
+export {
   initializeSummerTournaments,
   advanceSummerTournamentStages,
+  buildRegionalAlternateSquadsForSeason,
   revealSummerTournamentDraws,
 } from './tournaments';
 export {
@@ -163,6 +178,7 @@ export {
   isDrawnTournament,
   isInternationalCompetition,
   getSummerTournamentsForYear,
+  NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
   U20_WORLD_CUP_SLOTS,
   U20Q_COMPETITION_BY_CONFEDERATION,

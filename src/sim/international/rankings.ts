@@ -32,10 +32,13 @@ export function getMatchImportanceWeight(
   isWorldCup = false,
 ): number {
   if (competitionType === 'international_friendly') return 10;
+  const isKnockout = stage !== null && (KNOCKOUT_STAGES.has(stage) || stage === 'playoff');
+  if (competitionType === 'international_nations_league') {
+    return isKnockout ? 25 : 15;
+  }
   if (competitionType === 'international_qualifier' || competitionType === 'international_regional') {
     return 25;
   }
-  const isKnockout = stage !== null && KNOCKOUT_STAGES.has(stage);
   if (isWorldCup) {
     return isKnockout ? 60 : 50;
   }

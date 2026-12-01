@@ -32,6 +32,7 @@ import { getTournamentTeamIds } from '../../sim/international/participants';
 import { getSummerTournamentHostIds } from '../../sim/international/tournaments';
 import {
   getBestRankedTierRows,
+  getNationsLeaguePositionZone,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpec,
   getWcqRound1Fixtures,
@@ -421,6 +422,8 @@ function TablePanel({
     const isIntl = isInternationalCompetition(competition);
     const isSingleElimPlayoff = competition.format === 'single_elimination';
     const isU20Qualifier = competition.format === 'u20_qualifier';
+    const isNationsLeague =
+      competition.type === 'international_nations_league' || competition.format === 'nations_league';
 
     const cycle = game.internationalCycle;
     const r2Standings = isConfedQualifier
@@ -588,6 +591,12 @@ function TablePanel({
             }
             return <div className="flex flex-wrap items-center gap-1">{badges}</div>;
           }
+          if (isNationsLeague) {
+            const gName = row.group ?? 'A1';
+            const gSize = byGroup.get(gName)?.length ?? 4;
+            const zone = getNationsLeaguePositionZone(gName, index, gSize, groupKeys);
+            return zone ? <Badge tone={zone.tone}>{zone.label}</Badge> : <span className="text-xs text-[var(--muted)]">—</span>;
+          }
           if (isU20Qualifier) {
             if (u20QualifiedSet.size > 0) {
               return u20QualifiedSet.has(row.clubId)
@@ -623,6 +632,8 @@ function TablePanel({
               ? competition.type === 'international_u20'
                 ? 'FIFA Days U-20 international friendlies with selective intra- and inter-continental matchmaking.'
                 : 'FIFA Days international friendlies across and within confederations.'
+              : isNationsLeague
+                ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. Biennial Nations League across Leagues A–D with double round-robin groups, promotion/relegation play-offs, and League A Finals.`
               : isU20Qualifier
                 ? hasU20QualifierPlayoff && groupKeys.length === 0
                   ? 'Preliminary U-20 continental play-off for the final tournament berth.'
@@ -672,10 +683,13 @@ function TablePanel({
                 || b.goalsFor - a.goalsFor
                 || a.clubId.localeCompare(b.clubId)
               ));
+              const groupTitle = isNationsLeague && /^[A-D]\d+$/.test(group)
+                ? `League ${group[0]} · Group ${group.slice(1)}`
+                : `Group ${group}`;
               return (
-                <Card key={`${activeWcqRound}-${group}`} title={`Group ${group}`}>
+                <Card key={`${activeWcqRound}-${group}`} title={groupTitle}>
                   <DataTable
-                    caption={`Group ${group} table`}
+                    caption={`${groupTitle} table`}
                     columns={groupColumns}
                     rows={rows}
                     getRowKey={(row) => row.clubId}
@@ -688,9 +702,11 @@ function TablePanel({
           <EmptyState
             title="No table data for this season."
             description={
-              hasRevealedDraw
-                ? 'The draw has taken place. Group tables appear when the tournament kicks off in the off-season.'
-                : 'Group tables appear once the tournament draw has taken place.'
+              isNationsLeague
+                ? 'The Nations League runs biennially in even-numbered seasons (2026–27, 2028–29, …).'
+                : hasRevealedDraw
+                  ? 'The draw has taken place. Group tables appear when the tournament kicks off in the off-season.'
+                  : 'Group tables appear once the tournament draw has taken place.'
             }
           />
         )}
@@ -1249,7 +1265,9 @@ export function CompetitionPage() {
             ? 'Domestic cup'
             : competition.type === 'international_tournament'
               ? 'International tournament'
-              : competition.type === 'international_qualifier'
+              : competition.type === 'international_nations_league'
+                ? 'Nations League'
+                : competition.type === 'international_qualifier'
                 ? 'World Cup qualifier'
                 : competition.type === 'international_regional'
                   ? 'Regional tournament'

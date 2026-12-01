@@ -5,6 +5,7 @@ import { isNationalTeamId } from '../../domain/teams';
 import type { ClubId, Fixture, GameState, Player, PlayerId, Staff } from '../../domain/types';
 import { isVarCompetition } from '../../domain/var';
 import {
+  advanceNationsLeagueStages,
   advanceU20Qualifiers,
   advanceWorldCupQualifiers,
   buildNationalTeamClubAdapter,
@@ -128,13 +129,21 @@ function simulateInternationalFixture(
   const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
   const knockout = knockoutContext(state, fixture);
 
+  const comp = state.competitions[fixture.competitionId];
+  const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
+  const isRegionalComp = comp?.type === 'international_regional';
+
   const resolveNtPlayers = (nt: typeof homeNt): Player[] => {
     const isFit = (p: Player) =>
       p.injury === null
       && (p.internationalSuspensionMatches ?? 0) === 0
       && p.fitness >= 25;
 
-    const called = nt.squadPlayerIds
+    const altSquadIds = isRegionalComp ? fixtureSeason?.regionalAlternateSquads?.[nt.id] : undefined;
+    const activeSquadIds = altSquadIds && altSquadIds.length > 0 ? altSquadIds : nt.squadPlayerIds;
+    const usingAltSquad = Boolean(altSquadIds && altSquadIds.length > 0);
+
+    const called = activeSquadIds
       .map((id) => state.players[id])
       .filter((p): p is Player => Boolean(p && !p.retired));
     let fitCount = called.filter(isFit).length;
@@ -144,20 +153,23 @@ function simulateInternationalFixture(
     // Emergency backfill if injuries/suspensions depleted fit players in the called-up squad.
     const seen = new Set(called.map((p) => p.id));
     const claimedByOtherNt = new Set<PlayerId>();
+    if (usingAltSquad) {
+      // Never backfill World Cup squad players into an overlapping regional cup match.
+      for (const pid of nt.squadPlayerIds) claimedByOtherNt.add(pid);
+    }
     if (state.nationalTeams) {
       for (const other of Object.values(state.nationalTeams)) {
         if (other.id === nt.id || !other.active) continue;
+        if (usingAltSquad && other.countryId === nt.countryId) continue;
         for (const pid of other.squadPlayerIds) claimedByOtherNt.add(pid);
       }
     }
 
-    const comp = state.competitions[fixture.competitionId];
-    const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
     const backfillU20EditionYear =
       nt.tier === 'u20'
-      && comp?.type === 'international_u20'
-      && comp.id !== 'competition:fifa-u20-world-cup'
-      && fixtureSeason
+        && comp?.type === 'international_u20'
+        && comp.id !== 'competition:fifa-u20-world-cup'
+        && fixtureSeason
         ? ((fixtureSeason.year + 1) % 2 === 0 ? fixtureSeason.year + 2 : fixtureSeason.year + 1)
         : undefined;
 
@@ -383,6 +395,17 @@ export function advanceWeek(state: GameState): void {
 
   const week = season.currentWeek;
   const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(week);
+  const scheduledNonBreakIntl = !isBreakWeek
+    ? season.fixtures.filter((f) => f.week === week && f.status === 'scheduled' && f.isInternational)
+    : [];
+  const hasScheduledIntl = scheduledNonBreakIntl.length > 0;
+  // Refresh call-ups at the start of each 2-match Nations League window (group windows, QF/PO Leg 1, Finals SF),
+  // while keeping the same window call-up across Leg 2 or Final/3rd-place within that 2-match window.
+  const startsNewIntlWindow =
+    hasScheduledIntl
+    && scheduledNonBreakIntl.some(
+      (f) => f.stage === 'group_stage' || f.leg === 1 || f.stage === 'semi_final',
+    );
   if (isBreakWeek && state.nationalTeams) {
     const breakDate = getInternationalBreakDate(season.year, week, 1);
     const summerYear = season.year + 1;
@@ -409,6 +432,12 @@ export function advanceWeek(state: GameState): void {
       week,
       createRng(`${state.seed}:${season.id}:u20-friendlies:w${week}`),
     );
+  } else if (startsNewIntlWindow && state.nationalTeams) {
+    const intlDate = getInternationalBreakDate(season.year, week, 1);
+    const summerYear = season.year + 1;
+    const u20EditionYear = summerYear % 2 === 0 ? summerYear + 1 : summerYear;
+    refreshNationalTeamSquads(state, intlDate, undefined, u20EditionYear);
+    ensureNationalTeamStaff(state, createRng(`${state.seed}:${season.id}:nt-staff:w${week}`), season.year);
   }
 
   const fixtures: Fixture[] = [];
@@ -443,6 +472,15 @@ export function advanceWeek(state: GameState): void {
       createRng(`${state.seed}:${season.id}:wcq-advance:w${week}`),
     );
     advanceU20Qualifiers(state, season, week);
+  }
+
+  if ((isBreakWeek || hasScheduledIntl) && state.nationalTeams) {
+    advanceNationsLeagueStages(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:nl-advance:w${week}`),
+    );
   }
 
   if (week === 25 && state.nationalTeams) {

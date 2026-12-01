@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { loadCountries } from '../../data/seedData';
 import { INTERNATIONAL_BREAK_WEEKS } from '../../domain/constants';
-import { gameStateSchema } from '../../domain/schema';
+import { gameStateSchema, parseGameStateFast } from '../../domain/schema';
 import { makeFixture, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
 import { buildDomesticSlots } from '../schedule/domestic';
 import {
   getSummerTournamentsForYear,
   INTERNATIONAL_COMPETITIONS,
   isDrawnTournament,
+  isInternationalCompetition,
+  NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
   REGIONAL_MEMBERSHIP,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
   U20_WORLD_CUP_SLOTS,
@@ -309,5 +311,51 @@ describe('sim/international/competitions & FIFA Days calendar', () => {
         ['nt:senior:country:arg'],
       ]);
     }
+  });
+
+  it('registers all 6 confederation Nations League competitions and validates schema fields', () => {
+    const confs = ['UEFA', 'AFC', 'CAF', 'CONCACAF', 'CONMEBOL', 'OFC'] as const;
+    for (const conf of confs) {
+      const compId = NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION[conf];
+      const comp = INTERNATIONAL_COMPETITIONS.find((c) => c.id === compId);
+      expect(comp, `missing Nations League for ${conf}`).toBeDefined();
+      expect(comp?.type).toBe('international_nations_league');
+      expect(comp?.format).toBe('nations_league');
+      expect(isInternationalCompetition(comp)).toBe(true);
+      expect(isDrawnTournament(compId)).toBe(false);
+    }
+
+    const season = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      regionalAlternateSquads: { 'nt:senior:country:kor': ['player:1'] },
+    });
+    const state = makeGameState({
+      seasons: [season],
+      currentSeasonId: season.id,
+      competitions: Object.fromEntries(
+        confs.map((conf) => {
+          const comp = INTERNATIONAL_COMPETITIONS.find(
+            (c) => c.id === NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION[conf],
+          )!;
+          return [comp.id, comp];
+        }),
+      ),
+      internationalCycle: {
+        targetWorldCupYear: 2030,
+        worldCupHostId: null,
+        lastHostConfederationIndex: -1,
+        qualifierStandings: {},
+        qualifierGroups: {},
+        playoffParticipants: [],
+        playoffWinners: [],
+        completedTournaments: {},
+        nationsLeagueTiers: {
+          'competition:uefa-nations-league': { 'nt:senior:country:rus': 'B' },
+        },
+      },
+    });
+    expect(gameStateSchema.safeParse(state).success).toBe(true);
+    expect(parseGameStateFast(state)).not.toBeNull();
   });
 });

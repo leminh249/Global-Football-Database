@@ -152,7 +152,9 @@ function ensureCycleState(
     const prevLastConf = state.internationalCycle?.lastHostConfederationIndex ?? -1;
     const prevCompleted = state.internationalCycle?.completedTournaments ?? {};
     const prevU20Qualifiers = state.internationalCycle?.u20Qualifiers ?? {};
+    const prevU20ContinentalQualifiers = state.internationalCycle?.u20ContinentalQualifiers ?? {};
     const prevContinentalQualifiers = state.internationalCycle?.continentalQualifiers ?? {};
+    const prevNationsLeagueTiers = state.internationalCycle?.nationsLeagueTiers ?? {};
     state.internationalCycle = {
       targetWorldCupYear: targetWcYear,
       worldCupHostId: null,
@@ -172,6 +174,8 @@ function ensureCycleState(
       playoffWinners: [],
       completedTournaments: { ...prevCompleted },
       u20Qualifiers: { ...prevU20Qualifiers },
+      u20ContinentalQualifiers: { ...prevU20ContinentalQualifiers },
+      nationsLeagueTiers: { ...prevNationsLeagueTiers },
     };
     selectWorldCupHosts(state, targetWcYear, rng);
   } else {

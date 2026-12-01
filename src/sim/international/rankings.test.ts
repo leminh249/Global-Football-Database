@@ -51,6 +51,9 @@ describe('sim/international/rankings', () => {
 
   it('returns correct FIFA importance weights', () => {
     expect(getMatchImportanceWeight('international_friendly', null)).toBe(10);
+    expect(getMatchImportanceWeight('international_nations_league', 'group_stage')).toBe(15);
+    expect(getMatchImportanceWeight('international_nations_league', 'semi_final')).toBe(25);
+    expect(getMatchImportanceWeight('international_nations_league', 'final')).toBe(25);
     expect(getMatchImportanceWeight('international_qualifier', 'group_stage')).toBe(25);
     expect(getMatchImportanceWeight('international_regional', 'final')).toBe(25);
     expect(getMatchImportanceWeight('international_tournament', 'group_stage', false)).toBe(35);

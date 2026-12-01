@@ -319,12 +319,17 @@ export function KnockoutBracket({
     || competition?.type === 'domestic_cup'
     || competition?.type === 'international_tournament'
     || (competition?.type === 'international_u20' && competition?.format !== 'u20_qualifier');
-  const ruleCopy = isSingleLegTournament
-    ? 'Single match; level after 90 minutes goes to extra time and penalties.'
-    : 'Aggregate level after 180 minutes: extra time, then penalties.';
+  const isNationsLeague = competition?.type === 'international_nations_league';
+  const ruleCopy = isNationsLeague
+    ? 'Quarter-finals and promotion/relegation play-offs are two-legged; Finals are single-match.'
+    : isSingleLegTournament
+      ? 'Single match; level after 90 minutes goes to extra time and penalties.'
+      : 'Aggregate level after 180 minutes: extra time, then penalties.';
   const emptyCopy = isPlayoffComp
     ? 'Play-off fixtures appear after the confederation qualifiers conclude.'
-    : competition?.type === 'international_tournament' || competition?.type === 'international_u20'
+    : competition?.type === 'international_tournament'
+      || competition?.type === 'international_u20'
+      || isNationsLeague
       ? 'Knockout fixtures appear after the group stage.'
       : 'Knockout fixtures appear after the league phase.';
 

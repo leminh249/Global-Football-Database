@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeFixture, makeGameState, makeMatch, makeSeason, makeStanding } from '../../test/fixtures';
+import { makeCompetition, makeFixture, makeGameState, makeMatch, makeSeason, makeStanding } from '../../test/fixtures';
 import { createRng } from '../rng';
 import { advanceContinentalStages, generatePlayoffRound, generateRoundOf16, getLeaguePhaseRanking, getTieWinner } from './continentalProgression';
 
@@ -370,5 +370,30 @@ describe('getTieWinner', () => {
       awayScore: 2,
     });
     expect(getTieWinner(season, UCL, 'final', 1)).toBe('club:b');
+  });
+
+  it('ignores non-continental competitions such as Nations League in continentalStages', () => {
+    const nlId = 'competition:uefa-nations-league';
+    const season = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      currentWeek: 26,
+      continentalStages: { [nlId]: 'quarter_final' },
+      standings: { [nlId]: [makeStanding({ competitionId: nlId, clubId: 'nt:senior:country:esp', group: 'A1' })] },
+    });
+    const game = makeGameState({
+      seasons: [season],
+      currentSeasonId: season.id,
+      competitions: {
+        [nlId]: makeCompetition({
+          id: nlId,
+          type: 'international_nations_league',
+          format: 'nations_league',
+          countryId: null,
+        }),
+      },
+    });
+    expect(() => advanceContinentalStages(game)).not.toThrow();
+    expect(season.continentalStages[nlId]).toBe('quarter_final');
   });
 });

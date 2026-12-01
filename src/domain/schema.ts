@@ -31,6 +31,7 @@ const competitionTypeSchema = z.enum([
   'club_world_cup',
   'youth',
   'international_tournament',
+  'international_nations_league',
   'international_qualifier',
   'international_regional',
   'international_friendly',
@@ -49,6 +50,7 @@ const competitionFormatSchema = z.enum([
   'world_cup_32',
   'world_cup_48',
   'group_knockout',
+  'nations_league',
   'u20_groups_of_6',
   'wc_qualifier',
   'u20_qualifier',
@@ -548,6 +550,7 @@ const seasonObjectSchema = z.object({
     pots: z.array(z.array(idSchema)).optional(),
     groups: z.record(z.string(), z.array(idSchema)),
   })).optional(),
+  regionalAlternateSquads: z.record(z.string(), uniqueIdArraySchema).optional(),
   fixtures: z.array(fixtureSchema),
   standings: z.record(z.string(), z.array(standingSchema)),
   matches: z.record(z.string(), matchSchema),
@@ -610,6 +613,7 @@ const internationalCycleSchema = z.object({
   completedTournaments: z.record(z.string(), idSchema),
   u20Qualifiers: z.record(z.string(), z.array(idSchema)).optional(),
   u20ContinentalQualifiers: z.record(z.string(), z.array(idSchema)).optional(),
+  nationsLeagueTiers: z.record(z.string(), z.record(z.string(), z.enum(['A', 'B', 'C', 'D']))).optional(),
 });
 
 const awardEntrySchema = z.object({

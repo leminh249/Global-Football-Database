@@ -75,6 +75,7 @@ export function matchesCategory(competition: Competition, category: CompetitionC
     case 'international':
       return (
         competition.type === 'international_tournament'
+        || competition.type === 'international_nations_league'
         || competition.type === 'international_qualifier'
         || competition.type === 'international_regional'
         || competition.type === 'international_friendly'

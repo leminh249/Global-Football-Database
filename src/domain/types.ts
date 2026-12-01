@@ -28,6 +28,7 @@ export type CompetitionType =
   | 'club_world_cup'
   | 'youth'
   | 'international_tournament'
+  | 'international_nations_league'
   | 'international_qualifier'
   | 'international_regional'
   | 'international_friendly'
@@ -45,6 +46,7 @@ export type CompetitionFormat =
   | 'world_cup_32'
   | 'world_cup_48'
   | 'group_knockout'
+  | 'nations_league'
   | 'u20_groups_of_6'
   | 'wc_qualifier'
   | 'u20_qualifier'
@@ -370,6 +372,8 @@ export interface InternationalCycleState {
   u20Qualifiers?: Record<string, NationalTeamId[]>;
   /** Ordered continental U-20 championship qualifiers per `${confederation}:${evenSummerYear}` from U-20 qualifiers. */
   u20ContinentalQualifiers?: Record<string, NationalTeamId[]>;
+  /** Persisted Nations League division ('A' | 'B' | 'C' | 'D') per team for the next biennial edition. */
+  nationsLeagueTiers?: Record<CompetitionId, Record<NationalTeamId, 'A' | 'B' | 'C' | 'D'>>;
 }
 
 export interface Referee {
@@ -542,6 +546,8 @@ export interface Season {
   tournamentHosts?: Record<CompetitionId, NationalTeamId[]>;
   /** Groups drawn before the summer tournaments begin. */
   tournamentDraws?: Record<CompetitionId, TournamentDraw>;
+  /** Disjoint alternate squads for World Cup nations competing concurrently in regional cups. */
+  regionalAlternateSquads?: Record<NationalTeamId, PlayerId[]>;
   fixtures: Fixture[];
   standings: Record<CompetitionId, Standing[]>;
   matches: Record<MatchId, Match>;

@@ -18,6 +18,7 @@ import {
   buildSummerTargetSquadSizes,
   ensureNationalTeamStaff,
   getSummerTournamentsForYear,
+  initializeNationsLeagueForSeason,
   initializeSummerTournaments,
   initializeU20QualifiersForSeason,
   initializeWorldCupQualifiersForSeason,
@@ -507,6 +508,11 @@ export function startNextSeason(state: GameState): Season {
       state,
       nextSeason,
       createRng(`${state.seed}:${nextSeasonId}:u20q`),
+    );
+    initializeNationsLeagueForSeason(
+      state,
+      nextSeason,
+      createRng(`${state.seed}:${nextSeasonId}:nations-league`),
     );
     ensureSummerTournamentHosts(state, nextSeason);
   }

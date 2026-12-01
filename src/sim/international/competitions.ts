@@ -44,6 +44,15 @@ export const WCQ_COMPETITION_BY_CONFEDERATION: Record<Confederation, Competition
   OFC: 'competition:wcq-ofc',
 };
 
+export const NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION: Record<Confederation, CompetitionId> = {
+  UEFA: 'competition:uefa-nations-league',
+  CONMEBOL: 'competition:conmebol-nations-league',
+  CONCACAF: 'competition:concacaf-nations-league',
+  CAF: 'competition:caf-nations-league',
+  AFC: 'competition:afc-nations-league',
+  OFC: 'competition:ofc-nations-league',
+};
+
 export const WORLD_CUP_SLOTS: Record<Confederation, { direct: number; playoff: number }> = {
   UEFA: { direct: 13, playoff: 0 },
   CAF: { direct: 5, playoff: 0 },
@@ -304,6 +313,72 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     logo: '/assets/competitions/ofc-nations-cup.jpg',
     teamCount: 8,
     format: 'group_knockout',
+  },
+  {
+    id: 'competition:uefa-nations-league',
+    name: 'UEFA Nations League',
+    shortName: 'UEFA NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/uefa-euro.svg',
+    teamCount: 55,
+    format: 'nations_league',
+  },
+  {
+    id: 'competition:afc-nations-league',
+    name: 'AFC Nations League',
+    shortName: 'AFC NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/afc-asian-cup.png',
+    teamCount: 46,
+    format: 'nations_league',
+  },
+  {
+    id: 'competition:caf-nations-league',
+    name: 'CAF Nations League',
+    shortName: 'CAF NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/caf-afcon.png',
+    teamCount: 54,
+    format: 'nations_league',
+  },
+  {
+    id: 'competition:concacaf-nations-league',
+    name: 'CONCACAF Nations League',
+    shortName: 'CONCACAF NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/concacaf-gold-cup.svg',
+    teamCount: 35,
+    format: 'nations_league',
+  },
+  {
+    id: 'competition:conmebol-nations-league',
+    name: 'CONMEBOL Nations League',
+    shortName: 'CONMEBOL NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/conmebol-copa-america.svg',
+    teamCount: 10,
+    format: 'nations_league',
+  },
+  {
+    id: 'competition:ofc-nations-league',
+    name: 'OFC Nations League',
+    shortName: 'OFC NL',
+    type: 'international_nations_league',
+    countryId: null,
+    tier: 1,
+    logo: '/assets/competitions/ofc-nations-cup.jpg',
+    teamCount: 11,
+    format: 'nations_league',
   },
   {
     id: 'competition:aff-championship',
@@ -703,6 +778,7 @@ export function isInternationalCompetition(competition: Pick<Competition, 'type'
   if (!competition) return false;
   return (
     competition.type === 'international_tournament' ||
+    competition.type === 'international_nations_league' ||
     competition.type === 'international_qualifier' ||
     competition.type === 'international_regional' ||
     competition.type === 'international_friendly' ||
