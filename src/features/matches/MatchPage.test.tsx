@@ -232,6 +232,136 @@ describe('MatchPage', () => {
     expect(text.indexOf('PEN')).toBeLessThan(text.indexOf('Pen #1'));
   });
 
+  it('shows the 90-minute tied score, splits ET1 and ET2 with half-time score, and merges FT + AET when decided in extra time', () => {
+    const aetMatch = makeMatch({
+      ...match,
+      id: 'match:aet',
+      duration: 120,
+      homeScore: 0,
+      awayScore: 3,
+      addedTime: { firstHalf: 1, secondHalf: 4, extraFirstHalf: 2, extraSecondHalf: 2 },
+      events: [
+        { id: 'ev:ht', minute: 45, type: 'half_time', scoreAfter: { home: 0, away: 0 } },
+        { id: 'ev:90s', minute: 90, stoppageMinute: 3, type: 'yellow_card', clubId: away.id, playerId: awayPlayers[2].id },
+        { id: 'ev:end90', minute: 90, type: 'note', detail: 'End of 90 minutes' },
+        { id: 'ev:et-start', minute: 90, type: 'extra_time_start' },
+        { id: 'ev:et1-g1', minute: 91, type: 'goal', clubId: away.id, playerId: awayPlayers[1].id, scoreAfter: { home: 0, away: 1 } },
+        { id: 'ev:et1-g2', minute: 104, type: 'goal', clubId: away.id, playerId: awayPlayers[2].id, scoreAfter: { home: 0, away: 2 } },
+        { id: 'ev:et1-g3', minute: 105, stoppageMinute: 1, type: 'goal', clubId: away.id, playerId: awayPlayers[1].id, scoreAfter: { home: 0, away: 3 } },
+        { id: 'ev:et2-yc', minute: 120, type: 'yellow_card', clubId: home.id, playerId: homePlayers[2].id },
+        { id: 'ev:et2-stop', minute: 120, stoppageMinute: 1, type: 'yellow_card', clubId: away.id, playerId: awayPlayers[2].id },
+        { id: 'ev:aet', minute: 120, type: 'extra_time_end', scoreAfter: { home: 0, away: 3 } },
+        { id: 'ev:ft', minute: 120, type: 'full_time', scoreAfter: { home: 0, away: 3 } },
+      ],
+    });
+    const aetSeason = makeSeason({
+      ...season,
+      matches: { [aetMatch.id]: aetMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players, staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [aetSeason], currentSeasonId: aetSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:aet']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    const timeline = screen.getByRole('list', { name: 'Match timeline' });
+    const rows = within(timeline).getAllByRole('listitem');
+    const rowTexts = rows.map((row) => row.textContent ?? '');
+
+    // End of 90 minutes displays the 90-minute tied score (0 - 0)
+    const end90Row = screen.getByText('End of 90 minutes').closest('li');
+    expect(end90Row).toHaveTextContent('0 - 0');
+
+    // ET1 and ET2 section headers with End of ET1 score reflecting the 105'+1 goal
+    const et1Row = screen.getByText('ET1').closest('li');
+    const endEt1Row = screen.getByText('End of ET1').closest('li');
+    const et2Row = screen.getByText('ET2').closest('li');
+    expect(endEt1Row).toHaveTextContent('0 - 3');
+
+    // Final divider merges FT and AET into one row (no duplicate AET divider above FT)
+    const ftRow = screen.getByText('FT').closest('li');
+    expect(ftRow).toHaveTextContent('AET');
+    expect(ftRow).toHaveTextContent('0 - 3');
+    expect(screen.getAllByText('AET')).toHaveLength(1);
+
+    // Chronological order across all extra-time sections
+    const end90Idx = rows.indexOf(end90Row as HTMLElement);
+    const et1Idx = rows.indexOf(et1Row as HTMLElement);
+    const g105StopIdx = rowTexts.findIndex((text) => text.includes("105'+1"));
+    const endEt1Idx = rows.indexOf(endEt1Row as HTMLElement);
+    const et2Idx = rows.indexOf(et2Row as HTMLElement);
+    const yc120Idx = rowTexts.findIndex((text) => text.includes("120'") && text.includes('Home 2'));
+    const ftIdx = rows.indexOf(ftRow as HTMLElement);
+
+    expect(end90Idx).toBeLessThan(et1Idx);
+    expect(et1Idx).toBeLessThan(g105StopIdx);
+    expect(g105StopIdx).toBeLessThan(endEt1Idx);
+    expect(endEt1Idx).toBeLessThan(et2Idx);
+    expect(et2Idx).toBeLessThan(yc120Idx);
+    expect(yc120Idx).toBeLessThan(ftIdx);
+  });
+
+  it('tracks a 90+ stoppage equalizer in End of 90 minutes and keeps AET separate from FT when penalties follow', () => {
+    const fullPenMatch = makeMatch({
+      ...match,
+      id: 'match:full-pen',
+      duration: 120,
+      homeScore: 1,
+      awayScore: 1,
+      homePenaltyScore: 5,
+      awayPenaltyScore: 4,
+      addedTime: { firstHalf: 1, secondHalf: 3, extraFirstHalf: 1, extraSecondHalf: 1 },
+      events: [
+        { id: 'ev:g1', minute: 30, type: 'goal', clubId: home.id, playerId: homePlayers[1].id, scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:ht', minute: 45, type: 'half_time', scoreAfter: { home: 1, away: 0 } },
+        { id: 'ev:g2', minute: 90, stoppageMinute: 2, type: 'goal', clubId: away.id, playerId: awayPlayers[1].id, scoreAfter: { home: 1, away: 1 } },
+        { id: 'ev:end90', minute: 90, type: 'note', detail: 'End of 90 minutes' },
+        { id: 'ev:et-start', minute: 90, type: 'extra_time_start' },
+        { id: 'ev:aet', minute: 120, type: 'extra_time_end', scoreAfter: { home: 1, away: 1 } },
+        { id: 'ev:pen1', minute: 120, type: 'penalty_shootout_goal', clubId: home.id, playerId: homePlayers[1].id, shootoutKick: 1 },
+        { id: 'ev:pen-end', minute: 120, type: 'penalty_shootout_end', clubId: home.id, detail: 'Alpha win 5-4 on penalties' },
+        { id: 'ev:ft', minute: 120, type: 'full_time', scoreAfter: { home: 1, away: 1 } },
+      ],
+    });
+    const fullPenSeason = makeSeason({
+      ...season,
+      matches: { [fullPenMatch.id]: fullPenMatch },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [home.id]: home, [away.id]: away },
+        players, staff: { [homeCoach.id]: homeCoach, [awayCoach.id]: awayCoach },
+        referees: { [referee.id]: referee },
+        seasons: [fullPenSeason], currentSeasonId: fullPenSeason.id,
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/matches/match:full-pen']}>
+        <Routes><Route path="/matches/:matchId" element={<MatchPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('End of 90 minutes').closest('li')).toHaveTextContent('1 - 1');
+    expect(screen.getByText('ET1')).toBeInTheDocument();
+    expect(screen.getByText('End of ET1').closest('li')).toHaveTextContent('1 - 1');
+    expect(screen.getByText('ET2')).toBeInTheDocument();
+    expect(screen.getByText('AET').closest('li')).toHaveTextContent('1 - 1');
+    expect(screen.getByText('PEN').closest('li')).toHaveTextContent('5 - 4');
+    expect(screen.getByText('FT').closest('li')).not.toHaveTextContent('AET');
+  });
+
   it('renders Injuries & Suspensions section in MatchLineups when lineup absences are present', () => {
     const injuredHome = makePlayer({
       id: 'player:h-inj',

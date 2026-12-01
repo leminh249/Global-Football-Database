@@ -122,17 +122,27 @@ function eventOrderBucket(event: MatchEvent): number {
   return 0;
 }
 
-// Within a period boundary: AET, then the PEN divider, then the kicks, then FT.
+// Within a period boundary:
+// - at 90': End of 90 minutes, then ET1 start
+// - at 120': AET, then the PEN divider, then the kicks, then FT.
 function periodEndOrder(event: MatchEvent): number {
+  if (event.type === 'extra_time_start') return 1;
   if (event.type === 'penalty_shootout_end') return 1;
   if (SHOOTOUT_KICK_EVENTS.has(event.type)) return 2;
   if (event.type === 'full_time') return 3;
   return 0;
 }
 
+interface ScoreSnapshot {
+  home: number;
+  away: number;
+}
+
 type TimelineItem =
   | { kind: 'event'; event: MatchEvent }
-  | { kind: 'additional_time'; id: string; minutes: number };
+  | { kind: 'additional_time'; id: string; minutes: number }
+  | { kind: 'period_header'; id: string; label: string }
+  | { kind: 'divider'; id: string; label: string; tag?: string; score?: ScoreSnapshot };
 
 function buildChronologicalItems(match: Match): TimelineItem[] {
   const sorted = match.events
@@ -158,8 +168,18 @@ function buildChronologicalItems(match: Match): TimelineItem[] {
     }
   }
 
+  const hasShootout = sorted.some(
+    (event) => event.type === 'penalty_shootout_end' || SHOOTOUT_KICK_EVENTS.has(event.type),
+  );
+  const hasExtraTimeEnd = sorted.some((event) => event.type === 'extra_time_end');
+  const hasFullTime = sorted.some((event) => event.type === 'full_time');
+  const mergeAetIntoFullTime = hasExtraTimeEnd && hasFullTime && !hasShootout;
+
   const emittedBoundaries = new Set<number>();
   const items: TimelineItem[] = [];
+  let runningScore: ScoreSnapshot = { home: 0, away: 0 };
+  let inExtraTime = false;
+  let emittedEtHalfTime = false;
 
   const maybeEmitBoundary = (boundary: number) => {
     if (emittedBoundaries.has(boundary)) return;
@@ -169,12 +189,35 @@ function buildChronologicalItems(match: Match): TimelineItem[] {
     items.push({ kind: 'additional_time', id: `added-${boundary}`, minutes });
   };
 
+  const maybeEmitEtHalfTime = () => {
+    if (!inExtraTime || emittedEtHalfTime) return;
+    emittedEtHalfTime = true;
+    maybeEmitBoundary(105);
+    items.push({
+      kind: 'divider',
+      id: 'et-half-time',
+      label: 'End of ET1',
+      score: { ...runningScore },
+    });
+    items.push({
+      kind: 'period_header',
+      id: 'et-2-start',
+      label: 'ET2',
+    });
+  };
+
   for (const event of sorted) {
     // Emit earlier boundaries if we've moved past them without a period marker (e.g., 105' in ET)
     for (const boundary of [45, 90, 105, 120]) {
       if (event.minute > boundary && !emittedBoundaries.has(boundary)) {
+        if (boundary === 120) maybeEmitEtHalfTime();
         maybeEmitBoundary(boundary);
+        if (boundary === 105) maybeEmitEtHalfTime();
       }
+    }
+
+    if (event.minute > 105) {
+      maybeEmitEtHalfTime();
     }
 
     // Emit boundary pill right before the first stoppage event at that boundary
@@ -185,6 +228,45 @@ function buildChronologicalItems(match: Match): TimelineItem[] {
     // Emit boundary pill right before a period-ending whistle at that boundary (even with 0 stoppage events)
     if (eventOrderBucket(event) === 2 && addedByBoundary.has(event.minute)) {
       maybeEmitBoundary(event.minute);
+    }
+
+    if (event.scoreAfter) {
+      runningScore = event.scoreAfter;
+    }
+
+    if (event.type === 'note' && event.detail === 'End of 90 minutes') {
+      items.push({
+        kind: 'divider',
+        id: event.id,
+        label: 'End of 90 minutes',
+        score: event.scoreAfter ?? { ...runningScore },
+      });
+      continue;
+    }
+
+    if (event.type === 'extra_time_start') {
+      inExtraTime = true;
+      items.push({
+        kind: 'period_header',
+        id: event.id,
+        label: 'ET1',
+      });
+      continue;
+    }
+
+    if (event.type === 'extra_time_end' && mergeAetIntoFullTime) {
+      continue;
+    }
+
+    if (event.type === 'full_time' && mergeAetIntoFullTime) {
+      items.push({
+        kind: 'divider',
+        id: event.id,
+        label: 'FT',
+        tag: 'AET',
+        score: event.scoreAfter ?? { ...runningScore },
+      });
+      continue;
     }
 
     items.push({ kind: 'event', event });
@@ -296,7 +378,7 @@ function EventRowContent({
     );
   }
 
-  let primaryNode: React.ReactNode = null;
+  let primaryNode: React.ReactNode;
   let secondaryNode: React.ReactNode = null;
 
   switch (event.type) {
@@ -379,6 +461,42 @@ function EventRowContent({
   );
 }
 
+function TimelineDivider({
+  label,
+  tag,
+  score,
+}: {
+  label: string;
+  tag?: string;
+  score?: ScoreSnapshot;
+}) {
+  return (
+    <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+      <span className="flex flex-1 items-center" aria-hidden="true">
+        <span className="h-2 w-px bg-[var(--border)]" />
+        <span className="h-px flex-1 bg-[var(--border)]" />
+      </span>
+      <span className="inline-flex items-center gap-2 whitespace-nowrap">
+        <span>{label}</span>
+        {tag ? (
+          <span className="rounded border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--accent)]">
+            {tag}
+          </span>
+        ) : null}
+        {score ? (
+          <span className="tabular-nums text-[var(--text)]">
+            {score.home} - {score.away}
+          </span>
+        ) : null}
+      </span>
+      <span className="flex flex-1 items-center" aria-hidden="true">
+        <span className="h-px flex-1 bg-[var(--border)]" />
+        <span className="h-2 w-px bg-[var(--border)]" />
+      </span>
+    </div>
+  );
+}
+
 export interface MatchTimelineProps {
   match: Match;
   state: GameState;
@@ -404,6 +522,24 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
           );
         }
 
+        if (item.kind === 'period_header') {
+          return (
+            <li key={item.id} className="flex justify-center pt-0.5 pb-1">
+              <span className="inline-flex items-center rounded-md border border-[var(--accent)]/25 bg-[var(--accent)]/[0.08] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+                {item.label}
+              </span>
+            </li>
+          );
+        }
+
+        if (item.kind === 'divider') {
+          return (
+            <li key={item.id} className="py-2.5">
+              <TimelineDivider label={item.label} tag={item.tag} score={item.score} />
+            </li>
+          );
+        }
+
         const { event } = item;
 
         if (NEUTRAL_EVENTS.has(event.type) || (!event.clubId && event.type === 'note')) {
@@ -414,24 +550,7 @@ export function MatchTimeline({ match, state }: MatchTimelineProps) {
             : event.scoreAfter;
           return (
             <li key={event.id} className="py-2.5">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
-                <span className="flex flex-1 items-center" aria-hidden="true">
-                  <span className="h-2 w-px bg-[var(--border)]" />
-                  <span className="h-px flex-1 bg-[var(--border)]" />
-                </span>
-                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <span>{shortLabel}</span>
-                  {dividerScore ? (
-                    <span className="tabular-nums text-[var(--text)]">
-                      {dividerScore.home} - {dividerScore.away}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="flex flex-1 items-center" aria-hidden="true">
-                  <span className="h-px flex-1 bg-[var(--border)]" />
-                  <span className="h-2 w-px bg-[var(--border)]" />
-                </span>
-              </div>
+              <TimelineDivider label={shortLabel} score={dividerScore} />
             </li>
           );
         }
