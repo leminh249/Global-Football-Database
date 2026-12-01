@@ -13,6 +13,7 @@ describe('loans in a generated world', () => {
     for (let week = 0; week < 4; week += 1) advanceMidseasonWeek(game);
     const winterLoans = season.transfers.filter((t) => t.type === 'loan');
     expect(winterLoans.length).toBeGreaterThan(0);
+    expect(winterLoans.every((t) => t.loanUntilSeason === 2025)).toBe(true);
 
     const loan = winterLoans[0];
     const player = game.players[loan.playerId!];
@@ -30,6 +31,8 @@ describe('loans in a generated world', () => {
     }));
     const summerLoans = season.transfers.filter((t) => t.type === 'loan' && t.window === 'offseason');
     expect(summerLoans.length).toBeGreaterThan(0);
+    expect(summerLoans.some((t) => t.loanUntilSeason === 2026)).toBe(true);
+    expect(summerLoans.some((t) => t.loanUntilSeason === 2027)).toBe(true);
     startNextSeason(game);
     expect(game.players[loan.playerId!].loan).toBeUndefined();
     expect(season.transfers.some((t) => t.type === 'loan' && t.playerId === player.id && t.toClubId === loan.fromClubId)).toBe(true);
@@ -37,6 +40,8 @@ describe('loans in a generated world', () => {
     const nextSeason = currentSeason(game);
     nextSeason.phase = 'midseason';
     for (let week = 0; week < 4; week += 1) advanceMidseasonWeek(game);
-    expect(nextSeason.transfers.some((t) => t.type === 'loan')).toBe(true);
+    const nextWinterLoans = nextSeason.transfers.filter((t) => t.type === 'loan');
+    expect(nextWinterLoans.length).toBeGreaterThan(0);
+    expect(nextWinterLoans.every((t) => t.loanUntilSeason === 2026)).toBe(true);
   }, 240_000);
 });

@@ -166,7 +166,12 @@ export function TransfersPage() {
             .join(' ');
           return normalizeText(`${person.name} ${clubsText} ${ntNames}`).includes(query);
         })
-        .sort((a, b) => b.week - a.week || a.id.localeCompare(b.id));
+        .sort((a, b) => (
+          // Off-season weeks 1–8 follow mid-season weeks 18–21.
+          Number(b.window === 'offseason') - Number(a.window === 'offseason')
+          || b.week - a.week
+          || a.id.localeCompare(b.id)
+        ));
 
       for (const transfer of matching) result.push({ transfer, season });
     }

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -36,6 +36,30 @@ beforeEach(() => {
 });
 
 describe('TransfersPage', () => {
+  it('shows summer loans before winter loans across pagination after rollover', () => {
+    const winterLoans = Array.from({ length: 101 }, (_, index) => ({
+      ...transfer, id: `transfer:winter-${index}`, type: 'loan' as const,
+      loanUntilSeason: 2025, fee: 0,
+    }));
+    const summerLoan = {
+      ...transfer, id: 'transfer:summer', type: 'loan' as const,
+      window: 'offseason' as const, week: 2, loanUntilSeason: 2027, fee: 0,
+    };
+    const laterSummerLoan = { ...summerLoan, id: 'transfer:summer-later', week: 7, loanUntilSeason: 2026 };
+    const nextSeason = makeSeason({ id: 'season:2026-27', year: 2026 });
+    useCareerStore.setState((state) => ({ career: {
+      ...state.career!, currentSeasonId: nextSeason.id,
+      seasons: [makeSeason({ ...season, transfers: [...winterLoans, summerLoan, laterSummerLoan] }), nextSeason],
+    } }));
+
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'loan' } });
+    const rows = within(screen.getByRole('table')).getAllByRole('row');
+    expect(within(rows[1]).getAllByRole('cell')[8]).toHaveTextContent('2026/27');
+    expect(within(rows[2]).getAllByRole('cell')[8]).toHaveTextContent('2027/28');
+    expect(within(rows[3]).getAllByRole('cell')[8]).toHaveTextContent('2025/26');
+  });
+
   it('lists transfers with club names and the window status', () => {
     render(<MemoryRouter><TransfersPage /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'Transfers' })).toBeInTheDocument();
