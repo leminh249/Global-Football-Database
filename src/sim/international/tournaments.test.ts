@@ -1064,5 +1064,16 @@ describe('sim/international/tournaments early draw', () => {
     for (const pid of [...korLineup.starters, ...korLineup.bench]) {
       expect(wcSet.has(pid), `EAFF match player ${pid} must not overlap with WC squad`).toBe(false);
     }
+
+    // Even if regionalAlternateSquads is missing/stale or depleted, NO locked World Cup player
+    // (starters, bench, or unused 26-man reserves) may ever be called into a regional cup match.
+    delete season.regionalAlternateSquads![korId];
+    const fallbackRes = simulateFixture(state, korEaffFixture, createRng('sim-kor-eaff-fallback'));
+    const fallbackLineup = korEaffFixture.homeClubId === korId
+      ? fallbackRes.match.homeLineup
+      : fallbackRes.match.awayLineup;
+    for (const pid of [...fallbackLineup.starters, ...fallbackLineup.bench]) {
+      expect(wcSet.has(pid), `EAFF fallback player ${pid} must never come from locked 26-man WC squad`).toBe(false);
+    }
   });
 });

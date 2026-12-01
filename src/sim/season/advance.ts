@@ -132,6 +132,7 @@ function simulateInternationalFixture(
   const comp = state.competitions[fixture.competitionId];
   const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
   const isRegionalComp = comp?.type === 'international_regional';
+  const wcParticipants = fixtureSeason?.competitionClubs['competition:fifa-world-cup'];
 
   const resolveNtPlayers = (nt: typeof homeNt): Player[] => {
     const isFit = (p: Player) =>
@@ -139,9 +140,30 @@ function simulateInternationalFixture(
       && (p.internationalSuspensionMatches ?? 0) === 0
       && p.fitness >= 25;
 
+    const isWorldCupOverlap = Boolean(isRegionalComp && wcParticipants?.includes(nt.id));
+    const lockedWorldCupIds = new Set<PlayerId>();
+    if (isWorldCupOverlap) {
+      // Lock out the entire finalized World Cup squad (starters, bench, and reserves).
+      for (const pid of nt.squadPlayerIds) lockedWorldCupIds.add(pid);
+      if (fixtureSeason) {
+        for (const match of Object.values(fixtureSeason.matches)) {
+          if (match.competitionId !== 'competition:fifa-world-cup') continue;
+          if (match.homeClubId === nt.id) {
+            for (const pid of match.homeLineup.starters) lockedWorldCupIds.add(pid);
+            for (const pid of match.homeLineup.bench) lockedWorldCupIds.add(pid);
+          } else if (match.awayClubId === nt.id) {
+            for (const pid of match.awayLineup.starters) lockedWorldCupIds.add(pid);
+            for (const pid of match.awayLineup.bench) lockedWorldCupIds.add(pid);
+          }
+        }
+      }
+    }
+
     const altSquadIds = isRegionalComp ? fixtureSeason?.regionalAlternateSquads?.[nt.id] : undefined;
-    const activeSquadIds = altSquadIds && altSquadIds.length > 0 ? altSquadIds : nt.squadPlayerIds;
-    const usingAltSquad = Boolean(altSquadIds && altSquadIds.length > 0);
+    const usingAltSquad = isWorldCupOverlap || Boolean(altSquadIds && altSquadIds.length > 0);
+    const activeSquadIds = usingAltSquad
+      ? (altSquadIds ?? []).filter((id) => !lockedWorldCupIds.has(id))
+      : nt.squadPlayerIds;
 
     const called = activeSquadIds
       .map((id) => state.players[id])
@@ -152,9 +174,9 @@ function simulateInternationalFixture(
 
     // Emergency backfill if injuries/suspensions depleted fit players in the called-up squad.
     const seen = new Set(called.map((p) => p.id));
-    const claimedByOtherNt = new Set<PlayerId>();
+    const claimedByOtherNt = new Set<PlayerId>(lockedWorldCupIds);
     if (usingAltSquad) {
-      // Never backfill World Cup squad players into an overlapping regional cup match.
+      // Never backfill World Cup squad players (starters or reserves) into an overlapping regional cup match.
       for (const pid of nt.squadPlayerIds) claimedByOtherNt.add(pid);
     }
     if (state.nationalTeams) {

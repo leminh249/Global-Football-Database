@@ -1062,8 +1062,19 @@ export function buildRegionalAlternateSquadsForSeason(state: GameState, season: 
     const nt = state.nationalTeams[teamId];
     if (!nt?.active) continue;
 
-    // Hard exclusion: never reuse any player from the World Cup squad or another country's squad.
+    // Hard exclusion: never reuse any finalized World Cup squad player (starters, bench, or reserves)
+    // or any player called up by another country.
     const hardExcluded = new Set<PlayerId>(nt.squadPlayerIds);
+    for (const match of Object.values(season.matches)) {
+      if (match.competitionId !== 'competition:fifa-world-cup') continue;
+      if (match.homeClubId === teamId) {
+        for (const pid of match.homeLineup.starters) hardExcluded.add(pid);
+        for (const pid of match.homeLineup.bench) hardExcluded.add(pid);
+      } else if (match.awayClubId === teamId) {
+        for (const pid of match.awayLineup.starters) hardExcluded.add(pid);
+        for (const pid of match.awayLineup.bench) hardExcluded.add(pid);
+      }
+    }
     for (const pid of claimedAlt) hardExcluded.add(pid);
     for (const other of Object.values(state.nationalTeams)) {
       if (!other.active || other.countryId === nt.countryId) continue;

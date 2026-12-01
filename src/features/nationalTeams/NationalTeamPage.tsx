@@ -29,7 +29,7 @@ import {
   getClubScoreBadgeClasses,
 } from '../matches/scoreFormat';
 
-type Tab = 'squad' | 'fixtures' | 'honors';
+type Tab = 'squad' | 'regional_squad' | 'fixtures' | 'honors';
 type PositionFilter = 'all' | (typeof POSITION_GROUP_ORDER)[number];
 
 function averageOf(values: number[]): number | null {
@@ -145,7 +145,7 @@ function computeSectorRatings(players: Player[]) {
   };
 }
 
-const NATIONAL_TEAM_TABS = new Set<Tab>(['squad', 'fixtures', 'honors']);
+const NATIONAL_TEAM_TABS = new Set<Tab>(['squad', 'regional_squad', 'fixtures', 'honors']);
 const POSITION_FILTERS: Array<{ value: PositionFilter; label: string }> = [
   { value: 'all', label: 'All positions' },
   { value: 'GK', label: 'Goalkeepers' },
@@ -153,6 +153,24 @@ const POSITION_FILTERS: Array<{ value: PositionFilter; label: string }> = [
   { value: 'MID', label: 'Midfielders' },
   { value: 'FWD', label: 'Forwards' },
 ];
+
+function sortSquadPlayers(playersById: Record<string, Player>, playerIds: readonly string[]): Player[] {
+  return playerIds
+    .map((id) => playersById[id])
+    .filter(Boolean)
+    .sort((a, b) =>
+      POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[a.position])
+      - POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[b.position])
+      || getOverallRating(b) - getOverallRating(a)
+      || a.fullName.localeCompare(b.fullName));
+}
+
+function filterSquadPlayers(players: readonly Player[], query: string, positionFilter: PositionFilter): Player[] {
+  const q = normalizeText(query);
+  return players.filter((p) =>
+    (positionFilter === 'all' || POSITION_GROUP[p.position] === positionFilter)
+    && (!q || normalizeText(p.fullName).includes(q)));
+}
 
 export function NationalTeamPage() {
   const { nationalTeamId } = useParams<{ nationalTeamId: string }>();
@@ -175,22 +193,37 @@ export function NationalTeamPage() {
 
   const squadPlayers = useMemo(() => {
     if (!career || !nt) return [];
-    return nt.squadPlayerIds
-      .map((id) => career.players[id])
-      .filter(Boolean)
-      .sort((a, b) =>
-        POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[a.position])
-        - POSITION_GROUP_ORDER.indexOf(POSITION_GROUP[b.position])
-        || getOverallRating(b) - getOverallRating(a)
-        || a.fullName.localeCompare(b.fullName));
+    return sortSquadPlayers(career.players, nt.squadPlayerIds);
   }, [career, nt]);
 
-  const visibleSquadPlayers = useMemo(() => {
-    const q = normalizeText(query);
-    return squadPlayers.filter((p) =>
-      (positionFilter === 'all' || POSITION_GROUP[p.position] === positionFilter)
-      && (!q || normalizeText(p.fullName).includes(q)));
-  }, [positionFilter, query, squadPlayers]);
+  const activeSeason = useMemo(() => (career ? currentSeason(career) : null), [career]);
+
+  const regionalSquadPlayers = useMemo(() => {
+    if (!career || !nt || !activeSeason) return [];
+    const altIds = activeSeason.regionalAlternateSquads?.[nt.id];
+    if (!altIds || altIds.length === 0) return [];
+    const primarySet = new Set(nt.squadPlayerIds);
+    return sortSquadPlayers(career.players, altIds.filter((id) => !primarySet.has(id)));
+  }, [activeSeason, career, nt]);
+
+  const regionalCompetitionNames = useMemo(() => {
+    if (!career || !nt || !activeSeason) return [];
+    return Object.entries(activeSeason.competitionClubs)
+      .filter(([compId, ids]) =>
+        career.competitions[compId]?.type === 'international_regional' && ids.includes(nt.id),
+      )
+      .map(([compId]) => career.competitions[compId]?.shortName ?? career.competitions[compId]?.name ?? compId);
+  }, [activeSeason, career, nt]);
+
+  const visibleSquadPlayers = useMemo(
+    () => filterSquadPlayers(squadPlayers, query, positionFilter),
+    [positionFilter, query, squadPlayers],
+  );
+  const visibleRegionalSquadPlayers = useMemo(
+    () => filterSquadPlayers(regionalSquadPlayers, query, positionFilter),
+    [positionFilter, query, regionalSquadPlayers],
+  );
+  const activeTab: Tab = tab === 'regional_squad' && regionalSquadPlayers.length === 0 ? 'squad' : tab;
 
   const ratings = useMemo(() => computeSectorRatings(squadPlayers), [squadPlayers]);
 
@@ -406,13 +439,16 @@ export function NationalTeamPage() {
         </div>
       </Card>
 
-      <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2">
         {(
           [
-            { id: 'squad', label: `Squad (${squadPlayers.length})`, icon: Users },
-            { id: 'fixtures', label: `Fixtures (${teamFixtures.length})`, icon: CalendarDays },
-            { id: 'honors', label: `Honors (${nt.honors.length})`, icon: Trophy },
-          ] as const
+            { id: 'squad' as const, label: `Squad (${squadPlayers.length})`, icon: Users },
+            ...(regionalSquadPlayers.length > 0
+              ? [{ id: 'regional_squad' as const, label: `Regional B Squad (${regionalSquadPlayers.length})`, icon: Users }]
+              : []),
+            { id: 'fixtures' as const, label: `Fixtures (${teamFixtures.length})`, icon: CalendarDays },
+            { id: 'honors' as const, label: `Honors (${nt.honors.length})`, icon: Trophy },
+          ]
         ).map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -420,7 +456,7 @@ export function NationalTeamPage() {
             onClick={() => setTab(id)}
             className={cn(
               'inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-              tab === id
+              activeTab === id
                 ? 'bg-[var(--surface-2)] text-[var(--text)] ring-1 ring-[var(--accent)]/30'
                 : 'text-[var(--muted)] hover:text-[var(--text)]',
             )}
@@ -431,9 +467,21 @@ export function NationalTeamPage() {
         ))}
       </div>
 
-      {tab === 'squad' ? (
+      {activeTab === 'squad' || activeTab === 'regional_squad' ? (() => {
+        const isRegionalTab = activeTab === 'regional_squad';
+        const fullList = isRegionalTab ? regionalSquadPlayers : squadPlayers;
+        const visibleList = isRegionalTab ? visibleRegionalSquadPlayers : visibleSquadPlayers;
+        const regionalLabel = regionalCompetitionNames.length > 0
+          ? regionalCompetitionNames.join(', ')
+          : 'Regional Cup';
+        return (
         <Card className="overflow-hidden">
-          {squadPlayers.length === 0 ? (
+          {isRegionalTab ? (
+            <div className="border-b border-[var(--border)] bg-[var(--surface-2)]/40 px-4 py-3 text-xs text-[var(--muted)]">
+              <strong className="font-semibold text-[var(--text)]">{regionalLabel}</strong> alternate squad. Finalized World Cup squad players (starters and reserves) are excluded and remain on the primary Squad tab.
+            </div>
+          ) : null}
+          {fullList.length === 0 ? (
             <div className="p-8 text-center text-sm text-[var(--muted)]">
               No players currently called up.
             </div>
@@ -457,7 +505,7 @@ export function NationalTeamPage() {
                   ))}
                 </Select>
               </div>
-              {visibleSquadPlayers.length === 0 ? (
+              {visibleList.length === 0 ? (
                 <div className="p-8 text-center text-sm text-[var(--muted)]">
                   No players match your filters.
                 </div>
@@ -477,7 +525,7 @@ export function NationalTeamPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border)]/60">
-                      {visibleSquadPlayers.map((p) => {
+                      {visibleList.map((p) => {
                         const club = p.clubId ? career.clubs[p.clubId] : undefined;
                         const totals = getPlayerInternationalTotals(career, p.id);
                         const caps = nt.tier === 'u20' ? totals.u20Caps : totals.internationalCaps;
@@ -554,9 +602,10 @@ export function NationalTeamPage() {
             </>
           )}
         </Card>
-      ) : null}
+        );
+      })() : null}
 
-      {tab === 'fixtures' ? (
+      {activeTab === 'fixtures' ? (
         <div className="space-y-5">
           <SeasonSelector
             seasons={fixtureSeasons.map(({ season }) => season)}
@@ -641,7 +690,7 @@ export function NationalTeamPage() {
         </div>
       ) : null}
 
-      {tab === 'honors' ? (
+      {activeTab === 'honors' ? (
         <Card className="divide-y divide-[var(--border)]/60">
           {nt.honors.length === 0 ? (
             <div className="p-8 text-center text-sm text-[var(--muted)]">

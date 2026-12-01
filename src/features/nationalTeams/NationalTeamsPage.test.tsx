@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { NationalTeamLogo } from '../../components/domain/NationalTeamLogo';
 import type { Club, Country, GameState, NationalTeam, Player, Position, Season, Staff } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { makeCompetition, makeFixture, makeMatch } from '../../test/fixtures';
+import { makeCompetition, makeFixture, makeMatch, makePlayer } from '../../test/fixtures';
 import { NationalTeamPage } from './NationalTeamPage';
 import { NationalTeamsPage } from './NationalTeamsPage';
 
@@ -582,5 +582,58 @@ describe('National team fixtures AET/PEN formatting and alignment', () => {
 
     expect(screen.getByText(/Injured \(2w\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Intl ban \(1m\)/i)).toBeInTheDocument();
+  });
+
+  it('prioritizes the World Cup squad on the main Squad tab and shows a separate Regional B Squad tab when overlapping with World Cup', async () => {
+    seedStore();
+    const career = structuredClone(useCareerStore.getState().career!);
+    const regionalPlayer = makePlayer({
+      id: 'player:vie-b-1',
+      firstName: 'Minh',
+      lastName: 'Tran',
+      displayName: 'Minh Tran',
+      fullName: 'Minh Tran',
+      nationalityId: countryVie.id,
+      birthCountryId: countryVie.id,
+      position: 'CM',
+      clubId: null,
+      fitness: 92,
+      form: 7.2,
+    });
+    career.players[regionalPlayer.id] = regionalPlayer;
+    const affComp = makeCompetition({
+      id: 'competition:aff-championship',
+      name: 'AFF Championship',
+      shortName: 'AFF Cup',
+      type: 'international_regional',
+      countryId: null,
+    });
+    career.competitions[affComp.id] = affComp;
+    career.seasons[0].competitionClubs['competition:fifa-world-cup'] = [ntVie.id];
+    career.seasons[0].competitionClubs[affComp.id] = [ntVie.id];
+    career.seasons[0].regionalAlternateSquads = {
+      [ntVie.id]: [regionalPlayer.id],
+    };
+    useCareerStore.setState({ career });
+
+    render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}`]}>
+        <Routes>
+          <Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    // Primary Squad tab shows World Cup squad, NOT the regional B-squad player
+    expect(screen.getByText(playerVie.fullName)).toBeInTheDocument();
+    expect(screen.queryByText(regionalPlayer.fullName)).not.toBeInTheDocument();
+
+    // Dedicated Regional B Squad tab appears and displays the disjoint regional squad
+    const regionalTab = screen.getByRole('button', { name: /Regional B Squad \(1\)/i });
+    await userEvent.setup().click(regionalTab);
+
+    expect(screen.getByText(regionalPlayer.fullName)).toBeInTheDocument();
+    expect(screen.queryByText(playerVie.fullName)).not.toBeInTheDocument();
+    expect(screen.getByText(/AFF Cup/i)).toBeInTheDocument();
   });
 });
