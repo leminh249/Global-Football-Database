@@ -56,7 +56,7 @@ export function isNationsLeagueSeason(seasonYear: number): boolean {
 
 export function getNationsLeagueTierSizes(teamCount: number): Array<{ tier: NationsLeagueTier; size: number }> {
   if (teamCount < 4) return [];
-  if (teamCount >= 48) {
+  if (teamCount >= 50) {
     return [
       { tier: 'A', size: 16 },
       { tier: 'B', size: 16 },
@@ -71,7 +71,7 @@ export function getNationsLeagueTierSizes(teamCount: number): Array<{ tier: Nati
       { tier: 'C', size: teamCount - 32 },
     ];
   }
-  if (teamCount >= 26) {
+  if (teamCount >= 30) {
     return [
       { tier: 'A', size: 16 },
       { tier: 'B', size: 12 },
@@ -85,7 +85,7 @@ export function getNationsLeagueTierSizes(teamCount: number): Array<{ tier: Nati
     ];
   }
   if (teamCount >= 9) {
-    const sizeA = teamCount === 10 ? 6 : 8;
+    const sizeA = teamCount <= 10 ? 6 : 8;
     return [
       { tier: 'A', size: sizeA },
       { tier: 'B', size: teamCount - sizeA },

@@ -510,4 +510,26 @@ describe('simulation delta round-trip', () => {
     expect(afterClear.players[playerA.id].residencyCountryId).toBeUndefined();
     expect(afterClear.players[playerA.id].residencySeasons).toBeUndefined();
   });
+
+  it('propagates season.regionalAlternateSquads through worker deltas and JSON storage', () => {
+    const workerState = makeMiniCareer('delta-regional-alt-squads');
+    const baseState = structuredClone(workerState);
+    const playerIds = Object.keys(workerState.players).slice(0, 3);
+
+    const checkpoint = captureStateCheckpoint(workerState);
+    currentSeason(workerState).regionalAlternateSquads = {
+      'nt:senior:country:kor': playerIds,
+    };
+
+    const delta = buildSimulationDelta(workerState, checkpoint)!;
+    expect(delta.regionalAlternateSquads).toEqual({
+      'nt:senior:country:kor': playerIds,
+    });
+
+    const { stored } = stripPlayerScalars(delta);
+    const replayed = applySimulationDelta(structuredClone(baseState), JSON.parse(JSON.stringify(stored)));
+    expect(currentSeason(replayed).regionalAlternateSquads).toEqual({
+      'nt:senior:country:kor': playerIds,
+    });
+  });
 });

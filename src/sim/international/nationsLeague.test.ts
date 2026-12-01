@@ -18,6 +18,7 @@ import {
 } from './competitions';
 import {
   advanceNationsLeagueStages,
+  getNationsLeagueTierSizes,
   initializeNationsLeagueForSeason,
   isNationsLeagueSeason,
 } from './nationsLeague';
@@ -413,5 +414,14 @@ describe('sim/international/nationsLeague', () => {
     const argWindow2Squad = [...state.nationalTeams!['nt:senior:country:arg'].squadPlayerIds];
     expect(argWindow2Squad).toContain('player:country:arg:29');
     expect(argWindow2Squad).not.toEqual(argWindow1Squad);
+  });
+
+  it('produces tier sizes >= 2 summing to teamCount for all counts 4..60', () => {
+    for (let count = 4; count <= 60; count += 1) {
+      const specs = getNationsLeagueTierSizes(count);
+      expect(specs.length).toBeGreaterThan(0);
+      expect(specs.every((s) => s.size >= 2)).toBe(true);
+      expect(specs.reduce((sum, s) => sum + s.size, 0)).toBe(count);
+    }
   });
 });

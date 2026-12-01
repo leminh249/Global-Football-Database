@@ -123,6 +123,7 @@ export interface StoredSimulationDelta {
   competitionClubs?: Record<CompetitionId, ClubId[]>;
   tournamentDraws?: Season['tournamentDraws'];
   tournamentHosts?: Season['tournamentHosts'];
+  regionalAlternateSquads?: Season['regionalAlternateSquads'];
   nationalTeams?: GameState['nationalTeams'];
   internationalCycle?: GameState['internationalCycle'];
   nationalCoachReviewedTournaments?: CompetitionId[];
@@ -628,6 +629,7 @@ export function buildSimulationDelta(
       || staffNationalTeamChanged
       || Boolean(season.tournamentDraws && Object.keys(season.tournamentDraws).length > 0)
       || Boolean(season.tournamentHosts && Object.keys(season.tournamentHosts).length > 0)
+      || Boolean(season.regionalAlternateSquads && Object.keys(season.regionalAlternateSquads).length > 0)
     );
   const reviewedTournamentsChanged =
     (season.nationalCoachReviewedTournaments?.length ?? 0) !== checkpoint.prevReviewedTournamentsLen;
@@ -655,6 +657,9 @@ export function buildSimulationDelta(
       : {}),
     ...(hasInternationalActivity && season.tournamentHosts
       ? { tournamentHosts: season.tournamentHosts }
+      : {}),
+    ...(hasInternationalActivity && season.regionalAlternateSquads
+      ? { regionalAlternateSquads: season.regionalAlternateSquads }
       : {}),
     ...(hasInternationalActivity && state.nationalTeams
       ? { nationalTeams: state.nationalTeams }
@@ -792,6 +797,9 @@ export function applySimulationDelta(
       : {}),
     ...(delta.tournamentHosts !== undefined
       ? { tournamentHosts: delta.tournamentHosts }
+      : {}),
+    ...(delta.regionalAlternateSquads !== undefined
+      ? { regionalAlternateSquads: delta.regionalAlternateSquads }
       : {}),
     ...(delta.nationalCoachReviewedTournaments !== undefined
       ? { nationalCoachReviewedTournaments: delta.nationalCoachReviewedTournaments }

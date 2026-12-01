@@ -2,7 +2,7 @@ import { INTERNATIONAL_BREAK_WEEKS } from '../../domain/constants';
 import { getAge } from '../../domain/format';
 import { currentSeason, getClubPlayers, getClubYouthPlayers, getClubStaff } from '../../domain/selectors';
 import { isNationalTeamId } from '../../domain/teams';
-import type { ClubId, Fixture, GameState, Player, PlayerId, Staff } from '../../domain/types';
+import type { ClubId, Fixture, GameState, Match, NationalTeamId, Player, PlayerId, Season, Staff } from '../../domain/types';
 import { isVarCompetition } from '../../domain/var';
 import {
   advanceNationsLeagueStages,
@@ -65,6 +65,42 @@ export interface ClubRosterBuckets {
   staff: Map<ClubId, ReturnType<typeof getClubStaff>>;
   referees: ReturnType<typeof Object.values<GameState['referees'][string]>>;
   calledUpIds?: Set<PlayerId>;
+  wcLineupsByTeam?: Map<NationalTeamId, Set<PlayerId>>;
+}
+
+function recordWorldCupMatchLineups(
+  index: Map<NationalTeamId, Set<PlayerId>>,
+  match: Match,
+): void {
+  if (match.competitionId !== 'competition:fifa-world-cup') return;
+  let homeSet = index.get(match.homeClubId);
+  if (!homeSet) {
+    homeSet = new Set<PlayerId>();
+    index.set(match.homeClubId, homeSet);
+  }
+  for (const pid of match.homeLineup.starters) homeSet.add(pid);
+  for (const pid of match.homeLineup.bench) homeSet.add(pid);
+
+  let awaySet = index.get(match.awayClubId);
+  if (!awaySet) {
+    awaySet = new Set<PlayerId>();
+    index.set(match.awayClubId, awaySet);
+  }
+  for (const pid of match.awayLineup.starters) awaySet.add(pid);
+  for (const pid of match.awayLineup.bench) awaySet.add(pid);
+}
+
+function getWorldCupLineupsByTeam(
+  season: Season,
+  buckets?: ClubRosterBuckets,
+): Map<NationalTeamId, Set<PlayerId>> {
+  if (buckets?.wcLineupsByTeam) return buckets.wcLineupsByTeam;
+  const index = new Map<NationalTeamId, Set<PlayerId>>();
+  for (const matchId in season.matches) {
+    recordWorldCupMatchLineups(index, season.matches[matchId]);
+  }
+  if (buckets) buckets.wcLineupsByTeam = index;
+  return index;
 }
 
 export function buildClubRosterBuckets(state: GameState, includeCalledUp = false): ClubRosterBuckets {
@@ -146,15 +182,9 @@ function simulateInternationalFixture(
       // Lock out the entire finalized World Cup squad (starters, bench, and reserves).
       for (const pid of nt.squadPlayerIds) lockedWorldCupIds.add(pid);
       if (fixtureSeason) {
-        for (const match of Object.values(fixtureSeason.matches)) {
-          if (match.competitionId !== 'competition:fifa-world-cup') continue;
-          if (match.homeClubId === nt.id) {
-            for (const pid of match.homeLineup.starters) lockedWorldCupIds.add(pid);
-            for (const pid of match.homeLineup.bench) lockedWorldCupIds.add(pid);
-          } else if (match.awayClubId === nt.id) {
-            for (const pid of match.awayLineup.starters) lockedWorldCupIds.add(pid);
-            for (const pid of match.awayLineup.bench) lockedWorldCupIds.add(pid);
-          }
+        const wcLineups = getWorldCupLineupsByTeam(fixtureSeason, buckets).get(nt.id);
+        if (wcLineups) {
+          for (const pid of wcLineups) lockedWorldCupIds.add(pid);
         }
       }
     }
@@ -230,7 +260,7 @@ function simulateInternationalFixture(
     return staff;
   };
 
-  return simulateMatch({
+  const result = simulateMatch({
     fixture,
     home: {
       club: buildNationalTeamClubAdapter(state, homeNt),
@@ -259,6 +289,10 @@ function simulateInternationalFixture(
     varEnabled: true,
     isInternational: true,
   });
+  if (buckets?.wcLineupsByTeam) {
+    recordWorldCupMatchLineups(buckets.wcLineupsByTeam, result.match);
+  }
+  return result;
 }
 
 export function simulateFixture(

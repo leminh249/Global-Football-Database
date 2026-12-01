@@ -1058,6 +1058,30 @@ export function buildRegionalAlternateSquadsForSeason(state: GameState, season: 
   season.regionalAlternateSquads = season.regionalAlternateSquads ?? {};
   const claimedAlt = new Set<PlayerId>();
 
+  const wcLineupsByTeam = new Map<NationalTeamId, Set<PlayerId>>();
+  for (const matchId in season.matches) {
+    const match = season.matches[matchId];
+    if (match.competitionId !== 'competition:fifa-world-cup') continue;
+    if (overlappingTeams.has(match.homeClubId)) {
+      let set = wcLineupsByTeam.get(match.homeClubId);
+      if (!set) {
+        set = new Set<PlayerId>();
+        wcLineupsByTeam.set(match.homeClubId, set);
+      }
+      for (const pid of match.homeLineup.starters) set.add(pid);
+      for (const pid of match.homeLineup.bench) set.add(pid);
+    }
+    if (overlappingTeams.has(match.awayClubId)) {
+      let set = wcLineupsByTeam.get(match.awayClubId);
+      if (!set) {
+        set = new Set<PlayerId>();
+        wcLineupsByTeam.set(match.awayClubId, set);
+      }
+      for (const pid of match.awayLineup.starters) set.add(pid);
+      for (const pid of match.awayLineup.bench) set.add(pid);
+    }
+  }
+
   for (const teamId of [...overlappingTeams].sort()) {
     const nt = state.nationalTeams[teamId];
     if (!nt?.active) continue;
@@ -1065,15 +1089,9 @@ export function buildRegionalAlternateSquadsForSeason(state: GameState, season: 
     // Hard exclusion: never reuse any finalized World Cup squad player (starters, bench, or reserves)
     // or any player called up by another country.
     const hardExcluded = new Set<PlayerId>(nt.squadPlayerIds);
-    for (const match of Object.values(season.matches)) {
-      if (match.competitionId !== 'competition:fifa-world-cup') continue;
-      if (match.homeClubId === teamId) {
-        for (const pid of match.homeLineup.starters) hardExcluded.add(pid);
-        for (const pid of match.homeLineup.bench) hardExcluded.add(pid);
-      } else if (match.awayClubId === teamId) {
-        for (const pid of match.awayLineup.starters) hardExcluded.add(pid);
-        for (const pid of match.awayLineup.bench) hardExcluded.add(pid);
-      }
+    const wcLineups = wcLineupsByTeam.get(teamId);
+    if (wcLineups) {
+      for (const pid of wcLineups) hardExcluded.add(pid);
     }
     for (const pid of claimedAlt) hardExcluded.add(pid);
     for (const other of Object.values(state.nationalTeams)) {
