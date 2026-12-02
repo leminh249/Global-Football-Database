@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ClubLogo } from '../../components/domain';
+import { ClubLogo, NationalTeamLogo } from '../../components/domain';
 import { Badge } from '../../components/ui';
 import { cn, formatDate } from '../../domain/format';
+import { isNationalTeamId } from '../../domain/teams';
 import type { ClubId, CompetitionId, Fixture, FixtureStage, GameState, Season } from '../../domain/types';
 import { getMatchWinner } from '../../sim/match/knockout';
-import { getClubDisplay } from '../display';
+import { getClubDisplay, getCountryDisplay } from '../display';
 
 type KnockoutStage = Exclude<FixtureStage, 'league_phase'>;
 
@@ -132,6 +133,7 @@ function ClubRow({
   singleLeg: boolean;
 }) {
   const club = getClubDisplay(game, clubId);
+  const nt = isNationalTeamId(clubId) ? game.nationalTeams?.[clubId] : undefined;
 
   return (
     <div
@@ -141,7 +143,15 @@ function ClubRow({
       )}
     >
       <div className="flex min-w-0 items-center gap-3">
-        <ClubLogo club={club} size={24} />
+        {nt ? (
+          <NationalTeamLogo
+            country={getCountryDisplay(game, nt.countryId)}
+            tier={nt.tier}
+            size={24}
+          />
+        ) : (
+          <ClubLogo club={club} size={24} />
+        )}
         <span
           className={cn(
             'truncate text-base',

@@ -53,6 +53,8 @@ export function reviewNationalCoachesInWindow(
     departing.set(teamId, previous);
   }
 
+  const wcParticipants = new Set<NationalTeamId>(season.competitionClubs['competition:fifa-world-cup'] ?? []);
+
   for (const competitionId of Object.keys(season.continentalStages).sort()) {
     if (reviewed.has(competitionId) || season.continentalStages[competitionId] !== 'complete') continue;
     const comp = state.competitions[competitionId];
@@ -65,8 +67,13 @@ export function reviewNationalCoachesInWindow(
     const fixtures = tournamentFixtures.get(competitionId) ?? [];
     if (fixtures.length === 0 || fixtures.some((fixture) => fixture.status !== 'completed')) continue;
     const participants = new Set(fixtures.flatMap((fixture) => [fixture.homeClubId, fixture.awayClubId]));
+    const isNonWcSeniorCup =
+      type === 'international_regional'
+      || (type === 'international_tournament' && competitionId !== 'competition:fifa-world-cup');
 
     for (const teamId of [...participants].sort()) {
+      // Head coach managed the World Cup while the assistant led the overlapping regional/continental cup.
+      if (isNonWcSeniorCup && wcParticipants.has(teamId)) continue;
       const team = state.nationalTeams[teamId];
       if (!team) continue;
       const honor = team.honors.find((entry) => entry.seasonId === season.id && entry.competitionId === competitionId);

@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   BackButton,
@@ -27,9 +27,6 @@ import { getOverallRating } from '../../domain/ratings';
 import { isNationalTeamId } from '../../domain/teams';
 import {
   currentSeason,
-  getClubPayroll,
-  getClubPlayers,
-  getClubYouthPlayers,
   getClubStaff,
 } from '../../domain/selectors';
 import type {
@@ -204,13 +201,21 @@ function ClubFixtures({
   season: Season;
 }) {
   const [competitionId, setCompetitionId] = useState('all');
-  const fixtures = season.fixtures
-    .filter((fixture) => fixture.homeClubId === club.id || fixture.awayClubId === club.id)
-    .sort((a, b) => a.week - b.week || a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
-  const competitionIds = [...new Set(fixtures.map((fixture) => fixture.competitionId))].sort();
-  const filtered = competitionId === 'all'
-    ? fixtures
-    : fixtures.filter((fixture) => fixture.competitionId === competitionId);
+  const fixtures = useMemo(
+    () =>
+      season.fixtures
+        .filter((fixture) => fixture.homeClubId === club.id || fixture.awayClubId === club.id)
+        .sort((a, b) => a.week - b.week || a.date.localeCompare(b.date) || a.id.localeCompare(b.id)),
+    [season.fixtures, club.id],
+  );
+  const competitionIds = useMemo(
+    () => [...new Set(fixtures.map((fixture) => fixture.competitionId))].sort(),
+    [fixtures],
+  );
+  const filtered = useMemo(
+    () => (competitionId === 'all' ? fixtures : fixtures.filter((fixture) => fixture.competitionId === competitionId)),
+    [fixtures, competitionId],
+  );
 
   const columns: Array<DataTableColumn<Fixture>> = [
     { key: 'week', header: 'Week', align: 'right', render: (fixture) => fixture.week },
@@ -324,13 +329,17 @@ function ClubHistory({
   game: GameState;
   club: Club;
 }) {
-  const history = getClubSeasonHistory(game, club.id);
-  const honors = getClubHonors(game, club.id);
-  const promotions = [...club.promotionHistory].sort((a, b) => {
-    const aYear = game.seasons.find((season) => season.id === a.seasonId)?.year ?? 0;
-    const bYear = game.seasons.find((season) => season.id === b.seasonId)?.year ?? 0;
-    return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
-  });
+  const history = useMemo(() => getClubSeasonHistory(game, club.id), [game, club.id]);
+  const honors = useMemo(() => getClubHonors(game, club.id), [game, club.id]);
+  const promotions = useMemo(
+    () =>
+      [...club.promotionHistory].sort((a, b) => {
+        const aYear = game.seasons.find((season) => season.id === a.seasonId)?.year ?? 0;
+        const bYear = game.seasons.find((season) => season.id === b.seasonId)?.year ?? 0;
+        return bYear - aYear || a.seasonId.localeCompare(b.seasonId);
+      }),
+    [club.promotionHistory, game.seasons],
+  );
 
   return (
     <div className="space-y-5">
@@ -423,8 +432,12 @@ function StaffCard({
   club: Club;
   season: Season;
 }) {
-  const staff = getClubStaff(game.staff, club.id)
-    .sort((a, b) => (a.role === b.role ? a.displayName.localeCompare(b.displayName) : a.role === 'head_coach' ? -1 : 1));
+  const staff = useMemo(
+    () =>
+      getClubStaff(game.staff, club.id)
+        .sort((a, b) => (a.role === b.role ? a.displayName.localeCompare(b.displayName) : a.role === 'head_coach' ? -1 : 1)),
+    [game.staff, club.id],
+  );
 
   return (
     <Card title="Staff">
@@ -469,7 +482,10 @@ function ClubPrizeEstimate({
   club: Club;
   season: Season;
 }) {
-  const { rows, total } = estimateClubSeasonPrizes(game, club.id, season);
+  const { rows, total } = useMemo(
+    () => estimateClubSeasonPrizes(game, club.id, season),
+    [game, club.id, season],
+  );
   const columns: Array<DataTableColumn<ClubPrizeRow>> = [
     { key: 'competition', header: 'Competition', render: (row) => row.competitionName },
     { key: 'quality', header: 'Quality', render: (row) => row.quality },
@@ -519,6 +535,33 @@ export function ClubPage() {
   const game = useCareerStore((state) => state.career);
   const club = game && clubId ? game.clubs[clubId] ?? null : null;
 
+  const { players, youthPlayers, averageOverall, payroll } = useMemo(() => {
+    if (!game || !club) {
+      return { players: [] as Player[], youthPlayers: [] as Player[], averageOverall: 0, payroll: 0 };
+    }
+    const senior: Player[] = [];
+    const youth: Player[] = [];
+    let ovrSum = 0;
+    let payrollSum = 0;
+    for (const id in game.players) {
+      const player = game.players[id];
+      if (player.clubId !== club.id || player.retired) continue;
+      if (player.squad === 'u19') {
+        youth.push(player);
+      } else if ((player.squad ?? 'senior') === 'senior') {
+        senior.push(player);
+        ovrSum += getOverallRating(player);
+        payrollSum += player.salary;
+      }
+    }
+    return {
+      players: senior,
+      youthPlayers: youth,
+      averageOverall: senior.length === 0 ? 0 : Math.round(ovrSum / senior.length),
+      payroll: payrollSum,
+    };
+  }, [game, club]);
+
   if (!game) return null;
 
   const rawTab = searchParams.get('tab');
@@ -554,12 +597,6 @@ export function ClubPage() {
   const nextCompetition = club.nextCompetitionId
     ? game.competitions[club.nextCompetitionId] ?? null
     : null;
-  const players = getClubPlayers(game.players, club.id);
-  const youthPlayers = getClubYouthPlayers(game.players, club.id);
-  const averageOverall = players.length === 0
-    ? 0
-    : Math.round(players.reduce((total, player) => total + getOverallRating(player), 0) / players.length);
-  const payroll = getClubPayroll(game.players, club.id);
 
   return (
     <div className="space-y-6">

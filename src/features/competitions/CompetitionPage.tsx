@@ -1085,12 +1085,21 @@ function ScorerTable({
       render: (row) => {
         if (!row.clubId) return <span className="whitespace-nowrap text-[var(--muted)]">Free agent</span>;
         const club = getClubDisplay(game, row.clubId);
+        const nt = isNationalTeamId(row.clubId) ? game.nationalTeams?.[row.clubId] : undefined;
         return (
           <Link
             to={getTeamHref(row.clubId)}
             className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
-            <ClubLogo club={club} size={20} />
+            {nt ? (
+              <NationalTeamLogo
+                country={getCountryDisplay(game, nt.countryId)}
+                tier={nt.tier}
+                size={20}
+              />
+            ) : (
+              <ClubLogo club={club} size={20} />
+            )}
             <span>{club.shortName}</span>
           </Link>
         );

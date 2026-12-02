@@ -3,6 +3,7 @@ import { FORMATION_SLOTS } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import { currentSeason, getEmploymentSeasonYear } from '../../domain/selectors';
 import type {
+  Club,
   Country,
   CountryId,
   Formation,
@@ -23,6 +24,12 @@ type StaffRole = Staff['role'];
 
 const FORMATIONS = Object.keys(FORMATION_SLOTS) as Formation[];
 const STYLES: readonly Staff['style'][] = ['attacking', 'balanced', 'defensive'];
+
+let cachedNamePools: Record<CountryId, NamePool> | null = null;
+function getReadOnlyNamePools(): Record<CountryId, NamePool> {
+  if (!cachedNamePools) cachedNamePools = loadNamePools();
+  return cachedNamePools;
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -95,6 +102,7 @@ function generateNationalStaffMember(
   role: StaffRole,
   nationalityId: CountryId,
   namePools: Record<CountryId, NamePool>,
+  clubs: Club[],
   rng: Rng,
   seasonYear: number,
 ): Staff {
@@ -139,7 +147,30 @@ function generateNationalStaffMember(
     contractUntilSeason: seasonYear + rng.int(2, 4),
     clubHistory: [],
     nationalTeamHistory: [{ seasonId, nationalTeamId: team.id, role }],
-  }, Object.values(state.clubs), createRng(`${state.seed}:staff-history:${id}`), seasonYear, state.countries);
+  }, clubs, createRng(`${state.seed}:staff-history:${id}`), seasonYear, state.countries);
+}
+
+interface HireableBuckets {
+  freeAgents: Map<string, Staff[]>;
+  clubStaff: Map<string, Staff[]>;
+}
+
+function buildHireableBuckets(
+  state: GameState,
+  excludedIds: ReadonlySet<StaffId>,
+): HireableBuckets {
+  const freeAgents = new Map<string, Staff[]>();
+  const clubStaff = new Map<string, Staff[]>();
+  for (const id in state.staff) {
+    const member = state.staff[id];
+    if (member.retired || member.nationalTeamId || excludedIds.has(member.id)) continue;
+    const key = `${member.role}:${member.nationalityId}`;
+    const target = member.clubId === null ? freeAgents : clubStaff;
+    const list = target.get(key);
+    if (list) list.push(member);
+    else target.set(key, [member]);
+  }
+  return { freeAgents, clubStaff };
 }
 
 function tryHireExistingStaff(
@@ -147,32 +178,23 @@ function tryHireExistingStaff(
   team: NationalTeam,
   role: StaffRole,
   targetNationalityId: CountryId,
+  namePools: Record<CountryId, NamePool>,
+  clubs: Club[],
+  buckets: HireableBuckets,
   rng: Rng,
   seasonYear: number,
-  excludedIds: ReadonlySet<StaffId>,
 ): Staff | null {
-  const candidates: Staff[] = [];
-  const clubCandidates: Staff[] = [];
-
-  for (const id in state.staff) {
-    const member = state.staff[id];
-    if (member.retired || member.role !== role) continue;
-    if (excludedIds.has(member.id) || member.nationalTeamId) continue;
-    if (member.nationalityId !== targetNationalityId) continue;
-
-    if (member.clubId === null) {
-      candidates.push(member);
-    } else {
-      clubCandidates.push(member);
-    }
+  const bucketKey = `${role}:${targetNationalityId}`;
+  const rawFree = buckets.freeAgents.get(bucketKey);
+  const candidates = rawFree ? rawFree.filter((m) => !m.retired && !m.nationalTeamId && m.clubId === null) : [];
+  let chosen: Staff | null = null;
+  if (candidates.length > 0) {
+    chosen = rng.pick(candidates);
+  } else {
+    const rawClub = buckets.clubStaff.get(bucketKey);
+    const clubCandidates = rawClub ? rawClub.filter((m) => !m.retired && !m.nationalTeamId && m.clubId !== null) : [];
+    if (clubCandidates.length > 0) chosen = rng.pick(clubCandidates);
   }
-
-  const chosen =
-    candidates.length > 0
-      ? rng.pick(candidates)
-      : clubCandidates.length > 0
-        ? rng.pick(clubCandidates)
-        : null;
   if (!chosen) return null;
 
   const previousClubId = chosen.clubId;
@@ -199,7 +221,6 @@ function tryHireExistingStaff(
     const club = state.clubs[previousClubId];
     if (club && state.countries[club.countryId]) {
       const clubCountry = state.countries[club.countryId];
-      const namePools = loadNamePools();
       const pool = namePools[club.countryId] ?? Object.values(namePools)[0];
       const name = generatePersonName(clubCountry, pool, rng);
       const baseId = `staff:${club.id.replace('club:', '')}-${role === 'head_coach' ? 'head' : 'assistant'}-rep`;
@@ -209,7 +230,7 @@ function tryHireExistingStaff(
         repId = `${baseId}-${idx}`;
         idx += 1;
       }
-      state.staff[repId] = seedPreCareerStaffHistory({
+      const replacement = seedPreCareerStaffHistory({
         id: repId,
         clubId: club.id,
         nationalTeamId: null,
@@ -232,7 +253,12 @@ function tryHireExistingStaff(
         salary: Math.max(15_000, Math.round((club.wageBudget * (role === 'head_coach' ? 0.02 : 0.01)) / 1000) * 1000),
         contractUntilSeason: seasonYear + rng.int(1, 3),
         clubHistory: [{ seasonId, clubId: club.id, role }],
-      }, Object.values(state.clubs).filter(candidate => candidate.id !== club.id), createRng(`${state.seed}:staff-history:${repId}`), seasonYear, state.countries);
+      }, clubs, createRng(`${state.seed}:staff-history:${repId}`), seasonYear, state.countries);
+      state.staff[repId] = replacement;
+      const repKey = `${role}:${clubCountry.id}`;
+      const repList = buckets.clubStaff.get(repKey);
+      if (repList) repList.push(replacement);
+      else buckets.clubStaff.set(repKey, [replacement]);
     }
   }
 
@@ -247,7 +273,6 @@ export function ensureNationalTeamStaff(
 ): void {
   if (!state.nationalTeams) return;
   seasonYear = Math.max(seasonYear, getEmploymentSeasonYear(currentSeason(state)));
-  const namePools = loadNamePools();
 
   const teams = Object.values(state.nationalTeams).sort((a, b) =>
     a.id.localeCompare(b.id),
@@ -274,6 +299,12 @@ export function ensureNationalTeamStaff(
     }
   }
 
+  if (slots.length === 0) return;
+
+  const namePools = getReadOnlyNamePools();
+  const clubs = Object.values(state.clubs);
+  const buckets = buildHireableBuckets(state, excludedStaffIds);
+
   const eligible = slots.filter(
     (slot) => getNationalCoachPolicy(state.countries[slot.team.countryId]).foreignBias > 0,
   ).length;
@@ -288,11 +319,11 @@ export function ensureNationalTeamStaff(
 
     let hired: Staff | null = null;
     if (rng.chance(0.5)) {
-      hired = tryHireExistingStaff(state, slot.team, slot.role, targetNat, rng, seasonYear, excludedStaffIds);
+      hired = tryHireExistingStaff(state, slot.team, slot.role, targetNat, namePools, clubs, buckets, rng, seasonYear);
     }
     if (!hired) {
       hired = generateNationalStaffMember(
-        state, slot.team, slot.role, targetNat, namePools, rng, seasonYear,
+        state, slot.team, slot.role, targetNat, namePools, clubs, rng, seasonYear,
       );
       state.staff[hired.id] = hired;
     }

@@ -89,11 +89,15 @@ export function getFeaturedUpcomingMatches(
   );
   let targetWeek = week;
   if (candidates.length === 0) {
-    const futureWeeks = season.fixtures
-      .filter((fixture) => fixture.status === 'scheduled' && fixture.week >= week)
-      .map((fixture) => fixture.week);
-    if (futureWeeks.length === 0) return [];
-    targetWeek = Math.min(...futureWeeks);
+    let minFutureWeek = Infinity;
+    for (let i = 0; i < season.fixtures.length; i += 1) {
+      const fixture = season.fixtures[i];
+      if (fixture.status === 'scheduled' && fixture.week >= week && fixture.week < minFutureWeek) {
+        minFutureWeek = fixture.week;
+      }
+    }
+    if (minFutureWeek === Infinity) return [];
+    targetWeek = minFutureWeek;
     candidates = season.fixtures.filter(
       (fixture) => fixture.status === 'scheduled' && fixture.week === targetWeek,
     );
@@ -149,8 +153,12 @@ export function resolveFocusLeagueId(
 }
 
 export function getLatestPlayedWeek(season: Season): number | null {
-  const weeks = Object.values(season.matches).map((match) => match.week);
-  return weeks.length === 0 ? null : Math.max(...weeks);
+  let maxWeek = -1;
+  for (const id in season.matches) {
+    const week = season.matches[id].week;
+    if (week > maxWeek) maxWeek = week;
+  }
+  return maxWeek < 0 ? null : maxWeek;
 }
 
 function matchStrength(game: GameState, match: Match): number {
@@ -167,9 +175,13 @@ function compareMatches(game: GameState, a: Match, b: Match): number {
 export function getLeadMatch(game: GameState, season: Season): Match | null {
   const week = getLatestPlayedWeek(season);
   if (week === null) return null;
-  return Object.values(season.matches)
-    .filter((match) => match.week === week)
-    .sort((a, b) => compareMatches(game, a, b))[0] ?? null;
+  let best: Match | null = null;
+  for (const id in season.matches) {
+    const match = season.matches[id];
+    if (match.week !== week) continue;
+    if (!best || compareMatches(game, match, best) < 0) best = match;
+  }
+  return best;
 }
 
 export function getWeekResults(
@@ -179,10 +191,12 @@ export function getWeekResults(
   excludeMatchId: MatchId | null,
   limit: number,
 ): Match[] {
-  return Object.values(season.matches)
-    .filter((match) => match.week === week && match.id !== excludeMatchId)
-    .sort((a, b) => compareMatches(game, a, b))
-    .slice(0, limit);
+  const matches: Match[] = [];
+  for (const id in season.matches) {
+    const match = season.matches[id];
+    if (match.week === week && match.id !== excludeMatchId) matches.push(match);
+  }
+  return matches.sort((a, b) => compareMatches(game, a, b)).slice(0, limit);
 }
 
 export function getMatchScorers(game: GameState, match: Match): string[] {
@@ -228,11 +242,20 @@ export function writeStoredFocusLeague(id: CompetitionId): void {
 
 export function buildDashboardModel(game: GameState, storedFocusId: string | null): DashboardModel {
   const season = currentSeason(game);
-  const latestWeek = getLatestPlayedWeek(season);
-  const leadMatch = getLeadMatch(game, season);
-  const results = latestWeek === null
-    ? []
-    : getWeekResults(game, season, latestWeek, leadMatch?.id ?? null, 4);
+  let latestWeek: number | null = null;
+  let latestMatches: Match[] = [];
+  for (const id in season.matches) {
+    const match = season.matches[id];
+    if (latestWeek === null || match.week > latestWeek) {
+      latestWeek = match.week;
+      latestMatches = [match];
+    } else if (match.week === latestWeek) {
+      latestMatches.push(match);
+    }
+  }
+  latestMatches.sort((a, b) => compareMatches(game, a, b));
+  const leadMatch = latestMatches[0] ?? null;
+  const results = leadMatch ? latestMatches.slice(1, 5) : [];
 
   const featured = getFeaturedUpcomingMatches(game, season, season.currentWeek, 7);
   const leadFixture = leadMatch ? null : featured[0] ?? null;

@@ -13,6 +13,7 @@ import { encodeWorldState } from '../lib/syncEncoder';
 import {
   clearWorldCloudMeta,
   getWorldRecord,
+  getWorldSummary,
   listSavedWorlds,
   markWorldCloudSynced,
   saveWorld,
@@ -299,7 +300,7 @@ async function enqueueWorldSync(worldId: string): Promise<void> {
   // A 409 stops automatic retries for that world until an explicit action.
   if (useCloudStore.getState().statusByWorld[worldId] === 'conflict') return;
 
-  const record = await getWorldRecord(worldId);
+  const record = await getWorldSummary(worldId);
   if (!record) return;
   if (record.cloudUserId !== undefined && record.cloudUserId !== user.id) {
     updateStatus(worldId, 'blocked-account');

@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import type { Club, GameState, Season } from '../../domain/types';
-import { makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makeSeason } from '../../test/fixtures';
+import type { Club, GameState, NationalTeam, Season } from '../../domain/types';
+import { makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makeSeason } from '../../test/fixtures';
 import { KnockoutBracket } from './KnockoutBracket';
 
 const COMPETITION_ID = 'competition:test-cup';
@@ -240,5 +240,54 @@ describe('KnockoutBracket', () => {
 
     expect(screen.getByText('Single match; level after 90 minutes goes to extra time and penalties.')).toBeTruthy();
     expect(screen.getByText('Play-off fixtures appear after the confederation qualifiers conclude.')).toBeTruthy();
+  });
+
+  it('renders NationalTeamLogo with rounded flagcdn styling for national teams in knockout ties', () => {
+    const bra = makeCountry({ id: 'country:bra', name: 'Brazil', code: 'BRA', flagCode: 'br', confederation: 'CONMEBOL' });
+    const fra = makeCountry({ id: 'country:fra', name: 'France', code: 'FRA', flagCode: 'fr', confederation: 'UEFA' });
+    const braNt: NationalTeam = {
+      id: 'nt:senior:country:bra', countryId: bra.id, tier: 'senior', active: true,
+      strengthTier: 'strong', fifaRank: 1, previousFifaRank: 1, fifaPoints: 1800,
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const fraNt: NationalTeam = {
+      id: 'nt:senior:country:fra', countryId: fra.id, tier: 'senior', active: true,
+      strengthTier: 'strong', fifaRank: 2, previousFifaRank: 2, fifaPoints: 1790,
+      headCoachId: null, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+    };
+    const wc = makeCompetition({
+      id: 'competition:fifa-world-cup', name: 'FIFA World Cup',
+      type: 'international_tournament', format: 'world_cup_32',
+    });
+    const finalFixture = makeFixture({
+      id: 'fixture:wc-final', competitionId: wc.id, stage: 'final', round: 1, leg: null,
+      homeClubId: braNt.id, awayClubId: fraNt.id, isInternational: true,
+    });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [wc.id]: [braNt.id, fraNt.id] },
+      fixtures: [finalFixture],
+    });
+    const game = makeGameState({
+      countries: { [bra.id]: bra, [fra.id]: fra },
+      competitions: { [wc.id]: wc },
+      nationalTeams: { [braNt.id]: braNt, [fraNt.id]: fraNt },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={wc.id} />
+      </MemoryRouter>,
+    );
+
+    const braFlag = screen.getByRole('img', { name: 'Brazil' });
+    const fraFlag = screen.getByRole('img', { name: 'France' });
+    expect(braFlag.getAttribute('src')).toContain('flagcdn.com');
+    expect(braFlag.className).toContain('rounded-[4px]');
+    expect(braFlag.className).toContain('object-cover');
+    expect(fraFlag.className).toContain('rounded-[4px]');
+    expect(fraFlag.className).toContain('object-cover');
   });
 });

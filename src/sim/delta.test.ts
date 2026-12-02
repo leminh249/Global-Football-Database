@@ -532,4 +532,34 @@ describe('simulation delta round-trip', () => {
       'nt:senior:country:kor': playerIds,
     });
   });
+
+  it('propagates existing players attributes, value, and squad promotions across rollover deltas', () => {
+    const workerState = makeMiniCareer('delta-rollover-attrs');
+    const baseState = structuredClone(workerState);
+    const players = Object.values(workerState.players);
+    const senior = players.find((p) => p.squad === 'senior')!;
+    const youth = players.find((p) => p.squad !== 'senior')!;
+    expect(youth).toBeDefined();
+
+    const checkpoint = captureStateCheckpoint(workerState);
+    senior.attributes = { ...senior.attributes, pace: Math.min(99, senior.attributes.pace + 3), shooting: Math.max(1, senior.attributes.shooting - 2) };
+    senior.value = senior.value + 5_000_000;
+    youth.squad = 'senior';
+
+    const newSeason = makeSeason({ id: 'season:2026-27', year: 2026, currentWeek: 1 });
+    const rollover = {
+      newSeason,
+      countries: workerState.countries,
+      competitions: workerState.competitions,
+      clubs: workerState.clubs,
+      staff: workerState.staff,
+      referees: workerState.referees,
+    };
+    const delta = buildSimulationDelta(workerState, checkpoint, rollover)!;
+    const replayed = applySimulationDelta(structuredClone(baseState), delta);
+
+    expect(replayed.players[senior.id].attributes).toEqual(senior.attributes);
+    expect(replayed.players[senior.id].value).toBe(senior.value);
+    expect(replayed.players[youth.id].squad).toBe('senior');
+  });
 });

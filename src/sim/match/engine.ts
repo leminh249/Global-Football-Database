@@ -19,9 +19,10 @@ import type {
 import { weightedPick, type Rng } from '../rng';
 import { selectLineup } from './lineup';
 import {
+  computeSideDuelAverage,
+  getDuelBiasFromAverages,
   getPlayerStaminaDrain,
   getTeamPlaystyleProfile,
-  getTeamDuelBias,
   type PlaystyleProfile,
 } from './profiles';
 import { calculateTeamStrength, type InternationalStrengthContext } from './strength';
@@ -62,6 +63,7 @@ interface SideState {
   lineup: Lineup;
   coachStyle: Staff['style'];
   profile: PlaystyleProfile;
+  duelAverage: number | undefined;
   initialAvgFitness: number;
   active: Player[];
   activeMins: number[];
@@ -162,6 +164,7 @@ function startSide(
     lineup,
     coachStyle,
     profile: getTeamPlaystyleProfile(club, active, countries),
+    duelAverage: computeSideDuelAverage(active),
     initialAvgFitness: Math.max(25, averageFitness(active)),
     active,
     activeMins: active.map(() => 0),
@@ -367,6 +370,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     }
     side.injured.delete(playerId);
     side.profile = getTeamPlaystyleProfile(side.club, side.active, input.countries);
+    side.duelAverage = computeSideDuelAverage(side.active);
     if (removed?.position === 'GK' || side.emergencyKeeperId === playerId) {
       handleKeeperLoss(side, minute);
     }
@@ -726,6 +730,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     side.enteredAsSub.add(onId);
     side.injured.delete(offId);
     side.profile = getTeamPlaystyleProfile(side.club, side.active, input.countries);
+    side.duelAverage = computeSideDuelAverage(side.active);
     if (incoming.position === 'GK') side.emergencyKeeperId = null;
     pushEvent({
       minute,
@@ -884,7 +889,7 @@ export function simulateMatch(input: MatchSimulationInput): MatchSimulationResul
     const attDefDiff = effAtt - effDef;
     const shotChance = clamp(
       0.22 + attDefDiff / 250 + attacking.profile.shotTempoBias - defending.profile.defensiveStructureBias
-        + getTeamDuelBias(attacking.active, defending.active),
+        + getDuelBiasFromAverages(attacking.duelAverage, defending.duelAverage),
       0.05,
       0.42,
     );

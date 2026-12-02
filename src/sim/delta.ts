@@ -103,6 +103,12 @@ export interface RolloverDelta {
   internationalCycle?: GameState['internationalCycle'];
   awards?: GameState['awards'];
   teamOfTournament?: GameState['teamOfTournament'];
+  /** Packed post-rollover attributes (8 uint8/player) for pre-rollover players. */
+  playerAttributes?: Uint8Array;
+  /** Packed post-rollover transfer values (1 float64/player) for pre-rollover players. */
+  playerValues?: Float64Array;
+  /** Packed post-rollover squads (0=senior, 1=u19) for pre-rollover players. */
+  playerSquads?: Uint8Array;
 }
 
 export interface StoredSimulationDelta {
@@ -636,6 +642,29 @@ export function buildSimulationDelta(
   const reviewedWindowsChanged =
     (season.nationalCoachReviewedWindows?.length ?? 0) !== checkpoint.prevReviewedWindowsLen;
 
+  let rolloverWithPlayers: RolloverDelta | undefined = rollover;
+  if (rollover && currentPlayerIds) {
+    const playerAttributes = new Uint8Array(n * 8);
+    const playerValues = new Float64Array(n);
+    const playerSquads = new Uint8Array(n);
+    for (let i = 0; i < n; i += 1) {
+      const player = state.players[checkpoint.playerIds[i]];
+      const a = player.attributes;
+      const base = i * 8;
+      playerAttributes[base] = a.pace;
+      playerAttributes[base + 1] = a.shooting;
+      playerAttributes[base + 2] = a.passing;
+      playerAttributes[base + 3] = a.dribbling;
+      playerAttributes[base + 4] = a.defending;
+      playerAttributes[base + 5] = a.physical;
+      playerAttributes[base + 6] = a.goalkeeping;
+      playerAttributes[base + 7] = a.potential;
+      playerValues[i] = player.value;
+      playerSquads[i] = player.squad === 'u19' ? 1 : 0;
+    }
+    rolloverWithPlayers = { ...rollover, playerAttributes, playerValues, playerSquads };
+  }
+
   return {
     seasonId: season.id,
     currentWeek: season.currentWeek,
@@ -682,10 +711,10 @@ export function buildSimulationDelta(
     playerPatches,
     playerFloats,
     playerInts,
-    ...(rollover && currentPlayerIds
+    ...(rolloverWithPlayers && currentPlayerIds
       ? {
           appendedPlayers: currentPlayerIds.slice(n).map((id) => state.players[id]),
-          rollover,
+          rollover: rolloverWithPlayers,
         }
       : {}),
   };
@@ -822,6 +851,32 @@ export function applySimulationDelta(
   const nextReferees = hasRefereeUpdates
     ? { ...base.referees, ...delta.updatedReferees }
     : base.referees;
+
+  const rolloverAttrs = delta.rollover?.playerAttributes;
+  const rolloverValues = delta.rollover?.playerValues;
+  const rolloverSquads = delta.rollover?.playerSquads;
+  if (rolloverAttrs && rolloverValues && rolloverSquads) {
+    let idx = 0;
+    const count = rolloverValues.length;
+    for (const id in base.players) {
+      if (idx >= count) break;
+      const player = base.players[id];
+      const baseOff = idx * 8;
+      player.attributes = {
+        pace: rolloverAttrs[baseOff],
+        shooting: rolloverAttrs[baseOff + 1],
+        passing: rolloverAttrs[baseOff + 2],
+        dribbling: rolloverAttrs[baseOff + 3],
+        defending: rolloverAttrs[baseOff + 4],
+        physical: rolloverAttrs[baseOff + 5],
+        goalkeeping: rolloverAttrs[baseOff + 6],
+        potential: rolloverAttrs[baseOff + 7],
+      };
+      player.value = rolloverValues[idx];
+      player.squad = rolloverSquads[idx] === 1 ? 'u19' : 'senior';
+      idx += 1;
+    }
+  }
 
   if (delta.appendedPlayers) {
     for (const player of delta.appendedPlayers) base.players[player.id] = player;

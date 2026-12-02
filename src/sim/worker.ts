@@ -222,6 +222,19 @@ export function createWorkerWireHandler(
 
     heldState = response.state;
     if (response.delta) {
+      const transfer: Transferable[] = [
+        response.delta.playerFloats.buffer,
+        response.delta.playerInts.buffer,
+      ];
+      if (response.delta.rollover?.playerAttributes) {
+        transfer.push(response.delta.rollover.playerAttributes.buffer);
+      }
+      if (response.delta.rollover?.playerValues) {
+        transfer.push(response.delta.rollover.playerValues.buffer);
+      }
+      if (response.delta.rollover?.playerSquads) {
+        transfer.push(response.delta.rollover.playerSquads.buffer);
+      }
       return {
         message: {
           id: response.id,
@@ -229,7 +242,7 @@ export function createWorkerWireHandler(
           delta: response.delta,
           ...(response.transfers ? { transfers: response.transfers } : {}),
         },
-        transfer: [response.delta.playerFloats.buffer, response.delta.playerInts.buffer],
+        transfer,
       };
     }
     if (checkpoint) {

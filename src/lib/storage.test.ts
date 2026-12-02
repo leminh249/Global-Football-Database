@@ -648,4 +648,70 @@ describe('world revision and cloud metadata', () => {
     expect(await getWorldRecord('keep-world')).not.toBeNull();
     expect(await getActiveWorldId()).toBe('keep-world');
   });
+
+  it('replays incremental deltas in getWorldRecord and preserves advanced revision in markWorldCloudSynced', async () => {
+    const state = career('inc-cloud');
+    await saveWorld('inc-cloud', 'Inc Cloud', state);
+
+    const cp = captureStateCheckpoint(state);
+    state.seasons[0].currentWeek = 2;
+    const player = Object.values(state.players)[0];
+    player.fitness = 77;
+    const delta = buildSimulationDelta(state, cp)!;
+    const savedSummary = await saveWorld('inc-cloud', 'Inc Cloud', state, delta);
+    expect(savedSummary.localRevision).toBe(2);
+    expect(savedSummary.currentWeek).toBe(2);
+
+    const record = await getWorldRecord('inc-cloud');
+    expect(record?.currentWeek).toBe(2);
+    expect(record?.localRevision).toBe(2);
+    expect(record?.state.seasons[0].currentWeek).toBe(2);
+    expect(record?.state.players[player.id].fitness).toBe(77);
+
+    const synced = await markWorldCloudSynced('inc-cloud', 1, 2, 'user-inc');
+    expect(synced).toBe(true);
+
+    const listed = (await listSavedWorlds()).find((w) => w.id === 'inc-cloud');
+    expect(listed?.currentWeek).toBe(2);
+    expect(listed?.localRevision).toBe(2);
+    expect(listed?.cloudSyncedLocalRevision).toBe(2);
+    expect(listed?.cloudRevision).toBe(1);
+  });
+
+  it('compacts worldDeltas when saving a rollover delta', async () => {
+    const state = career('rollover-compact');
+    await saveWorld('rollover-compact', 'Rollover Compact', state);
+
+    const cp1 = captureStateCheckpoint(state);
+    state.seasons[0].currentWeek = 2;
+    const delta1 = buildSimulationDelta(state, cp1)!;
+    await saveWorld('rollover-compact', 'Rollover Compact', state, delta1);
+
+    const cp2 = captureStateCheckpoint(state);
+    const newSeason = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      currentWeek: 1,
+      competitionClubs: state.seasons[0].competitionClubs,
+    });
+    const rolloverDelta = buildSimulationDelta(state, cp2, {
+      newSeason,
+      countries: state.countries,
+      competitions: state.competitions,
+      clubs: state.clubs,
+      staff: state.staff,
+      referees: state.referees,
+    })!;
+    state.seasons.push(newSeason);
+    state.currentSeasonId = newSeason.id;
+    await saveWorld('rollover-compact', 'Rollover Compact', state, rolloverDelta);
+
+    const db = await openDB('gfd', STORAGE_DB_VERSION);
+    try {
+      const remainingDeltas = await db.getAll('worldDeltas');
+      expect(remainingDeltas).toHaveLength(0);
+    } finally {
+      db.close();
+    }
+  });
 });

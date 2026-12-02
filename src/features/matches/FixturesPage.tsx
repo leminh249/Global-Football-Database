@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo } from '../../components/domain';
@@ -151,6 +151,7 @@ export function FixturesPage() {
   const [clubId, setClubId] = useState('all');
   const [stage, setStage] = useState<FixtureStage | 'all'>('all');
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [limit, setLimit] = useState(PAGE_STEP);
 
   const seasons = useMemo(
@@ -183,14 +184,32 @@ export function FixturesPage() {
     return getFixtureTeamOptions(game, selectedSeason, competitionId === 'all' ? undefined : competitionId);
   }, [game, seasons, seasonId, competitionId]);
 
-  const season = game
-    ? (seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game))
-    : null;
+  const season = useMemo(
+    () => (game ? (seasons.find((candidate) => candidate.id === seasonId) ?? currentSeason(game)) : null),
+    [game, seasons, seasonId],
+  );
   const effectiveWeek = week === null
     ? (season && season.phase === 'regular' && season.currentWeek >= 1 && season.currentWeek <= 34
       ? season.currentWeek
       : 'all')
     : week;
+  const weeks = useMemo(() => {
+    if (!season) return WEEKS;
+    const weekSet = new Set<number>(WEEKS);
+    for (let i = 0; i < season.fixtures.length; i += 1) weekSet.add(season.fixtures[i].week);
+    return [...weekSet].sort((a, b) => a - b);
+  }, [season]);
+  const fixtures = useMemo(() => {
+    if (!game || !season) return [];
+    return getFilteredFixtures(game, {
+      seasonId: season.id,
+      competitionId: competitionId === 'all' ? undefined : competitionId,
+      week: effectiveWeek === 'all' ? undefined : effectiveWeek,
+      clubId: clubId === 'all' ? undefined : clubId,
+      stage: stage === 'all' ? undefined : stage,
+      search: deferredSearch.trim() || undefined,
+    });
+  }, [game, season, competitionId, effectiveWeek, clubId, stage, deferredSearch]);
 
   if (!game || !season) return null;
 
@@ -228,16 +247,6 @@ export function FixturesPage() {
     });
   }
 
-  const weeks = [...new Set([...WEEKS, ...season.fixtures.map((fixture) => fixture.week)])]
-    .sort((a, b) => a - b);
-  const fixtures = getFilteredFixtures(game, {
-    seasonId: season.id,
-    competitionId: competitionId === 'all' ? undefined : competitionId,
-    week: effectiveWeek === 'all' ? undefined : effectiveWeek,
-    clubId: clubId === 'all' ? undefined : clubId,
-    stage: stage === 'all' ? undefined : stage,
-    search: search.trim() || undefined,
-  });
   const visibleFixtures = fixtures.slice(0, limit);
   const groups = groupByDate(visibleFixtures);
 

@@ -1017,12 +1017,15 @@ describe('sim/international/tournaments early draw', () => {
     const chnPlayers = seedNationPlayers('country:chn', 30, 'chn');
     const prkPlayers = seedNationPlayers('country:prk', 30, 'prk');
 
-    // Give every national team a coach and referee for match simulation
+    // Give every national team a head coach, assistant manager, and referee for match simulation
     state.referees['ref:1'] = makeReferee({ id: 'ref:1' });
     for (const nt of Object.values(state.nationalTeams!)) {
-      const sid = `staff:${nt.id}`;
-      state.staff[sid] = makeStaff({ id: sid, clubId: null, nationalTeamId: nt.id });
-      nt.headCoachId = sid;
+      const headId = `staff:${nt.id}`;
+      const asstId = `staff:${nt.id}:asst`;
+      state.staff[headId] = makeStaff({ id: headId, clubId: null, nationalTeamId: nt.id, role: 'head_coach' });
+      state.staff[asstId] = makeStaff({ id: asstId, clubId: null, nationalTeamId: nt.id, role: 'assistant' });
+      nt.headCoachId = headId;
+      nt.assistantCoachId = asstId;
     }
 
     // Top 26 players form South Korea's World Cup squad on the NT roster
@@ -1060,9 +1063,51 @@ describe('sim/international/tournaments early draw', () => {
     )!;
     expect(korEaffFixture).toBeDefined();
     const res = simulateFixture(state, korEaffFixture, createRng('sim-kor-eaff'));
-    const korLineup = korEaffFixture.homeClubId === korId ? res.match.homeLineup : res.match.awayLineup;
+    const korIsHome = korEaffFixture.homeClubId === korId;
+    const korLineup = korIsHome ? res.match.homeLineup : res.match.awayLineup;
     for (const pid of [...korLineup.starters, ...korLineup.bench]) {
       expect(wcSet.has(pid), `EAFF match player ${pid} must not overlap with WC squad`).toBe(false);
+    }
+
+    // South Korea is in BOTH World Cup and EAFF: EAFF must be managed by the assistant manager, not head coach
+    const korEaffCoachId = korIsHome ? res.match.homeCoachId : res.match.awayCoachId;
+    const korEaffAsstId = korIsHome ? res.match.homeAssistantCoachId : res.match.awayAssistantCoachId;
+    expect(korEaffCoachId).toBe(state.nationalTeams![korId].assistantCoachId);
+    expect(korEaffAsstId).toBeUndefined();
+
+    // South Korea's World Cup match still uses the head coach (and omits the assistant who is at EAFF)
+    const korWcFixture = season.fixtures.find(
+      (f) => f.competitionId === 'competition:fifa-world-cup'
+        && (f.homeClubId === korId || f.awayClubId === korId),
+    )!;
+    expect(korWcFixture).toBeDefined();
+    const wcOppId = korWcFixture.homeClubId === korId ? korWcFixture.awayClubId : korWcFixture.homeClubId;
+    const wcOppNt = state.nationalTeams![wcOppId];
+    if (wcOppNt.squadPlayerIds.length < 18) {
+      wcOppNt.squadPlayerIds = seedNationPlayers(wcOppNt.countryId, 26, `opp-${wcOppNt.countryId}`);
+    }
+    const wcRes = simulateFixture(state, korWcFixture, createRng('sim-kor-wc'));
+    const korWcHome = korWcFixture.homeClubId === korId;
+    expect(korWcHome ? wcRes.match.homeCoachId : wcRes.match.awayCoachId).toBe(
+      state.nationalTeams![korId].headCoachId,
+    );
+    expect(korWcHome ? wcRes.match.homeAssistantCoachId : wcRes.match.awayAssistantCoachId).toBeUndefined();
+
+    // A team in EAFF but NOT in World Cup still uses its head coach and assistant manager
+    const nonWcEaffTeamId = eaffTeams.find((id) => !wcTeams.includes(id));
+    if (nonWcEaffTeamId) {
+      const nonWcFixture = season.fixtures.find(
+        (f) => f.competitionId === 'competition:eaff-e1-championship'
+          && (f.homeClubId === nonWcEaffTeamId || f.awayClubId === nonWcEaffTeamId),
+      )!;
+      const nonWcRes = simulateFixture(state, nonWcFixture, createRng('sim-nonwc-eaff'));
+      const isHome = nonWcFixture.homeClubId === nonWcEaffTeamId;
+      expect(isHome ? nonWcRes.match.homeCoachId : nonWcRes.match.awayCoachId).toBe(
+        state.nationalTeams![nonWcEaffTeamId].headCoachId,
+      );
+      expect(isHome ? nonWcRes.match.homeAssistantCoachId : nonWcRes.match.awayAssistantCoachId).toBe(
+        state.nationalTeams![nonWcEaffTeamId].assistantCoachId,
+      );
     }
 
     // Even if regionalAlternateSquads is missing/stale or depleted, NO locked World Cup player

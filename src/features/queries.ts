@@ -609,21 +609,25 @@ export function getFilteredFixtures(state: GameState, filter: FixtureFilter): Fi
   if (!season) return [];
 
   const search = filter.search?.trim().toLowerCase() ?? '';
+  const teamMatchesSearch = (id: ClubId): boolean => {
+    const club = state.clubs[id];
+    if (club) {
+      return club.name.toLowerCase().includes(search)
+        || (club.shortName ? club.shortName.toLowerCase().includes(search) : false);
+    }
+    const nationalTeam = state.nationalTeams?.[id as NationalTeamId];
+    if (!nationalTeam) return false;
+    const countryName = state.countries[nationalTeam.countryId]?.name;
+    return countryName ? countryName.toLowerCase().includes(search) : false;
+  };
   const matchesSearch = (fixture: Fixture): boolean => {
     if (!search) return true;
-    const teamNames = [fixture.homeClubId, fixture.awayClubId].flatMap((id) => {
-      const club = state.clubs[id];
-      if (club) return [club.name, club.shortName ?? ''];
-      const nationalTeam = state.nationalTeams?.[id as NationalTeamId];
-      return nationalTeam ? [state.countries[nationalTeam.countryId]?.name ?? ''] : [];
-    });
     const competition = state.competitions[fixture.competitionId];
-    return [
-      competition?.name ?? '',
-      competition?.shortName ?? '',
-      getFixtureStageLabel(fixture.stage) ?? '',
-      ...teamNames,
-    ].some((value) => value.toLowerCase().includes(search));
+    if (competition?.name.toLowerCase().includes(search)) return true;
+    if (competition?.shortName?.toLowerCase().includes(search)) return true;
+    const stageLabel = getFixtureStageLabel(fixture.stage);
+    if (stageLabel && stageLabel.toLowerCase().includes(search)) return true;
+    return teamMatchesSearch(fixture.homeClubId) || teamMatchesSearch(fixture.awayClubId);
   };
 
   return season.fixtures

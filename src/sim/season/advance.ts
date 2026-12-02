@@ -168,7 +168,26 @@ function simulateInternationalFixture(
   const comp = state.competitions[fixture.competitionId];
   const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
   const isRegionalComp = comp?.type === 'international_regional';
+  const isNonWorldCupSeniorCup =
+    isRegionalComp
+    || (comp?.type === 'international_tournament' && comp.id !== 'competition:fifa-world-cup');
   const wcParticipants = fixtureSeason?.competitionClubs['competition:fifa-world-cup'];
+  const isWorldCupMatch = comp?.id === 'competition:fifa-world-cup';
+
+  const hasOverlappingRegionalCup = (ntId: NationalTeamId): boolean => {
+    if (!fixtureSeason) return false;
+    for (const [compId, participants] of Object.entries(fixtureSeason.competitionClubs)) {
+      const otherComp = state.competitions[compId];
+      if (
+        (otherComp?.type === 'international_regional'
+          || (otherComp?.type === 'international_tournament' && compId !== 'competition:fifa-world-cup'))
+        && participants.includes(ntId)
+      ) {
+        return true;
+      }
+    }
+    return false;
+  };
 
   const resolveNtPlayers = (nt: typeof homeNt): Player[] => {
     const isFit = (p: Player) =>
@@ -254,9 +273,21 @@ function simulateInternationalFixture(
   };
 
   const resolveNtStaff = (nt: typeof homeNt): Staff[] => {
+    const headCoach = nt.headCoachId ? state.staff[nt.headCoachId] : undefined;
+    const assistant = nt.assistantCoachId ? state.staff[nt.assistantCoachId] : undefined;
+    const isDualTournamentOverlap = Boolean(isNonWorldCupSeniorCup && wcParticipants?.includes(nt.id));
+
+    // When a national team plays both the World Cup and a regional/continental cup,
+    // the assistant manager takes charge of the regional/continental cup while the head coach leads the World Cup.
+    if (isDualTournamentOverlap && assistant && !assistant.retired) {
+      return [{ ...assistant, role: 'head_coach' }];
+    }
+
     const staff: Staff[] = [];
-    if (nt.headCoachId && state.staff[nt.headCoachId]) staff.push(state.staff[nt.headCoachId]);
-    if (nt.assistantCoachId && state.staff[nt.assistantCoachId]) staff.push(state.staff[nt.assistantCoachId]);
+    if (headCoach) staff.push(headCoach);
+    if (assistant && !(isWorldCupMatch && hasOverlappingRegionalCup(nt.id))) {
+      staff.push(assistant);
+    }
     return staff;
   };
 

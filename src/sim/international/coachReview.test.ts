@@ -218,4 +218,31 @@ describe('post-tournament national coach review', () => {
     expect(changed).toBeGreaterThan(0);
     expect(retained).toBeGreaterThan(0);
   });
+
+  it('skips reviewing the head coach for a regional cup when the team also participated in the World Cup', () => {
+    const { state, season, teams, rng } = tournamentGame();
+    const regional = makeCompetition({ id: 'competition:eaff-e1-championship', type: 'international_regional' });
+    state.competitions[regional.id] = regional;
+    // Mark World Cup as already reviewed, and complete EAFF where nt:eng exited in group stage (would otherwise be 65% sacked).
+    season.competitionClubs['competition:fifa-world-cup'] = ['nt:eng', 'nt:fra'];
+    season.competitionClubs[regional.id] = ['nt:eng', 'nt:fra'];
+    season.nationalCoachReviewedTournaments = ['competition:fifa-world-cup'];
+    season.continentalStages[regional.id] = 'complete';
+    season.fixtures.push(
+      makeFixture({
+        id: 'fixture:eaff-1',
+        competitionId: regional.id,
+        homeClubId: 'nt:eng',
+        awayClubId: 'nt:fra',
+        isInternational: true,
+        stage: 'group_stage',
+        status: 'completed',
+        matchId: null,
+      }),
+    );
+
+    runStaffMarket(state, rng, 'offseason', 7);
+    expect(teams[0].headCoachId).toBe('staff:eng');
+    expect(teams[1].headCoachId).toBe('staff:fra');
+  });
 });

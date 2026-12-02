@@ -178,23 +178,30 @@ export function getCountryPhysiqueBias(country: Country | undefined): { heightCm
   return COUNTRY_PHYSIQUE_OVERRIDES[country.id] ?? CONTINENTAL_PHYSIQUE_BIASES[country.confederation];
 }
 
-/** Outfield duels affect shot creation by at most 1.2 percentage points. */
-export function getTeamDuelBias(attacking: readonly Player[], defending: readonly Player[]): number {
-  const averageDuel = (players: readonly Player[]): number | undefined => {
-    let total = 0;
-    let count = 0;
-    for (const player of players) {
-      if (player.position === 'GK') continue;
-      total += (player.heightCm - 180) * 0.35 + (player.weightKg - 75) * 0.2
-        + (player.attributes.physical - 65) * 0.15;
-      count += 1;
-    }
-    return count === 0 ? undefined : total / count;
-  };
-  const attack = averageDuel(attacking);
-  const defense = averageDuel(defending);
+export function computeSideDuelAverage(players: readonly Player[]): number | undefined {
+  let total = 0;
+  let count = 0;
+  for (let i = 0; i < players.length; i += 1) {
+    const player = players[i];
+    if (player.position === 'GK') continue;
+    total += (player.heightCm - 180) * 0.35 + (player.weightKg - 75) * 0.2
+      + (player.attributes.physical - 65) * 0.15;
+    count += 1;
+  }
+  return count === 0 ? undefined : total / count;
+}
+
+export function getDuelBiasFromAverages(
+  attack: number | undefined,
+  defense: number | undefined,
+): number {
   if (attack === undefined || defense === undefined) return 0;
   return Math.max(-0.012, Math.min(0.012, (attack - defense) / 1000));
+}
+
+/** Outfield duels affect shot creation by at most 1.2 percentage points. */
+export function getTeamDuelBias(attacking: readonly Player[], defending: readonly Player[]): number {
+  return getDuelBiasFromAverages(computeSideDuelAverage(attacking), computeSideDuelAverage(defending));
 }
 
 export function getCountryPlaystyleProfile(country: Country | undefined): PlaystyleProfile {

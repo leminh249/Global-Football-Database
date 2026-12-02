@@ -1107,8 +1107,10 @@ export function buildRegionalAlternateSquadsForSeason(state: GameState, season: 
     }
 
     const pool = eligibleBuckets.get(nt.countryId) ?? [];
-    const headCoach = nt.headCoachId ? state.staff?.[nt.headCoachId] : undefined;
-    const context = { tier: 'senior' as const, coachYouth: headCoach?.attributes.youth, onDate };
+    const regionalCoach =
+      (nt.assistantCoachId ? state.staff?.[nt.assistantCoachId] : undefined)
+      ?? (nt.headCoachId ? state.staff?.[nt.headCoachId] : undefined);
+    const context = { tier: 'senior' as const, coachYouth: regionalCoach?.attributes.youth, onDate };
 
     let squad = selectNationalSquad(pool, STANDARD_NT_SQUAD, softExcluded, context);
     const hasGk = squad.some((id) => state.players[id]?.position === 'GK');

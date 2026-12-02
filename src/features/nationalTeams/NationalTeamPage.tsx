@@ -479,6 +479,15 @@ export function NationalTeamPage() {
           {isRegionalTab ? (
             <div className="border-b border-[var(--border)] bg-[var(--surface-2)]/40 px-4 py-3 text-xs text-[var(--muted)]">
               <strong className="font-semibold text-[var(--text)]">{regionalLabel}</strong> alternate squad. Finalized World Cup squad players (starters and reserves) are excluded and remain on the primary Squad tab.
+              {assistant ? (
+                <>
+                  {' '}Managed by Assistant Manager{' '}
+                  <Link to={`/staff/${assistant.id}`} className="font-medium text-[var(--text)] hover:text-[var(--accent)]">
+                    {assistant.fullName}
+                  </Link>
+                  .
+                </>
+              ) : null}
             </div>
           ) : null}
           {fullList.length === 0 ? (

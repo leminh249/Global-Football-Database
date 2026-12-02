@@ -267,34 +267,31 @@ export async function saveWorld(
   const deltasStore = tx.objectStore('worldDeltas');
   const scalarsStore = tx.objectStore('worldPlayerScalars');
 
+  const MAX_INCREMENTAL_DELTAS = 40;
   let savedIncrementally = false;
-  if (delta) {
+  if (delta && !delta.rollover) {
     const [baseKey, existingMeta] = await Promise.all([
       tx.objectStore('worlds').getKey(id),
       scalarsStore.get(id),
     ]);
-    // A rollover delta patches the outgoing season but leaves the world in the
-    // incoming one: its scalars describe the new player set, so subsequent
-    // weekly deltas must see the new season id in the scalar metadata.
-    const rolloverSeasonId = delta.rollover?.newSeason.id;
     if (
       baseKey !== undefined
       && existingMeta
-      && (rolloverSeasonId || (
-        existingMeta.baseSeasonId === delta.seasonId
-        && existingMeta.playerCount === delta.playerCount
-        && existingMeta.playerOrderHash === delta.playerOrderHash
-      ))
+      && existingMeta.baseSeasonId === delta.seasonId
+      && existingMeta.playerCount === delta.playerCount
+      && existingMeta.playerOrderHash === delta.playerOrderHash
     ) {
       const lastCursor = await deltasStore.openKeyCursor(worldDeltaRange(id), 'prev');
       const nextSeq = lastCursor ? lastCursor.key[1] + 1 : 1;
-      const { stored, scalars } = stripPlayerScalars({ ...delta, updatedAt: now });
-      scalars.baseSeasonId = rolloverSeasonId ?? delta.seasonId;
-      await deltasStore.put(stored, [id, nextSeq]);
-      await scalarsStore.put(scalars, id);
-      // The lightweight worldSummaries row below carries the advanced revision metadata;
-      // the base worlds record stays untouched for delta replay.
-      savedIncrementally = true;
+      if (nextSeq <= MAX_INCREMENTAL_DELTAS) {
+        const { stored, scalars } = stripPlayerScalars({ ...delta, updatedAt: now });
+        scalars.baseSeasonId = delta.seasonId;
+        await deltasStore.put(stored, [id, nextSeq]);
+        await scalarsStore.put(scalars, id);
+        // The lightweight worldSummaries row below carries the advanced revision metadata;
+        // the base worlds record stays untouched for delta replay.
+        savedIncrementally = true;
+      }
     }
   }
 
@@ -400,7 +397,10 @@ export async function loadWorld(
     ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars', 'active'],
     'readwrite',
   );
-  const raw = await tx.objectStore('worlds').get(id);
+  const [raw, existingSummary] = await Promise.all([
+    tx.objectStore('worlds').get(id),
+    tx.objectStore('worldSummaries').get(id),
+  ]);
 
   if (!raw) {
     await tx.done;
@@ -461,12 +461,19 @@ export async function loadWorld(
 
   const record: SavedWorldRecord = {
     ...raw,
-    updatedAt: valid.updatedAt || raw.updatedAt,
+    updatedAt: valid.updatedAt || existingSummary?.updatedAt || raw.updatedAt,
     seasonYear: season.year,
     currentWeek: season.currentWeek,
     clubCount: Object.keys(valid.clubs).length,
     state: valid,
   };
+  if (existingSummary?.localRevision !== undefined) record.localRevision = existingSummary.localRevision;
+  if (existingSummary?.cloudRevision !== undefined) record.cloudRevision = existingSummary.cloudRevision;
+  if (existingSummary?.cloudSyncedLocalRevision !== undefined) {
+    record.cloudSyncedLocalRevision = existingSummary.cloudSyncedLocalRevision;
+  }
+  if (existingSummary?.cloudUserId !== undefined) record.cloudUserId = existingSummary.cloudUserId;
+  if (existingSummary?.createdByUserId !== undefined) record.createdByUserId = existingSummary.createdByUserId;
   await tx.objectStore('worldSummaries').put(toSummary(record), id);
   await tx.objectStore('active').put(id, 'currentId');
 
@@ -498,12 +505,30 @@ export async function deleteWorld(id: string): Promise<void> {
   await tx.done;
 }
 
+export async function getWorldSummary(id: string): Promise<SavedWorldSummary | null> {
+  const db = await openStorage();
+  const tx = db.transaction(['worldSummaries', 'worlds'], 'readonly');
+  const summary = await tx.objectStore('worldSummaries').get(id);
+  if (summary) {
+    await tx.done;
+    return summary;
+  }
+  const record = await tx.objectStore('worlds').get(id);
+  await tx.done;
+  return record ? toSummary(record) : null;
+}
+
 export async function getWorldRecord(id: string): Promise<SavedWorldRecord | null> {
   const db = await openStorage();
-  const tx = db.transaction(['worlds', 'worldChunks', 'worldSummaries'], 'readonly');
-  const [record, summary] = await Promise.all([
+  const tx = db.transaction(
+    ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars'],
+    'readonly',
+  );
+  const [record, summary, deltas, scalars] = await Promise.all([
     tx.objectStore('worlds').get(id),
     tx.objectStore('worldSummaries').get(id),
+    tx.objectStore('worldDeltas').getAll(worldDeltaRange(id)),
+    tx.objectStore('worldPlayerScalars').get(id),
   ]);
   if (!record) return null;
   if (record.chunkCount) {
@@ -518,6 +543,28 @@ export async function getWorldRecord(id: string): Promise<SavedWorldRecord | nul
   }
   await tx.done;
   delete record.chunkCount;
+
+  if (deltas.length > 0) {
+    let reconstructed: GameState = record.state;
+    for (const delta of deltas) {
+      reconstructed = applySimulationDelta(reconstructed, delta);
+    }
+    if (scalars) {
+      applyPlayerScalars(reconstructed, scalars);
+    }
+    record.state = reconstructed;
+    const season = currentSeason(reconstructed);
+    record.updatedAt = reconstructed.updatedAt || summary?.updatedAt || record.updatedAt;
+    record.seasonYear = season.year;
+    record.currentWeek = season.currentWeek;
+    record.clubCount = Object.keys(reconstructed.clubs).length;
+  } else if (summary) {
+    record.updatedAt = summary.updatedAt;
+    record.seasonYear = summary.seasonYear;
+    record.currentWeek = summary.currentWeek;
+    record.clubCount = summary.clubCount;
+  }
+
   if (summary?.localRevision !== undefined) record.localRevision = summary.localRevision;
   if (summary?.cloudRevision !== undefined) record.cloudRevision = summary.cloudRevision;
   if (summary?.cloudSyncedLocalRevision !== undefined) {
@@ -537,18 +584,28 @@ export async function markWorldCloudSynced(
   const db = await openStorage();
   const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
   const store = tx.objectStore('worlds');
-  const record = await store.get(id);
+  const summaryStore = tx.objectStore('worldSummaries');
+  const [record, existingSummary] = await Promise.all([store.get(id), summaryStore.get(id)]);
   if (!record) {
     await tx.done;
     return false;
   }
 
-  const synced = record.localRevision === uploadedLocalRevision;
+  const currentLocalRevision = existingSummary?.localRevision ?? record.localRevision;
+  const synced = currentLocalRevision === uploadedLocalRevision;
   record.cloudRevision = cloudRevision;
   record.cloudUserId = cloudUserId;
   if (synced) record.cloudSyncedLocalRevision = uploadedLocalRevision;
+
+  const nextSummary: SavedWorldSummary = {
+    ...(existingSummary ?? toSummary(record)),
+    cloudRevision,
+    cloudUserId,
+  };
+  if (synced) nextSummary.cloudSyncedLocalRevision = uploadedLocalRevision;
+
   await store.put(record, id);
-  await tx.objectStore('worldSummaries').put(toSummary(record), id);
+  await summaryStore.put(nextSummary, id);
   await tx.done;
   return synced;
 }
@@ -557,13 +614,18 @@ export async function clearWorldCloudMeta(id: string): Promise<void> {
   const db = await openStorage();
   const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
   const store = tx.objectStore('worlds');
-  const record = await store.get(id);
+  const summaryStore = tx.objectStore('worldSummaries');
+  const [record, existingSummary] = await Promise.all([store.get(id), summaryStore.get(id)]);
   if (record) {
     delete record.cloudRevision;
     delete record.cloudSyncedLocalRevision;
     delete record.cloudUserId;
     await store.put(record, id);
-    await tx.objectStore('worldSummaries').put(toSummary(record), id);
+    const nextSummary: SavedWorldSummary = { ...(existingSummary ?? toSummary(record)) };
+    delete nextSummary.cloudRevision;
+    delete nextSummary.cloudSyncedLocalRevision;
+    delete nextSummary.cloudUserId;
+    await summaryStore.put(nextSummary, id);
   }
   await tx.done;
 }
@@ -572,11 +634,16 @@ export async function setWorldCreatedBy(id: string, userId: string): Promise<voi
   const db = await openStorage();
   const tx = db.transaction(['worlds', 'worldSummaries'], 'readwrite');
   const store = tx.objectStore('worlds');
-  const record = await store.get(id);
+  const summaryStore = tx.objectStore('worldSummaries');
+  const [record, existingSummary] = await Promise.all([store.get(id), summaryStore.get(id)]);
   if (record) {
     record.createdByUserId = userId;
     await store.put(record, id);
-    await tx.objectStore('worldSummaries').put(toSummary(record), id);
+    const nextSummary: SavedWorldSummary = {
+      ...(existingSummary ?? toSummary(record)),
+      createdByUserId: userId,
+    };
+    await summaryStore.put(nextSummary, id);
   }
   await tx.done;
 }
