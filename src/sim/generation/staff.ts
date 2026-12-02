@@ -393,15 +393,22 @@ export function seedPreCareerStaffHistory(
   // A first coaching job is possible in midlife, even after 50.
   if (rng.chance(age >= 60 ? 0.005 : 0.03)) return staff;
 
-  const domesticClubs = getDomesticStaffClubs(clubs, staff.nationalityId);
+  const rawDomesticClubs = getDomesticStaffClubs(clubs, staff.nationalityId);
+  const domesticClubs = staff.clubId
+    ? rawDomesticClubs.filter((club) => club.id !== staff.clubId)
+    : rawDomesticClubs;
   const eligibleForeignClubs = domesticClubs.length === 0 && countries
-    ? clubs.filter((club) => clubCoachNationalityWeight(staff.nationalityId, club, countries) > 0)
+    ? clubs.filter((club) => club.id !== staff.clubId && clubCoachNationalityWeight(staff.nationalityId, club, countries) > 0)
     : [];
+  const fallbackClubs = domesticClubs.length === 0 && eligibleForeignClubs.length === 0
+    ? (staff.clubId ? clubs.filter((club) => club.id !== staff.clubId) : clubs)
+    : clubs;
   const pool = domesticClubs.length > 0
     ? domesticClubs
     : eligibleForeignClubs.length > 0
       ? eligibleForeignClubs
-      : clubs;
+      : fallbackClubs;
+  if (pool.length === 0) return staff;
   const stints: Array<{ club: Club; seasons: number; role: 'head_coach' | 'assistant'; gapBefore: number }> = [];
   const gapBeforeCurrent = pastYears > 1 && rng.chance(0.05)
     ? rng.int(1, Math.min(3, pastYears - 1))

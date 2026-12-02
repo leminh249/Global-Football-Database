@@ -25,6 +25,7 @@ const PAGE_SIZE = 50;
 interface ClubRow {
   club: Club;
   squadSize: number;
+  searchText: string;
 }
 
 type ClubSort = 'strength' | 'reputation' | 'name' | 'squad';
@@ -92,11 +93,28 @@ export function ClubsPage() {
       if (player.retired || !player.clubId) continue;
       squadCounts.set(player.clubId, (squadCounts.get(player.clubId) ?? 0) + 1);
     }
-    return Object.values(game.clubs).map((club) => ({
-      club,
-      squadSize: squadCounts.get(club.id) ?? 0,
-    }));
+    return Object.values(game.clubs).map((club) => {
+      const comp = club.competitionId ? game.competitions[club.competitionId] : null;
+      const country = comp?.countryId ? game.countries[comp.countryId] : null;
+      return {
+        club,
+        squadSize: squadCounts.get(club.id) ?? 0,
+        searchText: `${normalizeText(club.name)} ${normalizeText(club.shortName)} ${normalizeText(club.city)} ${comp ? normalizeText(comp.name) : ''} ${country ? normalizeText(country.name) : ''}`,
+      };
+    });
   }, [game]);
+
+  const filtered = useMemo(() => {
+    if (!game) return [];
+    const query = normalizeText(search.trim());
+    const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
+    const matching = rows.filter(({ club, searchText }) => {
+      if (competitionId !== 'all' && club.competitionId !== competitionId) return false;
+      if (queryTokens.length === 0) return true;
+      return queryTokens.every((token) => searchText.includes(token));
+    });
+    return sortClubs(matching, sort, game.countries);
+  }, [game, rows, search, competitionId, sort]);
 
   const activeFilters = useMemo(() => {
     const list: Array<{ label: string; onRemove: () => void }> = [];
@@ -115,21 +133,6 @@ export function ClubsPage() {
 
   if (!game) return null;
 
-  const query = normalizeText(search.trim());
-  const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
-  const filtered = sortClubs(
-    rows.filter(({ club }) => {
-      if (competitionId !== 'all' && club.competitionId !== competitionId) return false;
-      if (queryTokens.length === 0) return true;
-
-      const comp = club.competitionId ? game.competitions[club.competitionId] : null;
-      const country = comp?.countryId ? game.countries[comp.countryId] : null;
-      const haystack = `${normalizeText(club.name)} ${normalizeText(club.shortName)} ${normalizeText(club.city)} ${comp ? normalizeText(comp.name) : ''} ${country ? normalizeText(country.name) : ''}`;
-      return queryTokens.every((token) => haystack.includes(token));
-    }),
-    sort,
-    game.countries,
-  );
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
   const pageRows = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);

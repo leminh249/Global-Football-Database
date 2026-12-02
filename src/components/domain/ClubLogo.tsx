@@ -12,8 +12,9 @@ export interface ClubLogoProps {
 const SIZE_CLASS_RE = /(?:^|\s)(?:[a-z0-9-]+:)*(?:w|h|size)-/;
 
 export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = getClubLogoSrc(club);
+  const failed = src !== null && failedSrc === src;
   const name = club.shortName || club.name;
   const hasSizeClass = Boolean(className && SIZE_CLASS_RE.test(className));
 
@@ -46,7 +47,7 @@ export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
       height={size}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
       // Override Tailwind preflight's `img { height: auto }` so crests of any aspect ratio share an equal bounding box.
       style={hasSizeClass ? undefined : { width: size, height: size }}
       className={cn('shrink-0 rounded-md object-contain', className)}

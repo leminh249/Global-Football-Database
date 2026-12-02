@@ -994,8 +994,8 @@ function refillVacatedHeadCoach(
     transfers.push(recordStaffTransfer(season, freeCoach, null, vacatedClubId, window, week, rng, 0, existingIds));
     return;
   }
-  // Ensure the club is never left without a head coach
-  ensureClubStaff(state, rng);
+  // Ensure only the vacated club is refilled instead of scanning all clubs.
+  ensureClubStaff(state, rng, [vacatedClubId]);
   const updatedStaff = Object.values(state.staff).filter(
     (s) => s.clubId === vacatedClubId && !s.retired,
   );

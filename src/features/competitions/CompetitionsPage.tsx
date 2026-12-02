@@ -16,7 +16,7 @@ import {
   buttonClasses,
 } from '../../components/ui';
 import { currentSeason } from '../../domain/selectors';
-import type { ClubId, Competition, CompetitionId, Country, CountryId, GameState, Season } from '../../domain/types';
+import type { ClubId, Competition, CompetitionId, Country, CountryId, GameState } from '../../domain/types';
 import { getMatchWinner } from '../../sim/match/knockout';
 import { isInternationalCompetition } from '../../sim/international';
 import { useCareerStore } from '../../store/careerStore';
@@ -33,9 +33,10 @@ interface CompetitionSummary {
   played: number;
   total: number;
   championId: ClubId | null;
+  leaderId: ClubId | null;
 }
 
-const EMPTY_SUMMARY: CompetitionSummary = { played: 0, total: 0, championId: null };
+const EMPTY_SUMMARY: CompetitionSummary = { played: 0, total: 0, championId: null, leaderId: null };
 
 const CONTINENTAL_PRESTIGE: Record<string, number> = {
   'competition:uefa-champions-league': 1000,
@@ -108,19 +109,17 @@ function sortByPrestige(
 
 function CompetitionCard({
   game,
-  season,
   competition,
   summary,
 }: {
   game: GameState;
-  season: Season;
   competition: Competition;
   summary: CompetitionSummary;
 }) {
   const isDormant = competition.type === 'league' && competition.teamCount === 0;
   const teamNoun = isInternationalCompetition(competition) ? 'teams' : 'clubs';
   const championId = summary.championId;
-  const leaderId = championId ?? getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
+  const leaderId = summary.leaderId;
   const leader = leaderId ? getClubDisplay(game, leaderId).name : null;
   const isSingleElimPlayoff = competition.format === 'single_elimination';
   const playoffStatus = isSingleElimPlayoff && summary.total > 0
@@ -189,14 +188,12 @@ function CompetitionGroup({
   description,
   competitions,
   game,
-  season,
   summaries,
 }: {
   title: string;
   description: string;
   competitions: Competition[];
   game: GameState;
-  season: Season;
   summaries: Map<CompetitionId, CompetitionSummary>;
 }) {
   if (competitions.length === 0) return null;
@@ -212,7 +209,6 @@ function CompetitionGroup({
           <CompetitionCard
             key={competition.id}
             game={game}
-            season={season}
             competition={competition}
             summary={summaries.get(competition.id) ?? EMPTY_SUMMARY}
           />
@@ -435,15 +431,21 @@ export function CompetitionsPage() {
       const played = entry?.played ?? 0;
       const total = entry?.total ?? 0;
       let championId: ClubId | null = null;
+      let leaderId: ClubId | null;
       if (competition.type !== 'league') {
         if (season.continentalStages[competition.id] === 'complete' && entry?.finalMatchId) {
           const match = season.matches[entry.finalMatchId];
           championId = match ? getMatchWinner(match) : null;
         }
-      } else if (total > 0 && played === total) {
-        championId = getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
+        leaderId = championId ?? getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
+      } else {
+        const tableLeader = getCompetitionTable(season, competition.id)[0]?.clubId ?? null;
+        if (total > 0 && played === total) {
+          championId = tableLeader;
+        }
+        leaderId = championId ?? tableLeader;
       }
-      map.set(competition.id, { played, total, championId });
+      map.set(competition.id, { played, total, championId, leaderId });
     }
     return map;
   }, [allCompetitions, game, season]);
@@ -569,7 +571,6 @@ export function CompetitionsPage() {
             description="First divisions across Europe, South America, North America, Asia, Africa, and Oceania."
             competitions={topDivisions}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -578,7 +579,6 @@ export function CompetitionsPage() {
             description="The second tier feeds promoted clubs into each paired top division."
             competitions={secondDivisions}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -587,7 +587,6 @@ export function CompetitionsPage() {
             description="The third tier feeds promoted clubs into each paired second division."
             competitions={thirdDivisions}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -596,7 +595,6 @@ export function CompetitionsPage() {
             description="Single-elimination national cups across all 82 active football nations."
             competitions={domesticCups}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -605,7 +603,6 @@ export function CompetitionsPage() {
             description="Single-match season curtain-raisers contested by domestic and continental winners."
             competitions={superCups}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -614,7 +611,6 @@ export function CompetitionsPage() {
             description="UEFA, CONMEBOL, CONCACAF, AFC, CAF, and OFC club tournaments (Tier 1, Tier 2, and Tier 3)."
             competitions={continental}
             game={game}
-            season={season}
             summaries={summaries}
           />
 
@@ -623,7 +619,6 @@ export function CompetitionsPage() {
             description="Continental Under-19 youth knockout leagues across all 6 confederations."
             competitions={youthCompetitions}
             game={game}
-            season={season}
             summaries={summaries}
           />
           <CompetitionGroup
@@ -631,7 +626,6 @@ export function CompetitionsPage() {
             description="FIFA World Cup, U-20 World Cup, Continental & Regional Cups, World Cup Qualifiers, and International Friendlies."
             competitions={internationalCompetitions}
             game={game}
-            season={season}
             summaries={summaries}
           />
         </div>

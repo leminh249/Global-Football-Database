@@ -161,11 +161,24 @@ function createPlayoffFixture(
   };
 }
 
+function buildPlayoffFixtureIndex(season: Season): Map<string, Fixture> {
+  const index = new Map<string, Fixture>();
+  for (let i = 0; i < season.fixtures.length; i += 1) {
+    const fixture = season.fixtures[i];
+    if (fixture.stage !== 'playoff') continue;
+    const key = `${fixture.competitionId}:${fixture.round}`;
+    if (!index.has(key)) index.set(key, fixture);
+  }
+  return index;
+}
+
 function playoffFixture(
   season: Season,
   competitionId: CompetitionId,
   round: number,
+  index?: Map<string, Fixture>,
 ): Fixture | undefined {
+  if (index) return index.get(`${competitionId}:${round}`);
   return season.fixtures.find((fixture) => (
     fixture.competitionId === competitionId
     && fixture.stage === 'playoff'
@@ -176,6 +189,7 @@ function playoffFixture(
 export function generatePromotionSemifinals(
   state: GameState,
   competitionId: CompetitionId,
+  playoffIndex?: Map<string, Fixture>,
 ): Fixture[] {
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) throw new Error(`Current season ${state.currentSeasonId} not found`);
@@ -194,7 +208,7 @@ export function generatePromotionSemifinals(
   ];
 
   return pairings.map(({ round, homeClubId, awayClubId }) => {
-    const existing = playoffFixture(season, competitionId, round);
+    const existing = playoffFixture(season, competitionId, round, playoffIndex);
     if (existing) return existing;
     const fixture = createPlayoffFixture(
       season,
@@ -206,6 +220,7 @@ export function generatePromotionSemifinals(
       awayClubId,
     );
     season.fixtures.push(fixture);
+    playoffIndex?.set(`${competitionId}:${round}`, fixture);
     return fixture;
   });
 }
@@ -218,15 +233,16 @@ function tablePosition(table: Standing[], clubId: ClubId): number {
 export function generatePromotionFinal(
   state: GameState,
   competitionId: CompetitionId,
+  playoffIndex?: Map<string, Fixture>,
 ): Fixture | null {
   const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
   if (!season) throw new Error(`Current season ${state.currentSeasonId} not found`);
 
-  const existing = playoffFixture(season, competitionId, 3);
+  const existing = playoffFixture(season, competitionId, 3, playoffIndex);
   if (existing) return existing;
 
-  const firstSemi = playoffFixture(season, competitionId, 1);
-  const secondSemi = playoffFixture(season, competitionId, 2);
+  const firstSemi = playoffFixture(season, competitionId, 1, playoffIndex);
+  const secondSemi = playoffFixture(season, competitionId, 2, playoffIndex);
   if (!firstSemi?.matchId || !secondSemi?.matchId) return null;
 
   const firstMatch = season.matches[firstSemi.matchId];
@@ -253,6 +269,7 @@ export function generatePromotionFinal(
     awayClubId,
   );
   season.fixtures.push(fixture);
+  playoffIndex?.set(`${competitionId}:3`, fixture);
   return fixture;
 }
 
@@ -263,31 +280,31 @@ export function simulatePromotionPlayoffs(state: GameState, rng: Rng): void {
   const seededPairs = pairs.filter((pair) => pair.kind === 'seeded-playoff');
   if (seededPairs.length === 0) return;
 
-  const semiBuckets = buildClubRosterBuckets(state);
+  const playoffIndex = buildPlayoffFixtureIndex(season);
+  const buckets = buildClubRosterBuckets(state);
   for (const pair of seededPairs) {
     const secondId = pair.lowerCompetitionId;
-    for (const semi of generatePromotionSemifinals(state, secondId)) {
+    for (const semi of generatePromotionSemifinals(state, secondId, playoffIndex)) {
       if (semi.status !== 'scheduled') continue;
       const result = simulateFixture(
         state,
         semi,
         createRng(`${state.seed}:promotion:${randomKey}:${semi.id}`),
-        semiBuckets,
+        buckets,
       );
       applyMatchResult(state, semi, result);
     }
   }
 
-  const finalBuckets = buildClubRosterBuckets(state);
   for (const pair of seededPairs) {
     const secondId = pair.lowerCompetitionId;
-    const final = generatePromotionFinal(state, secondId);
+    const final = generatePromotionFinal(state, secondId, playoffIndex);
     if (final && final.status === 'scheduled') {
       const result = simulateFixture(
         state,
         final,
         createRng(`${state.seed}:promotion:${randomKey}:${final.id}`),
-        finalBuckets,
+        buckets,
       );
       applyMatchResult(state, final, result);
     }
@@ -310,8 +327,9 @@ function resolveSeededPromotedClubs(
   season: Season,
   lowerCompetitionId: CompetitionId,
   lowerEligible: Standing[],
+  playoffIndex?: Map<string, Fixture>,
 ): ClubId[] | null {
-  const final = playoffFixture(season, lowerCompetitionId, 3);
+  const final = playoffFixture(season, lowerCompetitionId, 3, playoffIndex);
   if (!final || final.status !== 'completed' || !final.matchId || !season.matches[final.matchId]) {
     return null;
   }
@@ -339,6 +357,7 @@ export function applyPromotionRelegation(
   season: Season = currentSeason(state),
 ): void {
   const pairs = getActivePromotionPairs(state, season);
+  const playoffIndex = buildPlayoffFixtureIndex(season);
   const movements: Movement[] = [];
   const movedClubs = new Set<ClubId>();
 
@@ -350,7 +369,7 @@ export function applyPromotionRelegation(
     let relegatedClubIds: ClubId[];
 
     if (pair.kind === 'seeded-playoff') {
-      const resolved = resolveSeededPromotedClubs(season, pair.lowerCompetitionId, lowerEligible);
+      const resolved = resolveSeededPromotedClubs(season, pair.lowerCompetitionId, lowerEligible, playoffIndex);
       if (!resolved) continue;
       promotedClubIds = resolved;
       relegatedClubIds = topEligible

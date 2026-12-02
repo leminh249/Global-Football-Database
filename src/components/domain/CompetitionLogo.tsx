@@ -10,8 +10,9 @@ export interface CompetitionLogoProps {
 }
 
 export function CompetitionLogo({ competition, size = 28, className }: CompetitionLogoProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const src = getCompetitionLogoSrc(competition);
+  const failed = src !== null && failedSrc === src;
   const name = competition.shortName || competition.name;
 
   if (!src || failed) {
@@ -38,7 +39,7 @@ export function CompetitionLogo({ competition, size = 28, className }: Competiti
       height={size}
       loading="lazy"
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
       className={cn(
         'shrink-0 rounded-md object-contain',
         (src === '/assets/competitions/fifa-world-cup.png' || src === '/assets/competitions/fifa-club-world-cup.svg') && 'bg-white p-0.5',

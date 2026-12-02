@@ -45,8 +45,23 @@ function ageDate(season: Season): string {
   return `${season.year + 1}-07-01`;
 }
 
-function pushUnique(ids: string[], id: string): void {
+function pushUnique(ids: string[], id: string, seen?: Set<string>): void {
+  if (seen) {
+    if (!seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+    return;
+  }
   if (!ids.includes(id)) ids.push(id);
+}
+
+let cachedReadOnlyNamePools: ReturnType<typeof loadNamePools> | null = null;
+function getReadOnlyNamePools(): ReturnType<typeof loadNamePools> {
+  if (!cachedReadOnlyNamePools) {
+    cachedReadOnlyNamePools = loadNamePools();
+  }
+  return cachedReadOnlyNamePools;
 }
 
 function countryMap() {
@@ -259,10 +274,26 @@ export function processRetirements(state: GameState, rng: Rng, players?: readonl
   }
 }
 
-function lowestRated(players: readonly Player[]): Player {
-  return [...players].sort((a, b) => (
-    getOverallRating(a) - getOverallRating(b) || a.id.localeCompare(b.id)
-  ))[0];
+function lowestRatedIndex(players: readonly Player[]): number {
+  let bestIdx = 0;
+  let bestRating = getOverallRating(players[0]);
+  for (let i = 1; i < players.length; i += 1) {
+    const rating = getOverallRating(players[i]);
+    if (rating < bestRating || (rating === bestRating && players[i].id.localeCompare(players[bestIdx].id) < 0)) {
+      bestIdx = i;
+      bestRating = rating;
+    }
+  }
+  return bestIdx;
+}
+
+function releaseLowest(squad: Player[], freeAgentIds: string[], freeAgentSet: Set<string>, markSenior = false): void {
+  const idx = lowestRatedIndex(squad);
+  const released = squad[idx];
+  released.clubId = null;
+  if (markSenior) released.squad = 'senior';
+  pushUnique(freeAgentIds, released.id, freeAgentSet);
+  squad.splice(idx, 1);
 }
 
 function addYouthPlayer(
@@ -297,9 +328,10 @@ function addYouthPlayer(
 export function processYouthIntake(state: GameState, rng: Rng): void {
   const season = currentSeason(state);
   const onDate = ageDate(season);
-  const countries = countryMap();
-  const namePools = loadNamePools();
+  const countries = Object.keys(state.countries).length > 0 ? state.countries : countryMap();
+  const namePools = getReadOnlyNamePools();
   const existingIds = new Set(Object.keys(state.players));
+  const freeAgentSet = new Set(season.freeAgentPlayerIds);
   const seniorByClub = new Map<string, Player[]>();
   const u19ByClub = new Map<string, Player[]>();
 
@@ -323,21 +355,15 @@ export function processYouthIntake(state: GameState, rng: Rng): void {
 
   for (const clubId of Object.keys(state.clubs).sort()) {
     if (!state.clubs[clubId]) continue;
-    let squad = seniorByClub.get(clubId) ?? [];
+    const squad = seniorByClub.get(clubId) ?? [];
 
     while (squad.length > MAX_SQUAD) {
-      const released = lowestRated(squad);
-      released.clubId = null;
-      pushUnique(season.freeAgentPlayerIds, released.id);
-      squad = squad.filter((player) => player.id !== released.id);
+      releaseLowest(squad, season.freeAgentPlayerIds, freeAgentSet);
     }
 
     if (!squad.some((player) => player.position === 'GK')) {
       if (squad.length >= MAX_SQUAD) {
-        const released = lowestRated(squad);
-        released.clubId = null;
-        pushUnique(season.freeAgentPlayerIds, released.id);
-        squad = squad.filter((player) => player.id !== released.id);
+        releaseLowest(squad, season.freeAgentPlayerIds, freeAgentSet);
       }
       addYouthPlayer(state, season, clubId, squad, existingIds, countries, namePools, rng, 'GK');
     }
@@ -357,24 +383,22 @@ export function processYouthIntake(state: GameState, rng: Rng): void {
     }
 
     // Replenish U19 academy squad so clubs stay above playable depth across seasons.
-    let u19Squad = u19ByClub.get(clubId) ?? [];
+    const u19Squad = u19ByClub.get(clubId) ?? [];
     while (u19Squad.length > MAX_U19_SQUAD) {
-      const released = lowestRated(u19Squad);
-      released.clubId = null;
-      released.squad = 'senior';
-      pushUnique(season.freeAgentPlayerIds, released.id);
-      u19Squad = u19Squad.filter((player) => player.id !== released.id);
+      releaseLowest(u19Squad, season.freeAgentPlayerIds, freeAgentSet, true);
     }
 
     let u19Gks = u19Squad.filter((player) => player.position === 'GK').length;
     while (u19Gks < MIN_U19_GK) {
       if (u19Squad.length >= MAX_U19_SQUAD) {
         const outfield = u19Squad.filter((player) => player.position !== 'GK');
-        const released = lowestRated(outfield.length > 0 ? outfield : u19Squad);
+        const pool = outfield.length > 0 ? outfield : u19Squad;
+        const released = pool[lowestRatedIndex(pool)];
         released.clubId = null;
         released.squad = 'senior';
-        pushUnique(season.freeAgentPlayerIds, released.id);
-        u19Squad = u19Squad.filter((player) => player.id !== released.id);
+        pushUnique(season.freeAgentPlayerIds, released.id, freeAgentSet);
+        const rmIdx = u19Squad.indexOf(released);
+        if (rmIdx >= 0) u19Squad.splice(rmIdx, 1);
       }
       addYouthPlayer(state, season, clubId, u19Squad, existingIds, countries, namePools, rng, 'GK', 'u19');
       u19Gks += 1;
@@ -396,11 +420,11 @@ export function processYouthIntake(state: GameState, rng: Rng): void {
   }
 }
 
-export function ensureClubStaff(state: GameState, rng: Rng): void {
+export function ensureClubStaff(state: GameState, rng: Rng, targetClubIds?: readonly string[]): void {
   const season = currentSeason(state);
   const clubs = Object.values(state.clubs);
-  const countries = countryMap();
-  const namePools = loadNamePools();
+  const countries = Object.keys(state.countries).length > 0 ? state.countries : countryMap();
+  const namePools = getReadOnlyNamePools();
   const leagueCountryIds = getLeagueCountryIds(state.competitions);
   const existingIds = new Set(Object.keys(state.staff));
   const staffByClub = new Map<string, Staff[]>();
@@ -411,7 +435,8 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
     else staffByClub.set(member.clubId, [member]);
   }
 
-  for (const clubId of Object.keys(state.clubs).sort()) {
+  const clubIds = targetClubIds ?? Object.keys(state.clubs).sort();
+  for (const clubId of clubIds) {
     const club = state.clubs[clubId];
     if (!club) continue;
     const existing = staffByClub.get(clubId) ?? [];
@@ -428,13 +453,13 @@ export function ensureClubStaff(state: GameState, rng: Rng): void {
       seasonYear: getEmploymentSeasonYear(season),
       existingIds,
     });
-    const previousClubs = clubs.filter(candidate => candidate.id !== clubId);
     for (const role of missingRoles) {
       const member = generated.find((candidate) => candidate.role === role);
       if (!member) continue;
       member.clubId = clubId;
+      // Pass `clubs` directly so seedPreCareerStaffHistory hits its WeakMap country cache.
       state.staff[member.id] = seedPreCareerStaffHistory(
-        member, previousClubs, createRng(`${state.seed}:staff-history:${member.id}`), getEmploymentSeasonYear(season), countries,
+        member, clubs, createRng(`${state.seed}:staff-history:${member.id}`), getEmploymentSeasonYear(season), countries,
       );
     }
   }
