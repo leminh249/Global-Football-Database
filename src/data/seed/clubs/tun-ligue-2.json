@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tun-cs-hammam-lif",
+    "name": "CS Hammam-Lif",
+    "shortName": "Hammam-Lif",
+    "countryId": "country:tun",
+    "city": "Hammam-Lif",
+    "stadium": "Stade Bou Kornine",
+    "capacity": 8000,
+    "founded": 1944,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-cs-hammam-lif.png",
+    "reputation": 59,
+    "transferBudget": 820000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-as-marsa",
+    "name": "Avenir Sportif de La Marsa",
+    "shortName": "AS Marsa",
+    "countryId": "country:tun",
+    "city": "La Marsa",
+    "stadium": "Stade Abdelaziz Chtioui",
+    "capacity": 6000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/tun-as-marsa.png",
+    "reputation": 59,
+    "transferBudget": 800000,
+    "wageBudget": 1920000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-es-zarzis",
+    "name": "Espérance Sportive de Zarzis",
+    "shortName": "ES Zarzis",
+    "countryId": "country:tun",
+    "city": "Zarzis",
+    "stadium": "Stade Jlidi",
+    "capacity": 7000,
+    "founded": 1934,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tun-es-zarzis.png",
+    "reputation": 60,
+    "transferBudget": 850000,
+    "wageBudget": 2020000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-js-kairouan",
+    "name": "Jeunesse Sportive Kairouanaise",
+    "shortName": "JS Kairouan",
+    "countryId": "country:tun",
+    "city": "Kairouan",
+    "stadium": "Stade Hamda Laouani",
+    "capacity": 4500,
+    "founded": 1942,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tun-js-kairouan.png",
+    "reputation": 58,
+    "transferBudget": 760000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-as-gabes",
+    "name": "Avenir Sportif de Gabès",
+    "shortName": "AS Gabès",
+    "countryId": "country:tun",
+    "city": "Gabès",
+    "stadium": "Stade Municipal de Gabès",
+    "capacity": 10000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tun-as-gabes.svg",
+    "reputation": 58,
+    "transferBudget": 770000,
+    "wageBudget": 1860000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-egs-gafsa",
+    "name": "El Gawafel Sportives de Gafsa",
+    "shortName": "EGS Gafsa",
+    "countryId": "country:tun",
+    "city": "Gafsa",
+    "stadium": "Stade Olympique de Gafsa",
+    "capacity": 7000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/tun-egs-gafsa.png",
+    "reputation": 58,
+    "transferBudget": 760000,
+    "wageBudget": 1840000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-us-tataouine",
+    "name": "Union Sportive de Tataouine",
+    "shortName": "US Tataouine",
+    "countryId": "country:tun",
+    "city": "Tataouine",
+    "stadium": "Stade Néjib Khattab",
+    "capacity": 5000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/tun-us-tataouine.png",
+    "reputation": 58,
+    "transferBudget": 750000,
+    "wageBudget": 1820000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tun-es-metlaoui",
+    "name": "Étoile Sportive de Métlaoui",
+    "shortName": "ES Métlaoui",
+    "countryId": "country:tun",
+    "city": "Métlaoui",
+    "stadium": "Stade Municipal de Métlaoui",
+    "capacity": 5000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tun-es-metlaoui.png",
+    "reputation": 59,
+    "transferBudget": 790000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:tun-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

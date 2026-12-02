@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:can-vaughan-azzurri",
+    "name": "Vaughan Azzurri",
+    "shortName": "Vaughan",
+    "countryId": "country:can",
+    "city": "Vaughan",
+    "stadium": "North Maple Regional Park",
+    "capacity": 1500,
+    "founded": 1982,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/can-vaughan-azzurri.png",
+    "reputation": 50,
+    "transferBudget": 320000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-simcoe-county-rovers",
+    "name": "Simcoe County Rovers FC",
+    "shortName": "Simcoe Rovers",
+    "countryId": "country:can",
+    "city": "Barrie",
+    "stadium": "J.C. Massie Field",
+    "capacity": 1500,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/can-simcoe-county-rovers.png",
+    "reputation": 49,
+    "transferBudget": 300000,
+    "wageBudget": 1120000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-tss-fc-rovers",
+    "name": "TSS FC Rovers",
+    "shortName": "TSS Rovers",
+    "countryId": "country:can",
+    "city": "Burnaby",
+    "stadium": "Swangard Stadium",
+    "capacity": 5288,
+    "founded": 1997,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/can-tss-fc-rovers.jpg",
+    "reputation": 50,
+    "transferBudget": 320000,
+    "wageBudget": 1180000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-cs-saint-laurent",
+    "name": "CS Saint-Laurent",
+    "shortName": "Saint-Laurent",
+    "countryId": "country:can",
+    "city": "Montreal",
+    "stadium": "Parc Marcel-Laurin",
+    "capacity": 1200,
+    "founded": 1982,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/can-cs-saint-laurent.png",
+    "reputation": 51,
+    "transferBudget": 340000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-as-blainville",
+    "name": "AS Blainville",
+    "shortName": "Blainville",
+    "countryId": "country:can",
+    "city": "Blainville",
+    "stadium": "Parc Blainville",
+    "capacity": 1500,
+    "founded": 1986,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/can-as-blainville.jpg",
+    "reputation": 50,
+    "transferBudget": 310000,
+    "wageBudget": 1160000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-fc-laval",
+    "name": "FC Laval",
+    "shortName": "FC Laval",
+    "countryId": "country:can",
+    "city": "Laval",
+    "stadium": "Parc Berthiaume-Du Tremblay",
+    "capacity": 1200,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/can-fc-laval.png",
+    "reputation": 49,
+    "transferBudget": 290000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-scrosoppi-fc",
+    "name": "Scrosoppi FC",
+    "shortName": "Scrosoppi",
+    "countryId": "country:can",
+    "city": "Milton",
+    "stadium": "St. Francis Xavier Stadium",
+    "capacity": 1500,
+    "founded": 2020,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/can-scrosoppi-fc.png",
+    "reputation": 49,
+    "transferBudget": 295000,
+    "wageBudget": 1100000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:can-calgary-foothills",
+    "name": "Calgary Foothills FC",
+    "shortName": "Foothills",
+    "countryId": "country:can",
+    "city": "Calgary",
+    "stadium": "Macron Performance Centre",
+    "capacity": 2000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/can-calgary-foothills.png",
+    "reputation": 50,
+    "transferBudget": 310000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:can-league1-canada",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:qat-al-khor",
+    "name": "Al-Khor SC",
+    "shortName": "Al-Khor",
+    "countryId": "country:qat",
+    "city": "Al Khor",
+    "stadium": "Al-Khor SC Stadium",
+    "capacity": 12000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-khor.svg",
+    "reputation": 60,
+    "transferBudget": 1000000,
+    "wageBudget": 2650000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-kharaitiyat",
+    "name": "Al-Kharaitiyat SC",
+    "shortName": "Al-Kharaitiyat",
+    "countryId": "country:qat",
+    "city": "Umm Salal",
+    "stadium": "Al-Khor SC Stadium",
+    "capacity": 12000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-kharaitiyat.svg",
+    "reputation": 59,
+    "transferBudget": 950000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-markhiya",
+    "name": "Al-Markhiya SC",
+    "shortName": "Al-Markhiya",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Al-Markhiya Stadium",
+    "capacity": 2000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-markhiya.svg",
+    "reputation": 59,
+    "transferBudget": 960000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-mesaimeer",
+    "name": "Al-Mesaimeer SC",
+    "shortName": "Al-Mesaimeer",
+    "countryId": "country:qat",
+    "city": "Mesaimeer",
+    "stadium": "Al-Sailiya Stadium",
+    "capacity": 1500,
+    "founded": 1996,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-mesaimeer.svg",
+    "reputation": 57,
+    "transferBudget": 860000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-waab",
+    "name": "Al-Waab SC",
+    "shortName": "Al-Waab",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Suhaim bin Hamad Stadium",
+    "capacity": 15000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/qat-al-waab.svg",
+    "reputation": 56,
+    "transferBudget": 820000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-al-bidda",
+    "name": "Al-Bidda SC",
+    "shortName": "Al-Bidda",
+    "countryId": "country:qat",
+    "city": "Doha",
+    "stadium": "Al-Sailiya Stadium",
+    "capacity": 1500,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-al-bidda.svg",
+    "reputation": 56,
+    "transferBudget": 810000,
+    "wageBudget": 2180000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-lusail-sc",
+    "name": "Lusail SC",
+    "shortName": "Lusail",
+    "countryId": "country:qat",
+    "city": "Lusail",
+    "stadium": "Grand Hamad Stadium",
+    "capacity": 13000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/qat-lusail-sc.svg",
+    "reputation": 57,
+    "transferBudget": 850000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:qat-muaither-sc",
+    "name": "Muaither SC",
+    "shortName": "Muaither",
+    "countryId": "country:qat",
+    "city": "Muaither",
+    "stadium": "Thani bin Jassim Stadium",
+    "capacity": 21175,
+    "founded": 1996,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/qat-muaither-sc.svg",
+    "reputation": 59,
+    "transferBudget": 940000,
+    "wageBudget": 2480000,
+    "competitionId": "competition:qat-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

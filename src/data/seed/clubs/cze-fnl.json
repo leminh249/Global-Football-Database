@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cze-zbrojovka-brno",
+    "name": "FC Zbrojovka Brno",
+    "shortName": "Brno",
+    "countryId": "country:cze",
+    "city": "Brno",
+    "stadium": "Městský fotbalový stadion Srbská",
+    "capacity": 10200,
+    "founded": 1913,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-zbrojovka-brno.svg",
+    "reputation": 61,
+    "transferBudget": 1350000,
+    "wageBudget": 3100000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-vysocina-jihlava",
+    "name": "FC Vysočina Jihlava",
+    "shortName": "Jihlava",
+    "countryId": "country:cze",
+    "city": "Jihlava",
+    "stadium": "Stadion v Jiráskově ulici",
+    "capacity": 4500,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cze-vysocina-jihlava.svg",
+    "reputation": 59,
+    "transferBudget": 1200000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-sfc-opava",
+    "name": "SFC Opava",
+    "shortName": "Opava",
+    "countryId": "country:cze",
+    "city": "Opava",
+    "stadium": "Městský stadion Opava",
+    "capacity": 7758,
+    "founded": 1907,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cze-sfc-opava.png",
+    "reputation": 59,
+    "transferBudget": 1180000,
+    "wageBudget": 2750000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-viktoria-zizkov",
+    "name": "FK Viktoria Žižkov",
+    "shortName": "Žižkov",
+    "countryId": "country:cze",
+    "city": "Prague",
+    "stadium": "eFotbal Arena",
+    "capacity": 5037,
+    "founded": 1903,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-viktoria-zizkov.svg",
+    "reputation": 58,
+    "transferBudget": 1120000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-mfk-chrudim",
+    "name": "MFK Chrudim",
+    "shortName": "Chrudim",
+    "countryId": "country:cze",
+    "city": "Chrudim",
+    "stadium": "Stadion Za Vodojemem",
+    "capacity": 1500,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cze-mfk-chrudim.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-taborsko",
+    "name": "FC Silon Táborsko",
+    "shortName": "Táborsko",
+    "countryId": "country:cze",
+    "city": "Tábor",
+    "stadium": "Stadion v Kvapilově ulici",
+    "capacity": 2000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-taborsko.svg",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-sk-lisen",
+    "name": "SK Líšeň",
+    "shortName": "Líšeň",
+    "countryId": "country:cze",
+    "city": "Brno",
+    "stadium": "Stadion SK Líšeň",
+    "capacity": 2000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-sk-lisen.svg",
+    "reputation": 57,
+    "transferBudget": 1050000,
+    "wageBudget": 2450000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cze-prostejov",
+    "name": "1. SK Prostějov",
+    "shortName": "Prostějov",
+    "countryId": "country:cze",
+    "city": "Prostějov",
+    "stadium": "Stadion Za Místním nádražím",
+    "capacity": 3500,
+    "founded": 1904,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cze-prostejov.svg",
+    "reputation": 57,
+    "transferBudget": 1020000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:cze-fnl",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

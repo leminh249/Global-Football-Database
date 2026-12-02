@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:slv-santa-tecla",
+    "name": "Santa Tecla F.C.",
+    "shortName": "Santa Tecla",
+    "countryId": "country:slv",
+    "city": "Santa Tecla",
+    "stadium": "Estadio Las Delicias",
+    "capacity": 10000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-santa-tecla.png",
+    "reputation": 48,
+    "transferBudget": 290000,
+    "wageBudget": 740000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-cd-dragon",
+    "name": "C.D. Dragón",
+    "shortName": "Dragón",
+    "countryId": "country:slv",
+    "city": "San Miguel",
+    "stadium": "Estadio Juan Francisco Barraza",
+    "capacity": 15500,
+    "founded": 1939,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-cd-dragon.png",
+    "reputation": 47,
+    "transferBudget": 275000,
+    "wageBudget": 710000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-jocoro",
+    "name": "Jocoro F.C.",
+    "shortName": "Jocoro",
+    "countryId": "country:slv",
+    "city": "Jocoro",
+    "stadium": "Polideportivo Tierra de Fuego",
+    "capacity": 3000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/slv-jocoro.png",
+    "reputation": 47,
+    "transferBudget": 270000,
+    "wageBudget": 700000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-chalatenango",
+    "name": "A.D. Chalatenango",
+    "shortName": "Chalatenango",
+    "countryId": "country:slv",
+    "city": "Chalatenango",
+    "stadium": "Estadio José Gregorio Martínez",
+    "capacity": 15000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-chalatenango.png",
+    "reputation": 46,
+    "transferBudget": 255000,
+    "wageBudget": 670000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-fuerte-san-francisco",
+    "name": "C.D. Fuerte San Francisco",
+    "shortName": "Fuerte SF",
+    "countryId": "country:slv",
+    "city": "San Francisco Gotera",
+    "stadium": "Estadio Correcaminos",
+    "capacity": 10000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-fuerte-san-francisco.png",
+    "reputation": 47,
+    "transferBudget": 265000,
+    "wageBudget": 690000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-cacahuatique",
+    "name": "C.D. Cacahuatique",
+    "shortName": "Cacahuatique",
+    "countryId": "country:slv",
+    "city": "Ciudad Barrios",
+    "stadium": "Complejo Deportivo Chapeltique",
+    "capacity": 3000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-cacahuatique.png",
+    "reputation": 46,
+    "transferBudget": 250000,
+    "wageBudget": 660000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-atletico-marte",
+    "name": "C.D. Atlético Marte",
+    "shortName": "Atlético Marte",
+    "countryId": "country:slv",
+    "city": "San Salvador",
+    "stadium": "Estadio Cuscatlán",
+    "capacity": 44836,
+    "founded": 1950,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-atletico-marte.png",
+    "reputation": 47,
+    "transferBudget": 265000,
+    "wageBudget": 685000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:slv-cd-titan",
+    "name": "C.D. Titán",
+    "shortName": "Titán",
+    "countryId": "country:slv",
+    "city": "Texistepeque",
+    "stadium": "Cancha Municipal de Texistepeque",
+    "capacity": 2000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/slv-cd-titan.svg",
+    "reputation": 45,
+    "transferBudget": 240000,
+    "wageBudget": 640000,
+    "competitionId": "competition:slv-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

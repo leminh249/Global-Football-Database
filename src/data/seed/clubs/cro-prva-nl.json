@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cro-hnk-vukovar-1991",
+    "name": "HNK Vukovar 1991",
+    "shortName": "Vukovar 1991",
+    "countryId": "country:cro",
+    "city": "Vukovar",
+    "stadium": "Gradski stadion u Borovu Naselju",
+    "capacity": 3550,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-hnk-vukovar-1991.png",
+    "reputation": 58,
+    "transferBudget": 650000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-hnk-cibalia",
+    "name": "HNK Cibalia",
+    "shortName": "Cibalia",
+    "countryId": "country:cro",
+    "city": "Vinkovci",
+    "stadium": "Stadion HNK Cibalia",
+    "capacity": 8200,
+    "founded": 1919,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-hnk-cibalia.svg",
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-nk-rudes",
+    "name": "NK Rudeš",
+    "shortName": "Rudeš",
+    "countryId": "country:cro",
+    "city": "Zagreb",
+    "stadium": "ŠC Rudeš",
+    "capacity": 2500,
+    "founded": 1957,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-nk-rudes.svg",
+    "reputation": 59,
+    "transferBudget": 700000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-hnk-orijent",
+    "name": "HNK Orijent",
+    "shortName": "Orijent",
+    "countryId": "country:cro",
+    "city": "Rijeka",
+    "stadium": "Stadion Krimeja",
+    "capacity": 3500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-hnk-orijent.svg",
+    "reputation": 56,
+    "transferBudget": 550000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-nk-dugopolje",
+    "name": "NK Dugopolje",
+    "shortName": "Dugopolje",
+    "countryId": "country:cro",
+    "city": "Dugopolje",
+    "stadium": "Stadion Hrvatski vitezovi",
+    "capacity": 5200,
+    "founded": 1952,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-nk-dugopolje.svg",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-nk-sesvete",
+    "name": "NK Sesvete",
+    "shortName": "Sesvete",
+    "countryId": "country:cro",
+    "city": "Zagreb",
+    "stadium": "Stadion Sveti Josip Radnik",
+    "capacity": 2000,
+    "founded": 1941,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-nk-sesvete.svg",
+    "reputation": 56,
+    "transferBudget": 540000,
+    "wageBudget": 1480000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-nk-bsk-bijelo-brdo",
+    "name": "NK BSK Bijelo Brdo",
+    "shortName": "BSK",
+    "countryId": "country:cro",
+    "city": "Bijelo Brdo",
+    "stadium": "Stadion BSK",
+    "capacity": 1200,
+    "founded": 1935,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cro-nk-bsk-bijelo-brdo.svg",
+    "reputation": 54,
+    "transferBudget": 480000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cro-nk-croatia-zmijavci",
+    "name": "NK Croatia Zmijavci",
+    "shortName": "Zmijavci",
+    "countryId": "country:cro",
+    "city": "Zmijavci",
+    "stadium": "ŠRC Marijan Šuto Mrma",
+    "capacity": 2000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cro-nk-croatia-zmijavci.svg",
+    "reputation": 54,
+    "transferBudget": 470000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:cro-prva-nl",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

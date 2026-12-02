@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ind-churchill-brothers",
+    "name": "Churchill Brothers FC Goa",
+    "shortName": "Churchill Bros",
+    "countryId": "country:ind",
+    "city": "Margao",
+    "stadium": "Tilak Maidan Stadium",
+    "capacity": 5000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-churchill-brothers.svg",
+    "reputation": 46,
+    "transferBudget": 540000,
+    "wageBudget": 1320000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-gokulam-kerala",
+    "name": "Gokulam Kerala FC",
+    "shortName": "Gokulam Kerala",
+    "countryId": "country:ind",
+    "city": "Kozhikode",
+    "stadium": "EMS Stadium",
+    "capacity": 50000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ind-gokulam-kerala.svg",
+    "reputation": 46,
+    "transferBudget": 550000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-real-kashmir",
+    "name": "Real Kashmir FC",
+    "shortName": "Real Kashmir",
+    "countryId": "country:ind",
+    "city": "Srinagar",
+    "stadium": "TRC Turf Ground",
+    "capacity": 11000,
+    "founded": 2016,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ind-real-kashmir.svg",
+    "reputation": 45,
+    "transferBudget": 510000,
+    "wageBudget": 1260000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-sreenidi-deccan",
+    "name": "Sreenidi Deccan FC",
+    "shortName": "Sreenidi Deccan",
+    "countryId": "country:ind",
+    "city": "Hyderabad",
+    "stadium": "Deccan Arena",
+    "capacity": 1500,
+    "founded": 2015,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ind-sreenidi-deccan.svg",
+    "reputation": 46,
+    "transferBudget": 530000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-aizawl-fc",
+    "name": "Aizawl FC",
+    "shortName": "Aizawl",
+    "countryId": "country:ind",
+    "city": "Aizawl",
+    "stadium": "Rajiv Gandhi Stadium",
+    "capacity": 20000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-aizawl-fc.svg",
+    "reputation": 45,
+    "transferBudget": 490000,
+    "wageBudget": 1220000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-shillong-lajong",
+    "name": "Shillong Lajong FC",
+    "shortName": "Shillong Lajong",
+    "countryId": "country:ind",
+    "city": "Shillong",
+    "stadium": "Jawaharlal Nehru Stadium",
+    "capacity": 30000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-shillong-lajong.svg",
+    "reputation": 45,
+    "transferBudget": 500000,
+    "wageBudget": 1240000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-dempo-sc",
+    "name": "Dempo SC",
+    "shortName": "Dempo",
+    "countryId": "country:ind",
+    "city": "Panaji",
+    "stadium": "Fatorda Stadium",
+    "capacity": 19000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ind-dempo-sc.svg",
+    "reputation": 45,
+    "transferBudget": 500000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ind-rajasthan-united",
+    "name": "Rajasthan United FC",
+    "shortName": "Rajasthan Utd",
+    "countryId": "country:ind",
+    "city": "Jaipur",
+    "stadium": "Vidyadhar Nagar Stadium",
+    "capacity": 3000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ind-rajasthan-united.svg",
+    "reputation": 44,
+    "transferBudget": 470000,
+    "wageBudget": 1180000,
+    "competitionId": "competition:ind-i-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:irq-amanat-baghdad",
+    "name": "Amanat Baghdad SC",
+    "shortName": "Amanat Baghdad",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Amanat Baghdad Stadium",
+    "capacity": 5000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-amanat-baghdad.svg",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-naft",
+    "name": "Al-Naft SC",
+    "shortName": "Al-Naft",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Saher Ahmed Radhi Stadium",
+    "capacity": 5150,
+    "founded": 1979,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-naft.svg",
+    "reputation": 55,
+    "transferBudget": 510000,
+    "wageBudget": 1520000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-hudood",
+    "name": "Al-Hudood SC",
+    "shortName": "Al-Hudood",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Shaab Stadium",
+    "capacity": 35700,
+    "founded": 1976,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-hudood.png",
+    "reputation": 54,
+    "transferBudget": 470000,
+    "wageBudget": 1420000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-karbala-sc",
+    "name": "Karbala SC",
+    "shortName": "Karbala",
+    "countryId": "country:irq",
+    "city": "Karbala",
+    "stadium": "Karbala International Stadium",
+    "capacity": 30000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-karbala-sc.svg",
+    "reputation": 54,
+    "transferBudget": 480000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-sinaa",
+    "name": "Al-Sinaa SC",
+    "shortName": "Al-Sinaa",
+    "countryId": "country:irq",
+    "city": "Baghdad",
+    "stadium": "Al-Sinaa Stadium",
+    "capacity": 10000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-sinaa.png",
+    "reputation": 53,
+    "transferBudget": 440000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-diwaniya",
+    "name": "Al-Diwaniya SC",
+    "shortName": "Al-Diwaniya",
+    "countryId": "country:irq",
+    "city": "Al Diwaniyah",
+    "stadium": "Al-Diwaniya Stadium",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-diwaniya.svg",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-newroz-sc",
+    "name": "Newroz SC",
+    "shortName": "Newroz",
+    "countryId": "country:irq",
+    "city": "Sulaymaniyah",
+    "stadium": "Newroz International Stadium",
+    "capacity": 14500,
+    "founded": 1994,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-newroz-sc.svg",
+    "reputation": 55,
+    "transferBudget": 500000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irq-al-qasim",
+    "name": "Al-Qasim SC",
+    "shortName": "Al-Qasim",
+    "countryId": "country:irq",
+    "city": "Al-Qasim",
+    "stadium": "Al-Kifl Stadium",
+    "capacity": 10000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irq-al-qasim.svg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1380000,
+    "competitionId": "competition:irq-premier-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

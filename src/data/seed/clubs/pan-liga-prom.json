@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:pan-veraguas-united",
+    "name": "Veraguas United F.C.",
+    "shortName": "Veraguas",
+    "countryId": "country:pan",
+    "city": "Santiago",
+    "stadium": "Estadio Aristocles Castillo",
+    "capacity": 3000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-veraguas-united.svg",
+    "reputation": 48,
+    "transferBudget": 240000,
+    "wageBudget": 820000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-atletico-chiriqui",
+    "name": "Atlético Chiriquí",
+    "shortName": "Chiriquí",
+    "countryId": "country:pan",
+    "city": "David",
+    "stadium": "Estadio San Cristóbal",
+    "capacity": 2890,
+    "founded": 2002,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/pan-atletico-chiriqui.jpg",
+    "reputation": 48,
+    "transferBudget": 235000,
+    "wageBudget": 800000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-sd-atletico-nacional",
+    "name": "S.D. Atlético Nacional",
+    "shortName": "Atl. Nacional",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Maracaná",
+    "capacity": 5500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-sd-atletico-nacional.jpg",
+    "reputation": 47,
+    "transferBudget": 220000,
+    "wageBudget": 760000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-potros-del-este",
+    "name": "Potros del Este",
+    "shortName": "Potros Este",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Javier Cruz",
+    "capacity": 1500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pan-potros-del-este.png",
+    "reputation": 49,
+    "transferBudget": 250000,
+    "wageBudget": 850000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-san-martin-fc",
+    "name": "San Martín F.C.",
+    "shortName": "San Martín",
+    "countryId": "country:pan",
+    "city": "San Martín",
+    "stadium": "Estadio Luis Ernesto Tapia",
+    "capacity": 900,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/pan-san-martin-fc.svg",
+    "reputation": 46,
+    "transferBudget": 205000,
+    "wageBudget": 720000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-colon-c-3",
+    "name": "Colón C-3 F.C.",
+    "shortName": "Colón C-3",
+    "countryId": "country:pan",
+    "city": "Colón",
+    "stadium": "Estadio Armando Dely Valdés",
+    "capacity": 1221,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-colon-c-3.jpg",
+    "reputation": 46,
+    "transferBudget": 200000,
+    "wageBudget": 710000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-rio-abajo",
+    "name": "Río Abajo F.C.",
+    "shortName": "Río Abajo",
+    "countryId": "country:pan",
+    "city": "Panama City",
+    "stadium": "Estadio Luis Ernesto Tapia",
+    "capacity": 900,
+    "founded": 1987,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/pan-rio-abajo.png",
+    "reputation": 46,
+    "transferBudget": 200000,
+    "wageBudget": 700000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:pan-chepo-fc",
+    "name": "Chepo F.C.",
+    "shortName": "Chepo",
+    "countryId": "country:pan",
+    "city": "Chepo",
+    "stadium": "Estadio Óscar Suman Carrillo",
+    "capacity": 1000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/pan-chepo-fc.png",
+    "reputation": 47,
+    "transferBudget": 215000,
+    "wageBudget": 740000,
+    "competitionId": "competition:pan-liga-prom",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

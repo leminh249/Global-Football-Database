@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:idn-persipura-jayapura",
+    "name": "Persipura Jayapura",
+    "shortName": "Persipura",
+    "countryId": "country:idn",
+    "city": "Jayapura",
+    "stadium": "Mandala Stadium",
+    "capacity": 30000,
+    "founded": 1963,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/idn-persipura-jayapura.svg",
+    "reputation": 55,
+    "transferBudget": 780000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-psms-medan",
+    "name": "PSMS Medan",
+    "shortName": "PSMS Medan",
+    "countryId": "country:idn",
+    "city": "Medan",
+    "stadium": "Teladan Stadium",
+    "capacity": 20000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-psms-medan.png",
+    "reputation": 54,
+    "transferBudget": 740000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-sriwijaya-fc",
+    "name": "Sriwijaya F.C.",
+    "shortName": "Sriwijaya",
+    "countryId": "country:idn",
+    "city": "Palembang",
+    "stadium": "Gelora Sriwijaya Stadium",
+    "capacity": 23000,
+    "founded": 2004,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/idn-sriwijaya-fc.svg",
+    "reputation": 54,
+    "transferBudget": 730000,
+    "wageBudget": 1820000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-persela-lamongan",
+    "name": "Persela Lamongan",
+    "shortName": "Persela",
+    "countryId": "country:idn",
+    "city": "Lamongan",
+    "stadium": "Surajaya Stadium",
+    "capacity": 16000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-persela-lamongan.svg",
+    "reputation": 53,
+    "transferBudget": 700000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-persiraja-banda-aceh",
+    "name": "Persiraja Banda Aceh",
+    "shortName": "Persiraja",
+    "countryId": "country:idn",
+    "city": "Banda Aceh",
+    "stadium": "Harapan Bangsa Stadium",
+    "capacity": 18000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/idn-persiraja-banda-aceh.svg",
+    "reputation": 53,
+    "transferBudget": 690000,
+    "wageBudget": 1720000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-deltras-fc",
+    "name": "Deltras F.C.",
+    "shortName": "Deltras",
+    "countryId": "country:idn",
+    "city": "Sidoarjo",
+    "stadium": "Gelora Delta Stadium",
+    "capacity": 19000,
+    "founded": 1989,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-deltras-fc.png",
+    "reputation": 53,
+    "transferBudget": 680000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-pss-sleman",
+    "name": "PSS Sleman",
+    "shortName": "PSS Sleman",
+    "countryId": "country:idn",
+    "city": "Sleman",
+    "stadium": "Maguwoharjo Stadium",
+    "capacity": 20594,
+    "founded": 1976,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/idn-pss-sleman.svg",
+    "reputation": 55,
+    "transferBudget": 770000,
+    "wageBudget": 1920000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:idn-barito-putera",
+    "name": "PS Barito Putera",
+    "shortName": "Barito Putera",
+    "countryId": "country:idn",
+    "city": "Banjarmasin",
+    "stadium": "Demang Lehman Stadium",
+    "capacity": 15000,
+    "founded": 1988,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/idn-barito-putera.svg",
+    "reputation": 55,
+    "transferBudget": 760000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:idn-liga-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:rou-csa-steaua",
+    "name": "CSA Steaua București",
+    "shortName": "CSA Steaua",
+    "countryId": "country:rou",
+    "city": "Bucharest",
+    "stadium": "Stadionul Steaua",
+    "capacity": 31254,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-csa-steaua.svg",
+    "reputation": 61,
+    "transferBudget": 1350000,
+    "wageBudget": 3100000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-fc-voluntari",
+    "name": "FC Voluntari",
+    "shortName": "Voluntari",
+    "countryId": "country:rou",
+    "city": "Voluntari",
+    "stadium": "Stadionul Anghel Iordănescu",
+    "capacity": 4600,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-fc-voluntari.svg",
+    "reputation": 61,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-corvinul-hunedoara",
+    "name": "CS Corvinul Hunedoara",
+    "shortName": "Corvinul",
+    "countryId": "country:rou",
+    "city": "Hunedoara",
+    "stadium": "Stadionul Michael Klein",
+    "capacity": 16500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-corvinul-hunedoara.svg",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 2900000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-csm-resita",
+    "name": "ACSM Reșița",
+    "shortName": "Reșița",
+    "countryId": "country:rou",
+    "city": "Reșița",
+    "stadium": "Stadionul Mircea Chivu",
+    "capacity": 12500,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rou-csm-resita.png",
+    "reputation": 59,
+    "transferBudget": 1180000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-fc-u-craiova",
+    "name": "FC U Craiova 1948",
+    "shortName": "FCU Craiova",
+    "countryId": "country:rou",
+    "city": "Craiova",
+    "stadium": "Stadionul Ion Oblemenco",
+    "capacity": 30983,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rou-fc-u-craiova.png",
+    "reputation": 60,
+    "transferBudget": 1250000,
+    "wageBudget": 2850000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-chindia-targoviste",
+    "name": "AFC Chindia Târgoviște",
+    "shortName": "Chindia",
+    "countryId": "country:rou",
+    "city": "Târgoviște",
+    "stadium": "Stadionul Eugen Popescu",
+    "capacity": 8400,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-chindia-targoviste.png",
+    "reputation": 59,
+    "transferBudget": 1150000,
+    "wageBudget": 2650000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-concordia-chiajna",
+    "name": "CS Concordia Chiajna",
+    "shortName": "Concordia",
+    "countryId": "country:rou",
+    "city": "Chiajna",
+    "stadium": "Stadionul Concordia",
+    "capacity": 5123,
+    "founded": 1957,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/rou-concordia-chiajna.png",
+    "reputation": 58,
+    "transferBudget": 1100000,
+    "wageBudget": 2550000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rou-bihor-oradea",
+    "name": "FC Bihor Oradea",
+    "shortName": "Bihor Oradea",
+    "countryId": "country:rou",
+    "city": "Oradea",
+    "stadium": "Stadionul Iuliu Bodola",
+    "capacity": 11067,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rou-bihor-oradea.png",
+    "reputation": 58,
+    "transferBudget": 1080000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:rou-liga-ii",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

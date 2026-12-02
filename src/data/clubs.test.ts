@@ -19,19 +19,19 @@ const NEW_LEAGUE_PREFIXES = [
 ].map((code) => `club:${code}-`);
 
 describe('club seed data', () => {
-  it('has 597 competitions and 2,727 clubs across 6 confederations', () => {
-    expect(loadCompetitions()).toHaveLength(597);
+  it('has 631 competitions and 2,999 clubs across 6 confederations', () => {
+    expect(loadCompetitions()).toHaveLength(631);
     const clubs = loadClubs();
-    expect(clubs).toHaveLength(2727);
-    expect(new Set(clubs.map((c) => c.id)).size).toBe(2727);
+    expect(clubs).toHaveLength(2999);
+    expect(new Set(clubs.map((c) => c.id)).size).toBe(2999);
     expect(clubs.filter((c) => c.tier === 1)).toHaveLength(2355);
-    expect(clubs.filter((c) => c.tier === 2)).toHaveLength(372);
+    expect(clubs.filter((c) => c.tier === 2)).toHaveLength(644);
   });
 
-  it('matches the required league sizes across all 249 domestic leagues', () => {
+  it('matches the required league sizes across all 283 domestic leagues', () => {
     const clubs = loadClubs();
     const leagues = loadCompetitions().filter((c) => c.type === 'league');
-    expect(leagues).toHaveLength(249);
+    expect(leagues).toHaveLength(283);
     for (const league of leagues) {
       const count = clubs.filter((c) => c.competitionId === league.id).length;
       expect(count, league.id).toBe(league.teamCount);
@@ -49,10 +49,10 @@ describe('club seed data', () => {
 describe('competition seed data', () => {
   const competitions = loadCompetitions();
 
-  it('contains all 597 expected competitions with valid sizes and formats', () => {
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(597);
+  it('contains all 631 expected competitions with valid sizes and formats', () => {
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(631);
     expect(competitions.filter((c) => c.type === 'league' && c.tier === 1)).toHaveLength(211);
-    expect(competitions.filter((c) => c.type === 'league' && c.tier === 2)).toHaveLength(38);
+    expect(competitions.filter((c) => c.type === 'league' && c.tier === 2)).toHaveLength(72);
     expect(competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup')).toHaveLength(211);
     expect(competitions.filter((c) => c.type === 'domestic_super_cup')).toHaveLength(107);
     expect(competitions.filter((c) => c.type === 'continental')).toHaveLength(18);
@@ -65,7 +65,7 @@ describe('competition seed data', () => {
     }
   });
 
-  it('has local logo files for all 597 competitions', () => {
+  it('has local logo files for all 631 competitions', () => {
     const manifestCompetitionPaths = new Set(
       Object.keys((manifest as { competitions: Record<string, string> }).competitions),
     );
@@ -114,9 +114,9 @@ describe('club seed data quality', () => {
     }
   });
 
-  it('has official logos for all 2,727 clubs that exist on disk and appear in the manifest', () => {
+  it('has official logos for all 2,999 clubs that exist on disk and appear in the manifest', () => {
     const manifestClubs = (manifest as { clubs: Record<string, string> }).clubs;
-    expect(new Set(clubs.map((c) => c.logo)).size).toBe(2727);
+    expect(new Set(clubs.map((c) => c.logo)).size).toBe(2999);
     const manifestUrls = clubs.map((c) => manifestClubs[c.logo!]);
     expect(new Set(manifestUrls).size).toBeGreaterThanOrEqual(1120);
 
@@ -172,6 +172,19 @@ describe('club seed data quality', () => {
       'https://upload.wikimedia.org/wikipedia/en/a/ac/Vanuatu_Football_Federation_Logo.svg',
       // Wave 7: Honduran minor clubs without their own crest use the real national federation crest.
       'https://upload.wikimedia.org/wikipedia/commons/1/11/Honduras_football_crest.svg',
+      // Wave 8: Second-division clubs without a Wikipedia crest use their verified national football federation crest.
+      'https://upload.wikimedia.org/wikipedia/en/d/d4/Bolivian_Football_Federation_logo.svg',
+      'https://upload.wikimedia.org/wikipedia/fr/a/a5/Logo_F%C3%A9d%C3%A9ration_Ivoirienne_de_Football_%28FIF%29_2023.svg',
+      'https://upload.wikimedia.org/wikipedia/en/e/e8/Cameroon_2010crest.png',
+      'https://upload.wikimedia.org/wikipedia/en/6/62/Congolese_Association_Football_Federation_logo.png',
+      'https://upload.wikimedia.org/wikipedia/commons/1/11/Iraq_Football_Association_logo.svg',
+      'https://upload.wikimedia.org/wikipedia/commons/3/30/Jamaica_FA.svg',
+      'https://upload.wikimedia.org/wikipedia/en/0/01/New_Caledonia_FA.svg',
+      'https://upload.wikimedia.org/wikipedia/en/e/ee/Panamanian_Football_Federation_logo_2024.svg',
+      'https://upload.wikimedia.org/wikipedia/en/1/16/Senegalese_Football_Federation_logo.svg',
+      'https://upload.wikimedia.org/wikipedia/commons/e/e9/United_Arab_Emirates_Football_Association_logo.svg',
+      'https://upload.wikimedia.org/wikipedia/en/3/3d/Uzbekistan_Football_Association.svg',
+      'https://upload.wikimedia.org/wikipedia/commons/5/57/Logotipo_de_la_Federaci%C3%B3n_Venezolana_de_F%C3%BAtbol.svg',
     ]);
     const unexpectedShared = shared.filter(([url]) => !allowedSharedUrls.has(url));
     expect(unexpectedShared).toEqual([]);

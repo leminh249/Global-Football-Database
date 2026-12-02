@@ -1,0 +1,47 @@
+export const wave8Ofc = [
+  {
+    countryId: 'country:sol',
+    cupId: 'competition:sol-solomon-cup',
+    league: { id: 'competition:sol-honiara-league', slug: 'sol-honiara-league', name: 'Honiara FA League', shortName: 'HFA League', tier: 2, teamCount: 8, wikiTitle: 'Honiara FA League' },
+    clubs: [
+      { slug: 'malaita-kingz', name: 'Malaita Kingz F.C.', shortName: 'Malaita Kingz', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 2010, colors: { primary: '#003399', secondary: '#FFDE00' }, reputation: 33, transferBudget: 10000, wageBudget: 50000, wikiTitle: 'Malaita Kingz F.C.' },
+      { slug: 'western-united-sol', name: 'Western United F.C.', shortName: 'Western Utd', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 2010, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 33, transferBudget: 10000, wageBudget: 50000, wikiTitle: 'Western United F.C. (Solomon Islands)' },
+      { slug: 'hana-fc', name: 'Hana F.C.', shortName: 'Hana', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 1995, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 9500, wageBudget: 48000, wikiTitle: 'Hana F.C.' },
+      { slug: 'koloale-fc', name: 'Koloale F.C. Honiara', shortName: 'Koloale', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 1996, colors: { primary: '#008751', secondary: '#FFDE00' }, reputation: 34, transferBudget: 11000, wageBudget: 54000, wikiTitle: 'Koloale F.C. Honiara' },
+      { slug: 'southern-united-sol', name: 'Southern United F.C.', shortName: 'Southern Utd', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 2018, colors: { primary: '#005BAC', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 9500, wageBudget: 47000, wikiTitle: 'Southern United F.C. (Solomon Islands)' },
+      { slug: 'isabel-united', name: 'FC Isabel United', shortName: 'Isabel Utd', city: 'Buala', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 2018, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 33, transferBudget: 10000, wageBudget: 49000, wikiTitle: 'FC Isabel United' },
+      { slug: 'honiara-city', name: 'Honiara City F.C.', shortName: 'Honiara City', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 2019, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 9500, wageBudget: 48000, wikiTitle: 'Honiara City F.C.' },
+      { slug: 'makuru-fc', name: 'Makuru F.C.', shortName: 'Makuru', city: 'Honiara', stadium: 'Lawson Tama Stadium', capacity: 20000, founded: 1990, colors: { primary: '#E30613', secondary: '#FFDE00' }, reputation: 33, transferBudget: 10000, wageBudget: 50000, wikiTitle: 'Makuru F.C.' },
+    ],
+  },
+  {
+    countryId: 'country:ncl',
+    cupId: 'competition:ncl-coupe-de-caledonie',
+    league: { id: 'competition:ncl-promotion-dhonneur', slug: 'ncl-promotion-dhonneur', name: "New Caledonia Promotion d'Honneur", shortName: 'Promotion Hon.', tier: 2, teamCount: 8, wikiTitle: '' },
+    clubs: [
+      { slug: 'as-wetr', name: 'AS Wetr', shortName: 'AS Wetr', city: 'Nouméa', stadium: 'Stade Numa-Daly Magenta', capacity: 10000, founded: 1966, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 9000, wageBudget: 40000, wikiTitle: 'AS Wetr' },
+      { slug: 'as-thiosport', name: 'AS Thio Sport', shortName: 'Thio Sport', city: 'Thio', stadium: 'Stade de Thio', capacity: 1000, founded: 1953, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 8500, wageBudget: 38000, wikiTitle: 'AS Thio Sport' },
+      { slug: 'js-baco', name: 'JS Baco', shortName: 'JS Baco', city: 'Koné', stadium: 'Stade Yoshida', capacity: 3000, founded: 1957, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 9000, wageBudget: 40000, wikiTitle: 'JS Baco' },
+      { slug: 'rc-poindimie', name: 'RC Poindimié', shortName: 'Poindimié', city: 'Poindimié', stadium: 'Stade de Poindimié', capacity: 1500, founded: 1962, colors: { primary: '#003399', secondary: '#FFDE00' }, reputation: 30, transferBudget: 8000, wageBudget: 36000, wikiTitle: 'RC Poindimié' },
+      { slug: 'as-pouembout', name: 'AS Pouembout', shortName: 'Pouembout', city: 'Pouembout', stadium: 'Stade de Pouembout', capacity: 1000, founded: 1968, colors: { primary: '#008751', secondary: '#FFDE00' }, reputation: 30, transferBudget: 8000, wageBudget: 36000, wikiTitle: 'AS Pouembout' },
+      { slug: 'es-wacaele', name: 'ES Wacaélé', shortName: 'Wacaélé', city: 'Maré', stadium: 'Stade de La Roche', capacity: 1000, founded: 1972, colors: { primary: '#E30613', secondary: '#000000' }, reputation: 31, transferBudget: 8500, wageBudget: 38000, wikiTitle: 'ES Wacaélé' },
+      { slug: 'as-kirikitr', name: 'AS Kirikitr', shortName: 'Kirikitr', city: 'Lifou', stadium: 'Stade Hnassé', capacity: 1680, founded: 1965, colors: { primary: '#005BAC', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 8500, wageBudget: 38000, wikiTitle: 'AS Kirikitr' },
+      { slug: 'dumbea-fc', name: 'Dumbéa FC', shortName: 'Dumbéa', city: 'Dumbéa', stadium: 'Stade de Dumbéa', capacity: 1500, founded: 1974, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 8500, wageBudget: 39000, wikiTitle: 'Dumbéa FC' },
+    ],
+  },
+  {
+    countryId: 'country:png',
+    cupId: 'competition:png-fa-cup',
+    league: { id: 'competition:png-premier-conference', slug: 'png-premier-conference', name: 'PNG Premier Soccer League Division 2', shortName: 'PNG Div. 2', tier: 2, teamCount: 8, wikiTitle: '' },
+    clubs: [
+      { slug: 'fc-port-moresby', name: 'FC Port Moresby', shortName: 'Port Moresby', city: 'Port Moresby', stadium: 'PNG Football Stadium', capacity: 14800, founded: 2013, colors: { primary: '#E30613', secondary: '#000000' }, reputation: 33, transferBudget: 45000, wageBudget: 115000, wikiTitle: 'FC Port Moresby' },
+      { slug: 'eastern-stars-png', name: 'Eastern Stars F.C.', shortName: 'Eastern Stars', city: 'Alotau', stadium: 'Sir John Guise Stadium', capacity: 15000, founded: 2008, colors: { primary: '#008751', secondary: '#FFDE00' }, reputation: 32, transferBudget: 42000, wageBudget: 108000, wikiTitle: 'Eastern Stars F.C.' },
+      { slug: 'besta-png-united', name: 'Besta PNG United', shortName: 'Besta PNG', city: 'Lae', stadium: 'Sir Ignatius Kilage Stadium', capacity: 5000, founded: 2009, colors: { primary: '#E30613', secondary: '#000000' }, reputation: 32, transferBudget: 41000, wageBudget: 106000, wikiTitle: 'Besta PNG United' },
+      { slug: 'rapatona-fc', name: 'Rapatona F.C.', shortName: 'Rapatona', city: 'Port Moresby', stadium: 'PNG Football Stadium', capacity: 14800, founded: 1988, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 39000, wageBudget: 102000, wikiTitle: 'Rapatona F.C.' },
+      { slug: 'vitiaz-united', name: 'Vitiaz United F.C.', shortName: 'Vitiaz Utd', city: 'Port Moresby', stadium: 'PNG Football Stadium', capacity: 14800, founded: 2019, colors: { primary: '#005BAC', secondary: '#FFDE00' }, reputation: 32, transferBudget: 42000, wageBudget: 108000, wikiTitle: 'Vitiaz United F.C.' },
+      { slug: 'star-mountain', name: 'Star Mountain F.C.', shortName: 'Star Mountain', city: 'Tabubil', stadium: 'PNG Football Stadium', capacity: 14800, founded: 2019, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 40000, wageBudget: 104000, wikiTitle: 'Star Mountain F.C.' },
+      { slug: 'tusbab-stallions', name: 'Tusbab Stallions F.C.', shortName: 'Tusbab', city: 'Madang', stadium: 'Laiwaden Oval', capacity: 2500, founded: 2018, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 32, transferBudget: 41000, wageBudget: 106000, wikiTitle: 'Tusbab Stallions F.C.' },
+      { slug: 'university-inter', name: 'University Inter F.C.', shortName: 'Uni Inter', city: 'Port Moresby', stadium: 'PNG Football Stadium', capacity: 14800, founded: 1995, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 31, transferBudget: 38000, wageBudget: 100000, wikiTitle: 'University Inter F.C.' },
+    ],
+  },
+];

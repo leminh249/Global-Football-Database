@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tha-police-tero",
+    "name": "Police Tero F.C.",
+    "shortName": "Police Tero",
+    "countryId": "country:tha",
+    "city": "Bangkok",
+    "stadium": "Boonyachinda Stadium",
+    "capacity": 3550,
+    "founded": 1992,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-police-tero.png",
+    "reputation": 59,
+    "transferBudget": 1100000,
+    "wageBudget": 2650000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-suphanburi",
+    "name": "Suphanburi F.C.",
+    "shortName": "Suphanburi",
+    "countryId": "country:tha",
+    "city": "Suphan Buri",
+    "stadium": "Suphan Buri Provincial Stadium",
+    "capacity": 15279,
+    "founded": 1997,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tha-suphanburi.png",
+    "reputation": 58,
+    "transferBudget": 1020000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-phrae-united",
+    "name": "Phrae United F.C.",
+    "shortName": "Phrae Utd",
+    "countryId": "country:tha",
+    "city": "Phrae",
+    "stadium": "Huai Ma Stadium",
+    "capacity": 2500,
+    "founded": 2009,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-phrae-united.jpg",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2450000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-lampang-fc",
+    "name": "Lampang F.C.",
+    "shortName": "Lampang",
+    "countryId": "country:tha",
+    "city": "Lampang",
+    "stadium": "Lampang Provincial Stadium",
+    "capacity": 5500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-lampang-fc.png",
+    "reputation": 57,
+    "transferBudget": 960000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-chiangmai-united",
+    "name": "Chiangmai United F.C.",
+    "shortName": "Chiangmai Utd",
+    "countryId": "country:tha",
+    "city": "Chiang Mai",
+    "stadium": "700th Anniversary Stadium",
+    "capacity": 25000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-chiangmai-united.png",
+    "reputation": 58,
+    "transferBudget": 990000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-chainat-hornbill",
+    "name": "Chainat Hornbill F.C.",
+    "shortName": "Chainat",
+    "countryId": "country:tha",
+    "city": "Chai Nat",
+    "stadium": "Khao Plong Stadium",
+    "capacity": 8625,
+    "founded": 2009,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-chainat-hornbill.png",
+    "reputation": 57,
+    "transferBudget": 950000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-nakhon-si-united",
+    "name": "Nakhon Si United F.C.",
+    "shortName": "Nakhon Si",
+    "countryId": "country:tha",
+    "city": "Nakhon Si Thammarat",
+    "stadium": "Nakhon Si Thammarat PAO Stadium",
+    "capacity": 5000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tha-nakhon-si-united.png",
+    "reputation": 57,
+    "transferBudget": 970000,
+    "wageBudget": 2360000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tha-trat-fc",
+    "name": "Trat F.C.",
+    "shortName": "Trat",
+    "countryId": "country:tha",
+    "city": "Trat",
+    "stadium": "Trat Province Stadium",
+    "capacity": 5000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tha-trat-fc.png",
+    "reputation": 58,
+    "transferBudget": 1010000,
+    "wageBudget": 2460000,
+    "competitionId": "competition:tha-thai-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

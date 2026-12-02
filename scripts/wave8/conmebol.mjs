@@ -1,0 +1,47 @@
+export const wave8Conmebol = [
+  {
+    countryId: 'country:par',
+    cupId: 'competition:par-copa-paraguay',
+    league: { id: 'competition:par-division-intermedia', slug: 'par-division-intermedia', name: 'División Intermedia', shortName: 'Intermedia', tier: 2, teamCount: 8, wikiTitle: 'División Intermedia' },
+    clubs: [
+      { slug: 'sportivo-san-lorenzo', name: 'Club Sportivo San Lorenzo', shortName: 'San Lorenzo', city: 'San Lorenzo', stadium: 'Estadio Gunther Vogel', capacity: 5000, founded: 1930, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 57, transferBudget: 650000, wageBudget: 1800000, wikiTitle: 'Club Sportivo San Lorenzo' },
+      { slug: 'rubio-nu', name: 'Club Rubio Ñu', shortName: 'Rubio Ñu', city: 'Asunción', stadium: 'Estadio La Arboleda', capacity: 8000, founded: 1913, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 57, transferBudget: 640000, wageBudget: 1750000, wikiTitle: 'Club Rubio Ñu' },
+      { slug: 'deportivo-recoleta', name: 'Deportivo Recoleta', shortName: 'Recoleta', city: 'Asunción', stadium: 'Estadio Roque Battilana', capacity: 6000, founded: 1931, colors: { primary: '#FFDE00', secondary: '#000000' }, reputation: 58, transferBudget: 680000, wageBudget: 1850000, wikiTitle: 'Deportivo Recoleta' },
+      { slug: 'atletico-tembetary', name: 'Club Atlético Tembetary', shortName: 'Tembetary', city: 'Ypané', stadium: 'Estadio Luis Alfonso Giagni', capacity: 11000, founded: 1912, colors: { primary: '#E30613', secondary: '#008751' }, reputation: 57, transferBudget: 620000, wageBudget: 1720000, wikiTitle: 'Club Atlético Tembetary' },
+      { slug: 'sportivo-carapegua', name: 'Club Sportivo Carapeguá', shortName: 'Carapeguá', city: 'Carapeguá', stadium: 'Estadio Municipal de Carapeguá', capacity: 10000, founded: 2010, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 56, transferBudget: 580000, wageBudget: 1620000, wikiTitle: 'Club Sportivo Carapeguá' },
+      { slug: 'fernando-de-la-mora', name: 'Club Fernando de la Mora', shortName: 'Fernando Mora', city: 'Asunción', stadium: 'Estadio Emiliano Ghezzi', capacity: 6000, founded: 1925, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 56, transferBudget: 570000, wageBudget: 1600000, wikiTitle: 'Club Fernando de la Mora' },
+      { slug: 'resistencia-sc', name: 'Resistencia Sport Club', shortName: 'Resistencia', city: 'Asunción', stadium: 'Estadio Tomás Beggan Correa', capacity: 6500, founded: 1917, colors: { primary: '#5CBFEB', secondary: '#FFFFFF' }, reputation: 57, transferBudget: 610000, wageBudget: 1700000, wikiTitle: 'Resistencia S.C.' },
+      { slug: 'independiente-cg', name: 'Independiente F.B.C.', shortName: 'Independiente CG', city: 'Asunción', stadium: 'Estadio Ricardo Gregor', capacity: 4000, founded: 1925, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 56, transferBudget: 590000, wageBudget: 1650000, wikiTitle: 'Independiente F.B.C.' },
+    ],
+  },
+  {
+    countryId: 'country:ven',
+    cupId: 'competition:ven-copa-venezuela',
+    league: { id: 'competition:ven-segunda-division', slug: 'ven-segunda-division', name: 'Liga FUTVE 2', shortName: 'Liga FUTVE 2', tier: 2, teamCount: 8, wikiTitle: 'Venezuelan Segunda División' },
+    clubs: [
+      { slug: 'yaracuyanos', name: 'Yaracuyanos F.C.', shortName: 'Yaracuyanos', city: 'San Felipe', stadium: 'Estadio Florentino Oropeza', capacity: 10000, founded: 2006, colors: { primary: '#003399', secondary: '#FFDE00' }, reputation: 53, transferBudget: 550000, wageBudget: 1550000, wikiTitle: 'Yaracuyanos F.C.' },
+      { slug: 'trujillanos', name: 'Trujillanos F.C.', shortName: 'Trujillanos', city: 'Valera', stadium: 'Estadio José Alberto Pérez', capacity: 25000, founded: 1981, colors: { primary: '#FFDE00', secondary: '#6B3E26' }, reputation: 53, transferBudget: 560000, wageBudget: 1580000, wikiTitle: 'Trujillanos F.C.' },
+      { slug: 'aragua', name: 'Aragua F.C.', shortName: 'Aragua', city: 'Maracay', stadium: 'Estadio Hermanos Ghersi Páez', capacity: 14000, founded: 2002, colors: { primary: '#FFDE00', secondary: '#E30613' }, reputation: 52, transferBudget: 520000, wageBudget: 1480000, wikiTitle: 'Aragua F.C.' },
+      { slug: 'mineros-de-guayana', name: 'A.C.C.D. Mineros de Guayana', shortName: 'Mineros', city: 'Ciudad Guayana', stadium: 'Polideportivo Cachamay', capacity: 41600, founded: 1981, colors: { primary: '#000000', secondary: '#003399' }, reputation: 53, transferBudget: 550000, wageBudget: 1560000, wikiTitle: 'Mineros de Guayana' },
+      { slug: 'deportivo-miranda', name: 'Deportivo Miranda F.C.', shortName: 'Dep. Miranda', city: 'Caracas', stadium: 'Estadio Brígido Iriarte', capacity: 10000, founded: 1948, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 52, transferBudget: 510000, wageBudget: 1450000, wikiTitle: 'Deportivo Miranda F.C.' },
+      { slug: 'el-vigia', name: 'Atlético El Vigía F.C.', shortName: 'El Vigía', city: 'El Vigía', stadium: 'Estadio Ramón Hernández', capacity: 12785, founded: 1987, colors: { primary: '#FFDE00', secondary: '#008751' }, reputation: 51, transferBudget: 480000, wageBudget: 1380000, wikiTitle: 'Atlético El Vigía F.C.' },
+      { slug: 'bolivar-sc', name: 'Bolívar Sport Club', shortName: 'Bolívar SC', city: 'Ciudad Guayana', stadium: 'Polideportivo Cachamay', capacity: 41600, founded: 2021, colors: { primary: '#003399', secondary: '#FFFFFF' }, reputation: 51, transferBudget: 470000, wageBudget: 1350000, wikiTitle: 'Bolívar S.C.' },
+      { slug: 'real-frontera', name: 'Real Frontera S.C.', shortName: 'Real Frontera', city: 'San Antonio del Táchira', stadium: 'Polideportivo de Pueblo Nuevo', capacity: 38755, founded: 2015, colors: { primary: '#003399', secondary: '#E30613' }, reputation: 50, transferBudget: 450000, wageBudget: 1300000, wikiTitle: 'Real Frontera S.C.' },
+    ],
+  },
+  {
+    countryId: 'country:bol',
+    cupId: 'competition:bol-copa-bolivia',
+    league: { id: 'competition:bol-copa-simon-bolivar', slug: 'bol-copa-simon-bolivar', name: 'Copa Simón Bolívar', shortName: 'Simón Bolívar', tier: 2, teamCount: 8, wikiTitle: 'Copa Simón Bolívar (Bolivia)' },
+    clubs: [
+      { slug: 'real-potosi', name: 'Club Bamin Real Potosí', shortName: 'Real Potosí', city: 'Potosí', stadium: 'Estadio Víctor Agustín Ugarte', capacity: 32105, founded: 1988, colors: { primary: '#663399', secondary: '#FFFFFF' }, reputation: 52, transferBudget: 420000, wageBudget: 1450000, wikiTitle: 'Real Potosí' },
+      { slug: 'universitario-de-sucre', name: 'Club Universitario de Sucre', shortName: 'U. de Sucre', city: 'Sucre', stadium: 'Estadio Olímpico Patria', capacity: 30700, founded: 1961, colors: { primary: '#E30613', secondary: '#003399' }, reputation: 52, transferBudget: 420000, wageBudget: 1450000, wikiTitle: 'Universitario de Sucre' },
+      { slug: 'destroyers', name: 'Club Deportivo Destroyers', shortName: 'Destroyers', city: 'Santa Cruz', stadium: 'Estadio Ramón Tahuichi Aguilera', capacity: 38000, founded: 1948, colors: { primary: '#FFDE00', secondary: '#000000' }, reputation: 51, transferBudget: 390000, wageBudget: 1350000, wikiTitle: 'Club Destroyers' },
+      { slug: 'ciclon', name: 'Club Atlético Ciclón', shortName: 'Ciclón', city: 'Tarija', stadium: 'Estadio IV Centenario', capacity: 15000, founded: 1951, colors: { primary: '#5CBFEB', secondary: '#FFFFFF' }, reputation: 50, transferBudget: 370000, wageBudget: 1300000, wikiTitle: 'Club Atlético Ciclón' },
+      { slug: 'real-santa-cruz', name: 'Club Real Santa Cruz', shortName: 'Real Santa Cruz', city: 'Santa Cruz', stadium: 'Estadio Real Santa Cruz', capacity: 14000, founded: 1962, colors: { primary: '#FFFFFF', secondary: '#000000' }, reputation: 52, transferBudget: 430000, wageBudget: 1480000, wikiTitle: 'Real Santa Cruz' },
+      { slug: 'guabira', name: 'Club Deportivo Guabirá', shortName: 'Guabirá', city: 'Montero', stadium: 'Estadio Gilberto Parada', capacity: 13000, founded: 1962, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 53, transferBudget: 450000, wageBudget: 1550000, wikiTitle: 'Club Deportivo Guabirá' },
+      { slug: 'independiente-petrolero', name: 'Club Independiente Petrolero', shortName: 'Ind. Petrolero', city: 'Sucre', stadium: 'Estadio Olímpico Patria', capacity: 30700, founded: 1932, colors: { primary: '#E30613', secondary: '#FFFFFF' }, reputation: 53, transferBudget: 450000, wageBudget: 1550000, wikiTitle: 'Independiente Petrolero' },
+      { slug: 'petrolero', name: 'Club Petrolero', shortName: 'Petrolero', city: 'Yacuiba', stadium: 'Estadio Federico Ibarra', capacity: 9000, founded: 2000, colors: { primary: '#008751', secondary: '#FFFFFF' }, reputation: 50, transferBudget: 360000, wageBudget: 1280000, wikiTitle: 'Club Petrolero' },
+    ],
+  },
+];

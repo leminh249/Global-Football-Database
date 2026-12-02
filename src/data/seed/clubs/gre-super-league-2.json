@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gre-pas-giannina",
+    "name": "PAS Giannina F.C.",
+    "shortName": "PAS Giannina",
+    "countryId": "country:gre",
+    "city": "Ioannina",
+    "stadium": "Zosimades Stadium",
+    "capacity": 7652,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-pas-giannina.png",
+    "reputation": 60,
+    "transferBudget": 1100000,
+    "wageBudget": 2500000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-iraklis",
+    "name": "Iraklis 1908 F.C.",
+    "shortName": "Iraklis",
+    "countryId": "country:gre",
+    "city": "Thessaloniki",
+    "stadium": "Kaftanzoglio Stadium",
+    "capacity": 27770,
+    "founded": 1908,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-iraklis.svg",
+    "reputation": 59,
+    "transferBudget": 1050000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-kalamata",
+    "name": "Kalamata F.C.",
+    "shortName": "Kalamata",
+    "countryId": "country:gre",
+    "city": "Kalamata",
+    "stadium": "Kalamata Municipal Stadium",
+    "capacity": 4496,
+    "founded": 1967,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-kalamata.svg",
+    "reputation": 58,
+    "transferBudget": 980000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-panionios",
+    "name": "Panionios F.C.",
+    "shortName": "Panionios",
+    "countryId": "country:gre",
+    "city": "Nea Smyrni",
+    "stadium": "Nea Smyrni Stadium",
+    "capacity": 11700,
+    "founded": 1890,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/gre-panionios.png",
+    "reputation": 59,
+    "transferBudget": 1020000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-chania",
+    "name": "Chania F.C.",
+    "shortName": "Chania",
+    "countryId": "country:gre",
+    "city": "Chania",
+    "stadium": "Perivolia Municipal Stadium",
+    "capacity": 4527,
+    "founded": 2017,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-chania.png",
+    "reputation": 56,
+    "transferBudget": 880000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-egaleo",
+    "name": "Egaleo F.C.",
+    "shortName": "Egaleo",
+    "countryId": "country:gre",
+    "city": "Egaleo",
+    "stadium": "Stavros Mavrothalassitis Stadium",
+    "capacity": 8217,
+    "founded": 1931,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-egaleo.png",
+    "reputation": 56,
+    "transferBudget": 850000,
+    "wageBudget": 2000000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-niki-volos",
+    "name": "Niki Volos F.C.",
+    "shortName": "Niki Volos",
+    "countryId": "country:gre",
+    "city": "Volos",
+    "stadium": "Panthessaliko Stadium",
+    "capacity": 22700,
+    "founded": 1924,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gre-niki-volos.png",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2100000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gre-panachaiki",
+    "name": "Panachaiki F.C.",
+    "shortName": "Panachaiki",
+    "countryId": "country:gre",
+    "city": "Patras",
+    "stadium": "Kostas Davourlis Stadium",
+    "capacity": 11321,
+    "founded": 1891,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gre-panachaiki.png",
+    "reputation": 57,
+    "transferBudget": 920000,
+    "wageBudget": 2150000,
+    "competitionId": "competition:gre-super-league-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

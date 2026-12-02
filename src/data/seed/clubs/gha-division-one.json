@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gha-real-tamale-united",
+    "name": "Real Tamale United",
+    "shortName": "RTU",
+    "countryId": "country:gha",
+    "city": "Tamale",
+    "stadium": "Aliu Mahama Sports Stadium",
+    "capacity": 21017,
+    "founded": 1976,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-real-tamale-united.png",
+    "reputation": 48,
+    "transferBudget": 270000,
+    "wageBudget": 760000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-liberty-professionals",
+    "name": "Liberty Professionals F.C.",
+    "shortName": "Liberty Prof.",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "Carl Reindorf Park",
+    "capacity": 2000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-liberty-professionals.png",
+    "reputation": 48,
+    "transferBudget": 265000,
+    "wageBudget": 750000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-ebusua-dwarfs",
+    "name": "Ebusua Dwarfs",
+    "shortName": "Ebusua Dwarfs",
+    "countryId": "country:gha",
+    "city": "Cape Coast",
+    "stadium": "Cape Coast Sports Stadium",
+    "capacity": 15000,
+    "founded": 1939,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-ebusua-dwarfs.svg",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 720000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-king-faisal",
+    "name": "King Faisal Babes F.C.",
+    "shortName": "King Faisal",
+    "countryId": "country:gha",
+    "city": "Kumasi",
+    "stadium": "Baba Yara Stadium",
+    "capacity": 40528,
+    "founded": 1975,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-king-faisal.png",
+    "reputation": 48,
+    "transferBudget": 260000,
+    "wageBudget": 740000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-eleven-wonders",
+    "name": "Techiman Eleven Wonders F.C.",
+    "shortName": "Eleven Wonders",
+    "countryId": "country:gha",
+    "city": "Techiman",
+    "stadium": "Ohene Ameyaw Park",
+    "capacity": 5000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/gha-eleven-wonders.svg",
+    "reputation": 47,
+    "transferBudget": 245000,
+    "wageBudget": 710000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-sekondi-hasaacas",
+    "name": "Sekondi Hasaacas F.C.",
+    "shortName": "Hasaacas",
+    "countryId": "country:gha",
+    "city": "Sekondi-Takoradi",
+    "stadium": "Sekondi-Takoradi Stadium",
+    "capacity": 20000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-sekondi-hasaacas.svg",
+    "reputation": 47,
+    "transferBudget": 255000,
+    "wageBudget": 730000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-bofoakwa-tano",
+    "name": "Bofoakwa Tano F.C.",
+    "shortName": "Bofoakwa Tano",
+    "countryId": "country:gha",
+    "city": "Sunyani",
+    "stadium": "Coronation Park",
+    "capacity": 5000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-bofoakwa-tano.svg",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 720000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gha-inter-allies",
+    "name": "International Allies F.C.",
+    "shortName": "Inter Allies",
+    "countryId": "country:gha",
+    "city": "Accra",
+    "stadium": "Accra Sports Stadium",
+    "capacity": 40000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gha-inter-allies.jpg",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 700000,
+    "competitionId": "competition:gha-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

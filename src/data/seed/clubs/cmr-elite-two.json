@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cmr-tonnerre-yaounde",
+    "name": "Tonnerre Kalara Club de Yaoundé",
+    "shortName": "Tonnerre",
+    "countryId": "country:cmr",
+    "city": "Yaoundé",
+    "stadium": "Stade Ahmadou Ahidjo",
+    "capacity": 42500,
+    "founded": 1934,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-tonnerre-yaounde.png",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 840000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-racing-bafoussam",
+    "name": "Racing FC Bafoussam",
+    "shortName": "Racing Bafoussam",
+    "countryId": "country:cmr",
+    "city": "Bafoussam",
+    "stadium": "Kouekong Stadium",
+    "capacity": 20000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-racing-bafoussam.png",
+    "reputation": 52,
+    "transferBudget": 245000,
+    "wageBudget": 820000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-unisport-bafang",
+    "name": "Unisport FC de Bafang",
+    "shortName": "Unisport",
+    "countryId": "country:cmr",
+    "city": "Bafang",
+    "stadium": "Stade Municipal de Bafang",
+    "capacity": 5000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/cmr-unisport-bafang.png",
+    "reputation": 51,
+    "transferBudget": 235000,
+    "wageBudget": 790000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-les-astres",
+    "name": "Les Astres FC",
+    "shortName": "Les Astres",
+    "countryId": "country:cmr",
+    "city": "Douala",
+    "stadium": "Stade de la Réunification",
+    "capacity": 39000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cmr-les-astres.png",
+    "reputation": 52,
+    "transferBudget": 250000,
+    "wageBudget": 830000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-bamboutos-fc",
+    "name": "Bamboutos FC",
+    "shortName": "Bamboutos",
+    "countryId": "country:cmr",
+    "city": "Mbouda",
+    "stadium": "Stade Municipal de Mbouda",
+    "capacity": 12000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/cmr-bamboutos-fc.png",
+    "reputation": 53,
+    "transferBudget": 265000,
+    "wageBudget": 880000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-dragon-yaounde",
+    "name": "Dragon Club de Yaoundé",
+    "shortName": "Dragon Yaoundé",
+    "countryId": "country:cmr",
+    "city": "Yaoundé",
+    "stadium": "Stade Ahmadou Ahidjo",
+    "capacity": 42500,
+    "founded": 1950,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-dragon-yaounde.png",
+    "reputation": 51,
+    "transferBudget": 230000,
+    "wageBudget": 780000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-panthere-du-nde",
+    "name": "Panthère Sportive du Ndé",
+    "shortName": "Panthère Ndé",
+    "countryId": "country:cmr",
+    "city": "Bangangté",
+    "stadium": "Stade Municipal de Bangangté",
+    "capacity": 5000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cmr-panthere-du-nde.png",
+    "reputation": 51,
+    "transferBudget": 235000,
+    "wageBudget": 795000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cmr-apejes-academy",
+    "name": "APEJES Academy",
+    "shortName": "APEJES",
+    "countryId": "country:cmr",
+    "city": "Mfou",
+    "stadium": "Stade Ahmadou Ahidjo",
+    "capacity": 42500,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cmr-apejes-academy.png",
+    "reputation": 52,
+    "transferBudget": 245000,
+    "wageBudget": 825000,
+    "competitionId": "competition:cmr-elite-two",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

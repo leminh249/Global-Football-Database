@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sen-as-douanes-dakar",
+    "name": "AS Douanes",
+    "shortName": "AS Douanes",
+    "countryId": "country:sen",
+    "city": "Dakar",
+    "stadium": "Stade Demba Diop",
+    "capacity": 15000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sen-as-douanes-dakar.svg",
+    "reputation": 50,
+    "transferBudget": 190000,
+    "wageBudget": 640000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-diambars-fc",
+    "name": "Diambars FC",
+    "shortName": "Diambars",
+    "countryId": "country:sen",
+    "city": "Saly",
+    "stadium": "Stade Fodé Wade",
+    "capacity": 2000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sen-diambars-fc.png",
+    "reputation": 51,
+    "transferBudget": 200000,
+    "wageBudget": 670000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-jeanne-darc",
+    "name": "ASC Jeanne d'Arc",
+    "shortName": "Jeanne d'Arc",
+    "countryId": "country:sen",
+    "city": "Dakar",
+    "stadium": "Stade Léopold Sédar Senghor",
+    "capacity": 60000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sen-jeanne-darc.png",
+    "reputation": 50,
+    "transferBudget": 185000,
+    "wageBudget": 630000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-us-ouakam",
+    "name": "US Ouakam",
+    "shortName": "US Ouakam",
+    "countryId": "country:sen",
+    "city": "Dakar",
+    "stadium": "Stade de Ngor",
+    "capacity": 3000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sen-us-ouakam.jpg",
+    "reputation": 50,
+    "transferBudget": 185000,
+    "wageBudget": 625000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-niarry-tally",
+    "name": "ASC Niarry Tally",
+    "shortName": "Niarry Tally",
+    "countryId": "country:sen",
+    "city": "Dakar",
+    "stadium": "Stade Demba Diop",
+    "capacity": 15000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sen-niarry-tally.png",
+    "reputation": 49,
+    "transferBudget": 175000,
+    "wageBudget": 600000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-mbour-petite-cote",
+    "name": "Mbour Petite-Côte FC",
+    "shortName": "Mbour PC",
+    "countryId": "country:sen",
+    "city": "Mbour",
+    "stadium": "Stade Caroline Faye",
+    "capacity": 5000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sen-mbour-petite-cote.jpg",
+    "reputation": 49,
+    "transferBudget": 175000,
+    "wageBudget": 600000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-asc-port-autonome",
+    "name": "UCST Port Autonome",
+    "shortName": "Port Autonome",
+    "countryId": "country:sen",
+    "city": "Dakar",
+    "stadium": "Stade Demba Diop",
+    "capacity": 15000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sen-asc-port-autonome.svg",
+    "reputation": 48,
+    "transferBudget": 165000,
+    "wageBudget": 580000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sen-cneps-excellence",
+    "name": "CNEPS Excellence",
+    "shortName": "CNEPS",
+    "countryId": "country:sen",
+    "city": "Thiès",
+    "stadium": "Stade Lat-Dior",
+    "capacity": 10000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sen-cneps-excellence.svg",
+    "reputation": 48,
+    "transferBudget": 165000,
+    "wageBudget": 575000,
+    "competitionId": "competition:sen-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

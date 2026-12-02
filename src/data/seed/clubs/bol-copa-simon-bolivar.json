@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bol-real-potosi",
+    "name": "Club Bamin Real Potosí",
+    "shortName": "Real Potosí",
+    "countryId": "country:bol",
+    "city": "Potosí",
+    "stadium": "Estadio Víctor Agustín Ugarte",
+    "capacity": 32105,
+    "founded": 1988,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-real-potosi.svg",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-universitario-de-sucre",
+    "name": "Club Universitario de Sucre",
+    "shortName": "U. de Sucre",
+    "countryId": "country:bol",
+    "city": "Sucre",
+    "stadium": "Estadio Olímpico Patria",
+    "capacity": 30700,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/bol-universitario-de-sucre.png",
+    "reputation": 52,
+    "transferBudget": 420000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-destroyers",
+    "name": "Club Deportivo Destroyers",
+    "shortName": "Destroyers",
+    "countryId": "country:bol",
+    "city": "Santa Cruz",
+    "stadium": "Estadio Ramón Tahuichi Aguilera",
+    "capacity": 38000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bol-destroyers.png",
+    "reputation": 51,
+    "transferBudget": 390000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-ciclon",
+    "name": "Club Atlético Ciclón",
+    "shortName": "Ciclón",
+    "countryId": "country:bol",
+    "city": "Tarija",
+    "stadium": "Estadio IV Centenario",
+    "capacity": 15000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-ciclon.png",
+    "reputation": 50,
+    "transferBudget": 370000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-real-santa-cruz",
+    "name": "Club Real Santa Cruz",
+    "shortName": "Real Santa Cruz",
+    "countryId": "country:bol",
+    "city": "Santa Cruz",
+    "stadium": "Estadio Real Santa Cruz",
+    "capacity": 14000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bol-real-santa-cruz.svg",
+    "reputation": 52,
+    "transferBudget": 430000,
+    "wageBudget": 1480000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-guabira",
+    "name": "Club Deportivo Guabirá",
+    "shortName": "Guabirá",
+    "countryId": "country:bol",
+    "city": "Montero",
+    "stadium": "Estadio Gilberto Parada",
+    "capacity": 13000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-guabira.svg",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-independiente-petrolero",
+    "name": "Club Independiente Petrolero",
+    "shortName": "Ind. Petrolero",
+    "countryId": "country:bol",
+    "city": "Sucre",
+    "stadium": "Estadio Olímpico Patria",
+    "capacity": 30700,
+    "founded": 1932,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-independiente-petrolero.png",
+    "reputation": 53,
+    "transferBudget": 450000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bol-petrolero",
+    "name": "Club Petrolero",
+    "shortName": "Petrolero",
+    "countryId": "country:bol",
+    "city": "Yacuiba",
+    "stadium": "Estadio Federico Ibarra",
+    "capacity": 9000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bol-petrolero.svg",
+    "reputation": 50,
+    "transferBudget": 360000,
+    "wageBudget": 1280000,
+    "competitionId": "competition:bol-copa-simon-bolivar",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

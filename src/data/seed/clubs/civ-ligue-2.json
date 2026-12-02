@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:civ-africa-sports",
+    "name": "Africa Sports d'Abidjan",
+    "shortName": "Africa Sports",
+    "countryId": "country:civ",
+    "city": "Abidjan",
+    "stadium": "Stade Félix Houphouët-Boigny",
+    "capacity": 33000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/civ-africa-sports.png",
+    "reputation": 52,
+    "transferBudget": 225000,
+    "wageBudget": 760000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-sewe-sport",
+    "name": "Séwé FC",
+    "shortName": "Séwé FC",
+    "countryId": "country:civ",
+    "city": "San-Pédro",
+    "stadium": "Stade Auguste Denise",
+    "capacity": 8000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-sewe-sport.png",
+    "reputation": 51,
+    "transferBudget": 210000,
+    "wageBudget": 720000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-asi-abengourou",
+    "name": "ASI d'Abengourou",
+    "shortName": "ASI Abengourou",
+    "countryId": "country:civ",
+    "city": "Abengourou",
+    "stadium": "Stade Henri Konan Bédié",
+    "capacity": 3000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-asi-abengourou.svg",
+    "reputation": 50,
+    "transferBudget": 195000,
+    "wageBudget": 680000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-bouake-fc",
+    "name": "Bouaké FC",
+    "shortName": "Bouaké FC",
+    "countryId": "country:civ",
+    "city": "Bouaké",
+    "stadium": "Stade de la Paix",
+    "capacity": 40000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/civ-bouake-fc.png",
+    "reputation": 51,
+    "transferBudget": 205000,
+    "wageBudget": 700000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-usc-bassam",
+    "name": "USC Bassam",
+    "shortName": "USC Bassam",
+    "countryId": "country:civ",
+    "city": "Grand-Bassam",
+    "stadium": "Stade Municipal de Bassam",
+    "capacity": 3000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/civ-usc-bassam.png",
+    "reputation": 50,
+    "transferBudget": 190000,
+    "wageBudget": 670000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-as-tanda",
+    "name": "AS Tanda",
+    "shortName": "AS Tanda",
+    "countryId": "country:civ",
+    "city": "Tanda",
+    "stadium": "Stade Ali Timité",
+    "capacity": 3000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/civ-as-tanda.png",
+    "reputation": 50,
+    "transferBudget": 195000,
+    "wageBudget": 680000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-issia-wazy",
+    "name": "Issia Wazy FC",
+    "shortName": "Issia Wazy",
+    "countryId": "country:civ",
+    "city": "Issia",
+    "stadium": "Stade Municipal d'Issia",
+    "capacity": 2500,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-issia-wazy.svg",
+    "reputation": 49,
+    "transferBudget": 180000,
+    "wageBudget": 640000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:civ-es-bafing",
+    "name": "ES Bafing",
+    "shortName": "ES Bafing",
+    "countryId": "country:civ",
+    "city": "Touba",
+    "stadium": "Stade Robert Champroux",
+    "capacity": 20000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/civ-es-bafing.svg",
+    "reputation": 49,
+    "transferBudget": 185000,
+    "wageBudget": 650000,
+    "competitionId": "competition:civ-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

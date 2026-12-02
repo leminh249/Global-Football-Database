@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:uae-emirates-club",
+    "name": "Emirates Club",
+    "shortName": "Emirates",
+    "countryId": "country:uae",
+    "city": "Ras Al Khaimah",
+    "stadium": "Emirates Club Stadium",
+    "capacity": 5200,
+    "founded": 1969,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-emirates-club.png",
+    "reputation": 59,
+    "transferBudget": 880000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-hatta-club",
+    "name": "Hatta Club",
+    "shortName": "Hatta",
+    "countryId": "country:uae",
+    "city": "Hatta",
+    "stadium": "Hamdan Bin Rashid Stadium",
+    "capacity": 5000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-hatta-club.svg",
+    "reputation": 58,
+    "transferBudget": 840000,
+    "wageBudget": 2250000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-dibba-al-hisn",
+    "name": "Dibba Al Hisn SC",
+    "shortName": "Dibba Al Hisn",
+    "countryId": "country:uae",
+    "city": "Dibba Al-Hisn",
+    "stadium": "Dibba Al Hisn Stadium",
+    "capacity": 700,
+    "founded": 1980,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-dibba-al-hisn.svg",
+    "reputation": 58,
+    "transferBudget": 830000,
+    "wageBudget": 2220000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-urooba",
+    "name": "Al Urooba Club",
+    "shortName": "Al Urooba",
+    "countryId": "country:uae",
+    "city": "Qidfa",
+    "stadium": "Al Sharqi Stadium",
+    "capacity": 3000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/uae-al-urooba.png",
+    "reputation": 58,
+    "transferBudget": 820000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-fujairah-fc",
+    "name": "Fujairah FC",
+    "shortName": "Fujairah",
+    "countryId": "country:uae",
+    "city": "Fujairah",
+    "stadium": "Fujairah Club Stadium",
+    "capacity": 10645,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-fujairah-fc.png",
+    "reputation": 58,
+    "transferBudget": 850000,
+    "wageBudget": 2280000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-arabi-uae",
+    "name": "Al-Arabi",
+    "shortName": "Al-Arabi",
+    "countryId": "country:uae",
+    "city": "Umm Al Quwain",
+    "stadium": "Umm Al Quwain Stadium",
+    "capacity": 3000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-al-arabi-uae.png",
+    "reputation": 56,
+    "transferBudget": 760000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-hamriyah",
+    "name": "Al Hamriyah Club",
+    "shortName": "Al Hamriyah",
+    "countryId": "country:uae",
+    "city": "Al Hamriyah",
+    "stadium": "Al Hamriyah Sports Club Stadium",
+    "capacity": 5000,
+    "founded": 1984,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uae-al-hamriyah.png",
+    "reputation": 56,
+    "transferBudget": 750000,
+    "wageBudget": 2020000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uae-al-taawon-uae",
+    "name": "Al Taawon Club",
+    "shortName": "Al Taawon",
+    "countryId": "country:uae",
+    "city": "Al Jeer",
+    "stadium": "Taawon Stadium",
+    "capacity": 1000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uae-al-taawon-uae.svg",
+    "reputation": 55,
+    "transferBudget": 720000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:uae-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

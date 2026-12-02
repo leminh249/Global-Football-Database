@@ -821,7 +821,7 @@
     "countryId": "country:aus",
     "tier": null,
     "logo": "/assets/competitions/aus-australia-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1393,7 +1393,7 @@
     "countryId": "country:cro",
     "tier": null,
     "logo": "/assets/competitions/cro-croatian-cup.png",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1492,7 +1492,7 @@
     "countryId": "country:nor",
     "tier": null,
     "logo": "/assets/competitions/nor-norwegian-cup.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1558,7 +1558,7 @@
     "countryId": "country:pol",
     "tier": null,
     "logo": "/assets/competitions/pol-polish-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1591,7 +1591,7 @@
     "countryId": "country:ukr",
     "tier": null,
     "logo": "/assets/competitions/ukr-ukrainian-cup.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -1657,7 +1657,7 @@
     "countryId": "country:par",
     "tier": null,
     "logo": "/assets/competitions/par-copa-paraguay.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1690,7 +1690,7 @@
     "countryId": "country:ven",
     "tier": null,
     "logo": "/assets/competitions/ven-copa-venezuela.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1756,7 +1756,7 @@
     "countryId": "country:bol",
     "tier": null,
     "logo": "/assets/competitions/bol-copa-bolivia.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1789,7 +1789,7 @@
     "countryId": "country:can",
     "tier": null,
     "logo": "/assets/competitions/can-canadian-championship.png",
-    "teamCount": 8,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1822,7 +1822,7 @@
     "countryId": "country:pan",
     "tier": null,
     "logo": "/assets/competitions/pan-copa-panama.jpg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -1888,7 +1888,7 @@
     "countryId": "country:jam",
     "tier": null,
     "logo": "/assets/competitions/jam-champions-cup.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -2020,7 +2020,7 @@
     "countryId": "country:uzb",
     "tier": null,
     "logo": "/assets/competitions/uzb-uzbekistan-cup.jpg",
-    "teamCount": 10,
+    "teamCount": 22,
     "format": "single_elimination"
   },
   {
@@ -2053,7 +2053,7 @@
     "countryId": "country:qat",
     "tier": null,
     "logo": "/assets/competitions/qat-emir-of-qatar-cup.svg",
-    "teamCount": 10,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2086,7 +2086,7 @@
     "countryId": "country:irq",
     "tier": null,
     "logo": "/assets/competitions/irq-iraq-fa-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2119,7 +2119,7 @@
     "countryId": "country:uae",
     "tier": null,
     "logo": "/assets/competitions/uae-presidents-cup.png",
-    "teamCount": 10,
+    "teamCount": 22,
     "format": "single_elimination"
   },
   {
@@ -2218,7 +2218,7 @@
     "countryId": "country:sen",
     "tier": null,
     "logo": "/assets/competitions/sen-senegal-fa-cup.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2251,7 +2251,7 @@
     "countryId": "country:civ",
     "tier": null,
     "logo": "/assets/competitions/civ-coupe-de-cote-divoire.svg",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2284,7 +2284,7 @@
     "countryId": "country:nga",
     "tier": null,
     "logo": "/assets/competitions/nga-federation-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2317,7 +2317,7 @@
     "countryId": "country:cod",
     "tier": null,
     "logo": "/assets/competitions/cod-coupe-du-congo.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2350,7 +2350,7 @@
     "countryId": "country:cmr",
     "tier": null,
     "logo": "/assets/competitions/cmr-cameroon-cup.png",
-    "teamCount": 12,
+    "teamCount": 20,
     "format": "single_elimination"
   },
   {
@@ -2416,7 +2416,7 @@
     "countryId": "country:sol",
     "tier": null,
     "logo": "/assets/competitions/sol-solomon-cup.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -2449,7 +2449,7 @@
     "countryId": "country:ncl",
     "tier": null,
     "logo": "/assets/competitions/ncl-coupe-de-caledonie.svg",
-    "teamCount": 10,
+    "teamCount": 18,
     "format": "single_elimination"
   },
   {
@@ -2515,7 +2515,7 @@
     "countryId": "country:gre",
     "tier": null,
     "logo": "/assets/competitions/gre-greek-cup.png",
-    "teamCount": 8,
+    "teamCount": 22,
     "format": "single_elimination"
   },
   {
@@ -2548,7 +2548,7 @@
     "countryId": "country:srb",
     "tier": null,
     "logo": "/assets/competitions/srb-serbian-cup.png",
-    "teamCount": 8,
+    "teamCount": 24,
     "format": "single_elimination"
   },
   {
@@ -2581,7 +2581,7 @@
     "countryId": "country:cze",
     "tier": null,
     "logo": "/assets/competitions/cze-czech-cup.png",
-    "teamCount": 8,
+    "teamCount": 24,
     "format": "single_elimination"
   },
   {
@@ -2614,7 +2614,7 @@
     "countryId": "country:rou",
     "tier": null,
     "logo": "/assets/competitions/rou-cupa-romaniei.svg",
-    "teamCount": 8,
+    "teamCount": 24,
     "format": "single_elimination"
   },
   {
@@ -2680,7 +2680,7 @@
     "countryId": "country:gua",
     "tier": null,
     "logo": "/assets/competitions/gua-copa-guatemala.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -2713,7 +2713,7 @@
     "countryId": "country:slv",
     "tier": null,
     "logo": "/assets/competitions/slv-copa-presidente.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -2779,7 +2779,7 @@
     "countryId": "country:tha",
     "tier": null,
     "logo": "/assets/competitions/tha-fa-cup.png",
-    "teamCount": 8,
+    "teamCount": 24,
     "format": "single_elimination"
   },
   {
@@ -2845,7 +2845,7 @@
     "countryId": "country:idn",
     "tier": null,
     "logo": "/assets/competitions/idn-piala-indonesia.png",
-    "teamCount": 8,
+    "teamCount": 26,
     "format": "single_elimination"
   },
   {
@@ -2911,7 +2911,7 @@
     "countryId": "country:tun",
     "tier": null,
     "logo": "/assets/competitions/tun-tunisian-cup.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -2944,7 +2944,7 @@
     "countryId": "country:gha",
     "tier": null,
     "logo": "/assets/competitions/gha-fa-cup.svg",
-    "teamCount": 8,
+    "teamCount": 26,
     "format": "single_elimination"
   },
   {
@@ -3076,7 +3076,7 @@
     "countryId": "country:png",
     "tier": null,
     "logo": "/assets/competitions/png-fa-cup.svg",
-    "teamCount": 8,
+    "teamCount": 16,
     "format": "single_elimination"
   },
   {
@@ -3791,7 +3791,7 @@
     "countryId": "country:ind",
     "tier": null,
     "logo": "/assets/competitions/ind-durand-cup.svg",
-    "teamCount": 8,
+    "teamCount": 21,
     "format": "single_elimination"
   },
   {
@@ -6563,6 +6563,380 @@
     "countryId": "country:fij",
     "tier": 2,
     "logo": "/assets/competitions/fij-second-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:cro-prva-nl",
+    "name": "Prva NL",
+    "shortName": "Prva NL",
+    "type": "league",
+    "countryId": "country:cro",
+    "tier": 2,
+    "logo": "/assets/competitions/cro-prva-nl.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nor-obos-ligaen",
+    "name": "OBOS-ligaen",
+    "shortName": "1. divisjon",
+    "type": "league",
+    "countryId": "country:nor",
+    "tier": 2,
+    "logo": "/assets/competitions/nor-obos-ligaen.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:pol-i-liga",
+    "name": "I liga",
+    "shortName": "I liga",
+    "type": "league",
+    "countryId": "country:pol",
+    "tier": 2,
+    "logo": "/assets/competitions/pol-i-liga.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ukr-persha-liha",
+    "name": "Ukrainian First League",
+    "shortName": "Persha Liha",
+    "type": "league",
+    "countryId": "country:ukr",
+    "tier": 2,
+    "logo": "/assets/competitions/ukr-persha-liha.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:gre-super-league-2",
+    "name": "Super League Greece 2",
+    "shortName": "Super League 2",
+    "type": "league",
+    "countryId": "country:gre",
+    "tier": 2,
+    "logo": "/assets/competitions/gre-super-league-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:srb-prva-liga",
+    "name": "Serbian First League",
+    "shortName": "Prva Liga",
+    "type": "league",
+    "countryId": "country:srb",
+    "tier": 2,
+    "logo": "/assets/competitions/srb-prva-liga.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:cze-fnl",
+    "name": "Czech National Football League",
+    "shortName": "FNL",
+    "type": "league",
+    "countryId": "country:cze",
+    "tier": 2,
+    "logo": "/assets/competitions/cze-fnl.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:rou-liga-ii",
+    "name": "Liga II",
+    "shortName": "Liga II",
+    "type": "league",
+    "countryId": "country:rou",
+    "tier": 2,
+    "logo": "/assets/competitions/rou-liga-ii.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:par-division-intermedia",
+    "name": "División Intermedia",
+    "shortName": "Intermedia",
+    "type": "league",
+    "countryId": "country:par",
+    "tier": 2,
+    "logo": "/assets/competitions/par-division-intermedia.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ven-segunda-division",
+    "name": "Liga FUTVE 2",
+    "shortName": "Liga FUTVE 2",
+    "type": "league",
+    "countryId": "country:ven",
+    "tier": 2,
+    "logo": "/assets/competitions/ven-segunda-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:bol-copa-simon-bolivar",
+    "name": "Copa Simón Bolívar",
+    "shortName": "Simón Bolívar",
+    "type": "league",
+    "countryId": "country:bol",
+    "tier": 2,
+    "logo": "/assets/competitions/bol-copa-simon-bolivar.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:can-league1-canada",
+    "name": "League1 Canada",
+    "shortName": "League1 Canada",
+    "type": "league",
+    "countryId": "country:can",
+    "tier": 2,
+    "logo": "/assets/competitions/can-league1-canada.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:pan-liga-prom",
+    "name": "Liga Prom",
+    "shortName": "Liga Prom",
+    "type": "league",
+    "countryId": "country:pan",
+    "tier": 2,
+    "logo": "/assets/competitions/pan-liga-prom.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:jam-tier-ii",
+    "name": "JFF Championship",
+    "shortName": "JFF Tier II",
+    "type": "league",
+    "countryId": "country:jam",
+    "tier": 2,
+    "logo": "/assets/competitions/jam-tier-ii.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:gua-primera-division",
+    "name": "Primera División de Ascenso",
+    "shortName": "Primera Div.",
+    "type": "league",
+    "countryId": "country:gua",
+    "tier": 2,
+    "logo": "/assets/competitions/gua-primera-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:slv-segunda-division",
+    "name": "Segunda División de Fútbol Salvadoreño",
+    "shortName": "Segunda Div.",
+    "type": "league",
+    "countryId": "country:slv",
+    "tier": 2,
+    "logo": "/assets/competitions/slv-segunda-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:aus-australian-championship",
+    "name": "Australian Championship",
+    "shortName": "Aus. Championship",
+    "type": "league",
+    "countryId": "country:aus",
+    "tier": 2,
+    "logo": "/assets/competitions/aus-australian-championship.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:tha-thai-league-2",
+    "name": "Thai League 2",
+    "shortName": "Thai League 2",
+    "type": "league",
+    "countryId": "country:tha",
+    "tier": 2,
+    "logo": "/assets/competitions/tha-thai-league-2.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:idn-liga-2",
+    "name": "Liga 2",
+    "shortName": "Liga 2",
+    "type": "league",
+    "countryId": "country:idn",
+    "tier": 2,
+    "logo": "/assets/competitions/idn-liga-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:uzb-pro-league",
+    "name": "Uzbekistan Pro League",
+    "shortName": "Pro League",
+    "type": "league",
+    "countryId": "country:uzb",
+    "tier": 2,
+    "logo": "/assets/competitions/uzb-pro-league.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:qat-second-division",
+    "name": "Qatari Second Division",
+    "shortName": "QSD",
+    "type": "league",
+    "countryId": "country:qat",
+    "tier": 2,
+    "logo": "/assets/competitions/qat-second-division.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:uae-first-division",
+    "name": "UAE First Division League",
+    "shortName": "UAE 1st Div",
+    "type": "league",
+    "countryId": "country:uae",
+    "tier": 2,
+    "logo": "/assets/competitions/uae-first-division.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:irq-premier-division",
+    "name": "Iraqi Premier Division League",
+    "shortName": "Iraq Tier 2",
+    "type": "league",
+    "countryId": "country:irq",
+    "tier": 2,
+    "logo": "/assets/competitions/irq-premier-division.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ind-i-league",
+    "name": "I-League",
+    "shortName": "I-League",
+    "type": "league",
+    "countryId": "country:ind",
+    "tier": 2,
+    "logo": "/assets/competitions/ind-i-league.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:tun-ligue-2",
+    "name": "Tunisian Ligue Professionnelle 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:tun",
+    "tier": 2,
+    "logo": "/assets/competitions/tun-ligue-2.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:nga-nnl",
+    "name": "Nigeria National League",
+    "shortName": "NNL",
+    "type": "league",
+    "countryId": "country:nga",
+    "tier": 2,
+    "logo": "/assets/competitions/nga-nnl.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:gha-division-one",
+    "name": "Ghana Division One League",
+    "shortName": "Division One",
+    "type": "league",
+    "countryId": "country:gha",
+    "tier": 2,
+    "logo": "/assets/competitions/gha-division-one.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:sen-ligue-2",
+    "name": "Senegal Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:sen",
+    "tier": 2,
+    "logo": "/assets/competitions/sen-ligue-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:civ-ligue-2",
+    "name": "Ivory Coast Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:civ",
+    "tier": 2,
+    "logo": "/assets/competitions/civ-ligue-2.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:cmr-elite-two",
+    "name": "Elite Two",
+    "shortName": "Elite Two",
+    "type": "league",
+    "countryId": "country:cmr",
+    "tier": 2,
+    "logo": "/assets/competitions/cmr-elite-two.jpg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:cod-ligue-2",
+    "name": "Linafoot Ligue 2",
+    "shortName": "Ligue 2",
+    "type": "league",
+    "countryId": "country:cod",
+    "tier": 2,
+    "logo": "/assets/competitions/cod-ligue-2.png",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:sol-honiara-league",
+    "name": "Honiara FA League",
+    "shortName": "HFA League",
+    "type": "league",
+    "countryId": "country:sol",
+    "tier": 2,
+    "logo": "/assets/competitions/sol-honiara-league.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:ncl-promotion-dhonneur",
+    "name": "New Caledonia Promotion d'Honneur",
+    "shortName": "Promotion Hon.",
+    "type": "league",
+    "countryId": "country:ncl",
+    "tier": 2,
+    "logo": "/assets/competitions/ncl-promotion-dhonneur.svg",
+    "teamCount": 8,
+    "format": "double_round_robin"
+  },
+  {
+    "id": "competition:png-premier-conference",
+    "name": "PNG Premier Soccer League Division 2",
+    "shortName": "PNG Div. 2",
+    "type": "league",
+    "countryId": "country:png",
+    "tier": 2,
+    "logo": "/assets/competitions/png-premier-conference.svg",
     "teamCount": 8,
     "format": "double_round_robin"
   }

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:jam-humble-lion",
+    "name": "Humble Lion F.C.",
+    "shortName": "Humble Lion",
+    "countryId": "country:jam",
+    "city": "May Pen",
+    "stadium": "Effortville Community Centre",
+    "capacity": 3000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/jam-humble-lion.svg",
+    "reputation": 45,
+    "transferBudget": 135000,
+    "wageBudget": 620000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-molynes-united",
+    "name": "Molynes United F.C.",
+    "shortName": "Molynes Utd",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Jacisera Park",
+    "capacity": 1500,
+    "founded": 1991,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-molynes-united.png",
+    "reputation": 45,
+    "transferBudget": 130000,
+    "wageBudget": 600000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-boys-town",
+    "name": "Boys' Town F.C.",
+    "shortName": "Boys' Town",
+    "countryId": "country:jam",
+    "city": "Kingston",
+    "stadium": "Collie Smith Drive Sporting Complex",
+    "capacity": 2000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-boys-town.png",
+    "reputation": 44,
+    "transferBudget": 125000,
+    "wageBudget": 580000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-reno-fc",
+    "name": "Reno F.C.",
+    "shortName": "Reno",
+    "countryId": "country:jam",
+    "city": "Savanna-la-Mar",
+    "stadium": "Frome Sports Complex",
+    "capacity": 2000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jam-reno-fc.png",
+    "reputation": 44,
+    "transferBudget": 120000,
+    "wageBudget": 570000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-wadadah-fc",
+    "name": "Wadadah F.C.",
+    "shortName": "Wadadah",
+    "countryId": "country:jam",
+    "city": "Montego Bay",
+    "stadium": "Jarrett Park",
+    "capacity": 4000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/jam-wadadah-fc.png",
+    "reputation": 43,
+    "transferBudget": 115000,
+    "wageBudget": 550000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-chapelton-maroons",
+    "name": "Chapelton Maroons F.C.",
+    "shortName": "Chapelton",
+    "countryId": "country:jam",
+    "city": "Chapelton",
+    "stadium": "Anthony Spaulding Sports Complex",
+    "capacity": 6000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-chapelton-maroons.svg",
+    "reputation": 44,
+    "transferBudget": 120000,
+    "wageBudget": 560000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-treasure-beach",
+    "name": "Treasure Beach F.C.",
+    "shortName": "Treasure Beach",
+    "countryId": "country:jam",
+    "city": "Treasure Beach",
+    "stadium": "Breds Sports Park",
+    "capacity": 1500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/jam-treasure-beach.svg",
+    "reputation": 43,
+    "transferBudget": 112000,
+    "wageBudget": 540000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jam-faulkland-fc",
+    "name": "Faulkland F.C.",
+    "shortName": "Faulkland",
+    "countryId": "country:jam",
+    "city": "Montego Bay",
+    "stadium": "WesPow Park",
+    "capacity": 1500,
+    "founded": 2008,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jam-faulkland-fc.svg",
+    "reputation": 42,
+    "transferBudget": 108000,
+    "wageBudget": 520000,
+    "competitionId": "competition:jam-tier-ii",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

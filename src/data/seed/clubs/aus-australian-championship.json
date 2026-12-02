@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:aus-south-melbourne",
+    "name": "South Melbourne FC",
+    "shortName": "South Melbourne",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "Lakeside Stadium",
+    "capacity": 12000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-south-melbourne.svg",
+    "reputation": 56,
+    "transferBudget": 520000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-sydney-olympic",
+    "name": "Sydney Olympic FC",
+    "shortName": "Sydney Olympic",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Belmore Sports Ground",
+    "capacity": 17000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-sydney-olympic.png",
+    "reputation": 55,
+    "transferBudget": 490000,
+    "wageBudget": 1380000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-marconi-stallions",
+    "name": "Marconi Stallions FC",
+    "shortName": "Marconi",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Marconi Stadium",
+    "capacity": 9000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-marconi-stallions.png",
+    "reputation": 55,
+    "transferBudget": 480000,
+    "wageBudget": 1360000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-apia-leichhardt",
+    "name": "APIA Leichhardt FC",
+    "shortName": "APIA",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Lambert Park",
+    "capacity": 7000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/aus-apia-leichhardt.jpg",
+    "reputation": 55,
+    "transferBudget": 480000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-preston-lions",
+    "name": "Preston Lions FC",
+    "shortName": "Preston Lions",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "B.T. Connor Reserve",
+    "capacity": 5000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/aus-preston-lions.png",
+    "reputation": 54,
+    "transferBudget": 450000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-avondale-fc",
+    "name": "Avondale FC",
+    "shortName": "Avondale",
+    "countryId": "country:aus",
+    "city": "Melbourne",
+    "stadium": "Avenger Park",
+    "capacity": 2500,
+    "founded": 1984,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-avondale-fc.png",
+    "reputation": 55,
+    "transferBudget": 470000,
+    "wageBudget": 1340000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-sydney-united-58",
+    "name": "Sydney United 58 FC",
+    "shortName": "Sydney United",
+    "countryId": "country:aus",
+    "city": "Sydney",
+    "stadium": "Sydney United Sports Centre",
+    "capacity": 12000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/aus-sydney-united-58.png",
+    "reputation": 55,
+    "transferBudget": 485000,
+    "wageBudget": 1370000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:aus-wollongong-wolves",
+    "name": "Wollongong Wolves FC",
+    "shortName": "Wollongong",
+    "countryId": "country:aus",
+    "city": "Wollongong",
+    "stadium": "WIN Stadium",
+    "capacity": 22000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/aus-wollongong-wolves.png",
+    "reputation": 54,
+    "transferBudget": 460000,
+    "wageBudget": 1320000,
+    "competitionId": "competition:aus-australian-championship",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

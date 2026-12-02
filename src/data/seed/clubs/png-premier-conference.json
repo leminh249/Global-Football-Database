@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:png-fc-port-moresby",
+    "name": "FC Port Moresby",
+    "shortName": "Port Moresby",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2013,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/png-fc-port-moresby.jpg",
+    "reputation": 33,
+    "transferBudget": 45000,
+    "wageBudget": 115000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-eastern-stars-png",
+    "name": "Eastern Stars F.C.",
+    "shortName": "Eastern Stars",
+    "countryId": "country:png",
+    "city": "Alotau",
+    "stadium": "Sir John Guise Stadium",
+    "capacity": 15000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/png-eastern-stars-png.png",
+    "reputation": 32,
+    "transferBudget": 42000,
+    "wageBudget": 108000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-besta-png-united",
+    "name": "Besta PNG United",
+    "shortName": "Besta PNG",
+    "countryId": "country:png",
+    "city": "Lae",
+    "stadium": "Sir Ignatius Kilage Stadium",
+    "capacity": 5000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/png-besta-png-united.png",
+    "reputation": 32,
+    "transferBudget": 41000,
+    "wageBudget": 106000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-rapatona-fc",
+    "name": "Rapatona F.C.",
+    "shortName": "Rapatona",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 1988,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-rapatona-fc.png",
+    "reputation": 31,
+    "transferBudget": 39000,
+    "wageBudget": 102000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-vitiaz-united",
+    "name": "Vitiaz United F.C.",
+    "shortName": "Vitiaz Utd",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2019,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/png-vitiaz-united.png",
+    "reputation": 32,
+    "transferBudget": 42000,
+    "wageBudget": 108000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-star-mountain",
+    "name": "Star Mountain F.C.",
+    "shortName": "Star Mountain",
+    "countryId": "country:png",
+    "city": "Tabubil",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 2019,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-star-mountain.svg",
+    "reputation": 31,
+    "transferBudget": 40000,
+    "wageBudget": 104000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-tusbab-stallions",
+    "name": "Tusbab Stallions F.C.",
+    "shortName": "Tusbab",
+    "countryId": "country:png",
+    "city": "Madang",
+    "stadium": "Laiwaden Oval",
+    "capacity": 2500,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-tusbab-stallions.png",
+    "reputation": 32,
+    "transferBudget": 41000,
+    "wageBudget": 106000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:png-university-inter",
+    "name": "University Inter F.C.",
+    "shortName": "Uni Inter",
+    "countryId": "country:png",
+    "city": "Port Moresby",
+    "stadium": "PNG Football Stadium",
+    "capacity": 14800,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/png-university-inter.png",
+    "reputation": 31,
+    "transferBudget": 38000,
+    "wageBudget": 100000,
+    "competitionId": "competition:png-premier-conference",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sol-malaita-kingz",
+    "name": "Malaita Kingz F.C.",
+    "shortName": "Malaita Kingz",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-malaita-kingz.png",
+    "reputation": 33,
+    "transferBudget": 10000,
+    "wageBudget": 50000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-western-united-sol",
+    "name": "Western United F.C.",
+    "shortName": "Western Utd",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-western-united-sol.svg",
+    "reputation": 33,
+    "transferBudget": 10000,
+    "wageBudget": 50000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-hana-fc",
+    "name": "Hana F.C.",
+    "shortName": "Hana",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-hana-fc.png",
+    "reputation": 32,
+    "transferBudget": 9500,
+    "wageBudget": 48000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-koloale-fc",
+    "name": "Koloale F.C. Honiara",
+    "shortName": "Koloale",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-koloale-fc.svg",
+    "reputation": 34,
+    "transferBudget": 11000,
+    "wageBudget": 54000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-southern-united-sol",
+    "name": "Southern United F.C.",
+    "shortName": "Southern Utd",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-southern-united-sol.svg",
+    "reputation": 32,
+    "transferBudget": 9500,
+    "wageBudget": 47000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-isabel-united",
+    "name": "FC Isabel United",
+    "shortName": "Isabel Utd",
+    "countryId": "country:sol",
+    "city": "Buala",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-isabel-united.svg",
+    "reputation": 33,
+    "transferBudget": 10000,
+    "wageBudget": 49000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-honiara-city",
+    "name": "Honiara City F.C.",
+    "shortName": "Honiara City",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sol-honiara-city.svg",
+    "reputation": 32,
+    "transferBudget": 9500,
+    "wageBudget": 48000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sol-makuru-fc",
+    "name": "Makuru F.C.",
+    "shortName": "Makuru",
+    "countryId": "country:sol",
+    "city": "Honiara",
+    "stadium": "Lawson Tama Stadium",
+    "capacity": 20000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sol-makuru-fc.svg",
+    "reputation": 33,
+    "transferBudget": 10000,
+    "wageBudget": 50000,
+    "competitionId": "competition:sol-honiara-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

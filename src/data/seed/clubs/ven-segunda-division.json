@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ven-yaracuyanos",
+    "name": "Yaracuyanos F.C.",
+    "shortName": "Yaracuyanos",
+    "countryId": "country:ven",
+    "city": "San Felipe",
+    "stadium": "Estadio Florentino Oropeza",
+    "capacity": 10000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ven-yaracuyanos.png",
+    "reputation": 53,
+    "transferBudget": 550000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-trujillanos",
+    "name": "Trujillanos F.C.",
+    "shortName": "Trujillanos",
+    "countryId": "country:ven",
+    "city": "Valera",
+    "stadium": "Estadio José Alberto Pérez",
+    "capacity": 25000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#6B3E26"
+    },
+    "logo": "/assets/clubs/ven-trujillanos.svg",
+    "reputation": 53,
+    "transferBudget": 560000,
+    "wageBudget": 1580000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-aragua",
+    "name": "Aragua F.C.",
+    "shortName": "Aragua",
+    "countryId": "country:ven",
+    "city": "Maracay",
+    "stadium": "Estadio Hermanos Ghersi Páez",
+    "capacity": 14000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/ven-aragua.png",
+    "reputation": 52,
+    "transferBudget": 520000,
+    "wageBudget": 1480000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-mineros-de-guayana",
+    "name": "A.C.C.D. Mineros de Guayana",
+    "shortName": "Mineros",
+    "countryId": "country:ven",
+    "city": "Ciudad Guayana",
+    "stadium": "Polideportivo Cachamay",
+    "capacity": 41600,
+    "founded": 1981,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ven-mineros-de-guayana.svg",
+    "reputation": 53,
+    "transferBudget": 550000,
+    "wageBudget": 1560000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-deportivo-miranda",
+    "name": "Deportivo Miranda F.C.",
+    "shortName": "Dep. Miranda",
+    "countryId": "country:ven",
+    "city": "Caracas",
+    "stadium": "Estadio Brígido Iriarte",
+    "capacity": 10000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-deportivo-miranda.png",
+    "reputation": 52,
+    "transferBudget": 510000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-el-vigia",
+    "name": "Atlético El Vigía F.C.",
+    "shortName": "El Vigía",
+    "countryId": "country:ven",
+    "city": "El Vigía",
+    "stadium": "Estadio Ramón Hernández",
+    "capacity": 12785,
+    "founded": 1987,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/ven-el-vigia.svg",
+    "reputation": 51,
+    "transferBudget": 480000,
+    "wageBudget": 1380000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-bolivar-sc",
+    "name": "Bolívar Sport Club",
+    "shortName": "Bolívar SC",
+    "countryId": "country:ven",
+    "city": "Ciudad Guayana",
+    "stadium": "Polideportivo Cachamay",
+    "capacity": 41600,
+    "founded": 2021,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ven-bolivar-sc.svg",
+    "reputation": 51,
+    "transferBudget": 470000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ven-real-frontera",
+    "name": "Real Frontera S.C.",
+    "shortName": "Real Frontera",
+    "countryId": "country:ven",
+    "city": "San Antonio del Táchira",
+    "stadium": "Polideportivo de Pueblo Nuevo",
+    "capacity": 38755,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/ven-real-frontera.svg",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1300000,
+    "competitionId": "competition:ven-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:nor-valerenga",
+    "name": "Vålerenga Fotball",
+    "shortName": "Vålerenga",
+    "countryId": "country:nor",
+    "city": "Oslo",
+    "stadium": "Intility Arena",
+    "capacity": 16555,
+    "founded": 1913,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/nor-valerenga.svg",
+    "reputation": 62,
+    "transferBudget": 1100000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-stabaek",
+    "name": "Stabæk Fotball",
+    "shortName": "Stabæk",
+    "countryId": "country:nor",
+    "city": "Bærum",
+    "stadium": "Nadderud Stadion",
+    "capacity": 4938,
+    "founded": 1912,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nor-stabaek.svg",
+    "reputation": 60,
+    "transferBudget": 950000,
+    "wageBudget": 2800000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-ik-start",
+    "name": "IK Start",
+    "shortName": "Start",
+    "countryId": "country:nor",
+    "city": "Kristiansand",
+    "stadium": "Sør Arena",
+    "capacity": 14448,
+    "founded": 1905,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nor-ik-start.svg",
+    "reputation": 59,
+    "transferBudget": 900000,
+    "wageBudget": 2600000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-aalesunds-fk",
+    "name": "Aalesunds FK",
+    "shortName": "Aalesund",
+    "countryId": "country:nor",
+    "city": "Ålesund",
+    "stadium": "Color Line Stadion",
+    "capacity": 10778,
+    "founded": 1914,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nor-aalesunds-fk.svg",
+    "reputation": 60,
+    "transferBudget": 920000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-sogndal",
+    "name": "Sogndal Fotball",
+    "shortName": "Sogndal",
+    "countryId": "country:nor",
+    "city": "Sogndal",
+    "stadium": "Fosshaugane Campus",
+    "capacity": 5622,
+    "founded": 1926,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/nor-sogndal.svg",
+    "reputation": 58,
+    "transferBudget": 850000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-bryne-fk",
+    "name": "Bryne FK",
+    "shortName": "Bryne",
+    "countryId": "country:nor",
+    "city": "Bryne",
+    "stadium": "Bryne Stadion",
+    "capacity": 4000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-bryne-fk.svg",
+    "reputation": 58,
+    "transferBudget": 820000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-kongsvinger-il",
+    "name": "Kongsvinger IL Toppfotball",
+    "shortName": "Kongsvinger",
+    "countryId": "country:nor",
+    "city": "Kongsvinger",
+    "stadium": "Gjemselund Stadion",
+    "capacity": 5824,
+    "founded": 1892,
+    "colors": {
+      "primary": "#D71920",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-kongsvinger-il.svg",
+    "reputation": 58,
+    "transferBudget": 840000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nor-mjondalen-if",
+    "name": "Mjøndalen IF Fotball",
+    "shortName": "Mjøndalen",
+    "countryId": "country:nor",
+    "city": "Mjøndalen",
+    "stadium": "Consto Arena",
+    "capacity": 4200,
+    "founded": 1910,
+    "colors": {
+      "primary": "#6B3E26",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nor-mjondalen-if.svg",
+    "reputation": 57,
+    "transferBudget": 780000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:nor-obos-ligaen",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

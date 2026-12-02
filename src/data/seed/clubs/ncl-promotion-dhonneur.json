@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ncl-as-wetr",
+    "name": "AS Wetr",
+    "shortName": "AS Wetr",
+    "countryId": "country:ncl",
+    "city": "Nouméa",
+    "stadium": "Stade Numa-Daly Magenta",
+    "capacity": 10000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-as-wetr.svg",
+    "reputation": 32,
+    "transferBudget": 9000,
+    "wageBudget": 40000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-thiosport",
+    "name": "AS Thio Sport",
+    "shortName": "Thio Sport",
+    "countryId": "country:ncl",
+    "city": "Thio",
+    "stadium": "Stade de Thio",
+    "capacity": 1000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-as-thiosport.svg",
+    "reputation": 31,
+    "transferBudget": 8500,
+    "wageBudget": 38000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-js-baco",
+    "name": "JS Baco",
+    "shortName": "JS Baco",
+    "countryId": "country:ncl",
+    "city": "Koné",
+    "stadium": "Stade Yoshida",
+    "capacity": 3000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-js-baco.svg",
+    "reputation": 32,
+    "transferBudget": 9000,
+    "wageBudget": 40000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-rc-poindimie",
+    "name": "RC Poindimié",
+    "shortName": "Poindimié",
+    "countryId": "country:ncl",
+    "city": "Poindimié",
+    "stadium": "Stade de Poindimié",
+    "capacity": 1500,
+    "founded": 1962,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ncl-rc-poindimie.svg",
+    "reputation": 30,
+    "transferBudget": 8000,
+    "wageBudget": 36000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-pouembout",
+    "name": "AS Pouembout",
+    "shortName": "Pouembout",
+    "countryId": "country:ncl",
+    "city": "Pouembout",
+    "stadium": "Stade de Pouembout",
+    "capacity": 1000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ncl-as-pouembout.svg",
+    "reputation": 30,
+    "transferBudget": 8000,
+    "wageBudget": 36000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-es-wacaele",
+    "name": "ES Wacaélé",
+    "shortName": "Wacaélé",
+    "countryId": "country:ncl",
+    "city": "Maré",
+    "stadium": "Stade de La Roche",
+    "capacity": 1000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ncl-es-wacaele.svg",
+    "reputation": 31,
+    "transferBudget": 8500,
+    "wageBudget": 38000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-as-kirikitr",
+    "name": "AS Kirikitr",
+    "shortName": "Kirikitr",
+    "countryId": "country:ncl",
+    "city": "Lifou",
+    "stadium": "Stade Hnassé",
+    "capacity": 1680,
+    "founded": 1965,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-as-kirikitr.svg",
+    "reputation": 31,
+    "transferBudget": 8500,
+    "wageBudget": 38000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ncl-dumbea-fc",
+    "name": "Dumbéa FC",
+    "shortName": "Dumbéa",
+    "countryId": "country:ncl",
+    "city": "Dumbéa",
+    "stadium": "Stade de Dumbéa",
+    "capacity": 1500,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ncl-dumbea-fc.svg",
+    "reputation": 31,
+    "transferBudget": 8500,
+    "wageBudget": 39000,
+    "competitionId": "competition:ncl-promotion-dhonneur",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

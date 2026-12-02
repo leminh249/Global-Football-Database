@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:uzb-mashal-mubarek",
+    "name": "FC Mash'al Mubarek",
+    "shortName": "Mash'al",
+    "countryId": "country:uzb",
+    "city": "Muborak",
+    "stadium": "Bahrom Vafoev Stadium",
+    "capacity": 10000,
+    "founded": 1982,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-mashal-mubarek.svg",
+    "reputation": 54,
+    "transferBudget": 420000,
+    "wageBudget": 1320000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-kokand-1912",
+    "name": "FC Kokand 1912",
+    "shortName": "Kokand 1912",
+    "countryId": "country:uzb",
+    "city": "Kokand",
+    "stadium": "Kokand Markaziy Stadium",
+    "capacity": 10500,
+    "founded": 1912,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-kokand-1912.png",
+    "reputation": 54,
+    "transferBudget": 430000,
+    "wageBudget": 1350000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-shurtan-guzar",
+    "name": "FC Shurtan Guzar",
+    "shortName": "Shurtan",
+    "countryId": "country:uzb",
+    "city": "Guzar",
+    "stadium": "Guzar Stadium",
+    "capacity": 7000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-shurtan-guzar.png",
+    "reputation": 53,
+    "transferBudget": 400000,
+    "wageBudget": 1280000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-lokomotiv-tashkent",
+    "name": "PFC Lokomotiv Tashkent",
+    "shortName": "Lokomotiv",
+    "countryId": "country:uzb",
+    "city": "Tashkent",
+    "stadium": "Lokomotiv Stadium",
+    "capacity": 8000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/uzb-lokomotiv-tashkent.png",
+    "reputation": 55,
+    "transferBudget": 460000,
+    "wageBudget": 1420000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-xorazm-urganch",
+    "name": "FC Xorazm Urganch",
+    "shortName": "Xorazm",
+    "countryId": "country:uzb",
+    "city": "Urgench",
+    "stadium": "Xorazm Stadium",
+    "capacity": 13500,
+    "founded": 1989,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-xorazm-urganch.svg",
+    "reputation": 52,
+    "transferBudget": 380000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-turon-yaypan",
+    "name": "FC Turon",
+    "shortName": "Turon",
+    "countryId": "country:uzb",
+    "city": "Yaypan",
+    "stadium": "Uzbekistan Stadium",
+    "capacity": 7000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-turon-yaypan.svg",
+    "reputation": 52,
+    "transferBudget": 380000,
+    "wageBudget": 1220000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-aral-nukus",
+    "name": "FC Aral Nukus",
+    "shortName": "Aral Nukus",
+    "countryId": "country:uzb",
+    "city": "Nukus",
+    "stadium": "Turon Stadium",
+    "capacity": 9300,
+    "founded": 1976,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-aral-nukus.svg",
+    "reputation": 51,
+    "transferBudget": 360000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uzb-yangiyer",
+    "name": "FC Yangiyer",
+    "shortName": "Yangiyer",
+    "countryId": "country:uzb",
+    "city": "Yangiyer",
+    "stadium": "Yangiyer Stadium",
+    "capacity": 6000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uzb-yangiyer.svg",
+    "reputation": 51,
+    "transferBudget": 350000,
+    "wageBudget": 1120000,
+    "competitionId": "competition:uzb-pro-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

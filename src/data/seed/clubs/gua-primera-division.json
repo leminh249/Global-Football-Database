@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gua-aurora-fc",
+    "name": "Aurora F.C.",
+    "shortName": "Aurora",
+    "countryId": "country:gua",
+    "city": "Guatemala City",
+    "stadium": "Estadio del Ejército",
+    "capacity": 13300,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gua-aurora-fc.svg",
+    "reputation": 52,
+    "transferBudget": 380000,
+    "wageBudget": 950000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-suchitepequez",
+    "name": "C.S.D. Suchitepéquez",
+    "shortName": "Suchitepéquez",
+    "countryId": "country:gua",
+    "city": "Mazatenango",
+    "stadium": "Estadio Carlos Salazar Hijo",
+    "capacity": 10000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-suchitepequez.png",
+    "reputation": 52,
+    "transferBudget": 375000,
+    "wageBudget": 940000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-marquense",
+    "name": "Deportivo Marquense",
+    "shortName": "Marquense",
+    "countryId": "country:gua",
+    "city": "San Marcos",
+    "stadium": "Estadio Marquesa de la Ensenada",
+    "capacity": 11000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/gua-marquense.png",
+    "reputation": 52,
+    "transferBudget": 370000,
+    "wageBudget": 930000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-iztapa",
+    "name": "Deportivo Iztapa",
+    "shortName": "Iztapa",
+    "countryId": "country:gua",
+    "city": "Iztapa",
+    "stadium": "Estadio El Morón",
+    "capacity": 3000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-iztapa.svg",
+    "reputation": 50,
+    "transferBudget": 340000,
+    "wageBudget": 860000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-achuapa",
+    "name": "Deportivo Achuapa",
+    "shortName": "Achuapa",
+    "countryId": "country:gua",
+    "city": "El Progreso",
+    "stadium": "Estadio Winston Pineda",
+    "capacity": 7300,
+    "founded": 1932,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/gua-achuapa.svg",
+    "reputation": 51,
+    "transferBudget": 360000,
+    "wageBudget": 900000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-zacapa",
+    "name": "Deportivo Zacapa",
+    "shortName": "Zacapa",
+    "countryId": "country:gua",
+    "city": "Zacapa",
+    "stadium": "Estadio David Ordóñez Bardales",
+    "capacity": 8500,
+    "founded": 1951,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#E30613"
+    },
+    "logo": "/assets/clubs/gua-zacapa.svg",
+    "reputation": 50,
+    "transferBudget": 335000,
+    "wageBudget": 850000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-santa-lucia",
+    "name": "F.C. Santa Lucía Cotzumalguapa",
+    "shortName": "Santa Lucía",
+    "countryId": "country:gua",
+    "city": "Santa Lucía Cotzumalguapa",
+    "stadium": "Estadio Municipal Santa Lucía",
+    "capacity": 9000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-santa-lucia.svg",
+    "reputation": 50,
+    "transferBudget": 330000,
+    "wageBudget": 840000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gua-universidad-sc",
+    "name": "Universidad de San Carlos CF",
+    "shortName": "USAC",
+    "countryId": "country:gua",
+    "city": "Guatemala City",
+    "stadium": "Estadio Revolución",
+    "capacity": 5000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gua-universidad-sc.png",
+    "reputation": 49,
+    "transferBudget": 320000,
+    "wageBudget": 820000,
+    "competitionId": "competition:gua-primera-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

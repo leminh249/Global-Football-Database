@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:par-sportivo-san-lorenzo",
+    "name": "Club Sportivo San Lorenzo",
+    "shortName": "San Lorenzo",
+    "countryId": "country:par",
+    "city": "San Lorenzo",
+    "stadium": "Estadio Gunther Vogel",
+    "capacity": 5000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-sportivo-san-lorenzo.svg",
+    "reputation": 57,
+    "transferBudget": 650000,
+    "wageBudget": 1800000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-rubio-nu",
+    "name": "Club Rubio Ñu",
+    "shortName": "Rubio Ñu",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio La Arboleda",
+    "capacity": 8000,
+    "founded": 1913,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-rubio-nu.svg",
+    "reputation": 57,
+    "transferBudget": 640000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-deportivo-recoleta",
+    "name": "Deportivo Recoleta",
+    "shortName": "Recoleta",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Roque Battilana",
+    "capacity": 6000,
+    "founded": 1931,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/par-deportivo-recoleta.svg",
+    "reputation": 58,
+    "transferBudget": 680000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-atletico-tembetary",
+    "name": "Club Atlético Tembetary",
+    "shortName": "Tembetary",
+    "countryId": "country:par",
+    "city": "Ypané",
+    "stadium": "Estadio Luis Alfonso Giagni",
+    "capacity": 11000,
+    "founded": 1912,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/par-atletico-tembetary.jpg",
+    "reputation": 57,
+    "transferBudget": 620000,
+    "wageBudget": 1720000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-sportivo-carapegua",
+    "name": "Club Sportivo Carapeguá",
+    "shortName": "Carapeguá",
+    "countryId": "country:par",
+    "city": "Carapeguá",
+    "stadium": "Estadio Municipal de Carapeguá",
+    "capacity": 10000,
+    "founded": 2010,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-sportivo-carapegua.png",
+    "reputation": 56,
+    "transferBudget": 580000,
+    "wageBudget": 1620000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-fernando-de-la-mora",
+    "name": "Club Fernando de la Mora",
+    "shortName": "Fernando Mora",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Emiliano Ghezzi",
+    "capacity": 6000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-fernando-de-la-mora.png",
+    "reputation": 56,
+    "transferBudget": 570000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-resistencia-sc",
+    "name": "Resistencia Sport Club",
+    "shortName": "Resistencia",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Tomás Beggan Correa",
+    "capacity": 6500,
+    "founded": 1917,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-resistencia-sc.png",
+    "reputation": 57,
+    "transferBudget": 610000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:par-independiente-cg",
+    "name": "Independiente F.B.C.",
+    "shortName": "Independiente CG",
+    "countryId": "country:par",
+    "city": "Asunción",
+    "stadium": "Estadio Ricardo Gregor",
+    "capacity": 4000,
+    "founded": 1925,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/par-independiente-cg.png",
+    "reputation": 56,
+    "transferBudget": 590000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:par-division-intermedia",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

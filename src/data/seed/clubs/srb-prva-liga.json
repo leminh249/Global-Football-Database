@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:srb-vozdovac",
+    "name": "FK Voždovac",
+    "shortName": "Voždovac",
+    "countryId": "country:srb",
+    "city": "Belgrade",
+    "stadium": "Voždovac Stadium",
+    "capacity": 5175,
+    "founded": 1912,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-vozdovac.png",
+    "reputation": 60,
+    "transferBudget": 1150000,
+    "wageBudget": 2700000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-macva-sabac",
+    "name": "FK Mačva Šabac",
+    "shortName": "Mačva",
+    "countryId": "country:srb",
+    "city": "Šabac",
+    "stadium": "Gradski Stadion Šabac",
+    "capacity": 5494,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/srb-macva-sabac.svg",
+    "reputation": 58,
+    "transferBudget": 1000000,
+    "wageBudget": 2400000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-borac-cacak",
+    "name": "FK Borac 1926 Čačak",
+    "shortName": "Borac Čačak",
+    "countryId": "country:srb",
+    "city": "Čačak",
+    "stadium": "Čačak Stadium",
+    "capacity": 8000,
+    "founded": 1926,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-borac-cacak.svg",
+    "reputation": 58,
+    "transferBudget": 980000,
+    "wageBudget": 2350000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-zemun",
+    "name": "FK Zemun",
+    "shortName": "Zemun",
+    "countryId": "country:srb",
+    "city": "Belgrade",
+    "stadium": "Zemun Stadium",
+    "capacity": 9588,
+    "founded": 1946,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/srb-zemun.svg",
+    "reputation": 58,
+    "transferBudget": 960000,
+    "wageBudget": 2300000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-graficar-beograd",
+    "name": "FK Grafičar Beograd",
+    "shortName": "Grafičar",
+    "countryId": "country:srb",
+    "city": "Belgrade",
+    "stadium": "Rajko Mitić Auxiliary Stadium",
+    "capacity": 1000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-graficar-beograd.png",
+    "reputation": 57,
+    "transferBudget": 920000,
+    "wageBudget": 2200000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-indjija",
+    "name": "FK Inđija",
+    "shortName": "Inđija",
+    "countryId": "country:srb",
+    "city": "Inđija",
+    "stadium": "Inđija Stadium",
+    "capacity": 4000,
+    "founded": 1933,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-indjija.svg",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2150000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-smederevo-1924",
+    "name": "FK Smederevo 1924",
+    "shortName": "Smederevo",
+    "countryId": "country:srb",
+    "city": "Smederevo",
+    "stadium": "Smederevo Stadium",
+    "capacity": 17200,
+    "founded": 1924,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-smederevo-1924.png",
+    "reputation": 57,
+    "transferBudget": 900000,
+    "wageBudget": 2150000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:srb-ofk-vrsac",
+    "name": "OFK Vršac",
+    "shortName": "Vršac",
+    "countryId": "country:srb",
+    "city": "Vršac",
+    "stadium": "Vršac City Stadium",
+    "capacity": 5000,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/srb-ofk-vrsac.png",
+    "reputation": 56,
+    "transferBudget": 860000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:srb-prva-liga",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

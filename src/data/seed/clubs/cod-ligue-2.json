@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cod-renaissance-du-congo",
+    "name": "FC Renaissance du Congo",
+    "shortName": "Renaissance",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade Tata Raphaël",
+    "capacity": 30000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/cod-renaissance-du-congo.png",
+    "reputation": 52,
+    "transferBudget": 220000,
+    "wageBudget": 740000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-dragons",
+    "name": "AS Dragons Bilima",
+    "shortName": "AS Dragons",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade des Martyrs",
+    "capacity": 80000,
+    "founded": 1938,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-as-dragons.png",
+    "reputation": 51,
+    "transferBudget": 205000,
+    "wageBudget": 700000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-ac-rangers",
+    "name": "AC Rangers",
+    "shortName": "AC Rangers",
+    "countryId": "country:cod",
+    "city": "Kinshasa",
+    "stadium": "Stade des Martyrs",
+    "capacity": 80000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-ac-rangers.png",
+    "reputation": 51,
+    "transferBudget": 210000,
+    "wageBudget": 710000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-oc-bukavu-dawa",
+    "name": "OC Bukavu Dawa",
+    "shortName": "Bukavu Dawa",
+    "countryId": "country:cod",
+    "city": "Bukavu",
+    "stadium": "Stade de la Concorde",
+    "capacity": 10000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-oc-bukavu-dawa.jpg",
+    "reputation": 50,
+    "transferBudget": 190000,
+    "wageBudget": 660000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-groupe-bazano",
+    "name": "JS Groupe Bazano",
+    "shortName": "Groupe Bazano",
+    "countryId": "country:cod",
+    "city": "Lubumbashi",
+    "stadium": "Stade Frédéric Kibassa Maliba",
+    "capacity": 35000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-groupe-bazano.png",
+    "reputation": 51,
+    "transferBudget": 205000,
+    "wageBudget": 700000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-nyuki",
+    "name": "AS Nyuki",
+    "shortName": "AS Nyuki",
+    "countryId": "country:cod",
+    "city": "Butembo",
+    "stadium": "Stade Matokeo",
+    "capacity": 5000,
+    "founded": 1993,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-as-nyuki.jpg",
+    "reputation": 50,
+    "transferBudget": 190000,
+    "wageBudget": 655000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-us-tshinkunku",
+    "name": "US Tshinkunku",
+    "shortName": "Tshinkunku",
+    "countryId": "country:cod",
+    "city": "Kananga",
+    "stadium": "Stade des Jeunes de Katoka",
+    "capacity": 10000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cod-us-tshinkunku.jpg",
+    "reputation": 50,
+    "transferBudget": 195000,
+    "wageBudget": 670000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cod-as-kabasha",
+    "name": "AS Kabasha",
+    "shortName": "AS Kabasha",
+    "countryId": "country:cod",
+    "city": "Goma",
+    "stadium": "Stade de l'Unité",
+    "capacity": 10000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cod-as-kabasha.jpg",
+    "reputation": 49,
+    "transferBudget": 185000,
+    "wageBudget": 640000,
+    "competitionId": "competition:cod-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:nga-heartland-fc",
+    "name": "Heartland F.C.",
+    "shortName": "Heartland",
+    "countryId": "country:nga",
+    "city": "Owerri",
+    "stadium": "Dan Anyiam Stadium",
+    "capacity": 10000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-heartland-fc.svg",
+    "reputation": 54,
+    "transferBudget": 300000,
+    "wageBudget": 980000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-wikki-tourists",
+    "name": "Wikki Tourists F.C.",
+    "shortName": "Wikki Tourists",
+    "countryId": "country:nga",
+    "city": "Bauchi",
+    "stadium": "Abubakar Tafawa Balewa Stadium",
+    "capacity": 11000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nga-wikki-tourists.png",
+    "reputation": 52,
+    "transferBudget": 270000,
+    "wageBudget": 900000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-gombe-united",
+    "name": "Gombe United F.C.",
+    "shortName": "Gombe Utd",
+    "countryId": "country:nga",
+    "city": "Gombe",
+    "stadium": "Pantami Stadium",
+    "capacity": 12000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-gombe-united.png",
+    "reputation": 52,
+    "transferBudget": 265000,
+    "wageBudget": 890000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-el-kanemi-warriors",
+    "name": "El-Kanemi Warriors F.C.",
+    "shortName": "El-Kanemi",
+    "countryId": "country:nga",
+    "city": "Maiduguri",
+    "stadium": "El-Kanemi Stadium",
+    "capacity": 10000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/nga-el-kanemi-warriors.png",
+    "reputation": 53,
+    "transferBudget": 285000,
+    "wageBudget": 940000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-warri-wolves",
+    "name": "Warri Wolves F.C.",
+    "shortName": "Warri Wolves",
+    "countryId": "country:nga",
+    "city": "Warri",
+    "stadium": "Warri Township Stadium",
+    "capacity": 20000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-warri-wolves.jpg",
+    "reputation": 52,
+    "transferBudget": 275000,
+    "wageBudget": 910000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-nasarawa-united",
+    "name": "Nasarawa United F.C.",
+    "shortName": "Nasarawa Utd",
+    "countryId": "country:nga",
+    "city": "Lafia",
+    "stadium": "Lafia Township Stadium",
+    "capacity": 10000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-nasarawa-united.png",
+    "reputation": 53,
+    "transferBudget": 280000,
+    "wageBudget": 930000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-kwara-united",
+    "name": "Kwara United F.C.",
+    "shortName": "Kwara Utd",
+    "countryId": "country:nga",
+    "city": "Ilorin",
+    "stadium": "Kwara State Stadium",
+    "capacity": 18000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nga-kwara-united.svg",
+    "reputation": 53,
+    "transferBudget": 290000,
+    "wageBudget": 950000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nga-sporting-lagos",
+    "name": "Sporting Lagos F.C.",
+    "shortName": "Sporting Lagos",
+    "countryId": "country:nga",
+    "city": "Lagos",
+    "stadium": "Onikan Stadium",
+    "capacity": 10000,
+    "founded": 2022,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/nga-sporting-lagos.svg",
+    "reputation": 52,
+    "transferBudget": 280000,
+    "wageBudget": 920000,
+    "competitionId": "competition:nga-nnl",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

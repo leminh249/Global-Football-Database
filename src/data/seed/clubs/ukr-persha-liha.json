@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ukr-metalist-kharkiv",
+    "name": "FC Metalist Kharkiv",
+    "shortName": "Metalist",
+    "countryId": "country:ukr",
+    "city": "Kharkiv",
+    "stadium": "Metalist Oblast Sports Complex",
+    "capacity": 40003,
+    "founded": 1925,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ukr-metalist-kharkiv.svg",
+    "reputation": 61,
+    "transferBudget": 800000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-metalist-1925",
+    "name": "FC Metalist 1925 Kharkiv",
+    "shortName": "Metalist 1925",
+    "countryId": "country:ukr",
+    "city": "Kharkiv",
+    "stadium": "Metalist Oblast Sports Complex",
+    "capacity": 40003,
+    "founded": 2016,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ukr-metalist-1925.png",
+    "reputation": 61,
+    "transferBudget": 820000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-epitsentr",
+    "name": "FC Epitsentr Kamianets-Podilskyi",
+    "shortName": "Epitsentr",
+    "countryId": "country:ukr",
+    "city": "Kamianets-Podilskyi",
+    "stadium": "Tonkocheyev Stadium",
+    "capacity": 2587,
+    "founded": 2019,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-epitsentr.png",
+    "reputation": 59,
+    "transferBudget": 720000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-bukovyna-chernivtsi",
+    "name": "FC Bukovyna Chernivtsi",
+    "shortName": "Bukovyna",
+    "countryId": "country:ukr",
+    "city": "Chernivtsi",
+    "stadium": "Bukovyna Stadium",
+    "capacity": 12000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ukr-bukovyna-chernivtsi.png",
+    "reputation": 58,
+    "transferBudget": 680000,
+    "wageBudget": 1600000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-ahrobiznes-volochysk",
+    "name": "FC Ahrobiznes Volochysk",
+    "shortName": "Ahrobiznes",
+    "countryId": "country:ukr",
+    "city": "Volochysk",
+    "stadium": "Yunist Stadium",
+    "capacity": 2700,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/ukr-ahrobiznes-volochysk.png",
+    "reputation": 58,
+    "transferBudget": 660000,
+    "wageBudget": 1580000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-nyva-ternopil",
+    "name": "FC Nyva Ternopil",
+    "shortName": "Nyva Ternopil",
+    "countryId": "country:ukr",
+    "city": "Ternopil",
+    "stadium": "Ternopilsky Misky Stadion",
+    "capacity": 15150,
+    "founded": 1978,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ukr-nyva-ternopil.png",
+    "reputation": 57,
+    "transferBudget": 620000,
+    "wageBudget": 1500000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-prykarpattia",
+    "name": "FC Prykarpattia Ivano-Frankivsk",
+    "shortName": "Prykarpattia",
+    "countryId": "country:ukr",
+    "city": "Ivano-Frankivsk",
+    "stadium": "MCS Rukh",
+    "capacity": 6500,
+    "founded": 2016,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/ukr-prykarpattia.svg",
+    "reputation": 57,
+    "transferBudget": 600000,
+    "wageBudget": 1450000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ukr-mynai",
+    "name": "FC Mynai",
+    "shortName": "Mynai",
+    "countryId": "country:ukr",
+    "city": "Mynai",
+    "stadium": "Mynai Arena",
+    "capacity": 1312,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ukr-mynai.png",
+    "reputation": 58,
+    "transferBudget": 650000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:ukr-persha-liha",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]
