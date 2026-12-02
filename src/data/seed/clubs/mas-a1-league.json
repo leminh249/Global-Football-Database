@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:mas-perak-fc",
+    "name": "Perak F.C.",
+    "shortName": "Perak",
+    "countryId": "country:mas",
+    "city": "Ipoh",
+    "stadium": "Perak Stadium",
+    "capacity": 42500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-perak-fc.png",
+    "reputation": 38,
+    "transferBudget": 300000,
+    "wageBudget": 720000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-pdrm-fc",
+    "name": "PDRM FC",
+    "shortName": "PDRM",
+    "countryId": "country:mas",
+    "city": "Selayang",
+    "stadium": "Selayang Stadium",
+    "capacity": 16000,
+    "founded": 1990,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-pdrm-fc.png",
+    "reputation": 38,
+    "transferBudget": 290000,
+    "wageBudget": 700000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-kl-rovers",
+    "name": "Kuala Lumpur Rovers F.C.",
+    "shortName": "KL Rovers",
+    "countryId": "country:mas",
+    "city": "Kuala Lumpur",
+    "stadium": "Kuala Lumpur Stadium",
+    "capacity": 18000,
+    "founded": 2020,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mas-kl-rovers.png",
+    "reputation": 37,
+    "transferBudget": 265000,
+    "wageBudget": 650000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-imigresen-fc",
+    "name": "Imigresen F.C.",
+    "shortName": "Imigresen",
+    "countryId": "country:mas",
+    "city": "Putrajaya",
+    "stadium": "UKM Bangi Stadium",
+    "capacity": 1000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/mas-imigresen-fc.svg",
+    "reputation": 37,
+    "transferBudget": 270000,
+    "wageBudget": 660000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-armed-forces-fc",
+    "name": "Armed Forces F.C.",
+    "shortName": "Armed Forces",
+    "countryId": "country:mas",
+    "city": "Kuala Lumpur",
+    "stadium": "Mindef Stadium",
+    "capacity": 1000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-armed-forces-fc.png",
+    "reputation": 37,
+    "transferBudget": 260000,
+    "wageBudget": 640000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-harini-fc",
+    "name": "Harini F.C.",
+    "shortName": "Harini",
+    "countryId": "country:mas",
+    "city": "Kuala Selangor",
+    "stadium": "Kuala Selangor Stadium",
+    "capacity": 13000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mas-harini-fc.png",
+    "reputation": 36,
+    "transferBudget": 250000,
+    "wageBudget": 620000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-manjung-city",
+    "name": "Manjung City F.C.",
+    "shortName": "Manjung City",
+    "countryId": "country:mas",
+    "city": "Seri Manjung",
+    "stadium": "Manjung Municipal Council Stadium",
+    "capacity": 15000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mas-manjung-city.png",
+    "reputation": 36,
+    "transferBudget": 245000,
+    "wageBudget": 610000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mas-pib-shah-alam",
+    "name": "PIB Shah Alam F.C.",
+    "shortName": "PIB Shah Alam",
+    "countryId": "country:mas",
+    "city": "Shah Alam",
+    "stadium": "USIM Mini Stadium",
+    "capacity": 1000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mas-pib-shah-alam.svg",
+    "reputation": 36,
+    "transferBudget": 240000,
+    "wageBudget": 600000,
+    "competitionId": "competition:mas-a1-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

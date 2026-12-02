@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:nca-juventus-managua",
+    "name": "Juventus Managua",
+    "shortName": "Juventus FC",
+    "countryId": "country:nca",
+    "city": "Managua",
+    "stadium": "Estadio Arnoldo y Matty Chávez",
+    "capacity": 2000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-juventus-managua.png",
+    "reputation": 38,
+    "transferBudget": 165000,
+    "wageBudget": 420000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-chinandega-fc",
+    "name": "Chinandega FC",
+    "shortName": "Chinandega",
+    "countryId": "country:nca",
+    "city": "Chinandega",
+    "stadium": "Estadio La Veranera",
+    "capacity": 800,
+    "founded": 1975,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-chinandega-fc.png",
+    "reputation": 38,
+    "transferBudget": 160000,
+    "wageBudget": 410000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-real-madriz",
+    "name": "Real Madriz FC",
+    "shortName": "Real Madriz",
+    "countryId": "country:nca",
+    "city": "Somoto",
+    "stadium": "Estadio Solidaridad",
+    "capacity": 2500,
+    "founded": 1996,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/nca-real-madriz.png",
+    "reputation": 38,
+    "transferBudget": 160000,
+    "wageBudget": 410000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-deportivo-masaya",
+    "name": "Deportivo Masaya FC",
+    "shortName": "Dep. Masaya",
+    "countryId": "country:nca",
+    "city": "Masaya",
+    "stadium": "Estadio Arnoldo y Matty Chávez",
+    "capacity": 2000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-deportivo-masaya.svg",
+    "reputation": 37,
+    "transferBudget": 150000,
+    "wageBudget": 390000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-sport-sebaco",
+    "name": "Club Sport Sébaco",
+    "shortName": "CS Sébaco",
+    "countryId": "country:nca",
+    "city": "Sébaco",
+    "stadium": "Estadio Carlos Fonseca",
+    "capacity": 2200,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/nca-sport-sebaco.svg",
+    "reputation": 38,
+    "transferBudget": 165000,
+    "wageBudget": 420000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-deportivo-las-sabanas",
+    "name": "Deportivo Las Sabanas",
+    "shortName": "Las Sabanas",
+    "countryId": "country:nca",
+    "city": "Las Sabanas",
+    "stadium": "Estadio Solidaridad",
+    "capacity": 2500,
+    "founded": 2016,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-deportivo-las-sabanas.svg",
+    "reputation": 37,
+    "transferBudget": 150000,
+    "wageBudget": 385000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-rancho-santana",
+    "name": "Rancho Santana FC",
+    "shortName": "Rancho Santana",
+    "countryId": "country:nca",
+    "city": "Tola",
+    "stadium": "Estadio Nacional de Fútbol",
+    "capacity": 15000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-rancho-santana.svg",
+    "reputation": 37,
+    "transferBudget": 155000,
+    "wageBudget": 400000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:nca-san-marcos-fc",
+    "name": "San Marcos FC",
+    "shortName": "San Marcos",
+    "countryId": "country:nca",
+    "city": "San Marcos",
+    "stadium": "Estadio Leonardo García Jara",
+    "capacity": 1500,
+    "founded": 1999,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/nca-san-marcos-fc.svg",
+    "reputation": 36,
+    "transferBudget": 145000,
+    "wageBudget": 375000,
+    "competitionId": "competition:nca-segunda-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

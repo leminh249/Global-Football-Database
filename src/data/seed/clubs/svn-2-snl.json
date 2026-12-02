@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:svn-nd-gorica",
+    "name": "ND Gorica",
+    "shortName": "Gorica",
+    "countryId": "country:svn",
+    "city": "Nova Gorica",
+    "stadium": "Nova Gorica Sports Park",
+    "capacity": 3100,
+    "founded": 1947,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-nd-gorica.svg",
+    "reputation": 52,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-aluminij",
+    "name": "NK Aluminij",
+    "shortName": "Aluminij",
+    "countryId": "country:svn",
+    "city": "Kidričevo",
+    "stadium": "Aluminij Sports Park",
+    "capacity": 1200,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-nk-aluminij.svg",
+    "reputation": 52,
+    "transferBudget": 550000,
+    "wageBudget": 1380000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-triglav-kranj",
+    "name": "NK Triglav Kranj",
+    "shortName": "Triglav",
+    "countryId": "country:svn",
+    "city": "Kranj",
+    "stadium": "Stanko Mlakar Stadium",
+    "capacity": 2060,
+    "founded": 1920,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-nk-triglav-kranj.svg",
+    "reputation": 51,
+    "transferBudget": 520000,
+    "wageBudget": 1320000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-nafta-1903",
+    "name": "NK Nafta 1903",
+    "shortName": "Nafta 1903",
+    "countryId": "country:svn",
+    "city": "Lendava",
+    "stadium": "Lendava Sports Park",
+    "capacity": 2000,
+    "founded": 1903,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-nk-nafta-1903.svg",
+    "reputation": 52,
+    "transferBudget": 560000,
+    "wageBudget": 1400000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nd-primorje",
+    "name": "ND Primorje",
+    "shortName": "Primorje",
+    "countryId": "country:svn",
+    "city": "Ajdovščina",
+    "stadium": "Ajdovščina Stadium",
+    "capacity": 1630,
+    "founded": 2011,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/svn-nd-primorje.svg",
+    "reputation": 52,
+    "transferBudget": 550000,
+    "wageBudget": 1380000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-tabor-sezana",
+    "name": "NK Tabor Sežana",
+    "shortName": "Tabor Sežana",
+    "countryId": "country:svn",
+    "city": "Sežana",
+    "stadium": "Rajko Štolfa Stadium",
+    "capacity": 1310,
+    "founded": 1923,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/svn-nk-tabor-sezana.svg",
+    "reputation": 50,
+    "transferBudget": 500000,
+    "wageBudget": 1280000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-rudar-velenje",
+    "name": "NK Rudar Velenje",
+    "shortName": "Rudar Velenje",
+    "countryId": "country:svn",
+    "city": "Velenje",
+    "stadium": "Ob Jezeru City Stadium",
+    "capacity": 1864,
+    "founded": 1948,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/svn-nk-rudar-velenje.svg",
+    "reputation": 50,
+    "transferBudget": 490000,
+    "wageBudget": 1250000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svn-nk-krka",
+    "name": "NK Krka",
+    "shortName": "Krka",
+    "countryId": "country:svn",
+    "city": "Novo Mesto",
+    "stadium": "Portoval",
+    "capacity": 500,
+    "founded": 1922,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svn-nk-krka.png",
+    "reputation": 49,
+    "transferBudget": 470000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:svn-2-snl",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

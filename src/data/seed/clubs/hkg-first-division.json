@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:hkg-south-china-aa",
+    "name": "South China AA",
+    "shortName": "South China",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Happy Valley Recreation Ground",
+    "capacity": 2000,
+    "founded": 1904,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-south-china-aa.png",
+    "reputation": 36,
+    "transferBudget": 220000,
+    "wageBudget": 560000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-happy-valley-aa",
+    "name": "Happy Valley AA",
+    "shortName": "Happy Valley",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Happy Valley Recreation Ground",
+    "capacity": 2000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-happy-valley-aa.png",
+    "reputation": 35,
+    "transferBudget": 205000,
+    "wageBudget": 520000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-citizen-aa",
+    "name": "Citizen AA",
+    "shortName": "Citizen",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Po Kong Village Road Park",
+    "capacity": 1000,
+    "founded": 1947,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-citizen-aa.png",
+    "reputation": 35,
+    "transferBudget": 200000,
+    "wageBudget": 510000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-yuen-long-fc",
+    "name": "Yuen Long FC",
+    "shortName": "Yuen Long",
+    "countryId": "country:hkg",
+    "city": "Yuen Long",
+    "stadium": "Yuen Long Stadium",
+    "capacity": 5000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hkg-yuen-long-fc.png",
+    "reputation": 35,
+    "transferBudget": 205000,
+    "wageBudget": 520000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-pegasus-fc",
+    "name": "Hong Kong Pegasus FC",
+    "shortName": "Pegasus",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Hong Kong Stadium",
+    "capacity": 40000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/hkg-pegasus-fc.png",
+    "reputation": 35,
+    "transferBudget": 210000,
+    "wageBudget": 530000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-wing-yee-ft",
+    "name": "Wing Yee FT",
+    "shortName": "Wing Yee",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Sham Shui Po Sports Ground",
+    "capacity": 2194,
+    "founded": 1952,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-wing-yee-ft.png",
+    "reputation": 34,
+    "transferBudget": 190000,
+    "wageBudget": 490000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-central-western-dsa",
+    "name": "Central & Western DSA",
+    "shortName": "Central & Western",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Sun Yat Sen Memorial Park",
+    "capacity": 1000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-central-western-dsa.png",
+    "reputation": 35,
+    "transferBudget": 200000,
+    "wageBudget": 510000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hkg-sham-shui-po-sa",
+    "name": "Sham Shui Po SA",
+    "shortName": "Sham Shui Po",
+    "countryId": "country:hkg",
+    "city": "Hong Kong",
+    "stadium": "Sham Shui Po Sports Ground",
+    "capacity": 2194,
+    "founded": 2002,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hkg-sham-shui-po-sa.png",
+    "reputation": 35,
+    "transferBudget": 200000,
+    "wageBudget": 510000,
+    "competitionId": "competition:hkg-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

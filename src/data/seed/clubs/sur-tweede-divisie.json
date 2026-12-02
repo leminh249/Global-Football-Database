@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sur-pvv-paramaribo",
+    "name": "Politie Voetbal Vrienden",
+    "shortName": "PVV",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 1924,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-pvv-paramaribo.svg",
+    "reputation": 39,
+    "transferBudget": 175000,
+    "wageBudget": 440000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-walking-boyz",
+    "name": "S.V. Walking Boyz Company",
+    "shortName": "WBC",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "André Kamperveen Stadion",
+    "capacity": 7100,
+    "founded": 1997,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sur-walking-boyz.svg",
+    "reputation": 39,
+    "transferBudget": 170000,
+    "wageBudget": 430000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-sv-excelsior",
+    "name": "S.V. Excelsior",
+    "shortName": "Excelsior",
+    "countryId": "country:sur",
+    "city": "Meerzorg",
+    "stadium": "Meerzorg Stadion",
+    "capacity": 1300,
+    "founded": 1993,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-sv-excelsior.png",
+    "reputation": 38,
+    "transferBudget": 165000,
+    "wageBudget": 420000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-sv-santos",
+    "name": "S.V. Santos",
+    "shortName": "Santos",
+    "countryId": "country:sur",
+    "city": "Nieuw Nickerie",
+    "stadium": "Nickerie Voetbal Stadion",
+    "capacity": 3400,
+    "founded": 1966,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sur-sv-santos.png",
+    "reputation": 38,
+    "transferBudget": 160000,
+    "wageBudget": 410000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-sv-flora",
+    "name": "S.V. Flora",
+    "shortName": "Flora",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 1978,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sur-sv-flora.svg",
+    "reputation": 37,
+    "transferBudget": 155000,
+    "wageBudget": 400000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-sv-snl",
+    "name": "S.V. SNL",
+    "shortName": "SNL",
+    "countryId": "country:sur",
+    "city": "Paramaribo",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 1926,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sur-sv-snl.png",
+    "reputation": 37,
+    "transferBudget": 155000,
+    "wageBudget": 400000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-sv-botopasi",
+    "name": "S.V. Botopasi",
+    "shortName": "Botopasi",
+    "countryId": "country:sur",
+    "city": "Botopasi",
+    "stadium": "Dr. Ir. Franklin Essed Stadion",
+    "capacity": 3500,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sur-sv-botopasi.png",
+    "reputation": 37,
+    "transferBudget": 150000,
+    "wageBudget": 390000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sur-inter-wanica",
+    "name": "FC Inter Wanica",
+    "shortName": "Inter Wanica",
+    "countryId": "country:sur",
+    "city": "Meerzorg",
+    "stadium": "Meerzorg Stadion",
+    "capacity": 1300,
+    "founded": 1942,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/sur-inter-wanica.png",
+    "reputation": 37,
+    "transferBudget": 150000,
+    "wageBudget": 390000,
+    "competitionId": "competition:sur-tweede-divisie",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

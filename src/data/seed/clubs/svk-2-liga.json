@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:svk-tatran-presov",
+    "name": "1. FC Tatran Prešov",
+    "shortName": "Tatran Prešov",
+    "countryId": "country:svk",
+    "city": "Prešov",
+    "stadium": "Futbal Tatran Arena",
+    "capacity": 6500,
+    "founded": 1898,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-tatran-presov.png",
+    "reputation": 56,
+    "transferBudget": 820000,
+    "wageBudget": 1980000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-vion-zlate-moravce",
+    "name": "FC ViOn Zlaté Moravce",
+    "shortName": "Zlaté Moravce",
+    "countryId": "country:svk",
+    "city": "Zlaté Moravce",
+    "stadium": "ViOn Aréna",
+    "capacity": 4008,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svk-vion-zlate-moravce.png",
+    "reputation": 55,
+    "transferBudget": 780000,
+    "wageBudget": 1900000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-dukla-banska-bystrica",
+    "name": "MFK Dukla Banská Bystrica",
+    "shortName": "Banská Bystrica",
+    "countryId": "country:svk",
+    "city": "Banská Bystrica",
+    "stadium": "Štadión SNP",
+    "capacity": 7900,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-dukla-banska-bystrica.svg",
+    "reputation": 56,
+    "transferBudget": 850000,
+    "wageBudget": 2050000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-zemplin-michalovce",
+    "name": "MFK Zemplín Michalovce",
+    "shortName": "Michalovce",
+    "countryId": "country:svk",
+    "city": "Michalovce",
+    "stadium": "Mestský futbalový štadión",
+    "capacity": 4440,
+    "founded": 1912,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svk-zemplin-michalovce.svg",
+    "reputation": 56,
+    "transferBudget": 840000,
+    "wageBudget": 2020000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-mfk-skalica",
+    "name": "MFK Skalica",
+    "shortName": "Skalica",
+    "countryId": "country:svk",
+    "city": "Skalica",
+    "stadium": "Mestský štadión Skalica",
+    "capacity": 3000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-mfk-skalica.svg",
+    "reputation": 55,
+    "transferBudget": 800000,
+    "wageBudget": 1950000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-kfc-komarno",
+    "name": "KFC Komárno",
+    "shortName": "Komárno",
+    "countryId": "country:svk",
+    "city": "Komárno",
+    "stadium": "Mestský štadión Komárno",
+    "capacity": 5000,
+    "founded": 1900,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-kfc-komarno.svg",
+    "reputation": 55,
+    "transferBudget": 790000,
+    "wageBudget": 1920000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-fc-petrzalka",
+    "name": "FC Petržalka",
+    "shortName": "Petržalka",
+    "countryId": "country:svk",
+    "city": "Bratislava",
+    "stadium": "Štadión FC Petržalka",
+    "capacity": 1600,
+    "founded": 1898,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/svk-fc-petrzalka.png",
+    "reputation": 54,
+    "transferBudget": 740000,
+    "wageBudget": 1820000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:svk-fk-pohronie",
+    "name": "FK Pohronie",
+    "shortName": "Pohronie",
+    "countryId": "country:svk",
+    "city": "Žiar nad Hronom",
+    "stadium": "Mestský štadión Žiar nad Hronom",
+    "capacity": 2309,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/svk-fk-pohronie.svg",
+    "reputation": 54,
+    "transferBudget": 720000,
+    "wageBudget": 1780000,
+    "competitionId": "competition:svk-2-liga",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

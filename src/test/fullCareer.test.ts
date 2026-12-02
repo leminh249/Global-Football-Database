@@ -68,10 +68,10 @@ describe('full career', () => {
 
     const nextSeason = startNextSeason(game);
     expect(game.seasons.map((season) => season.id)).toEqual([oldSeason.id, nextSeason.id]);
-    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(33426);
+    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35430);
     expect(findMatch(game, oldMatchId)?.season.id).toBe(oldSeason.id);
     expect(findMatch(game, oldMatchId)?.match.events).toEqual(oldEvents);
-    expect(Object.values(game.clubs).filter((club) => club.promotionHistory.length > 0)).toHaveLength(432);
+    expect(Object.values(game.clubs).filter((club) => club.promotionHistory.length > 0)).toHaveLength(636);
 
     const seniorCountByClub = new Map<string, number>();
     for (const player of Object.values(game.players)) {

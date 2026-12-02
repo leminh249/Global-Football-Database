@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bih-sloboda-tuzla",
+    "name": "FK Sloboda Tuzla",
+    "shortName": "Sloboda Tuzla",
+    "countryId": "country:bih",
+    "city": "Tuzla",
+    "stadium": "Tušanj City Stadium",
+    "capacity": 7200,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bih-sloboda-tuzla.png",
+    "reputation": 50,
+    "transferBudget": 460000,
+    "wageBudget": 1180000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-celik-zenica",
+    "name": "NK Čelik Zenica",
+    "shortName": "Čelik Zenica",
+    "countryId": "country:bih",
+    "city": "Zenica",
+    "stadium": "Bilino Polje Stadium",
+    "capacity": 15292,
+    "founded": 1945,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bih-celik-zenica.svg",
+    "reputation": 50,
+    "transferBudget": 450000,
+    "wageBudget": 1150000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-tuzla-city",
+    "name": "FK Tuzla City",
+    "shortName": "Tuzla City",
+    "countryId": "country:bih",
+    "city": "Tuzla",
+    "stadium": "Tušanj City Stadium",
+    "capacity": 7200,
+    "founded": 1955,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-tuzla-city.png",
+    "reputation": 50,
+    "transferBudget": 470000,
+    "wageBudget": 1200000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-gosk-gabela",
+    "name": "NK GOŠK Gabela",
+    "shortName": "GOŠK Gabela",
+    "countryId": "country:bih",
+    "city": "Gabela",
+    "stadium": "Stadion Perica-Pero Pavlović",
+    "capacity": 3000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-gosk-gabela.png",
+    "reputation": 49,
+    "transferBudget": 430000,
+    "wageBudget": 1120000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-igman-konjic",
+    "name": "FK Igman Konjic",
+    "shortName": "Igman Konjic",
+    "countryId": "country:bih",
+    "city": "Konjic",
+    "stadium": "Gradski Stadion Konjic",
+    "capacity": 5000,
+    "founded": 1920,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-igman-konjic.png",
+    "reputation": 49,
+    "transferBudget": 440000,
+    "wageBudget": 1140000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-hsk-posusje",
+    "name": "HŠK Posušje",
+    "shortName": "Posušje",
+    "countryId": "country:bih",
+    "city": "Posušje",
+    "stadium": "Mokri Dolac Stadium",
+    "capacity": 8000,
+    "founded": 1950,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-hsk-posusje.svg",
+    "reputation": 50,
+    "transferBudget": 460000,
+    "wageBudget": 1180000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-stupcanica-olovo",
+    "name": "NK Stupčanica Olovo",
+    "shortName": "Stupčanica",
+    "countryId": "country:bih",
+    "city": "Olovo",
+    "stadium": "Stadion Danac",
+    "capacity": 1500,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bih-stupcanica-olovo.png",
+    "reputation": 48,
+    "transferBudget": 410000,
+    "wageBudget": 1080000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bih-jedinstvo-bihac",
+    "name": "NK Jedinstvo Bihać",
+    "shortName": "Jedinstvo",
+    "countryId": "country:bih",
+    "city": "Bihać",
+    "stadium": "Stadion pod Borićima",
+    "capacity": 7500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bih-jedinstvo-bihac.png",
+    "reputation": 48,
+    "transferBudget": 400000,
+    "wageBudget": 1050000,
+    "competitionId": "competition:bih-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

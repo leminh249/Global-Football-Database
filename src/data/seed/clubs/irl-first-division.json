@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:irl-cork-city",
+    "name": "Cork City F.C.",
+    "shortName": "Cork City",
+    "countryId": "country:irl",
+    "city": "Cork",
+    "stadium": "Turners Cross",
+    "capacity": 7485,
+    "founded": 1984,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irl-cork-city.svg",
+    "reputation": 55,
+    "transferBudget": 760000,
+    "wageBudget": 1880000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-galway-united",
+    "name": "Galway United F.C.",
+    "shortName": "Galway Utd",
+    "countryId": "country:irl",
+    "city": "Galway",
+    "stadium": "Eamonn Deacy Park",
+    "capacity": 5000,
+    "founded": 2013,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irl-galway-united.svg",
+    "reputation": 55,
+    "transferBudget": 750000,
+    "wageBudget": 1850000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-drogheda-united",
+    "name": "Drogheda United F.C.",
+    "shortName": "Drogheda",
+    "countryId": "country:irl",
+    "city": "Drogheda",
+    "stadium": "Weavers Park",
+    "capacity": 3500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#5CBFEB"
+    },
+    "logo": "/assets/clubs/irl-drogheda-united.svg",
+    "reputation": 55,
+    "transferBudget": 740000,
+    "wageBudget": 1820000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-ucd-afc",
+    "name": "University College Dublin A.F.C.",
+    "shortName": "UCD",
+    "countryId": "country:irl",
+    "city": "Dublin",
+    "stadium": "UCD Bowl",
+    "capacity": 3000,
+    "founded": 1895,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/irl-ucd-afc.svg",
+    "reputation": 53,
+    "transferBudget": 660000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-bray-wanderers",
+    "name": "Bray Wanderers F.C.",
+    "shortName": "Bray",
+    "countryId": "country:irl",
+    "city": "Bray",
+    "stadium": "Carlisle Grounds",
+    "capacity": 4000,
+    "founded": 1942,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irl-bray-wanderers.svg",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1620000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-finn-harps",
+    "name": "Finn Harps F.C.",
+    "shortName": "Finn Harps",
+    "countryId": "country:irl",
+    "city": "Ballybofey",
+    "stadium": "Finn Park",
+    "capacity": 6000,
+    "founded": 1954,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/irl-finn-harps.png",
+    "reputation": 52,
+    "transferBudget": 630000,
+    "wageBudget": 1580000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-wexford-fc",
+    "name": "Wexford F.C.",
+    "shortName": "Wexford",
+    "countryId": "country:irl",
+    "city": "Crossabeg",
+    "stadium": "Ferrycarrig Park",
+    "capacity": 2500,
+    "founded": 2007,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/irl-wexford-fc.svg",
+    "reputation": 52,
+    "transferBudget": 620000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:irl-cobh-ramblers",
+    "name": "Cobh Ramblers F.C.",
+    "shortName": "Cobh Ramblers",
+    "countryId": "country:irl",
+    "city": "Cobh",
+    "stadium": "St Colman's Park",
+    "capacity": 3000,
+    "founded": 1922,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#5CBFEB"
+    },
+    "logo": "/assets/clubs/irl-cobh-ramblers.svg",
+    "reputation": 52,
+    "transferBudget": 610000,
+    "wageBudget": 1520000,
+    "competitionId": "competition:irl-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

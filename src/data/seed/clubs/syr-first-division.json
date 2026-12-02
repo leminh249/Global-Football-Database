@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:syr-al-wathba",
+    "name": "Al-Wathba SC",
+    "shortName": "Al-Wathba",
+    "countryId": "country:syr",
+    "city": "Homs",
+    "stadium": "Khalid ibn al-Walid Stadium",
+    "capacity": 32000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-wathba.png",
+    "reputation": 47,
+    "transferBudget": 260000,
+    "wageBudget": 660000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-jableh-sc",
+    "name": "Jableh SC",
+    "shortName": "Jableh",
+    "countryId": "country:syr",
+    "city": "Jableh",
+    "stadium": "Al-Baath Stadium",
+    "capacity": 10000,
+    "founded": 1958,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-jableh-sc.svg",
+    "reputation": 47,
+    "transferBudget": 255000,
+    "wageBudget": 650000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-taliya",
+    "name": "Al-Taliya SC",
+    "shortName": "Al-Taliya",
+    "countryId": "country:syr",
+    "city": "Hama",
+    "stadium": "Hama Municipal Stadium",
+    "capacity": 22000,
+    "founded": 1941,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-taliya.svg",
+    "reputation": 46,
+    "transferBudget": 245000,
+    "wageBudget": 630000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-majd",
+    "name": "Al-Majd SC",
+    "shortName": "Al-Majd",
+    "countryId": "country:syr",
+    "city": "Damascus",
+    "stadium": "Al-Jalaa Stadium",
+    "capacity": 10000,
+    "founded": 1932,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-majd.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-nawair",
+    "name": "Al-Nawair SC",
+    "shortName": "Al-Nawair",
+    "countryId": "country:syr",
+    "city": "Hama",
+    "stadium": "Hama Municipal Stadium",
+    "capacity": 22000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-nawair.png",
+    "reputation": 45,
+    "transferBudget": 230000,
+    "wageBudget": 600000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-hurriya",
+    "name": "Al-Hurriya SC",
+    "shortName": "Al-Hurriya",
+    "countryId": "country:syr",
+    "city": "Aleppo",
+    "stadium": "Al-Hamadaniah Stadium",
+    "capacity": 15000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-hurriya.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 615000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-sahel-syr",
+    "name": "Al-Sahel SC",
+    "shortName": "Al-Sahel",
+    "countryId": "country:syr",
+    "city": "Tartus",
+    "stadium": "Bassel al-Assad Stadium",
+    "capacity": 8000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/syr-al-sahel-syr.svg",
+    "reputation": 45,
+    "transferBudget": 225000,
+    "wageBudget": 590000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:syr-al-jihad",
+    "name": "Al-Jihad SC",
+    "shortName": "Al-Jihad",
+    "countryId": "country:syr",
+    "city": "Qamishli",
+    "stadium": "7 April Stadium",
+    "capacity": 10000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/syr-al-jihad.png",
+    "reputation": 45,
+    "transferBudget": 225000,
+    "wageBudget": 590000,
+    "competitionId": "competition:syr-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

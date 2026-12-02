@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:isr-bnei-yehuda",
+    "name": "Bnei Yehuda Tel Aviv F.C.",
+    "shortName": "Bnei Yehuda",
+    "countryId": "country:isr",
+    "city": "Tel Aviv",
+    "stadium": "Bloomfield Stadium",
+    "capacity": 29400,
+    "founded": 1936,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/isr-bnei-yehuda.svg",
+    "reputation": 56,
+    "transferBudget": 2600000,
+    "wageBudget": 5800000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-maccabi-petah-tikva",
+    "name": "Maccabi Petah Tikva F.C.",
+    "shortName": "Maccabi PT",
+    "countryId": "country:isr",
+    "city": "Petah Tikva",
+    "stadium": "HaMoshava Stadium",
+    "capacity": 11500,
+    "founded": 1912,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-maccabi-petah-tikva.svg",
+    "reputation": 56,
+    "transferBudget": 2700000,
+    "wageBudget": 6000000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-hadera",
+    "name": "Hapoel Hadera F.C.",
+    "shortName": "Hapoel Hadera",
+    "countryId": "country:isr",
+    "city": "Hadera",
+    "stadium": "Netanya Stadium",
+    "capacity": 13610,
+    "founded": 1936,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-hadera.svg",
+    "reputation": 55,
+    "transferBudget": 2450000,
+    "wageBudget": 5500000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-kfar-saba",
+    "name": "Hapoel Kfar Saba F.C.",
+    "shortName": "Kfar Saba",
+    "countryId": "country:isr",
+    "city": "Kfar Saba",
+    "stadium": "Levita Stadium",
+    "capacity": 5800,
+    "founded": 1928,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-kfar-saba.svg",
+    "reputation": 55,
+    "transferBudget": 2400000,
+    "wageBudget": 5400000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-ramat-gan",
+    "name": "Hapoel Ramat Gan Givatayim F.C.",
+    "shortName": "Hapoel RG",
+    "countryId": "country:isr",
+    "city": "Ramat Gan",
+    "stadium": "Ramat Gan Stadium",
+    "capacity": 13370,
+    "founded": 1927,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/isr-hapoel-ramat-gan.svg",
+    "reputation": 55,
+    "transferBudget": 2350000,
+    "wageBudget": 5300000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-acre",
+    "name": "Hapoel Acre F.C.",
+    "shortName": "Hapoel Acre",
+    "countryId": "country:isr",
+    "city": "Acre",
+    "stadium": "Acre Municipal Stadium",
+    "capacity": 5000,
+    "founded": 1946,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-acre.png",
+    "reputation": 54,
+    "transferBudget": 2250000,
+    "wageBudget": 5100000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-nof-hagalil",
+    "name": "Hapoel Nof HaGalil F.C.",
+    "shortName": "Nof HaGalil",
+    "countryId": "country:isr",
+    "city": "Nof HaGalil",
+    "stadium": "Green Stadium",
+    "capacity": 5200,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/isr-hapoel-nof-hagalil.png",
+    "reputation": 54,
+    "transferBudget": 2300000,
+    "wageBudget": 5200000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:isr-hapoel-rishon-lezion",
+    "name": "Hapoel Rishon LeZion F.C.",
+    "shortName": "Rishon LeZion",
+    "countryId": "country:isr",
+    "city": "Rishon LeZion",
+    "stadium": "Haberfeld Stadium",
+    "capacity": 6000,
+    "founded": 1940,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/isr-hapoel-rishon-lezion.png",
+    "reputation": 54,
+    "transferBudget": 2250000,
+    "wageBudget": 5100000,
+    "competitionId": "competition:isr-liga-leumit",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

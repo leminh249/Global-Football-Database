@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:hun-vasas-sc",
+    "name": "Vasas SC",
+    "shortName": "Vasas",
+    "countryId": "country:hun",
+    "city": "Budapest",
+    "stadium": "Illovszky Rudolf Stadion",
+    "capacity": 5154,
+    "founded": 1911,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hun-vasas-sc.svg",
+    "reputation": 61,
+    "transferBudget": 1400000,
+    "wageBudget": 3200000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-budapest-honved",
+    "name": "Budapest Honvéd FC",
+    "shortName": "Honvéd",
+    "countryId": "country:hun",
+    "city": "Budapest",
+    "stadium": "Bozsik Aréna",
+    "capacity": 8200,
+    "founded": 1909,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/hun-budapest-honved.svg",
+    "reputation": 61,
+    "transferBudget": 1380000,
+    "wageBudget": 3150000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-kisvarda-fc",
+    "name": "Kisvárda FC",
+    "shortName": "Kisvárda",
+    "countryId": "country:hun",
+    "city": "Kisvárda",
+    "stadium": "Várkerti Stadion",
+    "capacity": 2993,
+    "founded": 1911,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hun-kisvarda-fc.svg",
+    "reputation": 61,
+    "transferBudget": 1350000,
+    "wageBudget": 3100000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-gyori-eto",
+    "name": "Győri ETO FC",
+    "shortName": "Győr",
+    "countryId": "country:hun",
+    "city": "Győr",
+    "stadium": "ETO Park",
+    "capacity": 15600,
+    "founded": 1904,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hun-gyori-eto.svg",
+    "reputation": 62,
+    "transferBudget": 1450000,
+    "wageBudget": 3300000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-zalaegerszeg",
+    "name": "Zalaegerszegi TE",
+    "shortName": "ZTE",
+    "countryId": "country:hun",
+    "city": "Zalaegerszeg",
+    "stadium": "ZTE Arena",
+    "capacity": 11200,
+    "founded": 1920,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hun-zalaegerszeg.svg",
+    "reputation": 61,
+    "transferBudget": 1360000,
+    "wageBudget": 3100000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-mezokovesd",
+    "name": "Mezőkövesd Zsóry FC",
+    "shortName": "Mezőkövesd",
+    "countryId": "country:hun",
+    "city": "Mezőkövesd",
+    "stadium": "Városi Stadion",
+    "capacity": 4183,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hun-mezokovesd.svg",
+    "reputation": 60,
+    "transferBudget": 1280000,
+    "wageBudget": 2950000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-kecskemeti-te",
+    "name": "Kecskeméti TE",
+    "shortName": "Kecskemét",
+    "countryId": "country:hun",
+    "city": "Kecskemét",
+    "stadium": "Széktói Stadion",
+    "capacity": 6320,
+    "founded": 1911,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hun-kecskemeti-te.svg",
+    "reputation": 61,
+    "transferBudget": 1350000,
+    "wageBudget": 3080000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hun-nyiregyhaza",
+    "name": "Nyíregyháza Spartacus FC",
+    "shortName": "Nyíregyháza",
+    "countryId": "country:hun",
+    "city": "Nyíregyháza",
+    "stadium": "Városi Stadion",
+    "capacity": 8150,
+    "founded": 1928,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hun-nyiregyhaza.svg",
+    "reputation": 60,
+    "transferBudget": 1300000,
+    "wageBudget": 3000000,
+    "competitionId": "competition:hun-nb-ii",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bhr-al-shabab-bhr",
+    "name": "Al-Shabab Club",
+    "shortName": "Al-Shabab",
+    "countryId": "country:bhr",
+    "city": "Jidhafs",
+    "stadium": "Bahrain National Stadium",
+    "capacity": 24000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#800020",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-al-shabab-bhr.svg",
+    "reputation": 46,
+    "transferBudget": 340000,
+    "wageBudget": 820000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-sitra-club",
+    "name": "Sitra Club",
+    "shortName": "Sitra",
+    "countryId": "country:bhr",
+    "city": "Sitra",
+    "stadium": "Khalifa Sports City Stadium",
+    "capacity": 15000,
+    "founded": 1957,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-sitra-club.png",
+    "reputation": 46,
+    "transferBudget": 345000,
+    "wageBudget": 830000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-malkiya",
+    "name": "Malkiya Club",
+    "shortName": "Malkiya",
+    "countryId": "country:bhr",
+    "city": "Malkiya",
+    "stadium": "Khalifa Sports City Stadium",
+    "capacity": 15000,
+    "founded": 1967,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bhr-al-malkiya.png",
+    "reputation": 46,
+    "transferBudget": 340000,
+    "wageBudget": 820000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-busaiteen-club",
+    "name": "Busaiteen Club",
+    "shortName": "Busaiteen",
+    "countryId": "country:bhr",
+    "city": "Busaiteen",
+    "stadium": "Al Muharraq Stadium",
+    "capacity": 20000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-busaiteen-club.png",
+    "reputation": 45,
+    "transferBudget": 325000,
+    "wageBudget": 790000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-al-hala-sc",
+    "name": "Al-Hala SC",
+    "shortName": "Al-Hala",
+    "countryId": "country:bhr",
+    "city": "Muharraq",
+    "stadium": "Al Muharraq Stadium",
+    "capacity": 20000,
+    "founded": 1952,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bhr-al-hala-sc.svg",
+    "reputation": 45,
+    "transferBudget": 320000,
+    "wageBudget": 780000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-budaiya-club",
+    "name": "Budaiya Club",
+    "shortName": "Budaiya",
+    "countryId": "country:bhr",
+    "city": "Budaiya",
+    "stadium": "Hamad Town Stadium",
+    "capacity": 5000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-budaiya-club.png",
+    "reputation": 44,
+    "transferBudget": 305000,
+    "wageBudget": 750000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-isa-town-club",
+    "name": "Isa Town Club",
+    "shortName": "Isa Town",
+    "countryId": "country:bhr",
+    "city": "Isa Town",
+    "stadium": "Khalifa Sports City Stadium",
+    "capacity": 15000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-isa-town-club.svg",
+    "reputation": 44,
+    "transferBudget": 300000,
+    "wageBudget": 740000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bhr-bahrain-sc",
+    "name": "Bahrain SC",
+    "shortName": "Bahrain SC",
+    "countryId": "country:bhr",
+    "city": "Muharraq",
+    "stadium": "Al Muharraq Stadium",
+    "capacity": 20000,
+    "founded": 1936,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bhr-bahrain-sc.svg",
+    "reputation": 45,
+    "transferBudget": 330000,
+    "wageBudget": 800000,
+    "competitionId": "competition:bhr-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:sam-vaitele-uta",
+    "name": "Vaitele Uta SC",
+    "shortName": "Vaitele Uta",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 2004,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-vaitele-uta.png",
+    "reputation": 30,
+    "transferBudget": 38000,
+    "wageBudget": 105000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-mouala-united",
+    "name": "Mouala United FC",
+    "shortName": "Mouala Utd",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 1995,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-mouala-united.png",
+    "reputation": 30,
+    "transferBudget": 37000,
+    "wageBudget": 102000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-adidas-sc",
+    "name": "Adidas Soccer Club",
+    "shortName": "Adidas SC",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 1998,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-adidas-sc.png",
+    "reputation": 30,
+    "transferBudget": 37000,
+    "wageBudget": 102000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-moamoa-roosters",
+    "name": "Moamoa Roosters FC",
+    "shortName": "Moamoa",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 1982,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/sam-moamoa-roosters.png",
+    "reputation": 29,
+    "transferBudget": 35000,
+    "wageBudget": 98000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-central-united-sam",
+    "name": "Central United FC",
+    "shortName": "Central Utd",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 2002,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-central-united-sam.png",
+    "reputation": 29,
+    "transferBudget": 35000,
+    "wageBudget": 98000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-faatoia-united",
+    "name": "Faatoia United FC",
+    "shortName": "Faatoia Utd",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 1992,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/sam-faatoia-united.png",
+    "reputation": 29,
+    "transferBudget": 34000,
+    "wageBudget": 96000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-togafuafua-saints",
+    "name": "Togafuafua Saints FC",
+    "shortName": "Togafuafua",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 2005,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sam-togafuafua-saints.png",
+    "reputation": 29,
+    "transferBudget": 34000,
+    "wageBudget": 96000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:sam-apia-youth",
+    "name": "Apia Youth FC",
+    "shortName": "Apia Youth",
+    "countryId": "country:sam",
+    "city": "Apia",
+    "stadium": "J.S. Blatter Football Complex",
+    "capacity": 3500,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/sam-apia-youth.png",
+    "reputation": 29,
+    "transferBudget": 34000,
+    "wageBudget": 95000,
+    "competitionId": "competition:sam-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

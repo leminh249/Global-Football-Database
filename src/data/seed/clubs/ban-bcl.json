@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:ban-sheikh-russel-kc",
+    "name": "Sheikh Russel KC",
+    "shortName": "Sheikh Russel",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bashundhara Kings Arena",
+    "capacity": 14000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-sheikh-russel-kc.svg",
+    "reputation": 31,
+    "transferBudget": 155000,
+    "wageBudget": 390000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-sheikh-jamal-dc",
+    "name": "Sheikh Jamal Dhanmondi Club",
+    "shortName": "Sheikh Jamal",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Sheikh Fazlul Haque Mani Stadium",
+    "capacity": 5000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/ban-sheikh-jamal-dc.png",
+    "reputation": 31,
+    "transferBudget": 155000,
+    "wageBudget": 390000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-chittagong-abahani",
+    "name": "Chittagong Abahani",
+    "shortName": "Ctg Abahani",
+    "countryId": "country:ban",
+    "city": "Chattogram",
+    "stadium": "M. A. Aziz Stadium",
+    "capacity": 30000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-chittagong-abahani.svg",
+    "reputation": 30,
+    "transferBudget": 148000,
+    "wageBudget": 375000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-muktijoddha-sangsad",
+    "name": "Muktijoddha Sangsad KC",
+    "shortName": "Muktijoddha",
+    "countryId": "country:ban",
+    "city": "Gopalganj",
+    "stadium": "Sheikh Fazlul Haque Mani Stadium",
+    "capacity": 5000,
+    "founded": 1981,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-muktijoddha-sangsad.png",
+    "reputation": 30,
+    "transferBudget": 145000,
+    "wageBudget": 365000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-wari-club",
+    "name": "Wari Club",
+    "shortName": "Wari Club",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bir Sherestha Shaheed Shipahi Mostafa Kamal Stadium",
+    "capacity": 25000,
+    "founded": 1898,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/ban-wari-club.png",
+    "reputation": 29,
+    "transferBudget": 135000,
+    "wageBudget": 345000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-farashganj-sc",
+    "name": "Farashganj SC",
+    "shortName": "Farashganj",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bir Sherestha Shaheed Shipahi Mostafa Kamal Stadium",
+    "capacity": 25000,
+    "founded": 1959,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ban-farashganj-sc.png",
+    "reputation": 29,
+    "transferBudget": 135000,
+    "wageBudget": 345000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-nofel-sc",
+    "name": "NoFeL Sporting Club",
+    "shortName": "NoFeL SC",
+    "countryId": "country:ban",
+    "city": "Noakhali",
+    "stadium": "Shaheed Bhulu Stadium",
+    "capacity": 10000,
+    "founded": 2017,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/ban-nofel-sc.png",
+    "reputation": 29,
+    "transferBudget": 132000,
+    "wageBudget": 340000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:ban-victoria-sc",
+    "name": "Victoria Sporting Club",
+    "shortName": "Victoria SC",
+    "countryId": "country:ban",
+    "city": "Dhaka",
+    "stadium": "Bir Sherestha Shaheed Shipahi Mostafa Kamal Stadium",
+    "capacity": 25000,
+    "founded": 1903,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/ban-victoria-sc.png",
+    "reputation": 29,
+    "transferBudget": 130000,
+    "wageBudget": 335000,
+    "competitionId": "competition:ban-bcl",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

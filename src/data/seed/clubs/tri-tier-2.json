@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tri-w-connection",
+    "name": "W Connection F.C.",
+    "shortName": "W Connection",
+    "countryId": "country:tri",
+    "city": "Couva",
+    "stadium": "Ato Boldon Stadium",
+    "capacity": 10000,
+    "founded": 1999,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-w-connection.svg",
+    "reputation": 50,
+    "transferBudget": 270000,
+    "wageBudget": 680000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-joe-public",
+    "name": "Joe Public F.C.",
+    "shortName": "Joe Public",
+    "countryId": "country:tri",
+    "city": "Tunapuna",
+    "stadium": "Marvin Lee Stadium",
+    "capacity": 6000,
+    "founded": 1996,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-joe-public.png",
+    "reputation": 49,
+    "transferBudget": 260000,
+    "wageBudget": 650000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-la-horquetta-rangers",
+    "name": "La Horquetta Rangers F.C.",
+    "shortName": "La Horquetta",
+    "countryId": "country:tri",
+    "city": "Arima",
+    "stadium": "La Horquetta Recreation Ground",
+    "capacity": 1000,
+    "founded": 1976,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-la-horquetta-rangers.svg",
+    "reputation": 49,
+    "transferBudget": 255000,
+    "wageBudget": 640000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-prisons-fc",
+    "name": "Prisons FC",
+    "shortName": "Prisons FC",
+    "countryId": "country:tri",
+    "city": "Arouca",
+    "stadium": "YTC Ground",
+    "capacity": 1000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tri-prisons-fc.svg",
+    "reputation": 48,
+    "transferBudget": 240000,
+    "wageBudget": 610000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-fc-santa-rosa",
+    "name": "FC Santa Rosa",
+    "shortName": "Santa Rosa",
+    "countryId": "country:tri",
+    "city": "Arima",
+    "stadium": "Arima Velodrome",
+    "capacity": 1000,
+    "founded": 1992,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tri-fc-santa-rosa.svg",
+    "reputation": 48,
+    "transferBudget": 235000,
+    "wageBudget": 600000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-guaya-united",
+    "name": "Guaya United F.C.",
+    "shortName": "Guaya Utd",
+    "countryId": "country:tri",
+    "city": "Guayaguayare",
+    "stadium": "Guaya Recreation Ground",
+    "capacity": 1000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tri-guaya-united.svg",
+    "reputation": 47,
+    "transferBudget": 225000,
+    "wageBudget": 580000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-tobago-united",
+    "name": "Tobago United F.C.",
+    "shortName": "Tobago Utd",
+    "countryId": "country:tri",
+    "city": "Scarborough",
+    "stadium": "Dwight Yorke Stadium",
+    "capacity": 7500,
+    "founded": 2003,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tri-tobago-united.jpg",
+    "reputation": 47,
+    "transferBudget": 220000,
+    "wageBudget": 570000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tri-cunupia-fc",
+    "name": "Cunupia F.C.",
+    "shortName": "Cunupia",
+    "countryId": "country:tri",
+    "city": "Cunupia",
+    "stadium": "Larry Gomes Stadium",
+    "capacity": 10000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tri-cunupia-fc.svg",
+    "reputation": 47,
+    "transferBudget": 225000,
+    "wageBudget": 580000,
+    "competitionId": "competition:tri-tier-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

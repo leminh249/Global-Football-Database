@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:gui-fello-star",
+    "name": "Fello Star",
+    "shortName": "Fello Star",
+    "countryId": "country:gui",
+    "city": "Labé",
+    "stadium": "Stade Régional Saifoullaye Diallo",
+    "capacity": 5000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-fello-star.svg",
+    "reputation": 45,
+    "transferBudget": 220000,
+    "wageBudget": 560000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-satellite-fc",
+    "name": "Satellite FC",
+    "shortName": "Satellite FC",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade du 28 Septembre",
+    "capacity": 25000,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-satellite-fc.svg",
+    "reputation": 45,
+    "transferBudget": 215000,
+    "wageBudget": 550000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-milo-fc",
+    "name": "Milo FC",
+    "shortName": "Milo FC",
+    "countryId": "country:gui",
+    "city": "Kankan",
+    "stadium": "Stade Mbalou Mady Diakité",
+    "capacity": 5000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-milo-fc.svg",
+    "reputation": 46,
+    "transferBudget": 230000,
+    "wageBudget": 580000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-soar-academy",
+    "name": "Académie SOAR",
+    "shortName": "SOAR",
+    "countryId": "country:gui",
+    "city": "Coyah",
+    "stadium": "Stade Général Lansana Conté",
+    "capacity": 50000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/gui-soar-academy.svg",
+    "reputation": 45,
+    "transferBudget": 220000,
+    "wageBudget": 560000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-flamme-olympique",
+    "name": "Flamme Olympique FC",
+    "shortName": "Flamme Olymp.",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade du 28 Septembre",
+    "capacity": 25000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-flamme-olympique.svg",
+    "reputation": 45,
+    "transferBudget": 215000,
+    "wageBudget": 550000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-asm-sangaredi",
+    "name": "ASM Sangarédi",
+    "shortName": "Sangarédi",
+    "countryId": "country:gui",
+    "city": "Sangarédi",
+    "stadium": "Stade Petit Sory",
+    "capacity": 5000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/gui-asm-sangaredi.svg",
+    "reputation": 45,
+    "transferBudget": 215000,
+    "wageBudget": 550000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-renaissance-conakry",
+    "name": "Renaissance FC",
+    "shortName": "Renaissance",
+    "countryId": "country:gui",
+    "city": "Conakry",
+    "stadium": "Stade du 28 Septembre",
+    "capacity": 25000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/gui-renaissance-conakry.svg",
+    "reputation": 44,
+    "transferBudget": 205000,
+    "wageBudget": 530000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:gui-soumba-fc",
+    "name": "Soumba FC",
+    "shortName": "Soumba FC",
+    "countryId": "country:gui",
+    "city": "Dubréka",
+    "stadium": "Stade Negueyah",
+    "capacity": 3000,
+    "founded": 2008,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/gui-soumba-fc.svg",
+    "reputation": 44,
+    "transferBudget": 200000,
+    "wageBudget": 520000,
+    "competitionId": "competition:gui-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

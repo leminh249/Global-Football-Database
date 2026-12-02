@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:mli-co-bamako",
+    "name": "Club Olympique de Bamako",
+    "shortName": "CO Bamako",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 1960,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-co-bamako.png",
+    "reputation": 48,
+    "transferBudget": 135000,
+    "wageBudget": 490000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-as-police-mli",
+    "name": "AS Police",
+    "shortName": "AS Police",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 1964,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-as-police-mli.png",
+    "reputation": 47,
+    "transferBudget": 125000,
+    "wageBudget": 465000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-cs-duguwolofila",
+    "name": "CS Duguwolofila",
+    "shortName": "Duguwolofila",
+    "countryId": "country:mli",
+    "city": "Koulikoro",
+    "stadium": "Stade Mamadou Diarra",
+    "capacity": 8000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/mli-cs-duguwolofila.png",
+    "reputation": 47,
+    "transferBudget": 125000,
+    "wageBudget": 460000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-as-nianan",
+    "name": "AS Nianan",
+    "shortName": "AS Nianan",
+    "countryId": "country:mli",
+    "city": "Koulikoro",
+    "stadium": "Stade Mamadou Diarra",
+    "capacity": 8000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-as-nianan.png",
+    "reputation": 46,
+    "transferBudget": 120000,
+    "wageBudget": 450000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-as-black-stars",
+    "name": "AS Black Stars de Badalabougou",
+    "shortName": "Black Stars",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 2002,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-as-black-stars.png",
+    "reputation": 47,
+    "transferBudget": 125000,
+    "wageBudget": 460000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-yeelen-olympique",
+    "name": "Yeelen Olympique",
+    "shortName": "Yeelen",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade du 26 Mars",
+    "capacity": 50000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/mli-yeelen-olympique.png",
+    "reputation": 47,
+    "transferBudget": 130000,
+    "wageBudget": 475000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-lc-ba",
+    "name": "LC BA",
+    "shortName": "LC BA",
+    "countryId": "country:mli",
+    "city": "Bamako",
+    "stadium": "Stade Modibo Kéïta",
+    "capacity": 35000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/mli-lc-ba.png",
+    "reputation": 46,
+    "transferBudget": 118000,
+    "wageBudget": 445000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:mli-as-sigui",
+    "name": "AS Sigui",
+    "shortName": "AS Sigui",
+    "countryId": "country:mli",
+    "city": "Kayes",
+    "stadium": "Stade Abdoulaye Nakoro Cissoko",
+    "capacity": 5000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/mli-as-sigui.png",
+    "reputation": 46,
+    "transferBudget": 115000,
+    "wageBudget": 440000,
+    "competitionId": "competition:mli-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

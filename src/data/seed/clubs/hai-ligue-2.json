@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:hai-racing-club-haitien",
+    "name": "Racing Club Haïtien",
+    "shortName": "RC Haïtien",
+    "countryId": "country:hai",
+    "city": "Port-au-Prince",
+    "stadium": "Stade Sylvio Cator",
+    "capacity": 15000,
+    "founded": 1923,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hai-racing-club-haitien.png",
+    "reputation": 41,
+    "transferBudget": 90000,
+    "wageBudget": 310000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-america-des-cayes",
+    "name": "América Football Club des Cayes",
+    "shortName": "América Cayes",
+    "countryId": "country:hai",
+    "city": "Les Cayes",
+    "stadium": "Parc Mister Henry",
+    "capacity": 4000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-america-des-cayes.svg",
+    "reputation": 40,
+    "transferBudget": 85000,
+    "wageBudget": 295000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-as-mirebalais",
+    "name": "Association Sportive de Mirebalais",
+    "shortName": "AS Mirebalais",
+    "countryId": "country:hai",
+    "city": "Mirebalais",
+    "stadium": "Parc Nelson Petit-Frère",
+    "capacity": 2000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-as-mirebalais.png",
+    "reputation": 40,
+    "transferBudget": 82000,
+    "wageBudget": 290000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-ouanaminthe-fc",
+    "name": "Ouanaminthe FC",
+    "shortName": "Ouanaminthe",
+    "countryId": "country:hai",
+    "city": "Ouanaminthe",
+    "stadium": "Parc Notre Dame",
+    "capacity": 2000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/hai-ouanaminthe-fc.svg",
+    "reputation": 40,
+    "transferBudget": 84000,
+    "wageBudget": 295000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-cosmopolites-sc",
+    "name": "Cosmopolites SC",
+    "shortName": "Cosmopolites",
+    "countryId": "country:hai",
+    "city": "Delmas",
+    "stadium": "Stade Sylvio Cator",
+    "capacity": 15000,
+    "founded": 1975,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-cosmopolites-sc.svg",
+    "reputation": 39,
+    "transferBudget": 78000,
+    "wageBudget": 275000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-triomphe-ac",
+    "name": "Triomphe AC",
+    "shortName": "Triomphe AC",
+    "countryId": "country:hai",
+    "city": "Liancourt",
+    "stadium": "Parc Mercinus Deslouches",
+    "capacity": 2000,
+    "founded": 1966,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/hai-triomphe-ac.svg",
+    "reputation": 39,
+    "transferBudget": 76000,
+    "wageBudget": 270000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-victory-sc",
+    "name": "Victory Sportif Club",
+    "shortName": "Victory SC",
+    "countryId": "country:hai",
+    "city": "Jacmel",
+    "stadium": "Stade Sylvio Cator",
+    "capacity": 15000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/hai-victory-sc.png",
+    "reputation": 39,
+    "transferBudget": 78000,
+    "wageBudget": 275000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:hai-aigle-noir-ac",
+    "name": "Aigle Noir AC",
+    "shortName": "Aigle Noir",
+    "countryId": "country:hai",
+    "city": "Port-au-Prince",
+    "stadium": "Stade Sylvio Cator",
+    "capacity": 15000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/hai-aigle-noir-ac.png",
+    "reputation": 40,
+    "transferBudget": 82000,
+    "wageBudget": 285000,
+    "competitionId": "competition:hai-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

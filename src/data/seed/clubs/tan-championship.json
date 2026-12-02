@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tan-singida-black-stars",
+    "name": "Singida Black Stars F.C.",
+    "shortName": "Singida BS",
+    "countryId": "country:tan",
+    "city": "Singida",
+    "stadium": "Liti Stadium",
+    "capacity": 15000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tan-singida-black-stars.png",
+    "reputation": 45,
+    "transferBudget": 330000,
+    "wageBudget": 780000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-kagera-sugar",
+    "name": "Kagera Sugar F.C.",
+    "shortName": "Kagera Sugar",
+    "countryId": "country:tan",
+    "city": "Bukoba",
+    "stadium": "Kaitaba Stadium",
+    "capacity": 5000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-kagera-sugar.png",
+    "reputation": 45,
+    "transferBudget": 325000,
+    "wageBudget": 770000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-dodoma-jiji",
+    "name": "Dodoma Jiji F.C.",
+    "shortName": "Dodoma Jiji",
+    "countryId": "country:tan",
+    "city": "Dodoma",
+    "stadium": "Jamhuri Stadium",
+    "capacity": 10000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-dodoma-jiji.png",
+    "reputation": 45,
+    "transferBudget": 320000,
+    "wageBudget": 760000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-mbeya-city",
+    "name": "Mbeya City F.C.",
+    "shortName": "Mbeya City",
+    "countryId": "country:tan",
+    "city": "Mbeya",
+    "stadium": "Sokoine Stadium",
+    "capacity": 20000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-mbeya-city.png",
+    "reputation": 44,
+    "transferBudget": 300000,
+    "wageBudget": 720000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-biashara-united",
+    "name": "Biashara United",
+    "shortName": "Biashara Utd",
+    "countryId": "country:tan",
+    "city": "Musoma",
+    "stadium": "Karume Stadium",
+    "capacity": 5000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tan-biashara-united.png",
+    "reputation": 44,
+    "transferBudget": 295000,
+    "wageBudget": 710000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-geita-gold",
+    "name": "Geita Gold F.C.",
+    "shortName": "Geita Gold",
+    "countryId": "country:tan",
+    "city": "Geita",
+    "stadium": "Nyankumbu Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/tan-geita-gold.png",
+    "reputation": 44,
+    "transferBudget": 305000,
+    "wageBudget": 730000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-ruvu-shooting",
+    "name": "Ruvu Shooting",
+    "shortName": "Ruvu Shooting",
+    "countryId": "country:tan",
+    "city": "Mlandizi",
+    "stadium": "Mabatini Stadium",
+    "capacity": 2000,
+    "founded": 1998,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tan-ruvu-shooting.png",
+    "reputation": 43,
+    "transferBudget": 285000,
+    "wageBudget": 690000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tan-jkt-tanzania",
+    "name": "JKT Tanzania",
+    "shortName": "JKT Tanzania",
+    "countryId": "country:tan",
+    "city": "Dar es Salaam",
+    "stadium": "Major General Isamuhyo Stadium",
+    "capacity": 5000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tan-jkt-tanzania.png",
+    "reputation": 44,
+    "transferBudget": 310000,
+    "wageBudget": 740000,
+    "competitionId": "competition:tan-championship",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

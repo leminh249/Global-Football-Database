@@ -10,6 +10,9 @@ interface Tally {
   ratingSum: number;
   goals: number;
   assists: number;
+  clubId?: string;
+  clubCount: number;
+  clubVotes?: Map<string, number>;
 }
 
 interface Candidate {
@@ -19,14 +22,23 @@ interface Candidate {
   goals: number;
   assists: number;
   detail: string;
+  tally: Tally;
+}
+
+interface RankedFit {
+  idx: number;
+  fit: number;
 }
 
 const EXCLUDED_TYPES = new Set(['international_qualifier', 'international_friendly']);
+const FORMATIONS = Object.entries(FORMATION_SLOTS) as Array<[Formation, Position[]]>;
+const DISTINCT_POSITIONS: Position[] = [...new Set(FORMATIONS.flatMap(([, slots]) => slots))];
+const MAX_XI_SIZE = 11;
 
 function tallyOf(map: Map<string, Tally>, id: string): Tally {
   let tally = map.get(id);
   if (!tally) {
-    tally = { apps: 0, ratingSum: 0, goals: 0, assists: 0 };
+    tally = { apps: 0, ratingSum: 0, goals: 0, assists: 0, clubCount: 0 };
     map.set(id, tally);
   }
   return tally;
@@ -37,32 +49,60 @@ function compareCandidates(a: Candidate, b: Candidate): number {
     || a.playerId.localeCompare(b.playerId);
 }
 
-function voteFor(map: Map<string, Map<string, Map<string, number>>>, playerId: string, competitionId: string, clubId: string): void {
-  let byCompetition = map.get(playerId);
-  if (!byCompetition) {
-    byCompetition = new Map();
-    map.set(playerId, byCompetition);
+function voteClub(tally: Tally, clubId: string): void {
+  if (tally.clubVotes) {
+    tally.clubVotes.set(clubId, (tally.clubVotes.get(clubId) ?? 0) + 1);
+    return;
   }
-  let votes = byCompetition.get(competitionId);
-  if (!votes) {
-    votes = new Map();
-    byCompetition.set(competitionId, votes);
+  if (!tally.clubId) {
+    tally.clubId = clubId;
+    tally.clubCount = 1;
+    return;
   }
-  votes.set(clubId, (votes.get(clubId) ?? 0) + 1);
+  if (tally.clubId === clubId) {
+    tally.clubCount += 1;
+    return;
+  }
+  const votes = new Map<string, number>();
+  votes.set(tally.clubId, tally.clubCount);
+  votes.set(clubId, 1);
+  tally.clubVotes = votes;
+}
+
+function voteLineup(
+  tallies: Map<string, Tally>,
+  ratings: Record<string, number>,
+  teamId: string,
+  lineup: Season['matches'][string]['homeLineup'],
+): void {
+  if (!teamId || isNationalTeamId(teamId)) return;
+  for (let i = 0; i < lineup.starters.length; i += 1) {
+    const playerId = lineup.starters[i];
+    if (playerId in ratings) {
+      const tally = tallies.get(playerId);
+      if (tally) voteClub(tally, teamId);
+    }
+  }
+  for (let i = 0; i < lineup.bench.length; i += 1) {
+    const playerId = lineup.bench[i];
+    if (playerId in ratings) {
+      const tally = tallies.get(playerId);
+      if (tally) voteClub(tally, teamId);
+    }
+  }
 }
 
 function resolveSeasonClubId(
   state: GameState,
   season: Season,
   playerId: string,
-  competitionId: string,
-  clubVotes: Map<string, Map<string, Map<string, number>>>,
+  tally: Tally,
 ): string | undefined {
-  const votes = clubVotes.get(playerId)?.get(competitionId);
-  if (votes && votes.size > 0) {
-    const [topClubId] = [...votes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  if (tally.clubVotes && tally.clubVotes.size > 0) {
+    const [topClubId] = [...tally.clubVotes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
     return topClubId;
   }
+  if (tally.clubId) return tally.clubId;
   const history = (state.players[playerId]?.clubHistory ?? [])
     .filter((entry) => entry.seasonId === season.id)
     .sort((a, b) => b.appearances - a.appearances || a.clubId.localeCompare(b.clubId));
@@ -71,7 +111,6 @@ function resolveSeasonClubId(
 
 export function computeTeamOfTournament(state: GameState, season: Season): Record<string, TournamentXI> {
   const byCompetition = new Map<string, Map<string, Tally>>();
-  const clubVotes = new Map<string, Map<string, Map<string, number>>>();
 
   for (const matchId in season.matches) {
     const match = season.matches[matchId];
@@ -100,22 +139,10 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
       if (event.playerId) tallyOf(tallies, event.playerId).goals += 1;
       if (event.relatedPlayerId) tallyOf(tallies, event.relatedPlayerId).assists += 1;
     }
-    const voteLineup = (teamId: string, lineup: typeof match.homeLineup) => {
-      if (!teamId || isNationalTeamId(teamId)) return;
-      for (let i = 0; i < lineup.starters.length; i += 1) {
-        const playerId = lineup.starters[i];
-        if (playerId in ratings) voteFor(clubVotes, playerId, match.competitionId, teamId);
-      }
-      for (let i = 0; i < lineup.bench.length; i += 1) {
-        const playerId = lineup.bench[i];
-        if (playerId in ratings) voteFor(clubVotes, playerId, match.competitionId, teamId);
-      }
-    };
-    voteLineup(match.homeClubId, match.homeLineup);
-    voteLineup(match.awayClubId, match.awayLineup);
+    voteLineup(tallies, ratings, match.homeClubId, match.homeLineup);
+    voteLineup(tallies, ratings, match.awayClubId, match.awayLineup);
   }
 
-  const formations = Object.entries(FORMATION_SLOTS) as Array<[Formation, Position[]]>;
   const result: Record<string, TournamentXI> = {};
   for (const [competitionId, tallies] of byCompetition) {
     const candidates: Candidate[] = [];
@@ -130,40 +157,69 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
         goals: tally.goals,
         assists: tally.assists,
         detail: `${rating.toFixed(2)} avg rating · ${tally.goals} goals · ${tally.assists} assists`,
+        tally,
       });
     }
 
     const candidateCount = candidates.length;
     const candidatePlayers = candidates.map((c) => state.players[c.playerId]);
+
+    // Precompute the top 11 candidates per distinct position once instead of
+    // rescanning all candidates for all 88 formation slots. Because at most 10
+    // prior slots can mark candidates used, the best unused pick for any slot
+    // is guaranteed to lie within its position's top 11.
+    const topByPosition = {} as Record<Position, RankedFit[]>;
+    for (let pIdx = 0; pIdx < DISTINCT_POSITIONS.length; pIdx += 1) {
+      const position = DISTINCT_POSITIONS[pIdx];
+      const top: RankedFit[] = [];
+      for (let i = 0; i < candidateCount; i += 1) {
+        const fit = getPositionRating(candidatePlayers[i], position, candidates[i].overall);
+        if (top.length === MAX_XI_SIZE) {
+          const worst = top[MAX_XI_SIZE - 1];
+          if (fit < worst.fit) continue;
+          if (fit === worst.fit && compareCandidates(candidates[i], candidates[worst.idx]) >= 0) continue;
+        }
+        let pos = top.length;
+        while (pos > 0) {
+          const prev = top[pos - 1];
+          if (fit < prev.fit || (fit === prev.fit && compareCandidates(candidates[i], candidates[prev.idx]) >= 0)) {
+            break;
+          }
+          pos -= 1;
+        }
+        if (pos < MAX_XI_SIZE) {
+          top.splice(pos, 0, { idx: i, fit });
+          if (top.length > MAX_XI_SIZE) top.pop();
+        }
+      }
+      topByPosition[position] = top;
+    }
+
     const used = new Uint8Array(candidateCount);
     let best: { formation: Formation; picks: Array<{ candidate: Candidate; position: Position }>; total: number } | null = null;
 
-    for (let fIdx = 0; fIdx < formations.length; fIdx += 1) {
-      const [formation, slots] = formations[fIdx];
+    for (let fIdx = 0; fIdx < FORMATIONS.length; fIdx += 1) {
+      const [formation, slots] = FORMATIONS[fIdx];
       used.fill(0);
       const picks: Array<{ candidate: Candidate; position: Position }> = [];
       let total = 0;
 
       for (let sIdx = 0; sIdx < slots.length; sIdx += 1) {
         const position = slots[sIdx];
-        let bestIdx = -1;
-        let bestFit = -1;
-        for (let i = 0; i < candidateCount; i += 1) {
-          if (used[i]) continue;
-          const fit = getPositionRating(candidatePlayers[i], position, candidates[i].overall);
-          if (
-            bestIdx === -1
-            || fit > bestFit
-            || (fit === bestFit && compareCandidates(candidates[i], candidates[bestIdx]) < 0)
-          ) {
-            bestIdx = i;
-            bestFit = fit;
-          }
+        const shortlist = topByPosition[position];
+        let pickedIdx = -1;
+        let pickedFit = -1;
+        for (let k = 0; k < shortlist.length; k += 1) {
+          const entry = shortlist[k];
+          if (used[entry.idx]) continue;
+          pickedIdx = entry.idx;
+          pickedFit = entry.fit;
+          break;
         }
-        if (bestIdx === -1) break;
-        used[bestIdx] = 1;
-        total += bestFit;
-        picks.push({ candidate: candidates[bestIdx], position });
+        if (pickedIdx === -1) break;
+        used[pickedIdx] = 1;
+        total += pickedFit;
+        picks.push({ candidate: candidates[pickedIdx], position });
       }
 
       if (!best || total > best.total || (total === best.total && formation < best.formation)) {
@@ -172,7 +228,7 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
     }
 
     const entries: TournamentXIEntry[] = best!.picks.map(({ candidate, position }) => {
-      const seasonClubId = resolveSeasonClubId(state, season, candidate.playerId, competitionId, clubVotes);
+      const seasonClubId = resolveSeasonClubId(state, season, candidate.playerId, candidate.tally);
       return {
         playerId: candidate.playerId,
         position,

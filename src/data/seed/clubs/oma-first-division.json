@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:oma-al-suwaiq",
+    "name": "Al-Suwaiq Club",
+    "shortName": "Al-Suwaiq",
+    "countryId": "country:oma",
+    "city": "Al-Suwaiq",
+    "stadium": "Al-Seeb Stadium",
+    "capacity": 14000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/oma-al-suwaiq.png",
+    "reputation": 50,
+    "transferBudget": 260000,
+    "wageBudget": 910000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-fanja-sc",
+    "name": "Fanja SC",
+    "shortName": "Fanja",
+    "countryId": "country:oma",
+    "city": "Fanja",
+    "stadium": "Sultan Qaboos Sports Complex",
+    "capacity": 34000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/oma-fanja-sc.png",
+    "reputation": 50,
+    "transferBudget": 265000,
+    "wageBudget": 920000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-oruba-oma",
+    "name": "Al-Oruba SC",
+    "shortName": "Al-Oruba",
+    "countryId": "country:oma",
+    "city": "Sur",
+    "stadium": "Sur Sports Complex",
+    "capacity": 8000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-oruba-oma.svg",
+    "reputation": 49,
+    "transferBudget": 245000,
+    "wageBudget": 870000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-shabab-oma",
+    "name": "Al-Shabab Club",
+    "shortName": "Al-Shabab",
+    "countryId": "country:oma",
+    "city": "Barka",
+    "stadium": "Al-Seeb Stadium",
+    "capacity": 14000,
+    "founded": 2003,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-shabab-oma.jpg",
+    "reputation": 49,
+    "transferBudget": 245000,
+    "wageBudget": 865000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-saham-club",
+    "name": "Saham Club",
+    "shortName": "Saham",
+    "countryId": "country:oma",
+    "city": "Saham",
+    "stadium": "Sohar Regional Sports Complex",
+    "capacity": 19000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-saham-club.jpg",
+    "reputation": 49,
+    "transferBudget": 240000,
+    "wageBudget": 860000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-musannah",
+    "name": "Al-Musannah Club",
+    "shortName": "Al-Musannah",
+    "countryId": "country:oma",
+    "city": "Al-Musannah",
+    "stadium": "Al-Rustaq Sports Complex",
+    "capacity": 17000,
+    "founded": 1970,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-al-musannah.svg",
+    "reputation": 48,
+    "transferBudget": 230000,
+    "wageBudget": 830000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-al-khaburah",
+    "name": "Al-Khaburah Club",
+    "shortName": "Al-Khaburah",
+    "countryId": "country:oma",
+    "city": "Al-Khaburah",
+    "stadium": "Sohar Regional Sports Complex",
+    "capacity": 19000,
+    "founded": 1972,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/oma-al-khaburah.jpg",
+    "reputation": 48,
+    "transferBudget": 225000,
+    "wageBudget": 820000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:oma-mirbat-sc",
+    "name": "Mirbat SC",
+    "shortName": "Mirbat",
+    "countryId": "country:oma",
+    "city": "Mirbat",
+    "stadium": "Al-Saada Stadium",
+    "capacity": 12000,
+    "founded": 1986,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/oma-mirbat-sc.svg",
+    "reputation": 47,
+    "transferBudget": 215000,
+    "wageBudget": 790000,
+    "competitionId": "competition:oma-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

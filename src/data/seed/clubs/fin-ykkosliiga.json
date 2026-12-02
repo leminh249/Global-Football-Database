@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:fin-fc-lahti",
+    "name": "FC Lahti",
+    "shortName": "FC Lahti",
+    "countryId": "country:fin",
+    "city": "Lahti",
+    "stadium": "Lahti Stadium",
+    "capacity": 7465,
+    "founded": 1996,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-fc-lahti.svg",
+    "reputation": 55,
+    "transferBudget": 740000,
+    "wageBudget": 1750000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-tps-turku",
+    "name": "Turun Palloseura",
+    "shortName": "TPS",
+    "countryId": "country:fin",
+    "city": "Turku",
+    "stadium": "Veritas Stadion",
+    "capacity": 9372,
+    "founded": 1922,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-tps-turku.svg",
+    "reputation": 54,
+    "transferBudget": 700000,
+    "wageBudget": 1680000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ac-oulu",
+    "name": "AC Oulu",
+    "shortName": "AC Oulu",
+    "countryId": "country:fin",
+    "city": "Oulu",
+    "stadium": "Raatti Stadium",
+    "capacity": 4392,
+    "founded": 2002,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-ac-oulu.svg",
+    "reputation": 55,
+    "transferBudget": 730000,
+    "wageBudget": 1720000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ifk-mariehamn",
+    "name": "IFK Mariehamn",
+    "shortName": "Mariehamn",
+    "countryId": "country:fin",
+    "city": "Mariehamn",
+    "stadium": "Wiklöf Holding Arena",
+    "capacity": 1635,
+    "founded": 1919,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-ifk-mariehamn.svg",
+    "reputation": 55,
+    "transferBudget": 720000,
+    "wageBudget": 1700000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ktp-kotka",
+    "name": "FC KTP",
+    "shortName": "KTP",
+    "countryId": "country:fin",
+    "city": "Kotka",
+    "stadium": "Arto Tolsa Areena",
+    "capacity": 4780,
+    "founded": 1927,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-ktp-kotka.svg",
+    "reputation": 54,
+    "transferBudget": 680000,
+    "wageBudget": 1640000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ff-jaro",
+    "name": "FF Jaro",
+    "shortName": "FF Jaro",
+    "countryId": "country:fin",
+    "city": "Jakobstad",
+    "stadium": "Jakobstads Centralplan",
+    "capacity": 5000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-ff-jaro.svg",
+    "reputation": 53,
+    "transferBudget": 650000,
+    "wageBudget": 1580000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-ekenas-if",
+    "name": "Ekenäs IF",
+    "shortName": "EIF",
+    "countryId": "country:fin",
+    "city": "Raseborg",
+    "stadium": "Ekenäs Centrumplan",
+    "capacity": 1400,
+    "founded": 1905,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/fin-ekenas-if.svg",
+    "reputation": 53,
+    "transferBudget": 640000,
+    "wageBudget": 1550000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:fin-if-gnistan",
+    "name": "IF Gnistan",
+    "shortName": "Gnistan",
+    "countryId": "country:fin",
+    "city": "Helsinki",
+    "stadium": "Mustapekka Areena",
+    "capacity": 2200,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/fin-if-gnistan.svg",
+    "reputation": 54,
+    "transferBudget": 690000,
+    "wageBudget": 1650000,
+    "competitionId": "competition:fin-ykkosliiga",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

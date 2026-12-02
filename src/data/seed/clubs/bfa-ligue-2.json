@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bfa-majestic-fc",
+    "name": "Majestic FC",
+    "shortName": "Majestic FC",
+    "countryId": "country:bfa",
+    "city": "Saponé",
+    "stadium": "Stade Municipal de Ouagadougou",
+    "capacity": 15000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bfa-majestic-fc.png",
+    "reputation": 47,
+    "transferBudget": 255000,
+    "wageBudget": 650000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-us-ouagadougou",
+    "name": "Union Sportive de Ouagadougou",
+    "shortName": "US Ouagadougou",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade Municipal de Ouagadougou",
+    "capacity": 15000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-us-ouagadougou.png",
+    "reputation": 47,
+    "transferBudget": 250000,
+    "wageBudget": 640000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-rahimo-fc",
+    "name": "Rahimo FC",
+    "shortName": "Rahimo FC",
+    "countryId": "country:bfa",
+    "city": "Bobo-Dioulasso",
+    "stadium": "Stade Wobi",
+    "capacity": 10000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-rahimo-fc.png",
+    "reputation": 47,
+    "transferBudget": 260000,
+    "wageBudget": 660000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-as-douanes-bfa",
+    "name": "AS Douanes",
+    "shortName": "AS Douanes",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade du 4 Août",
+    "capacity": 35000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bfa-as-douanes-bfa.png",
+    "reputation": 48,
+    "transferBudget": 270000,
+    "wageBudget": 680000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-vitesse-fc-bfa",
+    "name": "Vitesse FC",
+    "shortName": "Vitesse FC",
+    "countryId": "country:bfa",
+    "city": "Bobo-Dioulasso",
+    "stadium": "Stade Wobi",
+    "capacity": 10000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bfa-vitesse-fc-bfa.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-santos-ouagadougou",
+    "name": "Santos FC",
+    "shortName": "Santos FC",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade Municipal de Ouagadougou",
+    "capacity": 15000,
+    "founded": 1977,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bfa-santos-ouagadougou.png",
+    "reputation": 46,
+    "transferBudget": 240000,
+    "wageBudget": 620000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-as-police-bfa",
+    "name": "AS Police",
+    "shortName": "AS Police",
+    "countryId": "country:bfa",
+    "city": "Ouagadougou",
+    "stadium": "Stade Municipal de Ouagadougou",
+    "capacity": 15000,
+    "founded": 1995,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bfa-as-police-bfa.png",
+    "reputation": 46,
+    "transferBudget": 235000,
+    "wageBudget": 610000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bfa-royal-fc-bfa",
+    "name": "Royal FC",
+    "shortName": "Royal FC",
+    "countryId": "country:bfa",
+    "city": "Bobo-Dioulasso",
+    "stadium": "Stade Wobi",
+    "capacity": 10000,
+    "founded": 2014,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/bfa-royal-fc-bfa.png",
+    "reputation": 45,
+    "transferBudget": 225000,
+    "wageBudget": 590000,
+    "competitionId": "competition:bfa-ligue-2",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

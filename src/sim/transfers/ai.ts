@@ -718,14 +718,33 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     season.freeAgentPlayerIds = season.freeAgentPlayerIds.filter((id) => freeAgentIds.has(id));
   }
 
-  // One loan per needy club keeps this pass bounded on a 133k-player world.
+  // One loan per needy club keeps this pass bounded on a 160k-player world.
   const loanCandidates = { ...candidatesByGroup };
+  const loanBlockMinSalary = {} as Record<PositionGroup, Float64Array>;
+  const loanGroupMinSalary = {} as Record<PositionGroup, number>;
   for (const group of POSITION_GROUPS) {
-    loanCandidates[group] = [...candidatesByGroup[group]].sort((a, b) => (
+    const sorted = [...candidatesByGroup[group]].sort((a, b) => (
       a.player.seasonStats.appearances - b.player.seasonStats.appearances
       || a.age - b.age
       || a.player.id.localeCompare(b.player.id)
     ));
+    loanCandidates[group] = sorted;
+    const blockCount = Math.ceil(sorted.length / BLOCK_SIZE);
+    const blockMin = new Float64Array(blockCount);
+    let groupMin = Infinity;
+    for (let b = 0; b < blockCount; b += 1) {
+      const start = b << BLOCK_SHIFT;
+      const end = Math.min(sorted.length, start + BLOCK_SIZE);
+      let bMin = Infinity;
+      for (let i = start; i < end; i += 1) {
+        const s = sorted[i].player.salary;
+        if (s < bMin) bMin = s;
+      }
+      blockMin[b] = bMin;
+      if (bMin < groupMin) groupMin = bMin;
+    }
+    loanBlockMinSalary[group] = blockMin;
+    loanGroupMinSalary[group] = groupMin;
   }
   const borrowers = rng.shuffle(clubIds.filter((clubId) => {
     const counts = countsFor(clubId);
@@ -737,9 +756,22 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     const group = largestDeficit(countsFor(borrowerId));
     const borrower = state.clubs[borrowerId];
     const wageRoom = borrower.wageBudget - squadPayroll(squadByClub.get(borrowerId) ?? []);
+    if (wageRoom < loanGroupMinSalary[group]) continue;
+    const list = loanCandidates[group];
+    const blockMin = loanBlockMinSalary[group];
+    const blockCount = blockMin.length;
+    const len = list.length;
     const pool: Array<{ value: Candidate; weight: number }> = [];
-    for (const candidate of loanCandidates[group]) {
+    for (let idx = 0; idx < len; ) {
+      if ((idx & (BLOCK_SIZE - 1)) === 0) {
+        let block = idx >>> BLOCK_SHIFT;
+        while (block < blockCount && blockMin[block] > wageRoom) block += 1;
+        idx = block << BLOCK_SHIFT;
+        if (idx >= len) break;
+      }
       if (pool.length >= LOAN_SCAN_LIMIT) break;
+      const candidate = list[idx];
+      idx += 1;
       const lenderId = candidate.fromClubId;
       const player = candidate.player;
       if (!lenderId || lenderId === borrowerId) continue;

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:cuw-jong-colombia",
+    "name": "CRKSV Jong Colombia",
+    "shortName": "Jong Colombia",
+    "countryId": "country:cuw",
+    "city": "Boca Samí",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/cuw-jong-colombia.png",
+    "reputation": 39,
+    "transferBudget": 72000,
+    "wageBudget": 265000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-hubentut-fortuna",
+    "name": "SV Hubentut Fortuna",
+    "shortName": "Hubentut Fortuna",
+    "countryId": "country:cuw",
+    "city": "Seru Fortuna",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1994,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-hubentut-fortuna.svg",
+    "reputation": 39,
+    "transferBudget": 70000,
+    "wageBudget": 260000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-sv-vesta",
+    "name": "SV VESTA",
+    "shortName": "VESTA",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1948,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-sv-vesta.png",
+    "reputation": 38,
+    "transferBudget": 68000,
+    "wageBudget": 250000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-csd-barber",
+    "name": "Centro Social Deportivo Barber",
+    "shortName": "CSD Barber",
+    "countryId": "country:cuw",
+    "city": "Barber",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1951,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cuw-csd-barber.svg",
+    "reputation": 39,
+    "transferBudget": 72000,
+    "wageBudget": 265000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-jong-curacao",
+    "name": "SV Jong Curaçao",
+    "shortName": "Jong Curaçao",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1962,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-jong-curacao.svg",
+    "reputation": 37,
+    "transferBudget": 64000,
+    "wageBudget": 240000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-hubentut-korsou",
+    "name": "SV Hubentut Korsou",
+    "shortName": "Hubentut Korsou",
+    "countryId": "country:cuw",
+    "city": "Willemstad",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/cuw-hubentut-korsou.svg",
+    "reputation": 37,
+    "transferBudget": 64000,
+    "wageBudget": 240000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-ch-mahuma",
+    "name": "RKSV Centro Hubenil Mahuma",
+    "shortName": "CH Mahuma",
+    "countryId": "country:cuw",
+    "city": "Mahuma",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/cuw-ch-mahuma.svg",
+    "reputation": 37,
+    "transferBudget": 63000,
+    "wageBudget": 235000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:cuw-deportivo-santa-rosa",
+    "name": "SV Deportivo Santa Rosa",
+    "shortName": "Santa Rosa",
+    "countryId": "country:cuw",
+    "city": "Santa Rosa",
+    "stadium": "Ergilio Hato Stadium",
+    "capacity": 15000,
+    "founded": 1974,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/cuw-deportivo-santa-rosa.svg",
+    "reputation": 36,
+    "transferBudget": 62000,
+    "wageBudget": 230000,
+    "competitionId": "competition:cuw-sekshon-amatur",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

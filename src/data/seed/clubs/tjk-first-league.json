@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:tjk-kuktosh-rudaki",
+    "name": "FC Kuktosh Rudaki",
+    "shortName": "Kuktosh",
+    "countryId": "country:tjk",
+    "city": "Rudaki",
+    "stadium": "Oilfield Stadium",
+    "capacity": 6000,
+    "founded": 1968,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-kuktosh-rudaki.svg",
+    "reputation": 42,
+    "transferBudget": 190000,
+    "wageBudget": 480000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-fc-panjshir",
+    "name": "FC Panjshir",
+    "shortName": "Panjshir",
+    "countryId": "country:tjk",
+    "city": "Balkh",
+    "stadium": "Panjshir Uktam Mamatova",
+    "capacity": 8500,
+    "founded": 1973,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-fc-panjshir.jpg",
+    "reputation": 42,
+    "transferBudget": 185000,
+    "wageBudget": 470000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-fc-fayzkand",
+    "name": "FC Fayzkand",
+    "shortName": "Fayzkand",
+    "countryId": "country:tjk",
+    "city": "Hulbuk",
+    "stadium": "Central Stadium",
+    "capacity": 5000,
+    "founded": 2018,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-fc-fayzkand.svg",
+    "reputation": 42,
+    "transferBudget": 190000,
+    "wageBudget": 480000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-hosilot-farkhor",
+    "name": "FC Hosilot Farkhor",
+    "shortName": "Hosilot",
+    "countryId": "country:tjk",
+    "city": "Farkhor",
+    "stadium": "Central Stadium Farkhor",
+    "capacity": 12000,
+    "founded": 1991,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/tjk-hosilot-farkhor.svg",
+    "reputation": 42,
+    "transferBudget": 185000,
+    "wageBudget": 470000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-fc-barkchi",
+    "name": "FC Barkchi",
+    "shortName": "Barkchi",
+    "countryId": "country:tjk",
+    "city": "Hisor",
+    "stadium": "Central Stadium Hisor",
+    "capacity": 20000,
+    "founded": 2006,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-fc-barkchi.svg",
+    "reputation": 41,
+    "transferBudget": 175000,
+    "wageBudget": 450000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-fc-dushanbe-83",
+    "name": "FC Dushanbe-83",
+    "shortName": "Dushanbe-83",
+    "countryId": "country:tjk",
+    "city": "Dushanbe",
+    "stadium": "Pamir Stadium",
+    "capacity": 20000,
+    "founded": 1983,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-fc-dushanbe-83.svg",
+    "reputation": 41,
+    "transferBudget": 175000,
+    "wageBudget": 450000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-parvoz-ghafurov",
+    "name": "FC Parvoz Bobojon Ghafurov",
+    "shortName": "Parvoz",
+    "countryId": "country:tjk",
+    "city": "Ghafurov",
+    "stadium": "Furudgoh Stadium",
+    "capacity": 5000,
+    "founded": 2001,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/tjk-parvoz-ghafurov.svg",
+    "reputation": 41,
+    "transferBudget": 170000,
+    "wageBudget": 440000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:tjk-lokomotiv-pamir",
+    "name": "FC Lokomotiv-Pamir",
+    "shortName": "Lokomotiv-Pamir",
+    "countryId": "country:tjk",
+    "city": "Dushanbe",
+    "stadium": "Lokomotiv Stadium",
+    "capacity": 3000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/tjk-lokomotiv-pamir.svg",
+    "reputation": 40,
+    "transferBudget": 165000,
+    "wageBudget": 430000,
+    "competitionId": "competition:tjk-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:bul-beroe-stara-zagora",
+    "name": "PFC Beroe Stara Zagora",
+    "shortName": "Beroe",
+    "countryId": "country:bul",
+    "city": "Stara Zagora",
+    "stadium": "Beroe Stadium",
+    "capacity": 12128,
+    "founded": 1916,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-beroe-stara-zagora.png",
+    "reputation": 54,
+    "transferBudget": 2400000,
+    "wageBudget": 5400000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-pfc-montana",
+    "name": "PFC Montana",
+    "shortName": "Montana",
+    "countryId": "country:bul",
+    "city": "Montana",
+    "stadium": "Ogosta Stadium",
+    "capacity": 6000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-pfc-montana.png",
+    "reputation": 53,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-pirin-blagoevgrad",
+    "name": "PFC Pirin Blagoevgrad",
+    "shortName": "Pirin",
+    "countryId": "country:bul",
+    "city": "Blagoevgrad",
+    "stadium": "Hristo Botev Stadium",
+    "capacity": 7500,
+    "founded": 1922,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-pirin-blagoevgrad.png",
+    "reputation": 53,
+    "transferBudget": 2250000,
+    "wageBudget": 5100000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-etar-veliko-tarnovo",
+    "name": "SFC Etar Veliko Tarnovo",
+    "shortName": "Etar",
+    "countryId": "country:bul",
+    "city": "Veliko Tarnovo",
+    "stadium": "Ivaylo Stadium",
+    "capacity": 15000,
+    "founded": 1924,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-etar-veliko-tarnovo.png",
+    "reputation": 53,
+    "transferBudget": 2200000,
+    "wageBudget": 5000000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-hebar-pazardzhik",
+    "name": "FC Hebar Pazardzhik",
+    "shortName": "Hebar",
+    "countryId": "country:bul",
+    "city": "Pazardzhik",
+    "stadium": "Georgi Benkovski Stadium",
+    "capacity": 13128,
+    "founded": 1918,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-hebar-pazardzhik.svg",
+    "reputation": 53,
+    "transferBudget": 2250000,
+    "wageBudget": 5050000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-dobrudzha-dobrich",
+    "name": "PFC Dobrudzha Dobrich",
+    "shortName": "Dobrudzha",
+    "countryId": "country:bul",
+    "city": "Dobrich",
+    "stadium": "Druzhba Stadium",
+    "capacity": 12500,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/bul-dobrudzha-dobrich.png",
+    "reputation": 52,
+    "transferBudget": 2100000,
+    "wageBudget": 4800000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-yantra-gabrovo",
+    "name": "OFC Yantra Gabrovo",
+    "shortName": "Yantra",
+    "countryId": "country:bul",
+    "city": "Gabrovo",
+    "stadium": "Hristo Botev Stadium",
+    "capacity": 14000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/bul-yantra-gabrovo.svg",
+    "reputation": 52,
+    "transferBudget": 2050000,
+    "wageBudget": 4700000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:bul-minyor-pernik",
+    "name": "PFC Minyor Pernik",
+    "shortName": "Minyor Pernik",
+    "countryId": "country:bul",
+    "city": "Pernik",
+    "stadium": "Minyor Stadium",
+    "capacity": 8000,
+    "founded": 1919,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/bul-minyor-pernik.png",
+    "reputation": 52,
+    "transferBudget": 2050000,
+    "wageBudget": 4700000,
+    "competitionId": "competition:bul-second-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

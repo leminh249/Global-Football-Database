@@ -86,47 +86,92 @@ function matchOutcome(match: Season['matches'][string], side: 'home' | 'away'): 
   return 'D';
 }
 
-export function computeSeasonAwards(state: GameState, season: Season): SeasonAwards {
-  const playerTallies = new Map<string, PlayerTally>();
-  const coachTallies = new Map<string, CoachTally>();
+interface AwardsTallyCache {
+  seenMatches: Map<string, Season['matches'][string]>;
+  playerTallies: Map<string, PlayerTally>;
+  coachTallies: Map<string, CoachTally>;
+}
 
-  for (const matchId in season.matches) {
-    const match = season.matches[matchId];
-    for (const playerId in match.playerRatings) {
-      const tally = playerTally(playerTallies, playerId);
-      tally.apps += 1;
-      tally.ratingSum += match.playerRatings[playerId];
+const awardsTallyCache = new WeakMap<Season, AwardsTallyCache>();
+
+function tallyMatch(
+  match: Season['matches'][string],
+  playerTallies: Map<string, PlayerTally>,
+  coachTallies: Map<string, CoachTally>,
+): void {
+  for (const playerId in match.playerRatings) {
+    const tally = playerTally(playerTallies, playerId);
+    tally.apps += 1;
+    tally.ratingSum += match.playerRatings[playerId];
+  }
+  for (const event of match.events) {
+    if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
+    if (event.playerId) playerTally(playerTallies, event.playerId).goals += 1;
+    if (event.relatedPlayerId) playerTally(playerTallies, event.relatedPlayerId).assists += 1;
+  }
+  const homeCoachId = match.homeCoachId;
+  if (homeCoachId) {
+    let tally = coachTallies.get(homeCoachId);
+    if (!tally) {
+      tally = { matches: 0, wins: 0, draws: 0 };
+      coachTallies.set(homeCoachId, tally);
     }
-    for (const event of match.events) {
-      if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
-      if (event.playerId) playerTally(playerTallies, event.playerId).goals += 1;
-      if (event.relatedPlayerId) playerTally(playerTallies, event.relatedPlayerId).assists += 1;
+    tally.matches += 1;
+    const result = matchOutcome(match, 'home');
+    if (result === 'W') tally.wins += 1;
+    else if (result === 'D') tally.draws += 1;
+  }
+  const awayCoachId = match.awayCoachId;
+  if (awayCoachId) {
+    let tally = coachTallies.get(awayCoachId);
+    if (!tally) {
+      tally = { matches: 0, wins: 0, draws: 0 };
+      coachTallies.set(awayCoachId, tally);
     }
-    const homeCoachId = match.homeCoachId;
-    if (homeCoachId) {
-      let tally = coachTallies.get(homeCoachId);
-      if (!tally) {
-        tally = { matches: 0, wins: 0, draws: 0 };
-        coachTallies.set(homeCoachId, tally);
+    tally.matches += 1;
+    const result = matchOutcome(match, 'away');
+    if (result === 'W') tally.wins += 1;
+    else if (result === 'D') tally.draws += 1;
+  }
+}
+
+export function computeSeasonAwards(state: GameState, season: Season): SeasonAwards {
+  let cache = awardsTallyCache.get(season);
+  if (cache) {
+    const prevSize = cache.seenMatches.size;
+    let reused = 0;
+    const newlyAdded: Array<[string, Season['matches'][string]]> = [];
+    for (const matchId in season.matches) {
+      const match = season.matches[matchId];
+      if (cache.seenMatches.get(matchId) === match) {
+        reused += 1;
+      } else {
+        newlyAdded.push([matchId, match]);
       }
-      tally.matches += 1;
-      const result = matchOutcome(match, 'home');
-      if (result === 'W') tally.wins += 1;
-      else if (result === 'D') tally.draws += 1;
     }
-    const awayCoachId = match.awayCoachId;
-    if (awayCoachId) {
-      let tally = coachTallies.get(awayCoachId);
-      if (!tally) {
-        tally = { matches: 0, wins: 0, draws: 0 };
-        coachTallies.set(awayCoachId, tally);
+    if (reused === prevSize) {
+      for (let i = 0; i < newlyAdded.length; i += 1) {
+        const [matchId, match] = newlyAdded[i];
+        tallyMatch(match, cache.playerTallies, cache.coachTallies);
+        cache.seenMatches.set(matchId, match);
       }
-      tally.matches += 1;
-      const result = matchOutcome(match, 'away');
-      if (result === 'W') tally.wins += 1;
-      else if (result === 'D') tally.draws += 1;
+    } else {
+      cache = undefined;
     }
   }
+  if (!cache) {
+    const seenMatches = new Map<string, Season['matches'][string]>();
+    const playerTallies = new Map<string, PlayerTally>();
+    const coachTallies = new Map<string, CoachTally>();
+    for (const matchId in season.matches) {
+      const match = season.matches[matchId];
+      tallyMatch(match, playerTallies, coachTallies);
+      seenMatches.set(matchId, match);
+    }
+    cache = { seenMatches, playerTallies, coachTallies };
+    awardsTallyCache.set(season, cache);
+  }
+  const { playerTallies, coachTallies } = cache;
 
   const eligible: Array<{ personId: string; tally: PlayerTally }> = [];
   for (const [personId, tally] of playerTallies) {

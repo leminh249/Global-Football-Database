@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:rus-torpedo-moscow",
+    "name": "FC Torpedo Moscow",
+    "shortName": "Torpedo",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "Luzhniki Stadium",
+    "capacity": 78360,
+    "founded": 1924,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-torpedo-moscow.svg",
+    "reputation": 63,
+    "transferBudget": 4800000,
+    "wageBudget": 12000000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-ural-yekaterinburg",
+    "name": "FC Ural Yekaterinburg",
+    "shortName": "Ural",
+    "countryId": "country:rus",
+    "city": "Yekaterinburg",
+    "stadium": "Central Stadium",
+    "capacity": 35000,
+    "founded": 1930,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/rus-ural-yekaterinburg.svg",
+    "reputation": 63,
+    "transferBudget": 5000000,
+    "wageBudget": 12500000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-pfc-sochi",
+    "name": "PFC Sochi",
+    "shortName": "Sochi",
+    "countryId": "country:rus",
+    "city": "Sochi",
+    "stadium": "Fisht Olympic Stadium",
+    "capacity": 45994,
+    "founded": 2018,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-pfc-sochi.svg",
+    "reputation": 63,
+    "transferBudget": 5200000,
+    "wageBudget": 12800000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-arsenal-tula",
+    "name": "FC Arsenal Tula",
+    "shortName": "Arsenal Tula",
+    "countryId": "country:rus",
+    "city": "Tula",
+    "stadium": "Arsenal Stadium",
+    "capacity": 19241,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/rus-arsenal-tula.svg",
+    "reputation": 61,
+    "transferBudget": 4200000,
+    "wageBudget": 10500000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-rotor-volgograd",
+    "name": "FC Rotor Volgograd",
+    "shortName": "Rotor",
+    "countryId": "country:rus",
+    "city": "Volgograd",
+    "stadium": "Volgograd Arena",
+    "capacity": 45568,
+    "founded": 1929,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/rus-rotor-volgograd.png",
+    "reputation": 61,
+    "transferBudget": 4000000,
+    "wageBudget": 10000000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-rodina-moscow",
+    "name": "FC Rodina Moscow",
+    "shortName": "Rodina",
+    "countryId": "country:rus",
+    "city": "Moscow",
+    "stadium": "Sapsan Arena",
+    "capacity": 10000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#5CBFEB",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rus-rodina-moscow.svg",
+    "reputation": 60,
+    "transferBudget": 3900000,
+    "wageBudget": 9800000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-yenisey-krasnoyarsk",
+    "name": "FC Yenisey Krasnoyarsk",
+    "shortName": "Yenisey",
+    "countryId": "country:rus",
+    "city": "Krasnoyarsk",
+    "stadium": "Central Stadium",
+    "capacity": 15000,
+    "founded": 1937,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rus-yenisey-krasnoyarsk.svg",
+    "reputation": 60,
+    "transferBudget": 3800000,
+    "wageBudget": 9500000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:rus-ska-khabarovsk",
+    "name": "FC SKA-Khabarovsk",
+    "shortName": "SKA-Khabarovsk",
+    "countryId": "country:rus",
+    "city": "Khabarovsk",
+    "stadium": "Lenin Stadium",
+    "capacity": 15200,
+    "founded": 1946,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/rus-ska-khabarovsk.svg",
+    "reputation": 60,
+    "transferBudget": 3700000,
+    "wageBudget": 9400000,
+    "competitionId": "competition:rus-first-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:zam-kabwe-warriors",
+    "name": "Kabwe Warriors F.C.",
+    "shortName": "Kabwe Warriors",
+    "countryId": "country:zam",
+    "city": "Kabwe",
+    "stadium": "Godfrey Chitalu Stadium",
+    "capacity": 10000,
+    "founded": 1921,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-kabwe-warriors.png",
+    "reputation": 49,
+    "transferBudget": 300000,
+    "wageBudget": 780000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-forest-rangers",
+    "name": "Forest Rangers F.C.",
+    "shortName": "Forest Rangers",
+    "countryId": "country:zam",
+    "city": "Ndola",
+    "stadium": "Levy Mwanawasa Stadium",
+    "capacity": 49800,
+    "founded": 1975,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/zam-forest-rangers.png",
+    "reputation": 49,
+    "transferBudget": 295000,
+    "wageBudget": 770000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-lusaka-dynamos",
+    "name": "Lusaka Dynamos F.C.",
+    "shortName": "Lusaka Dynamos",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "National Heroes Stadium",
+    "capacity": 60000,
+    "founded": 1979,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-lusaka-dynamos.png",
+    "reputation": 48,
+    "transferBudget": 280000,
+    "wageBudget": 740000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-nkwazi-fc",
+    "name": "Nkwazi F.C.",
+    "shortName": "Nkwazi",
+    "countryId": "country:zam",
+    "city": "Lusaka",
+    "stadium": "Edwin Imboela Stadium",
+    "capacity": 6000,
+    "founded": 1978,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-nkwazi-fc.png",
+    "reputation": 48,
+    "transferBudget": 280000,
+    "wageBudget": 740000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-buildcon-fc",
+    "name": "Buildcon F.C.",
+    "shortName": "Buildcon",
+    "countryId": "country:zam",
+    "city": "Ndola",
+    "stadium": "Levy Mwanawasa Stadium",
+    "capacity": 49800,
+    "founded": 2012,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/zam-buildcon-fc.png",
+    "reputation": 47,
+    "transferBudget": 265000,
+    "wageBudget": 710000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-kansanshi-dynamos",
+    "name": "Kansanshi Dynamos F.C.",
+    "shortName": "Kansanshi",
+    "countryId": "country:zam",
+    "city": "Solwezi",
+    "stadium": "Solwezi Independence Stadium",
+    "capacity": 5000,
+    "founded": 2005,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/zam-kansanshi-dynamos.png",
+    "reputation": 48,
+    "transferBudget": 275000,
+    "wageBudget": 730000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-mufulira-wanderers",
+    "name": "Mufulira Wanderers F.C.",
+    "shortName": "Mufulira",
+    "countryId": "country:zam",
+    "city": "Mufulira",
+    "stadium": "Shinde Stadium",
+    "capacity": 12000,
+    "founded": 1953,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-mufulira-wanderers.png",
+    "reputation": 49,
+    "transferBudget": 290000,
+    "wageBudget": 760000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:zam-konkola-blades",
+    "name": "Konkola Blades F.C.",
+    "shortName": "Konkola Blades",
+    "countryId": "country:zam",
+    "city": "Chililabombwe",
+    "stadium": "Konkola Stadium",
+    "capacity": 15000,
+    "founded": 1956,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/zam-konkola-blades.png",
+    "reputation": 48,
+    "transferBudget": 275000,
+    "wageBudget": 730000,
+    "competitionId": "competition:zam-division-one",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

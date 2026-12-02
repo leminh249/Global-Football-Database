@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:jor-al-baqaa",
+    "name": "Al-Baqa'a Club",
+    "shortName": "Al-Baqa'a",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "King Abdullah II Stadium",
+    "capacity": 13265,
+    "founded": 1968,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-baqaa.png",
+    "reputation": 49,
+    "transferBudget": 210000,
+    "wageBudget": 760000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-sareeh",
+    "name": "Al-Sareeh SC",
+    "shortName": "Al-Sareeh",
+    "countryId": "country:jor",
+    "city": "Irbid",
+    "stadium": "Al-Hassan Stadium",
+    "capacity": 12000,
+    "founded": 1973,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jor-al-sareeh.png",
+    "reputation": 49,
+    "transferBudget": 215000,
+    "wageBudget": 770000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-ahli-amman",
+    "name": "Al-Ahli SC (Amman)",
+    "shortName": "Al-Ahli Amman",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "Amman International Stadium",
+    "capacity": 17619,
+    "founded": 1944,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#008751"
+    },
+    "logo": "/assets/clubs/jor-al-ahli-amman.png",
+    "reputation": 50,
+    "transferBudget": 225000,
+    "wageBudget": 800000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-yarmouk-jor",
+    "name": "Al-Yarmouk FC",
+    "shortName": "Al-Yarmouk",
+    "countryId": "country:jor",
+    "city": "Amman",
+    "stadium": "King Abdullah II Stadium",
+    "capacity": 13265,
+    "founded": 1967,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-yarmouk-jor.png",
+    "reputation": 48,
+    "transferBudget": 200000,
+    "wageBudget": 730000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-that-ras",
+    "name": "That Ras Club",
+    "shortName": "That Ras",
+    "countryId": "country:jor",
+    "city": "Al-Karak",
+    "stadium": "Prince Faisal Stadium",
+    "capacity": 7000,
+    "founded": 1980,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-that-ras.svg",
+    "reputation": 48,
+    "transferBudget": 195000,
+    "wageBudget": 720000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-arabi-irbid",
+    "name": "Al-Arabi SC (Irbid)",
+    "shortName": "Al-Arabi Irbid",
+    "countryId": "country:jor",
+    "city": "Irbid",
+    "stadium": "Al-Hassan Stadium",
+    "capacity": 12000,
+    "founded": 1945,
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/jor-al-arabi-irbid.png",
+    "reputation": 48,
+    "transferBudget": 200000,
+    "wageBudget": 730000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-mansheyat-bani-hasan",
+    "name": "Mansheyat Bani Hasan",
+    "shortName": "Mansheyat",
+    "countryId": "country:jor",
+    "city": "Mafraq",
+    "stadium": "Prince Mohammed Stadium",
+    "capacity": 11402,
+    "founded": 1978,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/jor-mansheyat-bani-hasan.jpg",
+    "reputation": 47,
+    "transferBudget": 185000,
+    "wageBudget": 690000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:jor-al-karmel",
+    "name": "Al-Karmel SC",
+    "shortName": "Al-Karmel",
+    "countryId": "country:jor",
+    "city": "Irbid",
+    "stadium": "Al-Hassan Stadium",
+    "capacity": 12000,
+    "founded": 1969,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/jor-al-karmel.png",
+    "reputation": 47,
+    "transferBudget": 185000,
+    "wageBudget": 690000,
+    "competitionId": "competition:jor-first-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

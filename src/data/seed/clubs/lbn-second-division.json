@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:lbn-tripoli-sc",
+    "name": "Tripoli SC",
+    "shortName": "Tripoli SC",
+    "countryId": "country:lbn",
+    "city": "Tripoli",
+    "stadium": "Tripoli Municipal Stadium",
+    "capacity": 22400,
+    "founded": 2000,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-tripoli-sc.png",
+    "reputation": 46,
+    "transferBudget": 280000,
+    "wageBudget": 700000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-sagesse-sc",
+    "name": "Sagesse SC",
+    "shortName": "Sagesse",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Fouad Chehab Stadium",
+    "capacity": 5000,
+    "founded": 1943,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-sagesse-sc.png",
+    "reputation": 46,
+    "transferBudget": 285000,
+    "wageBudget": 710000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-akhaa-ahli-aley",
+    "name": "Al-Akhaa Al-Ahli Aley",
+    "shortName": "Akhaa Ahli",
+    "countryId": "country:lbn",
+    "city": "Aley",
+    "stadium": "Amin AbdelNour Stadium",
+    "capacity": 3500,
+    "founded": 1962,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-akhaa-ahli-aley.png",
+    "reputation": 45,
+    "transferBudget": 270000,
+    "wageBudget": 680000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-shabab-al-ghazieh",
+    "name": "Chabab Ghazieh SC",
+    "shortName": "Chabab Ghazieh",
+    "countryId": "country:lbn",
+    "city": "Ghazieh",
+    "stadium": "Kfarjoz Municipal Stadium",
+    "capacity": 2000,
+    "founded": 1961,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/lbn-shabab-al-ghazieh.png",
+    "reputation": 45,
+    "transferBudget": 265000,
+    "wageBudget": 670000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-al-mabarrah",
+    "name": "Al Mabarra Club",
+    "shortName": "Al Mabarra",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Al Ahed Stadium",
+    "capacity": 2000,
+    "founded": 1987,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-al-mabarrah.png",
+    "reputation": 45,
+    "transferBudget": 260000,
+    "wageBudget": 660000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-salam-zgharta",
+    "name": "Salam Zgharta FC",
+    "shortName": "Salam Zgharta",
+    "countryId": "country:lbn",
+    "city": "Zgharta",
+    "stadium": "Zgharta Sports Complex",
+    "capacity": 5000,
+    "founded": 1971,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-salam-zgharta.png",
+    "reputation": 45,
+    "transferBudget": 265000,
+    "wageBudget": 670000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-homenmen-beirut",
+    "name": "Homenmen Beirut",
+    "shortName": "Homenmen",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Bourj Hammoud Stadium",
+    "capacity": 7500,
+    "founded": 1921,
+    "colors": {
+      "primary": "#E30613",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/lbn-homenmen-beirut.svg",
+    "reputation": 44,
+    "transferBudget": 250000,
+    "wageBudget": 640000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:lbn-homenetmen-beirut",
+    "name": "Homenetmen Beirut",
+    "shortName": "Homenetmen",
+    "countryId": "country:lbn",
+    "city": "Beirut",
+    "stadium": "Bourj Hammoud Stadium",
+    "capacity": 7500,
+    "founded": 1924,
+    "colors": {
+      "primary": "#FF6600",
+      "secondary": "#003399"
+    },
+    "logo": "/assets/clubs/lbn-homenetmen-beirut.png",
+    "reputation": 44,
+    "transferBudget": 250000,
+    "wageBudget": 640000,
+    "competitionId": "competition:lbn-second-division",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]

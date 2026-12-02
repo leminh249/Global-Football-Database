@@ -1,0 +1,170 @@
+[
+  {
+    "id": "club:uga-wakiso-giants",
+    "name": "Wakiso Giants FC",
+    "shortName": "Wakiso Giants",
+    "countryId": "country:uga",
+    "city": "Wakiso",
+    "stadium": "Kabaka Kyabaggu Sports Stadium",
+    "capacity": 1000,
+    "founded": 2009,
+    "colors": {
+      "primary": "#663399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-wakiso-giants.png",
+    "reputation": 48,
+    "transferBudget": 275000,
+    "wageBudget": 730000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-police-fc-uga",
+    "name": "Police FC",
+    "shortName": "Police FC",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Kavumba Recreation Ground",
+    "capacity": 1000,
+    "founded": 1965,
+    "colors": {
+      "primary": "#003399",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-police-fc-uga.png",
+    "reputation": 48,
+    "transferBudget": 270000,
+    "wageBudget": 720000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-onduparaka-fc",
+    "name": "Onduparaka FC",
+    "shortName": "Onduparaka",
+    "countryId": "country:uga",
+    "city": "Arua",
+    "stadium": "Green Light Stadium",
+    "capacity": 5000,
+    "founded": 2011,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-onduparaka-fc.png",
+    "reputation": 47,
+    "transferBudget": 255000,
+    "wageBudget": 690000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-mbarara-city",
+    "name": "Mbarara City FC",
+    "shortName": "Mbarara City",
+    "countryId": "country:uga",
+    "city": "Mbarara",
+    "stadium": "Kakyeka Stadium",
+    "capacity": 1500,
+    "founded": 2010,
+    "colors": {
+      "primary": "#FFDE00",
+      "secondary": "#000000"
+    },
+    "logo": "/assets/clubs/uga-mbarara-city.jpg",
+    "reputation": 48,
+    "transferBudget": 265000,
+    "wageBudget": 710000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-bright-stars-fc",
+    "name": "Soltilo Bright Stars FC",
+    "shortName": "Bright Stars",
+    "countryId": "country:uga",
+    "city": "Kampala",
+    "stadium": "Kavumba Recreation Ground",
+    "capacity": 1000,
+    "founded": 1997,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/uga-bright-stars-fc.png",
+    "reputation": 47,
+    "transferBudget": 260000,
+    "wageBudget": 700000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-arua-hill",
+    "name": "Arua Hill SC",
+    "shortName": "Arua Hill",
+    "countryId": "country:uga",
+    "city": "Arua",
+    "stadium": "Barifa Stadium",
+    "capacity": 5000,
+    "founded": 2015,
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#FFDE00"
+    },
+    "logo": "/assets/clubs/uga-arua-hill.svg",
+    "reputation": 47,
+    "transferBudget": 255000,
+    "wageBudget": 690000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-gaddafi-fc",
+    "name": "Gaddafi FC",
+    "shortName": "Gaddafi FC",
+    "countryId": "country:uga",
+    "city": "Jinja",
+    "stadium": "Gaddafi Arena",
+    "capacity": 2000,
+    "founded": 2019,
+    "colors": {
+      "primary": "#008751",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-gaddafi-fc.png",
+    "reputation": 46,
+    "transferBudget": 245000,
+    "wageBudget": 670000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  },
+  {
+    "id": "club:uga-busoga-united",
+    "name": "Busoga United FC",
+    "shortName": "Busoga Utd",
+    "countryId": "country:uga",
+    "city": "Jinja",
+    "stadium": "FUFA Technical Centre",
+    "capacity": 2000,
+    "founded": 2012,
+    "colors": {
+      "primary": "#005BAC",
+      "secondary": "#FFFFFF"
+    },
+    "logo": "/assets/clubs/uga-busoga-united.jpg",
+    "reputation": 46,
+    "transferBudget": 245000,
+    "wageBudget": 670000,
+    "competitionId": "competition:uga-big-league",
+    "tier": 2,
+    "promotionHistory": []
+  }
+]
