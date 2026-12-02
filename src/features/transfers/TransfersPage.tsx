@@ -10,6 +10,7 @@ import { formatMoney, formatSeasonLabel } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
 import type { GameState, Season, Transfer, TransferType, TransferWindow } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
+import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferWindowStatus } from '../queries';
@@ -78,12 +79,26 @@ export function TransfersPage() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [clubId, setClubId] = useState('all');
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 200);
   const [page, setPage] = useState(1);
 
   const seasons = useMemo(
     () => [...(game?.seasons ?? [])].sort((a, b) => b.year - a.year || a.id.localeCompare(b.id)),
     [game?.seasons],
   );
+  const sortedTransfersBySeason = useMemo(() => {
+    const map = new Map<string, Transfer[]>();
+    for (const season of seasons) {
+      const sorted = [...season.transfers].sort((a, b) => (
+        // Off-season weeks 1–8 follow mid-season weeks 18–21.
+        Number(b.window === 'offseason') - Number(a.window === 'offseason')
+        || b.week - a.week
+        || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+      ));
+      map.set(season.id, sorted);
+    }
+    return map;
+  }, [seasons]);
   const clubs = useMemo(
     () => Object.values(game?.clubs ?? {}).sort((a, b) => a.name.localeCompare(b.name)),
     [game?.clubs],
@@ -139,45 +154,39 @@ export function TransfersPage() {
   }, [search, seasonId, windowFilter, typeFilter, clubId, seasons, game]);
   const rows = useMemo<TransferRow[]>(() => {
     if (!game) return [];
-    const query = normalizeText(search);
+    const query = normalizeText(debouncedSearch);
     const result: TransferRow[] = [];
 
     for (const season of seasons) {
       if (seasonId !== 'all' && season.id !== seasonId) continue;
-      const matching = season.transfers
-        .filter((transfer) => {
-          if (windowFilter !== 'all' && transfer.window !== windowFilter) return false;
-          if (typeFilter !== 'all' && transfer.type !== typeFilter) return false;
-          if (clubId !== 'all' && transfer.fromClubId !== clubId && transfer.toClubId !== clubId) {
-            return false;
-          }
-          if (query.length === 0) return true;
-
+      const list = sortedTransfersBySeason.get(season.id) ?? season.transfers;
+      for (let i = 0; i < list.length; i += 1) {
+        const transfer = list[i];
+        if (windowFilter !== 'all' && transfer.window !== windowFilter) continue;
+        if (typeFilter !== 'all' && transfer.type !== typeFilter) continue;
+        if (clubId !== 'all' && transfer.fromClubId !== clubId && transfer.toClubId !== clubId) {
+          continue;
+        }
+        if (query.length > 0) {
           const person = getTransferPerson(game, transfer);
-          const clubsText = [
-            getTransferClubName(game, transfer.fromClubId),
-            getTransferClubName(game, transfer.toClubId),
-          ].join(' ');
-          const ntNames = [transfer.fromNationalTeamId, transfer.toNationalTeamId]
-            .map((id) => {
-              const team = id ? game.nationalTeams?.[id] : undefined;
-              return team ? getCountryDisplay(game, team.countryId).name : '';
-            })
-            .join(' ');
-          return normalizeText(`${person.name} ${clubsText} ${ntNames}`).includes(query);
-        })
-        .sort((a, b) => (
-          // Off-season weeks 1–8 follow mid-season weeks 18–21.
-          Number(b.window === 'offseason') - Number(a.window === 'offseason')
-          || b.week - a.week
-          || a.id.localeCompare(b.id)
-        ));
-
-      for (const transfer of matching) result.push({ transfer, season });
+          const fromClub = getTransferClubName(game, transfer.fromClubId);
+          const toClub = getTransferClubName(game, transfer.toClubId);
+          let ntNames = '';
+          if (transfer.fromNationalTeamId || transfer.toNationalTeamId) {
+            const fromNt = transfer.fromNationalTeamId ? game.nationalTeams?.[transfer.fromNationalTeamId] : undefined;
+            const toNt = transfer.toNationalTeamId ? game.nationalTeams?.[transfer.toNationalTeamId] : undefined;
+            ntNames = `${fromNt ? getCountryDisplay(game, fromNt.countryId).name : ''} ${toNt ? getCountryDisplay(game, toNt.countryId).name : ''}`;
+          }
+          if (!normalizeText(`${person.name} ${fromClub} ${toClub} ${ntNames}`).includes(query)) {
+            continue;
+          }
+        }
+        result.push({ transfer, season });
+      }
     }
 
     return result;
-  }, [clubId, game, search, seasonId, seasons, typeFilter, windowFilter]);
+  }, [clubId, debouncedSearch, game, seasonId, seasons, sortedTransfersBySeason, typeFilter, windowFilter]);
 
   const totals = useMemo(() => {
     if (!game) return { totalFees: 0, playerTransfers: 0, loanCount: 0, transferCount: 0 };

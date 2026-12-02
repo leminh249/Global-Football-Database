@@ -172,22 +172,6 @@ export function selectNationalSquad(
   context?: CallUpScoreContext,
 ): PlayerId[] {
   const clampedTarget = Math.min(MAJOR_NT_SQUAD, Math.max(MIN_NT_SQUAD, targetSize));
-  const healthy = eligible.filter(
-    (p) => !p.retired && p.injury === null && !(excludeIds && excludeIds.has(p.id)),
-  );
-  if (healthy.length === 0) return [];
-
-  const scored = healthy
-    .map((player) => ({ player, score: computeCallUpScore(player, context) }))
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.player.id.localeCompare(b.player.id);
-    });
-
-  const byGroup: Record<PosGroup, typeof scored> = { GK: [], DEF: [], MID: [], FWD: [] };
-  for (const item of scored) {
-    byGroup[POSITION_GROUP[item.player.position]].push(item);
-  }
 
   // 23-man squads: 3 GK / 7 DF / 7 MF / 6 FW. Major finals (26) keep the
   // larger defensive and attacking bench: 3 / 8 / 8 / 7.
@@ -198,16 +182,60 @@ export function selectNationalSquad(
         ? { GK: 3, DEF: 7, MID: 7, FWD: 6 }
         : { GK: 3, DEF: 6, MID: 6, FWD: 6 };
 
+  interface ScoredCandidate {
+    player: Player;
+    score: number;
+  }
+
+  const isBetter = (a: ScoredCandidate, b: ScoredCandidate): boolean => (
+    a.score !== b.score ? a.score > b.score : a.player.id.localeCompare(b.player.id) < 0
+  );
+
+  const insertTop = (list: ScoredCandidate[], limit: number, item: ScoredCandidate): void => {
+    if (list.length >= limit) {
+      const worst = list[limit - 1];
+      if (item.score < worst.score) return;
+      if (item.score === worst.score && item.player.id.localeCompare(worst.player.id) >= 0) return;
+    }
+    let pos = list.length;
+    while (pos > 0 && isBetter(item, list[pos - 1])) pos -= 1;
+    list.splice(pos, 0, item);
+    if (list.length > limit) list.pop();
+  };
+
+  const byGroup: Record<PosGroup, ScoredCandidate[]> = { GK: [], DEF: [], MID: [], FWD: [] };
+  const overallTop: ScoredCandidate[] = [];
+
+  for (let i = 0; i < eligible.length; i += 1) {
+    const player = eligible[i];
+    if (player.retired || player.injury !== null || (excludeIds && excludeIds.has(player.id))) {
+      continue;
+    }
+    const score = computeCallUpScore(player, context);
+    const group = POSITION_GROUP[player.position];
+    const groupList = byGroup[group];
+    const groupLimit = quotas[group];
+    const fitsGroup = groupList.length < groupLimit || score >= groupList[groupLimit - 1].score;
+    const fitsOverall = overallTop.length < clampedTarget || score >= overallTop[clampedTarget - 1].score;
+    if (!fitsGroup && !fitsOverall) continue;
+    const item: ScoredCandidate = { player, score };
+    if (fitsGroup) insertTop(groupList, groupLimit, item);
+    if (fitsOverall) insertTop(overallTop, clampedTarget, item);
+  }
+
+  if (overallTop.length === 0) return [];
+
   const picked = new Set<PlayerId>();
   const result: PlayerId[] = [];
 
-  const takeFrom = (list: typeof scored, count: number) => {
+  const takeFrom = (list: ScoredCandidate[], count: number) => {
     let taken = 0;
-    for (const item of list) {
+    for (let i = 0; i < list.length; i += 1) {
       if (taken >= count || result.length >= clampedTarget) break;
-      if (picked.has(item.player.id)) continue;
-      picked.add(item.player.id);
-      result.push(item.player.id);
+      const id = list[i].player.id;
+      if (picked.has(id)) continue;
+      picked.add(id);
+      result.push(id);
       taken += 1;
     }
   };
@@ -219,7 +247,7 @@ export function selectNationalSquad(
 
   // Fill any remaining slots up to clampedTarget from highest-scoring remaining players
   if (result.length < clampedTarget) {
-    takeFrom(scored, clampedTarget - result.length);
+    takeFrom(overallTop, clampedTarget - result.length);
   }
 
   return result;

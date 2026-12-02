@@ -75,6 +75,19 @@ export function Combobox({
 
   const isAllSelected = value === allOptionValue || (!selectedOption && (!value || value === 'all'));
 
+  const normalizedHaystacks = useMemo(
+    () => options.map((opt) => {
+      const parts = [
+        opt.label,
+        opt.sublabel ?? '',
+        opt.group ?? '',
+        ...(opt.keywords ?? []),
+      ];
+      return normalizeText(parts.join(' '));
+    }),
+    [options],
+  );
+
   // Filtered options based on search query
   const filteredOptions = useMemo(() => {
     const trimmed = query.trim();
@@ -83,18 +96,20 @@ export function Combobox({
     }
     const tokens = normalizeText(trimmed).split(/\s+/).filter(Boolean);
     if (tokens.length === 0) return options;
-    return options.filter((opt) => {
-      const haystack = [
-        opt.label,
-        opt.sublabel ?? '',
-        opt.group ?? '',
-        ...(opt.keywords ?? []),
-      ]
-        .map(normalizeText)
-        .join(' ');
-      return tokens.every((token) => haystack.includes(token));
-    });
-  }, [options, query, isTyping]);
+    const matched: ComboboxOption[] = [];
+    for (let i = 0; i < options.length; i += 1) {
+      const haystack = normalizedHaystacks[i];
+      let ok = true;
+      for (let t = 0; t < tokens.length; t += 1) {
+        if (!haystack.includes(tokens[t])) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) matched.push(options[i]);
+    }
+    return matched;
+  }, [options, normalizedHaystacks, query, isTyping]);
 
   const showAllOptionInList = useMemo(() => {
     if (!allOptionLabel) return false;

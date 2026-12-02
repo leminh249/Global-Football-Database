@@ -23,6 +23,30 @@ export function formatRating(value: number): string {
 }
 
 export function getAge(birthDate: string, onDate: string): number {
+  if (
+    birthDate.length >= 10
+    && onDate.length >= 10
+    && birthDate.charCodeAt(4) === 45
+    && birthDate.charCodeAt(7) === 45
+    && onDate.charCodeAt(4) === 45
+    && onDate.charCodeAt(7) === 45
+  ) {
+    const by = (birthDate.charCodeAt(0) - 48) * 1000
+      + (birthDate.charCodeAt(1) - 48) * 100
+      + (birthDate.charCodeAt(2) - 48) * 10
+      + (birthDate.charCodeAt(3) - 48);
+    const bm = (birthDate.charCodeAt(5) - 48) * 10 + (birthDate.charCodeAt(6) - 48);
+    const bd = (birthDate.charCodeAt(8) - 48) * 10 + (birthDate.charCodeAt(9) - 48);
+    const oy = (onDate.charCodeAt(0) - 48) * 1000
+      + (onDate.charCodeAt(1) - 48) * 100
+      + (onDate.charCodeAt(2) - 48) * 10
+      + (onDate.charCodeAt(3) - 48);
+    const om = (onDate.charCodeAt(5) - 48) * 10 + (onDate.charCodeAt(6) - 48);
+    const od = (onDate.charCodeAt(8) - 48) * 10 + (onDate.charCodeAt(9) - 48);
+    let age = oy - by;
+    if (om < bm || (om === bm && od < bd)) age -= 1;
+    return age;
+  }
   const by = Number(birthDate.slice(0, 4));
   const bm = Number(birthDate.slice(5, 7));
   const bd = Number(birthDate.slice(8, 10));

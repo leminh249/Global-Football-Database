@@ -2,10 +2,12 @@ import type {
   Club,
   ClubId,
   CompetitionId,
+  CountryId,
   Fixture,
   GameState,
   Season,
 } from '../../domain/types';
+import { getMatchWinner } from '../match/knockout';
 import { weightedPick, type Rng } from '../rng';
 import { getWeekDate } from './calendar';
 import { CONFEDERATION_PYRAMIDS } from './continental';
@@ -438,24 +440,102 @@ function pickWeightedContenderPair(
   return { homeClubId: first.id, awayClubId: second.id };
 }
 
+interface SuperCupLookup {
+  tier1ByCountry: Map<CountryId, Club[]>;
+  prevFixturesByComp: Map<CompetitionId, Fixture[]> | null;
+}
+
+function buildSuperCupLookup(state: GameState, previousSeason?: Season): SuperCupLookup {
+  const tier1ByCountry = new Map<CountryId, Club[]>();
+  for (const id in state.clubs) {
+    const club = state.clubs[id];
+    if (club.tier !== 1) continue;
+    let list = tier1ByCountry.get(club.countryId);
+    if (!list) {
+      list = [];
+      tier1ByCountry.set(club.countryId, list);
+    }
+    list.push(club);
+  }
+  for (const list of tier1ByCountry.values()) {
+    list.sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+  }
+
+  let prevFixturesByComp: Map<CompetitionId, Fixture[]> | null = null;
+  if (previousSeason) {
+    prevFixturesByComp = new Map<CompetitionId, Fixture[]>();
+    const fixtures = previousSeason.fixtures;
+    for (let i = 0; i < fixtures.length; i += 1) {
+      const fixture = fixtures[i];
+      let list = prevFixturesByComp.get(fixture.competitionId);
+      if (!list) {
+        list = [];
+        prevFixturesByComp.set(fixture.competitionId, list);
+      }
+      list.push(fixture);
+    }
+  }
+  return { tier1ByCountry, prevFixturesByComp };
+}
+
+function getChampionFast(
+  state: GameState,
+  previousSeason: Season,
+  competitionId: CompetitionId,
+  lookup?: SuperCupLookup,
+): ClubId | null {
+  if (!lookup?.prevFixturesByComp) {
+    return getChampion(state, previousSeason.id, competitionId);
+  }
+  const competition = state.competitions[competitionId];
+  if (!competition) return null;
+  const fixtures = lookup.prevFixturesByComp.get(competitionId) ?? [];
+  if (competition.type !== 'league') {
+    if (previousSeason.continentalStages[competitionId] !== 'complete') return null;
+    const final = fixtures.find((fixture) => fixture.stage === 'final' && fixture.matchId !== null);
+    if (!final?.matchId) return null;
+    const match = previousSeason.matches[final.matchId];
+    return match ? getMatchWinner(match) : null;
+  }
+  if (fixtures.length === 0 || fixtures.some((fixture) => fixture.status !== 'completed')) {
+    return null;
+  }
+  return getCompetitionTable(previousSeason, competitionId)[0]?.clubId ?? null;
+}
+
 function defaultSuperCupPair(
   state: GameState,
   competitionId: CompetitionId,
   rng?: Rng,
+  lookup?: SuperCupLookup,
 ): { homeClubId: ClubId; awayClubId: ClubId } | null {
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
   if (conf) {
-    const countrySet = new Set(conf.countries);
-    const ranked = Object.values(state.clubs)
-      .filter((c) => countrySet.has(c.countryId) && c.tier === 1)
-      .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+    let ranked: Club[];
+    if (lookup) {
+      ranked = [];
+      for (let i = 0; i < conf.countries.length; i += 1) {
+        const list = lookup.tier1ByCountry.get(conf.countries[i]);
+        if (list) {
+          for (let j = 0; j < list.length; j += 1) ranked.push(list[j]);
+        }
+      }
+      ranked.sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+    } else {
+      const countrySet = new Set(conf.countries);
+      ranked = Object.values(state.clubs)
+        .filter((c) => countrySet.has(c.countryId) && c.tier === 1)
+        .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+    }
     return pickWeightedContenderPair(ranked.slice(0, 8), rng);
   }
   const comp = state.competitions[competitionId];
   if (comp?.countryId) {
-    const ranked = Object.values(state.clubs)
-      .filter((c) => c.countryId === comp.countryId && c.tier === 1)
-      .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
+    const ranked = lookup
+      ? (lookup.tier1ByCountry.get(comp.countryId) ?? [])
+      : Object.values(state.clubs)
+        .filter((c) => c.countryId === comp.countryId && c.tier === 1)
+        .sort((a, b) => b.reputation - a.reputation || a.id.localeCompare(b.id));
     return pickWeightedContenderPair(ranked.slice(0, 6), rng);
   }
   return null;
@@ -466,13 +546,14 @@ export function selectSuperCupParticipants(
   previousSeason: Season,
   competitionId: CompetitionId,
   rng?: Rng,
+  lookup?: SuperCupLookup,
 ): { homeClubId: ClubId; awayClubId: ClubId } | null {
-  const fallback = defaultSuperCupPair(state, competitionId, rng);
+  const fallback = defaultSuperCupPair(state, competitionId, rng, lookup);
 
   const conf = CONFEDERATION_PYRAMIDS.find((p) => p.superCup === competitionId);
   if (conf) {
-    const c1Champion = validClubId(state, getChampion(state, previousSeason.id, conf.c1));
-    const c2Champion = validClubId(state, getChampion(state, previousSeason.id, conf.c2));
+    const c1Champion = validClubId(state, getChampionFast(state, previousSeason, conf.c1, lookup));
+    const c2Champion = validClubId(state, getChampionFast(state, previousSeason, conf.c2, lookup));
 
     const homeClubId = c1Champion ?? fallback?.homeClubId ?? null;
     const awayClubId =
@@ -488,8 +569,8 @@ export function selectSuperCupParticipants(
   const leagueId = SUPER_CUP_LEAGUES[competitionId];
   const cupId = SUPER_CUP_CUPS[competitionId];
 
-  const leagueChampion = validClubId(state, leagueId ? getChampion(state, previousSeason.id, leagueId) : null);
-  const cupChampion = validClubId(state, cupId ? getChampion(state, previousSeason.id, cupId) : null);
+  const leagueChampion = validClubId(state, leagueId ? getChampionFast(state, previousSeason, leagueId, lookup) : null);
+  const cupChampion = validClubId(state, cupId ? getChampionFast(state, previousSeason, cupId, lookup) : null);
 
   const table = leagueId
     ? getCompetitionTable(previousSeason, leagueId).filter((row) => Boolean(state.clubs[row.clubId]))
@@ -544,15 +625,17 @@ export function initializeSuperCups(
   const season = state.seasons.find((s) => s.id === state.currentSeasonId);
   if (!season) throw new Error('Current season not found');
 
+  const lookup = buildSuperCupLookup(state, previousSeason);
+
   for (const cupId of ALL_SUPER_CUPS) {
     if (!state.competitions[cupId]) continue;
 
     let participants: { homeClubId: ClubId; awayClubId: ClubId } | null;
 
     if (!previousSeason) {
-      participants = defaultSuperCupPair(state, cupId, rng);
+      participants = defaultSuperCupPair(state, cupId, rng, lookup);
     } else {
-      participants = selectSuperCupParticipants(state, previousSeason, cupId, rng);
+      participants = selectSuperCupParticipants(state, previousSeason, cupId, rng, lookup);
     }
     if (
       !participants

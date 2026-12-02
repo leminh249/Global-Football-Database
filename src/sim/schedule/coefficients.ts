@@ -45,6 +45,67 @@ export interface LeagueCoefficientRow {
 
 const WINDOW_SEASONS = 5;
 
+let cachedContinentalCompIds: Set<CompetitionId> | null = null;
+
+function getContinentalCompIds(): Set<CompetitionId> {
+  if (!cachedContinentalCompIds) {
+    cachedContinentalCompIds = new Set<CompetitionId>(
+      CONFEDERATION_PYRAMIDS.flatMap((pyramid) => [pyramid.c1, pyramid.c2, pyramid.c3]),
+    );
+  }
+  return cachedContinentalCompIds;
+}
+
+interface ContinentalSeasonIndex {
+  fixtureCount: number;
+  matchCount: number;
+  matchesByComp: Map<CompetitionId, Season['matches'][string][]>;
+  fixtureByMatchId: Map<string, Season['fixtures'][number]>;
+}
+
+const continentalSeasonCache = new WeakMap<Season, ContinentalSeasonIndex>();
+
+function getContinentalSeasonIndex(season: Season): ContinentalSeasonIndex {
+  const fixtureCount = season.fixtures.length;
+  let matchCount = 0;
+  for (const _ in season.matches) matchCount += 1;
+
+  const cached = continentalSeasonCache.get(season);
+  if (cached && cached.fixtureCount === fixtureCount && cached.matchCount === matchCount) {
+    return cached;
+  }
+
+  const continentalIds = getContinentalCompIds();
+  const fixtureByMatchId = new Map<string, Season['fixtures'][number]>();
+  for (let i = 0; i < fixtureCount; i += 1) {
+    const fixture = season.fixtures[i];
+    if (fixture.matchId && continentalIds.has(fixture.competitionId)) {
+      fixtureByMatchId.set(fixture.matchId, fixture);
+    }
+  }
+
+  const matchesByComp = new Map<CompetitionId, Season['matches'][string][]>();
+  for (const matchId in season.matches) {
+    const match = season.matches[matchId];
+    if (!continentalIds.has(match.competitionId)) continue;
+    let list = matchesByComp.get(match.competitionId);
+    if (!list) {
+      list = [];
+      matchesByComp.set(match.competitionId, list);
+    }
+    list.push(match);
+  }
+
+  const index: ContinentalSeasonIndex = {
+    fixtureCount,
+    matchCount,
+    matchesByComp,
+    fixtureByMatchId,
+  };
+  continentalSeasonCache.set(season, index);
+  return index;
+}
+
 function baselineSeasonPoints(
   country: Country | undefined,
   leagueClubs: Club[],
@@ -108,10 +169,7 @@ function computeSeasonEarnedPoints(
     { compId: config.c3, tier: 'c3' },
   ];
 
-  const fixtureByMatchId = new Map<string, Season['fixtures'][number]>();
-  for (const fixture of season.fixtures) {
-    if (fixture.matchId) fixtureByMatchId.set(fixture.matchId, fixture);
-  }
+  const { fixtureByMatchId, matchesByComp } = getContinentalSeasonIndex(season);
 
   for (const { compId, tier } of tiers) {
     const weights = tierWeights(tier);
@@ -136,8 +194,10 @@ function computeSeasonEarnedPoints(
       }
     };
 
-    for (const match of Object.values(season.matches)) {
-      if (match.competitionId !== compId) continue;
+    const compMatches = matchesByComp.get(compId);
+    if (!compMatches) continue;
+    for (let i = 0; i < compMatches.length; i += 1) {
+      const match = compMatches[i];
       const fixture = fixtureByMatchId.get(match.id);
       const stage = fixture?.stage ?? 'league_phase';
       const isQual = stage === 'preliminary';

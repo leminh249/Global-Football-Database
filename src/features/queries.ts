@@ -797,6 +797,10 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
     set.add(ntId);
   };
 
+  const goalsByPlayer = new Map<PlayerId, number>();
+  const assistsByPlayer = new Map<PlayerId, number>();
+  const seenInSide = new Set<PlayerId>();
+
   for (const season of state.seasons) {
     for (const matchId in season.matches) {
       const match = season.matches[matchId];
@@ -807,9 +811,11 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
       const parsedYear = Number(match.date.slice(0, 4));
       const calendarYear = Number.isFinite(parsedYear) && parsedYear > 0 ? parsedYear : season.year;
 
-      const goalsByPlayer = new Map<PlayerId, number>();
-      const assistsByPlayer = new Map<PlayerId, number>();
-      for (const event of match.events) {
+      goalsByPlayer.clear();
+      assistsByPlayer.clear();
+      const events = match.events;
+      for (let i = 0; i < events.length; i += 1) {
+        const event = events[i];
         if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
         if (event.playerId) {
           goalsByPlayer.set(event.playerId, (goalsByPlayer.get(event.playerId) ?? 0) + 1);
@@ -841,7 +847,7 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
           addStaffTeam(coachB, ntId);
         }
 
-        const seenInSide = new Set<PlayerId>();
+        seenInSide.clear();
         const recordPlayer = (playerId: PlayerId) => {
           if (seenInSide.has(playerId)) return;
           seenInSide.add(playerId);
@@ -1013,22 +1019,27 @@ function buildInternationalIndex(state: GameState): InternationalIndex {
 
   const playerYears = new Map<PlayerId, PlayerInternationalYearRow[]>();
   for (const [playerId, byYear] of yearBuckets) {
+    if (byYear.size === 1) {
+      playerYears.set(playerId, [byYear.values().next().value!]);
+      continue;
+    }
     const rows = [...byYear.values()].sort((a, b) => (
       b.year - a.year
       || (a.tier === b.tier ? 0 : a.tier === 'senior' ? -1 : 1)
-      || a.nationalTeamId.localeCompare(b.nationalTeamId)
+      || (a.nationalTeamId < b.nationalTeamId ? -1 : a.nationalTeamId > b.nationalTeamId ? 1 : 0)
     ));
     playerYears.set(playerId, rows);
   }
 
-  const sortTeamIds = (set: Set<NationalTeamId>): NationalTeamId[] => (
-    [...set].sort((a, b) => {
+  const sortTeamIds = (set: Set<NationalTeamId>): NationalTeamId[] => {
+    if (set.size === 1) return [set.values().next().value!];
+    return [...set].sort((a, b) => {
       const tierA = tierForNationalTeam(state, a);
       const tierB = tierForNationalTeam(state, b);
       if (tierA !== tierB) return tierA === 'senior' ? -1 : 1;
-      return a.localeCompare(b);
-    })
-  );
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+  };
 
   const playerTeamIds = new Map<PlayerId, NationalTeamId[]>();
   for (const [playerId, set] of playerTeamSets) {

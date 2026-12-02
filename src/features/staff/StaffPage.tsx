@@ -17,12 +17,14 @@ import { getStaffOverallRating } from '../../domain/ratings';
 import { currentSeason, getActiveNationalTeamId } from '../../domain/selectors';
 import type { Staff } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
+import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
 import { getStaffNationalHonors, getStaffNationalTeamIds } from '../queries';
 import { getAgeInSeason } from '../season';
 
 const PAGE_SIZE = 50;
+const compareStaffNames = new Intl.Collator().compare;
 
 function roleLabel(role: 'head_coach' | 'assistant'): string {
   return role === 'head_coach' ? 'Head coach' : 'Assistant';
@@ -31,6 +33,7 @@ function roleLabel(role: 'head_coach' | 'assistant'): string {
 export function StaffPage() {
   const game = useCareerStore((state) => state.career);
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 200);
   const [clubId, setClubId] = useState('all');
   const [nationalTeamId, setNationalTeamId] = useState('all');
   const [role, setRole] = useState('all');
@@ -135,42 +138,62 @@ export function StaffPage() {
     return list;
   }, [search, clubId, nationalTeamId, role, nationalityId, game]);
 
+  const activeStaffSorted = useMemo<Staff[]>(() => {
+    if (!game) return [];
+    const active: Array<{ member: Staff; rating: number }> = [];
+    for (const id in game.staff) {
+      const member = game.staff[id];
+      if (!member.retired) {
+        active.push({ member, rating: getStaffOverallRating(member) });
+      }
+    }
+    active.sort(
+      (a, b) =>
+        b.rating - a.rating
+        || compareStaffNames(a.member.displayName, b.member.displayName)
+        || (a.member.id < b.member.id ? -1 : a.member.id > b.member.id ? 1 : 0),
+    );
+    return active.map((item) => item.member);
+  }, [game]);
+
   const rows = useMemo<Staff[]>(() => {
     if (!game) return [];
-    const query = normalizeText(search.trim());
+    const query = normalizeText(debouncedSearch.trim());
     const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
 
-    return Object.values(game.staff)
-      .filter((member) => {
-        if (member.retired) return false;
-        if (clubId !== 'all' && member.clubId !== clubId) return false;
-        if (nationalTeamId !== 'all' && !getStaffNationalTeamIds(game, member.id).includes(nationalTeamId)) {
-          return false;
-        }
-        if (role !== 'all' && member.role !== role) return false;
-        if (nationalityId !== 'all' && member.nationalityId !== nationalityId) return false;
-        if (queryTokens.length > 0) {
-          const club = member.clubId ? game.clubs[member.clubId] : null;
-          const country = member.nationalityId ? game.countries[member.nationalityId] : null;
-          const ntNames = getStaffNationalTeamIds(game, member.id)
-            .map((ntId) => normalizeText(getClubDisplay(game, ntId).name))
-            .join(' ');
-          const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)} ${club ? normalizeText(club.name) : ''} ${ntNames} ${country ? normalizeText(country.name) : ''} ${roleLabel(member.role).toLowerCase()}`;
-          if (!queryTokens.every((token) => haystack.includes(token))) return false;
-        }
-        return true;
-      })
-      .sort(
-        (a, b) =>
-          getStaffOverallRating(b) - getStaffOverallRating(a)
-          || a.displayName.localeCompare(b.displayName)
-          || a.id.localeCompare(b.id),
-      );
-  }, [clubId, game, nationalTeamId, nationalityId, role, search]);
+    if (
+      clubId === 'all'
+      && nationalTeamId === 'all'
+      && role === 'all'
+      && nationalityId === 'all'
+      && queryTokens.length === 0
+    ) {
+      return activeStaffSorted;
+    }
+
+    return activeStaffSorted.filter((member) => {
+      if (clubId !== 'all' && member.clubId !== clubId) return false;
+      if (nationalTeamId !== 'all' && !getStaffNationalTeamIds(game, member.id).includes(nationalTeamId)) {
+        return false;
+      }
+      if (role !== 'all' && member.role !== role) return false;
+      if (nationalityId !== 'all' && member.nationalityId !== nationalityId) return false;
+      if (queryTokens.length > 0) {
+        const club = member.clubId ? game.clubs[member.clubId] : null;
+        const country = member.nationalityId ? game.countries[member.nationalityId] : null;
+        const ntNames = getStaffNationalTeamIds(game, member.id)
+          .map((ntId) => normalizeText(getClubDisplay(game, ntId).name))
+          .join(' ');
+        const haystack = `${normalizeText(member.displayName)} ${normalizeText(member.fullName)} ${club ? normalizeText(club.name) : ''} ${ntNames} ${country ? normalizeText(country.name) : ''} ${roleLabel(member.role).toLowerCase()}`;
+        if (!queryTokens.every((token) => haystack.includes(token))) return false;
+      }
+      return true;
+    });
+  }, [activeStaffSorted, clubId, debouncedSearch, game, nationalTeamId, nationalityId, role]);
 
   if (!game || !season) return null;
 
-  const totalActive = Object.values(game.staff).filter((member) => !member.retired).length;
+  const totalActive = activeStaffSorted.length;
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
   const pageRows = rows.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
