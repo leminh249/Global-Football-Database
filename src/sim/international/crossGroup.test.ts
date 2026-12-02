@@ -193,4 +193,29 @@ describe('sim/international/crossGroup', () => {
 
     expect(rankTeamsByGroupTier(standings)).toEqual(['b1', 'a1', 'b2', 'a2']);
   });
+
+  it('distinguishes direct qualifying slots from play-off slots while skipping excluded hosts', () => {
+    const standings: Standing[] = [
+      row('host', 'A', 6, 18, 15, 2),
+      row('a2', 'A', 6, 9, 8, 7),
+      row('b1', 'B', 6, 16, 12, 3),
+      row('b2', 'B', 6, 8, 7, 8),
+      row('c1', 'C', 6, 15, 11, 4),
+      row('c2', 'C', 6, 7, 6, 8),
+      row('d1', 'D', 6, 12, 9, 5),
+      row('d2', 'D', 6, 6, 5, 9),
+      row('e1', 'E', 6, 10, 7, 6),
+      row('e2', 'E', 6, 5, 4, 9),
+    ];
+
+    // 2 direct + 1 play-off among non-host group winners
+    const rows = getBestRankedTierRows(standings, 0, 2, new Set(['host']), undefined, 1);
+    expect(rows.map((r) => ({ id: r.clubId, excluded: r.excluded, qualified: r.qualified, playoff: r.playoff }))).toEqual([
+      { id: 'host', excluded: true, qualified: false, playoff: false },
+      { id: 'b1', excluded: false, qualified: true, playoff: false },
+      { id: 'c1', excluded: false, qualified: true, playoff: false },
+      { id: 'd1', excluded: false, qualified: false, playoff: true },
+      { id: 'e1', excluded: false, qualified: false, playoff: false },
+    ]);
+  });
 });

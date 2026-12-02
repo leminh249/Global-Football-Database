@@ -244,4 +244,152 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     expect(screen.getByText(/weakest/i)).toBeInTheDocument();
     ofcQView.unmount();
   });
+
+  it('shows the Round 1 Group Leaders comparison table with Qualified vs Play-off badges and keeps Copa America copy accurate', () => {
+    const jpn = makeCountry({ id: 'country:jpn', name: 'Japan', code: 'JPN', confederation: 'AFC' });
+    const kor = makeCountry({ id: 'country:kor', name: 'South Korea', code: 'KOR', confederation: 'AFC' });
+    const irn = makeCountry({ id: 'country:irn', name: 'Iran', code: 'IRN', confederation: 'AFC' });
+    const aus = makeCountry({ id: 'country:aus', name: 'Australia', code: 'AUS', confederation: 'AFC' });
+    const ksa = makeCountry({ id: 'country:ksa', name: 'Saudi Arabia', code: 'KSA', confederation: 'AFC' });
+    const vie = makeCountry({ id: 'country:vie', name: 'Vietnam', code: 'VIE', confederation: 'AFC' });
+    const fra = makeCountry({ id: 'country:fra', name: 'France', code: 'FRA', confederation: 'UEFA' });
+    const allCountries = [jpn, kor, irn, aus, ksa, vie, fra];
+    const nationalTeams = Object.fromEntries(allCountries.map((c, idx) => {
+      const nt = makeNt(c.id, idx + 1);
+      return [nt.id, nt];
+    }));
+    const afcIds = allCountries.slice(0, 6).map((c) => `nt:senior:${c.id}`);
+    const groups: Record<string, string[]> = {
+      A: [afcIds[0]], B: [afcIds[1]], C: [afcIds[2]], D: [afcIds[3]], E: [afcIds[4]], F: [afcIds[5]],
+    };
+    const standings = afcIds.map((id, idx) => makeStanding({
+      competitionId: 'competition:wcq-afc',
+      clubId: id,
+      group: String.fromCharCode(65 + idx),
+      played: 2,
+      points: 6 - idx,
+      goalsFor: 6 - idx,
+      goalsAgainst: 1,
+    }));
+    const season = makeSeason({
+      id: '2025-26',
+      year: 2025,
+      standings: { 'competition:wcq-afc': standings },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: Object.fromEntries(allCountries.map((c) => [c.id, c])),
+        competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+        nationalTeams,
+        seasons: [season],
+        currentSeasonId: season.id,
+        internationalCycle: {
+          targetWorldCupYear: 2026,
+          worldCupHostId: `nt:senior:${fra.id}`,
+          worldCupHostIds: [`nt:senior:${fra.id}`],
+          lastHostConfederationIndex: 0,
+          qualifierStandings: { 'competition:wcq-afc': standings },
+          qualifierGroups: { 'competition:wcq-afc': groups },
+          qualifierRound1Groups: { 'competition:wcq-afc': groups },
+          qualifierRound1Standings: { 'competition:wcq-afc': standings },
+          qualifierStage: { 'competition:wcq-afc': 'round1' },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    const afcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    // 5th-placed group winner (Saudi Arabia) must show Play-off badge in the comparison table
+    const comparisonTable = screen.getByRole('table', { name: /group winners/i });
+    expect(comparisonTable).toHaveTextContent('Qualified');
+    expect(comparisonTable).toHaveTextContent('Play-off');
+    afcView.unmount();
+
+    // Copa America Qualification tab must describe 10 CONMEBOL teams only (no stale 16-team guest copy)
+    const copaView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:conmebol-copa-america']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.queryByText(/16 teams/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/2 groups of 5/i)).toBeInTheDocument();
+    copaView.unmount();
+  });
+
+  it('does not bleed active 2030 cycle Round 2 standings onto a historical 2025-26 WCQ season', () => {
+    const jpn = makeCountry({ id: 'country:jpn', name: 'Japan', code: 'JPN', confederation: 'AFC' });
+    const vie = makeCountry({ id: 'country:vie', name: 'Vietnam', code: 'VIE', confederation: 'AFC' });
+    const ntJpn = makeNt('country:jpn', 15);
+    const ntVie = makeNt('country:vie', 95);
+    const oldSeason = makeSeason({
+      id: '2025-26',
+      year: 2025,
+      standings: {
+        'competition:wcq-afc': [
+          makeStanding({ competitionId: 'competition:wcq-afc', clubId: ntVie.id, group: 'A', played: 6, points: 15 }),
+        ],
+      },
+    });
+    const activeSeason = makeSeason({
+      id: '2028-29',
+      year: 2028,
+      standings: {
+        'competition:wcq-afc': [
+          makeStanding({ competitionId: 'competition:wcq-afc', clubId: ntJpn.id, group: 'A', played: 4, points: 12 }),
+        ],
+      },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [jpn.id]: jpn, [vie.id]: vie },
+        competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+        nationalTeams: { [ntJpn.id]: ntJpn, [ntVie.id]: ntVie },
+        seasons: [oldSeason, activeSeason],
+        currentSeasonId: activeSeason.id,
+        internationalCycle: {
+          targetWorldCupYear: 2030,
+          worldCupHostId: null,
+          worldCupHostIds: [],
+          lastHostConfederationIndex: -1,
+          qualifierStandings: {},
+          qualifierGroups: {},
+          qualifierStage: { 'competition:wcq-afc': 'round2' },
+          qualifierRound2Groups: { 'competition:wcq-afc': { A: [ntJpn.id] } },
+          qualifierRound2Standings: {
+            'competition:wcq-afc': [
+              makeStanding({ competitionId: 'competition:wcq-afc', clubId: ntJpn.id, group: 'A', played: 4, points: 12 }),
+            ],
+          },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc?season=2025-26']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Vietnam')).toBeInTheDocument();
+    expect(screen.queryByText('Japan')).not.toBeInTheDocument();
+  });
 });

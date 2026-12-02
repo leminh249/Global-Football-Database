@@ -1121,4 +1121,45 @@ describe('sim/international/tournaments early draw', () => {
       expect(wcSet.has(pid), `EAFF fallback player ${pid} must never come from locked 26-man WC squad`).toBe(false);
     }
   });
+
+  it('guarantees at least 1 and at most 2 UEFA teams in every 32-team FIFA World Cup group (2022 FIFA draw rule)', () => {
+    for (let s = 0; s < 30; s += 1) {
+      const state = makeTournamentState(2025, 211);
+      const season = state.seasons[0];
+      revealSummerTournamentDraws(state, season, createRng(`wc-uefa-min1-${s}`));
+      const draw = season.tournamentDraws!['competition:fifa-world-cup'];
+      expect(draw).toBeDefined();
+      for (const [groupName, members] of Object.entries(draw.groups)) {
+        const uefaCount = members.filter(
+          (id) => state.countries[state.nationalTeams![id].countryId].confederation === 'UEFA',
+        ).length;
+        expect(uefaCount, `seed=${s} group=${groupName}`).toBeGreaterThanOrEqual(1);
+        expect(uefaCount, `seed=${s} group=${groupName}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+
+  it('retains intercontinental play-off winners in the World Cup draw even if hosts are selected on demand', () => {
+    const state = makeTournamentState(2025, 211);
+    const season = state.seasons[0];
+    const ofcTeam = 'nt:senior:country:nzl';
+    const afcTeam = 'nt:senior:country:aus';
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: 0, // next host confed is CONMEBOL
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [ofcTeam, afcTeam],
+      playoffWinners: [ofcTeam, afcTeam],
+      completedTournaments: {},
+    };
+    revealSummerTournamentDraws(state, season, createRng('wc-keep-playoff-winners'));
+    const draw = season.tournamentDraws!['competition:fifa-world-cup'];
+    const field = Object.values(draw.groups).flat();
+    expect(field).toHaveLength(32);
+    expect(field).toContain(ofcTeam);
+    expect(field).toContain(afcTeam);
+  });
 });

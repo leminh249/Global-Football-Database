@@ -408,25 +408,49 @@ function drawWorldCupGroups(
     groups[groupKeys[hostIds.length + i]].push(shuffledP1[i]);
   }
 
-  // Draw Pots 2, 3, 4 with backtracking to satisfy FIFA confederation constraints
-  for (const pot of [pot2, pot3, pot4]) {
-    const shuffledPot = rng.shuffle(pot);
-    const assignment: Array<NationalTeamId | null> = new Array(8).fill(null);
+  const remainingPots = [pot2, pot3, pot4];
+  const totalUefaCount = teams.filter((id) => confedOf(state, id) === 'UEFA').length;
+  const enforceMinOneUefa = totalUefaCount >= 8;
 
-    const solve = (teamIdx: number): boolean => {
-      if (teamIdx >= shuffledPot.length) return true;
+  // Draw Pots 2, 3, 4 with backtracking to satisfy FIFA confederation constraints
+  // (max 1 per non-UEFA confederation; min 1 and max 2 UEFA per group when >= 8 UEFA teams qualify)
+  for (let potIdx = 0; potIdx < remainingPots.length; potIdx += 1) {
+    const pot = remainingPots[potIdx];
+    const futureUefa = remainingPots
+      .slice(potIdx + 1)
+      .reduce((sum, p) => sum + p.filter((id) => confedOf(state, id) === 'UEFA').length, 0);
+    const shuffledPot = rng.shuffle(pot);
+    const uefaSuffix = new Array<number>(shuffledPot.length + 1).fill(0);
+    for (let i = shuffledPot.length - 1; i >= 0; i -= 1) {
+      uefaSuffix[i] = uefaSuffix[i + 1] + (confedOf(state, shuffledPot[i]) === 'UEFA' ? 1 : 0);
+    }
+    const assignment: Array<NationalTeamId | null> = new Array(8).fill(null);
+    const initialZeroUefa = groupKeys.filter(
+      (k) => !groups[k].some((id) => confedOf(state, id) === 'UEFA'),
+    ).length;
+
+    const solve = (teamIdx: number, zeroUefaGroups: number): boolean => {
+      if (teamIdx >= shuffledPot.length) {
+        return !enforceMinOneUefa || futureUefa >= zeroUefaGroups;
+      }
       const teamId = shuffledPot[teamIdx];
+      const isUefa = confedOf(state, teamId) === 'UEFA';
+      const remainingUefaAfter = futureUefa + uefaSuffix[teamIdx + 1];
       for (let gIdx = 0; gIdx < 8; gIdx += 1) {
         if (assignment[gIdx] !== null) continue;
-        if (!canPlaceInWorldCupGroup(state, groups[groupKeys[gIdx]], teamId)) continue;
+        const groupMembers = groups[groupKeys[gIdx]];
+        if (!canPlaceInWorldCupGroup(state, groupMembers, teamId)) continue;
+        const groupHasUefa = groupMembers.some((id) => confedOf(state, id) === 'UEFA');
+        const nextZeroUefa = isUefa && !groupHasUefa ? zeroUefaGroups - 1 : zeroUefaGroups;
+        if (enforceMinOneUefa && remainingUefaAfter < nextZeroUefa) continue;
         assignment[gIdx] = teamId;
-        if (solve(teamIdx + 1)) return true;
+        if (solve(teamIdx + 1, nextZeroUefa)) return true;
         assignment[gIdx] = null;
       }
       return false;
     };
 
-    if (solve(0)) {
+    if (solve(0, initialZeroUefa)) {
       for (let gIdx = 0; gIdx < 8; gIdx += 1) {
         if (assignment[gIdx]) groups[groupKeys[gIdx]].push(assignment[gIdx]!);
       }
@@ -851,19 +875,21 @@ export function revealSummerTournamentDraws(
       if (participants.length < 4) continue;
       hosts = resolved.hostIds.filter((id) => participants.includes(id));
     } else {
-      participants = selectParticipants(state, season, spec);
-      if (participants.length < 4) continue;
       if (spec.kind === 'world_cup') {
         hosts = getWorldCupHostIds(state).filter((id) => state.nationalTeams?.[id]?.active);
         if (hosts.length === 0) {
           hosts = selectWorldCupHosts(state, summerYear, rng)
             .filter((id) => state.nationalTeams?.[id]?.active);
         }
+        participants = selectParticipants(state, season, spec);
+        if (participants.length < 4) continue;
         const hostSet = new Set(hosts);
         participants = [...hosts, ...participants.filter((id) => !hostSet.has(id))]
           .slice(0, participants.length);
         hosts = hosts.filter((id) => participants.includes(id));
       } else {
+        participants = selectParticipants(state, season, spec);
+        if (participants.length < 4) continue;
         hosts = getSummerTournamentHostIds(state, season, spec);
       }
     }
@@ -920,6 +946,12 @@ export function initializeSummerTournaments(
         const resolved = resolveU20WorldCupParticipants(state, summerYear, rng);
         participants = resolved.participants;
         u20HostIds = resolved.hostIds;
+      } else if (spec.kind === 'world_cup') {
+        const existingHosts = getWorldCupHostIds(state).filter((id) => state.nationalTeams?.[id]?.active);
+        if (existingHosts.length === 0) {
+          selectWorldCupHosts(state, summerYear, rng);
+        }
+        participants = selectParticipants(state, season, spec);
       } else {
         participants = selectParticipants(state, season, spec);
       }

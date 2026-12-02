@@ -224,7 +224,7 @@ function buildConfederationSteps(
       {
         title: 'Round 2 · Play-off Paths',
         subtitle: `${playoffSpots} seeded 4-team paths · Single-leg SF & Final`,
-        detail: `Next ${playoffSpots * 4} nations are seeded across ${playoffSpots} paths (Pot 1–4). Each path winner claims a World Cup berth.`,
+        detail: `Group runners-up plus the best UEFA Nations League group winners outside the top two (${playoffSpots * 4} nations) are seeded across ${playoffSpots} paths (Pot 1–4). Each path winner claims a World Cup berth.`,
         status: r2Status,
       },
       {
@@ -273,7 +273,7 @@ function buildConfederationSteps(
       {
         title: 'Round 1 · Group Stage',
         subtitle: `${r1GroupCount || 6} groups · Single round-robin`,
-        detail: 'Group winners plus best runners-up (8 non-host nations) advance to the Final Round. Top 16 qualify for the Gold Cup; top 6 earn Copa América guest spots.',
+        detail: 'Group winners plus best runners-up (8 non-host nations) advance to the Final Round. Top 16 qualify for the Gold Cup.',
         status: r1Status,
       },
       {
@@ -611,9 +611,6 @@ export function QualificationPathwayPanel({
               </div>
               <p className="text-xs leading-5 text-[var(--muted)]">
                 World Cup hosts still play Round 1 so they can earn their continental championship berth.
-                {wcqConf === 'CONCACAF'
-                  ? ' The top 6 CONCACAF teams from Round 1 also earn guest invitations to Copa América.'
-                  : ''}
               </p>
             </div>
             <Link
@@ -653,7 +650,7 @@ export function QualificationPathwayPanel({
               </h4>
               <p className="text-xs leading-5 text-[var(--muted)]">
                 {contConf === 'CONMEBOL'
-                  ? 'All 10 CONMEBOL nations qualify automatically, joined by the top 6 CONCACAF nations from CONCACAF Round 1 as guests (16 teams total).'
+                  ? 'All 10 CONMEBOL nations qualify automatically for Copa América (no guest nations).'
                   : `All active ${contConf} nations (including any World Cup hosts) compete in Round 1. Cross-group rankings determine the top ${contMeta.targetTeams} qualifiers.`}
               </p>
               <Link
@@ -682,17 +679,10 @@ export function QualificationPathwayPanel({
                   ? '6 groups of 4 teams. Top 2 per group plus the 4 best third-placed teams advance to the Round of 16.'
                   : competition.teamCount === 16
                     ? '4 groups of 4 teams. Top 2 per group advance to the Quarter-finals.'
-                    : '2 groups of 4 teams. Top 2 per group advance to the Semi-finals.'}
+                    : competition.teamCount === 10
+                      ? '2 groups of 5 teams. Top 2 per group advance to the Semi-finals.'
+                      : '2 groups of 4 teams. Top 2 per group advance to the Semi-finals.'}
               </p>
-              {contConf === 'CONMEBOL' ? (
-                <Link
-                  to="/competitions/competition:wcq-concacaf"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
-                >
-                  View CONCACAF guest qualifiers
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              ) : null}
             </div>
           </div>
         </Card>

@@ -131,6 +131,7 @@ export {
   getQualifierDetailedStatuses,
   getQualifierTeamStatuses,
   getWcqBestRankedSpec,
+  getWcqBestRankedSpecs,
   getWcqRound1Fixtures,
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,

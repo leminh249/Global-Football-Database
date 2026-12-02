@@ -34,7 +34,7 @@ import {
   getBestRankedTierRows,
   getNationsLeaguePositionZone,
   getQualifierDetailedStatuses,
-  getWcqBestRankedSpec,
+  getWcqBestRankedSpecs,
   getWcqRound1Fixtures,
   getWorldCupHostIds,
   getSummerTournamentsForYear,
@@ -238,11 +238,13 @@ function BestRankedTableCard({
   title,
   rows,
   qualificationLabel,
+  playoffLabel = 'Play-off',
 }: {
   game: GameState;
   title: string;
   rows: BestRankedRow[];
   qualificationLabel: string;
+  playoffLabel?: string;
 }) {
   if (rows.length === 0) return null;
   const hostSet = new Set(getWorldCupHostIds(game));
@@ -318,6 +320,7 @@ function BestRankedTableCard({
             : <Badge tone="success">Group Winner</Badge>;
         }
         if (row.qualified) return <Badge tone="success">{qualificationLabel}</Badge>;
+        if (row.playoff) return <Badge tone="warning">{playoffLabel}</Badge>;
         return <span className="text-xs text-[var(--muted)]">—</span>;
       },
     },
@@ -360,9 +363,13 @@ function TablePanel({
   );
 
   const isConfedQualifier = competition.format === 'wc_qualifier';
+  const isActiveCycleSeason = !game.internationalCycle || (
+    season.year >= game.internationalCycle.targetWorldCupYear - 3
+    && season.year < game.internationalCycle.targetWorldCupYear
+  );
   const wcqBracketSeason: Season = useMemo(() => {
     const cycle = game.internationalCycle;
-    if (!isConfedQualifier || !cycle) return season;
+    if (!isConfedQualifier || !cycle || !isActiveCycleSeason) return season;
     const firstYear = cycle.targetWorldCupYear - 3;
     const cycleSeasons = game.seasons.filter(
       (s) => s.year >= firstYear && s.year < cycle.targetWorldCupYear,
@@ -395,7 +402,7 @@ function TablePanel({
       ],
       matches: mergedMatches,
     };
-  }, [game.internationalCycle, game.seasons, isConfedQualifier, competition.id, season]);
+  }, [game.internationalCycle, game.seasons, isActiveCycleSeason, isConfedQualifier, competition.id, season]);
 
   if (competition.type === 'cup') {
     return (
@@ -426,18 +433,18 @@ function TablePanel({
       competition.type === 'international_nations_league' || competition.format === 'nations_league';
 
     const cycle = game.internationalCycle;
-    const r2Standings = isConfedQualifier
+    const r2Standings = isConfedQualifier && isActiveCycleSeason
       ? (cycle?.qualifierRound2Standings?.[competition.id] ?? [])
       : [];
-    const hasRound2Groups = isConfedQualifier && r2Standings.length > 0;
+    const hasRound2Groups = isConfedQualifier && isActiveCycleSeason && r2Standings.length > 0;
     const r1Standings = isConfedQualifier
       ? (hasRound2Groups
           ? (cycle?.qualifierRound1Standings?.[competition.id] ?? [])
-          : (season.standings[competition.id] ?? cycle?.qualifierRound1Standings?.[competition.id] ?? []))
+          : (season.standings[competition.id] ?? (isActiveCycleSeason ? cycle?.qualifierRound1Standings?.[competition.id] : undefined) ?? []))
       : [];
     const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? (wcqRoundChoice ?? 2) : 1;
 
-    const qualifierDetailedStatuses = isConfedQualifier
+    const qualifierDetailedStatuses = isConfedQualifier && isActiveCycleSeason
       ? getQualifierDetailedStatuses(game, season, competition.id, activeWcqRound)
       : null;
 
@@ -486,21 +493,25 @@ function TablePanel({
         : [],
     );
 
-    const wcqBestSpec = isConfedQualifier
-      ? getWcqBestRankedSpec(game, competition.id, activeWcqRound)
-      : null;
-    const wcqR1Fixtures = isConfedQualifier && activeWcqRound === 1
+    const wcqBestSpecs = isConfedQualifier && isActiveCycleSeason
+      ? getWcqBestRankedSpecs(game, competition.id, activeWcqRound)
+      : [];
+    const wcqR1Fixtures = isConfedQualifier && isActiveCycleSeason && activeWcqRound === 1
       ? getWcqRound1Fixtures(game, competition.id)
       : undefined;
-    const wcqBestRows = wcqBestSpec
-      ? getBestRankedTierRows(
+    const wcqBestTables = wcqBestSpecs
+      .map((spec) => ({
+        spec,
+        rows: getBestRankedTierRows(
           allStandings,
-          wcqBestSpec.tierIndex,
-          wcqBestSpec.qualifyingCount,
-          wcqBestSpec.excludedTeamIds,
+          spec.tierIndex,
+          spec.qualifyingCount,
+          spec.excludedTeamIds,
           wcqR1Fixtures,
-        )
-      : [];
+          spec.playoffCount ?? 0,
+        ),
+      }))
+      .filter((entry) => entry.rows.length > 0);
 
     const hasWcqKnockoutFixtures = isConfedQualifier && wcqBracketSeason.fixtures.some(
       (f) =>
@@ -720,14 +731,16 @@ function TablePanel({
           />
         ) : null}
 
-        {wcqBestSpec && wcqBestRows.length > 0 ? (
+        {wcqBestTables.map(({ spec, rows }) => (
           <BestRankedTableCard
+            key={`${activeWcqRound}-${spec.tierIndex}-${spec.title}`}
             game={game}
-            title={wcqBestSpec.title}
-            rows={wcqBestRows}
-            qualificationLabel={wcqBestSpec.qualificationLabel}
+            title={spec.title}
+            rows={rows}
+            qualificationLabel={spec.qualificationLabel}
+            playoffLabel={spec.playoffLabel}
           />
-        ) : null}
+        ))}
 
         {!isFriendly
         && competition.format !== 'round_robin'

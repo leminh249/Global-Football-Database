@@ -10,8 +10,10 @@ import { scheduleFriendliesForBreakWeek } from './friendlies';
 import {
   advanceWorldCupQualifiers,
   areConfederationQualifiersComplete,
+  getConfirmedQualifierTeams,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpec,
+  getWcqBestRankedSpecs,
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
   isWorldCupQualificationComplete,
@@ -1058,5 +1060,277 @@ describe('sim/international/qualifiers & friendlies', () => {
       const pot1InGroup = group.filter((id) => top8Afc.includes(id));
       expect(pot1InGroup).toHaveLength(1);
     }
+  });
+
+  it('provides Round 1 Group Leaders comparison tables for every multi-group confederation in full and compressed cycles', () => {
+    // Full 2030 cycle
+    const full = makeQualifiersState(2027);
+    for (const nt of Object.values(full.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    initializeWorldCupQualifiersForSeason(full, full.seasons[0], createRng('leaders-full-2027'));
+
+    for (const conf of ['UEFA', 'CAF', 'AFC', 'CONCACAF', 'OFC'] as const) {
+      const compId = WCQ_COMPETITION_BY_CONFEDERATION[conf];
+      const specs = getWcqBestRankedSpecs(full, compId, 1);
+      expect(specs.length, `${conf} specs`).toBeGreaterThanOrEqual(1);
+      expect(specs[0].tierIndex, `${conf} leaders table first`).toBe(0);
+    }
+
+    // OFC 2030 Round 1 must advance both group winners to Round 2 Semi-finals, NOT fall back to 1 Play-off slot
+    const ofcSpecs = getWcqBestRankedSpecs(full, 'competition:wcq-ofc', 1);
+    expect(ofcSpecs[0].qualifyingCount).toBe(2);
+    expect(ofcSpecs[0].qualificationLabel).toBe('Round 2');
+    expect(ofcSpecs[0].playoffCount ?? 0).toBe(0);
+
+    // UEFA 2030 Round 1 exposes Group Leaders (WC direct), Best Runners-up (Play-offs), and Best 3rd (Euro)
+    const uefaSpecs = getWcqBestRankedSpecs(full, 'competition:wcq-uefa', 1);
+    expect(uefaSpecs.map((s) => s.tierIndex)).toEqual([0, 1, 2]);
+    expect(uefaSpecs[0].qualificationLabel).toBe('Qualified');
+
+    // Compressed 2025/26 cycle distinguishes direct Qualified vs Play-off slots on Group Leaders table
+    const compressed = makeQualifiersState(2025);
+    for (const nt of Object.values(compressed.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    initializeWorldCupQualifiersForSeason(compressed, compressed.seasons[0], createRng('leaders-comp-2025'));
+    compressed.internationalCycle!.worldCupHostId = 'nt:senior:country:fra';
+    compressed.internationalCycle!.worldCupHostIds = ['nt:senior:country:fra'];
+
+    const afcCompSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-afc', 1);
+    expect(afcCompSpecs[0].tierIndex).toBe(0);
+    expect(afcCompSpecs[0].qualifyingCount).toBe(4);
+    expect(afcCompSpecs[0].playoffCount).toBe(1);
+    expect(afcCompSpecs[0].qualificationLabel).toBe('Qualified');
+
+    // CONMEBOL compressed (3 groups, 4 direct + 1 playoff): Group Leaders + Runners-up with exact direct & playoff split
+    const conmebolCompSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-conmebol', 1);
+    expect(conmebolCompSpecs.map((s) => s.tierIndex)).toEqual([0, 1]);
+    expect(conmebolCompSpecs[0].qualifyingCount).toBe(3);
+    expect(conmebolCompSpecs[1].qualifyingCount).toBe(1);
+    expect(conmebolCompSpecs[1].playoffCount).toBe(1);
+
+    // If a CONMEBOL host wins Group A in compressed mode, only 2 non-host winners exist -> 2 direct + 1 playoff runners-up
+    const conmebolRows = compressed.seasons[0].standings['competition:wcq-conmebol']!;
+    const conmebolGroupA = conmebolRows.filter((r) => r.group === 'A');
+    const conmebolHost = conmebolGroupA[0].clubId;
+    compressed.internationalCycle!.worldCupHostId = conmebolHost;
+    compressed.internationalCycle!.worldCupHostIds = [conmebolHost];
+    conmebolGroupA.forEach((r, idx) => { r.played = 4; r.points = 12 - idx * 3; });
+    const conmebolHostSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-conmebol', 1);
+    expect(conmebolHostSpecs[1].qualifyingCount).toBe(2);
+    expect(conmebolHostSpecs[1].playoffCount).toBe(1);
+  });
+
+  it('includes top UEFA Nations League group winners outside top 2 in 2022-style UEFA Round 2 play-offs', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+
+    // Seed a completed 2026-27 UEFA Nations League season before 2027-28 WCQ
+    const nlSeason = makeQualifiersState(2026).seasons[0];
+    nlSeason.continentalStages['competition:uefa-nations-league'] = 'complete';
+    state.seasons.unshift(nlSeason);
+
+    const wcqSeasons = [state.seasons[1], appendSeason(state, 2028)];
+    for (const season of wcqSeasons) {
+      state.currentSeasonId = season.id;
+      initializeWorldCupQualifiersForSeason(state, season, createRng(`uefa-nl-${season.year}`));
+    }
+
+    // Pick two UEFA teams that are 4th/5th in their groups and crown them League A Nations League group winners
+    const uefaGroups = state.internationalCycle!.qualifierRound1Groups!['competition:wcq-uefa'];
+    const nlWinner1 = uefaGroups.A[uefaGroups.A.length - 1];
+    const nlWinner2 = uefaGroups.B[uefaGroups.B.length - 1];
+    nlSeason.standings['competition:uefa-nations-league'] = [
+      makeStanding({ competitionId: 'competition:uefa-nations-league', clubId: nlWinner1, group: 'A1', played: 6, points: 18, goalsFor: 15, goalsAgainst: 2 }),
+      makeStanding({ competitionId: 'competition:uefa-nations-league', clubId: nlWinner2, group: 'A2', played: 6, points: 16, goalsFor: 12, goalsAgainst: 3 }),
+    ];
+
+    // Force deterministic Round 1 standings so top 2 in each group are indices 0 & 1 (not nlWinner1/2)
+    const s1 = wcqSeasons[1];
+    state.currentSeasonId = s1.id;
+    const hostSet = new Set(getWorldCupHostIds(state));
+    // Ensure UEFA is non-host so all 13 direct slots = 10 group winners + 3 play-off paths (12 teams)
+    if (hostSet.has(nlWinner1) || hostSet.has(nlWinner2) || Object.values(uefaGroups).flat().some((id) => hostSet.has(id))) {
+      state.internationalCycle!.worldCupHostId = 'nt:senior:country:bra';
+      state.internationalCycle!.worldCupHostIds = ['nt:senior:country:bra'];
+    }
+    const r1Rows = s1.standings['competition:wcq-uefa']!;
+    for (const [groupName, members] of Object.entries(uefaGroups)) {
+      const expectedMatches = 2 * (members.length - 1);
+      members.forEach((teamId, idx) => {
+        const row = r1Rows.find((r) => r.clubId === teamId && r.group === groupName)!;
+        row.played = expectedMatches;
+        row.points = (members.length - idx) * 3;
+        row.goalsFor = (members.length - idx) * 2;
+        row.goalsAgainst = idx;
+      });
+    }
+    for (const season of wcqSeasons) {
+      for (const f of season.fixtures) {
+        if (f.competitionId === 'competition:wcq-uefa') f.status = 'completed';
+      }
+    }
+
+    advanceWorldCupQualifiers(state, s1, 4, createRng('uefa-nl-adv'));
+
+    const sfFixtures = s1.fixtures.filter(
+      (f) => f.competitionId === 'competition:wcq-uefa' && f.wcqRound === 2 && f.stage === 'semi_final',
+    );
+    expect(sfFixtures).toHaveLength(6);
+    const playoffTeams = new Set(sfFixtures.flatMap((f) => [f.homeClubId, f.awayClubId]));
+    expect(playoffTeams.size).toBe(12);
+    expect(playoffTeams.has(nlWinner1)).toBe(true);
+    expect(playoffTeams.has(nlWinner2)).toBe(true);
+  });
+
+  it('normalizes 6-team vs 5-team groups on the UEFA Round 2 season-rollover path', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: 'nt:senior:country:bra',
+      worldCupHostIds: ['nt:senior:country:bra'],
+      lastHostConfederationIndex: 1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierStage: { 'competition:wcq-uefa': 'round2' },
+      qualifierRound1Groups: {},
+      qualifierRound1Standings: {},
+      qualifierRound2Groups: {},
+      qualifierRound2Standings: {},
+      qualifierDirectQualified: {},
+      qualifierPlayoffCandidate: {},
+      continentalQualifiers: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    const uefaTeams = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'UEFA')
+      .map((t) => t.id);
+    // Group A (6 teams), Group B (5 teams); 1 path needed (direct=2, directFromR1=1 -> 4 playoff teams)
+    const groupA = uefaTeams.slice(0, 6);
+    const groupB = uefaTeams.slice(6, 11);
+    // Group A 3rd (groupA[2]) has 14 raw pts, but 6 of those came against 6th-place groupA[5] -> 8 normalized pts.
+    // Group B 3rd (groupB[2]) has 10 pts in 5-team group -> 10 normalized pts (MUST beat groupA[2]!).
+    const r1Standings = [
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[0], group: 'A', played: 10, points: 24 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[1], group: 'A', played: 10, points: 18 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[2], group: 'A', played: 10, points: 14 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[3], group: 'A', played: 10, points: 9 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[4], group: 'A', played: 10, points: 6 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupA[5], group: 'A', played: 10, points: 0 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupB[0], group: 'B', played: 8, points: 20 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupB[1], group: 'B', played: 8, points: 15 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupB[2], group: 'B', played: 8, points: 10 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupB[3], group: 'B', played: 8, points: 6 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupB[4], group: 'B', played: 8, points: 2 }),
+    ];
+    state.internationalCycle.qualifierRound1Groups!['competition:wcq-uefa'] = { A: groupA, B: groupB };
+    state.internationalCycle.qualifierGroups['competition:wcq-uefa'] = { A: groupA, B: groupB };
+    state.internationalCycle.qualifierRound1Standings!['competition:wcq-uefa'] = r1Standings;
+    // Direct = 13 -> set 12 already locked so remainingDirect = 1 (4 playoff teams: A2, B2, and top 2 of {B3(10), A3(8), A4(9)})
+    // Even simpler: lock A1, B1 + 10 dummy UEFA teams so remainingDirect = 1 (4 playoff slots -> A2, B2, B3, and A3/A4)
+    state.internationalCycle.qualifierDirectQualified!.UEFA = [groupA[0], groupB[0], ...uefaTeams.slice(11, 21)];
+
+    const season = state.seasons[0];
+    // Add Group A fixtures where groupA[2] scored 6 pts vs minnow groupA[5], only 8 pts vs top 5; groupA[3] got 9 pts vs top 5
+    const mkFix = (id: string, h: string, a: string, hs: number, as: number) => ({
+      id, seasonId: season.id, competitionId: 'competition:wcq-uefa', week: 4, round: 1, date: '2027-09-04',
+      homeClubId: h, awayClubId: a, status: 'completed' as const, homeScore: hs, awayScore: as,
+      matchId: `m:${id}`, stage: 'group_stage' as const, leg: null, group: 'A', wcqRound: 1 as const,
+      isInternational: true, isNeutralVenue: false,
+    });
+    season.fixtures.push(
+      // groupA[2] vs top-5: 2W 2D = 8 pts (plus 2 wins vs groupA[5] = 14 raw)
+      mkFix('f1', groupA[2], groupA[4], 1, 0),
+      mkFix('f2', groupA[4], groupA[2], 0, 1),
+      mkFix('f3', groupA[2], groupA[3], 1, 1),
+      mkFix('f4', groupA[3], groupA[2], 1, 1),
+      mkFix('f5', groupA[2], groupA[5], 5, 0),
+      mkFix('f6', groupA[5], groupA[2], 0, 5),
+      // groupA[1] vs top-5: 12 pts
+      mkFix('f7', groupA[1], groupA[4], 2, 0),
+      mkFix('f8', groupA[4], groupA[1], 0, 2),
+      mkFix('f9', groupA[1], groupA[3], 2, 0),
+      mkFix('f10', groupA[3], groupA[1], 0, 2),
+    );
+    // Lock 12 teams so remainingDirect = 1 (4 playoff slots -> A2, B2, B3, A3); with 3 slots needed? No, 1 path = 4 teams:
+    // Let's compare the #3 seed (pot3) vs #4 seed (pot4): with normalization B3 (10 pts) > A3 (8 pts), so B3 is pool[2] and A3 is pool[3].
+    // Wait: let's lock 12 teams AND make groupA[3] have 9 pts vs top-5 so groupA[3] finishes 4th in group A (tier 3) while A3 is tier 2.
+    // Even clearer: put groupA[2] (8 normalized) vs groupB[2] (10 normalized) and make ONLY 3 spots? No, buildUefaPlayoffPairs needs 4 teams!
+    // Put 3 groups (A=6 teams, B=5 teams, C=5 teams), lock A1,B1,C1 + 9 others -> 1 path (4 teams): A2, B2, C2 + ONE 3rd-place team!
+    const groupC = uefaTeams.slice(21, 26);
+    state.internationalCycle.qualifierRound1Groups!['competition:wcq-uefa'] = { A: groupA, B: groupB, C: groupC };
+    state.internationalCycle.qualifierGroups['competition:wcq-uefa'] = { A: groupA, B: groupB, C: groupC };
+    state.internationalCycle.qualifierRound1Standings!['competition:wcq-uefa'] = [
+      ...r1Standings,
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupC[0], group: 'C', played: 8, points: 20 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupC[1], group: 'C', played: 8, points: 15 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupC[2], group: 'C', played: 8, points: 7 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupC[3], group: 'C', played: 8, points: 4 }),
+      makeStanding({ competitionId: 'competition:wcq-uefa', clubId: groupC[4], group: 'C', played: 8, points: 1 }),
+    ];
+    state.internationalCycle.qualifierDirectQualified!.UEFA = [groupA[0], groupB[0], groupC[0], ...uefaTeams.slice(11, 20)];
+
+    advanceWorldCupQualifiers(state, season, 0, createRng('uefa-rollover-norm'));
+
+    const sfFixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:wcq-uefa' && f.wcqRound === 2 && f.stage === 'semi_final',
+    );
+    const playoffTeams = new Set(sfFixtures.flatMap((f) => [f.homeClubId, f.awayClubId]));
+    // Normalized 3rd-place: B3 (10 pts) > A3 (8 pts after dropping 6th place) > C3 (7 pts) -> B3 MUST be picked, NOT A3!
+    expect(playoffTeams.has(groupB[2])).toBe(true);
+    expect(playoffTeams.has(groupA[2])).toBe(false);
+  });
+
+  it('does not falsely confirm Group A winner in getConfirmedQualifierTeams when direct slots are fewer than groups', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const uefaTeams = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'UEFA')
+      .map((t) => t.id);
+    // 10 groups, but force 5 UEFA hosts -> directSlots = 13 - 4 = 9 < 10 groups!
+    const hosts = uefaTeams.slice(0, 5);
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: hosts[0],
+      worldCupHostIds: hosts,
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierStage: { 'competition:wcq-uefa': 'round1' },
+      qualifierRound1Groups: {},
+      qualifierRound1Standings: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    const groups: Record<string, string[]> = {};
+    const standings: ReturnType<typeof makeStanding>[] = [];
+    for (let g = 0; g < 10; g += 1) {
+      const letter = String.fromCharCode(65 + g);
+      const members = uefaTeams.slice(5 + g * 5, 5 + (g + 1) * 5);
+      groups[letter] = members;
+      // Group A leader clinched Group A with only 12 pts (all 8 played), while Groups B..J leaders have 24 pts!
+      members.forEach((id, idx) => {
+        const pts = g === 0 ? (idx === 0 ? 12 : 3) : (idx === 0 ? 24 : 3);
+        standings.push(makeStanding({ competitionId: 'competition:wcq-uefa', clubId: id, group: letter, played: 8, points: pts }));
+      });
+    }
+    state.internationalCycle.qualifierGroups['competition:wcq-uefa'] = groups;
+    state.internationalCycle.qualifierRound1Groups!['competition:wcq-uefa'] = groups;
+    state.seasons[0].standings['competition:wcq-uefa'] = standings;
+
+    const confirmed = getConfirmedQualifierTeams(state, state.seasons[0], 'UEFA');
+    // Group A's winner has the LOWEST points (12) of all 10 group winners -> MUST NOT be confirmed among top 9!
+    expect(confirmed).not.toContain(groups.A[0]);
   });
 });

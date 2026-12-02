@@ -4,6 +4,7 @@ import { sortStandings } from '../season/standings';
 export interface BestRankedRow extends Standing {
   group: string;
   qualified: boolean;
+  playoff: boolean;
   excluded: boolean;
   /** True when results against bottom-placed team(s) in larger groups were discarded per FIFA rules. */
   adjustedForGroupSize: boolean;
@@ -153,6 +154,7 @@ export function getBestRankedTierRows(
   qualifyingCount: number,
   excludedTeamIds?: ReadonlySet<NationalTeamId>,
   completedFixtures?: readonly Fixture[],
+  playoffCount = 0,
 ): BestRankedRow[] {
   const fullGrouped = groupSortedStandings(standings);
   const { standings: normalized, adjusted } = normalizeCrossGroupStandings(standings, completedFixtures);
@@ -168,16 +170,20 @@ export function getBestRankedTierRows(
   }
 
   const sorted = sortCrossGroupStandings(tierRows);
-  let remaining = Math.max(0, qualifyingCount);
+  let remainingDirect = Math.max(0, qualifyingCount);
+  let remainingPlayoff = Math.max(0, playoffCount);
 
   return sorted.map((row) => {
     const excluded = Boolean(excludedTeamIds?.has(row.clubId));
-    const qualified = !excluded && remaining > 0;
-    if (qualified) remaining -= 1;
+    const qualified = !excluded && remainingDirect > 0;
+    if (qualified) remainingDirect -= 1;
+    const playoff = !excluded && !qualified && remainingPlayoff > 0;
+    if (playoff) remainingPlayoff -= 1;
     return {
       ...row,
       group: row.group ?? 'A',
       qualified,
+      playoff,
       excluded,
       adjustedForGroupSize: adjusted,
     };

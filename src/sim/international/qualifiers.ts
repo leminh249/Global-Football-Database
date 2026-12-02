@@ -60,6 +60,8 @@ export interface WcqBestRankedSpec {
   tierIndex: number;
   qualifyingCount: number;
   qualificationLabel: string;
+  playoffCount?: number;
+  playoffLabel?: string;
   excludedTeamIds: ReadonlySet<NationalTeamId>;
 }
 
@@ -800,6 +802,96 @@ function pickGroupWinnersSkippingHosts(
   return sortCrossGroupStandings(winners).map((r) => r.clubId);
 }
 
+function getUefaNationsLeaguePlayoffCandidates(
+  state: GameState,
+  targetYear: number,
+  excluded: ReadonlySet<NationalTeamId>,
+): NationalTeamId[] {
+  const nlCompId: CompetitionId = 'competition:uefa-nations-league';
+  const nlSeason = [...state.seasons]
+    .filter(
+      (s) =>
+        s.year < targetYear
+        && (s.standings[nlCompId]?.length ?? 0) > 0
+        && (s.continentalStages[nlCompId] === 'complete' || s.year < targetYear - 1),
+    )
+    .sort((a, b) => b.year - a.year)[0];
+  if (!nlSeason) return [];
+
+  const nlStandings = nlSeason.standings[nlCompId] ?? [];
+  const byGroup = new Map<string, Standing[]>();
+  for (const row of nlStandings) {
+    const g = row.group ?? 'A1';
+    const list = byGroup.get(g) ?? [];
+    list.push(row);
+    byGroup.set(g, list);
+  }
+
+  // Overall Nations League group-winner ranking: League A winners -> B -> C -> D,
+  // ordered within each league by cross-group points -> GD -> GF.
+  const orderedWinners: NationalTeamId[] = [];
+  for (const tier of ['A', 'B', 'C', 'D'] as const) {
+    const tierWinnerRows: Standing[] = [];
+    for (const [groupName, rows] of byGroup.entries()) {
+      if (!groupName.startsWith(tier)) continue;
+      const winner = sortStandings(rows)[0];
+      if (winner) tierWinnerRows.push(winner);
+    }
+    for (const row of sortCrossGroupStandings(tierWinnerRows)) {
+      if (
+        !excluded.has(row.clubId)
+        && state.nationalTeams?.[row.clubId]?.active
+        && !orderedWinners.includes(row.clubId)
+      ) {
+        orderedWinners.push(row.clubId);
+      }
+    }
+  }
+  return orderedWinners;
+}
+
+function buildUefaPlayoffPool(
+  state: GameState,
+  r1Standings: readonly Standing[],
+  r1Fixtures: readonly Fixture[],
+  hostSet: ReadonlySet<NationalTeamId>,
+  directFromR1: readonly NationalTeamId[],
+  playoffCount: number,
+  targetYear: number,
+): NationalTeamId[] {
+  if (playoffCount <= 0) return [];
+  const excluded = new Set<NationalTeamId>([...hostSet, ...directFromR1]);
+  const pool: NationalTeamId[] = [];
+  const add = (id: NationalTeamId) => {
+    if (!excluded.has(id) && pool.length < playoffCount) {
+      excluded.add(id);
+      pool.push(id);
+    }
+  };
+
+  // 1. All group runners-up (normalized across 5-team vs 6-team groups per FIFA/UEFA 2022 rule)
+  for (const row of getBestRankedTierRows(r1Standings, 1, playoffCount, excluded, r1Fixtures)) {
+    if (!row.excluded) add(row.clubId);
+  }
+
+  // 2. Remaining play-off berths (2 in standard 10-group 2022 format):
+  //    best UEFA Nations League group winners outside top 2 of their WCQ group.
+  if (pool.length < playoffCount) {
+    for (const id of getUefaNationsLeaguePlayoffCandidates(state, targetYear, excluded)) {
+      add(id);
+    }
+  }
+
+  // 3. Fallback when no completed Nations League season exists: next best R1 teams by tier.
+  if (pool.length < playoffCount) {
+    for (const id of rankTeamsByGroupTier(r1Standings, r1Fixtures)) {
+      add(id);
+    }
+  }
+
+  return pool;
+}
+
 function buildUefaPlayoffPairs(
   pool: readonly NationalTeamId[],
   pathCount: number,
@@ -963,9 +1055,15 @@ export function advanceWorldCupQualifiers(
         const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
         cycle.qualifierStage![compId] = 'round2';
         if (nextWeek !== null) {
-          const excluded = new Set<NationalTeamId>([...hostSet, ...directFromR1]);
-          const playoffCount = remainingDirect * 4;
-          const pool = rankedR1All.filter((id) => !excluded.has(id)).slice(0, playoffCount);
+          const pool = buildUefaPlayoffPool(
+            state,
+            archivedR1,
+            r1Fixtures,
+            hostSet,
+            directFromR1,
+            remainingDirect * 4,
+            targetYear,
+          );
           const pairs = buildUefaPlayoffPairs(
             pool,
             remainingDirect,
@@ -1084,12 +1182,19 @@ export function advanceWorldCupQualifiers(
         const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
         if (nextWeek === null) continue;
         const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
-        const rankedR1All = rankTeamsByGroupTier(archivedR1);
+        const r1Fixtures = getWcqRound1Fixtures(state, compId);
         if (conf === 'UEFA') {
           const directFromR1 = cycle.qualifierDirectQualified?.UEFA ?? [];
           const remainingDirect = Math.max(0, directSlots - directFromR1.length);
-          const excluded = new Set<NationalTeamId>([...hostSet, ...directFromR1]);
-          const pool = rankedR1All.filter((id) => !excluded.has(id)).slice(0, remainingDirect * 4);
+          const pool = buildUefaPlayoffPool(
+            state,
+            archivedR1,
+            r1Fixtures,
+            hostSet,
+            directFromR1,
+            remainingDirect * 4,
+            targetYear,
+          );
           const pairs = buildUefaPlayoffPairs(
             pool,
             remainingDirect,
@@ -1268,7 +1373,10 @@ function rankConfederationQualifiers(
       ?? cycle?.qualifierStandings[compId]
       ?? []
     ).filter((row) => state.nationalTeams?.[row.clubId]?.active);
-    for (const id of rankTeamsByGroupTier(fallbackStandings)) add(id);
+    const fallbackFixtures = !cycle?.qualifierRound2Standings?.[compId]
+      ? getWcqRound1Fixtures(state, compId)
+      : undefined;
+    for (const id of rankTeamsByGroupTier(fallbackStandings, fallbackFixtures)) add(id);
     return ordered;
   }
 
@@ -1403,17 +1511,25 @@ export function getQualifierDetailedStatuses(
 
   // Direct + Play-off statuses (Round 2 or single-round confederations or UEFA R1)
   if (effectiveRound === 1 && stage !== 'complete' && format.usesTwoRounds && conf === 'UEFA') {
-    const winners = pickGroupWinnersSkippingHosts(r1Standings, hostSet);
-    const directFromR1 = winners.slice(0, direct);
-    const directSet = new Set(directFromR1);
+    const lockedDirect = stage === 'round2' ? (cycle?.qualifierDirectQualified?.UEFA ?? []) : [];
+    const directFromR1 = lockedDirect.length > 0
+      ? lockedDirect
+      : pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures).slice(0, direct);
     for (const id of directFromR1) {
       const entry = ensureEntry(id);
       if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
     }
     const remaining = Math.max(0, direct - directFromR1.length);
-    const playoffPool = continentalRanked
-      .filter((id) => !hostSet.has(id) && !directSet.has(id))
-      .slice(0, remaining * 4);
+    const targetYear = cycle?.targetWorldCupYear ?? (season.year + 1);
+    const playoffPool = buildUefaPlayoffPool(
+      state,
+      r1Standings,
+      r1Fixtures,
+      hostSet,
+      directFromR1,
+      remaining * 4,
+      targetYear,
+    );
     for (const id of playoffPool) {
       const entry = ensureEntry(id);
       if (entry.wcStatus !== 'host') entry.wcStatus = 'playoff';
@@ -1517,10 +1633,11 @@ export function getConfirmedQualifierTeams(
   if (stage !== 'round1' || (format.usesTwoRounds && conf !== 'UEFA')) return confirmed;
   const rows = season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [];
   // UEFA group winners qualify directly; other multiround groups only advance.
-  const quota = format.usesTwoRounds ? Math.min(direct, Object.keys(r1Groups).length) : direct;
-  if (format.usesTwoRounds) {
+  const groupCount = Object.keys(r1Groups).length;
+  const quota = format.usesTwoRounds ? Math.min(direct, groupCount) : direct;
+  if (format.usesTwoRounds && quota >= groupCount) {
     const byId = new Map(rows.map((row) => [row.clubId, row]));
-    const securedWinners = Object.values(r1Groups).slice(0, quota).flatMap((members) => {
+    const securedWinners = Object.values(r1Groups).flatMap((members) => {
       const matches = (members.length - 1) * (format.singleRoundRobin ? 1 : 2);
       const eligible = members.filter((id) => !hostSet.has(id));
       return eligible.filter((id) => {
@@ -1554,22 +1671,58 @@ export function getQualifierTeamStatuses(
   return statuses;
 }
 
-export function getWcqBestRankedSpec(
+export function getWcqBestRankedSpecs(
   state: GameState,
   competitionId: CompetitionId,
   round: 1 | 2,
-): WcqBestRankedSpec | null {
+): WcqBestRankedSpec[] {
   const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
-  if (!conf || round !== 1) return null;
+  if (!conf) return [];
   const cycle = state.internationalCycle;
-  if (!cycle) return null;
-
-  const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId];
-  if (!r1Groups) return null;
-  const groupCount = Object.keys(r1Groups).length;
-  if (groupCount < 2) return null;
+  if (!cycle) return [];
 
   const hostSet = new Set(getWorldCupHostIds(state));
+  const hostConfCounts = getHostConfederationCounts(state);
+  const direct = getConfederationDirectSlots(conf, hostConfCounts);
+  const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
+
+  if (round === 2) {
+    const r2Groups = cycle.qualifierRound2Groups?.[competitionId];
+    if (!r2Groups) return [];
+    const r2GroupCount = Object.keys(r2Groups).length;
+    if (r2GroupCount < 2) return [];
+    const specs: WcqBestRankedSpec[] = [];
+    const winnersDirect = Math.min(r2GroupCount, direct);
+    const winnersPlayoff = direct < r2GroupCount && conf === 'AFC'
+      ? Math.min(r2GroupCount - winnersDirect, 2)
+      : 0;
+    specs.push({
+      title: 'Group winners ranking (World Cup qualification)',
+      tierIndex: 0,
+      qualifyingCount: winnersDirect,
+      qualificationLabel: 'Qualified',
+      ...(winnersPlayoff > 0 ? { playoffCount: winnersPlayoff, playoffLabel: 'Play-off' } : {}),
+      excludedTeamIds: hostSet,
+    });
+    if (conf === 'AFC' && direct === 3) {
+      specs.push({
+        title: 'Best runners-up (World Cup qualification)',
+        tierIndex: 1,
+        qualifyingCount: 1,
+        qualificationLabel: 'Qualified',
+        playoffCount: 1,
+        playoffLabel: 'Play-off',
+        excludedTeamIds: hostSet,
+      });
+    }
+    return specs;
+  }
+
+  const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId];
+  if (!r1Groups) return [];
+  const groupCount = Object.keys(r1Groups).length;
+  if (groupCount < 2) return [];
+
   const allR1Teams = Object.values(r1Groups).flat();
   const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
   const isCompressed = cycle.targetWorldCupYear <= 2026;
@@ -1581,67 +1734,211 @@ export function getWcqBestRankedSpec(
   const r1Standings = hasRound2Groups
     ? (cycle.qualifierRound1Standings?.[competitionId] ?? [])
     : (activeSeason?.standings[competitionId] ?? cycle.qualifierRound1Standings?.[competitionId] ?? cycle.qualifierStandings[competitionId] ?? []);
-  const promotedGroupWinners = pickGroupWinnersSkippingHosts(r1Standings, hostSet);
+  const r1Fixtures = getWcqRound1Fixtures(state, competitionId);
+  const promotedGroupWinners = pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures);
   const runnerUpExcluded = new Set<NationalTeamId>([...hostSet, ...promotedGroupWinners]);
 
   if (format.usesTwoRounds && conf === 'AFC') {
     const r2Target = nonHostCount >= 18 ? 12 : 8;
     const neededRunners = Math.max(1, r2Target - groupCount);
-    return {
-      title: 'Best runners-up (Round 2 qualification)',
-      tierIndex: 1,
-      qualifyingCount: neededRunners,
-      qualificationLabel: 'Round 2',
-      excludedTeamIds: runnerUpExcluded,
-    };
+    return [
+      {
+        title: 'Group winners ranking (Round 2 qualification)',
+        tierIndex: 0,
+        qualifyingCount: groupCount,
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: hostSet,
+      },
+      {
+        title: 'Best runners-up (Round 2 qualification)',
+        tierIndex: 1,
+        qualifyingCount: neededRunners,
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: runnerUpExcluded,
+      },
+    ];
   }
 
   if (format.usesTwoRounds && conf === 'CONCACAF') {
     const r2Target = Math.min(8, nonHostCount);
     const neededRunners = Math.max(1, r2Target - groupCount);
-    return {
-      title: 'Best runners-up (Final Round qualification)',
-      tierIndex: 1,
-      qualifyingCount: neededRunners,
-      qualificationLabel: 'Round 2',
-      excludedTeamIds: runnerUpExcluded,
-    };
+    return [
+      {
+        title: 'Group winners ranking (Final Round qualification)',
+        tierIndex: 0,
+        qualifyingCount: groupCount,
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: hostSet,
+      },
+      {
+        title: 'Best runners-up (Final Round qualification)',
+        tierIndex: 1,
+        qualifyingCount: neededRunners,
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: runnerUpExcluded,
+      },
+    ];
   }
 
-  if (format.usesTwoRounds && (conf === 'UEFA' || conf === 'CAF')) {
-    const continentalTarget = CONTINENTAL_CUP_QUOTA[conf].targetTeams;
+  if (format.usesTwoRounds && conf === 'UEFA') {
+    const r1Direct = Math.min(groupCount, direct);
+    const remainingDirect = Math.max(0, direct - r1Direct);
+    const continentalTarget = CONTINENTAL_CUP_QUOTA.UEFA.targetTeams;
     const neededThirds = Math.max(1, continentalTarget - groupCount * 2);
-    return {
-      title: `Best third-placed teams (${CONTINENTAL_CUP_QUOTA[conf].label} qualification)`,
+    const specs: WcqBestRankedSpec[] = [
+      {
+        title: 'Group winners ranking (World Cup qualification)',
+        tierIndex: 0,
+        qualifyingCount: r1Direct,
+        qualificationLabel: 'Qualified',
+        excludedTeamIds: hostSet,
+      },
+    ];
+    if (remainingDirect > 0) {
+      specs.push({
+        title: 'Best runners-up (Round 2 Play-offs)',
+        tierIndex: 1,
+        qualifyingCount: 0,
+        qualificationLabel: 'Play-off',
+        playoffCount: Math.min(groupCount, remainingDirect * 4),
+        playoffLabel: 'Play-off',
+        excludedTeamIds: runnerUpExcluded,
+      });
+    }
+    specs.push({
+      title: `Best third-placed teams (${CONTINENTAL_CUP_QUOTA.UEFA.label} qualification)`,
       tierIndex: 2,
       qualifyingCount: neededThirds,
-      qualificationLabel: CONTINENTAL_CUP_QUOTA[conf].label,
+      qualificationLabel: CONTINENTAL_CUP_QUOTA.UEFA.label,
       excludedTeamIds: new Set<NationalTeamId>(),
-    };
+    });
+    return specs;
   }
 
-  // Fallback for compressed or sparse multi-group qualifiers
-  const direct = getConfederationDirectSlots(conf, getHostConfederationCounts(state));
-  const totalSlots = direct + WORLD_CUP_SLOTS[conf].playoff;
-  if (totalSlots > 0 && totalSlots < groupCount) {
-    return {
+  if (format.usesTwoRounds && conf === 'CAF') {
+    const playoffPool = Math.max(1, direct) * 2;
+    const continentalTarget = CONTINENTAL_CUP_QUOTA.CAF.targetTeams;
+    const neededThirds = Math.max(1, continentalTarget - groupCount * 2);
+    return [
+      {
+        title: 'Group winners ranking (Round 2 Play-offs)',
+        tierIndex: 0,
+        qualifyingCount: Math.min(groupCount, playoffPool),
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: hostSet,
+      },
+      {
+        title: `Best third-placed teams (${CONTINENTAL_CUP_QUOTA.CAF.label} qualification)`,
+        tierIndex: 2,
+        qualifyingCount: neededThirds,
+        qualificationLabel: CONTINENTAL_CUP_QUOTA.CAF.label,
+        excludedTeamIds: new Set<NationalTeamId>(),
+      },
+    ];
+  }
+
+  if (format.usesTwoRounds && conf === 'OFC') {
+    return [
+      {
+        title: 'Group winners ranking (Round 2 Semi-finals)',
+        tierIndex: 0,
+        qualifyingCount: Math.min(2, groupCount),
+        qualificationLabel: 'Round 2',
+        excludedTeamIds: hostSet,
+      },
+    ];
+  }
+
+  // Compressed or single-round multi-group qualifiers: rank group leaders first,
+  // splitting direct World Cup berths from intercontinental play-off berths.
+  const totalSlots = direct + playoffSlots;
+  if (totalSlots <= 0) return [];
+
+  const winnerRows = getBestRankedTierRows(r1Standings, 0, 0, hostSet, r1Fixtures);
+  const nonHostWinners = winnerRows.length > 0
+    ? winnerRows.filter((row) => !row.excluded).length
+    : groupCount;
+  const winnersDirect = Math.min(nonHostWinners, direct);
+  const winnersPlayoff = Math.min(Math.max(0, nonHostWinners - winnersDirect), playoffSlots);
+
+  const specs: WcqBestRankedSpec[] = [
+    {
       title: 'Best group winners (World Cup qualification)',
       tierIndex: 0,
-      qualifyingCount: totalSlots,
-      qualificationLabel: direct === 0 && WORLD_CUP_SLOTS[conf].playoff > 0 ? 'Play-off' : 'Qualified',
+      qualifyingCount: winnersDirect,
+      qualificationLabel: 'Qualified',
+      ...(winnersPlayoff > 0 ? { playoffCount: winnersPlayoff, playoffLabel: 'Play-off' } : {}),
       excludedTeamIds: hostSet,
-    };
+    },
+  ];
+
+  if (totalSlots > nonHostWinners) {
+    const remDirect = Math.max(0, direct - winnersDirect);
+    const remPlayoff = Math.max(0, playoffSlots - winnersPlayoff);
+    const runnersDirect = Math.min(groupCount, remDirect);
+    const runnersPlayoff = Math.min(Math.max(0, groupCount - runnersDirect), remPlayoff);
+    specs.push({
+      title: 'Best runners-up (World Cup qualification)',
+      tierIndex: 1,
+      qualifyingCount: runnersDirect,
+      qualificationLabel: 'Qualified',
+      ...(runnersPlayoff > 0 ? { playoffCount: runnersPlayoff, playoffLabel: 'Play-off' } : {}),
+      excludedTeamIds: hostSet,
+    });
+  }
+
+  return specs;
+}
+
+export function getWcqBestRankedSpec(
+  state: GameState,
+  competitionId: CompetitionId,
+  round: 1 | 2,
+): WcqBestRankedSpec | null {
+  const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
+  if (!conf || round !== 1) return null;
+  const specs = getWcqBestRankedSpecs(state, competitionId, round);
+  if (specs.length === 0) return null;
+
+  const cycle = state.internationalCycle;
+  if (!cycle) return null;
+  const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId];
+  if (!r1Groups) return null;
+  const groupCount = Object.keys(r1Groups).length;
+  const hostSet = new Set(getWorldCupHostIds(state));
+  const allR1Teams = Object.values(r1Groups).flat();
+  const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
+  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, cycle.targetWorldCupYear <= 2026);
+
+  if (format.usesTwoRounds) {
+    if (conf === 'AFC' || conf === 'CONCACAF') {
+      return specs.find((s) => s.tierIndex === 1) ?? specs[0];
+    }
+    if (conf === 'UEFA' || conf === 'CAF') {
+      return specs.find((s) => s.tierIndex === 2) ?? specs[0];
+    }
+    return specs[0];
+  }
+
+  const direct = getConfederationDirectSlots(conf, getHostConfederationCounts(state));
+  const playoff = WORLD_CUP_SLOTS[conf].playoff;
+  const totalSlots = direct + playoff;
+  if (totalSlots < groupCount) {
+    const primary = specs[0];
+    if (direct === 0 && playoff > 0) {
+      return {
+        ...primary,
+        qualifyingCount: playoff,
+        qualificationLabel: 'Play-off',
+        playoffCount: 0,
+      };
+    }
+    return primary;
   }
   if (totalSlots > groupCount) {
-    return {
-      title: 'Best runners-up',
-      tierIndex: 1,
-      qualifyingCount: Math.min(groupCount, totalSlots - groupCount),
-      qualificationLabel: 'Qualified',
-      excludedTeamIds: hostSet,
-    };
+    return specs.find((s) => s.tierIndex === 1) ?? specs[0];
   }
-  return null;
+  return specs[0];
 }
 
 function getPlayoffCandidates(state: GameState, season: Season): NationalTeamId[] {
