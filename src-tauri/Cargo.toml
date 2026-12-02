@@ -1,6 +1,6 @@
 [package]
 name = "global-football-database"
-version = "1.5.7"
+version = "1.5.8"
 description = "Global Football Database"
 authors = ["leminh249"]
 edition = "2021"
