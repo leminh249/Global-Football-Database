@@ -37,6 +37,27 @@ function setOffseason(game: ReturnType<typeof createNewGame>): void {
 }
 
 describe('off-season and season rollover', () => {
+  it.each([false, true])('keeps elite free agents away from weak clubs during squad filling (strong bidder: %s)', (strongBidder) => {
+    const weak = makeClub({ id: 'club:a-weak', reputation: 35 });
+    const strong = makeClub({ id: 'club:z-strong', reputation: 90 });
+    const star = makePlayer({ id: 'player:star', clubId: null });
+    const modest = makePlayer({ id: 'player:modest', clubId: null, attributes: {
+      pace: 40, shooting: 40, passing: 40, dribbling: 40, defending: 40, physical: 40, goalkeeping: 40, potential: 45,
+    } });
+    const season = makeSeason({ freeAgentPlayerIds: [star.id, modest.id] });
+    const game = makeGameState({
+      clubs: { [weak.id]: weak, ...(strongBidder ? { [strong.id]: strong } : {}) },
+      players: { [star.id]: star, [modest.id]: modest },
+      seasons: [season], currentSeasonId: season.id,
+    });
+    fillSquadsFromFreeAgents(game);
+    expect(star.clubId).toBe(strongBidder ? strong.id : null);
+    if (!strongBidder) {
+      expect(modest.clubId).toBe(weak.id);
+      expect(season.freeAgentPlayerIds).toContain(star.id);
+    }
+  });
+
   it('runs eight explicit off-season weeks and then starts a new season', () => {
     const game = createNewGame('offseason-rollover');
     setOffseason(game);

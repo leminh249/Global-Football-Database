@@ -35,7 +35,7 @@ import { initializeDomesticCups } from '../schedule/cup';
 import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
-import { runStaffMarket, runTransferWeek } from '../transfers/ai';
+import { MAX_PLAYER_REPUTATION_GAP, runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { applyMatchResult } from './apply';
 import { computeSeasonAwards } from './awards';
 import { buildClubRosterBuckets, simulateFixture } from './advance';
@@ -254,6 +254,7 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     .filter((player) => player.clubId === null && !player.retired)
     .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
   const signed = new Set<PlayerId>();
+  const ratings = new Map(freeAgents.map((player) => [player.id, getOverallRating(player)]));
   const existingTransferIds = new Set(season.transfers.map((transfer) => transfer.id));
   const freeAgentsByGroup: Record<PositionGroup, Player[]> = { GK: [], DEF: [], MID: [], FWD: [] };
   const groupPointers: Record<PositionGroup, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
@@ -268,7 +269,11 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     else seniorByClub.set(player.clubId, [player]);
   }
 
-  for (const clubId of Object.keys(state.clubs).sort()) {
+  // Descending reputation makes it safe to skip players who exceed this club's level.
+  const clubIds = Object.keys(state.clubs).sort((a, b) => (
+    state.clubs[b].reputation - state.clubs[a].reputation || a.localeCompare(b)
+  ));
+  for (const clubId of clubIds) {
     const club = state.clubs[clubId];
     if (!club) continue;
     const squad = seniorByClub.get(clubId) ?? [];
@@ -276,12 +281,18 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
     while (squad.length < MIN_SQUAD) {
       const group = deficitGroup(squad);
       const groupList = freeAgentsByGroup[group];
-      while (groupPointers[group] < groupList.length && signed.has(groupList[groupPointers[group]].id)) {
+      while (groupPointers[group] < groupList.length && (
+        signed.has(groupList[groupPointers[group]].id)
+        || ratings.get(groupList[groupPointers[group]].id)! > club.reputation + MAX_PLAYER_REPUTATION_GAP
+      )) {
         groupPointers[group] += 1;
       }
       let player = groupList[groupPointers[group]] ?? null;
       if (!player) {
-        while (anyPointer < freeAgents.length && signed.has(freeAgents[anyPointer].id)) {
+        while (anyPointer < freeAgents.length && (
+          signed.has(freeAgents[anyPointer].id)
+          || ratings.get(freeAgents[anyPointer].id)! > club.reputation + MAX_PLAYER_REPUTATION_GAP
+        )) {
           anyPointer += 1;
         }
         player = freeAgents[anyPointer] ?? null;

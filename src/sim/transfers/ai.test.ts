@@ -420,6 +420,89 @@ function loanFitGame(input: {
   });
 }
 
+describe('player destination realism', () => {
+  function market(reputation: number, rating: number, appearances = 0, free = false) {
+    const game = gameWith(21, 25, 0);
+    game.clubs[clubA.id].reputation = reputation;
+    game.clubs[clubB.id].reputation = 90;
+    game.clubs[clubB.id].transferBudget = 0;
+    const player = game.players['player:b-3'];
+    player.position = 'CB';
+    for (const key of Object.keys(player.attributes) as Array<keyof typeof player.attributes>) {
+      player.attributes[key] = rating;
+    }
+    player.contractUntilSeason = 2026;
+    player.seasonStats.appearances = appearances;
+    // Isolate this player without letting another candidate fill the vacancy.
+    for (const other of Object.values(game.players)) {
+      if (other.id !== player.id) other.loan = { fromClubId: clubB.id, untilSeason: 2026, transferId: 'existing' };
+    }
+    if (free) {
+      releasePlayer(game, player.id);
+    }
+    return { game, player };
+  }
+
+  it.each(['midseason', 'offseason'] as const)('blocks a huge step down despite an expiring contract in %s', (window) => {
+    const { game, player } = market(40, 82, 25);
+    runTransferWeek({ state: game, window, week: window === 'midseason' ? 18 : 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it('allows a fringe player to join a suitable mid-table club', () => {
+    const { game, player } = market(70, 74);
+    const moves = runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(moves).toContainEqual(expect.objectContaining({ type: 'player', playerId: player.id, toClubId: clubA.id }));
+  });
+
+  it('keeps an established starter from taking the same step down', () => {
+    const { game, player } = market(70, 82, 25);
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it('retains starter status from recorded history after season stats reset', () => {
+    const { game, player } = market(70, 82);
+    player.clubHistory = [{ seasonId: game.currentSeasonId, clubId: clubB.id, appearances: 25, goals: 0, assists: 0, ratingSum: 175 }];
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it('allows an established starter to join a stronger club', () => {
+    const { game, player } = market(95, 82, 25);
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubA.id);
+  });
+
+  it('does not let free agency bypass the player ability floor', () => {
+    const { game, player } = market(40, 82, 25, true);
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBeNull();
+  });
+
+  it('allows a released fringe player to sign for a suitable mid-table club', () => {
+    const { game, player } = market(70, 74, 0, true);
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubA.id);
+  });
+
+  it('does not use a loan to bypass the destination floor', () => {
+    const { game, player } = market(40, 82, 25);
+    game.clubs[clubA.id].transferBudget = 0;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+    expect(player.loan).toBeUndefined();
+  });
+
+  it('offers a player to a stronger suitable club before a weaker bidder', () => {
+    const { game, player } = market(80, 74);
+    const stronger = makeClub({ id: 'club:stronger', competitionId: competition.id, reputation: 95, wageBudget: 10_000_000 });
+    game.clubs[stronger.id] = stronger;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(stronger.id);
+  });
+});
+
 describe('releasePlayer', () => {
   it('moves a player to free agency once and records the transfer', () => {
     const game = gameWith(27, 22, 0);
@@ -748,6 +831,50 @@ it('removes unstarted next-season clubHistory when a coach leaves a club during 
 });
 
 describe('runStaffMarket regional & realism destination rules', () => {
+  it.each(['head_coach', 'assistant'] as const)('blocks an elite domestic %s from joining a weak club', (role) => {
+    const game = gameWith(22, 22);
+    game.clubs[clubA.id].reputation = 35;
+    delete game.clubs[clubB.id];
+    const coach = makeStaff({ id: 'staff:elite', role, clubId: null });
+    game.staff = { [coach.id]: coach };
+    game.seasons[0].freeAgentStaffIds = [coach.id];
+    runStaffMarket(game, deterministicRng(), 'offseason', 1);
+    expect(coach.clubId).toBeNull();
+    expect(game.seasons[0].freeAgentStaffIds).toContain(coach.id);
+  });
+
+  it.each(['head_coach', 'assistant'] as const)('allows a suitable %s to join a mid-table club', (role) => {
+    const game = gameWith(22, 22);
+    game.clubs[clubA.id].reputation = 70;
+    delete game.clubs[clubB.id];
+    const coach = makeStaff({ id: 'staff:mid-level', role, clubId: null });
+    game.staff = { [coach.id]: coach };
+    game.seasons[0].freeAgentStaffIds = [coach.id];
+    runStaffMarket(game, deterministicRng(), 'offseason', 1);
+    expect(coach.clubId).toBe(clubA.id);
+  });
+
+  it.each(['head_coach', 'assistant'] as const)('preserves the former club level of a free-agent %s', (role) => {
+    const game = gameWith(22, 22);
+    game.clubs[clubA.id].reputation = 40;
+    game.clubs[clubB.id].reputation = 90;
+    const coach = makeStaff({
+      id: 'staff:former-elite', role, clubId: null,
+      attributes: { tactics: 70, motivation: 70, youth: 70, negotiation: 70 },
+      clubHistory: [{ seasonId: game.currentSeasonId, clubId: clubB.id, role }],
+    });
+    game.staff = {
+      [coach.id]: coach,
+      'staff:b-head': makeStaff({ id: 'staff:b-head', clubId: clubB.id, role: 'head_coach' }),
+      'staff:b-assistant': makeStaff({ id: 'staff:b-assistant', clubId: clubB.id, role: 'assistant' }),
+    };
+    game.seasons[0].freeAgentStaffIds = [coach.id];
+    const rng = deterministicRng();
+    rng.chance = () => false;
+    runStaffMarket(game, rng, 'offseason', 1);
+    expect(coach.clubId).toBeNull();
+  });
+
   function multiContinentCountries() {
     return {
       'country:eng': makeCountry({ id: 'country:eng', name: 'England', code: 'ENG', confederation: 'UEFA', strength: 5, fifaRank: 4 }),

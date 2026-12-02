@@ -36,6 +36,7 @@ const POSITION_GROUPS: readonly PositionGroup[] = ['GK', 'DEF', 'MID', 'FWD'];
 const MAX_SQUAD = SQUAD_SIZE;
 const MIN_SQUAD = 22;
 const MAX_TRANSFER_AGE = 31;
+export const MAX_PLAYER_REPUTATION_GAP = 12;
 
 function isSenior(player: Player): boolean {
   return (player.squad ?? 'senior') === 'senior';
@@ -56,6 +57,7 @@ interface Candidate {
   baseScore: number;
   minFee: number;
   minSalary: number;
+  minReputation: number;
 }
 
 interface TransferInput {
@@ -245,6 +247,29 @@ function squadPayroll(squad: readonly Player[]): number {
   return total;
 }
 
+function minimumDestinationReputation(
+  player: Player,
+  rating: number,
+  age: number,
+  seller: Club | undefined,
+  recentSeasonIds: ReadonlySet<string>,
+): number {
+  const abilityFloor = rating - MAX_PLAYER_REPUTATION_GAP;
+  if (!seller) return abilityFloor;
+  let appearances = player.seasonStats.appearances;
+  // Season rollover clears live stats; the latest club season still reflects the player's role.
+  for (let i = player.clubHistory.length - 1; i >= 0; i -= 1) {
+    const history = player.clubHistory[i];
+    if (history.clubId === seller.id && recentSeasonIds.has(history.seasonId)) {
+      appearances = Math.max(appearances, history.appearances);
+      break;
+    }
+  }
+  const regular = appearances >= 12 || player.seasonStats.minutes >= 900;
+  const allowedDrop = (regular ? 10 : 22) + (age >= 30 ? 4 : 0);
+  return Math.max(abilityFloor, seller.reputation - allowedDrop);
+}
+
 // Bounds the loan search on a 133k-player world while still sampling fringe
 // players from several clubs instead of always taking the first name in a list.
 const LOAN_SCAN_LIMIT = 128;
@@ -298,6 +323,9 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   const transfers: Transfer[] = [];
   const existingTransferIds = new Set(season.transfers.map((transfer) => transfer.id));
   const anchor = ageDate(season);
+  const recentSeasonIds = new Set(state.seasons
+    .filter((entry) => entry.year >= season.year - 1 && entry.year <= season.year)
+    .map((entry) => entry.id));
   const squadByClub = new Map<ClubId, Player[]>();
   const countsByClub = new Map<ClubId, Record<PositionGroup, number>>();
   const candidatesByGroup: Record<PositionGroup, Candidate[]> = { GK: [], DEF: [], MID: [], FWD: [] };
@@ -316,6 +344,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6,
       minFee: 0,
       minSalary: Math.round(player.salary * 1.05),
+      minReputation: minimumDestinationReputation(player, rating, age, undefined, recentSeasonIds),
     });
   };
 
@@ -341,6 +370,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6,
       minFee: Math.round(player.value * 0.9),
       minSalary: Math.round(player.salary * 1.05),
+      minReputation: minimumDestinationReputation(player, rating, age, state.clubs[player.clubId], recentSeasonIds),
     });
   }
 
@@ -381,9 +411,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
         const c = list[i];
         if (c.minFee < bFee) bFee = c.minFee;
         if (c.minSalary < bSalary) bSalary = c.minSalary;
-        const seller = c.fromClubId ? state.clubs[c.fromClubId] : undefined;
-        const expiring = c.player.contractUntilSeason <= season.year + 1;
-        const reqRep = seller && !expiring ? seller.reputation - 8 : -Infinity;
+        const reqRep = c.minReputation;
         if (reqRep < bRep) bRep = reqRep;
       }
       blockMinFee[b] = bFee;
@@ -415,7 +443,9 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   }
   for (const clubId of squadByClub.keys()) countsFor(clubId);
 
-  const clubIds = rng.shuffle(Object.keys(state.clubs));
+  const clubIds = rng.shuffle(Object.keys(state.clubs)).sort(
+    (a, b) => state.clubs[b].reputation - state.clubs[a].reputation,
+  );
   const releasedClubs = new Set<ClubId>();
 
   // Overfull clubs release before the market opens so an earlier club cannot
@@ -497,6 +527,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
             && player.clubId === null
             && freeAgentIds.has(player.id)
             && candidate.minSalary <= wageRoom
+            && club.reputation >= candidate.minReputation
           ) break;
           i += 1;
         }
@@ -561,9 +592,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
         const fromClubId = candidate.fromClubId;
         if (!fromClubId || player.clubId !== fromClubId || player.clubId === clubId) continue;
 
-        const seller = state.clubs[fromClubId];
-        const expiring = player.contractUntilSeason <= season.year + 1;
-        if (seller && !expiring && rep < seller.reputation - 8) continue;
+        if (rep < candidate.minReputation) continue;
 
         const sellerSquad = squadByClub.get(fromClubId);
         if (!sellerSquad || sellerSquad.length < 20) continue;
@@ -660,10 +689,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       if (fromClubId !== null && fee < player.value * 0.85) continue;
 
       const seller = fromClubId === null ? null : state.clubs[fromClubId];
-      if (seller) {
-        const expiring = player.contractUntilSeason <= season.year + 1;
-        if (!expiring && club.reputation < seller.reputation - 8) continue;
-      }
+      if (club.reputation < candidate.minReputation) continue;
 
       club.transferBudget = Math.max(0, club.transferBudget - fee);
       if (seller) seller.transferBudget = Math.max(0, seller.transferBudget + fee);
@@ -777,6 +803,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       if (!lenderId || lenderId === borrowerId) continue;
       if (player.loan || player.clubId !== lenderId) continue;
       if (player.salary > wageRoom) continue;
+      if (borrower.reputation < candidate.minReputation) continue;
       const lenderSquad = squadByClub.get(lenderId) ?? [];
       if (lenderSquad.length <= MIN_SQUAD) continue;
       if (isOnlyGoalkeeper(lenderSquad, player)) continue;
@@ -862,10 +889,10 @@ function staffFitWeight(
 
   const score = staffScore(staff);
   const expectedScore = 42 + club.reputation * 0.32 + (staff.role === 'head_coach' ? 4 : 0);
-  const domestic = staff.nationalityId === club.countryId;
-  if (!domestic && (score - expectedScore > 16 || expectedScore - score > 18)) {
+  if (score - expectedScore > 16 || expectedScore - score > 18) {
     return 0;
   }
+  if (originReputation !== undefined && club.reputation < originReputation - 20) return 0;
 
   const qualityFactor = Math.max(0.25, 1 + (score - expectedScore) * 0.03);
   let originAffinity = 1;
@@ -896,7 +923,9 @@ function findFreeStaff(
   for (const staffId of season.freeAgentStaffIds) {
     const staff = state.staff[staffId];
     if (!staff || staff.retired || staff.clubId !== null || staff.nationalTeamId || staff.role !== role) continue;
-    const weight = staffFitWeight(staff, club, state.countries);
+    const lastClubId = staff.clubHistory.at(-1)?.clubId;
+    const lastClub = lastClubId ? state.clubs[lastClubId] : undefined;
+    const weight = staffFitWeight(staff, club, state.countries, lastClub?.countryId, lastClub?.reputation);
     if (weight <= 0) continue;
     candidates.push({ value: staff, weight, score: staffScore(staff) });
   }
