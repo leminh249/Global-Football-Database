@@ -37,12 +37,26 @@ function setOffseason(game: ReturnType<typeof createNewGame>): void {
 }
 
 describe('off-season and season rollover', () => {
+  it('leaves an unsuitable free agent available for a weaker club after a stronger club declines', () => {
+    const strong = makeClub({ id: 'club:strong', reputation: 95 });
+    const mid = makeClub({ id: 'club:mid', reputation: 78 });
+    const player = makePlayer({ clubId: null, form: 9, attributes: {
+      pace: 60, shooting: 60, passing: 60, dribbling: 60, defending: 60, physical: 60, goalkeeping: 60, potential: 70,
+    } });
+    player.seasonStats.appearances = 10;
+    player.seasonStats.ratingSum = 90;
+    const season = makeSeason({ freeAgentPlayerIds: [player.id] });
+    const game = makeGameState({ clubs: { [strong.id]: strong, [mid.id]: mid }, players: { [player.id]: player }, seasons: [season], currentSeasonId: season.id });
+    fillSquadsFromFreeAgents(game);
+    expect(player.clubId).toBe(mid.id);
+  });
+
   it.each([false, true])('keeps elite free agents away from weak clubs during squad filling (strong bidder: %s)', (strongBidder) => {
     const weak = makeClub({ id: 'club:a-weak', reputation: 35 });
     const strong = makeClub({ id: 'club:z-strong', reputation: 90 });
     const star = makePlayer({ id: 'player:star', clubId: null });
     const modest = makePlayer({ id: 'player:modest', clubId: null, attributes: {
-      pace: 40, shooting: 40, passing: 40, dribbling: 40, defending: 40, physical: 40, goalkeeping: 40, potential: 45,
+      pace: 42, shooting: 42, passing: 42, dribbling: 42, defending: 42, physical: 42, goalkeeping: 42, potential: 45,
     } });
     const season = makeSeason({ freeAgentPlayerIds: [star.id, modest.id] });
     const game = makeGameState({

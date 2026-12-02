@@ -28,6 +28,7 @@ import { ensureNationalTeamStaff } from '../international/staff';
 import { reviewNationalCoachesInWindow } from '../international/coachReview';
 import { ensureClubStaff, recordStaffSeasonHistory, removeUpcomingStaffHistory } from '../season/lifecycle';
 import { sortStandings } from '../season/standings';
+import { getPlayerRecruitment } from './playerFit';
 
 type PositionGroup = 'GK' | 'DEF' | 'MID' | 'FWD';
 type StaffRole = 'head_coach' | 'assistant';
@@ -58,6 +59,7 @@ interface Candidate {
   minFee: number;
   minSalary: number;
   minReputation: number;
+  maxReputation: number;
 }
 
 interface TransferInput {
@@ -335,16 +337,18 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
   const pushFreeAgentCandidate = (player: Player): void => {
     const age = getAge(player.birthDate, anchor);
     if (!isMidseason && age > MAX_TRANSFER_AGE) return;
-    const rating = getOverallRating(player);
+    const recruitment = getPlayerRecruitment(player, season);
+    const { rating, formBonus, maxReputation } = recruitment;
     freeAgentsByGroup[POSITION_GROUP[player.position]].push({
       player,
       fromClubId: null,
       age,
       rating,
-      baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6,
+      baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6 + formBonus,
       minFee: 0,
       minSalary: Math.round(player.salary * 1.05),
       minReputation: minimumDestinationReputation(player, rating, age, undefined, recentSeasonIds),
+      maxReputation,
     });
   };
 
@@ -361,16 +365,21 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
     if (player.loan) continue;
     const age = getAge(player.birthDate, anchor);
     if (!isMidseason && age > MAX_TRANSFER_AGE) continue;
-    const rating = getOverallRating(player);
+    const { rating, appearances, formBonus, maxReputation } = getPlayerRecruitment(player, season);
+    const regular = appearances >= 12 || player.seasonStats.minutes >= 900;
+    const expiring = player.contractUntilSeason <= season.year + 1;
+    // Form attracts bids; role and contract decide whether the player considers leaving this week.
+    if (!rng.chance((regular ? 0.15 : 0.35) + (expiring ? 0.2 : 0))) continue;
     candidatesByGroup[POSITION_GROUP[player.position]].push({
       player,
       fromClubId: player.clubId,
       age,
       rating,
-      baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6,
+      baseScore: rating * 0.65 + player.attributes.potential * 0.15 - age * 0.6 + formBonus,
       minFee: Math.round(player.value * 0.9),
       minSalary: Math.round(player.salary * 1.05),
       minReputation: minimumDestinationReputation(player, rating, age, state.clubs[player.clubId], recentSeasonIds),
+      maxReputation,
     });
   }
 
@@ -528,6 +537,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
             && freeAgentIds.has(player.id)
             && candidate.minSalary <= wageRoom
             && club.reputation >= candidate.minReputation
+            && club.reputation <= candidate.maxReputation
           ) break;
           i += 1;
         }
@@ -592,7 +602,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
         const fromClubId = candidate.fromClubId;
         if (!fromClubId || player.clubId !== fromClubId || player.clubId === clubId) continue;
 
-        if (rep < candidate.minReputation) continue;
+        if (rep < candidate.minReputation || rep > candidate.maxReputation) continue;
 
         const sellerSquad = squadByClub.get(fromClubId);
         if (!sellerSquad || sellerSquad.length < 20) continue;
@@ -803,7 +813,7 @@ export function runTransferWeek(input: TransferWeekInput): Transfer[] {
       if (!lenderId || lenderId === borrowerId) continue;
       if (player.loan || player.clubId !== lenderId) continue;
       if (player.salary > wageRoom) continue;
-      if (borrower.reputation < candidate.minReputation) continue;
+      if (borrower.reputation < candidate.minReputation || borrower.reputation > candidate.maxReputation) continue;
       const lenderSquad = squadByClub.get(lenderId) ?? [];
       if (lenderSquad.length <= MIN_SQUAD) continue;
       if (isOnlyGoalkeeper(lenderSquad, player)) continue;

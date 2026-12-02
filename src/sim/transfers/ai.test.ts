@@ -26,6 +26,7 @@ function squad(clubId: string, count: number, prefix: string) {
     value: 1_000_000,
     salary: 100_000,
     contractUntilSeason: 2028,
+    attributes: { pace: 72, shooting: 72, passing: 72, dribbling: 72, defending: 72, physical: 72, goalkeeping: 72, potential: 80 },
   }));
 }
 
@@ -396,6 +397,7 @@ function loanFitGame(input: {
     id: `player:lender-${index}`,
     clubId: lender.id,
     position: 'CB',
+    attributes: { pace: 75, shooting: 75, passing: 75, dribbling: 75, defending: 75, physical: 75, goalkeeping: 75, potential: 80 },
     nationalityId: input.lenderNationality,
     birthCountryId: input.lenderNationality,
     form: input.form,
@@ -500,6 +502,107 @@ describe('player destination realism', () => {
     game.clubs[stronger.id] = stronger;
     runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
     expect(player.clubId).toBe(stronger.id);
+  });
+
+  it.each(['midseason', 'offseason'] as const)('lets sustained form unlock a measured step up in %s', (window) => {
+    for (const hot of [false, true]) {
+      const { game, player } = market(78, 60, 10);
+      game.clubs[clubB.id].reputation = 60;
+      player.form = hot ? 9 : 6;
+      player.seasonStats.ratingSum = hot ? 90 : 60;
+      runTransferWeek({ state: game, window, week: window === 'midseason' ? 18 : 1, rng: deterministicRng() });
+      expect(player.clubId).toBe(hot ? clubA.id : clubB.id);
+    }
+  });
+
+  it.each(['sale', 'loan', 'free'] as const)('blocks an excessive step up through a %s even in excellent form', (route) => {
+    const { game, player } = market(95, 60, 10, route === 'free');
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 10;
+    player.seasonStats.ratingSum = 100;
+    if (route === 'loan') game.clubs[clubA.id].transferBudget = 0;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(route === 'free' ? null : clubB.id);
+  });
+
+  it('does not unlock a higher level after only two great games', () => {
+    const { game, player } = market(78, 60, 2);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 10;
+    player.seasonStats.ratingSum = 20;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it('uses the completed season for form after live stats reset', () => {
+    const { game, player } = market(78, 60);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 9;
+    player.clubHistory = [{ seasonId: game.currentSeasonId, clubId: clubB.id, appearances: 10, goals: 0, assists: 0, ratingSum: 90 }];
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubA.id);
+  });
+
+  it('prioritizes sustained form over a slightly stronger out-of-form free agent', () => {
+    const game = gameWith(21, 22, 2);
+    game.clubs[clubA.id].transferBudget = 0;
+    const cold = game.players['player:free-0'];
+    const hot = game.players['player:free-1'];
+    for (const [player, rating, form] of [[cold, 74, 6], [hot, 72, 9]] as const) {
+      for (const key of Object.keys(player.attributes) as Array<keyof typeof player.attributes>) player.attributes[key] = rating;
+      player.attributes.potential = 80;
+      player.form = form;
+      player.seasonStats.appearances = 10;
+      player.seasonStats.ratingSum = form * 10;
+    }
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(hot.clubId).toBe(clubA.id);
+  });
+
+  it.each(['poor-average', 'old-history'] as const)('does not reward a high form value with %s', (caseName) => {
+    const { game, player } = market(78, 60, caseName === 'poor-average' ? 10 : 0);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 9;
+    player.seasonStats.ratingSum = caseName === 'poor-average' ? 60 : 0;
+    player.clubHistory = [{ seasonId: 'season:2020-21', clubId: clubB.id, appearances: 20, goals: 0, assists: 0, ratingSum: 180 }];
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it.each(['sale', 'loan'] as const)('lets an in-form settled starter stay instead of accepting a %s', (route) => {
+    const { game, player } = market(78, 60, 20);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 9;
+    player.seasonStats.ratingSum = 180;
+    player.contractUntilSeason = 2029;
+    if (route === 'loan') game.clubs[clubA.id].transferBudget = 0;
+    const rng = deterministicRng();
+    rng.chance = (probability) => probability >= 0.3;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng });
+    expect(player.clubId).toBe(clubB.id);
+  });
+
+  it('lets a fringe player consider the same opportunity for more playing time', () => {
+    const { game, player } = market(78, 60, 6);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 9;
+    player.seasonStats.ratingSum = 54;
+    player.contractUntilSeason = 2029;
+    const rng = deterministicRng();
+    rng.chance = (probability) => probability >= 0.3;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng });
+    expect(player.clubId).toBe(clubA.id);
+  });
+
+  it('lets an expiring starter consider an offer that a settled starter declines', () => {
+    const { game, player } = market(78, 60, 20);
+    game.clubs[clubB.id].reputation = 60;
+    player.form = 9;
+    player.seasonStats.ratingSum = 180;
+    const rng = deterministicRng();
+    rng.chance = (probability) => probability >= 0.3;
+    runTransferWeek({ state: game, window: 'offseason', week: 1, rng });
+    expect(player.clubId).toBe(clubA.id);
   });
 });
 
@@ -681,6 +784,11 @@ describe('runStaffMarket', () => {
           value: elite ? 40_000_000 : 200_000,
           salary: elite ? 5_000_000 : 50_000,
           contractUntilSeason: 2028,
+          attributes: {
+            pace: elite ? 75 : 45, shooting: elite ? 75 : 45, passing: elite ? 75 : 45,
+            dribbling: elite ? 75 : 45, defending: elite ? 75 : 45, physical: elite ? 75 : 45,
+            goalkeeping: elite ? 75 : 45, potential: elite ? 80 : 55,
+          },
         });
       }
     }

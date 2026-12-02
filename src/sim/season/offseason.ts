@@ -1,6 +1,5 @@
 import { OFFSEASON_WEEKS, POSITION_GROUP, SEASON_WEEKS, SQUAD_POSITION_QUOTA } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
-import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
@@ -36,6 +35,7 @@ import { initializeSuperCups } from '../schedule/supercup';
 import { initializeYouthLeague } from '../schedule/youth';
 import { generateDomesticFixtures } from '../schedule/domestic';
 import { MAX_PLAYER_REPUTATION_GAP, runStaffMarket, runTransferWeek } from '../transfers/ai';
+import { getPlayerRecruitment } from '../transfers/playerFit';
 import { applyMatchResult } from './apply';
 import { computeSeasonAwards } from './awards';
 import { buildClubRosterBuckets, simulateFixture } from './advance';
@@ -251,10 +251,13 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
   const season = currentSeason(state);
   const transfers: Transfer[] = [];
   const freeAgents = Object.values(state.players)
-    .filter((player) => player.clubId === null && !player.retired)
-    .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id));
+    .filter((player) => player.clubId === null && !player.retired);
+  const recruitment = new Map(freeAgents.map((player) => [player.id, getPlayerRecruitment(player, season)]));
+  freeAgents.sort((a, b) => (
+    recruitment.get(b.id)!.maxReputation - recruitment.get(a.id)!.maxReputation
+    || a.id.localeCompare(b.id)
+  ));
   const signed = new Set<PlayerId>();
-  const ratings = new Map(freeAgents.map((player) => [player.id, getOverallRating(player)]));
   const existingTransferIds = new Set(season.transfers.map((transfer) => transfer.id));
   const freeAgentsByGroup: Record<PositionGroup, Player[]> = { GK: [], DEF: [], MID: [], FWD: [] };
   const groupPointers: Record<PositionGroup, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
@@ -283,19 +286,22 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
       const groupList = freeAgentsByGroup[group];
       while (groupPointers[group] < groupList.length && (
         signed.has(groupList[groupPointers[group]].id)
-        || ratings.get(groupList[groupPointers[group]].id)! > club.reputation + MAX_PLAYER_REPUTATION_GAP
+        || recruitment.get(groupList[groupPointers[group]].id)!.rating > club.reputation + MAX_PLAYER_REPUTATION_GAP
       )) {
         groupPointers[group] += 1;
       }
-      let player = groupList[groupPointers[group]] ?? null;
+      let player: Player | null = groupList[groupPointers[group]] ?? null;
+      // Keep a player who is below this club's level available for weaker clubs later.
+      if (player && recruitment.get(player.id)!.maxReputation < club.reputation) player = null;
       if (!player) {
         while (anyPointer < freeAgents.length && (
           signed.has(freeAgents[anyPointer].id)
-          || ratings.get(freeAgents[anyPointer].id)! > club.reputation + MAX_PLAYER_REPUTATION_GAP
+          || recruitment.get(freeAgents[anyPointer].id)!.rating > club.reputation + MAX_PLAYER_REPUTATION_GAP
         )) {
           anyPointer += 1;
         }
         player = freeAgents[anyPointer] ?? null;
+        if (player && recruitment.get(player.id)!.maxReputation < club.reputation) player = null;
       }
       if (!player) break;
 
