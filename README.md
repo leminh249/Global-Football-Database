@@ -1,8 +1,21 @@
 <p align="center">
-  <img src="public/assets/brand/logo.svg" width="96" height="96" alt="Global Football Database logo" />
+  <img src="public/assets/brand/logo.svg" width="112" height="112" alt="Global Football Database football crest" />
 </p>
 
-# Global Football Database
+<h1 align="center">Global Football Database</h1>
+
+<p align="center"><em>Create a football world. Follow every season.</em></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Football-World_simulation-166534?style=flat-square&amp;labelColor=143826" alt="Football world simulation" />
+  <img src="https://img.shields.io/badge/Saves-Local_first-d97706?style=flat-square&amp;labelColor=143826" alt="Saves stored locally" />
+</p>
+
+<p align="center">
+  <a href="#start-a-simulation">Start a simulation</a> &nbsp;·&nbsp;
+  <a href="https://github.com/leminh249/Global-Football-Database/releases">Download builds</a> &nbsp;·&nbsp;
+  <a href="docs/technical-guide.md">Technical guide</a>
+</p>
 
 A football world simulator that runs in your browser. Create a world, advance time, and watch clubs, national teams, and fictional players evolve across seasons.
 
