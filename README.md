@@ -4,7 +4,7 @@
 
 <h1 align="center">Global Football Database</h1>
 
-<p align="center"><em>Build a world. Pick a club. Play every match.</em></p>
+<p align="center"><em>Create a football world. Simulate its future. Follow every story.</em></p>
 
 <p align="center">
   <img alt="211 nations" src="https://img.shields.io/badge/211-nations-10b981?style=for-the-badge" />
@@ -22,11 +22,13 @@
   <img alt="Vitest 5.0" src="https://img.shields.io/badge/Vitest-5.0-729b1b?logo=vitest&logoColor=white" />
 </p>
 
-Global Football Database is a local-first football simulation and management game that runs in your browser. It generates a world from bundled seed data, simulates matches in a Web Worker, and saves every career to IndexedDB. Local play needs no account, no server, and no network connection after assets load. Cloud sync between devices is an optional, opt-in add-on.
+Global Football Database is a local-first football world simulator that runs in your browser. Create a world of clubs, leagues, national teams, and fictional players, then watch it evolve week by week and season after season. Matches, transfers, player development, and international tournaments form a connected football world that runs through simulation. Local play needs no account, no server, and no network connection after assets load. Cloud sync between devices is an optional, opt-in add-on.
 
 ## Contents
 
 - [⚽ What is this?](#-what-is-this)
+- [Why build this?](#why-build-this)
+- [What users need](#what-users-need)
 - [🏆 What's in the world](#-whats-in-the-world)
 - [🧠 How it works](#-how-it-works)
 - [🛠 Tech stack](#-tech-stack)
@@ -40,7 +42,9 @@ Global Football Database is a local-first football simulation and management gam
 
 ## ⚽ What is this?
 
-Global Football Database is a single-player football management sandbox. You create a world, pick a club to follow, and simulate a full season week by week. Every club has a senior squad, a U19 academy, staff, finances, and a fixture list. You can watch matches unfold, browse every player profile, and move players between clubs during transfer windows.
+Global Football Database is a single-player sandbox for simulating an entire football world. The main experience is observing that world: advance time, follow clubs and national teams, explore results and statistics, and discover the stories that emerge across seasons. Clubs handle squad changes and transfers automatically, while players develop, change clubs, and eventually retire. You can follow a favourite club or explore the wider world at your own pace; optional tools let you edit the starting world and move players during transfer windows.
+
+Real club and competition names provide a familiar setting, while players, coaches, staff, and referees are fictional. The database supports the simulation and records its history; it is not a live results service or a database of real player careers.
 
 The game is deterministic. A numeric seed drives world generation and simulation, so the same seed always produces the same players, the same fixtures, and the same results. That makes worlds shareable, replayable, and testable.
 
@@ -55,6 +59,27 @@ The game is deterministic. A numeric seed drives world generation and simulation
 | Squad size | 22 to 26 senior players |
 | Local storage | IndexedDB database `gfd` in your browser |
 | Cloud sync | Opt-in snapshot sync through an Express API and PostgreSQL |
+
+## Why build this?
+
+The project is built around a simple question: **what happens when you let a whole football world play out over time?** A result becomes more interesting when it belongs to a season, a player's career, a club's rise or decline, and a wider international calendar.
+
+Global Football Database aims to make those connections explorable in one place. Users can generate an alternative football world, simulate its future, and follow the history it creates. The focus is the world as a whole, with automated club activity allowing users to enjoy the simulation without having to manage every lineup, contract, or transfer themselves.
+
+Running locally also makes the experience easy to start and keep: users can play without an account, save worlds on their own device, and export them for backup or transfer. Seeded generation supports repeatable starting worlds for exploring different football stories.
+
+## What users need
+
+The project is designed for football fans who enjoy simulation, statistics, fictional careers, and seeing how a sporting world changes over time.
+
+| User need | How the project addresses it |
+| --- | --- |
+| Watch a football world evolve | Simulate matches and seasons alongside automated transfers, player development, retirements, promotion, and relegation. |
+| Follow more than one club or league | Explore domestic and continental competitions, senior national teams, and U20 football within the same world. |
+| Discover stories through data | Browse fixtures, results, standings, player profiles, transfers, and season histories. |
+| Enjoy football simulation at their own pace | Advance a week or a batch of weeks, then pause to explore what happened. |
+| Create a personal football universe | Start independent worlds with different seeds and customise the template for new worlds with the world editor. |
+| Keep and revisit their worlds | Use local autosaves, export/import files, and optional cloud sync between devices. |
 
 ## 🏆 What's in the world
 
