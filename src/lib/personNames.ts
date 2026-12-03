@@ -1,13 +1,21 @@
-import namePoolsJson from '../data/seed/name-pools.json';
 import { buildDisplayName } from '../domain/personName';
-import type { GameState, NameOrder, NamePool } from '../domain/types';
+import type { GameState, NameOrder } from '../domain/types';
 
-const NAME_ORDER_BY_COUNTRY = new Map<string, NameOrder>(
-  (namePoolsJson as NamePool[]).map((pool) => [pool.countryId, pool.nameOrder ?? 'given-first']),
-);
+/**
+ * Countries whose seed name pool sets `nameOrder: 'family-first'`.
+ * Kept as a tiny static set so startup and world-load bundles do not import the
+ * full 400+ KB `name-pools.json`; `personNames.test.ts` verifies exact parity.
+ */
+export const FAMILY_FIRST_COUNTRIES: ReadonlySet<string> = new Set([
+  'country:vie',
+  'country:mya',
+  'country:hkg',
+  'country:mac',
+  'country:tpe',
+]);
 
 function nameOrderFor(countryId: string): NameOrder {
-  return NAME_ORDER_BY_COUNTRY.get(countryId) ?? 'given-first';
+  return FAMILY_FIRST_COUNTRIES.has(countryId) ? 'family-first' : 'given-first';
 }
 
 export function normalizeCareerDisplayNames(state: GameState): GameState {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { loadNamePools } from '../data/namePools';
 import { makeCountry, makeGameState, makePlayer } from '../test/fixtures';
-import { normalizeCareerDisplayNames } from './personNames';
+import { FAMILY_FIRST_COUNTRIES, normalizeCareerDisplayNames } from './personNames';
 
 describe('normalizeCareerDisplayNames', () => {
   it('keeps a Brazilian football mononym and a four-part Vietnamese name after loading', () => {
@@ -62,5 +63,13 @@ describe('normalizeCareerDisplayNames', () => {
     normalizeCareerDisplayNames(state);
 
     expect(state.players[player.id].displayName).toBe('Nguyễn An');
+  });
+
+  it('keeps FAMILY_FIRST_COUNTRIES in exact sync with name-pools.json', () => {
+    const expected = Object.values(loadNamePools())
+      .filter((pool) => pool.nameOrder && pool.nameOrder !== 'given-first')
+      .map((pool) => pool.countryId)
+      .sort();
+    expect([...FAMILY_FIRST_COUNTRIES].sort()).toEqual(expected);
   });
 });
