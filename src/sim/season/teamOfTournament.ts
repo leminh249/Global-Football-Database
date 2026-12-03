@@ -1,5 +1,4 @@
 import { FORMATION_SLOTS } from '../../domain/constants';
-import { getOverallRating, getPositionRating } from '../../domain/ratings';
 import { isNationalTeamId } from '../../domain/teams';
 import type { Formation, GameState, Position, Season, TournamentXI, TournamentXIEntry } from '../../domain/types';
 
@@ -8,6 +7,7 @@ export const TEAM_XI_MIN_APPEARANCES = 3;
 interface Tally {
   apps: number;
   ratingSum: number;
+  goodMatches: number;
   goals: number;
   assists: number;
   clubId?: string;
@@ -18,34 +18,26 @@ interface Tally {
 interface Candidate {
   playerId: string;
   rating: number;
-  overall: number;
+  merit: number;
   goals: number;
   assists: number;
   detail: string;
   tally: Tally;
 }
 
-interface RankedFit {
-  idx: number;
-  fit: number;
-}
-
 const EXCLUDED_TYPES = new Set(['international_qualifier', 'international_friendly']);
 const FORMATIONS = Object.entries(FORMATION_SLOTS) as Array<[Formation, Position[]]>;
-const DISTINCT_POSITIONS: Position[] = [...new Set(FORMATIONS.flatMap(([, slots]) => slots))];
-const MAX_XI_SIZE = 11;
-
 function tallyOf(map: Map<string, Tally>, id: string): Tally {
   let tally = map.get(id);
   if (!tally) {
-    tally = { apps: 0, ratingSum: 0, goals: 0, assists: 0, clubCount: 0 };
+    tally = { apps: 0, ratingSum: 0, goodMatches: 0, goals: 0, assists: 0, clubCount: 0 };
     map.set(id, tally);
   }
   return tally;
 }
 
 function compareCandidates(a: Candidate, b: Candidate): number {
-  return b.rating - a.rating || b.goals - a.goals || b.assists - a.assists
+  return b.merit - a.merit || b.rating - a.rating || b.goals - a.goals || b.assists - a.assists
     || a.playerId.localeCompare(b.playerId);
 }
 
@@ -110,7 +102,7 @@ function resolveSeasonClubId(
 }
 
 export function computeTeamOfTournament(state: GameState, season: Season): Record<string, TournamentXI> {
-  const byCompetition = new Map<string, Map<string, Tally>>();
+  const byCompetition = new Map<string, { tallies: Map<string, Tally>; games: Map<string, number> }>();
 
   for (const matchId in season.matches) {
     const match = season.matches[matchId];
@@ -122,10 +114,14 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
       || competition.format === 'international_friendly'
     ) continue;
 
-    let tallies = byCompetition.get(match.competitionId);
-    if (!tallies) {
-      tallies = new Map();
-      byCompetition.set(match.competitionId, tallies);
+    let stats = byCompetition.get(match.competitionId);
+    if (!stats) {
+      stats = { tallies: new Map(), games: new Map() };
+      byCompetition.set(match.competitionId, stats);
+    }
+    const { tallies, games } = stats;
+    for (const side of [match.homeClubId, match.awayClubId]) {
+      games.set(side, (games.get(side) ?? 0) + 1);
     }
 
     const ratings = match.playerRatings;
@@ -133,6 +129,7 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
       const tally = tallyOf(tallies, playerId);
       tally.apps += 1;
       tally.ratingSum += ratings[playerId];
+      if (ratings[playerId] >= 7) tally.goodMatches += 1;
     }
     for (const event of match.events) {
       if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
@@ -144,85 +141,45 @@ export function computeTeamOfTournament(state: GameState, season: Season): Recor
   }
 
   const result: Record<string, TournamentXI> = {};
-  for (const [competitionId, tallies] of byCompetition) {
-    const candidates: Candidate[] = [];
+  for (const [competitionId, { tallies, games }] of byCompetition) {
+    const tournamentLength = Math.max(...games.values());
+    const minApps = Math.max(TEAM_XI_MIN_APPEARANCES, Math.ceil(tournamentLength / 2));
+    const byPosition = new Map<Position, Candidate[]>();
     for (const [playerId, tally] of tallies) {
       const player = state.players[playerId];
-      if (tally.apps < TEAM_XI_MIN_APPEARANCES || !player) continue;
-      const rating = Math.round((tally.ratingSum / tally.apps) * 100) / 100;
+      if (tally.apps < minApps || !player) continue;
+      const average = tally.ratingSum / tally.apps;
+      if (average < 6.8 - 1e-9) continue;
+      const rating = Math.round(average * 100) / 100;
+      const candidates = byPosition.get(player.position) ?? [];
       candidates.push({
         playerId,
         rating,
-        overall: getOverallRating(player),
+        merit: average + 0.25 * tally.apps / tournamentLength + 0.2 * tally.goodMatches / tally.apps,
         goals: tally.goals,
         assists: tally.assists,
         detail: `${rating.toFixed(2)} avg rating · ${tally.goals} goals · ${tally.assists} assists`,
         tally,
       });
+      byPosition.set(player.position, candidates);
     }
 
-    const candidateCount = candidates.length;
-    const candidatePlayers = candidates.map((c) => state.players[c.playerId]);
-
-    // Precompute the top 11 candidates per distinct position once instead of
-    // rescanning all candidates for all 88 formation slots. Because at most 10
-    // prior slots can mark candidates used, the best unused pick for any slot
-    // is guaranteed to lie within its position's top 11.
-    const topByPosition = {} as Record<Position, RankedFit[]>;
-    for (let pIdx = 0; pIdx < DISTINCT_POSITIONS.length; pIdx += 1) {
-      const position = DISTINCT_POSITIONS[pIdx];
-      const top: RankedFit[] = [];
-      for (let i = 0; i < candidateCount; i += 1) {
-        const fit = getPositionRating(candidatePlayers[i], position, candidates[i].overall);
-        if (top.length === MAX_XI_SIZE) {
-          const worst = top[MAX_XI_SIZE - 1];
-          if (fit < worst.fit) continue;
-          if (fit === worst.fit && compareCandidates(candidates[i], candidates[worst.idx]) >= 0) continue;
-        }
-        let pos = top.length;
-        while (pos > 0) {
-          const prev = top[pos - 1];
-          if (fit < prev.fit || (fit === prev.fit && compareCandidates(candidates[i], candidates[prev.idx]) >= 0)) {
-            break;
-          }
-          pos -= 1;
-        }
-        if (pos < MAX_XI_SIZE) {
-          top.splice(pos, 0, { idx: i, fit });
-          if (top.length > MAX_XI_SIZE) top.pop();
-        }
-      }
-      topByPosition[position] = top;
-    }
-
-    const used = new Uint8Array(candidateCount);
-    let best: { formation: Formation; picks: Array<{ candidate: Candidate; position: Position }>; total: number } | null = null;
-
-    for (let fIdx = 0; fIdx < FORMATIONS.length; fIdx += 1) {
-      const [formation, slots] = FORMATIONS[fIdx];
-      used.fill(0);
-      const picks: Array<{ candidate: Candidate; position: Position }> = [];
+    for (const candidates of byPosition.values()) candidates.sort(compareCandidates);
+    let best: { formation: Formation; picks: Array<{ candidate: Candidate; position: Position }>; total: number } | undefined;
+    for (const [formation, slots] of FORMATIONS) {
+      const used = new Map<Position, number>();
+      const picks = [];
       let total = 0;
-
-      for (let sIdx = 0; sIdx < slots.length; sIdx += 1) {
-        const position = slots[sIdx];
-        const shortlist = topByPosition[position];
-        let pickedIdx = -1;
-        let pickedFit = -1;
-        for (let k = 0; k < shortlist.length; k += 1) {
-          const entry = shortlist[k];
-          if (used[entry.idx]) continue;
-          pickedIdx = entry.idx;
-          pickedFit = entry.fit;
-          break;
-        }
-        if (pickedIdx === -1) break;
-        used[pickedIdx] = 1;
-        total += pickedFit;
-        picks.push({ candidate: candidates[pickedIdx], position });
+      for (const position of slots) {
+        const index = used.get(position) ?? 0;
+        const candidate = byPosition.get(position)?.[index];
+        if (!candidate) continue;
+        used.set(position, index + 1);
+        total += candidate.merit;
+        picks.push({ candidate, position });
       }
-
-      if (!best || total > best.total || (total === best.total && formation < best.formation)) {
+      if (!best || picks.length > best.picks.length || (picks.length === best.picks.length &&
+        (total > best.total || (total === best.total && formation < best.formation)))) {
         best = { formation, picks, total };
       }
     }

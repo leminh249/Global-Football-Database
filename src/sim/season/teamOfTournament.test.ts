@@ -6,11 +6,13 @@ import { computeTeamOfTournament, TEAM_XI_MIN_APPEARANCES } from './teamOfTourna
 
 const LEAGUE = 'competition:eng-premier-league';
 const WCQ = 'competition:wcq-uefa';
+const CUP = 'competition:fa-cup';
 const FRIENDLY = 'competition:international-friendlies';
 const U20 = 'competition:fifa-u20-world-cup';
 const U20Q = 'competition:u20q-afc';
 
 const competitions = {
+  [CUP]: makeCompetition({ id: CUP, type: 'domestic_cup' }),
   [LEAGUE]: makeCompetition({ id: LEAGUE, type: 'league' }),
   [WCQ]: makeCompetition({ id: WCQ, type: 'international_qualifier' }),
   [FRIENDLY]: makeCompetition({ id: FRIENDLY, type: 'international_friendly' }),
@@ -62,7 +64,7 @@ function flatRatings(roster: Player[], overrides: Record<string, number> = {}): 
   return { ...Object.fromEntries(roster.map((player) => [player.id, 7])), ...overrides };
 }
 
-// Identical ST players give every candidate the same position fit, so slot order follows ranking order.
+// Compare players competing for the same striker slots.
 function samePositionWorld(overrides: Record<string, number> = {}, events: Match['events'] = []) {
   const roster = playersFor(Array<Player['position']>(11).fill('ST'));
   return { roster, ...worldFor(roster, matchesWithRatings(LEAGUE, flatRatings(roster, overrides), events)) };
@@ -73,9 +75,40 @@ function xiOrder(world: ReturnType<typeof worldFor>): string[] {
 }
 
 describe('computeTeamOfTournament', () => {
+  it.each([LEAGUE, CUP, U20])('requires sustained tournament form in every unit of %s', (id) => {
+    const roster = playersFor(['GK', 'CB', 'CM', 'ST']);
+    const regulars = roster.map((p) => ({ ...p, id: p.id + ':regular' }));
+    const cameos = roster.map((p) => ({ ...p, id: p.id + ':cameo' }));
+    const matches = matchesFor(id, regulars, 12).map((match, index) => ({
+      ...match,
+      playerRatings: {
+        ...Object.fromEntries(roster.map((p) => [p.id, 6.3])),
+        ...Object.fromEntries(regulars.map((p) => [p.id, 7.8])),
+        ...(index < 3 ? Object.fromEntries(cameos.map((p) => [p.id, 9.8])) : {}),
+      },
+    }));
+    const { game, season } = worldFor([...roster, ...regulars, ...cameos], matches);
+    const xi = computeTeamOfTournament(game, season)[id];
+    expect(xi.players.map((p) => [p.playerId, p.position])).toEqual(regulars.map((p) => [p.id, p.position]));
+  });
+
   it('returns an empty map for a season with no matches', () => {
     const { game, season } = worldFor([], []);
     expect(computeTeamOfTournament(game, season)).toEqual({});
+  });
+
+  it('rewards regular appearances and consistent ratings among eligible keepers', () => {
+    const roster = playersFor(['GK', 'GK', 'GK']);
+    const [occasional, streaky, consistent] = roster;
+    const matches = matchesFor(LEAGUE, roster, 12).map((match, index) => ({
+      ...match,
+      playerRatings: {
+        ...(index < 6 ? { [occasional.id]: 7.5 } : {}),
+        [streaky.id]: index % 2 ? 8.5 : 6.5,
+        [consistent.id]: 7.5,
+      },
+    }));
+    expect(xiOrder(worldFor(roster, matches))).toEqual([consistent.id]);
   });
 
   it('skips qualifiers, u20 qualifiers, and friendlies but keeps U20 finals and league matches', () => {
@@ -171,7 +204,7 @@ describe('computeTeamOfTournament', () => {
 
   it('breaks final ties by playerId ascending', () => {
     const world = samePositionWorld();
-    expect(xiOrder(world)).toEqual(world.roster.map((player) => player.id).sort((a, b) => a.localeCompare(b)));
+    expect(xiOrder(world)).toEqual(world.roster.map((player) => player.id).sort((a, b) => a.localeCompare(b)).slice(0, 2));
   });
 
   it('skips players rated in matches but missing from state.players', () => {
