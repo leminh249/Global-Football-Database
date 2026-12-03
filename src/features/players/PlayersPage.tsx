@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trophy, X } from 'lucide-react';
 import {
@@ -24,7 +24,7 @@ import type { DataTableColumn } from '../../components/ui';
 import { formatMoney, getAge } from '../../domain/format';
 import { getOverallRating } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
-import type { Player, Position } from '../../domain/types';
+import type { GameState, Player, Position } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { sortedPage } from '../../lib/sortedPage';
@@ -356,135 +356,6 @@ export function PlayersPage() {
     setPage(1);
   }
 
-  const columns: Array<DataTableColumn<Player>> = [
-    {
-      key: 'player',
-      header: 'Player',
-      render: (player) => {
-        const country = getCountryDisplay(game, player.nationalityId);
-        return (
-          <Link
-            to={`/players/${player.id}`}
-            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-          >
-            <Flag country={country} width={20} />
-            <span className="whitespace-nowrap">{player.displayName}</span>
-          </Link>
-        );
-      },
-    },
-    {
-      key: 'club',
-      header: 'Club',
-      render: (player) => {
-        if (!player.clubId) return <span className="text-[var(--muted)]">Free agent</span>;
-        const club = getClubDisplay(game, player.clubId);
-        return (
-          <Link
-            to={`/clubs/${player.clubId}`}
-            className="inline-flex items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-          >
-            <ClubLogo club={club} size={20} />
-            <span className="whitespace-nowrap">{club.name}</span>
-          </Link>
-        );
-      },
-    },
-    {
-      key: 'position',
-      header: 'Pos',
-      render: (player) => <PositionBadge position={player.position} />,
-    },
-    {
-      key: 'age',
-      header: 'Age',
-      align: 'right',
-      render: (player) => getAgeInSeason(player.birthDate, season),
-    },
-    {
-      key: 'nationality',
-      header: 'Nat',
-      render: (player) => {
-        const country = getCountryDisplay(game, player.nationalityId);
-        return (
-          <span className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)]">
-            <Flag country={country} width={20} />
-            {country.name}
-          </span>
-        );
-      },
-    },
-    {
-      key: 'overall',
-      header: 'OVR',
-      align: 'right',
-      render: (player) => <OvrBadge value={getOverallRating(player)} size="sm" />,
-    },
-    {
-      key: 'intl',
-      header: 'Intl',
-      align: 'right',
-      render: (player) => {
-        const { internationalCaps: caps, internationalGoals: goals, u20Caps, u20Goals } = getPlayerInternationalTotals(game, player.id);
-        const honors = getPlayerNationalHonors(game, player.id);
-
-        if (caps === 0 && u20Caps === 0 && honors.length === 0) {
-          return <span className="text-[var(--muted)]">—</span>;
-        }
-
-        const statLabel =
-          caps > 0 && u20Caps > 0
-            ? `${caps} (${goals}) · U20 ${u20Caps} (${u20Goals})`
-            : caps > 0
-              ? `${caps} (${goals})`
-              : u20Caps > 0
-                ? `U20 ${u20Caps} (${u20Goals})`
-                : '0 (0)';
-        const honorLabel = `${honors.length} international ${honors.length === 1 ? 'honor' : 'honors'}`;
-
-        return (
-          <span className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap tabular-nums">
-            <span className="text-[var(--text)]">{statLabel}</span>
-            {honors.length > 0 ? (
-              <span
-                aria-label={honorLabel}
-                title={honors.map((h) => `${h.competitionName} ${h.year}`).join(', ')}
-                className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
-              >
-                <Trophy className="h-3 w-3" aria-hidden="true" />
-                {honors.length}
-              </span>
-            ) : null}
-          </span>
-        );
-      },
-    },
-    {
-      key: 'value',
-      header: 'Value',
-      align: 'right',
-      render: (player) => formatMoney(player.value),
-    },
-    {
-      key: 'contract',
-      header: 'Contract',
-      align: 'right',
-      render: (player) => player.contractUntilSeason,
-    },
-    {
-      key: 'status',
-      header: 'Status',
-      render: (player) => {
-        if (player.retired) {
-          return <Badge tone="neutral">Retired</Badge>;
-        }
-        if (hasPlayerAvailabilityIssue(player, 'all')) {
-          return <PlayerAvailabilityBadges player={player} scope="all" compact />;
-        }
-        return <Badge tone="success">Active</Badge>;
-      },
-    },
-  ];
 
   return (
     <div className="space-y-6">
@@ -664,13 +535,7 @@ export function PlayersPage() {
 
       <div aria-busy={pending}>
       {pending ? <p role="status" className="mb-2 text-sm text-[var(--muted)]">Updating players…</p> : null}
-      <DataTable
-        caption="Players"
-        columns={columns}
-        rows={pageRows}
-        getRowKey={(player) => player.id}
-        emptyMessage={pending ? 'Loading players…' : 'No players match these filters.'}
-      />
+      <PlayerTable game={game} season={season} rows={pageRows} loading={pending && !pageRows.length} />
       </div>
 
       <Pagination
@@ -682,3 +547,150 @@ export function PlayersPage() {
     </div>
   );
 }
+
+const PlayerTable = memo(function PlayerTable({ game, season, rows, loading }: {
+  game: GameState;
+  season: NonNullable<ReturnType<typeof currentSeason>>;
+  rows: Player[];
+  loading: boolean;
+}) {
+  const columns: Array<DataTableColumn<Player>> = [
+    {
+      key: 'player',
+      header: 'Player',
+      render: (player) => {
+        const country = getCountryDisplay(game, player.nationalityId);
+        return (
+          <Link
+            to={`/players/${player.id}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Flag country={country} width={20} />
+            <span className="whitespace-nowrap">{player.displayName}</span>
+          </Link>
+        );
+      },
+    },
+    {
+      key: 'club',
+      header: 'Club',
+      render: (player) => {
+        if (!player.clubId) return <span className="text-[var(--muted)]">Free agent</span>;
+        const club = getClubDisplay(game, player.clubId);
+        return (
+          <Link
+            to={`/clubs/${player.clubId}`}
+            className="inline-flex items-center gap-2 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <ClubLogo club={club} size={20} />
+            <span className="whitespace-nowrap">{club.name}</span>
+          </Link>
+        );
+      },
+    },
+    {
+      key: 'position',
+      header: 'Pos',
+      render: (player) => <PositionBadge position={player.position} />,
+    },
+    {
+      key: 'age',
+      header: 'Age',
+      align: 'right',
+      render: (player) => getAgeInSeason(player.birthDate, season),
+    },
+    {
+      key: 'nationality',
+      header: 'Nat',
+      render: (player) => {
+        const country = getCountryDisplay(game, player.nationalityId);
+        return (
+          <span className="inline-flex items-center gap-2 whitespace-nowrap text-[var(--muted)]">
+            <Flag country={country} width={20} />
+            {country.name}
+          </span>
+        );
+      },
+    },
+    {
+      key: 'overall',
+      header: 'OVR',
+      align: 'right',
+      render: (player) => <OvrBadge value={getOverallRating(player)} size="sm" />,
+    },
+    {
+      key: 'intl',
+      header: 'Intl',
+      align: 'right',
+      render: (player) => {
+        const { internationalCaps: caps, internationalGoals: goals, u20Caps, u20Goals } = getPlayerInternationalTotals(game, player.id);
+        const honors = getPlayerNationalHonors(game, player.id);
+
+        if (caps === 0 && u20Caps === 0 && honors.length === 0) {
+          return <span className="text-[var(--muted)]">—</span>;
+        }
+
+        const statLabel =
+          caps > 0 && u20Caps > 0
+            ? `${caps} (${goals}) · U20 ${u20Caps} (${u20Goals})`
+            : caps > 0
+              ? `${caps} (${goals})`
+              : u20Caps > 0
+                ? `U20 ${u20Caps} (${u20Goals})`
+                : '0 (0)';
+        const honorLabel = `${honors.length} international ${honors.length === 1 ? 'honor' : 'honors'}`;
+
+        return (
+          <span className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap tabular-nums">
+            <span className="text-[var(--text)]">{statLabel}</span>
+            {honors.length > 0 ? (
+              <span
+                aria-label={honorLabel}
+                title={honors.map((h) => `${h.competitionName} ${h.year}`).join(', ')}
+                className="inline-flex items-center gap-0.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+              >
+                <Trophy className="h-3 w-3" aria-hidden="true" />
+                {honors.length}
+              </span>
+            ) : null}
+          </span>
+        );
+      },
+    },
+    {
+      key: 'value',
+      header: 'Value',
+      align: 'right',
+      render: (player) => formatMoney(player.value),
+    },
+    {
+      key: 'contract',
+      header: 'Contract',
+      align: 'right',
+      render: (player) => player.contractUntilSeason,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (player) => {
+        if (player.retired) {
+          return <Badge tone="neutral">Retired</Badge>;
+        }
+        if (hasPlayerAvailabilityIssue(player, 'all')) {
+          return <PlayerAvailabilityBadges player={player} scope="all" compact />;
+        }
+        return <Badge tone="success">Active</Badge>;
+      },
+    },
+  ];
+
+  return (
+    <DataTable
+      caption="Players"
+      columns={columns}
+      rows={rows}
+      getRowKey={(player) => player.id}
+      emptyMessage={loading ? 'Loading players…' : 'No players match these filters.'}
+    />
+  );
+});
