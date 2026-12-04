@@ -642,11 +642,18 @@ const tournamentXIEntrySchema = z.object({
   clubId: idSchema.optional(),
 });
 
+const tournamentAwardsSchema = z.object({
+  bestPlayer: tournamentXIEntrySchema.optional(),
+  bestGoalkeeper: tournamentXIEntrySchema.optional(),
+  bestYoungPlayer: tournamentXIEntrySchema.optional(),
+});
+
 const tournamentXISchema = z.object({
   seasonId: idSchema,
   competitionId: idSchema,
   formation: formationSchema,
   players: z.array(tournamentXIEntrySchema),
+  awards: tournamentAwardsSchema.optional(),
 });
 
 const gameStateObjectSchema = z.object({

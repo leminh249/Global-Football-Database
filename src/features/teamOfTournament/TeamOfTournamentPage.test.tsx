@@ -49,14 +49,15 @@ describe('TeamOfTournamentPage', () => {
   it('renders the XI with profile links', () => {
     render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
 
+    const pitch = screen.getByRole('region', { name: '4-3-3 formation pitch' });
     expect(screen.getByRole('heading', { name: 'Team of the Tournament' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Alpha Star' })).toHaveAttribute('href', '/players/player:a');
+    expect(within(pitch).getByRole('link', { name: 'Alpha Star' })).toHaveAttribute('href', '/players/player:a');
     expect(screen.getByRole('combobox', { name: 'Competition' })).toHaveValue('Premier League');
-    expect(screen.getByRole('img', { name: 'England' })).toHaveAttribute('src', 'https://flagcdn.com/w20/gb-eng.png');
-    expect(screen.getByRole('img', { name: 'Arsenal logo' })).toBeInTheDocument();
-    expect(screen.getByText('ARS')).toBeInTheDocument();
-    expect(screen.getByText('GK')).toBeInTheDocument();
-    expect(screen.getByLabelText('Rating 8.4')).toBeInTheDocument();
+    expect(within(pitch).getByRole('img', { name: 'England' })).toHaveAttribute('src', 'https://flagcdn.com/w20/gb-eng.png');
+    expect(within(pitch).getByRole('img', { name: 'Arsenal logo' })).toBeInTheDocument();
+    expect(within(pitch).getByText('ARS')).toBeInTheDocument();
+    expect(within(pitch).getByText('GK')).toBeInTheDocument();
+    expect(within(pitch).getByLabelText('Rating 8.4')).toBeInTheDocument();
   });
 
   it('uses the historical club from the snapshot instead of the player current club', () => {
@@ -83,9 +84,10 @@ describe('TeamOfTournamentPage', () => {
 
     render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
 
-    expect(screen.getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
+    const pitch = screen.getByRole('region', { name: '4-3-3 formation pitch' });
+    expect(within(pitch).getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'New Team logo' })).not.toBeInTheDocument();
-    expect(screen.getByText('OLD')).toBeInTheDocument();
+    expect(within(pitch).getByText('OLD')).toBeInTheDocument();
     expect(screen.queryByText('NEW')).not.toBeInTheDocument();
   });
 
@@ -124,7 +126,8 @@ describe('TeamOfTournamentPage', () => {
 
     render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
 
-    expect(screen.getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
+    const pitch = screen.getByRole('region', { name: '4-3-3 formation pitch' });
+    expect(within(pitch).getByRole('img', { name: 'Old Team logo' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: 'New Team logo' })).not.toBeInTheDocument();
   });
 
@@ -373,6 +376,51 @@ describe('TeamOfTournamentPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'List' }));
     expect(screen.queryByRole('region', { name: '3-5-2 formation pitch' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Tactical 1' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Tactical 1' }).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('displays Tournament awards strip (Best Player, Best Goalkeeper, Best Young Player) synced with MVP', () => {
+    const keeper = makePlayer({ id: 'player:gk', displayName: 'Goal Keeper', position: 'GK', nationalityId: country.id, clubId: club.id });
+    const mvp = makePlayer({ id: 'player:mvp', displayName: 'League MVP', position: 'ST', nationalityId: country.id, clubId: club.id });
+    const young = makePlayer({ id: 'player:young', displayName: 'Young Gem', position: 'AM', nationalityId: country.id, clubId: club.id, birthDate: '2005-02-10' });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        players: { [keeper.id]: keeper, [mvp.id]: mvp, [young.id]: young },
+        countries: { [country.id]: country },
+        clubs: { [club.id]: club },
+        competitions: { [competition.id]: competition },
+        seasons: [season],
+        currentSeasonId: season.id,
+        teamOfTournament: {
+          [season.id]: {
+            [competition.id]: {
+              seasonId: season.id,
+              competitionId: competition.id,
+              formation: '4-3-3',
+              players: [
+                { playerId: keeper.id, position: 'GK', score: 8.0, detail: '8.00 avg rating · 0 goals · 0 assists', clubId: club.id },
+                { playerId: mvp.id, position: 'ST', score: 8.8, detail: '8.80 avg rating · 25 goals · 6 assists', clubId: club.id },
+              ],
+              awards: {
+                bestPlayer: { playerId: mvp.id, position: 'ST', score: 8.8, detail: '8.80 avg rating · 25 goals · 6 assists', clubId: club.id },
+                bestGoalkeeper: { playerId: keeper.id, position: 'GK', score: 8.0, detail: '8.00 avg rating · 0 goals · 0 assists', clubId: club.id },
+                bestYoungPlayer: { playerId: young.id, position: 'AM', score: 7.9, detail: '7.90 avg rating · 8 goals · 9 assists', clubId: club.id },
+              },
+            },
+          },
+        },
+      }),
+    });
+
+    render(<MemoryRouter><TeamOfTournamentPage /></MemoryRouter>);
+
+    const awardsRegion = screen.getByRole('region', { name: 'Tournament awards' });
+    expect(within(awardsRegion).getByText('Best Player')).toBeInTheDocument();
+    expect(within(awardsRegion).getByText('Best Goalkeeper')).toBeInTheDocument();
+    expect(within(awardsRegion).getByText('Best Young Player')).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'League MVP' })).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'Goal Keeper' })).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'Young Gem' })).toBeInTheDocument();
   });
 });

@@ -15,6 +15,8 @@ import { cn, formatRating, formatSeasonLabel, getAge } from '../../domain/format
 import { getOverallRating } from '../../domain/ratings';
 import type { GameState, TournamentXI, TournamentXIEntry } from '../../domain/types';
 import { matchesCategory, type CompetitionCategory } from '../competitions/competitionFilters';
+import { TournamentAwardsStrip } from '../awards/TournamentAwardsStrip';
+import { getTournamentAwards } from '../queries';
 import { useCareerStore } from '../../store/careerStore';
 import { FormationPitch } from './FormationPitch';
 import { parseTournamentDetail, POSITION_FULL_LABELS, seasonClubIdFor } from './formationLayout';
@@ -181,7 +183,10 @@ export function TeamOfTournamentPage() {
     activeCompetition?.type === 'international_u20';
 
   const entries = activeXI?.players ?? [];
-  const mvpEntry = findMvpEntry(entries);
+  const resolvedAwards = activeXI
+    ? getTournamentAwards(game, activeSeasonId, activeXI.competitionId)
+    : null;
+  const mvpEntry = resolvedAwards?.bestPlayer ?? findMvpEntry(entries);
   const activeInspectedEntry =
     entries.find((entry) => entry.playerId === inspectedPlayerId) ?? mvpEntry ?? entries[0] ?? null;
 
@@ -316,7 +321,17 @@ export function TeamOfTournamentPage() {
       </section>
 
       {activeXI && entries.length > 0 ? (
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="space-y-6">
+          {resolvedAwards ? (
+            <TournamentAwardsStrip
+              game={game}
+              seasonId={activeSeasonId}
+              competitionId={activeXI.competitionId}
+              awards={resolvedAwards}
+            />
+          ) : null}
+
+          <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
           {/* Primary Pitch / List Stage */}
           <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
@@ -593,6 +608,7 @@ export function TeamOfTournamentPage() {
               </div>
             ) : null}
           </aside>
+          </div>
         </div>
       ) : (
         <EmptyState

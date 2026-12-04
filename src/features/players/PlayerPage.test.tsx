@@ -1,9 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCareerStore } from '../../store/careerStore';
 import {
-  makeClub, makeCompetition, makeCountry, makeGameState, makeMatch, makePlayer, makeSeason,
+  makeClub, makeCompetition, makeCountry, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding,
 } from '../../test/fixtures';
 import { PlayerPage } from './PlayerPage';
 
@@ -291,3 +291,149 @@ describe('PlayerPage Club History', () => {
     expect(table).toHaveTextContent('Alpha FC');
   });
  });
+
+describe('PlayerPage club honors, competition achievements, and individual awards', () => {
+  it('renders club honors, individual awards (season + per-competition + Team of the Tournament), and filterable club competition achievements', () => {
+    const opp = makeClub({ id: 'club:b', name: 'Beta FC', competitionId: competition.id });
+    const cup = makeCompetition({
+      id: 'competition:fa-cup', name: 'FA Cup', shortName: 'FAC',
+      type: 'domestic_cup', tier: null, countryId: england.id, format: 'domestic_knockout',
+    });
+    const ucl = makeCompetition({
+      id: 'competition:uefa-cl', name: 'UEFA Champions League', shortName: 'UCL',
+      type: 'continental', tier: null, countryId: null, format: 'continental_league_phase',
+    });
+
+    const leagueMatch = makeMatch({
+      id: 'match:pl-1', fixtureId: 'fixture:pl-1', competitionId: competition.id,
+      homeClubId: club.id, awayClubId: opp.id, homeScore: 3, awayScore: 0,
+      homeLineup: { formation: '4-3-3', starters: [alice.id], bench: [], captainId: alice.id },
+      awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+      playerRatings: { [alice.id]: 8.6 },
+      events: [{ id: 'ev:pl', minute: 12, type: 'goal', clubId: club.id, playerId: alice.id }],
+    });
+    const cupFinal = makeMatch({
+      id: 'match:cup-f', fixtureId: 'fixture:cup-f', competitionId: cup.id,
+      homeClubId: opp.id, awayClubId: club.id, homeScore: 2, awayScore: 1,
+      homeLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+      awayLineup: { formation: '4-3-3', starters: [alice.id], bench: [], captainId: alice.id },
+      playerRatings: { [alice.id]: 7.8 },
+      events: [{ id: 'ev:cup', minute: 50, type: 'goal', clubId: club.id, playerId: 'player:mate', relatedPlayerId: alice.id }],
+    });
+    const uclSemi = makeMatch({
+      id: 'match:ucl-sf', fixtureId: 'fixture:ucl-sf', competitionId: ucl.id,
+      homeClubId: club.id, awayClubId: opp.id, homeScore: 1, awayScore: 2,
+      homeLineup: { formation: '4-3-3', starters: [alice.id], bench: [], captainId: alice.id },
+      awayLineup: { formation: '4-3-3', starters: [], bench: [], captainId: 'player:opp' },
+      playerRatings: { [alice.id]: 8.1 },
+    });
+
+    const pastSeason = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      competitionClubs: {
+        [competition.id]: [club.id, opp.id],
+        [cup.id]: [club.id, opp.id],
+        [ucl.id]: [club.id, opp.id],
+      },
+      continentalStages: { [cup.id]: 'complete', [ucl.id]: 'complete' },
+      fixtures: [
+        makeFixture({ id: 'fixture:pl-1', seasonId: 'season:2024-25', competitionId: competition.id, homeClubId: club.id, awayClubId: opp.id, status: 'completed', homeScore: 3, awayScore: 0, matchId: leagueMatch.id }),
+        makeFixture({ id: 'fixture:cup-f', seasonId: 'season:2024-25', competitionId: cup.id, stage: 'final', homeClubId: opp.id, awayClubId: club.id, status: 'completed', homeScore: 2, awayScore: 1, matchId: cupFinal.id }),
+        makeFixture({ id: 'fixture:ucl-sf', seasonId: 'season:2024-25', competitionId: ucl.id, stage: 'semi_final', homeClubId: club.id, awayClubId: opp.id, status: 'completed', homeScore: 1, awayScore: 2, matchId: uclSemi.id }),
+      ],
+      standings: {
+        [competition.id]: [
+          makeStanding({ competitionId: competition.id, clubId: club.id, points: 3, played: 1 }),
+          makeStanding({ competitionId: competition.id, clubId: opp.id, points: 0, played: 1 }),
+        ],
+      },
+      matches: {
+        [leagueMatch.id]: leagueMatch,
+        [cupFinal.id]: cupFinal,
+        [uclSemi.id]: uclSemi,
+      },
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        updatedAt: '2026-07-01T00:00:00Z',
+        countries: { [england.id]: england },
+        competitions: { [competition.id]: competition, [cup.id]: cup, [ucl.id]: ucl },
+        clubs: { [club.id]: club, [opp.id]: opp },
+        players: { [alice.id]: alice },
+        seasons: [pastSeason, season],
+        currentSeasonId: season.id,
+        awards: {
+          [pastSeason.id]: {
+            seasonId: pastSeason.id,
+            year: 2024,
+            ballonDor: [{ personId: alice.id, score: 8.5, detail: '8.50 avg rating · 25 goals · 10 assists' }],
+            goldenBoot: [
+              { personId: 'player:other', score: 30, detail: '30 goals' },
+              { personId: alice.id, score: 25, detail: '25 goals · 10 assists' },
+            ],
+            youngPlayer: [],
+            bestGoalkeeper: [],
+            managerOfYear: [],
+            legends: [],
+            legendTopScorer: [],
+          },
+        },
+        teamOfTournament: {
+          [pastSeason.id]: {
+            [ucl.id]: {
+              seasonId: pastSeason.id,
+              competitionId: ucl.id,
+              formation: '4-3-3',
+              players: [
+                { playerId: alice.id, position: 'ST', score: 8.7, detail: '8.70 avg rating · 9 goals · 3 assists', clubId: club.id },
+              ],
+              awards: {
+                bestPlayer: { playerId: alice.id, position: 'ST', score: 8.7, detail: '8.70 avg rating · 9 goals · 3 assists', clubId: club.id },
+              },
+            },
+          },
+        },
+      }),
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/players/player:alice']}>
+        <Routes><Route path="/players/:playerId" element={<PlayerPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // 1. Club honors card shows League Winner & FA Cup Runner-up (not UCL Semi-final)
+    const clubHonors = screen.getByRole('heading', { name: 'Club honors' }).closest('section')!;
+    expect(within(clubHonors).getByText('Mini League')).toBeInTheDocument();
+    expect(within(clubHonors).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(clubHonors).getByText('Winner')).toBeInTheDocument();
+    expect(within(clubHonors).getByText('Runner-up')).toBeInTheDocument();
+    expect(within(clubHonors).queryByText('UEFA Champions League')).not.toBeInTheDocument();
+
+    // 2. Individual awards card shows Ballon d'Or, Golden Boot (#2), UCL Best Player, and UCL Team of the Tournament
+    const indAwards = screen.getByRole('heading', { name: 'Individual awards' }).closest('section')!;
+    expect(within(indAwards).getByText("Ballon d'Or")).toBeInTheDocument();
+    expect(within(indAwards).getByText('Golden Boot')).toBeInTheDocument();
+    expect(within(indAwards).getByText('Best Player')).toBeInTheDocument();
+    expect(within(indAwards).getAllByText('UEFA Champions League').length).toBeGreaterThanOrEqual(2);
+    expect(within(indAwards).getByRole('link', { name: /UEFA Champions League.*2024\/25/i })).toHaveAttribute(
+      'href',
+      `/team-of-tournament?competitionId=${encodeURIComponent(ucl.id)}&seasonId=${encodeURIComponent(pastSeason.id)}`,
+    );
+
+    // 3. Club competition achievements table shows all 3 competitions and supports filtering
+    const achTable = screen.getByRole('table', { name: 'Alice Smith club competition achievements' });
+    expect(within(achTable).getByText('Mini League')).toBeInTheDocument();
+    expect(within(achTable).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(achTable).getByText('UEFA Champions League')).toBeInTheDocument();
+    expect(within(achTable).getByText('Semi-final')).toBeInTheDocument();
+
+    const achSection = achTable.closest('section')!;
+    fireEvent.click(within(achSection).getByRole('button', { name: 'Honors only' }));
+    expect(within(achTable).getByText('Mini League')).toBeInTheDocument();
+    expect(within(achTable).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(achTable).queryByText('UEFA Champions League')).not.toBeInTheDocument();
+  });
+});

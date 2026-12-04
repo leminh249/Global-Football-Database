@@ -49,8 +49,10 @@ import {
   getCompetitionTable,
   getTopAssists,
   getTopScorers,
+  getTournamentAwards,
 } from '../queries';
 import type { ScorerRow } from '../queries';
+import { TournamentAwardsStrip } from '../awards/TournamentAwardsStrip';
 import { formatMatchScore } from '../matches/scoreFormat';
 import { getFixtureTeamOptions } from '../matches/fixtureTeams';
 import { KnockoutBracket } from './KnockoutBracket';
@@ -439,8 +441,8 @@ function TablePanel({
     const hasRound2Groups = isConfedQualifier && isActiveCycleSeason && r2Standings.length > 0;
     const r1Standings = isConfedQualifier
       ? (hasRound2Groups
-          ? (cycle?.qualifierRound1Standings?.[competition.id] ?? [])
-          : (season.standings[competition.id] ?? (isActiveCycleSeason ? cycle?.qualifierRound1Standings?.[competition.id] : undefined) ?? []))
+        ? (cycle?.qualifierRound1Standings?.[competition.id] ?? [])
+        : (season.standings[competition.id] ?? (isActiveCycleSeason ? cycle?.qualifierRound1Standings?.[competition.id] : undefined) ?? []))
       : [];
     const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? (wcqRoundChoice ?? 2) : 1;
 
@@ -633,27 +635,27 @@ function TablePanel({
         ? 'Single-match intercontinental play-offs. Winners qualify for the FIFA World Cup.'
         : competition.type === 'club_world_cup'
           ? `Every 4 years from 2025 (2025, 2029, 2033…). 32 clubs in 8 groups of 4. Top 2 advance to the Round of 16. Single-leg knockout rounds; no third-place match. ${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}.`
-        : competition.format === 'world_cup_32'
-          ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
-          : isWorldCup48
-            ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 12 groups of 4 teams. Top 2 from each group plus 8 best third-placed teams advance to Round of 32.`
-          : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
-            ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
-            : isFriendly
-              ? competition.type === 'international_u20'
-                ? 'FIFA Days U-20 international friendlies with selective intra- and inter-continental matchmaking.'
-                : 'FIFA Days international friendlies across and within confederations.'
-              : isNationsLeague
-                ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. Biennial Nations League across Leagues A–D with double round-robin groups, promotion/relegation play-offs, and League A Finals.`
-              : isU20Qualifier
-                ? hasU20QualifierPlayoff && groupKeys.length === 0
-                  ? 'Preliminary U-20 continental play-off for the final tournament berth.'
-                  : `Continental U-20 qualification. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
-              : isConfedQualifier
-                ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
-                : isIntl
-                  ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
-                  : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
+          : competition.format === 'world_cup_32'
+            ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 8 groups of 4 teams (FIFA Pot 1–4 draw). Top 2 from each group advance to Round of 16.`
+            : isWorldCup48
+              ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. 12 groups of 4 teams. Top 2 from each group plus 8 best third-placed teams advance to Round of 32.`
+              : competition.id === 'competition:fifa-u20-world-cup' || competition.format === 'u20_groups_of_6'
+                ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of ${firstGroupSize} teams. Top 2 from each group plus 4 best third-placed teams advance to Round of 16.`
+                : isFriendly
+                  ? competition.type === 'international_u20'
+                    ? 'FIFA Days U-20 international friendlies with selective intra- and inter-continental matchmaking.'
+                    : 'FIFA Days international friendlies across and within confederations.'
+                  : isNationsLeague
+                    ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. Biennial Nations League across Leagues A–D with double round-robin groups, promotion/relegation play-offs, and League A Finals.`
+                    : isU20Qualifier
+                      ? hasU20QualifierPlayoff && groupKeys.length === 0
+                        ? 'Preliminary U-20 continental play-off for the final tournament berth.'
+                        : `Continental U-20 qualification. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                      : isConfedQualifier
+                        ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                        : isIntl
+                          ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                          : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
 
     return (
       <div className="space-y-6">
@@ -743,9 +745,9 @@ function TablePanel({
         ))}
 
         {!isFriendly
-        && competition.format !== 'round_robin'
-        && (!isConfedQualifier || hasWcqKnockoutFixtures)
-        && (!isU20Qualifier || hasU20QualifierPlayoff) ? (
+          && competition.format !== 'round_robin'
+          && (!isConfedQualifier || hasWcqKnockoutFixtures)
+          && (!isU20Qualifier || hasU20QualifierPlayoff) ? (
           <Card title="Knockout bracket">
             <KnockoutBracket
               key={season.id}
@@ -1151,8 +1153,12 @@ function StatsPanel({
     () => getTopAssists(game, season.id, competition.id, 10),
     [game, season.id, competition.id],
   );
+  const tournamentAwards = useMemo(
+    () => getTournamentAwards(game, season.id, competition.id),
+    [game, season.id, competition.id],
+  );
 
-  if (scorers.length === 0) {
+  if (scorers.length === 0 && !tournamentAwards) {
     return (
       <EmptyState
         title="No player statistics for this season."
@@ -1162,21 +1168,34 @@ function StatsPanel({
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
-      <Card title="Top scorers">
-        <ScorerTable
+    <div className="space-y-6">
+      {tournamentAwards ? (
+        <TournamentAwardsStrip
           game={game}
-          caption={`${competition.name} top scorers`}
-          rows={scorers}
+          seasonId={season.id}
+          competitionId={competition.id}
+          awards={tournamentAwards}
+          showTeamLink
         />
-      </Card>
-      <Card title="Top assists">
-        <ScorerTable
-          game={game}
-          caption={`${competition.name} top assists`}
-          rows={assists}
-        />
-      </Card>
+      ) : null}
+      {scorers.length > 0 ? (
+        <div className="grid gap-6 xl:grid-cols-2">
+          <Card title="Top scorers">
+            <ScorerTable
+              game={game}
+              caption={`${competition.name} top scorers`}
+              rows={scorers}
+            />
+          </Card>
+          <Card title="Top assists">
+            <ScorerTable
+              game={game}
+              caption={`${competition.name} top assists`}
+              rows={assists}
+            />
+          </Card>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -1276,32 +1295,32 @@ export function CompetitionPage() {
   const competitionKind = competition.type === 'club_world_cup'
     ? 'Club World Cup'
     : competition.type === 'continental'
-    ? 'Continental'
-    : competition.type === 'continental_super_cup'
-      ? 'Continental Super Cup'
-      : competition.type === 'domestic_super_cup'
-        ? 'Domestic Super Cup'
-        : competition.type === 'youth'
-          ? 'Youth League'
-          : competition.type === 'cup' || competition.type === 'domestic_cup'
-            ? 'Domestic cup'
-            : competition.type === 'international_tournament'
-              ? 'International tournament'
-              : competition.type === 'international_nations_league'
-                ? 'Nations League'
-                : competition.type === 'international_qualifier'
-                ? 'World Cup qualifier'
-                : competition.type === 'international_regional'
-                  ? 'Regional tournament'
-                  : competition.type === 'international_u20'
-                    ? competition.format === 'international_friendly'
-                      ? 'U-20 international friendlies'
-                      : competition.format === 'u20_qualifier'
-                        ? 'U-20 continental qualifier'
-                        : 'International youth tournament'
-                    : competition.type === 'international_friendly'
-                      ? 'International friendlies'
-                      : `Tier ${competition.tier ?? '—'}`;
+      ? 'Continental'
+      : competition.type === 'continental_super_cup'
+        ? 'Continental Super Cup'
+        : competition.type === 'domestic_super_cup'
+          ? 'Domestic Super Cup'
+          : competition.type === 'youth'
+            ? 'Youth League'
+            : competition.type === 'cup' || competition.type === 'domestic_cup'
+              ? 'Domestic cup'
+              : competition.type === 'international_tournament'
+                ? 'International tournament'
+                : competition.type === 'international_nations_league'
+                  ? 'Nations League'
+                  : competition.type === 'international_qualifier'
+                    ? 'World Cup qualifier'
+                    : competition.type === 'international_regional'
+                      ? 'Regional tournament'
+                      : competition.type === 'international_u20'
+                        ? competition.format === 'international_friendly'
+                          ? 'U-20 international friendlies'
+                          : competition.format === 'u20_qualifier'
+                            ? 'U-20 continental qualifier'
+                            : 'International youth tournament'
+                        : competition.type === 'international_friendly'
+                          ? 'International friendlies'
+                          : `Tier ${competition.tier ?? '—'}`;
   const seasonHosts = season.tournamentHosts?.[competition.id] ?? [];
   const effectiveHosts = seasonHosts.length > 0
     ? seasonHosts

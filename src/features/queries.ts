@@ -1138,3 +1138,19 @@ export function getStaffNationalTeamIds(
 ): NationalTeamId[] {
   return getInternationalIndex(state).staffTeamIds.get(staffId) ?? EMPTY_TEAM_IDS;
 }
+
+export {
+  getClubCompetitionAchievements,
+  getClubHonorSummary,
+  getPlayerClubAchievements,
+  getPlayerIndividualAwards,
+  getTournamentAwards,
+} from './achievements';
+export type {
+  ClubAchievementOutcome,
+  ClubCompetitionAchievement,
+  ClubHonorSummaryRow,
+  PlayerClubAchievement,
+  PlayerIndividualAward,
+  PlayerIndividualAwardKind,
+} from './achievements';

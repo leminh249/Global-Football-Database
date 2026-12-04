@@ -105,13 +105,14 @@ describe('ClubPage', () => {
     expect(screen.getByText(/300k/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'History' }));
-    const history = screen.getByRole('table', { name: 'Honor Alpha season history' });
+    const history = screen.getByRole('table', { name: 'Honor Alpha competition history' });
     expect(within(history).getByText('2025/26')).toBeInTheDocument();
     expect(within(history).getByText('Mini League')).toBeInTheDocument();
-    const cells = within(history).getAllByRole('cell');
-    expect(cells[2]).toHaveTextContent('1');
-    expect(cells[3]).toHaveTextContent('3');
-    expect(screen.getByText('2025/26 · Mini League')).toBeInTheDocument();
+    expect(within(history).getByText('Winner')).toBeInTheDocument();
+    expect(within(history).getByText(/3 pts/)).toBeInTheDocument();
+    const honorsCard = screen.getByRole('heading', { name: 'Honors' }).closest('section')!;
+    expect(within(honorsCard).getByText('Mini League')).toBeInTheDocument();
+    expect(within(honorsCard).getByText('2025/26')).toBeInTheDocument();
   });
 
   it('shows the wage room left after payroll', () => {
@@ -255,5 +256,88 @@ describe('ClubPage', () => {
 
     expect(screen.getByText(/Injured \(3w\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Suspended \(1m\)/i)).toBeInTheDocument();
+  });
+
+  it('shows grouped Trophy Cabinet honors and filterable all-competitions history across leagues, cups, and continental competitions', () => {
+    const cup = makeCompetition({
+      id: 'competition:fa-cup', name: 'FA Cup', shortName: 'FAC',
+      type: 'domestic_cup', tier: null, countryId: 'country:eng', teamCount: 4, format: 'domestic_knockout',
+    });
+    const ucl = makeCompetition({
+      id: 'competition:uefa-cl', name: 'UEFA Champions League', shortName: 'UCL',
+      type: 'continental', tier: null, countryId: null, teamCount: 16, format: 'continental_league_phase',
+    });
+    const cupFinalMatch = makeMatch({
+      id: 'match:cup-final', fixtureId: 'fixture:cup-final', competitionId: cup.id,
+      homeClubId: opponent.id, awayClubId: club.id, homeScore: 2, awayScore: 1,
+    });
+    const uclSemiMatch = makeMatch({
+      id: 'match:ucl-semi', fixtureId: 'fixture:ucl-semi', competitionId: ucl.id,
+      homeClubId: club.id, awayClubId: opponent.id, homeScore: 1, awayScore: 3,
+    });
+    const currentState = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...currentState,
+        updatedAt: '2026-06-01T00:00:00Z',
+        competitions: {
+          ...currentState.competitions,
+          [cup.id]: cup,
+          [ucl.id]: ucl,
+        },
+        seasons: [{
+          ...season,
+          competitionClubs: {
+            ...season.competitionClubs,
+            [cup.id]: [club.id, opponent.id],
+            [ucl.id]: [club.id, opponent.id],
+          },
+          continentalStages: { [cup.id]: 'complete', [ucl.id]: 'complete' },
+          fixtures: [
+            ...season.fixtures,
+            makeFixture({
+              id: 'fixture:cup-final', seasonId: season.id, competitionId: cup.id, stage: 'final',
+              homeClubId: opponent.id, awayClubId: club.id, status: 'completed', homeScore: 2, awayScore: 1, matchId: cupFinalMatch.id,
+            }),
+            makeFixture({
+              id: 'fixture:ucl-semi', seasonId: season.id, competitionId: ucl.id, stage: 'semi_final',
+              homeClubId: club.id, awayClubId: opponent.id, status: 'completed', homeScore: 1, awayScore: 3, matchId: uclSemiMatch.id,
+            }),
+          ],
+          matches: {
+            ...season.matches,
+            [cupFinalMatch.id]: cupFinalMatch,
+            [uclSemiMatch.id]: uclSemiMatch,
+          },
+        }],
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a?tab=history']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // Honors card shows League Winner AND FA Cup Runner-up, not UCL Semi-final
+    const honorsCard = screen.getByRole('heading', { name: 'Honors' }).closest('section')!;
+    expect(within(honorsCard).getByText('Mini League')).toBeInTheDocument();
+    expect(within(honorsCard).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(honorsCard).queryByText('UEFA Champions League')).not.toBeInTheDocument();
+
+    // Competition history table shows all 3 competitions with exact achievements
+    const table = screen.getByRole('table', { name: 'Honor Alpha competition history' });
+    expect(within(table).getByText('Mini League')).toBeInTheDocument();
+    expect(within(table).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(table).getByText('UEFA Champions League')).toBeInTheDocument();
+    expect(within(table).getByText('Winner')).toBeInTheDocument();
+    expect(within(table).getByText('Runner-up')).toBeInTheDocument();
+    expect(within(table).getByText('Semi-final')).toBeInTheDocument();
+
+    // Filter to Continental & World
+    fireEvent.click(screen.getByRole('button', { name: 'Continental & World' }));
+    expect(within(table).getByText('UEFA Champions League')).toBeInTheDocument();
+    expect(within(table).queryByText('Mini League')).not.toBeInTheDocument();
+    expect(within(table).queryByText('FA Cup')).not.toBeInTheDocument();
   });
 });

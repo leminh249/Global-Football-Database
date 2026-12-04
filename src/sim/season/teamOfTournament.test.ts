@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { FORMATION_SLOTS } from '../../domain/constants';
+import { gameStateSchema } from '../../domain/schema';
 import type { Match, Player } from '../../domain/types';
 import { makeClub, makeCompetition, makeGameState, makeMatch, makePlayer, makeSeason } from '../../test/fixtures';
-import { computeTeamOfTournament, TEAM_XI_MIN_APPEARANCES } from './teamOfTournament';
+import { computeTeamOfTournament, deriveTournamentAwards, TEAM_XI_MIN_APPEARANCES } from './teamOfTournament';
 
 const LEAGUE = 'competition:eng-premier-league';
 const WCQ = 'competition:wcq-uefa';
 const CUP = 'competition:fa-cup';
+const SUPER_CUP = 'competition:eng-super-cup';
 const FRIENDLY = 'competition:international-friendlies';
 const U20 = 'competition:fifa-u20-world-cup';
 const U20Q = 'competition:u20q-afc';
 
 const competitions = {
   [CUP]: makeCompetition({ id: CUP, type: 'domestic_cup' }),
+  [SUPER_CUP]: makeCompetition({ id: SUPER_CUP, type: 'domestic_super_cup', format: 'single_match_final' }),
   [LEAGUE]: makeCompetition({ id: LEAGUE, type: 'league' }),
   [WCQ]: makeCompetition({ id: WCQ, type: 'international_qualifier' }),
   [FRIENDLY]: makeCompetition({ id: FRIENDLY, type: 'international_friendly' }),
@@ -295,5 +298,123 @@ describe('computeTeamOfTournament', () => {
     const xi = computeTeamOfTournament(withClubs(game), season)[U20];
 
     expect(xi.players.every((entry) => entry.clubId === HISTORICAL_CLUB)).toBe(true);
+  });
+
+  it('awards bestPlayer and bestGoalkeeper from Best XI and bestYoungPlayer across all U21 competition participants', () => {
+    const seniorRoster = playersFor(FORMATION_SLOTS['4-3-3']).map((p) => ({
+      ...p,
+      birthDate: '1998-05-01', // 26 years old in 2025
+    }));
+    // A U21 striker who is very good (8.0) but loses the sole ST spot in Best XI to senior ST (9.2)
+    const youngStriker = makePlayer({
+      id: 'player:young-st',
+      displayName: 'Young Star',
+      position: 'ST',
+      birthDate: '2005-06-15', // 19 years old on 2025-01-01
+    });
+    const allPlayers = [...seniorRoster, youngStriker];
+    const ratings = flatRatings(allPlayers, {
+      'player:p0': 8.4, // GK
+      'player:p10': 9.2, // Senior ST -> Best Player
+      [youngStriker.id]: 8.0, // Not in Best XI (only 1 ST slot in 4-3-3)
+    });
+    const { game, season } = worldFor(allPlayers, matchesWithRatings(LEAGUE, ratings));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.awards?.bestPlayer?.playerId).toBe('player:p10');
+    expect(xi.awards?.bestGoalkeeper?.playerId).toBe('player:p0');
+    expect(xi.awards?.bestYoungPlayer?.playerId).toBe(youngStriker.id);
+    expect(xi.awards?.bestYoungPlayer?.score).toBe(8);
+  });
+
+  it('falls back to the top U21 meeting minApps when no U21 averages 6.8 or higher', () => {
+    const seniorRoster = playersFor(FORMATION_SLOTS['4-3-3']).map((p) => ({
+      ...p,
+      birthDate: '1998-05-01',
+    }));
+    const youngMid = makePlayer({
+      id: 'player:young-mid',
+      displayName: 'Young Mid',
+      position: 'CM',
+      birthDate: '2004-02-10', // 20 years old on 2025-01-01
+    });
+    const allPlayers = [...seniorRoster, youngMid];
+    const ratings = flatRatings(seniorRoster, { [youngMid.id]: 6.5 });
+    const { game, season } = worldFor(allPlayers, matchesWithRatings(LEAGUE, ratings));
+    const xi = computeTeamOfTournament(game, season)[LEAGUE];
+
+    expect(xi.awards?.bestYoungPlayer?.playerId).toBe(youngMid.id);
+    expect(xi.awards?.bestYoungPlayer?.score).toBe(6.5);
+  });
+
+  it('selects 11 highest-rated players and all 3 awards for single-match Super Cups even with ratings below 6.8', () => {
+    const teamA = playersFor(FORMATION_SLOTS['4-3-3']).map((p, idx) => ({
+      ...p,
+      id: `player:a${idx}`,
+      birthDate: idx === 9 ? '2005-01-10' : '1997-01-10',
+    }));
+    const teamB = playersFor(FORMATION_SLOTS['4-3-3']).map((p, idx) => ({
+      ...p,
+      id: `player:b${idx}`,
+      birthDate: '1996-01-10',
+    }));
+    const all = [...teamA, ...teamB];
+    const ratings: Record<string, number> = {
+      ...Object.fromEntries(teamA.map((p, idx) => [p.id, idx === 10 ? 8.6 : idx === 0 ? 7.9 : 6.4])),
+      ...Object.fromEntries(teamB.map((p) => [p.id, 6.1])),
+    };
+    const match = makeMatch({
+      id: 'match:supercup:final',
+      competitionId: SUPER_CUP,
+      playerRatings: ratings,
+    });
+    const { game, season } = worldFor(all, [match]);
+    const xi = computeTeamOfTournament(game, season)[SUPER_CUP];
+
+    expect(xi.players).toHaveLength(11);
+    expect(xi.players.map((entry) => entry.playerId).sort()).toEqual(teamA.map((p) => p.id).sort());
+    expect(xi.awards?.bestPlayer?.playerId).toBe('player:a10');
+    expect(xi.awards?.bestGoalkeeper?.playerId).toBe('player:a0');
+    expect(xi.awards?.bestYoungPlayer?.playerId).toBe('player:a9');
+  });
+
+  it('derives tournament awards deterministically for legacy snapshots lacking xi.awards and passes Zod schema', () => {
+    const seniorRoster = playersFor(FORMATION_SLOTS['4-3-3']).map((p) => ({
+      ...p,
+      birthDate: '1998-05-01',
+    }));
+    const youngWinger = makePlayer({
+      id: 'player:young-lw',
+      displayName: 'Young Wing',
+      position: 'LW',
+      birthDate: '2005-03-01',
+    });
+    const all = [...seniorRoster, youngWinger];
+    const ratings = flatRatings(all, { 'player:p10': 8.9, 'player:p0': 8.1, [youngWinger.id]: 7.6 });
+    const { game, season } = worldFor(all, matchesWithRatings(LEAGUE, ratings));
+    const computed = computeTeamOfTournament(game, season)[LEAGUE];
+
+    // Validate schema with awards
+    const withAwardsState = makeGameState({
+      ...game,
+      teamOfTournament: { [season.id]: { [LEAGUE]: computed } },
+    });
+    expect(gameStateSchema.safeParse(withAwardsState).success).toBe(true);
+
+    // Strip awards to simulate a legacy snapshot
+    const legacyXi = { ...computed, awards: undefined };
+    delete legacyXi.awards;
+    const legacyState = makeGameState({
+      ...game,
+      teamOfTournament: { [season.id]: { [LEAGUE]: legacyXi } },
+    });
+    expect(gameStateSchema.safeParse(legacyState).success).toBe(true);
+
+    const derived = deriveTournamentAwards(legacyState, season, legacyXi);
+    expect(derived?.bestPlayer?.playerId).toBe('player:p10');
+    expect(derived?.bestGoalkeeper?.playerId).toBe('player:p0');
+    expect(derived?.bestYoungPlayer?.playerId).toBe(youngWinger.id);
+
+    expect(deriveTournamentAwards(legacyState, season, { ...legacyXi, players: [] })).toBeNull();
   });
 });

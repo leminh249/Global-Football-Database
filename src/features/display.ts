@@ -101,3 +101,70 @@ export function getHonorPlacementMeta(placement: NationalTeamHonor['placement'])
       };
   }
 }
+
+export type AchievementOutcomeKey =
+  | 'winner'
+  | 'runner_up'
+  | 'third_place'
+  | 'fourth_place'
+  | 'semi_final'
+  | 'quarter_final'
+  | 'round_of_16'
+  | 'playoff'
+  | 'group_stage'
+  | 'league_phase'
+  | 'round_of_32'
+  | 'preliminary'
+  | 'league_finish'
+  | 'in_progress';
+
+export function getAchievementBadgeMeta(
+  outcome: AchievementOutcomeKey,
+  completed = true,
+): {
+  pillClass: string;
+  iconClass: string;
+  tier: 'gold' | 'silver' | 'bronze' | 'deep' | 'neutral' | 'live';
+} {
+  if (!completed || outcome === 'in_progress') {
+    return {
+      pillClass: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+      iconClass: 'text-sky-400',
+      tier: 'live',
+    };
+  }
+  switch (outcome) {
+    case 'winner':
+      return {
+        pillClass: 'border-amber-500/35 bg-amber-500/15 text-amber-300',
+        iconClass: 'text-amber-400',
+        tier: 'gold',
+      };
+    case 'runner_up':
+      return {
+        pillClass: 'border-slate-400/35 bg-slate-400/15 text-slate-200',
+        iconClass: 'text-slate-300',
+        tier: 'silver',
+      };
+    case 'third_place':
+      return {
+        pillClass: 'border-orange-500/35 bg-orange-500/15 text-orange-300',
+        iconClass: 'text-orange-400',
+        tier: 'bronze',
+      };
+    case 'fourth_place':
+    case 'semi_final':
+    case 'quarter_final':
+      return {
+        pillClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+        iconClass: 'text-emerald-400',
+        tier: 'deep',
+      };
+    default:
+      return {
+        pillClass: 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]',
+        iconClass: 'text-[var(--muted)]',
+        tier: 'neutral',
+      };
+  }
+}

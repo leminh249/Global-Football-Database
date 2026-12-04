@@ -316,11 +316,18 @@ export interface TournamentXIEntry {
   clubId?: ClubId;
 }
 
+export interface TournamentAwards {
+  bestPlayer?: TournamentXIEntry;
+  bestGoalkeeper?: TournamentXIEntry;
+  bestYoungPlayer?: TournamentXIEntry;
+}
+
 export interface TournamentXI {
   seasonId: SeasonId;
   competitionId: CompetitionId;
   formation: Formation;
   players: TournamentXIEntry[];
+  awards?: TournamentAwards;
 }
 
 export interface NationalTeam {

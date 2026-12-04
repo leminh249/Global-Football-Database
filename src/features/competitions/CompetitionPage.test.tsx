@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import userEvent from '@testing-library/user-event';
@@ -1545,5 +1545,67 @@ describe('CompetitionPage', () => {
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
     expect(screen.queryByText('No table data for this season.')).not.toBeInTheDocument();
     expect(screen.getByText(/Aggregate level after 180 minutes/i)).toBeInTheDocument();
+  });
+
+  it('shows Tournament awards in the Stats tab when a Team of the Tournament snapshot exists', () => {
+    const wc = makeCompetition({
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'WC',
+      type: 'international_tournament',
+      countryId: null,
+      tier: null,
+      format: 'world_cup_32',
+    });
+    const mvp = makePlayer({ id: 'player:wc-mvp', displayName: 'World MVP', position: 'ST', nationalityId: england.id });
+    const gk = makePlayer({ id: 'player:wc-gk', displayName: 'World GK', position: 'GK', nationalityId: england.id });
+    const young = makePlayer({ id: 'player:wc-young', displayName: 'World Kid', position: 'RW', nationalityId: england.id, birthDate: '2005-04-01' });
+    const doneSeason = makeSeason({ id: 'season:2024-25', year: 2024 });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [england.id]: england },
+        competitions: { [wc.id]: wc },
+        players: { [mvp.id]: mvp, [gk.id]: gk, [young.id]: young },
+        seasons: [doneSeason],
+        currentSeasonId: doneSeason.id,
+        teamOfTournament: {
+          [doneSeason.id]: {
+            [wc.id]: {
+              seasonId: doneSeason.id,
+              competitionId: wc.id,
+              formation: '4-3-3',
+              players: [
+                { playerId: gk.id, position: 'GK', score: 8.1, detail: '8.10 avg rating · 0 goals · 0 assists' },
+                { playerId: mvp.id, position: 'ST', score: 8.9, detail: '8.90 avg rating · 7 goals · 2 assists' },
+              ],
+              awards: {
+                bestPlayer: { playerId: mvp.id, position: 'ST', score: 8.9, detail: '8.90 avg rating · 7 goals · 2 assists' },
+                bestGoalkeeper: { playerId: gk.id, position: 'GK', score: 8.1, detail: '8.10 avg rating · 0 goals · 0 assists' },
+                bestYoungPlayer: { playerId: young.id, position: 'RW', score: 8.0, detail: '8.00 avg rating · 3 goals · 3 assists' },
+              },
+            },
+          },
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${wc.id}?tab=stats`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    const awardsRegion = screen.getByRole('region', { name: 'Tournament awards' });
+    expect(within(awardsRegion).getByText('Best Player')).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'World MVP' })).toBeInTheDocument();
+    expect(within(awardsRegion).getByText('Best Goalkeeper')).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'World GK' })).toBeInTheDocument();
+    expect(within(awardsRegion).getByText('Best Young Player')).toBeInTheDocument();
+    expect(within(awardsRegion).getByRole('link', { name: 'World Kid' })).toBeInTheDocument();
   });
 });

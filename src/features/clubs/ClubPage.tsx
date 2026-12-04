@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Medal, Trophy } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -15,7 +15,7 @@ import {
 } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
 import type { ClubPrizeRow } from './prizeMoney';
-import { ClubLogo, Flag, OvrBadge, PlayerAvailabilityBadges, PositionBadge } from '../../components/domain';
+import { ClubLogo, CompetitionLogo, Flag, OvrBadge, PlayerAvailabilityBadges, PositionBadge } from '../../components/domain';
 import { POSITION_GROUP } from '../../domain/constants';
 import {
   cn,
@@ -37,11 +37,12 @@ import type {
   Season,
 } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
-import { getClubDisplay, getCountryDisplay } from '../display';
+import { getAchievementBadgeMeta, getClubDisplay, getCountryDisplay } from '../display';
 import {
-  getClubHonors,
-  getClubSeasonHistory,
+  getClubCompetitionAchievements,
+  getClubHonorSummary,
 } from '../queries';
+import type { ClubCompetitionAchievement } from '../queries';
 import { getAgeInSeason } from '../season';
 import {
   formatMatchScore,
@@ -322,6 +323,40 @@ function ClubFixtures({
   );
 }
 
+type ClubHistoryCategory = 'all' | 'leagues' | 'cups' | 'continental' | 'youth';
+
+const CLUB_HISTORY_FILTERS: ReadonlyArray<{ key: ClubHistoryCategory; label: string }> = [
+  { key: 'all', label: 'All' },
+  { key: 'leagues', label: 'Leagues' },
+  { key: 'cups', label: 'Cups' },
+  { key: 'continental', label: 'Continental & World' },
+  { key: 'youth', label: 'Youth' },
+];
+
+function matchesClubHistoryFilter(row: ClubCompetitionAchievement, filter: ClubHistoryCategory): boolean {
+  switch (filter) {
+    case 'all':
+      return true;
+    case 'leagues':
+      return row.competitionType === 'league';
+    case 'cups':
+      return row.competitionType === 'cup'
+        || row.competitionType === 'domestic_cup'
+        || row.competitionType === 'domestic_super_cup';
+    case 'continental':
+      return row.competitionType === 'continental'
+        || row.competitionType === 'continental_super_cup'
+        || row.competitionType === 'club_world_cup';
+    case 'youth':
+      return row.competitionType === 'youth';
+  }
+}
+
+function seasonLabelFor(game: GameState, seasonId: string): string {
+  const season = game.seasons.find((candidate) => candidate.id === seasonId);
+  return season ? formatSeasonLabel(season.year) : seasonId;
+}
+
 function ClubHistory({
   game,
   club,
@@ -329,8 +364,25 @@ function ClubHistory({
   game: GameState;
   club: Club;
 }) {
-  const history = useMemo(() => getClubSeasonHistory(game, club.id), [game, club.id]);
-  const honors = useMemo(() => getClubHonors(game, club.id), [game, club.id]);
+  const [categoryFilter, setCategoryFilter] = useState<ClubHistoryCategory>('all');
+  const achievements = useMemo(() => getClubCompetitionAchievements(game, club.id), [game, club.id]);
+  const honorSummary = useMemo(() => getClubHonorSummary(game, club.id), [game, club.id]);
+  const filteredAchievements = useMemo(
+    () => achievements.filter((row) => matchesClubHistoryFilter(row, categoryFilter)),
+    [achievements, categoryFilter],
+  );
+  const totalTitles = useMemo(
+    () => honorSummary.reduce((sum, row) => sum + row.winners.length, 0),
+    [honorSummary],
+  );
+  const totalRunnersUp = useMemo(
+    () => honorSummary.reduce((sum, row) => sum + row.runnersUp.length, 0),
+    [honorSummary],
+  );
+  const totalThirds = useMemo(
+    () => honorSummary.reduce((sum, row) => sum + row.thirdPlaces.length, 0),
+    [honorSummary],
+  );
   const promotions = useMemo(
     () =>
       [...club.promotionHistory].sort((a, b) => {
@@ -341,20 +393,178 @@ function ClubHistory({
     [club.promotionHistory, game.seasons],
   );
 
+  const achievementColumns: Array<DataTableColumn<ClubCompetitionAchievement>> = [
+    {
+      key: 'season',
+      header: 'Season',
+      render: (row) => <span className="tabular-nums font-medium">{formatSeasonLabel(row.seasonYear)}</span>,
+    },
+    {
+      key: 'competition',
+      header: 'Competition',
+      render: (row) => {
+        const comp = game.competitions[row.competitionId];
+        return (
+          <Link
+            to={`/competitions/${row.competitionId}?season=${encodeURIComponent(row.seasonId)}`}
+            className="inline-flex items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+          >
+            <CompetitionLogo
+              competition={comp ?? { name: row.competitionName, shortName: row.competitionName, logo: null }}
+              size={22}
+            />
+            <span className="whitespace-nowrap">{row.competitionName}</span>
+          </Link>
+        );
+      },
+    },
+    {
+      key: 'achievement',
+      header: 'Achievement',
+      render: (row) => {
+        const meta = getAchievementBadgeMeta(row.outcome, row.completed);
+        return (
+          <span className="inline-flex flex-wrap items-center gap-1.5">
+            <span
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tabular-nums',
+                meta.pillClass,
+              )}
+            >
+              {row.completed && row.outcome === 'winner' ? (
+                <Trophy className={cn('h-3 w-3 shrink-0', meta.iconClass)} aria-hidden="true" />
+              ) : row.completed && (row.outcome === 'runner_up' || row.outcome === 'third_place') ? (
+                <Medal className={cn('h-3 w-3 shrink-0', meta.iconClass)} aria-hidden="true" />
+              ) : null}
+              <span>{row.label}</span>
+            </span>
+            {!row.completed ? (
+              <span className="text-[11px] font-medium text-[var(--muted)]">In progress</span>
+            ) : null}
+          </span>
+        );
+      },
+    },
+    {
+      key: 'details',
+      header: 'Record',
+      align: 'right',
+      render: (row) => {
+        if (row.competitionType === 'league' && row.points !== undefined && row.played !== undefined) {
+          return (
+            <span className="tabular-nums text-xs text-[var(--muted)]">
+              {row.points} pts · {row.played} P
+            </span>
+          );
+        }
+        return (
+          <span className="text-xs text-[var(--muted)]">
+            {row.completed ? 'Completed' : 'Active'}
+          </span>
+        );
+      },
+    },
+  ];
+
+  const honorsSummaryText = [
+    totalTitles > 0 ? `${totalTitles} ${totalTitles === 1 ? 'title' : 'titles'}` : null,
+    totalRunnersUp > 0 ? `${totalRunnersUp} runner-up` : null,
+    totalThirds > 0 ? `${totalThirds} 3rd place` : null,
+  ].filter(Boolean).join(' · ');
+
   return (
     <div className="space-y-5">
-      <Card title="Honors">
-        {honors.length === 0 ? (
+      <Card
+        title="Honors"
+        actions={
+          honorsSummaryText ? (
+            <span className="text-xs font-medium tabular-nums text-[var(--muted)]">
+              {honorsSummaryText}
+            </span>
+          ) : undefined
+        }
+      >
+        {honorSummary.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">No honors recorded yet.</p>
         ) : (
-          <ul className="flex flex-wrap gap-2">
-            {honors.map((honor) => {
-              const season = game.seasons.find((candidate) => candidate.id === honor.seasonId);
+          <ul className="divide-y divide-[var(--border)]/60">
+            {honorSummary.map((row) => {
+              const comp = game.competitions[row.competitionId];
               return (
-                <li key={`${honor.seasonId}-${honor.competitionId}`}>
-                  <Badge tone="success">
-                    {season ? formatSeasonLabel(season.year) : honor.seasonId} · {honor.label}
-                  </Badge>
+                <li
+                  key={row.competitionId}
+                  className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <CompetitionLogo
+                      competition={comp ?? { name: row.competitionName, shortName: row.competitionName, logo: null }}
+                      size={28}
+                    />
+                    <div className="min-w-0">
+                      <Link
+                        to={`/competitions/${row.competitionId}`}
+                        className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                      >
+                        {row.competitionName}
+                      </Link>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs tabular-nums">
+                        {row.winners.length > 0 ? (
+                          <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
+                            <Trophy className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                            Winner ×{row.winners.length}
+                          </span>
+                        ) : null}
+                        {row.runnersUp.length > 0 ? (
+                          <span className="inline-flex items-center gap-1 font-medium text-slate-300">
+                            <Medal className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+                            Runner-up ×{row.runnersUp.length}
+                          </span>
+                        ) : null}
+                        {row.thirdPlaces.length > 0 ? (
+                          <span className="inline-flex items-center gap-1 font-medium text-orange-300">
+                            <Medal className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                            3rd place ×{row.thirdPlaces.length}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 sm:max-w-[55%] sm:justify-end">
+                    {row.winners.map((seasonId) => (
+                      <Link
+                        key={`w-${seasonId}`}
+                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
+                        title={`Winner · ${seasonLabelFor(game, seasonId)}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300 transition-colors hover:border-amber-400/60"
+                      >
+                        <Trophy className="h-3 w-3 text-amber-400" aria-hidden="true" />
+                        {seasonLabelFor(game, seasonId)}
+                      </Link>
+                    ))}
+                    {row.runnersUp.map((seasonId) => (
+                      <Link
+                        key={`r-${seasonId}`}
+                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
+                        title={`Runner-up · ${seasonLabelFor(game, seasonId)}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-slate-400/35 bg-slate-400/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-slate-200 transition-colors hover:border-slate-300/60"
+                      >
+                        {seasonLabelFor(game, seasonId)}
+                        <span className="text-[10px] opacity-80">2nd</span>
+                      </Link>
+                    ))}
+                    {row.thirdPlaces.map((seasonId) => (
+                      <Link
+                        key={`t-${seasonId}`}
+                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
+                        title={`3rd place · ${seasonLabelFor(game, seasonId)}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-orange-500/35 bg-orange-500/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-orange-300 transition-colors hover:border-orange-400/60"
+                      >
+                        {seasonLabelFor(game, seasonId)}
+                        <span className="text-[10px] opacity-80">3rd</span>
+                      </Link>
+                    ))}
+                  </div>
                 </li>
               );
             })}
@@ -363,33 +573,38 @@ function ClubHistory({
       </Card>
 
       <Card
-        title="Season history"
+        title="Competition history"
         actions={
-          history.length <= 1 ? (
-            <span className="text-xs text-[var(--muted)]">Only the current season is recorded so far.</span>
-          ) : undefined
+          <span className="text-xs tabular-nums text-[var(--muted)]">
+            {filteredAchievements.length} {filteredAchievements.length === 1 ? 'entry' : 'entries'}
+          </span>
         }
       >
+        <div className="mb-4 flex flex-wrap items-center gap-1.5">
+          {CLUB_HISTORY_FILTERS.map((filter) => (
+            <button
+              key={filter.key}
+              type="button"
+              aria-pressed={categoryFilter === filter.key}
+              onClick={() => setCategoryFilter(filter.key)}
+              className={cn(
+                'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+                categoryFilter === filter.key
+                  ? 'bg-[var(--accent)] text-[#04120c] font-semibold'
+                  : 'border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] hover:text-[var(--text)]',
+              )}
+            >
+              {filter.label}
+            </button>
+          ))}
+        </div>
+
         <DataTable
-          caption={`${club.name} season history`}
-          columns={[
-            {
-              key: 'season',
-              header: 'Season',
-              render: (row) => formatSeasonLabel(row.seasonYear),
-            },
-            {
-              key: 'competition',
-              header: 'Competition',
-              render: (row) => game.competitions[row.competitionId]?.name ?? row.competitionId,
-            },
-            { key: 'position', header: 'Pos', align: 'right', render: (row) => row.position },
-            { key: 'points', header: 'Points', align: 'right', render: (row) => row.points },
-            { key: 'played', header: 'Played', align: 'right', render: (row) => row.played },
-          ]}
-          rows={history}
-          getRowKey={(row) => row.seasonId}
-          emptyMessage="No completed seasons recorded."
+          caption={`${club.name} competition history`}
+          columns={achievementColumns}
+          rows={filteredAchievements}
+          getRowKey={(row) => `${row.seasonId}-${row.competitionId}`}
+          emptyMessage="No competition achievements recorded for this filter."
         />
       </Card>
 
