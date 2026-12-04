@@ -1,4 +1,6 @@
 import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { useMemo } from 'react';
+import { Combobox, type ComboboxOption } from '../../components/ui';
 import { cn } from '../../domain/format';
 
 export interface FilterOption {
@@ -21,8 +23,12 @@ interface HistoryFilterBarProps {
   className?: string;
 }
 
-const COMPACT_SELECT_CLASS =
-  'h-8 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 text-xs text-[var(--text)] transition-colors hover:border-[var(--accent)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]';
+function seasonKeywordsFor(label: string): string[] {
+  const match = /^(\d{4})\/(\d{2})$/.exec(label);
+  if (!match) return [];
+  const start = Number(match[1]);
+  return [String(start), String(start + 1)];
+}
 
 export function HistoryFilterBar({
   seasonValue,
@@ -39,39 +45,59 @@ export function HistoryFilterBar({
   className,
 }: HistoryFilterBarProps) {
   const hasActiveFilter = seasonValue !== 'all' || competitionValue !== 'all';
+
+  const seasonComboboxOptions: ComboboxOption[] = useMemo(
+    () => seasonOptions.map((opt) => ({
+      value: opt.value,
+      label: opt.label,
+      keywords: seasonKeywordsFor(opt.label),
+    })),
+    [seasonOptions],
+  );
+
+  const competitionComboboxOptions: ComboboxOption[] = useMemo(
+    () => competitionOptions.map((opt) => ({
+      value: opt.value,
+      label: opt.label,
+    })),
+    [competitionOptions],
+  );
+
   if (!hasActiveFilter && seasonOptions.length <= 1 && competitionOptions.length <= 1) {
     return null;
   }
 
+  const seasonPlaceholder = seasonAllLabel === 'All years' ? 'Search year...' : 'Search season...';
+
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
-      <select
-        aria-label={seasonAriaLabel}
-        value={seasonValue}
-        onChange={(event) => onSeasonChange(event.target.value)}
-        className={cn(COMPACT_SELECT_CLASS, 'min-w-[8.5rem] tabular-nums')}
-      >
-        <option value="all">{seasonAllLabel}</option>
-        {seasonOptions.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
+      <div className="w-40">
+        <Combobox
+          label={seasonAriaLabel}
+          hideLabel
+          value={seasonValue}
+          onChange={onSeasonChange}
+          options={seasonComboboxOptions}
+          allOptionLabel={seasonAllLabel}
+          allOptionValue="all"
+          placeholder={seasonPlaceholder}
+          className="h-8 text-xs tabular-nums"
+        />
+      </div>
 
-      <select
-        aria-label={competitionAriaLabel}
-        value={competitionValue}
-        onChange={(event) => onCompetitionChange(event.target.value)}
-        className={cn(COMPACT_SELECT_CLASS, 'min-w-[10.5rem] max-w-full sm:max-w-60')}
-      >
-        <option value="all">{competitionAllLabel}</option>
-        {competitionOptions.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
+      <div className="w-52 sm:w-56">
+        <Combobox
+          label={competitionAriaLabel}
+          hideLabel
+          value={competitionValue}
+          onChange={onCompetitionChange}
+          options={competitionComboboxOptions}
+          allOptionLabel={competitionAllLabel}
+          allOptionValue="all"
+          placeholder="Search competition..."
+          className="h-8 text-xs"
+        />
+      </div>
 
       {hasActiveFilter && onReset ? (
         <button

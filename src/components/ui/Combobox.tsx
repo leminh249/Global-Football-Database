@@ -29,6 +29,7 @@ export interface ComboboxProps {
   id?: string;
   required?: boolean;
   name?: string;
+  hideLabel?: boolean;
 }
 
 const FIELD =
@@ -52,6 +53,7 @@ export function Combobox({
   id,
   required = false,
   name,
+  hideLabel = false,
 }: ComboboxProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -342,8 +344,11 @@ export function Combobox({
 
 
   return (
-    <div ref={containerRef} className="relative space-y-1.5">
-      <label htmlFor={inputId} className="block text-sm font-medium text-[var(--text)]">
+    <div ref={containerRef} className={cn('relative', !hideLabel && 'space-y-1.5')}>
+      <label
+        htmlFor={inputId}
+        className={hideLabel ? 'sr-only' : 'block text-sm font-medium text-[var(--text)]'}
+      >
         {label}
         {required ? <span className="ml-1 text-[var(--danger)]">*</span> : null}
       </label>
