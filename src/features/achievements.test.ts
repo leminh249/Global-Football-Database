@@ -554,10 +554,12 @@ describe('achievements and individual awards queries', () => {
       },
     });
     expect(getTournamentAwards(persistedState, season.id, compA.id)?.bestPlayer?.playerId).toBe(star.id);
+    expect(getClubCompetitionAchievements(persistedState, 'club:a')).toEqual([]);
+    expect(getClubHonorSummary(persistedState, 'club:a')).toEqual([]);
+    expect(getPlayerIndividualAwards(persistedState, star.id).length).toBeGreaterThan(0);
     expect(matchEnumerations).toBe(0);
 
-    // 2. Legacy snapshots across 3 competitions must enumerate season.matches at most twice total
-    // (once for club player stats pass + at most once for legacy pre-bucketing, NOT 3+ times)
+    // 2. Legacy snapshots across 3 competitions must enumerate season.matches at most once total
     const legacyState = makeGameState({
       competitions: { [compA.id]: compA, [compB.id]: compB, [compC.id]: compC },
       players: { [star.id]: star },
@@ -588,6 +590,6 @@ describe('achievements and individual awards queries', () => {
     });
     matchEnumerations = 0;
     expect(getPlayerIndividualAwards(legacyState, star.id).length).toBeGreaterThan(0);
-    expect(matchEnumerations).toBeLessThanOrEqual(2);
+    expect(matchEnumerations).toBe(1);
   });
 });

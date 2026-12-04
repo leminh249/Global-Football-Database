@@ -173,15 +173,25 @@ const SEASON_AWARD_META: ReadonlyArray<{
   { field: 'bestGoalkeeper', kind: 'best_goalkeeper', title: 'Best Goalkeeper' },
 ];
 
-interface ClubAchievementsIndex {
+interface ClubSlice {
+  achievementByKey: Map<string, ClubCompetitionAchievement>;
   clubAchievements: Map<ClubId, ClubCompetitionAchievement[]>;
   clubHonorSummaries: Map<ClubId, ClubHonorSummaryRow[]>;
-  playerAchievements: Map<PlayerId, PlayerClubAchievement[]>;
+}
+
+interface AwardsSlice {
   playerIndividualAwards: Map<PlayerId, PlayerIndividualAward[]>;
   tournamentAwards: Map<string, TournamentAwards | null>;
 }
 
-const achievementsIndexCache = new WeakMap<GameState, { key: string; index: ClubAchievementsIndex }>();
+interface StateAchievementsCache {
+  key: string;
+  clubSlice?: ClubSlice;
+  awardsSlice?: AwardsSlice;
+  playerAchievements: Map<PlayerId, PlayerClubAchievement[]>;
+}
+
+const achievementsCache = new WeakMap<GameState, StateAchievementsCache>();
 const tournamentAwardsCache = new WeakMap<GameState, { key: string; byKey: Map<string, TournamentAwards | null> }>();
 
 const EMPTY_CLUB_ACHIEVEMENTS: ClubCompetitionAchievement[] = [];
@@ -378,7 +388,7 @@ function resolveKnockoutAchievements(
   }
 }
 
-function buildClubAchievementsIndex(state: GameState): ClubAchievementsIndex {
+function buildClubSlice(state: GameState): ClubSlice {
   const seasonsById = resolveSeasonYearMap(state);
   const newestSeasons = [...state.seasons].sort((a, b) => b.year - a.year || a.id.localeCompare(b.id));
 
@@ -563,77 +573,94 @@ function buildClubAchievementsIndex(state: GameState): ClubAchievementsIndex {
     clubHonorSummaries.set(clubId, rows);
   }
 
-  // Player match participation across club competitions
-  const playerBuckets = new Map<PlayerId, Map<string, { appearances: number; goals: number; assists: number }>>();
-  const goalsInMatch = new Map<PlayerId, number>();
-  const assistsInMatch = new Map<PlayerId, number>();
-  const seenInSide = new Set<PlayerId>();
+  return {
+    achievementByKey,
+    clubAchievements,
+    clubHonorSummaries,
+  };
+}
 
-  for (const season of newestSeasons) {
-    for (const matchId in season.matches) {
-      const match = season.matches[matchId];
+function lineupContainsPlayer(lineup: Match['homeLineup'], playerId: PlayerId): boolean {
+  for (let i = 0; i < lineup.starters.length; i += 1) {
+    if (lineup.starters[i] === playerId) return true;
+  }
+  for (let i = 0; i < lineup.bench.length; i += 1) {
+    if (lineup.bench[i] === playerId) return true;
+  }
+  return false;
+}
+
+function computePlayerClubAchievements(
+  state: GameState,
+  playerId: PlayerId,
+  achievementByKey: Map<string, ClubCompetitionAchievement>,
+): PlayerClubAchievement[] {
+  const byAch = new Map<string, { appearances: number; goals: number; assists: number }>();
+
+  for (let sIdx = 0; sIdx < state.seasons.length; sIdx += 1) {
+    const season = state.seasons[sIdx];
+    const matches = season.matches;
+    for (const matchId in matches) {
+      const match = matches[matchId];
+      // Fast O(1) reject: 99.9% of matches do not involve this player.
+      if (typeof match.playerRatings[playerId] !== 'number') continue;
+
       const competition = state.competitions[match.competitionId];
       if (!competition || !CLUB_COMPETITION_TYPES.has(competition.type)) continue;
 
-      const homeIsClub = !isNationalTeamId(match.homeClubId);
-      const awayIsClub = !isNationalTeamId(match.awayClubId);
-      if (!homeIsClub && !awayIsClub) continue;
+      const homeKey = !isNationalTeamId(match.homeClubId)
+        && lineupContainsPlayer(match.homeLineup, playerId)
+        ? `${season.id}|${match.competitionId}|${match.homeClubId}`
+        : null;
+      const awayKey = !isNationalTeamId(match.awayClubId)
+        && lineupContainsPlayer(match.awayLineup, playerId)
+        ? `${season.id}|${match.competitionId}|${match.awayClubId}`
+        : null;
 
-      goalsInMatch.clear();
-      assistsInMatch.clear();
+      const homeValid = homeKey !== null && achievementByKey.has(homeKey);
+      const awayValid = awayKey !== null && achievementByKey.has(awayKey);
+      if (!homeValid && !awayValid) continue;
+
+      let goals = 0;
+      let assists = 0;
       const events = match.events;
       for (let i = 0; i < events.length; i += 1) {
         const event = events[i];
         if (event.type !== 'goal' && event.type !== 'penalty_goal') continue;
-        if (event.playerId) goalsInMatch.set(event.playerId, (goalsInMatch.get(event.playerId) ?? 0) + 1);
-        if (event.relatedPlayerId) assistsInMatch.set(event.relatedPlayerId, (assistsInMatch.get(event.relatedPlayerId) ?? 0) + 1);
+        if (event.playerId === playerId) goals += 1;
+        if (event.relatedPlayerId === playerId) assists += 1;
       }
 
-      const processClubSide = (clubId: ClubId, lineup: Match['homeLineup']) => {
-        const achKey = `${season.id}|${match.competitionId}|${clubId}`;
-        if (!achievementByKey.has(achKey)) return;
-        seenInSide.clear();
-        const record = (playerId: PlayerId) => {
-          if (seenInSide.has(playerId)) return;
-          seenInSide.add(playerId);
-          if (typeof match.playerRatings[playerId] !== 'number') return;
-
-          let byAch = playerBuckets.get(playerId);
-          if (!byAch) {
-            byAch = new Map();
-            playerBuckets.set(playerId, byAch);
-          }
-          const existing = byAch.get(achKey);
-          const g = goalsInMatch.get(playerId) ?? 0;
-          const a = assistsInMatch.get(playerId) ?? 0;
-          if (existing) {
-            existing.appearances += 1;
-            existing.goals += g;
-            existing.assists += a;
-          } else {
-            byAch.set(achKey, { appearances: 1, goals: g, assists: a });
-          }
-        };
-        for (let i = 0; i < lineup.starters.length; i += 1) record(lineup.starters[i]);
-        for (let i = 0; i < lineup.bench.length; i += 1) record(lineup.bench[i]);
+      const addSide = (achKey: string) => {
+        const existing = byAch.get(achKey);
+        if (existing) {
+          existing.appearances += 1;
+          existing.goals += goals;
+          existing.assists += assists;
+        } else {
+          byAch.set(achKey, { appearances: 1, goals, assists });
+        }
       };
 
-      if (homeIsClub) processClubSide(match.homeClubId, match.homeLineup);
-      if (awayIsClub) processClubSide(match.awayClubId, match.awayLineup);
+      if (homeValid && homeKey) addSide(homeKey);
+      if (awayValid && awayKey) addSide(awayKey);
     }
   }
 
-  const playerAchievements = new Map<PlayerId, PlayerClubAchievement[]>();
-  for (const [playerId, byAch] of playerBuckets) {
-    const rows: PlayerClubAchievement[] = [];
-    for (const [achKey, stats] of byAch) {
-      const base = achievementByKey.get(achKey);
-      if (!base) continue;
-      rows.push({ ...base, ...stats });
-    }
-    rows.sort(compareAchievements);
-    playerAchievements.set(playerId, rows);
+  if (byAch.size === 0) return EMPTY_PLAYER_ACHIEVEMENTS;
+
+  const rows: PlayerClubAchievement[] = [];
+  for (const [achKey, stats] of byAch) {
+    const base = achievementByKey.get(achKey);
+    if (!base) continue;
+    rows.push({ ...base, ...stats });
   }
+  rows.sort(compareAchievements);
+  return rows;
+}
+
+function buildAwardsSlice(state: GameState): AwardsSlice {
+  const seasonsById = resolveSeasonYearMap(state);
 
   // Individual awards & tournament awards
   const playerIndividualAwards = new Map<PlayerId, PlayerIndividualAward[]>();
@@ -823,49 +850,70 @@ function buildClubAchievementsIndex(state: GameState): ClubAchievementsIndex {
   }
 
   return {
-    clubAchievements,
-    clubHonorSummaries,
-    playerAchievements,
     playerIndividualAwards,
     tournamentAwards,
   };
 }
 
-function getAchievementsIndex(state: GameState): ClubAchievementsIndex {
+function getStateCache(state: GameState): StateAchievementsCache {
   const key = state.updatedAt;
-  const cached = achievementsIndexCache.get(state);
-  if (cached && cached.key === key) return cached.index;
-  const index = buildClubAchievementsIndex(state);
-  achievementsIndexCache.set(state, { key, index });
-  return index;
+  const cached = achievementsCache.get(state);
+  if (cached && cached.key === key) return cached;
+  const fresh: StateAchievementsCache = {
+    key,
+    playerAchievements: new Map(),
+  };
+  achievementsCache.set(state, fresh);
+  return fresh;
+}
+
+function getClubSlice(state: GameState): ClubSlice {
+  const cache = getStateCache(state);
+  if (!cache.clubSlice) {
+    cache.clubSlice = buildClubSlice(state);
+  }
+  return cache.clubSlice;
+}
+
+function getAwardsSlice(state: GameState): AwardsSlice {
+  const cache = getStateCache(state);
+  if (!cache.awardsSlice) {
+    cache.awardsSlice = buildAwardsSlice(state);
+  }
+  return cache.awardsSlice;
 }
 
 export function getClubCompetitionAchievements(
   state: GameState,
   clubId: ClubId,
 ): ClubCompetitionAchievement[] {
-  return getAchievementsIndex(state).clubAchievements.get(clubId) ?? EMPTY_CLUB_ACHIEVEMENTS;
+  return getClubSlice(state).clubAchievements.get(clubId) ?? EMPTY_CLUB_ACHIEVEMENTS;
 }
 
 export function getClubHonorSummary(
   state: GameState,
   clubId: ClubId,
 ): ClubHonorSummaryRow[] {
-  return getAchievementsIndex(state).clubHonorSummaries.get(clubId) ?? EMPTY_CLUB_HONOR_SUMMARY;
+  return getClubSlice(state).clubHonorSummaries.get(clubId) ?? EMPTY_CLUB_HONOR_SUMMARY;
 }
 
 export function getPlayerClubAchievements(
   state: GameState,
   playerId: PlayerId,
 ): PlayerClubAchievement[] {
-  return getAchievementsIndex(state).playerAchievements.get(playerId) ?? EMPTY_PLAYER_ACHIEVEMENTS;
+  const cache = getStateCache(state);
+  const existing = cache.playerAchievements.get(playerId);
+  if (existing) return existing;
+  const rows = computePlayerClubAchievements(state, playerId, getClubSlice(state).achievementByKey);
+  cache.playerAchievements.set(playerId, rows);
+  return rows;
 }
 
 export function getPlayerIndividualAwards(
   state: GameState,
   playerId: PlayerId,
 ): PlayerIndividualAward[] {
-  return getAchievementsIndex(state).playerIndividualAwards.get(playerId) ?? EMPTY_PLAYER_INDIVIDUAL_AWARDS;
+  return getAwardsSlice(state).playerIndividualAwards.get(playerId) ?? EMPTY_PLAYER_INDIVIDUAL_AWARDS;
 }
 
 export function getTournamentAwards(
@@ -882,9 +930,9 @@ export function getTournamentAwards(
   }
 
   const cacheKey = `${seasonId}|${competitionId}`;
-  const existingIndex = achievementsIndexCache.get(state);
-  if (existingIndex && existingIndex.key === state.updatedAt) {
-    return existingIndex.index.tournamentAwards.get(cacheKey) ?? null;
+  const existingCache = achievementsCache.get(state);
+  if (existingCache && existingCache.key === state.updatedAt && existingCache.awardsSlice) {
+    return existingCache.awardsSlice.tournamentAwards.get(cacheKey) ?? null;
   }
 
   let awardsCache = tournamentAwardsCache.get(state);
