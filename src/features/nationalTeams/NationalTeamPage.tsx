@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   ClubLogo,
+  CompetitionLogo,
   Flag,
   FormBadge,
   NationalTeamLogo,
@@ -21,7 +22,8 @@ import { nationalTeamIdFor, resolveTeamInfo } from '../../domain/teams';
 import type { Player } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
-import { getCountryDisplay } from '../display';
+import { getCountryDisplay, getHonorPlacementMeta } from '../display';
+import { HistoryFilterBar, ShowMoreFooter } from '../awards/HistoryControls';
 import { getPlayerInternationalTotals } from '../queries';
 import {
   formatMatchScore,
@@ -170,6 +172,134 @@ function filterSquadPlayers(players: readonly Player[], query: string, positionF
   return players.filter((p) =>
     (positionFilter === 'all' || POSITION_GROUP[p.position] === positionFilter)
     && (!q || normalizeText(p.fullName).includes(q)));
+}
+
+const DEFAULT_NT_HONORS = 8;
+
+function NationalTeamHonorsTab({
+  career,
+  honors,
+}: {
+  career: NonNullable<ReturnType<typeof useCareerStore.getState>['career']>;
+  honors: NonNullable<NonNullable<ReturnType<typeof useCareerStore.getState>['career']>['nationalTeams']>[string]['honors'];
+}) {
+  const [honorYearFilter, setHonorYearFilter] = useState('all');
+  const [honorCompFilter, setHonorCompFilter] = useState('all');
+  const [showAllHonors, setShowAllHonors] = useState(false);
+
+  const sortedHonors = useMemo(
+    () => [...honors].sort((a, b) => b.year - a.year || a.competitionName.localeCompare(b.competitionName)),
+    [honors],
+  );
+  const honorYearOptions = useMemo(
+    () => [...new Set(sortedHonors.map((h) => h.year))].sort((a, b) => b - a).map((y) => ({ value: String(y), label: String(y) })),
+    [sortedHonors],
+  );
+  const honorCompOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const h of sortedHonors) {
+      if (!seen.has(h.competitionId)) seen.set(h.competitionId, h.competitionName);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [sortedHonors]);
+  const filteredHonors = useMemo(
+    () => sortedHonors.filter((h) => (
+      (honorYearFilter === 'all' || String(h.year) === honorYearFilter)
+      && (honorCompFilter === 'all' || h.competitionId === honorCompFilter)
+    )),
+    [sortedHonors, honorYearFilter, honorCompFilter],
+  );
+  const visibleHonors = showAllHonors ? filteredHonors : filteredHonors.slice(0, DEFAULT_NT_HONORS);
+
+  return (
+    <section aria-label="National team honors">
+      <Card>
+        {sortedHonors.length === 0 ? (
+          <div className="p-4 text-center text-sm text-[var(--muted)]">
+            No international honors recorded yet.
+          </div>
+        ) : (
+          <>
+            <HistoryFilterBar
+              className="mb-4"
+              seasonValue={honorYearFilter}
+              onSeasonChange={(value) => {
+                setHonorYearFilter(value);
+                setShowAllHonors(false);
+              }}
+              seasonOptions={honorYearOptions}
+              seasonAllLabel="All years"
+              seasonAriaLabel="Filter honors by year"
+              competitionValue={honorCompFilter}
+              onCompetitionChange={(value) => {
+                setHonorCompFilter(value);
+                setShowAllHonors(false);
+              }}
+              competitionOptions={honorCompOptions}
+              competitionAriaLabel="Filter honors by competition"
+              onReset={() => {
+                setHonorYearFilter('all');
+                setHonorCompFilter('all');
+                setShowAllHonors(false);
+              }}
+            />
+
+            {visibleHonors.length === 0 ? (
+              <p className="py-4 text-center text-sm text-[var(--muted)]">
+                No international honors match the selected filter.
+              </p>
+            ) : (
+              <ul className="divide-y divide-[var(--border)]/60">
+                {visibleHonors.map((h, idx) => {
+                  const meta = getHonorPlacementMeta(h.placement);
+                  const comp = career.competitions[h.competitionId];
+                  return (
+                    <li
+                      key={`${h.competitionId}-${h.year}-${idx}`}
+                      className="flex flex-wrap items-center justify-between gap-2.5 py-2.5 text-sm first:pt-0 last:pb-0"
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <Trophy className={cn('h-4 w-4 shrink-0', meta.iconClass)} aria-hidden="true" />
+                        <Link
+                          to={`/competitions/${h.competitionId}?season=${encodeURIComponent(h.seasonId)}`}
+                          className="inline-flex min-w-0 items-center gap-2 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                        >
+                          <CompetitionLogo
+                            competition={comp ?? { name: h.competitionName, shortName: h.competitionName, logo: null }}
+                            size={22}
+                          />
+                          <span className="truncate">{h.competitionName}</span>
+                        </Link>
+                        <span className="shrink-0 text-xs tabular-nums text-[var(--muted)]">({h.year})</span>
+                      </div>
+                      <span
+                        className={cn(
+                          'inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold',
+                          meta.pillClass,
+                        )}
+                      >
+                        {meta.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            <ShowMoreFooter
+              total={filteredHonors.length}
+              visible={visibleHonors.length}
+              defaultLimit={DEFAULT_NT_HONORS}
+              expanded={showAllHonors}
+              onToggle={() => setShowAllHonors((prev) => !prev)}
+            />
+          </>
+        )}
+      </Card>
+    </section>
+  );
 }
 
 export function NationalTeamPage() {
@@ -700,29 +830,7 @@ export function NationalTeamPage() {
       ) : null}
 
       {activeTab === 'honors' ? (
-        <Card className="divide-y divide-[var(--border)]/60">
-          {nt.honors.length === 0 ? (
-            <div className="p-8 text-center text-sm text-[var(--muted)]">
-              No international honors recorded yet.
-            </div>
-          ) : (
-            nt.honors.map((h, idx) => (
-              <div
-                key={`${h.competitionId}-${h.year}-${idx}`}
-                className="flex items-center justify-between px-4 py-3 text-sm"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Trophy className="h-4 w-4 text-amber-400" />
-                  <span className="font-medium text-[var(--text)]">{h.competitionName}</span>
-                  <span className="text-xs tabular-nums text-[var(--muted)]">({h.year})</span>
-                </div>
-                <span className="rounded-full bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold capitalize text-[var(--text)]">
-                  {h.placement.replace('_', ' ')}
-                </span>
-              </div>
-            ))
-          )}
-        </Card>
+        <NationalTeamHonorsTab key={nt.id} career={career} honors={nt.honors} />
       ) : null}
     </div>
   );

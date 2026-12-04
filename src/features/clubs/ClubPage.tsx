@@ -51,6 +51,7 @@ import {
 } from '../matches/scoreFormat';
 import { ClubStrengthBadge } from './ClubStrengthBadge';
 import { estimateClubSeasonPrizes } from './prizeMoney';
+import { HistoryFilterBar, ShowMoreFooter } from '../awards/HistoryControls';
 
 const POSITION_GROUPS: Array<{ key: 'GK' | 'DEF' | 'MID' | 'FWD'; label: string }> = [
   { key: 'GK', label: 'Goalkeepers' },
@@ -357,6 +358,10 @@ function seasonLabelFor(game: GameState, seasonId: string): string {
   return season ? formatSeasonLabel(season.year) : seasonId;
 }
 
+const DEFAULT_CLUB_HONOR_COMPETITIONS = 5;
+const DEFAULT_CLUB_HONOR_PILLS = 6;
+const DEFAULT_CLUB_HISTORY_ROWS = 8;
+
 function ClubHistory({
   game,
   club,
@@ -364,24 +369,101 @@ function ClubHistory({
   game: GameState;
   club: Club;
 }) {
+  const [honorSeasonFilter, setHonorSeasonFilter] = useState('all');
+  const [honorCompFilter, setHonorCompFilter] = useState('all');
+  const [showAllHonors, setShowAllHonors] = useState(false);
+  const [expandedHonorComps, setExpandedHonorComps] = useState<Record<string, boolean>>({});
+
   const [categoryFilter, setCategoryFilter] = useState<ClubHistoryCategory>('all');
+  const [historySeasonFilter, setHistorySeasonFilter] = useState('all');
+  const [historyCompFilter, setHistoryCompFilter] = useState('all');
+  const [showAllHistory, setShowAllHistory] = useState(false);
+
   const achievements = useMemo(() => getClubCompetitionAchievements(game, club.id), [game, club.id]);
   const honorSummary = useMemo(() => getClubHonorSummary(game, club.id), [game, club.id]);
-  const filteredAchievements = useMemo(
-    () => achievements.filter((row) => matchesClubHistoryFilter(row, categoryFilter)),
-    [achievements, categoryFilter],
-  );
-  const totalTitles = useMemo(
-    () => honorSummary.reduce((sum, row) => sum + row.winners.length, 0),
+
+  const honorSeasonOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const row of honorSummary) {
+      for (const sid of [...row.winners, ...row.runnersUp, ...row.thirdPlaces]) {
+        if (seen.has(sid)) continue;
+        const year = game.seasons.find((s) => s.id === sid)?.year ?? 0;
+        seen.set(sid, year);
+      }
+    }
+    return [...seen.entries()]
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([sid, year]) => ({ value: sid, label: year > 0 ? formatSeasonLabel(year) : sid }));
+  }, [honorSummary, game.seasons]);
+
+  const honorCompOptions = useMemo(
+    () => honorSummary.map((row) => ({ value: row.competitionId, label: row.competitionName })),
     [honorSummary],
+  );
+
+  const filteredHonorSummary = useMemo(() => {
+    return honorSummary
+      .filter((row) => honorCompFilter === 'all' || row.competitionId === honorCompFilter)
+      .map((row) => {
+        if (honorSeasonFilter === 'all') return row;
+        return {
+          ...row,
+          winners: row.winners.filter((sid) => sid === honorSeasonFilter),
+          runnersUp: row.runnersUp.filter((sid) => sid === honorSeasonFilter),
+          thirdPlaces: row.thirdPlaces.filter((sid) => sid === honorSeasonFilter),
+        };
+      })
+      .filter((row) => row.winners.length > 0 || row.runnersUp.length > 0 || row.thirdPlaces.length > 0);
+  }, [honorSummary, honorCompFilter, honorSeasonFilter]);
+
+  const visibleHonorSummary = showAllHonors
+    ? filteredHonorSummary
+    : filteredHonorSummary.slice(0, DEFAULT_CLUB_HONOR_COMPETITIONS);
+
+  const historySeasonOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const row of achievements) {
+      if (!seen.has(row.seasonId)) seen.set(row.seasonId, row.seasonYear);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([sid, year]) => ({ value: sid, label: formatSeasonLabel(year) }));
+  }, [achievements]);
+
+  const historyCompOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const row of achievements) {
+      if (!seen.has(row.competitionId)) seen.set(row.competitionId, row.competitionName);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [achievements]);
+
+  const filteredAchievements = useMemo(
+    () => achievements.filter((row) => (
+      matchesClubHistoryFilter(row, categoryFilter)
+      && (historySeasonFilter === 'all' || row.seasonId === historySeasonFilter)
+      && (historyCompFilter === 'all' || row.competitionId === historyCompFilter)
+    )),
+    [achievements, categoryFilter, historySeasonFilter, historyCompFilter],
+  );
+
+  const visibleAchievements = showAllHistory
+    ? filteredAchievements
+    : filteredAchievements.slice(0, DEFAULT_CLUB_HISTORY_ROWS);
+
+  const totalTitles = useMemo(
+    () => filteredHonorSummary.reduce((sum, row) => sum + row.winners.length, 0),
+    [filteredHonorSummary],
   );
   const totalRunnersUp = useMemo(
-    () => honorSummary.reduce((sum, row) => sum + row.runnersUp.length, 0),
-    [honorSummary],
+    () => filteredHonorSummary.reduce((sum, row) => sum + row.runnersUp.length, 0),
+    [filteredHonorSummary],
   );
   const totalThirds = useMemo(
-    () => honorSummary.reduce((sum, row) => sum + row.thirdPlaces.length, 0),
-    [honorSummary],
+    () => filteredHonorSummary.reduce((sum, row) => sum + row.thirdPlaces.length, 0),
+    [filteredHonorSummary],
   );
   const promotions = useMemo(
     () =>
@@ -487,88 +569,171 @@ function ClubHistory({
         {honorSummary.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">No honors recorded yet.</p>
         ) : (
-          <ul className="divide-y divide-[var(--border)]/60">
-            {honorSummary.map((row) => {
-              const comp = game.competitions[row.competitionId];
-              return (
-                <li
-                  key={row.competitionId}
-                  className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
-                >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <CompetitionLogo
-                      competition={comp ?? { name: row.competitionName, shortName: row.competitionName, logo: null }}
-                      size={28}
-                    />
-                    <div className="min-w-0">
-                      <Link
-                        to={`/competitions/${row.competitionId}`}
-                        className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
-                      >
-                        {row.competitionName}
-                      </Link>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs tabular-nums">
-                        {row.winners.length > 0 ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
-                            <Trophy className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-                            Winner ×{row.winners.length}
-                          </span>
-                        ) : null}
-                        {row.runnersUp.length > 0 ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-slate-300">
-                            <Medal className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
-                            Runner-up ×{row.runnersUp.length}
-                          </span>
-                        ) : null}
-                        {row.thirdPlaces.length > 0 ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-orange-300">
-                            <Medal className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
-                            3rd place ×{row.thirdPlaces.length}
-                          </span>
+          <>
+            <HistoryFilterBar
+              className="mb-4"
+              seasonValue={honorSeasonFilter}
+              onSeasonChange={(value) => {
+                setHonorSeasonFilter(value);
+                setShowAllHonors(false);
+              }}
+              seasonOptions={honorSeasonOptions}
+              seasonAriaLabel="Filter honors by season"
+              competitionValue={honorCompFilter}
+              onCompetitionChange={(value) => {
+                setHonorCompFilter(value);
+                setShowAllHonors(false);
+              }}
+              competitionOptions={honorCompOptions}
+              competitionAriaLabel="Filter honors by competition"
+              onReset={() => {
+                setHonorSeasonFilter('all');
+                setHonorCompFilter('all');
+                setShowAllHonors(false);
+              }}
+            />
+
+            {visibleHonorSummary.length === 0 ? (
+              <p className="text-sm text-[var(--muted)]">No honors match the selected filter.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--border)]/60">
+                {visibleHonorSummary.map((row) => {
+                  const comp = game.competitions[row.competitionId];
+                  const allPills: Array<{ kind: 'winner' | 'runner_up' | 'third_place'; seasonId: string; year: number }> = [
+                    ...row.winners.map((seasonId) => ({
+                      kind: 'winner' as const,
+                      seasonId,
+                      year: game.seasons.find((s) => s.id === seasonId)?.year ?? 0,
+                    })),
+                    ...row.runnersUp.map((seasonId) => ({
+                      kind: 'runner_up' as const,
+                      seasonId,
+                      year: game.seasons.find((s) => s.id === seasonId)?.year ?? 0,
+                    })),
+                    ...row.thirdPlaces.map((seasonId) => ({
+                      kind: 'third_place' as const,
+                      seasonId,
+                      year: game.seasons.find((s) => s.id === seasonId)?.year ?? 0,
+                    })),
+                  ].sort((a, b) => b.year - a.year || b.seasonId.localeCompare(a.seasonId));
+
+                  const isCompExpanded = Boolean(expandedHonorComps[row.competitionId]);
+                  const shownPills = isCompExpanded ? allPills : allPills.slice(0, DEFAULT_CLUB_HONOR_PILLS);
+                  const hiddenPillCount = allPills.length - shownPills.length;
+
+                  return (
+                    <li
+                      key={row.competitionId}
+                      className="flex flex-col gap-2.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between"
+                    >
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <CompetitionLogo
+                          competition={comp ?? { name: row.competitionName, shortName: row.competitionName, logo: null }}
+                          size={28}
+                        />
+                        <div className="min-w-0">
+                          <Link
+                            to={`/competitions/${row.competitionId}`}
+                            className="block truncate text-sm font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                          >
+                            {row.competitionName}
+                          </Link>
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs tabular-nums">
+                            {row.winners.length > 0 ? (
+                              <span className="inline-flex items-center gap-1 font-semibold text-amber-300">
+                                <Trophy className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                                Winner ×{row.winners.length}
+                              </span>
+                            ) : null}
+                            {row.runnersUp.length > 0 ? (
+                              <span className="inline-flex items-center gap-1 font-medium text-slate-300">
+                                <Medal className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+                                Runner-up ×{row.runnersUp.length}
+                              </span>
+                            ) : null}
+                            {row.thirdPlaces.length > 0 ? (
+                              <span className="inline-flex items-center gap-1 font-medium text-orange-300">
+                                <Medal className="h-3.5 w-3.5 text-orange-400" aria-hidden="true" />
+                                3rd place ×{row.thirdPlaces.length}
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 sm:max-w-[55%] sm:justify-end">
+                        {shownPills.map((pill) => {
+                          const label = seasonLabelFor(game, pill.seasonId);
+                          if (pill.kind === 'winner') {
+                            return (
+                              <Link
+                                key={`w-${pill.seasonId}`}
+                                to={`/competitions/${row.competitionId}?season=${encodeURIComponent(pill.seasonId)}`}
+                                title={`Winner · ${label}`}
+                                className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300 transition-colors hover:border-amber-400/60"
+                              >
+                                <Trophy className="h-3 w-3 text-amber-400" aria-hidden="true" />
+                                {label}
+                              </Link>
+                            );
+                          }
+                          if (pill.kind === 'runner_up') {
+                            return (
+                              <Link
+                                key={`r-${pill.seasonId}`}
+                                to={`/competitions/${row.competitionId}?season=${encodeURIComponent(pill.seasonId)}`}
+                                title={`Runner-up · ${label}`}
+                                className="inline-flex items-center gap-1 rounded-full border border-slate-400/35 bg-slate-400/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-slate-200 transition-colors hover:border-slate-300/60"
+                              >
+                                {label}
+                                <span className="text-[10px] opacity-80">2nd</span>
+                              </Link>
+                            );
+                          }
+                          return (
+                            <Link
+                              key={`t-${pill.seasonId}`}
+                              to={`/competitions/${row.competitionId}?season=${encodeURIComponent(pill.seasonId)}`}
+                              title={`3rd place · ${label}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-orange-500/35 bg-orange-500/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-orange-300 transition-colors hover:border-orange-400/60"
+                            >
+                              {label}
+                              <span className="text-[10px] opacity-80">3rd</span>
+                            </Link>
+                          );
+                        })}
+                        {hiddenPillCount > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedHonorComps((prev) => ({ ...prev, [row.competitionId]: true }))}
+                            className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-medium tabular-nums text-[var(--muted)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--text)]"
+                          >
+                            +{hiddenPillCount} more
+                          </button>
+                        ) : isCompExpanded && allPills.length > DEFAULT_CLUB_HONOR_PILLS ? (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedHonorComps((prev) => ({ ...prev, [row.competitionId]: false }))}
+                            className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--text)]"
+                          >
+                            Show less
+                          </button>
                         ) : null}
                       </div>
-                    </div>
-                  </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
 
-                  <div className="flex flex-wrap gap-1.5 sm:max-w-[55%] sm:justify-end">
-                    {row.winners.map((seasonId) => (
-                      <Link
-                        key={`w-${seasonId}`}
-                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
-                        title={`Winner · ${seasonLabelFor(game, seasonId)}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-amber-300 transition-colors hover:border-amber-400/60"
-                      >
-                        <Trophy className="h-3 w-3 text-amber-400" aria-hidden="true" />
-                        {seasonLabelFor(game, seasonId)}
-                      </Link>
-                    ))}
-                    {row.runnersUp.map((seasonId) => (
-                      <Link
-                        key={`r-${seasonId}`}
-                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
-                        title={`Runner-up · ${seasonLabelFor(game, seasonId)}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-slate-400/35 bg-slate-400/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-slate-200 transition-colors hover:border-slate-300/60"
-                      >
-                        {seasonLabelFor(game, seasonId)}
-                        <span className="text-[10px] opacity-80">2nd</span>
-                      </Link>
-                    ))}
-                    {row.thirdPlaces.map((seasonId) => (
-                      <Link
-                        key={`t-${seasonId}`}
-                        to={`/competitions/${row.competitionId}?season=${encodeURIComponent(seasonId)}`}
-                        title={`3rd place · ${seasonLabelFor(game, seasonId)}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-orange-500/35 bg-orange-500/15 px-2.5 py-0.5 text-xs font-medium tabular-nums text-orange-300 transition-colors hover:border-orange-400/60"
-                      >
-                        {seasonLabelFor(game, seasonId)}
-                        <span className="text-[10px] opacity-80">3rd</span>
-                      </Link>
-                    ))}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+            <ShowMoreFooter
+              total={filteredHonorSummary.length}
+              visible={visibleHonorSummary.length}
+              defaultLimit={DEFAULT_CLUB_HONOR_COMPETITIONS}
+              expanded={showAllHonors}
+              onToggle={() => setShowAllHonors((prev) => !prev)}
+            />
+          </>
         )}
       </Card>
 
@@ -580,31 +745,66 @@ function ClubHistory({
           </span>
         }
       >
-        <div className="mb-4 flex flex-wrap items-center gap-1.5">
-          {CLUB_HISTORY_FILTERS.map((filter) => (
-            <button
-              key={filter.key}
-              type="button"
-              aria-pressed={categoryFilter === filter.key}
-              onClick={() => setCategoryFilter(filter.key)}
-              className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
-                categoryFilter === filter.key
-                  ? 'bg-[var(--accent)] text-[#04120c] font-semibold'
-                  : 'border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] hover:text-[var(--text)]',
-              )}
-            >
-              {filter.label}
-            </button>
-          ))}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {CLUB_HISTORY_FILTERS.map((filter) => (
+              <button
+                key={filter.key}
+                type="button"
+                aria-pressed={categoryFilter === filter.key}
+                onClick={() => {
+                  setCategoryFilter(filter.key);
+                  setShowAllHistory(false);
+                }}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+                  categoryFilter === filter.key
+                    ? 'bg-[var(--accent)] text-[#04120c] font-semibold'
+                    : 'border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] hover:text-[var(--text)]',
+                )}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+
+          <HistoryFilterBar
+            seasonValue={historySeasonFilter}
+            onSeasonChange={(value) => {
+              setHistorySeasonFilter(value);
+              setShowAllHistory(false);
+            }}
+            seasonOptions={historySeasonOptions}
+            seasonAriaLabel="Filter competition history by season"
+            competitionValue={historyCompFilter}
+            onCompetitionChange={(value) => {
+              setHistoryCompFilter(value);
+              setShowAllHistory(false);
+            }}
+            competitionOptions={historyCompOptions}
+            competitionAriaLabel="Filter competition history by competition"
+            onReset={() => {
+              setHistorySeasonFilter('all');
+              setHistoryCompFilter('all');
+              setShowAllHistory(false);
+            }}
+          />
         </div>
 
         <DataTable
           caption={`${club.name} competition history`}
           columns={achievementColumns}
-          rows={filteredAchievements}
+          rows={visibleAchievements}
           getRowKey={(row) => `${row.seasonId}-${row.competitionId}`}
           emptyMessage="No competition achievements recorded for this filter."
+        />
+
+        <ShowMoreFooter
+          total={filteredAchievements.length}
+          visible={visibleAchievements.length}
+          defaultLimit={DEFAULT_CLUB_HISTORY_ROWS}
+          expanded={showAllHistory}
+          onToggle={() => setShowAllHistory((prev) => !prev)}
         />
       </Card>
 
@@ -907,7 +1107,7 @@ export function ClubPage() {
           {
             value: 'history',
             label: 'History',
-            panel: <ClubHistory game={game} club={club} />,
+            panel: <ClubHistory key={club.id} game={game} club={club} />,
           },
         ]}
       />

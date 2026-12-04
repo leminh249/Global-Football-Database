@@ -63,6 +63,7 @@ import type {
   PlayerInternationalYearRow,
 } from '../queries';
 import { getAgeInSeason } from '../season';
+import { HistoryFilterBar, ShowMoreFooter } from '../awards/HistoryControls';
 
 const ATTRIBUTE_ROWS: Array<{ key: keyof PlayerAttributes; label: string }> = [
   { key: 'pace', label: 'Pace' },
@@ -118,7 +119,17 @@ function PlayerAttributesCard({ player }: { player: Player }) {
   );
 }
 
+const DEFAULT_INTL_HONORS = 6;
+const DEFAULT_CLUB_HONORS = 6;
+const DEFAULT_MAJOR_AWARDS = 5;
+const DEFAULT_XI_SELECTIONS = 6;
+const DEFAULT_CLUB_ACHIEVEMENTS = 8;
+
 function PlayerInternationalStatsCard({ game, player }: { game: GameState; player: Player }) {
+  const [intlYearFilter, setIntlYearFilter] = useState('all');
+  const [intlCompFilter, setIntlCompFilter] = useState('all');
+  const [showAllIntlHonors, setShowAllIntlHonors] = useState(false);
+
   const {
     internationalCaps: caps,
     internationalGoals: goals,
@@ -132,6 +143,29 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
   } = getPlayerInternationalTotals(game, player.id);
   const capTied = player.capTiedCountryId ? getCountryDisplay(game, player.capTiedCountryId) : null;
   const honors = getPlayerNationalHonors(game, player.id);
+  const intlYearOptions = useMemo(() => {
+    const years = [...new Set(honors.map((h) => h.year))].sort((a, b) => b - a);
+    return years.map((y) => ({ value: String(y), label: String(y) }));
+  }, [honors]);
+  const intlCompOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const h of honors) {
+      if (!seen.has(h.competitionId)) seen.set(h.competitionId, h.competitionName);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [honors]);
+  const filteredIntlHonors = useMemo(
+    () => honors.filter((h) => (
+      (intlYearFilter === 'all' || String(h.year) === intlYearFilter)
+      && (intlCompFilter === 'all' || h.competitionId === intlCompFilter)
+    )),
+    [honors, intlYearFilter, intlCompFilter],
+  );
+  const visibleIntlHonors = showAllIntlHonors
+    ? filteredIntlHonors
+    : filteredIntlHonors.slice(0, DEFAULT_INTL_HONORS);
   const history = getPlayerInternationalHistory(game, player.id);
   const ntIds = getPlayerNationalTeamIds(game, player.id);
   const averageFor = (tier: 'senior' | 'u20') => {
@@ -191,47 +225,85 @@ function PlayerInternationalStatsCard({ game, player }: { game: GameState; playe
       ) : null}
       {honors.length > 0 ? (
         <div className="mt-4 border-t border-[var(--border)] pt-3">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-            International honors
-          </h3>
-          <ul className="space-y-1.5">
-            {honors.map((honor, idx) => {
-              const meta = getHonorPlacementMeta(honor.placement);
-              const nt = game.nationalTeams?.[honor.nationalTeamId];
-              const ntDisplay = getClubDisplay(game, honor.nationalTeamId);
-              const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
-              return (
-                <li
-                  key={`${honor.nationalTeamId}-${honor.competitionId}-${honor.year}-${idx}`}
-                  className="flex flex-wrap items-center justify-between gap-2 text-xs"
-                >
-                  <span className="inline-flex items-center gap-2 text-[var(--text)]">
-                    <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
-                    <Link to={`/competitions/${honor.competitionId}?season=${honor.seasonId}`} className="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]">
-                      <CompetitionLogo competition={game.competitions[honor.competitionId] ?? { name: honor.competitionName, shortName: honor.competitionName, logo: null }} size={22} />
-                      <span>{honor.competitionName}</span>
-                    </Link>
-                    <span className="tabular-nums text-[var(--muted)]">({honor.year})</span>
-                    <Link
-                      to={`/national-teams/${honor.nationalTeamId}`}
-                      className="inline-flex items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-                    >
-                      {ntCountry ? <NationalTeamLogo country={ntCountry} tier={nt?.tier} size={20} /> : null}
-                      <span>{ntDisplay.name}</span>
-                    </Link>
-                  </span>
-                  <span
-                    className={cn(
-                      'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
-                      meta.pillClass,
-                    )}
+          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+              International honors ({filteredIntlHonors.length})
+            </h3>
+          </div>
+          {honors.length > 1 ? (
+            <HistoryFilterBar
+              className="mb-3"
+              seasonValue={intlYearFilter}
+              onSeasonChange={(value) => {
+                setIntlYearFilter(value);
+                setShowAllIntlHonors(false);
+              }}
+              seasonOptions={intlYearOptions}
+              seasonAllLabel="All years"
+              seasonAriaLabel="Filter international honors by year"
+              competitionValue={intlCompFilter}
+              onCompetitionChange={(value) => {
+                setIntlCompFilter(value);
+                setShowAllIntlHonors(false);
+              }}
+              competitionOptions={intlCompOptions}
+              competitionAriaLabel="Filter international honors by competition"
+              onReset={() => {
+                setIntlYearFilter('all');
+                setIntlCompFilter('all');
+                setShowAllIntlHonors(false);
+              }}
+            />
+          ) : null}
+          {visibleIntlHonors.length === 0 ? (
+            <p className="text-xs text-[var(--muted)]">No international honors match the selected filter.</p>
+          ) : (
+            <ul className="space-y-1.5">
+              {visibleIntlHonors.map((honor, idx) => {
+                const meta = getHonorPlacementMeta(honor.placement);
+                const nt = game.nationalTeams?.[honor.nationalTeamId];
+                const ntDisplay = getClubDisplay(game, honor.nationalTeamId);
+                const ntCountry = nt ? getCountryDisplay(game, nt.countryId) : null;
+                return (
+                  <li
+                    key={`${honor.nationalTeamId}-${honor.competitionId}-${honor.year}-${idx}`}
+                    className="flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
-                    {meta.label}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+                    <span className="inline-flex items-center gap-2 text-[var(--text)]">
+                      <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
+                      <Link to={`/competitions/${honor.competitionId}?season=${honor.seasonId}`} className="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]">
+                        <CompetitionLogo competition={game.competitions[honor.competitionId] ?? { name: honor.competitionName, shortName: honor.competitionName, logo: null }} size={22} />
+                        <span>{honor.competitionName}</span>
+                      </Link>
+                      <span className="tabular-nums text-[var(--muted)]">({honor.year})</span>
+                      <Link
+                        to={`/national-teams/${honor.nationalTeamId}`}
+                        className="inline-flex items-center gap-1 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                      >
+                        {ntCountry ? <NationalTeamLogo country={ntCountry} tier={nt?.tier} size={20} /> : null}
+                        <span>{ntDisplay.name}</span>
+                      </Link>
+                    </span>
+                    <span
+                      className={cn(
+                        'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
+                        meta.pillClass,
+                      )}
+                    >
+                      {meta.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <ShowMoreFooter
+            total={filteredIntlHonors.length}
+            visible={visibleIntlHonors.length}
+            defaultLimit={DEFAULT_INTL_HONORS}
+            expanded={showAllIntlHonors}
+            onToggle={() => setShowAllIntlHonors((prev) => !prev)}
+          />
         </div>
       ) : null}
       {capTied ? (
@@ -444,13 +516,45 @@ function rankBadgeFor(rank: number | undefined): { label: string; className: str
 }
 
 function PlayerClubHonorsCard({ game, player }: { game: GameState; player: Player }) {
+  const [seasonFilter, setSeasonFilter] = useState('all');
+  const [compFilter, setCompFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
+
   const honors = useMemo(
     () => getPlayerClubAchievements(game, player.id).filter((row) => row.isHonor),
     [game, player.id],
   );
-  const winners = honors.filter((h) => h.outcome === 'winner').length;
-  const runnersUp = honors.filter((h) => h.outcome === 'runner_up').length;
-  const thirds = honors.filter((h) => h.outcome === 'third_place').length;
+  const seasonOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const h of honors) {
+      if (!seen.has(h.seasonId)) seen.set(h.seasonId, h.seasonYear);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([sid, year]) => ({ value: sid, label: formatSeasonLabel(year) }));
+  }, [honors]);
+  const compOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const h of honors) {
+      if (!seen.has(h.competitionId)) seen.set(h.competitionId, h.competitionName);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [honors]);
+
+  const filtered = useMemo(
+    () => honors.filter((h) => (
+      (seasonFilter === 'all' || h.seasonId === seasonFilter)
+      && (compFilter === 'all' || h.competitionId === compFilter)
+    )),
+    [honors, seasonFilter, compFilter],
+  );
+  const visible = showAll ? filtered : filtered.slice(0, DEFAULT_CLUB_HONORS);
+
+  const winners = filtered.filter((h) => h.outcome === 'winner').length;
+  const runnersUp = filtered.filter((h) => h.outcome === 'runner_up').length;
+  const thirds = filtered.filter((h) => h.outcome === 'third_place').length;
   const summaryText = [
     winners > 0 ? `${winners} ${winners === 1 ? 'title' : 'titles'}` : null,
     runnersUp > 0 ? `${runnersUp} runner-up` : null,
@@ -469,78 +573,165 @@ function PlayerClubHonorsCard({ game, player }: { game: GameState; player: Playe
       {honors.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">No club honors recorded yet.</p>
       ) : (
-        <ul className="divide-y divide-[var(--border)]/60">
-          {honors.map((honor) => {
-            const meta = getAchievementBadgeMeta(honor.outcome, honor.completed);
-            const comp = game.competitions[honor.competitionId];
-            const honorClub = getClubDisplay(game, honor.clubId);
-            return (
-              <li
-                key={`${honor.seasonId}-${honor.competitionId}-${honor.clubId}`}
-                className="flex flex-wrap items-center justify-between gap-2.5 py-2.5 text-xs first:pt-0 last:pb-0"
-              >
-                <span className="inline-flex min-w-0 flex-wrap items-center gap-2 text-[var(--text)]">
-                  {honor.outcome === 'winner' ? (
-                    <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
-                  ) : (
-                    <Medal className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
-                  )}
-                  <Link
-                    to={`/competitions/${honor.competitionId}?season=${encodeURIComponent(honor.seasonId)}`}
-                    className="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]"
+        <>
+          <HistoryFilterBar
+            className="mb-3.5"
+            seasonValue={seasonFilter}
+            onSeasonChange={(value) => {
+              setSeasonFilter(value);
+              setShowAll(false);
+            }}
+            seasonOptions={seasonOptions}
+            seasonAriaLabel="Filter club honors by season"
+            competitionValue={compFilter}
+            onCompetitionChange={(value) => {
+              setCompFilter(value);
+              setShowAll(false);
+            }}
+            competitionOptions={compOptions}
+            competitionAriaLabel="Filter club honors by competition"
+            onReset={() => {
+              setSeasonFilter('all');
+              setCompFilter('all');
+              setShowAll(false);
+            }}
+          />
+
+          {visible.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">No club honors match the selected filter.</p>
+          ) : (
+            <ul className="divide-y divide-[var(--border)]/60">
+              {visible.map((honor) => {
+                const meta = getAchievementBadgeMeta(honor.outcome, honor.completed);
+                const comp = game.competitions[honor.competitionId];
+                const honorClub = getClubDisplay(game, honor.clubId);
+                return (
+                  <li
+                    key={`${honor.seasonId}-${honor.competitionId}-${honor.clubId}`}
+                    className="flex flex-wrap items-center justify-between gap-2.5 py-2.5 text-xs first:pt-0 last:pb-0"
                   >
-                    <CompetitionLogo
-                      competition={comp ?? { name: honor.competitionName, shortName: honor.competitionName, logo: null }}
-                      size={22}
-                    />
-                    <span>{honor.competitionName}</span>
-                  </Link>
-                  <span className="tabular-nums text-[var(--muted)]">
-                    ({formatSeasonLabel(honor.seasonYear)})
-                  </span>
-                  <Link
-                    to={`/clubs/${honor.clubId}`}
-                    className="inline-flex items-center gap-1.5 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-                  >
-                    <ClubLogo club={honorClub} size={18} />
-                    <span>{honorClub.name}</span>
-                  </Link>
-                </span>
-                <span
-                  className={cn(
-                    'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
-                    meta.pillClass,
-                  )}
-                >
-                  {honor.label}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="inline-flex min-w-0 flex-wrap items-center gap-2 text-[var(--text)]">
+                      {honor.outcome === 'winner' ? (
+                        <Trophy className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
+                      ) : (
+                        <Medal className={cn('h-3.5 w-3.5 shrink-0', meta.iconClass)} aria-hidden="true" />
+                      )}
+                      <Link
+                        to={`/competitions/${honor.competitionId}?season=${encodeURIComponent(honor.seasonId)}`}
+                        className="inline-flex items-center gap-2 font-medium hover:text-[var(--accent)]"
+                      >
+                        <CompetitionLogo
+                          competition={comp ?? { name: honor.competitionName, shortName: honor.competitionName, logo: null }}
+                          size={22}
+                        />
+                        <span>{honor.competitionName}</span>
+                      </Link>
+                      <span className="tabular-nums text-[var(--muted)]">
+                        ({formatSeasonLabel(honor.seasonYear)})
+                      </span>
+                      <Link
+                        to={`/clubs/${honor.clubId}`}
+                        className="inline-flex items-center gap-1.5 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                      >
+                        <ClubLogo club={honorClub} size={18} />
+                        <span>{honorClub.name}</span>
+                      </Link>
+                    </span>
+                    <span
+                      className={cn(
+                        'inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
+                        meta.pillClass,
+                      )}
+                    >
+                      {honor.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          <ShowMoreFooter
+            total={filtered.length}
+            visible={visible.length}
+            defaultLimit={DEFAULT_CLUB_HONORS}
+            expanded={showAll}
+            onToggle={() => setShowAll((prev) => !prev)}
+          />
+        </>
       )}
     </Card>
   );
 }
 
+const GLOBAL_AWARDS_FILTER = '__global__';
+
 function PlayerIndividualAwardsCard({ game, player }: { game: GameState; player: Player }) {
+  const [seasonFilter, setSeasonFilter] = useState('all');
+  const [compFilter, setCompFilter] = useState('all');
+  const [showAllMajor, setShowAllMajor] = useState(false);
+  const [showAllXi, setShowAllXi] = useState(false);
+
   const awards = useMemo(() => getPlayerIndividualAwards(game, player.id), [game, player.id]);
+
+  const seasonOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const a of awards) {
+      if (!seen.has(a.seasonId)) seen.set(a.seasonId, a.seasonYear);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([sid, year]) => ({ value: sid, label: formatSeasonLabel(year) }));
+  }, [awards]);
+
+  const compOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    let hasGlobal = false;
+    for (const a of awards) {
+      if (a.competitionId && a.competitionName) {
+        if (!seen.has(a.competitionId)) seen.set(a.competitionId, a.competitionName);
+      } else {
+        hasGlobal = true;
+      }
+    }
+    const sorted = [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+    return hasGlobal
+      ? [{ value: GLOBAL_AWARDS_FILTER, label: 'Global season awards' }, ...sorted]
+      : sorted;
+  }, [awards]);
+
+  const filtered = useMemo(
+    () => awards.filter((a) => (
+      (seasonFilter === 'all' || a.seasonId === seasonFilter)
+      && (
+        compFilter === 'all'
+        || (compFilter === GLOBAL_AWARDS_FILTER ? !a.competitionId : a.competitionId === compFilter)
+      )
+    )),
+    [awards, seasonFilter, compFilter],
+  );
+
   const majorAwards = useMemo(
-    () => awards.filter((a) => a.kind !== 'team_of_tournament'),
-    [awards],
+    () => filtered.filter((a) => a.kind !== 'team_of_tournament'),
+    [filtered],
   );
   const xiSelections = useMemo(
-    () => awards.filter((a) => a.kind === 'team_of_tournament'),
-    [awards],
+    () => filtered.filter((a) => a.kind === 'team_of_tournament'),
+    [filtered],
   );
+
+  const visibleMajor = showAllMajor ? majorAwards : majorAwards.slice(0, DEFAULT_MAJOR_AWARDS);
+  const visibleXi = showAllXi ? xiSelections : xiSelections.slice(0, DEFAULT_XI_SELECTIONS);
 
   return (
     <Card
       title="Individual awards"
       actions={
-        awards.length > 0 ? (
+        filtered.length > 0 ? (
           <span className="text-xs font-medium tabular-nums text-[var(--muted)]">
-            {awards.length} {awards.length === 1 ? 'award' : 'awards'}
+            {filtered.length} {filtered.length === 1 ? 'award' : 'awards'}
           </span>
         ) : undefined
       }
@@ -549,94 +740,141 @@ function PlayerIndividualAwardsCard({ game, player }: { game: GameState; player:
         <p className="text-sm text-[var(--muted)]">No individual awards recorded yet.</p>
       ) : (
         <div className="space-y-4">
-          {majorAwards.length > 0 ? (
-            <ul className="divide-y divide-[var(--border)]/60">
-              {majorAwards.map((award, idx) => {
-                const { Icon, className } = awardIconFor(award.kind);
-                const rankBadge = rankBadgeFor(award.rank);
-                const comp = award.competitionId ? game.competitions[award.competitionId] : undefined;
-                const isTournamentAward = award.kind === 'tournament_best_player'
-                  || award.kind === 'tournament_best_goalkeeper'
-                  || award.kind === 'tournament_best_young_player';
+          <HistoryFilterBar
+            seasonValue={seasonFilter}
+            onSeasonChange={(value) => {
+              setSeasonFilter(value);
+              setShowAllMajor(false);
+              setShowAllXi(false);
+            }}
+            seasonOptions={seasonOptions}
+            seasonAriaLabel="Filter individual awards by season"
+            competitionValue={compFilter}
+            onCompetitionChange={(value) => {
+              setCompFilter(value);
+              setShowAllMajor(false);
+              setShowAllXi(false);
+            }}
+            competitionOptions={compOptions}
+            competitionAriaLabel="Filter individual awards by competition"
+            onReset={() => {
+              setSeasonFilter('all');
+              setCompFilter('all');
+              setShowAllMajor(false);
+              setShowAllXi(false);
+            }}
+          />
 
-                return (
-                  <li
-                    key={`${award.kind}-${award.seasonId}-${award.competitionId ?? 'global'}-${idx}`}
-                    className="flex flex-wrap items-center justify-between gap-2.5 py-2.5 text-xs first:pt-0 last:pb-0"
-                  >
-                    <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <Icon className={cn('h-4 w-4 shrink-0', className)} aria-hidden="true" />
-                      <span className="font-semibold text-[var(--text)]">{award.title}</span>
-                      {award.competitionId && award.competitionName ? (
-                        <Link
-                          to={`/competitions/${award.competitionId}?season=${encodeURIComponent(award.seasonId)}`}
-                          className="inline-flex items-center gap-1.5 font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          {filtered.length === 0 ? (
+            <p className="text-sm text-[var(--muted)]">No individual awards match the selected filter.</p>
+          ) : (
+            <>
+              {majorAwards.length > 0 ? (
+                <div>
+                  <ul className="divide-y divide-[var(--border)]/60">
+                    {visibleMajor.map((award, idx) => {
+                      const { Icon, className } = awardIconFor(award.kind);
+                      const rankBadge = rankBadgeFor(award.rank);
+                      const comp = award.competitionId ? game.competitions[award.competitionId] : undefined;
+                      const isTournamentAward = award.kind === 'tournament_best_player'
+                        || award.kind === 'tournament_best_goalkeeper'
+                        || award.kind === 'tournament_best_young_player';
+
+                      return (
+                        <li
+                          key={`${award.kind}-${award.seasonId}-${award.competitionId ?? 'global'}-${idx}`}
+                          className="flex flex-wrap items-center justify-between gap-2.5 py-2.5 text-xs first:pt-0 last:pb-0"
                         >
-                          <CompetitionLogo
-                            competition={comp ?? { name: award.competitionName, shortName: award.competitionName, logo: null }}
-                            size={18}
-                          />
-                          <span>{award.competitionName}</span>
-                        </Link>
-                      ) : null}
-                      <span className="tabular-nums text-[var(--muted)]">
-                        ({formatSeasonLabel(award.seasonYear)})
-                      </span>
-                    </div>
+                          <div className="flex min-w-0 flex-wrap items-center gap-2">
+                            <Icon className={cn('h-4 w-4 shrink-0', className)} aria-hidden="true" />
+                            <span className="font-semibold text-[var(--text)]">{award.title}</span>
+                            {award.competitionId && award.competitionName ? (
+                              <Link
+                                to={`/competitions/${award.competitionId}?season=${encodeURIComponent(award.seasonId)}`}
+                                className="inline-flex items-center gap-1.5 font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+                              >
+                                <CompetitionLogo
+                                  competition={comp ?? { name: award.competitionName, shortName: award.competitionName, logo: null }}
+                                  size={18}
+                                />
+                                <span>{award.competitionName}</span>
+                              </Link>
+                            ) : null}
+                            <span className="tabular-nums text-[var(--muted)]">
+                              ({formatSeasonLabel(award.seasonYear)})
+                            </span>
+                          </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
-                      {rankBadge ? (
-                        <span
-                          className={cn(
-                            'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
-                            rankBadge.className,
-                          )}
-                        >
-                          {rankBadge.label}
-                        </span>
-                      ) : isTournamentAward ? (
-                        <RatingBadge rating={award.score} />
-                      ) : (
-                        <span className="inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
-                          Honoree
-                        </span>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : null}
+                          <div className="flex shrink-0 items-center gap-2">
+                            {rankBadge ? (
+                              <span
+                                className={cn(
+                                  'inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold',
+                                  rankBadge.className,
+                                )}
+                              >
+                                {rankBadge.label}
+                              </span>
+                            ) : isTournamentAward ? (
+                              <RatingBadge rating={award.score} />
+                            ) : (
+                              <span className="inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                                Honoree
+                              </span>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <ShowMoreFooter
+                    total={majorAwards.length}
+                    visible={visibleMajor.length}
+                    defaultLimit={DEFAULT_MAJOR_AWARDS}
+                    expanded={showAllMajor}
+                    onToggle={() => setShowAllMajor((prev) => !prev)}
+                  />
+                </div>
+              ) : null}
 
-          {xiSelections.length > 0 ? (
-            <div className={cn(majorAwards.length > 0 && 'border-t border-[var(--border)] pt-3.5')}>
-              <h3 className="mb-2.5 text-xs font-semibold text-[var(--muted)]">
-                Team of the Tournament ({xiSelections.length})
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {xiSelections.map((entry) => {
-                  const comp = entry.competitionId ? game.competitions[entry.competitionId] : undefined;
-                  const seasonText = formatSeasonLabel(entry.seasonYear);
-                  return (
-                    <li key={`xi-${entry.seasonId}-${entry.competitionId}`}>
-                      <Link
-                        to={`/team-of-tournament?competitionId=${encodeURIComponent(entry.competitionId ?? '')}&seasonId=${encodeURIComponent(entry.seasonId)}`}
-                        className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/70 px-2.5 py-1.5 text-xs text-[var(--text)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--accent)]"
-                      >
-                        <CompetitionLogo
-                          competition={comp ?? { name: entry.competitionName ?? '', shortName: entry.competitionName ?? '', logo: null }}
-                          size={18}
-                        />
-                        <span className="font-medium">{entry.competitionName}</span>
-                        <span className="tabular-nums text-[var(--muted)]">{seasonText}</span>
-                        <RatingBadge rating={entry.score} />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ) : null}
+              {xiSelections.length > 0 ? (
+                <div className={cn(majorAwards.length > 0 && 'border-t border-[var(--border)] pt-3.5')}>
+                  <h3 className="mb-2.5 text-xs font-semibold text-[var(--muted)]">
+                    Team of the Tournament ({xiSelections.length})
+                  </h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {visibleXi.map((entry) => {
+                      const comp = entry.competitionId ? game.competitions[entry.competitionId] : undefined;
+                      const seasonText = formatSeasonLabel(entry.seasonYear);
+                      return (
+                        <li key={`xi-${entry.seasonId}-${entry.competitionId}`}>
+                          <Link
+                            to={`/team-of-tournament?competitionId=${encodeURIComponent(entry.competitionId ?? '')}&seasonId=${encodeURIComponent(entry.seasonId)}`}
+                            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/70 px-2.5 py-1.5 text-xs text-[var(--text)] transition-colors hover:border-[var(--accent)]/60 hover:text-[var(--accent)]"
+                          >
+                            <CompetitionLogo
+                              competition={comp ?? { name: entry.competitionName ?? '', shortName: entry.competitionName ?? '', logo: null }}
+                              size={18}
+                            />
+                            <span className="font-medium">{entry.competitionName}</span>
+                            <span className="tabular-nums text-[var(--muted)]">{seasonText}</span>
+                            <RatingBadge rating={entry.score} />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <ShowMoreFooter
+                    total={xiSelections.length}
+                    visible={visibleXi.length}
+                    defaultLimit={DEFAULT_XI_SELECTIONS}
+                    expanded={showAllXi}
+                    onToggle={() => setShowAllXi((prev) => !prev)}
+                  />
+                </div>
+              ) : null}
+            </>
+          )}
         </div>
       )}
     </Card>
@@ -645,11 +883,41 @@ function PlayerIndividualAwardsCard({ game, player }: { game: GameState; player:
 
 function PlayerClubAchievementsCard({ game, player }: { game: GameState; player: Player }) {
   const [filter, setFilter] = useState<PlayerAchievementFilter>('all');
+  const [seasonFilter, setSeasonFilter] = useState('all');
+  const [compFilter, setCompFilter] = useState('all');
+  const [showAll, setShowAll] = useState(false);
+
   const rows = useMemo(() => getPlayerClubAchievements(game, player.id), [game, player.id]);
+
+  const seasonOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const r of rows) {
+      if (!seen.has(r.seasonId)) seen.set(r.seasonId, r.seasonYear);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))
+      .map(([sid, year]) => ({ value: sid, label: formatSeasonLabel(year) }));
+  }, [rows]);
+
+  const compOptions = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const r of rows) {
+      if (!seen.has(r.competitionId)) seen.set(r.competitionId, r.competitionName);
+    }
+    return [...seen.entries()]
+      .sort((a, b) => a[1].localeCompare(b[1]))
+      .map(([id, name]) => ({ value: id, label: name }));
+  }, [rows]);
+
   const filtered = useMemo(
-    () => rows.filter((row) => matchesPlayerAchievementFilter(row, filter)),
-    [rows, filter],
+    () => rows.filter((row) => (
+      matchesPlayerAchievementFilter(row, filter)
+      && (seasonFilter === 'all' || row.seasonId === seasonFilter)
+      && (compFilter === 'all' || row.competitionId === compFilter)
+    )),
+    [rows, filter, seasonFilter, compFilter],
   );
+  const visible = showAll ? filtered : filtered.slice(0, DEFAULT_CLUB_ACHIEVEMENTS);
 
   const columns: Array<DataTableColumn<PlayerClubAchievement>> = [
     {
@@ -736,32 +1004,67 @@ function PlayerClubAchievementsCard({ game, player }: { game: GameState; player:
       }
     >
       {rows.length > 0 ? (
-        <div className="mb-4 flex flex-wrap items-center gap-1.5">
-          {PLAYER_ACHIEVEMENT_FILTERS.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              aria-pressed={filter === item.key}
-              onClick={() => setFilter(item.key)}
-              className={cn(
-                'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
-                filter === item.key
-                  ? 'bg-[var(--accent)] text-[#04120c] font-semibold'
-                  : 'border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] hover:text-[var(--text)]',
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {PLAYER_ACHIEVEMENT_FILTERS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                aria-pressed={filter === item.key}
+                onClick={() => {
+                  setFilter(item.key);
+                  setShowAll(false);
+                }}
+                className={cn(
+                  'rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+                  filter === item.key
+                    ? 'bg-[var(--accent)] text-[#04120c] font-semibold'
+                    : 'border border-[var(--border)] bg-[var(--surface-2)]/60 text-[var(--muted)] hover:text-[var(--text)]',
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <HistoryFilterBar
+            seasonValue={seasonFilter}
+            onSeasonChange={(value) => {
+              setSeasonFilter(value);
+              setShowAll(false);
+            }}
+            seasonOptions={seasonOptions}
+            seasonAriaLabel="Filter achievements by season"
+            competitionValue={compFilter}
+            onCompetitionChange={(value) => {
+              setCompFilter(value);
+              setShowAll(false);
+            }}
+            competitionOptions={compOptions}
+            competitionAriaLabel="Filter achievements by competition"
+            onReset={() => {
+              setSeasonFilter('all');
+              setCompFilter('all');
+              setShowAll(false);
+            }}
+          />
         </div>
       ) : null}
 
       <DataTable
         caption={`${player.displayName} club competition achievements`}
         columns={columns}
-        rows={filtered}
+        rows={visible}
         getRowKey={(row) => `${row.seasonId}-${row.competitionId}-${row.clubId}`}
         emptyMessage="No club competition appearances recorded yet."
+      />
+
+      <ShowMoreFooter
+        total={filtered.length}
+        visible={visible.length}
+        defaultLimit={DEFAULT_CLUB_ACHIEVEMENTS}
+        expanded={showAll}
+        onToggle={() => setShowAll((prev) => !prev)}
       />
     </Card>
   );
@@ -1083,17 +1386,17 @@ export function PlayerPage() {
         <PlayerAttributesCard player={player} />
         <div className="space-y-5">
           <PlayerSeasonStatsCard game={game} player={player} />
-          <PlayerInternationalStatsCard game={game} player={player} />
+          <PlayerInternationalStatsCard key={`intl-stats-${player.id}`} game={game} player={player} />
           <RecentForm game={game} player={player} />
         </div>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <PlayerClubHonorsCard game={game} player={player} />
-        <PlayerIndividualAwardsCard game={game} player={player} />
+        <PlayerClubHonorsCard key={`club-honors-${player.id}`} game={game} player={player} />
+        <PlayerIndividualAwardsCard key={`individual-awards-${player.id}`} game={game} player={player} />
       </div>
 
-      <PlayerClubAchievementsCard game={game} player={player} />
+      <PlayerClubAchievementsCard key={`club-achievements-${player.id}`} game={game} player={player} />
       <ClubHistoryCard game={game} player={player} />
       <InternationalHistoryCard game={game} player={player} />
       <TransferHistoryCard game={game} player={player} />

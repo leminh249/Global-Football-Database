@@ -321,9 +321,10 @@ describe('ClubPage', () => {
 
     // Honors card shows League Winner AND FA Cup Runner-up, not UCL Semi-final
     const honorsCard = screen.getByRole('heading', { name: 'Honors' }).closest('section')!;
-    expect(within(honorsCard).getByText('Mini League')).toBeInTheDocument();
-    expect(within(honorsCard).getByText('FA Cup')).toBeInTheDocument();
-    expect(within(honorsCard).queryByText('UEFA Champions League')).not.toBeInTheDocument();
+    const honorsList = within(honorsCard).getByRole('list');
+    expect(within(honorsList).getByText('Mini League')).toBeInTheDocument();
+    expect(within(honorsList).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(honorsList).queryByText('UEFA Champions League')).not.toBeInTheDocument();
 
     // Competition history table shows all 3 competitions with exact achievements
     const table = screen.getByRole('table', { name: 'Honor Alpha competition history' });
@@ -339,5 +340,108 @@ describe('ClubPage', () => {
     expect(within(table).getByText('UEFA Champions League')).toBeInTheDocument();
     expect(within(table).queryByText('Mini League')).not.toBeInTheDocument();
     expect(within(table).queryByText('FA Cup')).not.toBeInTheDocument();
+  });
+
+  it('filters honors and competition history by season/year and competition, and caps long lists to recent entries with Show all', () => {
+    const cup = makeCompetition({
+      id: 'competition:fa-cup', name: 'FA Cup', shortName: 'FAC',
+      type: 'domestic_cup', tier: null, countryId: 'country:eng', teamCount: 2, format: 'domestic_knockout',
+    });
+
+    // Build 10 completed seasons (2016..2025): club wins Mini League in all 10 and FA Cup in even years
+    const seasons = Array.from({ length: 10 }, (_, idx) => {
+      const year = 2016 + idx;
+      const sid = `season:${year}-${String(year + 1).slice(-2)}`;
+      const leagueFixture = makeFixture({
+        id: `f:l:${year}`, seasonId: sid, competitionId: competition.id,
+        homeClubId: club.id, awayClubId: opponent.id, status: 'completed', homeScore: 2, awayScore: 0,
+      });
+      const cupMatch = makeMatch({
+        id: `m:c:${year}`, fixtureId: `f:c:${year}`, competitionId: cup.id,
+        homeClubId: club.id, awayClubId: opponent.id, homeScore: 1, awayScore: 0,
+      });
+      const hasCup = year % 2 === 0;
+      const cupFixture = makeFixture({
+        id: `f:c:${year}`, seasonId: sid, competitionId: cup.id, stage: 'final',
+        homeClubId: club.id, awayClubId: opponent.id, status: 'completed', homeScore: 1, awayScore: 0, matchId: cupMatch.id,
+      });
+      return makeSeason({
+        id: sid,
+        year,
+        competitionClubs: {
+          [competition.id]: [club.id, opponent.id],
+          ...(hasCup ? { [cup.id]: [club.id, opponent.id] } : {}),
+        },
+        continentalStages: hasCup ? { [cup.id]: 'complete' } : {},
+        fixtures: hasCup ? [leagueFixture, cupFixture] : [leagueFixture],
+        standings: {
+          [competition.id]: [
+            makeStanding({ competitionId: competition.id, clubId: club.id, points: 3, played: 1 }),
+            makeStanding({ competitionId: competition.id, clubId: opponent.id, points: 0, played: 1 }),
+          ],
+        },
+        matches: hasCup ? { [cupMatch.id]: cupMatch } : {},
+      });
+    });
+
+    const currentState = useCareerStore.getState().career!;
+    useCareerStore.setState({
+      career: {
+        ...currentState,
+        updatedAt: '2026-08-01T00:00:00Z',
+        competitions: { ...currentState.competitions, [cup.id]: cup },
+        seasons,
+        currentSeasonId: seasons[seasons.length - 1].id,
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/clubs/club:a?tab=history']}>
+        <Routes><Route path="/clubs/:clubId" element={<ClubPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    // Honors card: caps 10 Mini League season pills to latest 6 + "+4 more" toggle
+    const honorsCard = screen.getByRole('heading', { name: 'Honors' }).closest('section')!;
+    const honorsList = within(honorsCard).getByRole('list');
+    const miniLeagueRow = within(honorsList).getByText('Mini League').closest('li')!;
+    expect(within(miniLeagueRow).getByText('2025/26')).toBeInTheDocument();
+    expect(within(miniLeagueRow).queryByText('2016/17')).not.toBeInTheDocument();
+    expect(within(miniLeagueRow).getByRole('button', { name: /\+4 more/i })).toBeInTheDocument();
+
+    // Filter Honors by competition = FA Cup
+    fireEvent.change(within(honorsCard).getByLabelText(/Filter honors by competition/i), {
+      target: { value: cup.id },
+    });
+    expect(within(honorsList).getByText('FA Cup')).toBeInTheDocument();
+    expect(within(honorsList).queryByText('Mini League')).not.toBeInTheDocument();
+
+    // Filter Honors by season = 2024/25
+    fireEvent.change(within(honorsCard).getByLabelText(/Filter honors by season/i), {
+      target: { value: 'season:2024-25' },
+    });
+    expect(within(honorsList).getByText('2024/25')).toBeInTheDocument();
+    expect(within(honorsList).queryByText('2022/23')).not.toBeInTheDocument();
+
+    // Competition history card: 15 total entries capped to latest 8 by default
+    const historyCard = screen.getByRole('heading', { name: 'Competition history' }).closest('section')!;
+    const table = within(historyCard).getByRole('table', { name: 'Honor Alpha competition history' });
+    expect(within(table).getAllByRole('row')).toHaveLength(1 + 8); // header + 8 recent rows
+    expect(within(historyCard).getByRole('button', { name: /Show all \(15\)/i })).toBeInTheDocument();
+
+    // Expand all rows
+    fireEvent.click(within(historyCard).getByRole('button', { name: /Show all \(15\)/i }));
+    expect(within(table).getAllByRole('row')).toHaveLength(1 + 15);
+
+    // Filter Competition history by season = 2024/25 and competition = FA Cup
+    fireEvent.change(within(historyCard).getByLabelText(/Filter competition history by season/i), {
+      target: { value: 'season:2024-25' },
+    });
+    expect(within(table).getAllByRole('row')).toHaveLength(1 + 2);
+    fireEvent.change(within(historyCard).getByLabelText(/Filter competition history by competition/i), {
+      target: { value: cup.id },
+    });
+    expect(within(table).getAllByRole('row')).toHaveLength(1 + 1);
+    expect(within(table).getByText('FA Cup')).toBeInTheDocument();
   });
 });
