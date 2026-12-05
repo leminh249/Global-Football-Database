@@ -14,8 +14,29 @@ import { APP_VERSION } from './version';
 export interface CareerExportResult {
   filename: string;
   bytes: number;
-  method: 'download' | 'share';
+  method: 'picker' | 'download' | 'share' | 'canceled';
 }
+
+interface WritableFileStreamLike {
+  write(data: Uint8Array<ArrayBuffer>): Promise<void>;
+  close(): Promise<void>;
+  abort(reason?: unknown): Promise<void>;
+}
+
+interface SaveFileHandleLike {
+  name?: string;
+  createWritable(): Promise<WritableFileStreamLike>;
+}
+
+interface SaveFilePickerOptionsLike {
+  suggestedName?: string;
+  types?: Array<{
+    description?: string;
+    accept: Record<string, string[]>;
+  }>;
+}
+
+type SaveFilePickerFn = (options?: SaveFilePickerOptionsLike) => Promise<SaveFileHandleLike>;
 
 export function exportFileName(seed: string, date = new Date(), compressed = true): string {
   const safeSeed = seed.toLowerCase().replace(/[^a-z0-9-]/g, '-');
@@ -39,22 +60,31 @@ export function readFileText(file: File): Promise<string> {
   });
 }
 
-const IDLE_BUDGET_MS = 8;
-const MAX_CHUNKS_PER_SLICE = 16;
-const BATCH_SIZE = 64;
+const BATCH_SIZE = 256;
 const SPLIT_THRESHOLD = 64;
+const ESTIMATE_SAMPLE_ITEMS = 256;
 const WEB_PART_CHARS = 1024 * 1024;
 const NATIVE_PART_CHARS = 256 * 1024;
+const PICKER_WRITE_BYTES = 256 * 1024;
 const STREAM_SLICE_BYTES = 4 * 1024 * 1024;
 const MAX_SCALAR_CHARS = 64 * 1024 * 1024;
 const REVOKE_URL_DELAY_MS = 60_000;
-const COMPRESSION_SLICE_MS = 12;
 const NATIVE_GZIP_PART_BYTES = 128 * 1024;
 const GZIP_MAGIC_FIRST = 0x1f;
 const GZIP_MAGIC_SECOND = 0x8b;
 
 function canCompress(): boolean {
   return typeof CompressionStream !== 'undefined';
+}
+
+function getSaveFilePicker(): SaveFilePickerFn | null {
+  if (typeof window === 'undefined') return null;
+  const picker = (window as Window & { showSaveFilePicker?: SaveFilePickerFn }).showSaveFilePicker;
+  return typeof picker === 'function' ? picker.bind(window) : null;
+}
+
+function isAbortError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && (error as { name?: unknown }).name === 'AbortError';
 }
 
 function isJsonOmitted(value: unknown): boolean {
@@ -141,7 +171,9 @@ function* jsonChunks(value: unknown, depth = 0): Generator<string> {
     wroteAny = true;
     batch = [];
   };
-  for (const [key, item] of Object.entries(value)) {
+  for (const key in value) {
+    if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+    const item = value[key];
     if (isJsonOmitted(item)) continue;
     const encodedKey = JSON.stringify(key);
     if (needsContainerSplit(item, depth + 1)) {
@@ -171,58 +203,141 @@ export function estimateExportBytes(state: GameState, appVersion = APP_VERSION):
   return bytes;
 }
 
-function scheduleIdle(run: (deadline?: IdleDeadline) => void): void {
-  if (typeof requestIdleCallback === 'function') {
-    requestIdleCallback((deadline) => run(deadline), { timeout: 1000 });
-  } else {
-    setTimeout(() => run(), 0);
-  }
-}
-
-function estimateRawExportBytesAsync(envelope: ExportEnvelope): Promise<number> {
-  const iterator = jsonChunks(envelope);
-
-  return new Promise((resolve, reject) => {
-    const encoder = new TextEncoder();
+async function measureChunksBytes(
+  chunks: Iterable<string>,
+  compressed: boolean,
+): Promise<number> {
+  const encoder = new TextEncoder();
+  if (!compressed) {
     let bytes = 0;
-    const run = (deadline?: IdleDeadline) => {
-      try {
-        const start = performance.now();
-        let processed = 0;
-        while (true) {
-          const next = iterator.next();
-          if (next.done) {
-            resolve(bytes);
-            return;
+    for (const chunk of chunks) bytes += encoder.encode(chunk).byteLength;
+    return bytes;
+  }
+
+  const iterator = chunks[Symbol.iterator]();
+  const stream = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    pull(controller) {
+      const parts: string[] = [];
+      let len = 0;
+      while (len < WEB_PART_CHARS) {
+        const next = iterator.next();
+        if (next.done) {
+          if (len > 0) {
+            controller.enqueue(encoder.encode(parts.length === 1 ? parts[0] : parts.join('')));
           }
-          bytes += encoder.encode(next.value).byteLength;
-          processed += 1;
-          if (deadline && processed >= MAX_CHUNKS_PER_SLICE) break;
-          const remaining = deadline ? deadline.timeRemaining() : IDLE_BUDGET_MS - (performance.now() - start);
-          if (remaining <= 0) break;
+          controller.close();
+          return;
         }
-        scheduleIdle(run);
-      } catch (error) {
-        reject(error);
+        parts.push(next.value);
+        len += next.value.length;
       }
-    };
-    scheduleIdle(run);
-  });
+      controller.enqueue(encoder.encode(parts.length === 1 ? parts[0] : parts.join('')));
+    },
+  }, { highWaterMark: 2 }).pipeThrough(new CompressionStream('gzip'));
+
+  const reader = stream.getReader();
+  let bytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (value) bytes += value.byteLength;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return bytes;
 }
 
-/** Estimates the on-disk export size without blocking the UI thread on large worlds. */
+async function measureSampleBytes(
+  sample: unknown[] | Record<string, unknown>,
+  depth: number,
+  compressed: boolean,
+): Promise<number> {
+  const items = Array.isArray(sample) ? sample : Object.values(sample);
+  const hasLargeChild = items.some((item) => needsContainerSplit(item, depth + 1));
+  if (hasLargeChild) {
+    return measureChunksBytes(jsonChunks(sample, depth + 1), compressed);
+  }
+  return measureChunksBytes([JSON.stringify(sample)], compressed);
+}
+
+async function estimateContainerSampledBytes(
+  value: unknown,
+  depth: number,
+  compressed: boolean,
+  smallChunks: string[],
+): Promise<number> {
+  if (!needsContainerSplit(value, depth)) {
+    const serialized = JSON.stringify(value);
+    if (serialized !== undefined) smallChunks.push(serialized);
+    return 0;
+  }
+
+  if (Array.isArray(value)) {
+    if (depth >= 2 && value.length > ESTIMATE_SAMPLE_ITEMS) {
+      const sample: unknown[] = [];
+      const step = value.length / ESTIMATE_SAMPLE_ITEMS;
+      for (let i = 0; i < ESTIMATE_SAMPLE_ITEMS; i += 1) {
+        sample.push(value[Math.floor(i * step)]);
+      }
+      const sampleBytes = await measureSampleBytes(sample, depth, compressed);
+      return Math.round(sampleBytes * (value.length / ESTIMATE_SAMPLE_ITEMS));
+    }
+    let total = 0;
+    for (let i = 0; i < value.length; i += 1) {
+      total += await estimateContainerSampledBytes(value[i], depth + 1, compressed, smallChunks);
+    }
+    return total;
+  }
+
+  const keys = Object.keys(value);
+  if (depth >= 2 && keys.length > ESTIMATE_SAMPLE_ITEMS) {
+    const sample: Record<string, unknown> = {};
+    const step = keys.length / ESTIMATE_SAMPLE_ITEMS;
+    for (let i = 0; i < ESTIMATE_SAMPLE_ITEMS; i += 1) {
+      const key = keys[Math.floor(i * step)];
+      const item = value[key];
+      if (!isJsonOmitted(item)) sample[key] = item;
+    }
+    const sampleBytes = await measureSampleBytes(sample, depth, compressed);
+    return Math.round(sampleBytes * (keys.length / ESTIMATE_SAMPLE_ITEMS));
+  }
+
+  let total = 0;
+  for (let i = 0; i < keys.length; i += 1) {
+    const key = keys[i];
+    const item = value[key];
+    if (isJsonOmitted(item)) continue;
+    if (needsContainerSplit(item, depth + 1)) {
+      smallChunks.push(`${JSON.stringify(key)}:`);
+      total += await estimateContainerSampledBytes(item, depth + 1, compressed, smallChunks);
+    } else {
+      const serialized = JSON.stringify(item);
+      if (serialized !== undefined) smallChunks.push(`${JSON.stringify(key)}:${serialized}`);
+    }
+  }
+  return total;
+}
+
+/**
+ * Estimates the on-disk export size quickly without blocking the UI thread.
+ * Samples large collections so opening the Data page never compresses the whole world twice.
+ */
 export async function estimateExportBytesAsync(
   state: GameState,
   appVersion = APP_VERSION,
 ): Promise<number> {
+  // Yield once so callers (such as DataPage) render their initial state before sampling runs.
+  await yieldToMain();
   const envelope = createExportEnvelope(state, appVersion, '1970-01-01T00:00:00.000Z');
-  if (!canCompress()) return estimateRawExportBytesAsync(envelope);
-
-  let bytes = 0;
-  await compressExport(envelope, (chunk) => {
-    bytes += chunk.byteLength;
-  });
-  return bytes;
+  const compressed = canCompress();
+  const smallChunks: string[] = [];
+  const sampledBytes = await estimateContainerSampledBytes(envelope, 0, compressed, smallChunks);
+  const smallBytes = smallChunks.length > 0
+    ? await measureChunksBytes(smallChunks, compressed)
+    : 0;
+  return sampledBytes + smallBytes;
 }
 
 function yieldToMain(): Promise<void> {
@@ -232,8 +347,8 @@ function yieldToMain(): Promise<void> {
 }
 
 /**
- * Streams the export JSON through gzip. The producer yields between slices so
- * large worlds do not freeze the UI while the consumer drains compressed bytes.
+ * Streams coalesced JSON chunks through gzip via a pipelined ReadableStream so
+ * JS serialization overlaps with native compression without timer-throttled stalls.
  */
 async function compressExport(
   envelope: ExportEnvelope,
@@ -242,33 +357,28 @@ async function compressExport(
   if (!canCompress()) throw new Error('Gzip compression is not supported in this browser.');
 
   const encoder = new TextEncoder();
-  const compression = new CompressionStream('gzip');
-  const writer = compression.writable.getWriter();
-  const reader = compression.readable.getReader();
-
-  const producer = (async () => {
-    let sliceStart = performance.now();
-    try {
-      for (const chunk of jsonChunks(envelope)) {
-        await writer.write(encoder.encode(chunk));
-        if (performance.now() - sliceStart >= COMPRESSION_SLICE_MS) {
-          await yieldToMain();
-          sliceStart = performance.now();
+  const iterator = jsonChunks(envelope);
+  const source = new ReadableStream<Uint8Array<ArrayBuffer>>({
+    pull(controller) {
+      const parts: string[] = [];
+      let len = 0;
+      while (len < WEB_PART_CHARS) {
+        const next = iterator.next();
+        if (next.done) {
+          if (len > 0) {
+            controller.enqueue(encoder.encode(parts.length === 1 ? parts[0] : parts.join('')));
+          }
+          controller.close();
+          return;
         }
+        parts.push(next.value);
+        len += next.value.length;
       }
-      await writer.close();
-    } catch (error) {
-      try {
-        await writer.abort(error);
-      } catch {
-        // The compression stream already failed.
-      }
-      throw error;
-    }
-  })();
-  // The reader reports the same failure; avoid an unhandled rejection in between.
-  producer.catch(() => undefined);
+      controller.enqueue(encoder.encode(parts.length === 1 ? parts[0] : parts.join('')));
+    },
+  }, { highWaterMark: 2 });
 
+  const reader = source.pipeThrough(new CompressionStream('gzip')).getReader();
   let completed = false;
   try {
     while (true) {
@@ -276,16 +386,10 @@ async function compressExport(
       if (done) break;
       if (value && value.byteLength > 0) await sink(new Uint8Array(value));
     }
-    await producer;
     completed = true;
   } finally {
     if (!completed) {
-      try {
-        await writer.abort(new Error('Export aborted'));
-      } catch {
-        // The stream is already closed or failed.
-      }
-      await producer.catch(() => undefined);
+      await reader.cancel().catch(() => undefined);
     }
     reader.releaseLock();
   }
@@ -471,6 +575,71 @@ async function writeNativeGzipFile(
   return { uri, bytes };
 }
 
+async function writeExportToHandle(
+  handle: SaveFileHandleLike,
+  envelope: ExportEnvelope,
+  compressed: boolean,
+): Promise<number> {
+  const writable = await handle.createWritable();
+  let bytes = 0;
+  let pending: Uint8Array<ArrayBuffer>[] = [];
+  let pendingBytes = 0;
+
+  const flush = async () => {
+    if (pendingBytes === 0) return;
+    const payload = pending.length === 1 ? pending[0] : (() => {
+      const merged = new Uint8Array(pendingBytes);
+      let offset = 0;
+      for (const part of pending) {
+        merged.set(part, offset);
+        offset += part.byteLength;
+      }
+      return merged;
+    })();
+    pending = [];
+    pendingBytes = 0;
+    await writable.write(payload);
+    bytes += payload.byteLength;
+  };
+
+  try {
+    if (compressed) {
+      await compressExport(envelope, async (chunk) => {
+        pending.push(chunk);
+        pendingBytes += chunk.byteLength;
+        if (pendingBytes >= PICKER_WRITE_BYTES) await flush();
+      });
+    } else {
+      const encoder = new TextEncoder();
+      let buffer = '';
+      for (const chunk of jsonChunks(envelope)) {
+        if (buffer.length > 0 && buffer.length + chunk.length > WEB_PART_CHARS) {
+          const encoded = encoder.encode(buffer);
+          await writable.write(encoded);
+          bytes += encoded.byteLength;
+          buffer = '';
+        }
+        buffer += chunk;
+      }
+      if (buffer.length > 0) {
+        const encoded = encoder.encode(buffer);
+        await writable.write(encoded);
+        bytes += encoded.byteLength;
+      }
+    }
+    await flush();
+    await writable.close();
+    return bytes;
+  } catch (error) {
+    try {
+      await writable.abort(error);
+    } catch {
+      // Ignore abort cleanup failure.
+    }
+    throw error;
+  }
+}
+
 export async function exportCareer(
   state: GameState,
   worldName = '',
@@ -481,6 +650,31 @@ export async function exportCareer(
   const filename = exportFileName(state.seed, exportedAt, compressed);
 
   if (!Capacitor.isNativePlatform()) {
+    const picker = getSaveFilePicker();
+    if (picker) {
+      let handle: SaveFileHandleLike | null = null;
+      try {
+        // Must run before any await so Chromium and WebView2 keep transient user activation.
+        handle = await picker({
+          suggestedName: filename,
+          types: [
+            compressed
+              ? { description: 'Compressed world backup (.json.gz)', accept: { 'application/gzip': ['.gz'] } }
+              : { description: 'World backup (.json)', accept: { 'application/json': ['.json'] } },
+          ],
+        });
+      } catch (error) {
+        if (isAbortError(error)) {
+          return { filename, bytes: 0, method: 'canceled' };
+        }
+      }
+
+      if (handle) {
+        const bytes = await writeExportToHandle(handle, envelope, compressed);
+        return { filename: handle.name || filename, bytes, method: 'picker' };
+      }
+    }
+
     const { parts, bytes } = compressed
       ? await buildCompressedBlobParts(envelope)
       : await buildExportBlobParts(envelope);

@@ -111,6 +111,45 @@ describe('DataPage', () => {
       URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
+
+  it('shows exporting progress and clears status without error when the save dialog is canceled', async () => {
+    let rejectPicker!: (reason?: unknown) => void;
+    const showSaveFilePicker = vi.fn(() => new Promise((_, reject) => {
+      rejectPicker = reject;
+    }));
+    const originalPicker = (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+    Object.defineProperty(window, 'showSaveFilePicker', {
+      value: showSaveFilePicker,
+      configurable: true,
+      writable: true,
+    });
+
+    try {
+      render(<MemoryRouter><DataPage /></MemoryRouter>);
+      fireEvent.click(screen.getByRole('button', { name: /export world \(\.json\.gz\)/i }));
+
+      await waitFor(() => {
+        expect(screen.getByRole('status')).toHaveTextContent(/exporting/i);
+      });
+
+      rejectPicker(new DOMException('Aborted', 'AbortError'));
+
+      await waitFor(() => {
+        expect(screen.queryByRole('status')).not.toBeInTheDocument();
+      });
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    } finally {
+      if (originalPicker === undefined) {
+        delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+      } else {
+        Object.defineProperty(window, 'showSaveFilePicker', {
+          value: originalPicker,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
+  });
 });
 
 describe('DataPage cloud-sync hash scroll', () => {

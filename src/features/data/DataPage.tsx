@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertTriangle, Download, HardDrive, Info, ShieldCheck, Trash2, Upload,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -182,6 +182,7 @@ export function DataPage() {
     setExportStatus(null);
     try {
       const result = await exportCareer(career, currentWorldName);
+      if (result.method === 'canceled') return;
       setExportStatus(
         result.method === 'share'
           ? `Shared ${result.filename} (${formatBytes(result.bytes)}).`
@@ -355,6 +356,9 @@ export function DataPage() {
               <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
                 Large career: export may take several seconds and the file may be too large to share easily.
               </p>
+            ) : null}
+            {exportBusy ? (
+              <p role="status" className="mt-4 text-sm text-[var(--muted)]">Exporting world…</p>
             ) : null}
             {exportStatus ? (
               <p role="status" className="mt-4 text-sm text-emerald-300">{exportStatus}</p>

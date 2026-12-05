@@ -397,4 +397,159 @@ describe('export helpers', () => {
       URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
+
+  it('opens showSaveFilePicker immediately and streams valid gzip JSON directly to disk', async () => {
+    const written: Uint8Array[] = [];
+    const close = vi.fn().mockResolvedValue(undefined);
+    const abort = vi.fn().mockResolvedValue(undefined);
+    const createWritable = vi.fn().mockResolvedValue({
+      write: vi.fn(async (chunk: BufferSource) => {
+        const bytes = chunk instanceof Uint8Array
+          ? new Uint8Array(chunk)
+          : new Uint8Array(ArrayBuffer.isView(chunk) ? chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength) : chunk);
+        written.push(bytes);
+      }),
+      close,
+      abort,
+    });
+    const showSaveFilePicker = vi.fn().mockResolvedValue({
+      name: 'picked-world.json.gz',
+      createWritable,
+    });
+    const originalPicker = (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+    const originalCreateObjectURL = URL.createObjectURL;
+    const createObjectURL = vi.fn(() => 'blob:unused');
+    Object.defineProperty(window, 'showSaveFilePicker', {
+      value: showSaveFilePicker,
+      configurable: true,
+      writable: true,
+    });
+    URL.createObjectURL = createObjectURL as typeof URL.createObjectURL;
+
+    try {
+      const state = makeIntegrityValidState(120);
+      const exportPromise = exportCareer(state, 'Picker World');
+      // Must be invoked synchronously on click before any async work drops user activation.
+      expect(showSaveFilePicker).toHaveBeenCalledTimes(1);
+      expect(showSaveFilePicker).toHaveBeenCalledWith(expect.objectContaining({
+        suggestedName: expect.stringMatching(/^gfd-career-valid-seed-\d{8}\.json\.gz$/),
+        types: [expect.objectContaining({
+          accept: { 'application/gzip': ['.gz'] },
+        })],
+      }));
+
+      const result = await exportPromise;
+      expect(result.method).toBe('picker');
+      expect(result.filename).toBe('picked-world.json.gz');
+      expect(close).toHaveBeenCalledTimes(1);
+      expect(abort).not.toHaveBeenCalled();
+      expect(createObjectURL).not.toHaveBeenCalled();
+
+      const gz = Buffer.concat(written);
+      expect(gz.byteLength).toBe(result.bytes);
+      const json = JSON.parse(gunzipSync(gz).toString('utf8'));
+      expect(json.career.seed).toBe('valid-seed');
+      expect(Object.keys(json.career.players)).toHaveLength(120);
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      if (originalPicker === undefined) {
+        delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+      } else {
+        Object.defineProperty(window, 'showSaveFilePicker', {
+          value: originalPicker,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
+  });
+
+  it('returns canceled without compressing or downloading when showSaveFilePicker is dismissed', async () => {
+    const showSaveFilePicker = vi.fn().mockRejectedValue(new DOMException('Aborted', 'AbortError'));
+    const originalPicker = (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+    const originalCreateObjectURL = URL.createObjectURL;
+    const createObjectURL = vi.fn(() => 'blob:unused');
+    Object.defineProperty(window, 'showSaveFilePicker', {
+      value: showSaveFilePicker,
+      configurable: true,
+      writable: true,
+    });
+    URL.createObjectURL = createObjectURL as typeof URL.createObjectURL;
+
+    try {
+      const result = await exportCareer(makeGameState({ seed: 'abort-seed' }), 'Abort World');
+      expect(result.method).toBe('canceled');
+      expect(result.bytes).toBe(0);
+      expect(createObjectURL).not.toHaveBeenCalled();
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      if (originalPicker === undefined) {
+        delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+      } else {
+        Object.defineProperty(window, 'showSaveFilePicker', {
+          value: originalPicker,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
+  });
+
+  it('falls back to blob download if showSaveFilePicker fails with a security error', async () => {
+    const showSaveFilePicker = vi.fn().mockRejectedValue(new DOMException('Blocked', 'SecurityError'));
+    const originalPicker = (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    const createObjectURL = vi.fn(() => 'blob:fallback');
+    Object.defineProperty(window, 'showSaveFilePicker', {
+      value: showSaveFilePicker,
+      configurable: true,
+      writable: true,
+    });
+    URL.createObjectURL = createObjectURL as typeof URL.createObjectURL;
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+
+    try {
+      const result = await exportCareer(makeIntegrityValidState(20), 'Fallback World');
+      expect(showSaveFilePicker).toHaveBeenCalledTimes(1);
+      expect(result.method).toBe('download');
+      expect(result.bytes).toBeGreaterThan(0);
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(click).toHaveBeenCalledTimes(1);
+    } finally {
+      click.mockRestore();
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+      if (originalPicker === undefined) {
+        delete (window as { showSaveFilePicker?: unknown }).showSaveFilePicker;
+      } else {
+        Object.defineProperty(window, 'showSaveFilePicker', {
+          value: originalPicker,
+          configurable: true,
+          writable: true,
+        });
+      }
+    }
+  });
+
+  it('estimates large worlds via sampling without stringifying every player record', async () => {
+    const state = makeGameState({
+      players: Object.fromEntries(Array.from({ length: 2000 }, (_, index) => {
+        const player = makePlayer({ id: `player:${index}` });
+        return [player.id, player];
+      })),
+    });
+    const raw = estimateExportBytes(state, '0.1.0');
+    const stringifySpy = vi.spyOn(JSON, 'stringify');
+    try {
+      const estimated = await estimateExportBytesAsync(state, '0.1.0');
+      expect(estimated).toBeGreaterThan(0);
+      expect(estimated).toBeLessThan(raw);
+      // Sampled estimate should do far fewer JSON.stringify calls than 2,000 individual player serializations.
+      expect(stringifySpy.mock.calls.length).toBeLessThan(200);
+    } finally {
+      stringifySpy.mockRestore();
+    }
+  });
 });
