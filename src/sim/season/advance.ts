@@ -23,7 +23,7 @@ import {
 import { getInternationalBreakDate } from '../schedule/calendar';
 import { simulateMatch, type MatchSimulationResult } from '../match/engine';
 import { aggregateBeforeSecondLeg, type KnockoutContext } from '../match/knockout';
-import { selectReferee } from '../match/referee';
+import { selectFixtureReferee } from '../match/referee';
 import { createRng, type Rng } from '../rng';
 import { advanceDomesticCups } from '../schedule/cup';
 import { advanceSuperCups } from '../schedule/supercup';
@@ -162,10 +162,13 @@ function simulateInternationalFixture(
   if (!homeNt) throw new Error(`Unknown home national team ${fixture.homeClubId}`);
   if (!awayNt) throw new Error(`Unknown away national team ${fixture.awayClubId}`);
 
-  const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
   const knockout = knockoutContext(state, fixture);
 
   const comp = state.competitions[fixture.competitionId];
+  const referee = selectFixtureReferee(
+    buckets?.referees ?? Object.values(state.referees), rng, comp, state.countries,
+    homeNt.countryId, awayNt.countryId, true,
+  );
   const fixtureSeason = state.seasons.find((s) => s.id === fixture.seasonId);
   const isRegionalComp = comp?.type === 'international_regional';
   const isNonWorldCupSeniorCup =
@@ -341,9 +344,12 @@ export function simulateFixture(
   if (!homeClub) throw new Error(`Unknown home club ${fixture.homeClubId}`);
   if (!awayClub) throw new Error(`Unknown away club ${fixture.awayClubId}`);
 
-  const referee = selectReferee(buckets ? buckets.referees : Object.values(state.referees), rng);
   const knockout = knockoutContext(state, fixture);
   const competition = state.competitions[fixture.competitionId];
+  const referee = selectFixtureReferee(
+    buckets?.referees ?? Object.values(state.referees), rng, competition, state.countries,
+    homeClub.countryId, awayClub.countryId, false,
+  );
   const competitionCountry = competition?.countryId ? state.countries[competition.countryId] : null;
   const isYouth =
     competition?.type === 'youth'

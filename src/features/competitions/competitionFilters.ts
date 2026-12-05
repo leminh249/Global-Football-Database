@@ -1,5 +1,9 @@
-import type { Competition, Confederation, Country, CountryId } from '../../domain/types';
+import type { Competition, Country, CountryId } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
+
+import { getCompetitionConfederation } from '../../domain/competitionConfederation';
+
+export { getCompetitionConfederation };
 
 export type CompetitionCategory =
   | 'all'
@@ -17,38 +21,6 @@ export interface CompetitionFilterCriteria {
   confederation?: string;
   countryId?: string;
   category?: CompetitionCategory;
-}
-
-const CONFEDERATION_PREFIXES: Record<string, Confederation> = {
-  uefa: 'UEFA',
-  conmebol: 'CONMEBOL',
-  concacaf: 'CONCACAF',
-  afc: 'AFC',
-  caf: 'CAF',
-  ofc: 'OFC',
-};
-
-/**
- * Resolves the confederation for a competition.
- * For domestic competitions, it takes the confederation of the country.
- * For continental/youth tournaments, it inspects the competition id/prefix.
- */
-export function getCompetitionConfederation(
-  competition: Competition,
-  countries: Record<CountryId, Country>,
-): Confederation | null {
-  if (competition.countryId && countries[competition.countryId]) {
-    return countries[competition.countryId].confederation;
-  }
-
-  const idLower = competition.id.toLowerCase();
-  for (const [prefix, conf] of Object.entries(CONFEDERATION_PREFIXES)) {
-    if (idLower.includes(prefix)) {
-      return conf;
-    }
-  }
-
-  return null;
 }
 
 /**

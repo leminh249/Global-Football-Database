@@ -100,6 +100,13 @@ describe('competitionFilters', () => {
       expect(getCompetitionConfederation(uefayouth, countries)).toBe('UEFA');
       expect(getCompetitionConfederation(libertadores, countries)).toBe('CONMEBOL');
     });
+
+    it('resolves AFC regional cups to AFC without colliding with CAF', () => {
+      const aff = makeCompetition({ id: 'competition:aff-championship', type: 'international_regional', countryId: null });
+      const cafa = makeCompetition({ id: 'competition:cafa-nations-cup', type: 'international_regional', countryId: null });
+      expect(getCompetitionConfederation(aff, countries)).toBe('AFC');
+      expect(getCompetitionConfederation(cafa, countries)).toBe('AFC');
+    });
   });
 
   describe('matchesCategory', () => {
