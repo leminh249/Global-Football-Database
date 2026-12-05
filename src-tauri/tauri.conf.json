@@ -13,6 +13,7 @@
     "windows": [
       {
         "label": "main",
+        "backgroundColor": "#08110d",
         "title": "Global Football Database",
         "width": 1440,
         "height": 900,

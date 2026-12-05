@@ -978,12 +978,22 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
   );
 }
 
+function hasFixtureRound(competition: Competition, fixture: Fixture) {
+  return fixture.round > 0 && (
+    (competition.type === 'league' && fixture.stage == null)
+    || fixture.stage === 'group_stage'
+    || fixture.stage === 'league_phase'
+  );
+}
+
 function FixturesPanel({
   game,
   season,
   competition,
   week,
   onWeekChange,
+  round,
+  onRoundChange,
   teamId,
   onTeamChange,
 }: {
@@ -992,6 +1002,8 @@ function FixturesPanel({
   competition: Competition;
   week: string;
   onWeekChange: (nextWeek: string) => void;
+  round: string;
+  onRoundChange: (nextRound: string) => void;
   teamId: string;
   onTeamChange: (nextTeam: string) => void;
 }) {
@@ -1004,23 +1016,32 @@ function FixturesPanel({
     ...Array.from({ length: 34 }, (_, index) => index + 1),
     ...allFixtures.map((fixture) => fixture.week),
   ])].sort((a, b) => a - b), [allFixtures]);
+  const roundFixtures = useMemo(() => allFixtures.filter((fixture) => hasFixtureRound(competition, fixture)), [allFixtures, competition]);
+  const showRounds = roundFixtures.length > 0;
+  const roundOptions = useMemo(() => [...new Set(roundFixtures
+    .filter((fixture) => week === 'all' || fixture.week === Number(week))
+    .map((fixture) => fixture.round))].sort((a, b) => a - b), [roundFixtures, week]);
   const grouped = useMemo(() => {
     const fixtures = allFixtures.filter((fixture) =>
       (week === 'all' || fixture.week === Number(week))
+      && (!showRounds || round === 'all' || (hasFixtureRound(competition, fixture) && fixture.round === Number(round)))
       && (teamId === 'all' || fixture.homeClubId === teamId || fixture.awayClubId === teamId));
-    const groups = new Map<number, Fixture[]>();
+    const groups = new Map<string, Fixture[]>();
     for (const fixture of fixtures) {
-      const list = groups.get(fixture.week) ?? [];
+      const weekLabel = `Week ${fixture.week}`;
+      const label = hasFixtureRound(competition, fixture)
+        ? `${weekLabel} · Round ${fixture.round}`
+        : weekLabel;
+      const list = groups.get(label) ?? [];
       list.push(fixture);
-      groups.set(fixture.week, list);
+      groups.set(label, list);
     }
     return groups;
-  }, [allFixtures, week, teamId]);
-  const weeks = useMemo(() => [...grouped.keys()].sort((a, b) => a - b), [grouped]);
+  }, [allFixtures, week, teamId, showRounds, competition, round]);
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 sm:max-w-lg sm:grid-cols-2">
+      <div className={showRounds ? 'grid gap-4 sm:max-w-2xl sm:grid-cols-3' : 'grid gap-4 sm:max-w-lg sm:grid-cols-2'}>
         <Select label="Week" value={week} onChange={(event) => onWeekChange(event.target.value)}>
           <option value="all">All weeks</option>
           {weekOptions.map((weekNumber) => (
@@ -1029,6 +1050,12 @@ function FixturesPanel({
             </option>
           ))}
         </Select>
+        {showRounds && (
+          <Select label="Round" value={round} onChange={(event) => onRoundChange(event.target.value)}>
+            <option value="all">All rounds</option>
+            {roundOptions.map((number) => <option key={number} value={number}>Round {number}</option>)}
+          </Select>
+        )}
         <Combobox
           label="Team"
           value={teamId}
@@ -1039,19 +1066,19 @@ function FixturesPanel({
         />
       </div>
 
-      {weeks.length === 0 ? (
+      {grouped.size === 0 ? (
         <EmptyState
           title="No fixtures match these filters."
           description="Choose another week or team, or return to all fixtures."
         />
       ) : (
-        weeks.map((weekNumber) => (
-          <section key={weekNumber} className="space-y-2">
+        Array.from(grouped, ([label, fixtures]) => (
+          <section key={label} className="space-y-2">
             <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-              Week {weekNumber}
+              {label}
             </h2>
             <div className="space-y-2">
-              {grouped.get(weekNumber)?.map((fixture) => (
+              {fixtures.map((fixture) => (
                 <FixtureRow
                   key={fixture.id}
                   game={game}
@@ -1377,6 +1404,7 @@ export function CompetitionPage() {
 
   const changeWeek = (nextWeek: string) => {
     const next = new URLSearchParams(searchParams);
+    next.delete('round');
     if (nextWeek === 'all') next.delete('week');
     else next.set('week', nextWeek);
     setSearchParams(next, { replace: true });
@@ -1388,6 +1416,13 @@ export function CompetitionPage() {
     else next.set('team', nextTeam);
     next.delete('round');
     next.delete('week');
+    setSearchParams(next, { replace: true });
+  };
+
+  const changeRound = (nextRound: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextRound === 'all') next.delete('round');
+    else next.set('round', nextRound);
     setSearchParams(next, { replace: true });
   };
 
@@ -1470,6 +1505,8 @@ export function CompetitionPage() {
                 competition={competition}
                 week={activeWeek}
                 onWeekChange={changeWeek}
+                round={searchParams.get('round') ?? 'all'}
+                onRoundChange={changeRound}
                 teamId={activeTeam}
                 onTeamChange={changeTeam}
               />

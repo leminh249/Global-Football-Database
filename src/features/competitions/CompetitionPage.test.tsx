@@ -59,6 +59,49 @@ beforeEach(() => {
 });
 
 describe('CompetitionPage', () => {
+  it.each(['club_world_cup', 'international_tournament'] as const)(
+    'filters group matchdays independently of knockout rounds in a %s', (type) => {
+      const rounds = [1, 2, 3, 4, 5, 6];
+      const fixtures = rounds.map((round) => makeFixture({
+        id: `group-${round}`, competitionId: competition.id, stage: 'group_stage', week: 35, round,
+        homeClubId: a.id, awayClubId: b.id,
+      }));
+      fixtures.push({ ...fixtures[0], id: 'final', stage: 'final', week: 38 });
+      const career = useCareerStore.getState().career!;
+      useCareerStore.setState({ career: {
+        ...career, competitions: { [competition.id]: { ...competition, type } }, seasons: [{ ...season, fixtures }],
+      } });
+      render(<MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>);
+      const select = screen.getByRole('combobox', { name: 'Round' });
+      for (const round of rounds) {
+        fireEvent.change(select, { target: { value: String(round) } });
+        expect(screen.getByRole('heading', { name: `Week 35 · Round ${round}` })).toBeInTheDocument();
+        expect(screen.getAllByText('Alpha')).toHaveLength(1);
+      }
+    },
+  );
+  it('separates midweek and weekend league rounds within the selected week', () => {
+    const fixture = { competitionId: competition.id, week: 4, stage: null, homeClubId: a.id, awayClubId: b.id };
+    const fixtures = [
+      makeFixture({ ...fixture, id: 'weekend', round: 5, date: '2025-08-30' }),
+      makeFixture({ ...fixture, id: 'midweek', round: 4, date: '2025-08-27' }),
+    ];
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: { ...career, seasons: [{ ...season, fixtures }] } });
+    render(<MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures&week=4`]}>
+      <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+    </MemoryRouter>);
+    const headings = screen.getAllByRole('heading', { name: /^Week 4/ });
+    expect(headings.map((heading) => heading.textContent)).toEqual(['Week 4 · Round 4', 'Week 4 · Round 5']);
+    for (const heading of headings) {
+      expect(within(heading.closest('section')!).getAllByText('Alpha')).toHaveLength(1);
+    }
+    fireEvent.change(screen.getByRole('combobox', { name: 'Round' }), { target: { value: '5' } });
+    expect(screen.queryByRole('heading', { name: 'Week 4 · Round 4' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Week 4 · Round 5' })).toBeInTheDocument();
+  });
   it('shows hosts and confirmed qualifiers in Teams before OST fixtures, then updates when another team qualifies', () => {
     const wc = makeCompetition({ id: 'competition:fifa-world-cup', name: 'FIFA World Cup', type: 'international_tournament', countryId: null });
     const ids = ['nt:senior:country:eng', 'nt:senior:country:fra', 'nt:senior:country:ger'];
@@ -88,7 +131,7 @@ describe('CompetitionPage', () => {
     act(() => useCareerStore.setState({ career: latest }));
     expect(screen.getByRole('link', { name: /Germany/ })).toBeInTheDocument();
   });
-  it('searches participating clubs and filters home and away fixtures instead of rounds', async () => {
+  it('searches participating clubs and filters home and away fixtures', async () => {
     const c = makeClub({ id: 'club:c', name: 'Gamma' });
     const fixtures = [
       makeFixture({ id: 'fixture:group', competitionId: competition.id, stage: 'group_stage', round: 1, week: 1, homeClubId: a.id, awayClubId: b.id }),
@@ -100,7 +143,6 @@ describe('CompetitionPage', () => {
     render(<MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures&week=1`]}>
       <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
     </MemoryRouter>);
-    expect(screen.queryByRole('combobox', { name: 'Round' })).not.toBeInTheDocument();
     const user = userEvent.setup();
     await user.type(screen.getByRole('combobox', { name: 'Team' }), 'Alpha');
     await user.click(screen.getByRole('option', { name: 'Alpha' }));
