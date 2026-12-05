@@ -21,6 +21,7 @@ import type {
   Competition,
   ContinentalStage,
   Fixture,
+  FixtureStage,
   GameState,
   Match,
   Season,
@@ -978,6 +979,10 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
   );
 }
 
+const KNOCKOUT_STAGES: readonly FixtureStage[] = [
+  'round_of_32', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
+];
+
 function hasFixtureRound(competition: Competition, fixture: Fixture) {
   return fixture.round > 0 && (
     (competition.type === 'league' && fixture.stage == null)
@@ -1017,14 +1022,29 @@ function FixturesPanel({
     ...allFixtures.map((fixture) => fixture.week),
   ])].sort((a, b) => a - b), [allFixtures]);
   const roundFixtures = useMemo(() => allFixtures.filter((fixture) => hasFixtureRound(competition, fixture)), [allFixtures, competition]);
-  const showRounds = roundFixtures.length > 0;
-  const roundOptions = useMemo(() => [...new Set(roundFixtures
-    .filter((fixture) => week === 'all' || fixture.week === Number(week))
-    .map((fixture) => fixture.round))].sort((a, b) => a - b), [roundFixtures, week]);
+  const hasKnockoutStages = useMemo(
+    () => allFixtures.some((fixture) => KNOCKOUT_STAGES.includes(fixture.stage as FixtureStage)),
+    [allFixtures],
+  );
+  const showRounds = roundFixtures.length > 0 || hasKnockoutStages;
+  const roundOptions = useMemo(() => {
+    const weekMatches = (fixture: Fixture) => week === 'all' || fixture.week === Number(week);
+    const numbers = [...new Set(roundFixtures.filter(weekMatches).map((fixture) => fixture.round))]
+      .sort((a, b) => a - b);
+    const stages = new Set(allFixtures.filter(weekMatches).map((fixture) => fixture.stage));
+    return [
+      ...numbers.map((value) => ({ value: String(value), label: `Round ${value}` })),
+      ...KNOCKOUT_STAGES.filter((stage) => stages.has(stage))
+        .map((stage) => ({ value: stage, label: getFixtureStageLabel(stage) ?? stage })),
+    ];
+  }, [allFixtures, roundFixtures, week]);
+  const knockoutRound = KNOCKOUT_STAGES.includes(round as FixtureStage);
   const grouped = useMemo(() => {
     const fixtures = allFixtures.filter((fixture) =>
       (week === 'all' || fixture.week === Number(week))
-      && (!showRounds || round === 'all' || (hasFixtureRound(competition, fixture) && fixture.round === Number(round)))
+      && (!showRounds || round === 'all' || (knockoutRound
+        ? fixture.stage === round
+        : hasFixtureRound(competition, fixture) && fixture.round === Number(round)))
       && (teamId === 'all' || fixture.homeClubId === teamId || fixture.awayClubId === teamId));
     const groups = new Map<string, Fixture[]>();
     for (const fixture of fixtures) {
@@ -1037,7 +1057,7 @@ function FixturesPanel({
       groups.set(label, list);
     }
     return groups;
-  }, [allFixtures, week, teamId, showRounds, competition, round]);
+  }, [allFixtures, week, teamId, showRounds, competition, round, knockoutRound]);
 
   return (
     <div className="space-y-5">
@@ -1053,7 +1073,9 @@ function FixturesPanel({
         {showRounds && (
           <Select label="Round" value={round} onChange={(event) => onRoundChange(event.target.value)}>
             <option value="all">All rounds</option>
-            {roundOptions.map((number) => <option key={number} value={number}>Round {number}</option>)}
+            {roundOptions.map((option) => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
           </Select>
         )}
         <Combobox

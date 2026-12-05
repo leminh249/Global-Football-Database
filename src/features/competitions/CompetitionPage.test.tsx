@@ -102,6 +102,30 @@ describe('CompetitionPage', () => {
     expect(screen.queryByRole('heading', { name: 'Week 4 · Round 4' })).toBeNull();
     expect(screen.getByRole('heading', { name: 'Week 4 · Round 5' })).toBeInTheDocument();
   });
+  it('filters knockout stages from round of 32 through the final', () => {
+    const stages = ['round_of_32', 'round_of_16', 'quarter_final', 'semi_final', 'final'] as const;
+    const fixtures = stages.map((stage, index) => makeFixture({
+      id: `ko-${stage}`, competitionId: competition.id, stage, week: 36 + index,
+      homeClubId: a.id, awayClubId: b.id,
+    }));
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: {
+      ...career,
+      competitions: { [competition.id]: { ...competition, type: 'international_tournament' } },
+      seasons: [{ ...season, fixtures }],
+    } });
+    render(<MemoryRouter initialEntries={[`/competitions/${competition.id}?tab=fixtures`]}>
+      <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+    </MemoryRouter>);
+    expect(screen.getByRole('option', { name: 'Round of 32' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Final' })).toBeInTheDocument();
+    const select = screen.getByRole('combobox', { name: 'Round' });
+    for (const [index, stage] of stages.entries()) {
+      fireEvent.change(select, { target: { value: stage } });
+      expect(screen.getAllByRole('heading', { name: /^Week/ }).map((heading) => heading.textContent))
+        .toEqual([`Week ${36 + index}`]);
+    }
+  });
   it('shows hosts and confirmed qualifiers in Teams before OST fixtures, then updates when another team qualifies', () => {
     const wc = makeCompetition({ id: 'competition:fifa-world-cup', name: 'FIFA World Cup', type: 'international_tournament', countryId: null });
     const ids = ['nt:senior:country:eng', 'nt:senior:country:fra', 'nt:senior:country:ger'];
