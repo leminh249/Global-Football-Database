@@ -37,7 +37,7 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     }
   });
 
-  it('exclusively fields U19 players and updates standings when simulating a Youth League group match', () => {
+  it('exclusively fields U19 players when simulating a Youth League group match', () => {
     const game = createNewGame('youth-lineup-seed');
     const season = currentSeason(game);
 
@@ -257,6 +257,18 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     advanceYouthLeague(game, rng);
     expect(season.continentalStages[YOUTH_LEAGUE_ID]).toBe('complete');
   }, 300_000);
+});
+
+it('puts both club assistants in charge across all six Youth Leagues', () => {
+  const game = createNewGame('youth-coaches');
+  const { fixtures } = currentSeason(game);
+  expect(CONFEDERATION_PYRAMIDS).toHaveLength(6);
+  for (const { youthLeague } of CONFEDERATION_PYRAMIDS) {
+    const fixture = fixtures.find((candidate) => candidate.competitionId === youthLeague)!;
+    const { match } = simulateFixture(game, fixture, createRng(fixture.id));
+    expect(game.staff[match.homeCoachId]).toMatchObject({ clubId: fixture.homeClubId, role: 'assistant' });
+    expect(game.staff[match.awayCoachId]).toMatchObject({ clubId: fixture.awayClubId, role: 'assistant' });
+  }
 });
 
 describe('CONFEDERATION_YOUTH_SLOTS slot quotas', () => {

@@ -392,19 +392,26 @@ export function simulateFixture(
   const awayYouth = filterCalledUp(awayYouthRaw);
   const awayStaff = buckets ? (buckets.staff.get(awayClub.id) ?? []) : getClubStaff(state.staff, awayClub.id);
 
+  function matchStaff(staff: Staff[], clubId: ClubId): Staff[] {
+    if (!isYouth) return staff;
+    const assistant = staff.find((member) => member.role === 'assistant' && !member.retired);
+    if (!assistant) throw new Error(`No assistant for Youth League club ${clubId}`);
+    return [{ ...assistant, role: 'head_coach' }];
+  }
+
   return simulateMatch({
     fixture,
     home: {
       club: homeClub,
       players: isYouth ? homeYouth : homeSenior,
       youthPlayers: isYouth ? [] : homeYouth,
-      staff: homeStaff,
+      staff: matchStaff(homeStaff, homeClub.id),
     },
     away: {
       club: awayClub,
       players: isYouth ? awayYouth : awaySenior,
       youthPlayers: isYouth ? [] : awayYouth,
-      staff: awayStaff,
+      staff: matchStaff(awayStaff, awayClub.id),
     },
     referee,
     rng,
