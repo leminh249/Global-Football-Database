@@ -117,7 +117,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nig-us-gn.svg",
+    "logo": "/assets/clubs/nig-us-gn.png",
     "reputation": 50,
     "transferBudget": 735000,
     "wageBudget": 1845000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nig-as-police-niamey.svg",
+    "logo": "/assets/clubs/nig-as-police-niamey.png",
     "reputation": 50,
     "transferBudget": 690000,
     "wageBudget": 1720000,
@@ -222,7 +222,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nig-akokana.svg",
+    "logo": "/assets/clubs/nig-akokana.png",
     "reputation": 46,
     "transferBudget": 520000,
     "wageBudget": 1305000,
@@ -243,7 +243,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/nig-urana.svg",
+    "logo": "/assets/clubs/nig-urana.png",
     "reputation": 46,
     "transferBudget": 490000,
     "wageBudget": 1220000,

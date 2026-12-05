@@ -6,7 +6,7 @@
     "type": "league",
     "countryId": "country:eng",
     "tier": 1,
-    "logo": "/assets/competitions/eng-premier-league.png",
+    "logo": "/assets/competitions/eng-premier-league.svg",
     "teamCount": 20,
     "format": "double_round_robin"
   },
@@ -17,7 +17,7 @@
     "type": "league",
     "countryId": "country:eng",
     "tier": 2,
-    "logo": "/assets/competitions/eng-championship.png",
+    "logo": "/assets/competitions/eng-championship.svg",
     "teamCount": 24,
     "format": "double_round_robin"
   },
@@ -61,7 +61,7 @@
     "type": "league",
     "countryId": "country:ita",
     "tier": 2,
-    "logo": "/assets/competitions/ita-serie-b.png",
+    "logo": "/assets/competitions/ita-serie-b.svg",
     "teamCount": 20,
     "format": "double_round_robin"
   },
@@ -83,7 +83,7 @@
     "type": "league",
     "countryId": "country:ger",
     "tier": 2,
-    "logo": "/assets/competitions/ger-2-bundesliga.png",
+    "logo": "/assets/competitions/ger-2-bundesliga.svg",
     "teamCount": 18,
     "format": "double_round_robin"
   },
@@ -292,7 +292,7 @@
     "type": "cup",
     "countryId": "country:por",
     "tier": null,
-    "logo": "/assets/competitions/por-taca-de-portugal.svg",
+    "logo": "/assets/competitions/por-taca-de-portugal.png",
     "teamCount": 26,
     "format": "single_elimination"
   },
@@ -314,7 +314,7 @@
     "type": "league",
     "countryId": "country:ned",
     "tier": 1,
-    "logo": "/assets/competitions/ned-eredivisie.png",
+    "logo": "/assets/competitions/ned-eredivisie.svg",
     "teamCount": 18,
     "format": "double_round_robin"
   },
@@ -809,7 +809,7 @@
     "type": "league",
     "countryId": "country:aus",
     "tier": 1,
-    "logo": "/assets/competitions/aus-a-league.svg",
+    "logo": "/assets/competitions/aus-a-league.png",
     "teamCount": 12,
     "format": "double_round_robin"
   },
@@ -875,7 +875,7 @@
     "type": "league",
     "countryId": "country:egy",
     "tier": 1,
-    "logo": "/assets/competitions/egy-premier-league.png",
+    "logo": "/assets/competitions/egy-premier-league.svg",
     "teamCount": 16,
     "format": "double_round_robin"
   },
@@ -1953,7 +1953,7 @@
     "type": "cup",
     "countryId": "country:hai",
     "tier": null,
-    "logo": "/assets/competitions/hai-coupe-dhaiti.png",
+    "logo": "/assets/competitions/hai-coupe-dhaiti.svg",
     "teamCount": 18,
     "format": "single_elimination"
   },
@@ -1964,7 +1964,7 @@
     "type": "domestic_super_cup",
     "countryId": "country:hai",
     "tier": null,
-    "logo": "/assets/competitions/hai-super-cup.png",
+    "logo": "/assets/competitions/hai-super-cup.svg",
     "teamCount": 2,
     "format": "single_match_final"
   },
@@ -2756,7 +2756,7 @@
     "type": "domestic_super_cup",
     "countryId": "country:tri",
     "tier": null,
-    "logo": "/assets/competitions/tri-super-cup.svg",
+    "logo": "/assets/competitions/tri-super-cup.png",
     "teamCount": 2,
     "format": "single_match_final"
   },
@@ -2932,7 +2932,7 @@
     "type": "league",
     "countryId": "country:gha",
     "tier": 1,
-    "logo": "/assets/competitions/gha-premier-league.svg",
+    "logo": "/assets/competitions/gha-premier-league.png",
     "teamCount": 18,
     "format": "double_round_robin"
   },
@@ -2943,7 +2943,7 @@
     "type": "cup",
     "countryId": "country:gha",
     "tier": null,
-    "logo": "/assets/competitions/gha-fa-cup.svg",
+    "logo": "/assets/competitions/gha-fa-cup.webp",
     "teamCount": 26,
     "format": "single_elimination"
   },
@@ -4043,7 +4043,7 @@
     "type": "league",
     "countryId": "country:cub",
     "tier": 1,
-    "logo": "/assets/competitions/cub-national-championship.svg",
+    "logo": "/assets/competitions/cub-national-championship.jpg",
     "teamCount": 8,
     "format": "double_round_robin"
   },
@@ -4725,7 +4725,7 @@
     "type": "league",
     "countryId": "country:rwa",
     "tier": 1,
-    "logo": "/assets/competitions/rwa-premier-league.svg",
+    "logo": "/assets/competitions/rwa-premier-league.png",
     "teamCount": 12,
     "format": "double_round_robin"
   },
@@ -5660,7 +5660,7 @@
     "type": "cup",
     "countryId": "country:aru",
     "tier": null,
-    "logo": "/assets/competitions/aru-copa-betico-croes.svg",
+    "logo": "/assets/competitions/aru-copa-betico-croes.png",
     "teamCount": 10,
     "format": "single_elimination"
   },
@@ -6496,7 +6496,7 @@
     "type": "league",
     "countryId": "country:hon",
     "tier": 2,
-    "logo": "/assets/competitions/hon-liga-de-ascenso.svg",
+    "logo": "/assets/competitions/hon-liga-de-ascenso.png",
     "teamCount": 8,
     "format": "double_round_robin"
   },
@@ -6518,7 +6518,7 @@
     "type": "league",
     "countryId": "country:irn",
     "tier": 2,
-    "logo": "/assets/competitions/irn-azadegan-league.jpg",
+    "logo": "/assets/competitions/irn-azadegan-league.svg",
     "teamCount": 8,
     "format": "double_round_robin"
   },
@@ -6749,7 +6749,7 @@
     "type": "league",
     "countryId": "country:aus",
     "tier": 2,
-    "logo": "/assets/competitions/aus-australian-championship.svg",
+    "logo": "/assets/competitions/aus-australian-championship.png",
     "teamCount": 8,
     "format": "double_round_robin"
   },
@@ -7156,7 +7156,7 @@
     "type": "league",
     "countryId": "country:ban",
     "tier": 2,
-    "logo": "/assets/competitions/ban-bcl.svg",
+    "logo": "/assets/competitions/ban-bcl.png",
     "teamCount": 8,
     "format": "double_round_robin"
   },

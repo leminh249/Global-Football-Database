@@ -96,7 +96,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-amagaju.svg",
+    "logo": "/assets/clubs/rwa-amagaju.png",
     "reputation": 50,
     "transferBudget": 1010000,
     "wageBudget": 2530000,
@@ -117,7 +117,7 @@
       "primary": "#E30613",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-as-muhanga.svg",
+    "logo": "/assets/clubs/rwa-as-muhanga.png",
     "reputation": 49,
     "transferBudget": 980000,
     "wageBudget": 2445000,
@@ -138,7 +138,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-etincelles.svg",
+    "logo": "/assets/clubs/rwa-etincelles.png",
     "reputation": 49,
     "transferBudget": 945000,
     "wageBudget": 2365000,
@@ -159,7 +159,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-gorilla.svg",
+    "logo": "/assets/clubs/rwa-gorilla.png",
     "reputation": 47,
     "transferBudget": 880000,
     "wageBudget": 2200000,
@@ -201,7 +201,7 @@
       "primary": "#003399",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-marines.svg",
+    "logo": "/assets/clubs/rwa-marines.png",
     "reputation": 45,
     "transferBudget": 815000,
     "wageBudget": 2040000,
@@ -243,7 +243,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/rwa-musanze.svg",
+    "logo": "/assets/clubs/rwa-musanze.png",
     "reputation": 43,
     "transferBudget": 650000,
     "wageBudget": 1630000,

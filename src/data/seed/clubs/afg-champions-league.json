@@ -75,7 +75,7 @@
       "primary": "#007A33",
       "secondary": "#FFFFFF"
     },
-    "logo": "/assets/clubs/afg-arman.svg",
+    "logo": "/assets/clubs/afg-arman.png",
     "reputation": 38,
     "transferBudget": 365000,
     "wageBudget": 915000,
@@ -117,7 +117,7 @@
       "primary": "#007A33",
       "secondary": "#FDB913"
     },
-    "logo": "/assets/clubs/afg-aino-mina.svg",
+    "logo": "/assets/clubs/afg-aino-mina.png",
     "reputation": 36,
     "transferBudget": 320000,
     "wageBudget": 800000,

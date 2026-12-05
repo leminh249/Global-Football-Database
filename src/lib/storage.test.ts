@@ -266,6 +266,54 @@ describe('career storage', () => {
     expect(loaded?.record.state.competitions[competition.id].name).toBe('Custom Premier League');
   });
 
+  it('refreshes stale built-in /assets/ logo paths on load without touching custom logos', async () => {
+    const country = makeCountry({ id: 'country:eng' });
+    const competition = makeCompetition({
+      id: 'competition:eng-premier-league',
+      name: 'Premier League',
+      logo: '/assets/competitions/eng-premier-league.png',
+      teamCount: 1,
+      tier: 1,
+      type: 'league',
+    });
+    const club = makeClub({
+      id: 'club:ned-ajax',
+      name: 'AFC Ajax',
+      logo: '/assets/clubs/ned-ajax.png',
+      competitionId: competition.id,
+      countryId: country.id,
+    });
+    const player = makePlayer({
+      id: 'player:refresh-1',
+      clubId: club.id,
+      nationalityId: country.id,
+      birthCountryId: country.id,
+    });
+    const season = makeSeason({
+      id: 'season:2025-26',
+      competitionClubs: { [competition.id]: [club.id] },
+      fixtures: [],
+      standings: { [competition.id]: [] },
+    });
+    const state = makeGameState({
+      seed: 'logo-refresh',
+      countries: { [country.id]: country },
+      competitions: { [competition.id]: competition },
+      clubs: { [club.id]: club },
+      players: { [player.id]: player },
+      staff: {},
+      referees: {},
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    await saveWorld('world-logo-refresh', 'Logo Refresh World', state);
+    const loaded = await loadWorld('world-logo-refresh');
+
+    expect(loaded?.record.state.competitions[competition.id].logo).toBe('/assets/competitions/eng-premier-league.svg');
+    expect(loaded?.record.state.clubs[club.id].logo).toBe('/assets/clubs/ned-ajax.svg');
+  });
+
   it('deletes the only saved world after loading it without resurrecting legacy-world', async () => {
     await saveWorld('only-world', 'Solo World', career('solo-seed'));
     const loaded = await loadWorld('only-world');
