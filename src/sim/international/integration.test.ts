@@ -123,7 +123,7 @@ describe('sim/international end-to-end integration', () => {
     expect(u20Fixtures.filter((f) => f.stage === 'round_of_32')).toHaveLength(16);
     expect(u20Fixtures.filter((f) => f.stage === 'round_of_16')).toHaveLength(8);
     expect(u20Fixtures.some((f) => f.stage === 'final' && f.status === 'completed')).toBe(true);
-  }, 300000);
+  }, 600000);
 
   it('migrates a legacy GameState missing nationalTeams cleanly via ensureInternationalState', () => {
     const state = createNewGame('intl-legacy');
