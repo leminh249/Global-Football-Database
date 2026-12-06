@@ -5,15 +5,20 @@ import type { Fixture, GameState, NationalTeam, Position, Season } from '../../d
 import { makePlayer, makeReferee, makeStaff } from '../../test/fixtures';
 import { createRng } from '../rng';
 import { simulateFixture } from '../season/advance';
-import { INTERNATIONAL_COMPETITIONS } from './competitions';
+import { INTERNATIONAL_COMPETITIONS, REGIONAL_MEMBERSHIP } from './competitions';
 import { seedFifaPoints } from './rankings';
 import {
+  advanceMidseasonTournamentStages,
   advanceSummerTournamentStages,
   drawWorldCup48Groups,
+  ensureMidseasonTournamentHosts,
   ensureSummerTournamentHosts,
+  initializeMidseasonTournaments,
   initializeSummerTournaments,
+  resolveArabCupDefendingChampion,
   resolveU20WorldCupParticipants,
   revealSummerTournamentDraws,
+  selectArabCupHost,
 } from './tournaments';
 import { computeFootballDevelopmentScore } from './u20Qualifiers';
 
@@ -973,9 +978,11 @@ describe('sim/international/tournaments early draw', () => {
     verifyOppositeHalves(2026, 'competition:concacaf-gold-cup', 'quarter_final', 4);
   });
 
-  it('keeps World Cup nations in overlapping regional cups (e.g. Korea in EAFF) with a disjoint alternate squad while keeping the World Cup squad on the NT roster', () => {
+  it('uses disjoint alternate squads for mid-season regional cups (e.g. EAFF) while keeping the primary squad on the NT roster', () => {
     const state = makeTournamentState(2025, 211);
     const season = state.seasons[0];
+    season.phase = 'regular';
+    season.currentWeek = 18;
     const korId = 'nt:senior:country:kor';
     const positions: Position[] = [
       'GK', 'GK', 'GK',
@@ -984,8 +991,6 @@ describe('sim/international/tournaments early draw', () => {
       'LW', 'LW', 'RW', 'RW', 'ST', 'ST', 'ST',
     ];
 
-    // Seed 60 South Korean players (26 senior WC squad + 34 other senior/U20 players)
-    // and 26 players each for China & Japan (opponents in EAFF)
     const seedNationPlayers = (countryId: string, count: number, prefix: string) => {
       const ids: string[] = [];
       for (let i = 0; i < count; i += 1) {
@@ -1014,10 +1019,9 @@ describe('sim/international/tournaments early draw', () => {
 
     const korPlayers = seedNationPlayers('country:kor', 60, 'kor');
     const jpnPlayers = seedNationPlayers('country:jpn', 60, 'jpn');
-    const chnPlayers = seedNationPlayers('country:chn', 30, 'chn');
-    const prkPlayers = seedNationPlayers('country:prk', 30, 'prk');
+    const chnPlayers = seedNationPlayers('country:chn', 60, 'chn');
+    const prkPlayers = seedNationPlayers('country:prk', 60, 'prk');
 
-    // Give every national team a head coach, assistant manager, and referee for match simulation
     state.referees['ref:1'] = makeReferee({ id: 'ref:1' });
     for (const nt of Object.values(state.nationalTeams!)) {
       const headId = `staff:${nt.id}`;
@@ -1028,35 +1032,30 @@ describe('sim/international/tournaments early draw', () => {
       nt.assistantCoachId = asstId;
     }
 
-    // Top 26 players form South Korea's World Cup squad on the NT roster
-    const korWcSquad = korPlayers.slice(0, 26);
-    state.nationalTeams![korId].squadPlayerIds = [...korWcSquad];
+    const korPrimarySquad = korPlayers.slice(0, 26);
+    state.nationalTeams![korId].squadPlayerIds = [...korPrimarySquad];
     state.nationalTeams!['nt:senior:country:jpn'].squadPlayerIds = jpnPlayers.slice(0, 26);
     state.nationalTeams!['nt:senior:country:chn'].squadPlayerIds = chnPlayers.slice(0, 26);
     state.nationalTeams!['nt:senior:country:prk'].squadPlayerIds = prkPlayers.slice(0, 26);
-
-    // Ensure South Korea is in World Cup 2026
     state.nationalTeams![korId].fifaRank = 10;
 
-    initializeSummerTournaments(state, season, createRng('wc-eaff-overlap'));
+    initializeMidseasonTournaments(state, season, 18, createRng('midseason-eaff-alt'));
 
-    const wcTeams = season.competitionClubs['competition:fifa-world-cup'] ?? [];
     const eaffTeams = season.competitionClubs['competition:eaff-e1-championship'] ?? [];
-    expect(wcTeams).toContain(korId);
     expect(eaffTeams).toContain(korId);
 
-    // World Cup squad stays prioritized on the National Team roster
-    expect(state.nationalTeams![korId].squadPlayerIds).toEqual(korWcSquad);
+    // Primary squad stays untouched on the National Team roster
+    expect(state.nationalTeams![korId].squadPlayerIds).toEqual(korPrimarySquad);
 
-    // Disjoint alternate squad is built for South Korea's EAFF campaign
+    // Disjoint alternate squad is built for South Korea's EAFF campaign (even with no World Cup active)
     const altSquad = season.regionalAlternateSquads?.[korId] ?? [];
     expect(altSquad.length).toBeGreaterThanOrEqual(21);
-    const wcSet = new Set(korWcSquad);
+    const primarySet = new Set(korPrimarySquad);
     for (const pid of altSquad) {
-      expect(wcSet.has(pid), `regional alternate player ${pid} must not be in WC squad`).toBe(false);
+      expect(primarySet.has(pid), `regional alternate player ${pid} must not be in primary squad`).toBe(false);
     }
 
-    // Simulating an EAFF fixture for South Korea fields ONLY non-WC players
+    // Simulating an EAFF fixture for South Korea fields ONLY alternate players
     const korEaffFixture = season.fixtures.find(
       (f) => f.competitionId === 'competition:eaff-e1-championship'
         && (f.homeClubId === korId || f.awayClubId === korId),
@@ -1066,59 +1065,79 @@ describe('sim/international/tournaments early draw', () => {
     const korIsHome = korEaffFixture.homeClubId === korId;
     const korLineup = korIsHome ? res.match.homeLineup : res.match.awayLineup;
     for (const pid of [...korLineup.starters, ...korLineup.bench]) {
-      expect(wcSet.has(pid), `EAFF match player ${pid} must not overlap with WC squad`).toBe(false);
+      expect(primarySet.has(pid), `EAFF match player ${pid} must not overlap with primary squad`).toBe(false);
     }
-
-    // South Korea is in BOTH World Cup and EAFF: EAFF must be managed by the assistant manager, not head coach
-    const korEaffCoachId = korIsHome ? res.match.homeCoachId : res.match.awayCoachId;
-    const korEaffAsstId = korIsHome ? res.match.homeAssistantCoachId : res.match.awayAssistantCoachId;
-    expect(korEaffCoachId).toBe(state.nationalTeams![korId].assistantCoachId);
-    expect(korEaffAsstId).toBeUndefined();
-
-    // South Korea's World Cup match still uses the head coach (and omits the assistant who is at EAFF)
-    const korWcFixture = season.fixtures.find(
-      (f) => f.competitionId === 'competition:fifa-world-cup'
-        && (f.homeClubId === korId || f.awayClubId === korId),
-    )!;
-    expect(korWcFixture).toBeDefined();
-    const wcOppId = korWcFixture.homeClubId === korId ? korWcFixture.awayClubId : korWcFixture.homeClubId;
-    const wcOppNt = state.nationalTeams![wcOppId];
-    if (wcOppNt.squadPlayerIds.length < 18) {
-      wcOppNt.squadPlayerIds = seedNationPlayers(wcOppNt.countryId, 26, `opp-${wcOppNt.countryId}`);
-    }
-    const wcRes = simulateFixture(state, korWcFixture, createRng('sim-kor-wc'));
-    const korWcHome = korWcFixture.homeClubId === korId;
-    expect(korWcHome ? wcRes.match.homeCoachId : wcRes.match.awayCoachId).toBe(
-      state.nationalTeams![korId].headCoachId,
+    // Mid-season alternate-squad regional cup is led by the assistant manager when available.
+    expect(korIsHome ? res.match.homeCoachId : res.match.awayCoachId).toBe(
+      state.nationalTeams![korId].assistantCoachId,
     );
-    expect(korWcHome ? wcRes.match.homeAssistantCoachId : wcRes.match.awayAssistantCoachId).toBeUndefined();
+    expect(korIsHome ? res.match.homeAssistantCoachId : res.match.awayAssistantCoachId).toBeUndefined();
 
-    // A team in EAFF but NOT in World Cup still uses its head coach and assistant manager
-    const nonWcEaffTeamId = eaffTeams.find((id) => !wcTeams.includes(id));
-    if (nonWcEaffTeamId) {
-      const nonWcFixture = season.fixtures.find(
-        (f) => f.competitionId === 'competition:eaff-e1-championship'
-          && (f.homeClubId === nonWcEaffTeamId || f.awayClubId === nonWcEaffTeamId),
-      )!;
-      const nonWcRes = simulateFixture(state, nonWcFixture, createRng('sim-nonwc-eaff'));
-      const isHome = nonWcFixture.homeClubId === nonWcEaffTeamId;
-      expect(isHome ? nonWcRes.match.homeCoachId : nonWcRes.match.awayCoachId).toBe(
-        state.nationalTeams![nonWcEaffTeamId].headCoachId,
-      );
-      expect(isHome ? nonWcRes.match.homeAssistantCoachId : nonWcRes.match.awayAssistantCoachId).toBe(
-        state.nationalTeams![nonWcEaffTeamId].assistantCoachId,
-      );
+    // Small-nation emergency fallback with non-empty regionalAlternateSquads (usingAltSquad === true):
+    // Case A: only 5 fit alternate players exist -> relaxes primary exclusion just enough to field 11 starters + GK.
+    const smallId = 'nt:senior:country:dji';
+    const djiPlayers = seedNationPlayers('country:dji', 18, 'dji');
+    state.nationalTeams![smallId].squadPlayerIds = djiPlayers.slice(0, 13);
+    season.regionalAlternateSquads![smallId] = djiPlayers.slice(13, 18);
+    const smallFixture: Fixture = {
+      id: 'fixture:small-arab-test',
+      seasonId: season.id,
+      competitionId: 'competition:fifa-arab-cup',
+      week: 17,
+      round: 1,
+      date: '2025-11-27',
+      homeClubId: smallId,
+      awayClubId: korId,
+      status: 'scheduled',
+      homeScore: null,
+      awayScore: null,
+      matchId: null,
+      stage: 'preliminary',
+      leg: null,
+      isInternational: true,
+      isNeutralVenue: true,
+    };
+    const smallRes = simulateFixture(state, smallFixture, createRng('sim-small-arab'));
+    expect(smallRes.match.homeLineup.starters).toHaveLength(11);
+    expect(smallRes.match.homeLineup.starters.some((pid) => state.players[pid]?.position === 'GK')).toBe(true);
+
+    // Case B: alternate squad has 12 fit outfielders and 0 fit GKs -> pulls ONLY a primary GK,
+    // never leaking primary-squad outfielders into the alternate lineup.
+    const somId = 'nt:senior:country:som';
+    const somPrimaryIds = seedNationPlayers('country:som', 15, 'som-primary');
+    const somAltOutfieldIds: string[] = [];
+    for (let i = 0; i < 12; i += 1) {
+      const pid = `player:som-alt:${i}`;
+      state.players[pid] = makePlayer({
+        id: pid,
+        nationalityId: 'country:som',
+        birthCountryId: 'country:som',
+        birthDate: '2000-05-01',
+        position: i < 4 ? 'CB' : i < 8 ? 'CM' : 'ST',
+        fitness: 95,
+        form: 7,
+        morale: 75,
+        attributes: {
+          pace: 62, shooting: 62, passing: 62, dribbling: 62,
+          defending: 62, physical: 62, goalkeeping: 20, potential: 65,
+        },
+      });
+      somAltOutfieldIds.push(pid);
     }
-
-    // Even if regionalAlternateSquads is missing/stale or depleted, NO locked World Cup player
-    // (starters, bench, or unused 26-man reserves) may ever be called into a regional cup match.
-    delete season.regionalAlternateSquads![korId];
-    const fallbackRes = simulateFixture(state, korEaffFixture, createRng('sim-kor-eaff-fallback'));
-    const fallbackLineup = korEaffFixture.homeClubId === korId
-      ? fallbackRes.match.homeLineup
-      : fallbackRes.match.awayLineup;
-    for (const pid of [...fallbackLineup.starters, ...fallbackLineup.bench]) {
-      expect(wcSet.has(pid), `EAFF fallback player ${pid} must never come from locked 26-man WC squad`).toBe(false);
+    state.nationalTeams![somId].squadPlayerIds = somPrimaryIds;
+    season.regionalAlternateSquads![somId] = somAltOutfieldIds;
+    const somFixture: Fixture = {
+      ...smallFixture,
+      id: 'fixture:som-gk-only-fallback',
+      homeClubId: somId,
+    };
+    const somRes = simulateFixture(state, somFixture, createRng('sim-som-gk-only'));
+    const somPlayed = [...somRes.match.homeLineup.starters, ...somRes.match.homeLineup.bench];
+    const somPrimaryOutfieldSet = new Set(somPrimaryIds.filter((pid) => state.players[pid]?.position !== 'GK'));
+    expect(somRes.match.homeLineup.starters).toHaveLength(11);
+    expect(somRes.match.homeLineup.starters.some((pid) => state.players[pid]?.position === 'GK')).toBe(true);
+    for (const pid of somPlayed) {
+      expect(somPrimaryOutfieldSet.has(pid), `primary outfielder ${pid} must not leak when only GK was missing`).toBe(false);
     }
   });
 
@@ -1161,5 +1180,241 @@ describe('sim/international/tournaments early draw', () => {
     expect(field).toHaveLength(32);
     expect(field).toContain(ofcTeam);
     expect(field).toContain(afcTeam);
+  });
+
+  it('rotates FIFA Arab Cup single host across ranked, developed Arab nations without consecutive repeats', () => {
+    const state = makeTournamentState(2025, 211);
+    const clubs = loadClubs();
+    const comps = loadCompetitions();
+    state.clubs = Object.fromEntries(clubs.map((c) => [c.id, c]));
+    for (const c of comps) state.competitions[c.id] = c;
+
+    const arabMemberSet = new Set(REGIONAL_MEMBERSHIP.arab);
+    const activeArab = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && arabMemberSet.has(t.countryId))
+      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
+
+    const undeveloped = new Set([
+      'nt:senior:country:som',
+      'nt:senior:country:dji',
+      'nt:senior:country:ssd',
+      'nt:senior:country:yem',
+      'nt:senior:country:com',
+    ]);
+
+    const pickedHosts = new Set<string>();
+    for (let i = 0; i < 30; i += 1) {
+      const hosts = selectArabCupHost(state, activeArab, 2025, createRng(`arab-host-${i}`));
+      expect(hosts).toHaveLength(1);
+      const hostId = hosts[0];
+      expect(undeveloped.has(hostId), `should not pick undeveloped host ${hostId}`).toBe(false);
+      const nt = state.nationalTeams![hostId];
+      expect(nt.fifaRank).toBeLessThanOrEqual(85);
+      expect(computeFootballDevelopmentScore(state, nt.countryId)).toBeGreaterThanOrEqual(42);
+      pickedHosts.add(hostId);
+    }
+    expect(pickedHosts.size).toBeGreaterThan(1);
+
+    // Rotation: 2029 must not repeat 2025's host, and 2033 must not repeat 2029's host.
+    const host2025 = selectArabCupHost(state, activeArab, 2025, createRng('arab-rot-2025'));
+    state.seasons[0].tournamentHosts = { 'competition:fifa-arab-cup': host2025 };
+    const host2029 = selectArabCupHost(state, activeArab, 2029, createRng('arab-rot-2025'));
+    expect(host2029).toHaveLength(1);
+    expect(host2029[0]).not.toBe(host2025[0]);
+
+    const season2029: Season = {
+      ...state.seasons[0],
+      id: '2029-30',
+      year: 2029,
+      tournamentHosts: { 'competition:fifa-arab-cup': host2029 },
+    };
+    state.seasons.push(season2029);
+    const host2033 = selectArabCupHost(state, activeArab, 2033, createRng('arab-rot-2025'));
+    expect(host2033).toHaveLength(1);
+    expect(host2033[0]).not.toBe(host2029[0]);
+  });
+
+  it('runs the full 23-team FIFA Arab Cup (W17 preliminary -> draw -> W18-W19 groups -> W20 QF -> W21 SF -> W22 Final & 3rd)', () => {
+    const state = makeTournamentState(2025, 211);
+    const clubs = loadClubs();
+    state.clubs = Object.fromEntries(clubs.map((c) => [c.id, c]));
+    const season = state.seasons[0];
+    season.phase = 'regular';
+    season.currentWeek = 17;
+
+    expect(resolveArabCupDefendingChampion(state, 2025)).toBe('nt:senior:country:alg');
+
+    ensureMidseasonTournamentHosts(state, season);
+    const announcedHost = season.tournamentHosts?.['competition:fifa-arab-cup'];
+    expect(announcedHost).toHaveLength(1);
+
+    initializeMidseasonTournaments(state, season, 17, createRng('arab-2025-init'));
+
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('preliminary');
+    const prelimFixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'preliminary',
+    );
+    expect(prelimFixtures).toHaveLength(7);
+    expect(prelimFixtures.every((f) => f.week === 17 && f.isNeutralVenue && f.leg === null)).toBe(true);
+    const prelimTeams = new Set(prelimFixtures.flatMap((f) => [f.homeClubId, f.awayClubId]));
+    expect(prelimTeams.size).toBe(14);
+    expect(prelimTeams.has(announcedHost![0])).toBe(false);
+    expect(prelimTeams.has('nt:senior:country:alg')).toBe(false);
+
+    // WAFF must NOT run in a FIFA Arab Cup season
+    initializeMidseasonTournaments(state, season, 18, createRng('midseason-2025-w18'));
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:waff-championship')).toHaveLength(0);
+
+    // Complete Week 17 preliminary -> draws 16 teams into 4 pots & 4 groups of 4
+    fakeCompleteWeek(season, 17);
+    advanceMidseasonTournamentStages(state, season, 17, createRng('arab-2025-after-prelim'));
+
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('group_stage');
+    const draw = season.tournamentDraws?.['competition:fifa-arab-cup'];
+    expect(draw).toBeDefined();
+    expect(draw!.hosts).toEqual(announcedHost);
+    expect(draw!.pots).toHaveLength(4);
+    expect(draw!.pots!.every((pot) => pot.length === 4)).toBe(true);
+    expect(draw!.pots![0]).toContain(announcedHost![0]);
+    expect(draw!.pots![0]).toContain('nt:senior:country:alg');
+    expect(draw!.groups.A[0]).toBe(announcedHost![0]);
+    expect(Object.keys(draw!.groups).sort()).toEqual(['A', 'B', 'C', 'D']);
+    const finalists = Object.values(draw!.groups).flat();
+    expect(finalists).toHaveLength(16);
+    expect(new Set(finalists).size).toBe(16);
+    expect(season.competitionClubs['competition:fifa-arab-cup']).toHaveLength(16);
+
+    const groupFixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'group_stage',
+    );
+    expect(groupFixtures).toHaveLength(24);
+    expect(groupFixtures.every((f) => f.week === 18 || f.week === 19)).toBe(true);
+
+    // Complete Weeks 18-19 -> Quarter-finals at Week 20
+    fakeCompleteWeek(season, 18);
+    advanceMidseasonTournamentStages(state, season, 18, createRng('arab-w18'));
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('group_stage');
+    fakeCompleteWeek(season, 19);
+    advanceMidseasonTournamentStages(state, season, 19, createRng('arab-w19'));
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('quarter_final');
+    const qfFixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'quarter_final',
+    );
+    expect(qfFixtures).toHaveLength(4);
+    expect(qfFixtures.every((f) => f.week === 20)).toBe(true);
+
+    // Complete Week 20 -> Semi-finals at Week 21
+    fakeCompleteWeek(season, 20);
+    advanceMidseasonTournamentStages(state, season, 20, createRng('arab-w20'));
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('semi_final');
+    const sfFixtures = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'semi_final',
+    );
+    expect(sfFixtures).toHaveLength(2);
+    expect(sfFixtures.every((f) => f.week === 21)).toBe(true);
+
+    // Complete Week 21 -> Final + Third-place at Week 22
+    fakeCompleteWeek(season, 21);
+    advanceMidseasonTournamentStages(state, season, 21, createRng('arab-w21'));
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('final');
+    const finalFix = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'final',
+    );
+    const thirdFix = season.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'third_place',
+    );
+    expect(finalFix).toHaveLength(1);
+    expect(thirdFix).toHaveLength(1);
+    expect(finalFix[0].week).toBe(22);
+    expect(thirdFix[0].week).toBe(22);
+
+    // Complete Week 22 -> Honors dated 2025 + completedTournaments recorded
+    fakeCompleteWeek(season, 22);
+    advanceMidseasonTournamentStages(state, season, 22, createRng('arab-w22'));
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('complete');
+    const winnerId = finalFix[0].homeClubId;
+    const winnerHonor = state.nationalTeams![winnerId].honors.find(
+      (h) => h.competitionId === 'competition:fifa-arab-cup' && h.placement === 'winner',
+    );
+    expect(winnerHonor?.year).toBe(2025);
+    expect(state.internationalCycle?.completedTournaments['competition:fifa-arab-cup:2025']).toBe(winnerId);
+
+    // 2029 defending champion resolves to the 2025 in-game winner
+    expect(resolveArabCupDefendingChampion(state, 2029)).toBe(winnerId);
+  });
+
+  it('handles Arab Cup edge cases: host == defending champion, partial active count (20 teams), and <=16 direct entry', () => {
+    // Case 1: Host IS defending champion Algeria -> still 9 distinct automatic qualifiers + 14 play-off
+    const state1 = makeTournamentState(2025, 211);
+    const season1 = state1.seasons[0];
+    season1.tournamentHosts = { 'competition:fifa-arab-cup': ['nt:senior:country:alg'] };
+    initializeMidseasonTournaments(state1, season1, 17, createRng('arab-host-is-champ'));
+    const prelim1 = season1.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'preliminary',
+    );
+    expect(prelim1).toHaveLength(7);
+    expect(prelim1.flatMap((f) => [f.homeClubId, f.awayClubId])).not.toContain('nt:senior:country:alg');
+
+    // Case 2: 20 active Arab teams -> 4 play-off ties (8 teams) + 12 automatic = 16 finalists
+    const state2 = makeTournamentState(2025, 211);
+    const season2 = state2.seasons[0];
+    for (const cid of ['country:som', 'country:dji', 'country:ssd']) {
+      state2.nationalTeams![`nt:senior:${cid}`].active = false;
+    }
+    initializeMidseasonTournaments(state2, season2, 17, createRng('arab-20-teams'));
+    const prelim2 = season2.fixtures.filter(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'preliminary',
+    );
+    expect(prelim2).toHaveLength(4);
+    fakeCompleteWeek(season2, 17);
+    advanceMidseasonTournamentStages(state2, season2, 17, createRng('arab-20-after'));
+    expect(season2.competitionClubs['competition:fifa-arab-cup']).toHaveLength(16);
+
+    // Case 3: 16 active Arab teams -> skips preliminary and starts group_stage at Week 18
+    const state3 = makeTournamentState(2025, 211);
+    const season3 = state3.seasons[0];
+    for (const cid of ['country:som', 'country:dji', 'country:ssd', 'country:yem', 'country:kuw', 'country:sdn', 'country:lby']) {
+      state3.nationalTeams![`nt:senior:${cid}`].active = false;
+    }
+    initializeMidseasonTournaments(state3, season3, 17, createRng('arab-16-w17'));
+    expect(season3.fixtures.filter((f) => f.competitionId === 'competition:fifa-arab-cup')).toHaveLength(0);
+    initializeMidseasonTournaments(state3, season3, 18, createRng('arab-16-w18'));
+    expect(season3.continentalStages['competition:fifa-arab-cup']).toBe('group_stage');
+    expect(season3.competitionClubs['competition:fifa-arab-cup']).toHaveLength(16);
+  });
+
+  it('runs mid-season WAFF in 2027 (without Arab Cup) and AFF/SAFF/EAFF/CAFA cleanly within Weeks 18-24', () => {
+    const state = makeTournamentState(2027, 211);
+    const season = state.seasons[0];
+    season.phase = 'regular';
+    season.currentWeek = 18;
+
+    initializeMidseasonTournaments(state, season, 17, createRng('mid-2027-w17'));
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:fifa-arab-cup')).toHaveLength(0);
+
+    initializeMidseasonTournaments(state, season, 18, createRng('mid-2027-w18'));
+    const expectedComps = [
+      'competition:waff-championship',
+      'competition:aff-championship',
+      'competition:saff-championship',
+      'competition:eaff-e1-championship',
+      'competition:cafa-nations-cup',
+    ];
+    for (const cid of expectedComps) {
+      expect(season.continentalStages[cid], `stage for ${cid}`).toBe('group_stage');
+    }
+
+    for (let week = 18; week <= 24; week += 1) {
+      fakeCompleteWeek(season, week);
+      advanceMidseasonTournamentStages(state, season, week, createRng(`mid-2027-adv-${week}`));
+    }
+
+    for (const cid of expectedComps) {
+      expect(season.continentalStages[cid], `completed ${cid}`).toBe('complete');
+      const anyWinner = Object.values(state.nationalTeams!).some((nt) =>
+        nt.honors.some((h) => h.competitionId === cid && h.placement === 'winner' && h.year === 2027),
+      );
+      expect(anyWinner, `honor year 2027 for ${cid}`).toBe(true);
+    }
   });
 });

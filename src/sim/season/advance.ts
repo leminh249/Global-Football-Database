@@ -5,12 +5,15 @@ import { isNationalTeamId } from '../../domain/teams';
 import type { ClubId, Fixture, GameState, Match, NationalTeamId, Player, PlayerId, Season, Staff } from '../../domain/types';
 import { isVarCompetition } from '../../domain/var';
 import {
+  advanceMidseasonTournamentStages,
   advanceNationsLeagueStages,
   advanceU20Qualifiers,
   advanceWorldCupQualifiers,
   buildNationalTeamClubAdapter,
   computeCallUpScore,
   ensureNationalTeamStaff,
+  getMidseasonTournamentsForYear,
+  initializeMidseasonTournaments,
   isPlayerEligibleForNationalTeam,
   recordIntercontinentalPlayoffWinners,
   refreshNationalTeamSquads,
@@ -177,9 +180,14 @@ function simulateInternationalFixture(
   const wcParticipants = fixtureSeason?.competitionClubs['competition:fifa-world-cup'];
   const isWorldCupMatch = comp?.id === 'competition:fifa-world-cup';
 
+  const midseasonCompIds = fixtureSeason
+    ? new Set(getMidseasonTournamentsForYear(fixtureSeason.year).map((s) => s.competitionId))
+    : new Set<string>();
+
   const hasOverlappingRegionalCup = (ntId: NationalTeamId): boolean => {
     if (!fixtureSeason) return false;
     for (const [compId, participants] of Object.entries(fixtureSeason.competitionClubs)) {
+      if (midseasonCompIds.has(compId)) continue;
       const otherComp = state.competitions[compId];
       if (
         (otherComp?.type === 'international_regional'
@@ -272,17 +280,50 @@ function simulateInternationalFixture(
       seen.add(p.id);
       fitCount += 1;
     }
+
+    // Last-resort fallback for small/sparse nations during non-World-Cup-overlap regional cups:
+    // if non-primary reserves cannot supply 11 fit players + a fit GK, relax primary exclusion so matches stay playable.
+    const stillNeedsGk = !called.some((p) => isFit(p) && p.position === 'GK');
+    if (usingAltSquad && !isWorldCupOverlap && (fitCount < 11 || stillNeedsGk)) {
+      const primaryFallbacks = nt.squadPlayerIds
+        .map((id) => state.players[id])
+        .filter((p): p is Player => Boolean(p && !p.retired && !seen.has(p.id) && isFit(p)))
+        .sort((a, b) => computeCallUpScore(b) - computeCallUpScore(a) || a.id.localeCompare(b.id));
+      if (stillNeedsGk) {
+        const gk = primaryFallbacks.find((p) => p.position === 'GK');
+        if (gk) {
+          called.push(gk);
+          seen.add(gk.id);
+          fitCount += 1;
+        }
+      }
+      for (const p of primaryFallbacks) {
+        if (fitCount >= 11) break;
+        if (seen.has(p.id)) continue;
+        called.push(p);
+        seen.add(p.id);
+        fitCount += 1;
+      }
+    }
+
     return called;
   };
 
   const resolveNtStaff = (nt: typeof homeNt): Staff[] => {
     const headCoach = nt.headCoachId ? state.staff[nt.headCoachId] : undefined;
     const assistant = nt.assistantCoachId ? state.staff[nt.assistantCoachId] : undefined;
-    const isDualTournamentOverlap = Boolean(isNonWorldCupSeniorCup && wcParticipants?.includes(nt.id));
+    const isDualTournamentOverlap = Boolean(
+      isNonWorldCupSeniorCup
+      && !midseasonCompIds.has(fixture.competitionId)
+      && wcParticipants?.includes(nt.id),
+    );
+    const isRegionalAltLed = Boolean(
+      isRegionalComp && (fixtureSeason?.regionalAlternateSquads?.[nt.id]?.length ?? 0) > 0,
+    );
 
-    // When a national team plays both the World Cup and a regional/continental cup,
-    // the assistant manager takes charge of the regional/continental cup while the head coach leads the World Cup.
-    if (isDualTournamentOverlap && assistant && !assistant.retired) {
+    // When a national team plays a regional alternate-squad cup or an overlapping summer cup,
+    // the assistant manager takes charge while the head coach stays focused on the first team.
+    if ((isDualTournamentOverlap || isRegionalAltLed) && assistant && !assistant.retired) {
       return [{ ...assistant, role: 'head_coach' }];
     }
 
@@ -494,17 +535,28 @@ export function advanceWeek(state: GameState): void {
   if (season.phase !== 'regular' || season.currentWeek < 1 || season.currentWeek > 34) return;
 
   const week = season.currentWeek;
+  if (state.nationalTeams) {
+    initializeMidseasonTournaments(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:midseason-tournaments:w${week}`),
+    );
+  }
   const isBreakWeek = (INTERNATIONAL_BREAK_WEEKS as readonly number[]).includes(week);
   const scheduledNonBreakIntl = !isBreakWeek
     ? season.fixtures.filter((f) => f.week === week && f.status === 'scheduled' && f.isInternational)
     : [];
   const hasScheduledIntl = scheduledNonBreakIntl.length > 0;
   // Refresh call-ups at the start of each 2-match Nations League window (group windows, QF/PO Leg 1, Finals SF),
-  // while keeping the same window call-up across Leg 2 or Final/3rd-place within that 2-match window.
+  // while keeping the same window call-up across Leg 2 or Final/3rd-place and never mutating primary squads
+  // during mid-season regional alternate-squad cups.
   const startsNewIntlWindow =
     hasScheduledIntl
     && scheduledNonBreakIntl.some(
-      (f) => f.stage === 'group_stage' || f.leg === 1 || f.stage === 'semi_final',
+      (f) =>
+        state.competitions[f.competitionId]?.type === 'international_nations_league'
+        && (f.stage === 'group_stage' || f.leg === 1 || f.stage === 'semi_final'),
     );
   if (isBreakWeek && state.nationalTeams) {
     const breakDate = getInternationalBreakDate(season.year, week, 1);
@@ -580,6 +632,12 @@ export function advanceWeek(state: GameState): void {
       season,
       week,
       createRng(`${state.seed}:${season.id}:nl-advance:w${week}`),
+    );
+    advanceMidseasonTournamentStages(
+      state,
+      season,
+      week,
+      createRng(`${state.seed}:${season.id}:midseason-stage:w${week}`),
     );
   }
 

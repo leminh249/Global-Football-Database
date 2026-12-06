@@ -23,11 +23,12 @@ import {
   initializeWorldCupQualifiersForSeason,
   processNationalStaffContracts,
   refreshNationalTeamSquads,
+  registerInternationalCompetitions,
   syncQualifierStandingsToCycle,
 } from '../international';
 import { getTournamentTeamIds } from '../international/participants';
 import { createRng } from '../rng';
-import { ensureSummerTournamentHosts } from '../international/tournaments';
+import { ensureMidseasonTournamentHosts, ensureSummerTournamentHosts } from '../international/tournaments';
 import { initializeContinentalCompetitions } from '../schedule/continental';
 import { advanceClubWorldCup, initializeClubWorldCup } from '../schedule/clubWorldCup';
 import { initializeDomesticCups } from '../schedule/cup';
@@ -511,6 +512,7 @@ export function startNextSeason(state: GameState): Season {
     oldSeason,
   );
   if (state.nationalTeams) {
+    registerInternationalCompetitions(state);
     syncQualifierStandingsToCycle(state, oldSeason);
     const nextSummerYear = nextYear + 1;
     const nextU20EditionYear = nextSummerYear % 2 === 0 ? nextSummerYear + 1 : nextSummerYear;
@@ -532,6 +534,7 @@ export function startNextSeason(state: GameState): Season {
       createRng(`${state.seed}:${nextSeasonId}:nations-league`),
     );
     ensureSummerTournamentHosts(state, nextSeason);
+    ensureMidseasonTournamentHosts(state, nextSeason);
   }
   state.updatedAt = new Date().toISOString();
   return nextSeason;

@@ -290,4 +290,41 @@ describe('KnockoutBracket', () => {
     expect(fraFlag.className).toContain('rounded-[4px]');
     expect(fraFlag.className).toContain('object-cover');
   });
+
+  it('renders single-match knockout rules and group-stage empty copy for FIFA Arab Cup while keeping AFF two-legged', () => {
+    const arabCup = makeCompetition({
+      id: 'competition:fifa-arab-cup',
+      name: 'FIFA Arab Cup',
+      type: 'international_regional',
+      format: 'group_knockout',
+    });
+    const affCup = makeCompetition({
+      id: 'competition:aff-championship',
+      name: 'AFF Championship',
+      type: 'international_regional',
+      format: 'group_knockout',
+    });
+    const season = makeSeason({ id: 'season:2025-26', fixtures: [] });
+    const game = makeGameState({
+      competitions: { [arabCup.id]: arabCup, [affCup.id]: affCup },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={arabCup.id} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Single match; level after 90 minutes goes to extra time and penalties.')).toBeTruthy();
+    expect(screen.getByText('Knockout fixtures appear after the group stage.')).toBeTruthy();
+
+    rerender(
+      <MemoryRouter>
+        <KnockoutBracket game={game} season={season} competitionId={affCup.id} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('Aggregate level after 180 minutes: extra time, then penalties.')).toBeTruthy();
+    expect(screen.getByText('Knockout fixtures appear after the group stage.')).toBeTruthy();
+  });
 });

@@ -1674,4 +1674,204 @@ describe('CompetitionPage', () => {
     expect(within(awardsRegion).getByText('Best Young Player')).toBeInTheDocument();
     expect(within(awardsRegion).getByRole('link', { name: 'World Kid' })).toBeInTheDocument();
   });
+
+  it('renders FIFA Arab Cup with Draw tab, World scope, and Host badge in the Teams tab', () => {
+    const arabComp = makeCompetition({
+      id: 'competition:fifa-arab-cup',
+      name: 'FIFA Arab Cup',
+      shortName: 'Arab Cup',
+      type: 'international_regional',
+      countryId: null,
+      tier: 2,
+      teamCount: 16,
+      format: 'group_knockout',
+    });
+    const qat = makeCountry({ id: 'country:qat', name: 'Qatar', code: 'QAT', flagCode: 'qa', confederation: 'AFC', fifaRank: 55 });
+    const mar = makeCountry({ id: 'country:mar', name: 'Morocco', code: 'MAR', flagCode: 'ma', confederation: 'CAF', fifaRank: 5 });
+    const alg = makeCountry({ id: 'country:alg', name: 'Algeria', code: 'ALG', flagCode: 'dz', confederation: 'CAF', fifaRank: 32 });
+    const egy = makeCountry({ id: 'country:egy', name: 'Egypt', code: 'EGY', flagCode: 'eg', confederation: 'CAF', fifaRank: 26 });
+    const makeNt = (c: typeof qat): NationalTeam => ({
+      id: `nt:senior:${c.id}`,
+      countryId: c.id,
+      tier: 'senior',
+      active: true,
+      fifaPoints: 1500,
+      fifaRank: c.fifaRank ?? 50,
+      previousFifaRank: c.fifaRank ?? 50,
+      strengthTier: 'average',
+      headCoachId: null,
+      assistantCoachId: null,
+      squadPlayerIds: [],
+      form: [],
+      honors: [],
+    });
+    const arabSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      tournamentHosts: { [arabComp.id]: ['nt:senior:country:qat'] },
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [qat.id]: qat, [mar.id]: mar, [alg.id]: alg, [egy.id]: egy },
+        competitions: { [arabComp.id]: arabComp },
+        nationalTeams: {
+          'nt:senior:country:qat': makeNt(qat),
+          'nt:senior:country:mar': makeNt(mar),
+          'nt:senior:country:alg': makeNt(alg),
+          'nt:senior:country:egy': makeNt(egy),
+        },
+        seasons: [arabSeason],
+        currentSeasonId: arabSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}?tab=clubs`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'FIFA Arab Cup' })).toBeInTheDocument();
+    expect(screen.getByText(/World/)).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Draw' })).toBeInTheDocument();
+    expect(screen.getByText('Qatar')).toBeInTheDocument();
+    expect(screen.getByText('Host · Automatic qualification')).toBeInTheDocument();
+  });
+
+  it('avoids 0-groups copy in FIFA Arab Cup preliminary/off-cycle table views and includes Preliminary round in Fixtures filter', () => {
+    const arabComp = makeCompetition({
+      id: 'competition:fifa-arab-cup',
+      name: 'FIFA Arab Cup',
+      shortName: 'Arab Cup',
+      type: 'international_regional',
+      countryId: null,
+      tier: 2,
+      teamCount: 16,
+      format: 'group_knockout',
+    });
+    const qat = makeCountry({ id: 'country:qat', name: 'Qatar', code: 'QAT', flagCode: 'qa', confederation: 'AFC', fifaRank: 55 });
+    const oma = makeCountry({ id: 'country:oma', name: 'Oman', code: 'OMA', flagCode: 'om', confederation: 'AFC', fifaRank: 81 });
+    const makeNt = (c: typeof qat): NationalTeam => ({
+      id: `nt:senior:${c.id}`,
+      countryId: c.id,
+      tier: 'senior',
+      active: true,
+      fifaPoints: 1400,
+      fifaRank: c.fifaRank ?? 60,
+      previousFifaRank: c.fifaRank ?? 60,
+      strengthTier: 'average',
+      headCoachId: null,
+      assistantCoachId: null,
+      squadPlayerIds: [],
+      form: [],
+      honors: [],
+    });
+    const prelimFixture = makeFixture({
+      id: 'fixture:arab-prelim-1',
+      competitionId: arabComp.id,
+      week: 17,
+      round: 1,
+      stage: 'preliminary',
+      leg: null,
+      homeClubId: 'nt:senior:country:qat',
+      awayClubId: 'nt:senior:country:oma',
+      isInternational: true,
+    });
+    const groupFixture = makeFixture({
+      id: 'fixture:arab-group-1',
+      competitionId: arabComp.id,
+      week: 18,
+      round: 1,
+      stage: 'group_stage',
+      group: 'A',
+      leg: null,
+      homeClubId: 'nt:senior:country:qat',
+      awayClubId: 'nt:senior:country:oma',
+      isInternational: true,
+    });
+
+    // 1. Week 17 preliminary state (no standings yet) -> no "0 groups" copy.
+    const prelimSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      continentalStages: { [arabComp.id]: 'preliminary' },
+      fixtures: [prelimFixture],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [qat.id]: qat, [oma.id]: oma },
+        competitions: { [arabComp.id]: arabComp },
+        nationalTeams: { 'nt:senior:country:qat': makeNt(qat), 'nt:senior:country:oma': makeNt(oma) },
+        seasons: [prelimSeason],
+        currentSeasonId: prelimSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+    const { unmount } = render(
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/0 groups/i)).toBeNull();
+    expect(screen.getByText('Qualifying play-offs decide the final 7 berths for the 16-team group stage.')).toBeInTheDocument();
+    expect(screen.getByText('Group tables appear after the late-November qualifying play-offs.')).toBeInTheDocument();
+    unmount();
+
+    // 2. Off-cycle 2026-27 season -> explicit off-cycle copy, no "0 groups".
+    const offCycleSeason = makeSeason({ id: 'season:2026-27', year: 2026, fixtures: [] });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [qat.id]: qat, [oma.id]: oma },
+        competitions: { [arabComp.id]: arabComp },
+        nationalTeams: { 'nt:senior:country:qat': makeNt(qat), 'nt:senior:country:oma': makeNt(oma) },
+        seasons: [offCycleSeason],
+        currentSeasonId: offCycleSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+    const offCycleView = render(
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/0 groups/i)).toBeNull();
+    expect(screen.getAllByText(/No FIFA Arab Cup is scheduled for the 2026–27 season/i).length).toBeGreaterThan(0);
+    offCycleView.unmount();
+
+    // 3. Fixtures tab with both preliminary and group_stage fixtures exposes Preliminary round in Round selector.
+    const mixedSeason = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      fixtures: [prelimFixture, groupFixture],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [qat.id]: qat, [oma.id]: oma },
+        competitions: { [arabComp.id]: arabComp },
+        nationalTeams: { 'nt:senior:country:qat': makeNt(qat), 'nt:senior:country:oma': makeNt(oma) },
+        seasons: [mixedSeason],
+        currentSeasonId: mixedSeason.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}?tab=fixtures`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('option', { name: 'Preliminary round' })).toBeInTheDocument();
+  });
 });

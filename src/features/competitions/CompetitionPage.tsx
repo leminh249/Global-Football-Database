@@ -30,7 +30,6 @@ import type {
 import { useCareerStore } from '../../store/careerStore';
 import { isNationalTeamId } from '../../domain/teams';
 import { getTournamentTeamIds } from '../../sim/international/participants';
-import { getSummerTournamentHostIds } from '../../sim/international/tournaments';
 import {
   getBestRankedTierRows,
   getNationsLeaguePositionZone,
@@ -38,7 +37,9 @@ import {
   getWcqBestRankedSpecs,
   getWcqRound1Fixtures,
   getWorldCupHostIds,
+  getMidseasonTournamentsForYear,
   getSummerTournamentsForYear,
+  getTournamentHostIds,
   isDrawnTournament,
   isInternationalCompetition,
   type BestRankedRow,
@@ -655,7 +656,15 @@ function TablePanel({
                       : isConfedQualifier
                         ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                         : isIntl
-                          ? `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                          ? groupKeys.length === 0
+                            ? competition.type === 'international_regional'
+                              ? getMidseasonTournamentsForYear(season.year).some((s) => s.competitionId === competition.id)
+                                ? competition.id === 'competition:fifa-arab-cup'
+                                  ? 'Qualifying play-offs decide the final 7 berths for the 16-team group stage.'
+                                  : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}.`
+                                : `No ${competition.name} is scheduled for the ${season.year}–${String((season.year + 1) % 100).padStart(2, '0')} season.`
+                              : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}.`
+                            : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                           : `${stageLabel(season.continentalStages[competition.id] ?? 'group_stage')}. ${groupKeys.length} groups of 4 teams. Top two from each group advance to the 2-legged knockout stage.`;
 
     return (
@@ -718,9 +727,15 @@ function TablePanel({
             description={
               isNationsLeague
                 ? 'The Nations League runs biennially in even-numbered seasons (2026–27, 2028–29, …).'
-                : hasRevealedDraw
-                  ? 'The draw has taken place. Group tables appear when the tournament kicks off in the off-season.'
-                  : 'Group tables appear once the tournament draw has taken place.'
+                : competition.type === 'international_regional'
+                  ? getMidseasonTournamentsForYear(season.year).some((s) => s.competitionId === competition.id)
+                    ? competition.id === 'competition:fifa-arab-cup'
+                      ? 'Group tables appear after the late-November qualifying play-offs.'
+                      : 'Group tables appear when the mid-season tournament kicks off.'
+                    : `No ${competition.name} is scheduled for the ${season.year}–${String((season.year + 1) % 100).padStart(2, '0')} season.`
+                  : hasRevealedDraw
+                    ? 'The draw has taken place. Group tables appear when the tournament kicks off in the off-season.'
+                    : 'Group tables appear once the tournament draw has taken place.'
             }
           />
         )}
@@ -980,7 +995,7 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
 }
 
 const KNOCKOUT_STAGES: readonly FixtureStage[] = [
-  'round_of_32', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
+  'preliminary', 'round_of_32', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
 ];
 
 function hasFixtureRound(competition: Competition, fixture: Fixture) {
@@ -1259,9 +1274,11 @@ function ClubsPanel({
   competition: Competition;
 }) {
   const clubIds = getTournamentTeamIds(game, season, competition.id);
-  const spec = getSummerTournamentsForYear(season.year + 1).find((entry) => entry.competitionId === competition.id);
+  const spec =
+    getMidseasonTournamentsForYear(season.year).find((entry) => entry.competitionId === competition.id)
+    ?? getSummerTournamentsForYear(season.year + 1).find((entry) => entry.competitionId === competition.id);
   const hosts = new Set(spec && season.id === game.currentSeasonId
-    ? getSummerTournamentHostIds(game, season, spec)
+    ? getTournamentHostIds(game, season, spec)
     : season.tournamentHosts?.[competition.id] ?? []);
 
   if (clubIds.length === 0) {

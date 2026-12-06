@@ -245,4 +245,57 @@ describe('post-tournament national coach review', () => {
     expect(teams[0].headCoachId).toBe('staff:eng');
     expect(teams[1].headCoachId).toBe('staff:fra');
   });
+
+  it('excludes assistant-led alternate-squad regional cups from post-tournament sacking AND tournamentParticipants so routine 20% review still applies', () => {
+    const { state, season, teams, rng } = tournamentGame();
+    const arabCup = makeCompetition({ id: 'competition:fifa-arab-cup', type: 'international_regional' });
+    state.competitions = { [arabCup.id]: arabCup };
+    season.fixtures = [
+      makeFixture({
+        id: 'fixture:arab-1',
+        competitionId: arabCup.id,
+        homeClubId: 'nt:eng',
+        awayClubId: 'nt:fra',
+        isInternational: true,
+        stage: 'group_stage',
+        status: 'completed',
+        matchId: null,
+      }),
+    ];
+    season.continentalStages = { [arabCup.id]: 'complete' };
+    season.competitionClubs = { [arabCup.id]: ['nt:eng', 'nt:fra'] };
+    season.regionalAlternateSquads = { 'nt:eng': ['p:alt:1'], 'nt:fra': ['p:alt:2'] };
+    teams[0].honors = [];
+    teams[1].honors = [];
+
+    // With threshold >= 0.5: post-tournament 0.65 would fire, routine 0.2 does NOT fire.
+    runStaffMarket(state, rng, 'offseason', 7);
+    expect(teams[0].headCoachId).toBe('staff:eng');
+    expect(teams[1].headCoachId).toBe('staff:fra');
+    // Both teams were checked under the routine 0.2 non-participant review (not made immune).
+    expect(rng.chance).toHaveBeenCalledWith(0.2);
+
+    // When a team has NO assistant coach (head coach led the regional cup), post-tournament review still applies.
+    const headLed = tournamentGame();
+    headLed.state.competitions = { [arabCup.id]: arabCup };
+    headLed.season.fixtures = [
+      makeFixture({
+        id: 'fixture:arab-2',
+        competitionId: arabCup.id,
+        homeClubId: 'nt:eng',
+        awayClubId: 'nt:fra',
+        isInternational: true,
+        stage: 'group_stage',
+        status: 'completed',
+        matchId: null,
+      }),
+    ];
+    headLed.season.continentalStages = { [arabCup.id]: 'complete' };
+    headLed.season.competitionClubs = { [arabCup.id]: ['nt:eng', 'nt:fra'] };
+    headLed.season.regionalAlternateSquads = { 'nt:eng': ['p:alt:1'] };
+    headLed.teams[0].assistantCoachId = null;
+    headLed.teams[0].honors = [];
+    runStaffMarket(headLed.state, headLed.rng, 'offseason', 7);
+    expect(headLed.teams[0].headCoachId).not.toBe('staff:eng');
+  });
 });

@@ -136,4 +136,63 @@ describe('getTournamentTeamIds', () => {
     expect(getTournamentTeamIds(game, season, 'competition:wcq-uefa')).toEqual([]);
     expect(getTournamentTeamIds(game, season, 'competition:uefa-euro')).toEqual([]);
   });
+
+  it('previews FIFA Arab Cup entrants in 2025 with host first, suppresses WAFF in 2025, and enables WAFF in 2027', () => {
+    const { game, season } = setup(2025);
+    const arabCountries = [
+      'country:mar', 'country:egy', 'country:alg', 'country:ksa', 'country:qat',
+      'country:tun', 'country:irq', 'country:uae', 'country:jor', 'country:oma',
+      'country:syr', 'country:ple', 'country:bhr', 'country:com', 'country:mtn',
+      'country:lbn', 'country:lby', 'country:sdn', 'country:kuw', 'country:yem',
+      'country:ssd', 'country:dji', 'country:som',
+    ];
+    game.countries = Object.fromEntries(
+      arabCountries.map((cid, idx) => [
+        cid,
+        makeCountry({ id: cid, confederation: idx < 3 || idx === 5 || idx >= 13 && idx !== 15 && idx !== 18 && idx !== 19 ? 'CAF' : 'AFC', fifaRank: idx + 1 }),
+      ]),
+    );
+    game.nationalTeams = Object.fromEntries(
+      arabCountries.map((cid, idx) => {
+        const id = `nt:senior:${cid}`;
+        return [id, { id, countryId: cid, active: true, tier: 'senior', fifaRank: idx + 1 } as NationalTeam];
+      }),
+    );
+    game.competitions['competition:fifa-arab-cup'] = makeCompetition({
+      id: 'competition:fifa-arab-cup',
+      type: 'international_regional',
+    });
+    game.competitions['competition:waff-championship'] = makeCompetition({
+      id: 'competition:waff-championship',
+      type: 'international_regional',
+    });
+    season.tournamentHosts = { 'competition:fifa-arab-cup': ['nt:senior:country:qat'] };
+
+    // Before draw in 2025: all 23 entrants listed with host Qatar first; WAFF is empty (suppressed).
+    const arabPreview = getTournamentTeamIds(game, season, 'competition:fifa-arab-cup');
+    expect(arabPreview).toHaveLength(23);
+    expect(arabPreview[0]).toBe('nt:senior:country:qat');
+    expect(getTournamentTeamIds(game, season, 'competition:waff-championship')).toEqual([]);
+
+    // Once drawn: returns the 16 group-stage finalists.
+    season.tournamentDraws = {
+      'competition:fifa-arab-cup': {
+        hosts: ['nt:senior:country:qat'],
+        groups: {
+          A: arabCountries.slice(0, 4).map((c) => `nt:senior:${c}`),
+          B: arabCountries.slice(4, 8).map((c) => `nt:senior:${c}`),
+          C: arabCountries.slice(8, 12).map((c) => `nt:senior:${c}`),
+          D: arabCountries.slice(12, 16).map((c) => `nt:senior:${c}`),
+        },
+      },
+    };
+    expect(getTournamentTeamIds(game, season, 'competition:fifa-arab-cup')).toHaveLength(16);
+
+    // In 2027 (non-Arab-Cup odd season): WAFF is active and Arab Cup is empty.
+    const season2027 = makeSeason({ id: 'season:2027-28', year: 2027 });
+    game.seasons = [season2027];
+    game.currentSeasonId = season2027.id;
+    expect(getTournamentTeamIds(game, season2027, 'competition:fifa-arab-cup')).toEqual([]);
+    expect(getTournamentTeamIds(game, season2027, 'competition:waff-championship')).toHaveLength(12);
+  });
 });

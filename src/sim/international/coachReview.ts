@@ -25,6 +25,14 @@ export function reviewNationalCoachesInWindow(
   const departing = new Map<NationalTeamId, Staff>();
   const tournamentParticipants = new Set<NationalTeamId>();
   const tournamentFixtures = new Map<string, typeof season.fixtures>();
+  const isAssistantLedRegional = (compType: string | undefined, teamId: NationalTeamId): boolean => {
+    if (compType !== 'international_regional') return false;
+    if ((season.regionalAlternateSquads?.[teamId]?.length ?? 0) === 0) return false;
+    const nt = state.nationalTeams?.[teamId];
+    const assistant = nt?.assistantCoachId ? state.staff[nt.assistantCoachId] : undefined;
+    return Boolean(assistant && !assistant.retired);
+  };
+
   for (const fixture of season.fixtures) {
     const comp = state.competitions[fixture.competitionId];
     const type = comp?.type;
@@ -33,8 +41,12 @@ export function reviewNationalCoachesInWindow(
       || comp?.format === 'u20_qualifier'
       || comp?.format === 'international_friendly'
     ) continue;
-    tournamentParticipants.add(fixture.homeClubId);
-    tournamentParticipants.add(fixture.awayClubId);
+    if (!isAssistantLedRegional(type, fixture.homeClubId)) {
+      tournamentParticipants.add(fixture.homeClubId);
+    }
+    if (!isAssistantLedRegional(type, fixture.awayClubId)) {
+      tournamentParticipants.add(fixture.awayClubId);
+    }
     const fixtures = tournamentFixtures.get(fixture.competitionId) ?? [];
     fixtures.push(fixture);
     tournamentFixtures.set(fixture.competitionId, fixtures);
@@ -72,7 +84,8 @@ export function reviewNationalCoachesInWindow(
       || (type === 'international_tournament' && competitionId !== 'competition:fifa-world-cup');
 
     for (const teamId of [...participants].sort()) {
-      // Head coach managed the World Cup while the assistant led the overlapping regional/continental cup.
+      // Head coach did not lead an assistant-managed regional alternate-squad cup or a cup overlapping the World Cup.
+      if (isAssistantLedRegional(type, teamId)) continue;
       if (isNonWcSeniorCup && wcParticipants.has(teamId)) continue;
       const team = state.nationalTeams[teamId];
       if (!team) continue;

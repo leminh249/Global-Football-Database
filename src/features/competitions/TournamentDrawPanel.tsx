@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ClubLogo, NationalTeamLogo } from '../../components/domain';
 import type { Competition, GameState, Season } from '../../domain/types';
-import { getSummerTournamentsForYear } from '../../sim/international';
+import { getMidseasonTournamentsForYear, getSummerTournamentsForYear } from '../../sim/international';
 import { getClubDisplay, getCountryDisplay, getTeamHref } from '../display';
 
 export interface TournamentDrawPanelProps {
@@ -20,6 +20,20 @@ export function TournamentDrawPanel({ game, season, competition }: TournamentDra
       return (
         <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
           Club World Cup draw: available at the start of the {nextYear} off-season after continental qualification is complete.
+        </p>
+      );
+    }
+    const midseasonSpec = getMidseasonTournamentsForYear(season.year).find(
+      (spec) => spec.competitionId === competition.id,
+    );
+    const isMidseasonDrawn = Boolean(midseasonSpec) || competition.id === 'competition:fifa-arab-cup';
+    if (isMidseasonDrawn) {
+      const seasonLabel = `${season.year}–${String((season.year + 1) % 100).padStart(2, '0')}`;
+      return (
+        <p className="rounded-xl border border-dashed border-[var(--border)] px-4 py-10 text-center text-sm text-[var(--muted)]">
+          {midseasonSpec
+            ? 'Draw will be revealed after the late-November qualifying play-offs.'
+            : `No ${competition.name} is scheduled for the ${seasonLabel} season.`}
         </p>
       );
     }

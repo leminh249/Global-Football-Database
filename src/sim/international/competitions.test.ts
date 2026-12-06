@@ -5,6 +5,7 @@ import { gameStateSchema, parseGameStateFast } from '../../domain/schema';
 import { makeFixture, makeGameState, makePlayer, makeSeason } from '../../test/fixtures';
 import { buildDomesticSlots } from '../schedule/domestic';
 import {
+  getMidseasonTournamentsForYear,
   getSummerTournamentsForYear,
   INTERNATIONAL_COMPETITIONS,
   isDrawnTournament,
@@ -18,14 +19,17 @@ import {
 import { registerInternationalCompetitions } from './index';
 
 describe('sim/international/competitions & FIFA Days calendar', () => {
-  it('maps multi-year summer tournaments accurately across 2026-2030', () => {
-    const y2026 = getSummerTournamentsForYear(2026).map((t) => t.competitionId);
-    expect(y2026).toContain('competition:fifa-world-cup');
-    expect(y2026).toContain('competition:aff-championship');
-    expect(y2026).toContain('competition:waff-championship');
-    expect(y2026).toContain('competition:saff-championship');
-    expect(y2026).not.toContain('competition:afc-asian-cup');
-    expect(y2026).not.toContain('competition:fifa-u20-world-cup');
+  it('maps multi-year summer tournaments accurately across 2026-2030 without regional cups', () => {
+    const y2026 = getSummerTournamentsForYear(2026);
+    const y2026Ids = y2026.map((t) => t.competitionId);
+    expect(y2026Ids).toContain('competition:fifa-world-cup');
+    expect(y2026.some((t) => t.kind === 'regional')).toBe(false);
+    expect(y2026Ids).not.toContain('competition:aff-championship');
+    expect(y2026Ids).not.toContain('competition:waff-championship');
+    expect(y2026Ids).not.toContain('competition:saff-championship');
+    expect(y2026Ids).not.toContain('competition:fifa-arab-cup');
+    expect(y2026Ids).not.toContain('competition:afc-asian-cup');
+    expect(y2026Ids).not.toContain('competition:fifa-u20-world-cup');
 
     const y2027 = getSummerTournamentsForYear(2027).map((t) => t.competitionId);
     expect(y2027).toContain('competition:afc-asian-cup');
@@ -35,11 +39,12 @@ describe('sim/international/competitions & FIFA Days calendar', () => {
     expect(y2027).not.toContain('competition:fifa-world-cup');
     expect(y2027).not.toContain('competition:aff-championship');
 
-    const y2028 = getSummerTournamentsForYear(2028).map((t) => t.competitionId);
-    expect(y2028).toContain('competition:uefa-euro');
-    expect(y2028).toContain('competition:conmebol-copa-america');
-    expect(y2028).toContain('competition:ofc-nations-cup');
-    expect(y2028).toContain('competition:aff-championship');
+    const y2028 = getSummerTournamentsForYear(2028);
+    const y2028Ids = y2028.map((t) => t.competitionId);
+    expect(y2028Ids).toContain('competition:uefa-euro');
+    expect(y2028Ids).toContain('competition:conmebol-copa-america');
+    expect(y2028Ids).toContain('competition:ofc-nations-cup');
+    expect(y2028.some((t) => t.kind === 'regional')).toBe(false);
 
     const y2029 = getSummerTournamentsForYear(2029).map((t) => t.competitionId);
     expect(y2029).toContain('competition:caf-afcon');
@@ -357,5 +362,87 @@ describe('sim/international/competitions & FIFA Days calendar', () => {
     });
     expect(gameStateSchema.safeParse(state).success).toBe(true);
     expect(parseGameStateFast(state)).not.toBeNull();
+  });
+
+  it('registers FIFA Arab Cup with 23 Arab nations (12 AFC + 11 CAF), drawn status, and legacy save compatibility', () => {
+    const countriesById = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const arabMembers = REGIONAL_MEMBERSHIP.arab;
+    expect(arabMembers).toHaveLength(23);
+    expect(new Set(arabMembers).size).toBe(23);
+    let afc = 0;
+    let caf = 0;
+    for (const id of arabMembers) {
+      const country = countriesById[id];
+      expect(country, `missing country ${id}`).toBeDefined();
+      if (country.confederation === 'AFC') afc += 1;
+      if (country.confederation === 'CAF') caf += 1;
+    }
+    expect(afc).toBe(12);
+    expect(caf).toBe(11);
+
+    const arabCup = INTERNATIONAL_COMPETITIONS.find((c) => c.id === 'competition:fifa-arab-cup');
+    expect(arabCup).toEqual(expect.objectContaining({
+      id: 'competition:fifa-arab-cup',
+      name: 'FIFA Arab Cup',
+      shortName: 'Arab Cup',
+      type: 'international_regional',
+      countryId: null,
+      tier: 2,
+      teamCount: 16,
+      format: 'group_knockout',
+      logo: '/assets/competitions/fifa-arab-cup.svg',
+    }));
+    expect(isDrawnTournament('competition:fifa-arab-cup')).toBe(true);
+    expect(isInternationalCompetition(arabCup)).toBe(true);
+
+    // Legacy save missing competition:fifa-arab-cup auto-registers on load and passes fast schema parse.
+    const season = makeSeason({ id: 'season:2025-26', year: 2025 });
+    const legacyState = makeGameState({ seasons: [season], currentSeasonId: season.id, competitions: {} });
+    registerInternationalCompetitions(legacyState);
+    expect(legacyState.competitions['competition:fifa-arab-cup']).toBeDefined();
+    expect(parseGameStateFast(legacyState)).not.toBeNull();
+  });
+
+  it('schedules FIFA Arab Cup quadrennially in mid-season (suppressing WAFF) and other regional cups every odd season', () => {
+    const y2025 = getMidseasonTournamentsForYear(2025);
+    const y2025Ids = y2025.map((s) => s.competitionId);
+    expect(y2025Ids).toContain('competition:fifa-arab-cup');
+    expect(y2025Ids).not.toContain('competition:waff-championship');
+    expect(y2025Ids).toEqual(expect.arrayContaining([
+      'competition:aff-championship',
+      'competition:saff-championship',
+      'competition:eaff-e1-championship',
+      'competition:cafa-nations-cup',
+    ]));
+    const arabSpec = y2025.find((s) => s.competitionId === 'competition:fifa-arab-cup');
+    expect(arabSpec).toEqual(expect.objectContaining({
+      kind: 'regional',
+      regionalZone: 'arab',
+      targetTeams: 16,
+      groupSize: 4,
+      hasThirdPlace: true,
+      hasPreliminaryPlayoff: true,
+      startWeek: 17,
+    }));
+
+    expect(getMidseasonTournamentsForYear(2026)).toEqual([]);
+    expect(getMidseasonTournamentsForYear(2028)).toEqual([]);
+
+    const y2027 = getMidseasonTournamentsForYear(2027);
+    const y2027Ids = y2027.map((s) => s.competitionId);
+    expect(y2027Ids).toContain('competition:waff-championship');
+    expect(y2027Ids).not.toContain('competition:fifa-arab-cup');
+    expect(y2027.find((s) => s.competitionId === 'competition:waff-championship')?.startWeek).toBe(18);
+    expect(y2027Ids).toEqual(expect.arrayContaining([
+      'competition:aff-championship',
+      'competition:saff-championship',
+      'competition:eaff-e1-championship',
+      'competition:cafa-nations-cup',
+    ]));
+
+    expect(getMidseasonTournamentsForYear(2029).map((s) => s.competitionId)).toContain('competition:fifa-arab-cup');
+    expect(getMidseasonTournamentsForYear(2029).map((s) => s.competitionId)).not.toContain('competition:waff-championship');
+    expect(getMidseasonTournamentsForYear(2033).map((s) => s.competitionId)).toContain('competition:fifa-arab-cup');
+    expect(getMidseasonTournamentsForYear(2033).map((s) => s.competitionId)).not.toContain('competition:waff-championship');
   });
 });

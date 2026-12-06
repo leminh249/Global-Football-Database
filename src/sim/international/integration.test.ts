@@ -30,6 +30,8 @@ describe('sim/international end-to-end integration', () => {
     expect(state.competitions['competition:fifa-world-cup']).toBeDefined();
     expect(state.competitions['competition:fifa-u20-world-cup']).toBeDefined();
     expect(state.competitions['competition:aff-championship']).toBeDefined();
+    expect(state.competitions['competition:fifa-arab-cup']).toBeDefined();
+    expect(currentSeason(state).tournamentHosts?.['competition:fifa-arab-cup']).toHaveLength(1);
   }, 20000);
 
   it('simulates FIFA Days, updates live FIFA Rankings, and completes 2026 World Cup in offseason', () => {
@@ -51,6 +53,29 @@ describe('sim/international end-to-end integration', () => {
     const season = state.seasons[0];
     const completedIntl = season.fixtures.filter((f) => f.isInternational && f.status === 'completed');
     expect(completedIntl.length).toBeGreaterThan(50);
+
+    // FIFA Arab Cup ran mid-season (Weeks 17-22), suppressed WAFF, and completed with honors dated 2025.
+    expect(season.continentalStages['competition:fifa-arab-cup']).toBe('complete');
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:waff-championship')).toHaveLength(0);
+    const arabFinal = season.fixtures.find(
+      (f) => f.competitionId === 'competition:fifa-arab-cup' && f.stage === 'final',
+    );
+    expect(arabFinal?.status).toBe('completed');
+    expect(arabFinal?.week).toBe(22);
+    const arabWinners = Object.values(state.nationalTeams!).filter((t) =>
+      t.honors.some((h) => h.competitionId === 'competition:fifa-arab-cup' && h.placement === 'winner' && h.year === 2025),
+    );
+    expect(arabWinners).toHaveLength(1);
+
+    // Other mid-season regional cups (AFF, SAFF, EAFF, CAFA) completed in regular season (Weeks 18-24).
+    for (const cid of [
+      'competition:aff-championship',
+      'competition:saff-championship',
+      'competition:eaff-e1-championship',
+      'competition:cafa-nations-cup',
+    ]) {
+      expect(season.continentalStages[cid], `mid-season ${cid} completed`).toBe('complete');
+    }
 
     // At least several active senior nations changed FIFA points
     const changedPoints = Object.values(state.nationalTeams!).filter(

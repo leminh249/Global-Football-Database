@@ -2,6 +2,7 @@ import { loadClubs, loadCompetitions } from '../data/seedData';
 import { assertReferentialIntegrity, parseGameStateFast } from '../domain/schema';
 import type { CountryId, GameState } from '../domain/types';
 import { INTERNATIONAL_COMPETITIONS } from '../sim/international/competitions';
+import { registerInternationalCompetitions } from '../sim/international/index';
 import { normalizeCareerDisplayNames } from './personNames';
 
 let builtinClubLogos: Map<string, string | null> | null = null;
@@ -84,6 +85,9 @@ export function validateCareer(value: unknown): GameState | null {
   }
   normalizeCareerDisplayNames(parsed);
   repairDroppedResidencyNaturalizations(parsed);
+  if (parsed.nationalTeams && Object.keys(parsed.nationalTeams).length > 0) {
+    registerInternationalCompetitions(parsed);
+  }
   refreshBuiltinLogos(parsed);
   return parsed;
 }

@@ -328,6 +328,7 @@ export function KnockoutBracket({
     || competition?.type === 'cup'
     || competition?.type === 'domestic_cup'
     || competition?.type === 'international_tournament'
+    || (competition?.type === 'international_regional' && competition.id !== 'competition:aff-championship')
     || (competition?.type === 'international_u20' && competition?.format !== 'u20_qualifier');
   const isNationsLeague = competition?.type === 'international_nations_league';
   const ruleCopy = isNationsLeague
@@ -338,6 +339,7 @@ export function KnockoutBracket({
   const emptyCopy = isPlayoffComp
     ? 'Play-off fixtures appear after the confederation qualifiers conclude.'
     : competition?.type === 'international_tournament'
+      || competition?.type === 'international_regional'
       || competition?.type === 'international_u20'
       || isNationsLeague
       ? 'Knockout fixtures appear after the group stage.'

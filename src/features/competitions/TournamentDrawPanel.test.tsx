@@ -127,6 +127,36 @@ describe('TournamentDrawPanel', () => {
 
     expect(screen.getByText(/No FIFA World Cup is scheduled for summer 2027/i)).toBeTruthy();
   });
+
+  it('shows mid-season pending and off-cycle messages for FIFA Arab Cup before the draw', () => {
+    const { game, season } = drawState(false);
+    const arabCup = makeCompetition({
+      id: 'competition:fifa-arab-cup',
+      name: 'FIFA Arab Cup',
+      type: 'international_regional',
+    });
+    game.competitions[arabCup.id] = arabCup;
+    season.year = 2025;
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <TournamentDrawPanel game={game} season={season} competition={arabCup} />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByText('Draw will be revealed after the late-November qualifying play-offs.'),
+    ).toBeTruthy();
+
+    season.year = 2026;
+    rerender(
+      <MemoryRouter>
+        <TournamentDrawPanel game={game} season={{ ...season }} competition={arabCup} />
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getByText(/No FIFA Arab Cup is scheduled for the 2026–27 season/i),
+    ).toBeTruthy();
+  });
 });
 
 describe('getFixtureVenueLabel', () => {

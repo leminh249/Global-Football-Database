@@ -2,7 +2,7 @@
 import { assertReferentialIntegrity } from '../domain/schema';
 import type { GameState, WorldTemplate } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
-import { ensureInternationalState } from '../sim/international';
+import { ensureInternationalState, registerInternationalCompetitions } from '../sim/international';
 import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
 import {
@@ -326,6 +326,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ status: 'simulating', error: null });
       try {
         const normalized = normalizeCareerDisplayNames(career);
+        if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
+          registerInternationalCompetitions(normalized);
+        }
         const user = useAuthStore.getState().user;
         await saveWorld(worldId, worldName, normalized);
         if (user) await setWorldCreatedBy(worldId, user.id);
@@ -484,6 +487,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       set({ status: 'simulating', error: null });
       try {
         const normalized = normalizeCareerDisplayNames(career);
+        if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
+          registerInternationalCompetitions(normalized);
+        }
         const worldId = get().currentWorldId ?? newWorldId();
         const user = useAuthStore.getState().user;
         await persistWorld(normalized, { worldId, creatorUserId: user?.id });

@@ -8,7 +8,7 @@ import type {
 } from '../../domain/types';
 import type { Rng } from '../rng';
 
-export type RegionalZone = 'aff' | 'waff' | 'saff' | 'eaff' | 'cafa';
+export type RegionalZone = 'aff' | 'waff' | 'saff' | 'eaff' | 'cafa' | 'arab';
 
 export const REGIONAL_MEMBERSHIP: Record<RegionalZone, readonly CountryId[]> = {
   aff: [
@@ -32,6 +32,16 @@ export const REGIONAL_MEMBERSHIP: Record<RegionalZone, readonly CountryId[]> = {
   cafa: [
     'country:irn', 'country:uzb', 'country:tjk', 'country:kgz', 'country:tkm',
     'country:afg',
+  ],
+  arab: [
+    // AFC (12)
+    'country:bhr', 'country:irq', 'country:jor', 'country:kuw', 'country:lbn',
+    'country:oma', 'country:ple', 'country:qat', 'country:ksa', 'country:syr',
+    'country:uae', 'country:yem',
+    // CAF (11)
+    'country:alg', 'country:com', 'country:dji', 'country:egy', 'country:lby',
+    'country:mtn', 'country:mar', 'country:som', 'country:ssd', 'country:sdn',
+    'country:tun',
   ],
 };
 
@@ -436,6 +446,17 @@ export const INTERNATIONAL_COMPETITIONS: readonly Competition[] = [
     format: 'group_knockout',
   },
   {
+    id: 'competition:fifa-arab-cup',
+    name: 'FIFA Arab Cup',
+    shortName: 'Arab Cup',
+    type: 'international_regional',
+    countryId: null,
+    tier: 2,
+    logo: '/assets/competitions/fifa-arab-cup.svg',
+    teamCount: 16,
+    format: 'group_knockout',
+  },
+  {
     id: 'competition:wcq-uefa',
     name: 'World Cup Qualifiers (UEFA)',
     shortName: 'WCQ UEFA',
@@ -576,7 +597,7 @@ export function pickHostIds(pool: readonly NationalTeam[], rng: Rng): NationalTe
   return rng.shuffle(top).slice(0, count).map((team) => team.id);
 }
 
-export interface SummerTournamentSpec {
+export interface TournamentSpec {
   competitionId: CompetitionId;
   kind: 'world_cup' | 'continental' | 'regional' | 'u20_world_cup' | 'u20_continental';
   confederation?: Confederation;
@@ -586,10 +607,84 @@ export interface SummerTournamentSpec {
   twoLeggedKnockout?: boolean;
   roundRobinOnly?: boolean;
   hasThirdPlace?: boolean;
+  hasPreliminaryPlayoff?: boolean;
+  startWeek?: number;
   allowGuestsFrom?: Confederation;
 }
 
-export function getSummerTournamentsForYear(summerYear: number): SummerTournamentSpec[] {
+export type SummerTournamentSpec = TournamentSpec;
+
+export function getMidseasonTournamentsForYear(seasonYear: number): TournamentSpec[] {
+  // Mid-season regional cups run on odd seasons (when Nations League is inactive).
+  if (seasonYear % 2 !== 1) return [];
+
+  const specs: TournamentSpec[] = [];
+  const isArabCupYear = ((seasonYear % 4) + 4) % 4 === 1;
+
+  if (isArabCupYear) {
+    specs.push({
+      competitionId: 'competition:fifa-arab-cup',
+      kind: 'regional',
+      regionalZone: 'arab',
+      targetTeams: 16,
+      groupSize: 4,
+      hasThirdPlace: true,
+      hasPreliminaryPlayoff: true,
+      startWeek: 17,
+    });
+  } else {
+    specs.push({
+      competitionId: 'competition:waff-championship',
+      kind: 'regional',
+      regionalZone: 'waff',
+      targetTeams: 12,
+      groupSize: 4,
+      startWeek: 18,
+    });
+  }
+
+  specs.push(
+    {
+      competitionId: 'competition:aff-championship',
+      kind: 'regional',
+      regionalZone: 'aff',
+      targetTeams: 10,
+      groupSize: 5,
+      twoLeggedKnockout: true,
+      startWeek: 18,
+    },
+    {
+      competitionId: 'competition:saff-championship',
+      kind: 'regional',
+      regionalZone: 'saff',
+      targetTeams: 8,
+      groupSize: 4,
+      startWeek: 18,
+    },
+    {
+      competitionId: 'competition:eaff-e1-championship',
+      kind: 'regional',
+      regionalZone: 'eaff',
+      targetTeams: 4,
+      groupSize: 4,
+      roundRobinOnly: true,
+      startWeek: 18,
+    },
+    {
+      competitionId: 'competition:cafa-nations-cup',
+      kind: 'regional',
+      regionalZone: 'cafa',
+      targetTeams: 6,
+      groupSize: 3,
+      hasThirdPlace: true,
+      startWeek: 18,
+    },
+  );
+
+  return specs;
+}
+
+export function getSummerTournamentsForYear(summerYear: number): TournamentSpec[] {
   const specs: SummerTournamentSpec[] = [];
 
   if (summerYear % 4 === 2) {
@@ -667,8 +762,8 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
     );
   }
 
-  // Regional AFC sub-confederation cups and continental youth U-19/U-20 championships
-  // (which serve as qualifiers for the next odd-year FIFA U-20 World Cup) run on even years.
+  // Continental youth U-19/U-20 championships (which serve as qualifiers for the next
+  // odd-year FIFA U-20 World Cup) run on even summer years. Regional senior cups run mid-season.
   if (summerYear % 2 === 0) {
     specs.push(
       {
@@ -719,44 +814,6 @@ export function getSummerTournamentsForYear(summerYear: number): SummerTournamen
         groupSize: 4,
         hasThirdPlace: true,
       },
-      {
-        competitionId: 'competition:aff-championship',
-        kind: 'regional',
-        regionalZone: 'aff',
-        targetTeams: 10,
-        groupSize: 5,
-        twoLeggedKnockout: true,
-      },
-      {
-        competitionId: 'competition:waff-championship',
-        kind: 'regional',
-        regionalZone: 'waff',
-        targetTeams: 12,
-        groupSize: 4,
-      },
-      {
-        competitionId: 'competition:saff-championship',
-        kind: 'regional',
-        regionalZone: 'saff',
-        targetTeams: 8,
-        groupSize: 4,
-      },
-      {
-        competitionId: 'competition:eaff-e1-championship',
-        kind: 'regional',
-        regionalZone: 'eaff',
-        targetTeams: 4,
-        groupSize: 4,
-        roundRobinOnly: true,
-      },
-      {
-        competitionId: 'competition:cafa-nations-cup',
-        kind: 'regional',
-        regionalZone: 'cafa',
-        targetTeams: 6,
-        groupSize: 3,
-        hasThirdPlace: true,
-      },
     );
   }
 
@@ -768,6 +825,7 @@ export const DRAWN_TOURNAMENT_IDS: ReadonlySet<CompetitionId> = new Set([
     .filter((c) => c.type === 'international_tournament')
     .map((c) => c.id),
   'competition:fifa-u20-world-cup',
+  'competition:fifa-arab-cup',
 ]);
 
 export function isDrawnTournament(competitionId: CompetitionId): boolean {

@@ -8,7 +8,7 @@ import {
 } from './competitions';
 import { initializeNationsLeagueForSeason } from './nationsLeague';
 import { initializeWorldCupQualifiersForSeason } from './qualifiers';
-import { ensureSummerTournamentHosts } from './tournaments';
+import { ensureMidseasonTournamentHosts, ensureSummerTournamentHosts } from './tournaments';
 import { bootstrapNationalTeams } from './squads';
 import { ensureNationalTeamStaff } from './staff';
 import { initializeU20QualifiersForSeason } from './u20Qualifiers';
@@ -63,6 +63,7 @@ export function ensureInternationalState(state: GameState): void {
     createRng(`${state.seed}:${season.id}:nations-league`),
   );
   ensureSummerTournamentHosts(state, season);
+  ensureMidseasonTournamentHosts(state, season);
 }
 
 export function buildNationalTeamClubAdapter(
@@ -160,10 +161,18 @@ export {
   type NationsLeagueTier,
 } from './nationsLeague';
 export {
-  initializeSummerTournaments,
+  advanceMidseasonTournamentStages,
   advanceSummerTournamentStages,
   buildRegionalAlternateSquadsForSeason,
+  ensureMidseasonTournamentHosts,
+  ensureSummerTournamentHosts,
+  getSummerTournamentHostIds,
+  getTournamentHostIds,
+  initializeMidseasonTournaments,
+  initializeSummerTournaments,
+  resolveArabCupDefendingChampion,
   revealSummerTournamentDraws,
+  selectArabCupHost,
 } from './tournaments';
 export {
   advanceU20Qualifiers,
@@ -178,11 +187,15 @@ export {
   INTERNATIONAL_COMPETITIONS,
   isDrawnTournament,
   isInternationalCompetition,
+  getMidseasonTournamentsForYear,
   getSummerTournamentsForYear,
   NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
+  REGIONAL_MEMBERSHIP,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
   U20_WORLD_CUP_SLOTS,
   U20Q_COMPETITION_BY_CONFEDERATION,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
+  type SummerTournamentSpec,
+  type TournamentSpec,
 } from './competitions';

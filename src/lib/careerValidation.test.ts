@@ -142,4 +142,36 @@ describe('validateCareer', () => {
     expect(validated!.players[dualNational.id].secondNationalityId).toBe(tha.id);
     expect(validated!.players[dualNational.id].naturalized).toBe(false);
   });
+
+  it('auto-registers missing international competitions (including FIFA Arab Cup) when loading a legacy career with nationalTeams', () => {
+    const career = validCareer('legacy-intl');
+    career.nationalTeams = {
+      'nt:senior:country:eng': {
+        id: 'nt:senior:country:eng',
+        countryId: 'country:eng',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1700,
+        fifaRank: 5,
+        previousFifaRank: 5,
+        strengthTier: 'strong',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+    };
+    delete career.competitions['competition:fifa-arab-cup'];
+
+    const validated = validateCareer(career);
+    expect(validated).not.toBeNull();
+    expect(validated!.competitions['competition:fifa-arab-cup']).toEqual(
+      expect.objectContaining({
+        id: 'competition:fifa-arab-cup',
+        name: 'FIFA Arab Cup',
+        type: 'international_regional',
+      }),
+    );
+  });
 });
