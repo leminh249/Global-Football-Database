@@ -74,7 +74,7 @@ describe('generateReferees', () => {
       '101+': { totalRefs: 0, countryCount: 0 },
     };
 
-    const seeds = Array.from({ length: 20 }, (_, i) => `seed-${i}`);
+    const seeds = Array.from({ length: 60 }, (_, i) => `seed-${i}`);
     for (const seed of seeds) {
       const runRefs = generateReferees(240, { countries: countryMap, namePools, rng: createRng(seed) });
       const counts = new Map<string, number>();
