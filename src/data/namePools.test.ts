@@ -7,11 +7,11 @@ describe('lightweight name pool loader', () => {
     expect(loadFromLightweight()).toEqual(loadFromSeed());
   });
 
-  it('has at least 40 unique non-empty first and last names for every one of the 211 countries', () => {
+  it('has at least 50 unique given names and 40 surnames for each of the 211 countries', () => {
     const pools = Object.values(loadFromSeed());
     expect(pools).toHaveLength(211);
     for (const pool of pools) {
-      expect(pool.firstNames.length, `${pool.countryId} firstNames`).toBeGreaterThanOrEqual(40);
+      expect(pool.firstNames.length, `${pool.countryId} firstNames`).toBeGreaterThanOrEqual(50);
       expect(pool.lastNames.length, `${pool.countryId} lastNames`).toBeGreaterThanOrEqual(40);
 
       const seenFirst = new Set<string>();

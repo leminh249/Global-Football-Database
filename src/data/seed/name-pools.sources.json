@@ -1,0 +1,1768 @@
+{
+  "reviewedOn": "2026-12-06",
+  "targetMinimumGivenNames": 50,
+  "policy": "Add general male given names (including names with established male usage in gender-neutral naming traditions), selected by each country's languages and culture. Preserve all existing name components, surnames, name order and middle names. No football roster sources are used for this expansion.",
+  "sourceNotes": "Sources include government birth/name statistics, language teaching material and general name dictionaries. Community-contributed and secondary references are identified in country notes; these are not claims of population-wide frequency or exhaustive cultural representation. Only individual name spellings are recorded, not copyrighted definitions.",
+  "countries": [
+    {
+      "countryId": "country:afg",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/pashto"
+      ],
+      "note": "Established masculine Pashto names, including complete compound given names.",
+      "country": "Afghanistan",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Akbar",
+        "Amanullah",
+        "Asadullah",
+        "Ayub",
+        "Bismillah"
+      ]
+    },
+    {
+      "countryId": "country:alb",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/albanian/display/ultracompact"
+      ],
+      "note": "Established masculine names in Albanian usage, including both Albanian-origin and adopted names.",
+      "country": "Albania",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Adem",
+        "Admir",
+        "Afrim",
+        "Agron",
+        "Alban",
+        "Alfred",
+        "Alket"
+      ]
+    },
+    {
+      "countryId": "country:and",
+      "sources": [
+        "https://www.behindthename.com/names/usage/catalan"
+      ],
+      "note": "Catalan masculine forms appropriate to Andorra's Catalan naming tradition.",
+      "country": "Andorra",
+      "confederation": "UEFA",
+      "previousCount": 48,
+      "addedNames": [
+        "Joaquim",
+        "Ramon"
+      ]
+    },
+    {
+      "countryId": "country:arm",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/armenian/display/compact"
+      ],
+      "note": "Armenian masculine names; distinct given names rather than alternative transliterations of existing entries.",
+      "country": "Armenia",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Ararat",
+        "Arayik",
+        "Aren",
+        "Armen",
+        "Artashes",
+        "Galust",
+        "Garegin"
+      ]
+    },
+    {
+      "countryId": "country:asa",
+      "sources": [
+        "https://en.wikibooks.org/wiki/Writing_Adolescent_Fiction/Character_names/Samoan",
+        "https://theculturalatlas.org/samoan-culture/samoan-culture-naming",
+        "https://efkas.org/wp-content/uploads/2025/05/2.Mati_Aperila2025.pdf"
+      ],
+      "note": "Samoan-language boys' names, appropriate to American Samoa's Samoan-speaking population. The naming reference lists all seven as boys' names; Cultural Atlas explains the use of biblical names, and the American Samoan church publication independently attests Mose. These are established distinct given names, not spelling variants of one another.",
+      "country": "American Samoa",
+      "confederation": "OFC",
+      "previousCount": 43,
+      "addedNames": [
+        "Ioane",
+        "Isaia",
+        "Mataio",
+        "Mose",
+        "Maleko",
+        "Setefano",
+        "Ionatana"
+      ]
+    },
+    {
+      "countryId": "country:aze",
+      "sources": [
+        "https://www.behindthename.com/names/usage/azerbaijani"
+      ],
+      "note": "Masculine Azerbaijani usage; native Latin-alphabet letters retained where supplied by the dictionary.",
+      "country": "Azerbaijan",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Abbas",
+        "Abdulla",
+        "Adəm",
+        "Ağa",
+        "Əhməd",
+        "Əkbər",
+        "Akif"
+      ]
+    },
+    {
+      "countryId": "country:ban",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/bengali",
+        "https://www.behindthename.com/names/usage/malay"
+      ],
+      "note": "The dictionary explicitly identifies Bengali masculine usage; its Harun entry also includes Bengali.",
+      "country": "Bangladesh",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Shafiq",
+        "Shahid",
+        "Shahin",
+        "Shamsuddin",
+        "Harun"
+      ]
+    },
+    {
+      "countryId": "country:bdi",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "Established French-language Christian given names, used alongside Kirundi names.",
+      "country": "Burundi",
+      "confederation": "CAF",
+      "previousCount": 47,
+      "addedNames": [
+        "Jean",
+        "Jean-Paul",
+        "Joseph"
+      ]
+    },
+    {
+      "countryId": "country:ben",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "Francophone male given names, suitable for Benin's French-language naming tradition.",
+      "country": "Benin",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Laurent",
+        "Luc",
+        "Philippe",
+        "Vincent"
+      ]
+    },
+    {
+      "countryId": "country:bfa",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "Established West African masculine names, not football roster names.",
+      "country": "Burkina Faso",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mamadou",
+        "Oumar",
+        "Seydou",
+        "Moustapha"
+      ]
+    },
+    {
+      "countryId": "country:bhr",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir",
+        "https://www.behindthename.com/name/ghassan",
+        "https://www.behindthename.com/name/luay/top/netherlands"
+      ],
+      "note": "General Arabic masculine given names suitable for Bahrain; no claim of a country popularity ranking.",
+      "country": "Bahrain",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Akram",
+        "Basim",
+        "Ghassan",
+        "Luay",
+        "Samir"
+      ]
+    },
+    {
+      "countryId": "country:bhu",
+      "sources": [
+        "https://www.behindthename.com/names/usage/bhutanese",
+        "https://texts.mandala.library.virginia.edu/book_pubreader/39441"
+      ],
+      "note": "Bhutanese names are often gender neutral; Jamyang and Kunzang are used by males, Norbu is masculine, and the University of Virginia cultural account identifies Wangda as a male first name.",
+      "country": "Bhutan",
+      "confederation": "AFC",
+      "previousCount": 46,
+      "addedNames": [
+        "Jamyang",
+        "Kunzang",
+        "Norbu",
+        "Wangda"
+      ]
+    },
+    {
+      "countryId": "country:blr",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/belarusian"
+      ],
+      "note": "Dictionary identifies all seven as masculine in Belarusian usage; includes native Belarusian and shared regional forms.",
+      "country": "Belarus",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Artur",
+        "Henadz",
+        "Iosif",
+        "Makar",
+        "Mark",
+        "Piatro",
+        "Ryhor"
+      ]
+    },
+    {
+      "countryId": "country:bot",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/tswana"
+      ],
+      "note": "All explicitly masculine Tswana given names.",
+      "country": "Botswana",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Kgosi",
+        "Modise",
+        "Tau",
+        "Tefo"
+      ]
+    },
+    {
+      "countryId": "country:bru",
+      "sources": [
+        "https://www.behindthename.com/names/usage/malay"
+      ],
+      "note": "Masculine Malay usage; the dictionary explicitly includes Brunei within Malay naming usage.",
+      "country": "Brunei",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Ibrahim",
+        "Idris",
+        "Imran",
+        "Ismail",
+        "Hashim"
+      ]
+    },
+    {
+      "countryId": "country:cam",
+      "sources": [
+        "https://www.behindthename.com/names/usage/khmer"
+      ],
+      "note": "Four masculine Khmer names plus Samnang, an established name shared by men and women.",
+      "country": "Cambodia",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Phirun",
+        "Soth",
+        "Vibol",
+        "Vuthy",
+        "Samnang"
+      ]
+    },
+    {
+      "countryId": "country:cgo",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "French-language masculine given names, appropriate to Francophone Congo.",
+      "country": "Congo",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Laurent",
+        "Luc",
+        "Philippe",
+        "Vincent"
+      ]
+    },
+    {
+      "countryId": "country:cha",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/arabic/display/ultracompact"
+      ],
+      "note": "Arabic masculine given names, appropriate to Chad's Arabic-speaking communities.",
+      "country": "Chad",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hakim",
+        "Salim",
+        "Zaki",
+        "Yunus"
+      ]
+    },
+    {
+      "countryId": "country:cok",
+      "sources": [
+        "https://doczz.net/doc/1522861/an-introduction-to-cook-islands-m%C4%81ori"
+      ],
+      "note": "All four appear under boys' names in the Cook Islands Māori teaching resource I-E-KO-KO!, OHT 2, page 46. Chosen from the specifically Cook Islands Māori list rather than a general Polynesian list. The resource explains that macrons and glottal stops are not generally written in personal names.",
+      "country": "Cook Islands",
+      "confederation": "OFC",
+      "previousCount": 46,
+      "addedNames": [
+        "Ropati",
+        "Tioni",
+        "Tuteru",
+        "Mataio"
+      ]
+    },
+    {
+      "countryId": "country:com",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/arabic/display/ultracompact"
+      ],
+      "note": "Masculine Arabic-origin names appropriate to Comorian Muslim naming traditions.",
+      "country": "Comoros",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hakim",
+        "Salim",
+        "Zaki",
+        "Yunus"
+      ]
+    },
+    {
+      "countryId": "country:cpv",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/portuguese"
+      ],
+      "note": "Portuguese given names used in Lusophone Cape Verde.",
+      "country": "Cape Verde",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Joaquim",
+        "Manuel",
+        "Jorge",
+        "Luís"
+      ]
+    },
+    {
+      "countryId": "country:cta",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "Standard masculine French-language given names, suitable for Francophone Central African Republic.",
+      "country": "Central African Republic",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Laurent",
+        "Luc",
+        "Philippe",
+        "Vincent"
+      ]
+    },
+    {
+      "countryId": "country:cyp",
+      "sources": [
+        "https://www.behindthename.com/names/place/cyprus",
+        "https://www.behindthename.com/name/spyridon",
+        "https://www.behindthename.com/name/theodoros"
+      ],
+      "note": "Greek masculine names extending the existing Greek Cypriot pool; Spyridon is associated with the Cypriot bishop of Tremithus.",
+      "country": "Cyprus",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Anargyros",
+        "Asterios",
+        "Athanasios",
+        "Avraam",
+        "Charilaos",
+        "Spyridon",
+        "Theodoros"
+      ]
+    },
+    {
+      "countryId": "country:dji",
+      "sources": [
+        "https://www.behindthename.com/submit/names/gender/masculine/usage/somali/substring/a",
+        "https://www.behindthename.com/submit/names/usage/african/display/compact/12",
+        "https://www.behindthename.com/submit/names/usage/african/display/compact/14",
+        "https://www.behindthename.com/names/usage/somali"
+      ],
+      "note": "Somali masculine names, for Djibouti's Somali-speaking community; individual names are documented in community-contributed dictionary entries.",
+      "country": "Djibouti",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mahad",
+        "Liban",
+        "Sharmarke",
+        "Warsame"
+      ]
+    },
+    {
+      "countryId": "country:eqg",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/spanish/display/ultracompact"
+      ],
+      "note": "Standard masculine Spanish given names, appropriate to Spanish-speaking Equatorial Guinea.",
+      "country": "Equatorial Guinea",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Javier",
+        "José",
+        "Luis",
+        "Miguel"
+      ]
+    },
+    {
+      "countryId": "country:eri",
+      "sources": [
+        "https://www.behindthename.com/name/yonas/",
+        "https://www.behindthename.com/name/yohannes",
+        "https://en.wikipedia.org/wiki/Yemane",
+        "https://mondonomo.ai/names/tradition/tigrinya"
+      ],
+      "note": "Established Ethiopian/Eritrean male given names, including Tigrinya usage; paternal names in this tradition are also given names.",
+      "country": "Eritrea",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Yonas",
+        "Yohannes",
+        "Yemane",
+        "Tesfay"
+      ]
+    },
+    {
+      "countryId": "country:est",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/estonian/display/ultracompact"
+      ],
+      "note": "Established masculine Estonian usage, including local forms and Finnic names.",
+      "country": "Estonia",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Aarne",
+        "Ahti",
+        "Ain",
+        "Andrus",
+        "Ants",
+        "Arvo",
+        "Endel"
+      ]
+    },
+    {
+      "countryId": "country:eth",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/amharic",
+        "https://www.behindthename.com/submit/names/gender/masculine/usage/amharic"
+      ],
+      "note": "Amharic male given names; Hailemariam is documented in the submitted dictionary.",
+      "country": "Ethiopia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Abera",
+        "Ayele",
+        "Dejen",
+        "Hailemariam"
+      ]
+    },
+    {
+      "countryId": "country:fin",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/finnish/display/compact"
+      ],
+      "note": "Traditional Finnish masculine names from the dictionary's masculine Finnish usage list.",
+      "country": "Finland",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Aarre",
+        "Aatos",
+        "Ahti",
+        "Aimo",
+        "Armas",
+        "Arto",
+        "Arvo"
+      ]
+    },
+    {
+      "countryId": "country:fro",
+      "sources": [
+        "https://www.behindthename.com/name/petur"
+      ],
+      "note": "Faroese masculine form of Peter, explicitly identified as Faroese by the dictionary.",
+      "country": "Faroe Islands",
+      "confederation": "UEFA",
+      "previousCount": 49,
+      "addedNames": [
+        "Petur"
+      ]
+    },
+    {
+      "countryId": "country:gab",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "French-language male given names appropriate to Francophone Gabon.",
+      "country": "Gabon",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Laurent",
+        "Luc",
+        "Philippe",
+        "Vincent"
+      ]
+    },
+    {
+      "countryId": "country:gam",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/african/place/gambia",
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "General West African masculine names, including dictionary usage in The Gambia.",
+      "country": "Gambia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mamadou",
+        "Ousmane",
+        "Moustapha",
+        "Idrissa"
+      ]
+    },
+    {
+      "countryId": "country:geo",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/georgian/display/ultracompact"
+      ],
+      "note": "Established masculine Georgian usage, using the dictionary's Latin transcriptions.",
+      "country": "Georgia",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Andria",
+        "Bidzina",
+        "Dimitri",
+        "Erekle",
+        "Gela",
+        "Ioseb",
+        "Ivane"
+      ]
+    },
+    {
+      "countryId": "country:gib",
+      "sources": [
+        "https://www.gbc.gi/news/thomas-noah-olivia-most-popular-baby-names-2024",
+        "https://www.gbc.gi/news/leo-maya-mia-gibraltars-top-baby-names-2025"
+      ],
+      "note": "Actual boys' names reported by Gibraltar's public broadcaster from government birth-registration information in 2024 and 2025.",
+      "country": "Gibraltar",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Thomas",
+        "Noah",
+        "Leo",
+        "Theo",
+        "Jules",
+        "Thiago",
+        "Logan"
+      ]
+    },
+    {
+      "countryId": "country:gnb",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/portuguese"
+      ],
+      "note": "Portuguese masculine given names used in Lusophone Guinea-Bissau.",
+      "country": "Guinea-Bissau",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Joaquim",
+        "Manuel",
+        "Jorge",
+        "Luís"
+      ]
+    },
+    {
+      "countryId": "country:gui",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "West African Muslim masculine given names.",
+      "country": "Guinea",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mamadou",
+        "Oumar",
+        "Seydou",
+        "Moustapha"
+      ]
+    },
+    {
+      "countryId": "country:gum",
+      "sources": [
+        "https://www.ssa.gov/OACT/babynames/territory/allother2023.html"
+      ],
+      "note": "Male births in the SSA territories grouping that includes Guam, American Samoa, Northern Mariana Islands and US Virgin Islands; this is not a Guam-only popularity ranking.",
+      "country": "Guam",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Elijah",
+        "Ethan",
+        "Jayden",
+        "Liam",
+        "Noah"
+      ]
+    },
+    {
+      "countryId": "country:hkg",
+      "sources": [
+        "https://www.just-think-it.com/sbn/canton-m.htm",
+        "https://opencantonese.org/books/cantonese-life-1/unit-1/lesson-1/1-8-personal-names"
+      ],
+      "note": "Complete Cantonese male given names rather than additional isolated syllables.",
+      "country": "Hong Kong",
+      "confederation": "AFC",
+      "previousCount": 46,
+      "addedNames": [
+        "Chun-Kit",
+        "Ka-Ho",
+        "Hok-Yin",
+        "Tak-Wing"
+      ]
+    },
+    {
+      "countryId": "country:ind",
+      "sources": [
+        "https://www.behindthename.com/name/arun",
+        "https://www.behindthename.com/name/ravi",
+        "https://www.behindthename.com/name/krishna"
+      ],
+      "note": "Widely used names across Indian languages; Krishna is more commonly masculine but also has feminine usage.",
+      "country": "India",
+      "confederation": "AFC",
+      "previousCount": 47,
+      "addedNames": [
+        "Arun",
+        "Ravi",
+        "Krishna"
+      ]
+    },
+    {
+      "countryId": "country:isl",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/icelandic",
+        "https://www.behindthename.com/names/usage/icelandic"
+      ],
+      "note": "Established Icelandic masculine names, retaining the accent in Magnús.",
+      "country": "Iceland",
+      "confederation": "UEFA",
+      "previousCount": 48,
+      "addedNames": [
+        "Gunnar",
+        "Magnús"
+      ]
+    },
+    {
+      "countryId": "country:jor",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir",
+        "https://www.behindthename.com/name/ghassan",
+        "https://www.behindthename.com/name/nadim"
+      ],
+      "note": "General Arabic male given names suitable for Jordan.",
+      "country": "Jordan",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Adel",
+        "Amin",
+        "Bashir",
+        "Ghassan",
+        "Nadim"
+      ]
+    },
+    {
+      "countryId": "country:kaz",
+      "sources": [
+        "https://www.behindthename.com/names/usage/kazakh/display/ultracompact"
+      ],
+      "note": "All seven are marked masculine in Kazakh usage; dictionary Latin forms align with the pool's existing transliterated style.",
+      "country": "Kazakhstan",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Abai",
+        "Abdulla",
+        "Adil",
+        "Ahmet",
+        "Aibar",
+        "Aibek",
+        "Bolat"
+      ]
+    },
+    {
+      "countryId": "country:ken",
+      "sources": [
+        "https://www.behindthename.com/name/hamisi",
+        "https://www.behindthename.com/name/omari",
+        "https://www.behindthename.com/submit/names/usage/swahili/end/i",
+        "https://www.behindthename.com/names/gender/masculine/usage/african/substring/n"
+      ],
+      "note": "Masculine Swahili given names, appropriate to Kenyan Swahili usage.",
+      "country": "Kenya",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hamisi",
+        "Omari",
+        "Rashidi",
+        "Yohana"
+      ]
+    },
+    {
+      "countryId": "country:kgz",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine%2Cunisex/usage/kyrgyz",
+        "https://www.behindthename.com/names/gender/masculine/usage/kyrgyz/origin/kyrgyz"
+      ],
+      "note": "Names explicitly tagged masculine and Kyrgyz in the dictionary.",
+      "country": "Kyrgyzstan",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Adilet",
+        "Abdulla",
+        "Ali",
+        "Alihan",
+        "Taalay"
+      ]
+    },
+    {
+      "countryId": "country:kos",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/albanian/display/ultracompact"
+      ],
+      "note": "Masculine Albanian names appropriate to Kosovo's Albanian naming tradition, which predominates in the existing pool.",
+      "country": "Kosovo",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Adem",
+        "Admir",
+        "Afrim",
+        "Bashkim",
+        "Behar",
+        "Besim",
+        "Bujar"
+      ]
+    },
+    {
+      "countryId": "country:lao",
+      "sources": [
+        "https://www.behindthename.com/names/usage/lao"
+      ],
+      "note": "Established Lao given names; Khamsing is masculine and the others permit male usage.",
+      "country": "Laos",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Kham",
+        "Khamphet",
+        "Khamsing",
+        "Sengphet",
+        "Somchit"
+      ]
+    },
+    {
+      "countryId": "country:lbn",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir",
+        "https://alraidajournal.lau.edu.lb/images/issue063-page012.pdf",
+        "https://www.behindthename.com/name/nadim",
+        "https://www.behindthename.com/name/ghassan"
+      ],
+      "note": "Arabic male names spanning Lebanon's naming traditions; the Lebanese American University journal provides local naming context for Amin, Kamal, Nadim and Samir.",
+      "country": "Lebanon",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Amin",
+        "Kamal",
+        "Nadim",
+        "Samir",
+        "Ghassan"
+      ]
+    },
+    {
+      "countryId": "country:lbr",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/english",
+        "https://forebears.io/liberia/forenames"
+      ],
+      "note": "Established male Christian/English given names, with country-specific usage evidence.",
+      "country": "Liberia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Samuel",
+        "Joseph",
+        "John",
+        "Peter"
+      ]
+    },
+    {
+      "countryId": "country:lby",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/arabic/display/ultracompact"
+      ],
+      "note": "Standard Arabic masculine given names.",
+      "country": "Libya",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hakim",
+        "Salim",
+        "Zaki",
+        "Yunus"
+      ]
+    },
+    {
+      "countryId": "country:les",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/southern-african/origin/sotho",
+        "https://www.behindthename.com/names/gender/masculine/usage/tswana"
+      ],
+      "note": "All masculine Sotho given names; Tefo and Tau are shared with Tswana.",
+      "country": "Lesotho",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Teboho",
+        "Thabo",
+        "Tefo",
+        "Tau"
+      ]
+    },
+    {
+      "countryId": "country:lie",
+      "sources": [
+        "https://www.statistikportal.li/de/aktuelles/zahl-tag/mensch-wie-heisst-du-48249",
+        "https://www.statistikportal.li/de/themen/bevoelkerung/neugeborenennamen"
+      ],
+      "note": "Liechtenstein official statistics identify Michael, Thomas, Martin and Peter as the leading male population names, and Matteo, Leano and Liam as leading boys' birth names in 2025.",
+      "country": "Liechtenstein",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Michael",
+        "Thomas",
+        "Martin",
+        "Peter",
+        "Matteo",
+        "Liam",
+        "Leano"
+      ]
+    },
+    {
+      "countryId": "country:ltu",
+      "sources": [
+        "https://www.behindthename.com/names/usage/lithuanian"
+      ],
+      "note": "Established Lithuanian masculine forms from the usage dictionary.",
+      "country": "Lithuania",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Gediminas",
+        "Jonas",
+        "Juozas",
+        "Kazimieras",
+        "Linas",
+        "Saulius",
+        "Gabrielius"
+      ]
+    },
+    {
+      "countryId": "country:lux",
+      "sources": [
+        "https://forebears.io/luxembourg/forenames",
+        "https://firstnam.es/luxembourg/boy"
+      ],
+      "note": "Country-level forename-frequency data and a male-name list attest these ordinary Luxembourg resident names. Frequency source is secondary, not an official registry.",
+      "country": "Luxembourg",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Marc",
+        "Michel",
+        "Nicolas",
+        "Pascal",
+        "Paul",
+        "Philippe",
+        "René"
+      ]
+    },
+    {
+      "countryId": "country:lva",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/latvian/display/ultracompact"
+      ],
+      "note": "Masculine Latvian forms; these are distinct additions, including a native Latvian name, Dzintars.",
+      "country": "Latvia",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Arvīds",
+        "Augusts",
+        "Boriss",
+        "Bruno",
+        "Dzintars",
+        "Edmunds",
+        "Egils"
+      ]
+    },
+    {
+      "countryId": "country:mac",
+      "sources": [
+        "https://www.just-think-it.com/sbn/canton-m.htm",
+        "https://www.ifla.org/wp-content/uploads/2019/05/assets/cataloguing/pubs/ifla_names_of_persons_chinese_names_2020.pdf"
+      ],
+      "note": "Complete male Cantonese given names, appropriate to Macau's Cantonese-speaking population.",
+      "country": "Macau",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Chun-Yuen",
+        "Ka-Kin",
+        "Kwan-Yau",
+        "Tak-Cheung",
+        "Yik-Lok"
+      ]
+    },
+    {
+      "countryId": "country:mad",
+      "sources": [
+        "https://www.behindthename.com/submit/names/usage/malagasy",
+        "https://www.behindthename.com/submit/names/usage/malagasy/length/6",
+        "https://www.behindthename.com/submit/names/usage/malagasy/2"
+      ],
+      "note": "All marked masculine in the community-contributed Malagasy name dictionary; no meanings are imported.",
+      "country": "Madagascar",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hery",
+        "Fanilo",
+        "Johary",
+        "Solofo"
+      ]
+    },
+    {
+      "countryId": "country:mas",
+      "sources": [
+        "https://www.behindthename.com/names/usage/malay"
+      ],
+      "note": "Established masculine Malay given names.",
+      "country": "Malaysia",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Halim",
+        "Harun",
+        "Hashim",
+        "Helmi",
+        "Hisham"
+      ]
+    },
+    {
+      "countryId": "country:mda",
+      "sources": [
+        "https://www.behindthename.com/name/lucian",
+        "https://www.behindthename.com/names/gender/masculine/usage/romanian/sort/length",
+        "https://www.behindthename.com/names/gender/masculine%2Cunisex/usage/romanian"
+      ],
+      "note": "Romanian masculine usage appropriate to Moldova's Romanian-language naming tradition; no alternate transliteration padding.",
+      "country": "Moldova",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Lucian",
+        "Sorin",
+        "Traian",
+        "Tudor",
+        "Victor",
+        "Vasile",
+        "Viorel"
+      ]
+    },
+    {
+      "countryId": "country:mdv",
+      "sources": [
+        "https://www.behindthename.com/names/usage/dhivehi",
+        "https://firstnam.es/maldives/boy",
+        "https://forebears.io/maldives/forenames"
+      ],
+      "note": "Saeed has explicit masculine Dhivehi dictionary usage; the other names appear in male Maldivian given-name lists and the country's forename frequency data. These can serve as personal-name elements without assuming a Western hereditary surname structure.",
+      "country": "Maldives",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Saeed",
+        "Rasheed",
+        "Waheed",
+        "Zahir",
+        "Nasir"
+      ]
+    },
+    {
+      "countryId": "country:mkd",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/macedonian",
+        "https://www.behindthename.com/names/usage/macedonian"
+      ],
+      "note": "Established masculine Macedonian usage, extending the existing mixture of local traditions.",
+      "country": "North Macedonia",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Dimitar",
+        "Dragan",
+        "Emil",
+        "Igor",
+        "Ilija",
+        "Kiril",
+        "Konstantin"
+      ]
+    },
+    {
+      "countryId": "country:mlt",
+      "sources": [
+        "https://www.gov.mt/en/Government/DOI/Press%20Releases/Pages/2023/01/11/pr230027en.aspx",
+        "https://timesofmalta.com/article/ganni-lucija-remain-malta-popular-baby-names.1078350",
+        "https://nso.gov.mt/wp-content/uploads/News2015_112.pdf"
+      ],
+      "note": "Actual Maltese boys' birth names from government/NSO registration statistics and reporting of Identità data; Ġanni retains Maltese spelling.",
+      "country": "Malta",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Noah",
+        "Luca",
+        "Liam",
+        "Ġanni",
+        "Luke",
+        "Joseph",
+        "Jack"
+      ]
+    },
+    {
+      "countryId": "country:mne",
+      "sources": [
+        "https://www.monstat.org/uploads/files/popis%202021/saopstenja/CG%20SAOPS%CC%8CTENJE%20IMENA1.pdf"
+      ],
+      "note": "All seven appear among male names in Montenegro's official 2023 census, including population-wide and age-group tables.",
+      "country": "Montenegro",
+      "confederation": "UEFA",
+      "previousCount": 43,
+      "addedNames": [
+        "Petar",
+        "Zoran",
+        "Ivan",
+        "Lazar",
+        "Vuk",
+        "Jakov",
+        "Pavle"
+      ]
+    },
+    {
+      "countryId": "country:mng",
+      "sources": [
+        "https://www.behindthename.com/names/usage/mongolian"
+      ],
+      "note": "Mongolian male given names, including established unisex Altan and Davaa.",
+      "country": "Mongolia",
+      "confederation": "AFC",
+      "previousCount": 46,
+      "addedNames": [
+        "Altan",
+        "Baatar",
+        "Chingis",
+        "Davaa"
+      ]
+    },
+    {
+      "countryId": "country:moz",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/portuguese"
+      ],
+      "note": "Portuguese masculine given names used in Lusophone Mozambique.",
+      "country": "Mozambique",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Joaquim",
+        "Manuel",
+        "Jorge",
+        "Luís"
+      ]
+    },
+    {
+      "countryId": "country:mri",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/hindi/display/ultracompact",
+        "https://www.behindthename.com/name/vivek"
+      ],
+      "note": "General masculine Indian-origin given names, appropriate to the Indo-Mauritian community.",
+      "country": "Mauritius",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Pranav",
+        "Ravi",
+        "Vivek",
+        "Naveen"
+      ]
+    },
+    {
+      "countryId": "country:mtn",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "West African Muslim male given names, suitable for Mauritania's West African communities.",
+      "country": "Mauritania",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Seydou",
+        "Ousmane",
+        "Oumar",
+        "Mamadou"
+      ]
+    },
+    {
+      "countryId": "country:mwi",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/chewa"
+      ],
+      "note": "All explicitly masculine Chewa given names.",
+      "country": "Malawi",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Ganizani",
+        "Kondwani",
+        "Limbani",
+        "Limbikani"
+      ]
+    },
+    {
+      "countryId": "country:mya",
+      "sources": [
+        "https://www.behindthename.com/names/usage/burmese",
+        "https://www.behindthename.com/name/arkar/submitted",
+        "https://www.rand.org/content/dam/rand/pubs/rgs_dissertations/RGSD300/RGSD367/RAND_RGSD367.pdf"
+      ],
+      "note": "Burmese personal-name elements; Thiha is masculine, Khaing/Myat/Nanda admit male usage, and RAND's dissertation attests male Arkar alongside its submitted dictionary entry.",
+      "country": "Myanmar",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Khaing",
+        "Myat",
+        "Nanda",
+        "Thiha",
+        "Arkar"
+      ]
+    },
+    {
+      "countryId": "country:nam",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/dutch",
+        "https://forebears.io/namibia/forenames"
+      ],
+      "note": "Established male names also used in Afrikaans-speaking Namibia, with country-specific usage evidence.",
+      "country": "Namibia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Johannes",
+        "Petrus",
+        "Hendrik",
+        "Willem"
+      ]
+    },
+    {
+      "countryId": "country:ncl",
+      "sources": [
+        "https://www.barometre.nc/index.php/prenoms"
+      ],
+      "note": "Both are among Nouméa's most frequent boys' names in the historical civil-registration series. The page attributes its figures to the Ville de Nouméa dataset on data.gouv.nc.",
+      "country": "New Caledonia",
+      "confederation": "OFC",
+      "previousCount": 48,
+      "addedNames": [
+        "Philippe",
+        "Alexandre"
+      ]
+    },
+    {
+      "countryId": "country:nep",
+      "sources": [
+        "https://epsnepal.gov.np/oldsite/wp-content/uploads/2025/03/Revised-Eligible-Name-List-for-CBT.pdf",
+        "https://www.behindthename.com/name/krishna"
+      ],
+      "note": "All five are attested as male personal names in Nepal's government employment eligibility list, including its male-marked entries on page 49.",
+      "country": "Nepal",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Bishnu",
+        "Krishna",
+        "Rajendra",
+        "Laxman",
+        "Prem"
+      ]
+    },
+    {
+      "countryId": "country:nig",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "Masculine West African forms appropriate to Niger's regional naming traditions.",
+      "country": "Niger",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Seydou",
+        "Oumar",
+        "Salif",
+        "Souleymane"
+      ]
+    },
+    {
+      "countryId": "country:oma",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir"
+      ],
+      "note": "General Arabic masculine names suitable for Oman, without introducing alternate spellings of existing entries.",
+      "country": "Oman",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Amin",
+        "Basim",
+        "Bashir",
+        "Kamal",
+        "Samir"
+      ]
+    },
+    {
+      "countryId": "country:pak",
+      "sources": [
+        "https://www.behindthename.com/name/ahsan/",
+        "https://www.behindthename.com/name/sohail",
+        "https://www.behindthename.com/name/zafar"
+      ],
+      "note": "Each is explicitly marked masculine with Urdu usage.",
+      "country": "Pakistan",
+      "confederation": "AFC",
+      "previousCount": 47,
+      "addedNames": [
+        "Ahsan",
+        "Sohail",
+        "Zafar"
+      ]
+    },
+    {
+      "countryId": "country:phi",
+      "sources": [
+        "https://psa.gov.ph/sites/default/files/infographics/1_Infographics_2022%20Most%20Common%20Baby%20Names_ONS-signed.pdf"
+      ],
+      "note": "All five appear in the Philippine Statistics Authority's male registered-birth names for 2022.",
+      "country": "Philippines",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Jacob",
+        "Ezekiel",
+        "Ethan",
+        "Noah",
+        "James"
+      ]
+    },
+    {
+      "countryId": "country:ple",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir",
+        "https://alraidajournal.lau.edu.lb/images/issue063-page012.pdf"
+      ],
+      "note": "General Arabic male names suitable for Palestine, including names used across religious communities.",
+      "country": "Palestine",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Adel",
+        "Amin",
+        "Bashir",
+        "Fawzi",
+        "Samir"
+      ]
+    },
+    {
+      "countryId": "country:png",
+      "sources": [
+        "https://forebears.io/papua-new-guinea/forenames"
+      ],
+      "note": "These established male names are all in the country's top 50 forenames, with the source indicating predominantly male usage. They reflect actual Papua New Guinean naming rather than an assumption that only indigenous-language names are appropriate.",
+      "country": "Papua New Guinea",
+      "confederation": "OFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Paul",
+        "James",
+        "Steven",
+        "Mark",
+        "Samson"
+      ]
+    },
+    {
+      "countryId": "country:rwa",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "French-language Christian given names used alongside Kinyarwanda names.",
+      "country": "Rwanda",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Jean",
+        "Jean-Paul",
+        "Jean-Pierre",
+        "Joseph"
+      ]
+    },
+    {
+      "countryId": "country:sam",
+      "sources": [
+        "https://en.wikibooks.org/wiki/Writing_Adolescent_Fiction/Character_names/Samoan",
+        "https://theculturalatlas.org/samoan-culture/samoan-culture-naming",
+        "https://mpmc.gov.ws/wp-content/uploads/2019/04/Faavae-o-le-Malo-Tutoatasi-o-Samoa.pdf",
+        "https://cccs.org.ws/images/stories/Uploads/XTNEdu_2013/2022/Vasega%20Amata%202022.pdf"
+      ],
+      "note": "All five appear in the Samoan boys' name reference. The Samoan constitution attests Isaia as a personal name; the local church language resource uses Ionatana. Cultural Atlas explains the established biblical naming tradition.",
+      "country": "Samoa",
+      "confederation": "OFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Isaia",
+        "Ionatana",
+        "Mataio",
+        "Mose",
+        "Setefano"
+      ]
+    },
+    {
+      "countryId": "country:sdn",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/arabic/display/ultracompact"
+      ],
+      "note": "Standard Arabic male given names.",
+      "country": "Sudan",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hakim",
+        "Salim",
+        "Zaki",
+        "Yunus"
+      ]
+    },
+    {
+      "countryId": "country:sey",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/french/display/ultracompact"
+      ],
+      "note": "Masculine French-language given names, appropriate to Seychelles' Francophone naming tradition.",
+      "country": "Seychelles",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Laurent",
+        "Luc",
+        "Philippe",
+        "Vincent"
+      ]
+    },
+    {
+      "countryId": "country:sgp",
+      "sources": [
+        "https://www.behindthename.com/names/usage/malay"
+      ],
+      "note": "Male names from Singapore's Malay naming tradition; the dictionary explicitly includes Singapore in Malay usage.",
+      "country": "Singapore",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Harun",
+        "Hisham",
+        "Idris",
+        "Ismail",
+        "Imran"
+      ]
+    },
+    {
+      "countryId": "country:sle",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/western-african"
+      ],
+      "note": "West African Muslim male given names, used in the region alongside English Christian names.",
+      "country": "Sierra Leone",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mamadou",
+        "Ousmane",
+        "Seydou",
+        "Idrissa"
+      ]
+    },
+    {
+      "countryId": "country:sol",
+      "sources": [
+        "https://www.solomontimes.com/news/how-did-we-get-our-names/1775"
+      ],
+      "note": "The local newspaper's discussion of general naming explicitly identifies Elisha among common biblical given names in Solomon Islands.",
+      "country": "Solomon Islands",
+      "confederation": "OFC",
+      "previousCount": 49,
+      "addedNames": [
+        "Elisha"
+      ]
+    },
+    {
+      "countryId": "country:som",
+      "sources": [
+        "https://www.behindthename.com/submit/names/gender/masculine/usage/somali/substring/a",
+        "https://www.behindthename.com/submit/names/usage/african/display/compact/14"
+      ],
+      "note": "Masculine Somali given names documented in community-contributed naming references.",
+      "country": "Somalia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Mahad",
+        "Magan",
+        "Liban",
+        "Warsame"
+      ]
+    },
+    {
+      "countryId": "country:sri",
+      "sources": [
+        "https://www.behindthename.com/names/usage/sinhalese",
+        "https://en.wikipedia.org/wiki/Bandula_%28name%29"
+      ],
+      "note": "Sinhalese masculine usage; Aruna is specifically masculine in Sri Lanka although it may be feminine elsewhere.",
+      "country": "Sri Lanka",
+      "confederation": "AFC",
+      "previousCount": 44,
+      "addedNames": [
+        "Amila",
+        "Aruna",
+        "Kapila",
+        "Ranjan",
+        "Ruwan",
+        "Bandula"
+      ]
+    },
+    {
+      "countryId": "country:ssd",
+      "sources": [
+        "https://meta.wikimedia.org/wiki/Wikinames_South_Sudan_2025"
+      ],
+      "note": "All explicitly male Dinka/Nuer names in the community naming project, selected from its table of names rather than sporting rosters.",
+      "country": "South Sudan",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Bol",
+        "Kuol",
+        "Manyang",
+        "Nhial"
+      ]
+    },
+    {
+      "countryId": "country:stp",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/portuguese"
+      ],
+      "note": "Standard Portuguese masculine given names for Lusophone São Tomé and Príncipe.",
+      "country": "São Tomé and Príncipe",
+      "confederation": "CAF",
+      "previousCount": 47,
+      "addedNames": [
+        "Joaquim",
+        "Manuel",
+        "Jorge"
+      ]
+    },
+    {
+      "countryId": "country:swz",
+      "sources": [
+        "https://forebears.io/swaziland/forenames",
+        "https://www.behindthename.com/name/sifiso",
+        "https://www.behindthename.com/submit/names/usage/zulu/letter/s",
+        "https://sajce.co.za/index.php/sajce/rt/printerFriendly/580/995"
+      ],
+      "note": "Sifiso and Sakhile have country-specific frequency evidence; the academic article explicitly describes Vusumuzi and Gcinumuzi as boys' names in Swazi families.",
+      "country": "Eswatini",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Sifiso",
+        "Sakhile",
+        "Vusumuzi",
+        "Gcinumuzi"
+      ]
+    },
+    {
+      "countryId": "country:syr",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir",
+        "https://www.behindthename.com/name/ghassan",
+        "https://www.behindthename.com/name/nadim"
+      ],
+      "note": "General Arabic masculine names suitable for Syria.",
+      "country": "Syria",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Adel",
+        "Amin",
+        "Bashir",
+        "Ghassan",
+        "Nadim"
+      ]
+    },
+    {
+      "countryId": "country:tah",
+      "sources": [
+        "https://www.tahititourisme.nz/tahitian-first-names/"
+      ],
+      "note": "Tahiti Tourisme explicitly lists both under boys' names in its cultural guide to Tahitian first names.",
+      "country": "Tahiti",
+      "confederation": "OFC",
+      "previousCount": 48,
+      "addedNames": [
+        "Heimana",
+        "Ariimoana"
+      ]
+    },
+    {
+      "countryId": "country:tan",
+      "sources": [
+        "https://www.behindthename.com/name/hamisi",
+        "https://www.behindthename.com/name/omari",
+        "https://www.behindthename.com/submit/names/usage/swahili/end/i",
+        "https://www.behindthename.com/names/gender/masculine/usage/african/substring/n"
+      ],
+      "note": "Swahili masculine given names, including the established local form of John.",
+      "country": "Tanzania",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Hamisi",
+        "Omari",
+        "Rashidi",
+        "Yohana"
+      ]
+    },
+    {
+      "countryId": "country:tga",
+      "sources": [
+        "https://www.pasifikapages.net/wp-content/uploads/2023/01/faufaua_col_final.pdf"
+      ],
+      "note": "Faufaua! An Introduction to Tongan, page 50, explicitly lists these as widely used male names. Each represents a different name: Simon, George, Job, Michael and Caleb. Retains the macron in Kēlepi rather than adding multiple spellings of the same name.",
+      "country": "Tonga",
+      "confederation": "OFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Saimone",
+        "Siaosi",
+        "Siope",
+        "Maikolo",
+        "Kēlepi"
+      ]
+    },
+    {
+      "countryId": "country:tjk",
+      "sources": [
+        "https://www.behindthename.com/names/usage/tajik"
+      ],
+      "note": "Established masculine Tajik forms, avoiding more alternate spellings or -jon variants of existing entries.",
+      "country": "Tajikistan",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Akbar",
+        "Akmal",
+        "Anvar",
+        "Bahodur",
+        "Bahrom"
+      ]
+    },
+    {
+      "countryId": "country:tkm",
+      "sources": [
+        "https://www.behindthename.com/names/usage/turkmen"
+      ],
+      "note": "All five have explicit masculine Turkmen dictionary entries.",
+      "country": "Turkmenistan",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Atajan",
+        "Berdi",
+        "Eziz",
+        "Kadyr",
+        "Mekan"
+      ]
+    },
+    {
+      "countryId": "country:tls",
+      "sources": [
+        "https://revistaveredas.org/index.php/ver/article/download/922/613/1779",
+        "https://theculturalatlas.org/east-timorese-culture/east-timorese-culture-naming"
+      ],
+      "note": "These five occur in a scholarly sample of masculine Portuguese-influenced first names in Timor-Leste.",
+      "country": "Timor-Leste",
+      "confederation": "AFC",
+      "previousCount": 45,
+      "addedNames": [
+        "Aires",
+        "Amadeu",
+        "Duarte",
+        "Faustino",
+        "Nuno"
+      ]
+    },
+    {
+      "countryId": "country:tpe",
+      "sources": [
+        "https://www.ris.gov.tw/documents/data/5/2/112namestat.pdf",
+        "https://www.taipeitimes.com/News/taiwan/archives/2012/11/01/2003546619"
+      ],
+      "note": "Complete male given names 志明, 俊傑, 建宏 in Taiwan household-registration statistics; established Taiwan romanizations supplied by the Taipei Times.",
+      "country": "Chinese Taipei",
+      "confederation": "AFC",
+      "previousCount": 47,
+      "addedNames": [
+        "Chih-ming",
+        "Chun-chieh",
+        "Chien-hung"
+      ]
+    },
+    {
+      "countryId": "country:uga",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/english",
+        "https://forebears.io/uganda/forenames"
+      ],
+      "note": "Established Christian given names in English, used alongside indigenous names in Uganda.",
+      "country": "Uganda",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Paul",
+        "Peter",
+        "James",
+        "John"
+      ]
+    },
+    {
+      "countryId": "country:yem",
+      "sources": [
+        "https://openarabic.org/arabic-boy-names/",
+        "https://www.behindthename.com/name/samir"
+      ],
+      "note": "General Arabic masculine names suitable for Yemen.",
+      "country": "Yemen",
+      "confederation": "AFC",
+      "previousCount": 46,
+      "addedNames": [
+        "Amin",
+        "Bashir",
+        "Kamal",
+        "Samir"
+      ]
+    },
+    {
+      "countryId": "country:zam",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/chewa"
+      ],
+      "note": "Masculine Chewa given names; Chewa is spoken in eastern Zambia as well as Malawi.",
+      "country": "Zambia",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Ganizani",
+        "Kondwani",
+        "Limbani",
+        "Limbikani"
+      ]
+    },
+    {
+      "countryId": "country:zim",
+      "sources": [
+        "https://www.behindthename.com/names/gender/masculine/usage/shona"
+      ],
+      "note": "All explicitly masculine in the Shona given-name dictionary.",
+      "country": "Zimbabwe",
+      "confederation": "CAF",
+      "previousCount": 46,
+      "addedNames": [
+        "Dakarai",
+        "Munyaradzi",
+        "Simbarashe",
+        "Tichaona"
+      ]
+    }
+  ]
+}
