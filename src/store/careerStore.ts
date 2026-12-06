@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 import { assertReferentialIntegrity } from '../domain/schema';
 import type { GameState, WorldTemplate } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
