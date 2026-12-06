@@ -1,4 +1,5 @@
 import { buildDisplayName } from '../../domain/personName';
+import { isRealFootballName } from '../../data/realFootballNames';
 import type { Country, CountryId, NamePool } from '../../domain/types';
 import type { Rng } from '../rng';
 
@@ -127,6 +128,35 @@ export function supportsHyphenatedSurname(
 }
 
 export function generatePersonName(
+  country: Country,
+  pool: NamePool,
+  rng: Rng,
+  options?: GeneratePersonNameOptions,
+): GeneratedName {
+  for (let attempt = 0; attempt < 32; attempt += 1) {
+    const name = drawPersonName(country, pool, rng, options);
+    if (!matchesRealPerson(name)) return name;
+  }
+
+  // Exhaust small custom pools deterministically instead of retrying forever.
+  for (const firstName of pool.firstNames) {
+    for (const lastName of pool.lastNames) {
+      const name = drawPersonName(country, { ...pool, firstNames: [firstName], lastNames: [lastName] }, rng, options);
+      if (!matchesRealPerson(name)) return name;
+    }
+  }
+  throw new Error(`Cannot generate a fictional name from the name pool for ${country.id}`);
+}
+
+function matchesRealPerson(name: GeneratedName): boolean {
+  // Check both orders and the base pair so middle names/naturalization cannot hide a match.
+  return isRealFootballName(`${name.firstName} ${name.lastName}`)
+    || isRealFootballName(`${name.lastName} ${name.firstName}`)
+    || isRealFootballName(name.fullName)
+    || isRealFootballName(name.displayName);
+}
+
+function drawPersonName(
   country: Country,
   pool: NamePool,
   rng: Rng,

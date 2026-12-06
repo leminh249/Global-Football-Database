@@ -1,0 +1,43 @@
+{
+  "source": "https://github.com/dcaribou/transfermarkt-datasets",
+  "license": "CC0-1.0",
+  "retrieved": "2026-12-06",
+  "sources": [
+    {
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/players.csv.gz",
+      "sha256": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403",
+      "columns": [
+        "name"
+      ]
+    },
+    {
+      "url": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/games.csv.gz",
+      "sha256": "142561989017d379bcf9e72bad0b87e0996bae0e7b710ebb3def9255f464c741",
+      "columns": [
+        "home_club_manager_name",
+        "away_club_manager_name",
+        "referee"
+      ]
+    }
+  ],
+  "extraction": "Trim and deduplicate nonempty names from these columns, excluding N/A, Unknown and Not reported; add supplementalNames; sort into real-football-names.json.",
+  "supplementalNames": [
+    "Ritsu Doan",
+    "Ritsu Dōan",
+    "Vanja Milinković-Savić",
+    "Lionel Messi",
+    "Cristiano Ronaldo",
+    "Pep Guardiola",
+    "Jose Mourinho",
+    "Johan Cruyff",
+    "Diego Maradona",
+    "Pele",
+    "Pelé",
+    "Zinedine Zidane",
+    "Alex Ferguson",
+    "Arsène Wenger",
+    "Pierluigi Collina",
+    "Michael Oliver"
+  ],
+  "coverage": "Finite snapshot; names and aliases absent from the snapshot may still be generated. Original name pools are retained. Used by players, staff and referees, including later youth intake; existing saves are not renamed."
+}

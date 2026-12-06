@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadNamePools } from '../../data/seedData';
+import { isRealFootballName } from '../../data/realFootballNames';
 import { buildDisplayName } from '../../domain/personName';
 import { getOverallRating } from '../../domain/ratings';
 import type { GameState } from '../../domain/types';
@@ -17,6 +18,14 @@ const namePools = loadNamePools();
 describe('createNewGame', () => {
   it('builds the full 3,271-club, 160,279-player world with senior and U19 squads', () => {
     const game = createNewGame('world-seed');
+    for (const people of [game.players, game.staff, game.referees]) {
+      for (const person of Object.values(people)) {
+        for (const name of [person.fullName, person.displayName,
+          `${person.firstName} ${person.lastName}`, `${person.lastName} ${person.firstName}`]) {
+          expect(isRealFootballName(name), name).toBe(false);
+        }
+      }
+    }
     expect(Object.keys(game.clubs)).toHaveLength(3271);
     expect(Object.keys(game.players)).toHaveLength(160279);
     expect(Object.values(game.staff).filter((s) => s.clubId !== null)).toHaveLength(6542);

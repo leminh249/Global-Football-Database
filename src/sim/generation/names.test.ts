@@ -10,11 +10,60 @@ import {
 } from './names';
 
 describe('generatePersonName', () => {
+  it.each([
+    ['country:jpn', 'Ritsu', 'Doan'],
+    ['country:jpn', 'Ritsu', 'Dōan'],
+    ['country:srb', 'Vanja', 'Milinković-Savić'],
+    ['country:srb', 'Vanja', 'Milinkovic Savic'],
+    ['country:esp', 'Pep', 'Guardiola'],
+    ['country:eng', 'Michael', 'Oliver'],
+    ['country:arg', 'Lionel', 'Messi'],
+  ])('avoids real football people in %s: %s %s', (countryId, firstName, lastName) => {
+    const country = loadCountries().find((c) => c.id === countryId)!;
+    const pool: NamePool = { countryId, firstNames: [firstName, 'FictionalGiven'], lastNames: [lastName] };
+    // This seed draws the first given name before the alternative.
+    const name = generatePersonName(country, pool, createRng('real-name-0'));
+    expect(name.firstName).toBe('FictionalGiven');
+    expect(name.fullName).toContain('FictionalGiven');
+    expect(name.displayName).toContain('FictionalGiven');
+  });
+
+  it('fails clearly when a custom pool can only produce real names', () => {
+    const country = loadCountries().find((c) => c.id === 'country:srb')!;
+    const pool: NamePool = { countryId: country.id, firstNames: ['Vanja'], lastNames: ['Milinković-Savić'] };
+    expect(() => generatePersonName(country, pool, createRng('exhausted')))
+      .toThrow(/fictional name/i);
+  });
+
+  it('keeps name components available for fictional combinations without mutating the pool', () => {
+    const country = loadCountries().find((c) => c.id === 'country:jpn')!;
+    const pool: NamePool = {
+      countryId: country.id,
+      firstNames: ['Ritsu', 'FictionalGiven'],
+      lastNames: ['Doan', 'FictionalFamily'],
+    };
+    const before = structuredClone(pool);
+    const rng = createRng('keep-components');
+    const results = Array.from({ length: 100 }, () => generatePersonName(country, pool, rng));
+    expect(results.some((name) => name.firstName === 'Ritsu')).toBe(true);
+    expect(results.some((name) => name.lastName === 'Doan')).toBe(true);
+    expect(results.some((name) => name.firstName === 'Ritsu' && name.lastName === 'Doan')).toBe(false);
+    expect(pool).toEqual(before);
+  });
+
+  it('finds a safe combination even when random draws repeatedly pick a real name', () => {
+    const country = loadCountries().find((c) => c.id === 'country:jpn')!;
+    const pool: NamePool = { countryId: country.id, firstNames: ['Ritsu', 'FictionalGiven'], lastNames: ['Doan'] };
+    const rng = { ...createRng('stuck'), pick: <T,>(items: readonly T[]): T => items[0] };
+    expect(generatePersonName(country, pool, rng).firstName).toBe('FictionalGiven');
+  });
+
   it.each([['country:bra', 0.03, 0.09], ['country:idn', 0.01, 0.05]] as const)(
     'occasionally uses a one-word football name for %s while retaining the full name',
     (countryId, minimum, maximum) => {
       const country = loadCountries().find((c) => c.id === countryId)!;
-      const pool = loadNamePools()[countryId];
+      // Measure the mononym roll using fictional names; real mononyms are rejected.
+      const pool = { ...loadNamePools()[countryId], firstNames: ['FictionalGiven', 'InventedGiven'] };
       const rng = createRng(`mononyms-${countryId}`);
       let mononyms = 0;
       for (let i = 0; i < 4000; i += 1) {
