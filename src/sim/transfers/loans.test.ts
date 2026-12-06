@@ -26,8 +26,9 @@ describe('loans in a generated world', () => {
 
     season.phase = 'offseason';
     for (let week = 0; week < 8; week += 1) advanceOffseasonWeek(game);
+    // apply.ts folds one summer club match into the archived season, so 8 manually set appearances become 9.
     expect(game.players[loan.playerId!].clubHistory).toContainEqual(expect.objectContaining({
-      seasonId: season.id, clubId: loan.toClubId, isLoan: true, appearances: 8, goals: 3, assists: 2,
+      seasonId: season.id, clubId: loan.toClubId, isLoan: true, appearances: 9, goals: 3, assists: 2,
     }));
     const summerLoans = season.transfers.filter((t) => t.type === 'loan' && t.window === 'offseason');
     expect(summerLoans.length).toBeGreaterThan(0);
