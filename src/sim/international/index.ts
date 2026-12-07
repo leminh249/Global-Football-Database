@@ -125,6 +125,30 @@ export {
 } from './squads';
 export { ensureNationalTeamStaff, processNationalStaffContracts } from './staff';
 export {
+  areGeographicallyCompatible,
+  canFitWorldCupDirectSlots,
+  evaluateBidEligibility,
+  getHostingRequirementSpec,
+  getPrimaryHostConfederation,
+  getVenuePoolOptionsForCompetition,
+  HOSTING_REQUIREMENTS,
+  selectQualifiedTournamentHosts,
+  type CapacityTierRule,
+  type HostingRequirementSpec,
+} from './hosting';
+export {
+  deriveCountryVenues,
+  deriveNationalTeamVenue,
+  getCountryStadiumPool,
+  pickFixtureVenue,
+  pickVenueHost,
+  selectTournamentVenuePool,
+  type FixtureVenueOptions,
+  type StadiumVenue,
+  type TournamentVenuePoolOptions,
+  type VenueInfo,
+} from './venues';
+export {
   advanceWorldCupQualifiers,
   areConfederationQualifiersComplete,
   CONTINENTAL_CUP_QUOTA,

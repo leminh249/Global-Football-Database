@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { loadCountries } from '../../data/seedData';
-import type { GameState, NationalTeam, Season } from '../../domain/types';
+import { loadClubs, loadCountries } from '../../data/seedData';
+import type { Confederation, GameState, NationalTeam, Season } from '../../domain/types';
 import { makeMatch, makeStanding } from '../../test/fixtures';
 import { createRng } from '../rng';
 import {
   INTERNATIONAL_COMPETITIONS, WCQ_COMPETITION_BY_CONFEDERATION, WORLD_CUP_SLOTS,
 } from './competitions';
+import { evaluateBidEligibility, getHostingRequirementSpec } from './hosting';
 import { scheduleFriendliesForBreakWeek } from './friendlies';
 import {
   advanceWorldCupQualifiers,
   areConfederationQualifiersComplete,
+  getConfederationDirectSlots,
   getConfirmedQualifierTeams,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpec,
@@ -1332,5 +1334,89 @@ describe('sim/international/qualifiers & friendlies', () => {
     const confirmed = getConfirmedQualifierTeams(state, state.seasons[0], 'UEFA');
     // Group A's winner has the LOWEST points (12) of all 10 group winners -> MUST NOT be confirmed among top 9!
     expect(confirmed).not.toContain(groups.A[0]);
+  });
+
+  it('keeps total World Cup berths strictly at 32 for cross-confederation co-hosts', () => {
+    const confs: Confederation[] = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'];
+    const totalBerths = (counts: Map<Confederation, number>, primaryHostConf?: Confederation) => {
+      const hostTotal = [...counts.values()].reduce((a, b) => a + b, 0);
+      const directTotal = confs.reduce(
+        (sum, conf) => sum + getConfederationDirectSlots(conf, counts, primaryHostConf),
+        0,
+      );
+      return hostTotal + directTotal + 2; // 2 intercontinental playoff winners
+    };
+
+    // ESP + POR + MAR on CAF turn -> CAF keeps 5, UEFA drops 13 -> 11
+    const iberiaMaghreb = new Map<Confederation, number>([['CAF', 1], ['UEFA', 2]]);
+    expect(getConfederationDirectSlots('CAF', iberiaMaghreb, 'CAF')).toBe(5);
+    expect(getConfederationDirectSlots('UEFA', iberiaMaghreb, 'CAF')).toBe(11);
+    expect(totalBerths(iberiaMaghreb, 'CAF')).toBe(32);
+
+    // ESP + POR + MAR on UEFA turn -> UEFA drops 13 -> 12, CAF drops 5 -> 4
+    expect(getConfederationDirectSlots('UEFA', iberiaMaghreb, 'UEFA')).toBe(12);
+    expect(getConfederationDirectSlots('CAF', iberiaMaghreb, 'UEFA')).toBe(4);
+    expect(totalBerths(iberiaMaghreb, 'UEFA')).toBe(32);
+
+    // AUS + NZL -> OFC stays 0 (base berth), AFC drops 4 -> 3 regardless of primaryHostConf
+    const transTasman = new Map<Confederation, number>([['OFC', 1], ['AFC', 1]]);
+    expect(getConfederationDirectSlots('OFC', transTasman, 'OFC')).toBe(0);
+    expect(getConfederationDirectSlots('AFC', transTasman, 'OFC')).toBe(3);
+    expect(totalBerths(transTasman, 'OFC')).toBe(32);
+    expect(getConfederationDirectSlots('OFC', transTasman, 'AFC')).toBe(0);
+    expect(getConfederationDirectSlots('AFC', transTasman, 'AFC')).toBe(3);
+    expect(totalBerths(transTasman, 'AFC')).toBe(32);
+  });
+
+  it('selects criteria-eligible World Cup hosts with real clubs, stays outside UEFA on fresh saves, and rotates cycles', () => {
+    const state = makeQualifiersState(2025);
+    state.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+
+    const wcSpec = getHostingRequirementSpec('competition:fifa-world-cup');
+    // Fresh save must have NO UEFA host at all
+    initializeWorldCupQualifiersForSeason(state, state.seasons[0], createRng('real-wc-fresh'));
+    const firstHosts = getWorldCupHostIds(state);
+    expect(firstHosts.length).toBeGreaterThanOrEqual(1);
+    expect(firstHosts.length).toBeLessThanOrEqual(4);
+    for (const hid of firstHosts) {
+      expect(state.countries[state.nationalTeams![hid].countryId].confederation).not.toBe('UEFA');
+    }
+    expect(
+      evaluateBidEligibility(
+        state,
+        firstHosts.map((id) => state.nationalTeams![id].countryId),
+        wcSpec,
+        { competitionId: 'competition:fifa-world-cup' },
+      ).eligible,
+    ).toBe(true);
+
+    // Simulate 5 subsequent World Cup cycles and verify criteria + no immediate host repeat
+    let prevHosts = new Set(firstHosts);
+    for (let cycleIdx = 1; cycleIdx <= 5; cycleIdx += 1) {
+      const wcYear = 2026 + cycleIdx * 4;
+      state.seasons.push({
+        ...state.seasons[0],
+        id: `${wcYear - 5}-${String(wcYear - 4).slice(-2)}`,
+        year: wcYear - 5,
+        tournamentHosts: { 'competition:fifa-world-cup': [...prevHosts] },
+      });
+      const nextHosts = selectWorldCupHosts(state, wcYear, createRng(`real-wc-cycle-${cycleIdx}`));
+      expect(nextHosts.length).toBeGreaterThanOrEqual(1);
+      expect(
+        evaluateBidEligibility(
+          state,
+          nextHosts.map((id) => state.nationalTeams![id].countryId),
+          wcSpec,
+          { competitionId: 'competition:fifa-world-cup' },
+        ).eligible,
+      ).toBe(true);
+      for (const hid of nextHosts) {
+        expect(prevHosts.has(hid), `Cycle ${cycleIdx} repeated previous host ${hid}`).toBe(false);
+      }
+      prevHosts = new Set(nextHosts);
+    }
   });
 });

@@ -17,11 +17,13 @@ import { getMatchWinner } from '../match/knockout';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
 import {
-  HOST_CAPABLE_COUNTRY_IDS,
-  pickHostIds,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
 } from './competitions';
+import {
+  getPrimaryHostConfederation,
+  selectQualifiedTournamentHosts,
+} from './hosting';
 import {
   getBestRankedTierRows,
   normalizeCrossGroupStandings,
@@ -96,6 +98,20 @@ export function getWorldCupHostIds(state: GameState): NationalTeamId[] {
   return cycle.worldCupHostId ? [cycle.worldCupHostId] : [];
 }
 
+function getPreviousWorldCupHostIds(
+  state: GameState,
+  targetWorldCupYear: number,
+): NationalTeamId[] {
+  const prevSeasons = [...(state.seasons ?? [])]
+    .filter(
+      (s) =>
+        s.year + 1 < targetWorldCupYear
+        && (s.tournamentHosts?.['competition:fifa-world-cup']?.length ?? 0) > 0,
+    )
+    .sort((a, b) => b.year - a.year);
+  return prevSeasons[0]?.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
+}
+
 export function selectWorldCupHosts(
   state: GameState,
   targetWorldCupYear: number,
@@ -105,24 +121,31 @@ export function selectWorldCupHosts(
   if (active.length === 0) return [];
 
   const lastIdx = state.internationalCycle?.lastHostConfederationIndex ?? -1;
+  const isFreshSave = lastIdx < 0;
   // A fresh save opens outside UEFA so Europe is not the default host every time.
-  const firstIdx = lastIdx < 0
+  const firstIdx = isFreshSave
     ? 1 + Math.floor(rng.next() * (CONFEDERATIONS.length - 1))
     : (lastIdx + 1) % CONFEDERATIONS.length;
+  const previousHostIds = getPreviousWorldCupHostIds(state, targetWorldCupYear);
+  const excludeConfederations: Confederation[] = isFreshSave ? ['UEFA'] : [];
+
   for (let attempt = 0; attempt < CONFEDERATIONS.length; attempt += 1) {
     const confIdx = (firstIdx + attempt) % CONFEDERATIONS.length;
     const conf = CONFEDERATIONS[confIdx];
-    const candidates = active.filter(
-      (t) =>
-        state.countries[t.countryId]?.confederation === conf &&
-        HOST_CAPABLE_COUNTRY_IDS.has(t.countryId),
-    );
-    if (candidates.length === 0) continue;
+    if (isFreshSave && conf === 'UEFA') continue;
 
-    const hostPool = candidates
-      .slice()
-      .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
-    const hosts = pickHostIds(hostPool, rng);
+    const hosts = selectQualifiedTournamentHosts(
+      state,
+      'competition:fifa-world-cup',
+      active,
+      rng,
+      {
+        targetConfederation: conf,
+        previousHostIds,
+        excludeConfederations,
+      },
+    );
+    if (hosts.length === 0) continue;
 
     if (state.internationalCycle) {
       state.internationalCycle.lastHostConfederationIndex = confIdx;
@@ -133,12 +156,24 @@ export function selectWorldCupHosts(
     return hosts;
   }
 
-  const fallback = active[0].id;
+  // Fallback for minimal/unusual custom worlds where strict rotation found no bid.
+  const fallbackHosts = selectQualifiedTournamentHosts(
+    state,
+    'competition:fifa-world-cup',
+    active,
+    rng,
+    { previousHostIds, excludeConfederations },
+  );
+  const resolved = fallbackHosts.length > 0 ? fallbackHosts : [active[0].id];
+  const resolvedConf = getPrimaryHostConfederation(state, resolved);
+  const resolvedIdx = resolvedConf ? CONFEDERATIONS.indexOf(resolvedConf) : -1;
   if (state.internationalCycle) {
-    state.internationalCycle.worldCupHostId = fallback;
-    state.internationalCycle.worldCupHostIds = [fallback];
+    if (resolvedIdx >= 0) state.internationalCycle.lastHostConfederationIndex = resolvedIdx;
+    state.internationalCycle.targetWorldCupYear = targetWorldCupYear;
+    state.internationalCycle.worldCupHostId = resolved[0] ?? null;
+    state.internationalCycle.worldCupHostIds = resolved;
   }
-  return [fallback];
+  return resolved;
 }
 
 function ensureCycleState(
@@ -210,10 +245,30 @@ function getHostConfederationCounts(state: GameState): Map<Confederation, number
 export function getConfederationDirectSlots(
   conf: Confederation,
   hostConfCounts: ReadonlyMap<Confederation, number>,
+  primaryHostConf?: Confederation,
 ): number {
   const hostsInConf = hostConfCounts.get(conf) ?? 0;
-  const extraCoHosts = Math.max(0, hostsInConf - 1);
-  return Math.max(0, WORLD_CUP_SLOTS[conf].direct - extraCoHosts);
+  if (hostsInConf === 0) return WORLD_CUP_SLOTS[conf].direct;
+
+  // Exactly one host uses the reserved base host berth; every additional co-host
+  // deducts one direct slot from its own confederation so total berths stay 32.
+  let baseBerthConf: Confederation | undefined;
+  for (const c of CONFEDERATIONS) {
+    if ((hostConfCounts.get(c) ?? 0) > 0 && WORLD_CUP_SLOTS[c].direct === 0) {
+      baseBerthConf = c;
+      break;
+    }
+  }
+  if (!baseBerthConf) {
+    if (primaryHostConf && (hostConfCounts.get(primaryHostConf) ?? 0) > 0) {
+      baseBerthConf = primaryHostConf;
+    } else {
+      baseBerthConf = CONFEDERATIONS.find((c) => (hostConfCounts.get(c) ?? 0) > 0);
+    }
+  }
+
+  const deducted = conf === baseBerthConf ? Math.max(0, hostsInConf - 1) : hostsInConf;
+  return Math.max(0, WORLD_CUP_SLOTS[conf].direct - deducted);
 }
 
 function getRound1Format(
@@ -930,6 +985,7 @@ export function advanceWorldCupQualifiers(
   const hostIds = getWorldCupHostIds(state);
   const hostSet = new Set(hostIds);
   const hostConfCounts = getHostConfederationCounts(state);
+  const primaryHostConf = getPrimaryHostConfederation(state, hostIds);
   const cycleSeasons = getCycleSeasons(state, targetYear);
 
   for (const conf of CONFEDERATIONS) {
@@ -945,7 +1001,7 @@ export function advanceWorldCupQualifiers(
     const allR1Teams = Object.values(r1Groups).flat();
     const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
     const format = getRound1Format(conf, allR1Teams.length, nonHostCount, isCompressed);
-    const directSlots = getConfederationDirectSlots(conf, hostConfCounts);
+    const directSlots = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
 
     if (stage === 'round1') {
       const r1Standings = season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [];
@@ -1412,9 +1468,14 @@ export function getQualifierDetailedStatuses(
   if (!conf) return statuses;
 
   const cycle = state.internationalCycle;
-  const hostSet = new Set(getWorldCupHostIds(state));
+  const hostIds = getWorldCupHostIds(state);
+  const hostSet = new Set(hostIds);
   const hostConfCounts = getHostConfederationCounts(state);
-  const direct = getConfederationDirectSlots(conf, hostConfCounts);
+  const direct = getConfederationDirectSlots(
+    conf,
+    hostConfCounts,
+    getPrimaryHostConfederation(state, hostIds),
+  );
   const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
   const continentalMeta = CONTINENTAL_CUP_QUOTA[conf];
 
@@ -1625,7 +1686,11 @@ export function getConfirmedQualifierTeams(
     return getSecuredGroupBerths(r1Groups, rows, quota, format.singleRoundRobin, excluded);
   }
   const confirmed = cycle.qualifierDirectQualified?.[conf] ?? [];
-  const direct = getConfederationDirectSlots(conf, getHostConfederationCounts(state));
+  const direct = getConfederationDirectSlots(
+    conf,
+    getHostConfederationCounts(state),
+    getPrimaryHostConfederation(state, getWorldCupHostIds(state)),
+  );
   const r2Groups = cycle.qualifierRound2Groups?.[compId];
   if (stage === 'round2' && r2Groups && Object.keys(r2Groups).length > 0) {
     return [...new Set([...confirmed, ...getSecuredGroupBerths(r2Groups, season.standings[compId] ?? cycle.qualifierRound2Standings?.[compId] ?? [], direct, false, hostSet)])];
@@ -1681,9 +1746,14 @@ export function getWcqBestRankedSpecs(
   const cycle = state.internationalCycle;
   if (!cycle) return [];
 
-  const hostSet = new Set(getWorldCupHostIds(state));
+  const hostIds = getWorldCupHostIds(state);
+  const hostSet = new Set(hostIds);
   const hostConfCounts = getHostConfederationCounts(state);
-  const direct = getConfederationDirectSlots(conf, hostConfCounts);
+  const direct = getConfederationDirectSlots(
+    conf,
+    hostConfCounts,
+    getPrimaryHostConfederation(state, hostIds),
+  );
   const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
 
   if (round === 2) {
@@ -1920,7 +1990,11 @@ export function getWcqBestRankedSpec(
     return specs[0];
   }
 
-  const direct = getConfederationDirectSlots(conf, getHostConfederationCounts(state));
+  const direct = getConfederationDirectSlots(
+    conf,
+    getHostConfederationCounts(state),
+    getPrimaryHostConfederation(state, getWorldCupHostIds(state)),
+  );
   const playoff = WORLD_CUP_SLOTS[conf].playoff;
   const totalSlots = direct + playoff;
   if (totalSlots < groupCount) {
@@ -1944,6 +2018,7 @@ export function getWcqBestRankedSpec(
 function getPlayoffCandidates(state: GameState, season: Season): NationalTeamId[] {
   const playoffTeams: NationalTeamId[] = [];
   const hostConfCounts = getHostConfederationCounts(state);
+  const primaryHostConf = getPrimaryHostConfederation(state, getWorldCupHostIds(state));
   const cycle = state.internationalCycle;
   for (const conf of CONFEDERATIONS) {
     const slots = WORLD_CUP_SLOTS[conf];
@@ -1954,7 +2029,7 @@ function getPlayoffCandidates(state: GameState, season: Season): NationalTeamId[
       continue;
     }
     const ranked = rankConfederationQualifiers(state, season, conf);
-    const direct = getConfederationDirectSlots(conf, hostConfCounts);
+    const direct = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
     const candidate = ranked[direct];
     if (candidate) playoffTeams.push(candidate);
   }
@@ -2141,6 +2216,7 @@ export function resolveWorldCupQualifiedTeams(
   // 1. Hosts auto-qualify
   const hostIds = getWorldCupHostIds(state);
   const hostConfCounts = getHostConfederationCounts(state);
+  const primaryHostConf = getPrimaryHostConfederation(state, hostIds);
   for (const hostId of hostIds) {
     add(hostId);
   }
@@ -2148,7 +2224,7 @@ export function resolveWorldCupQualifiedTeams(
   // 2. Direct confederation slots
   for (const conf of CONFEDERATIONS) {
     const ranked = rankConfederationQualifiers(state, season, conf);
-    const direct = getConfederationDirectSlots(conf, hostConfCounts);
+    const direct = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
     for (let i = 0; i < direct && i < ranked.length; i += 1) {
       add(ranked[i]);
     }

@@ -533,9 +533,12 @@ export function QualificationPathwayPanel({
   }
 
   // 1. Confederation WCQ view
+  const primaryHostConf = hostIds[0]
+    ? game.countries[game.nationalTeams?.[hostIds[0]]?.countryId ?? '']?.confederation
+    : undefined;
   const wcqConf = CONFEDERATION_BY_WCQ_COMP[competition.id];
   if (wcqConf) {
-    const directSlots = getConfederationDirectSlots(wcqConf, hostConfCounts);
+    const directSlots = getConfederationDirectSlots(wcqConf, hostConfCounts, primaryHostConf);
     const playoffSlots = WORLD_CUP_SLOTS[wcqConf].playoff;
     const stage: WcqStage = cycle?.qualifierStage?.[competition.id] ?? 'round1';
     const badge = stageBadge(stage);
@@ -709,7 +712,7 @@ export function QualificationPathwayPanel({
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {CONFEDERATIONS.map((conf) => {
             const wcqCompId = WCQ_COMPETITION_BY_CONFEDERATION[conf];
-            const direct = getConfederationDirectSlots(conf, hostConfCounts);
+            const direct = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
             const playoff = WORLD_CUP_SLOTS[conf].playoff;
             const stage = cycle?.qualifierStage?.[wcqCompId] ?? 'round1';
             const badge = stageBadge(stage);
