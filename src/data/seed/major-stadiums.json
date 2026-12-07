@@ -37,7 +37,7 @@
   { "countryId": "country:fra", "stadium": "Paris La Défense Arena", "city": "Nanterre", "capacity": 40000 },
   { "countryId": "country:fra", "stadium": "Stadium de Toulouse", "city": "Toulouse", "capacity": 33150 },
 
-  { "countryId": "country:esp", "stadium": "Estadio de Gran Canaria", "city": "Las Palmas", "capacity": 44484 },
+  { "countryId": "country:esp", "stadium": "Estadio de Gran Canaria", "city": "Las Palmas", "capacity": 44484, "aliases": ["Estadio Gran Canaria"] },
   { "countryId": "country:esp", "stadium": "Estadio La Romareda", "city": "Zaragoza", "capacity": 43144 },
   { "countryId": "country:esp", "stadium": "RCDE Stadium", "city": "Barcelona", "capacity": 40500, "aliases": ["Stage Front Stadium"] },
 
@@ -174,7 +174,7 @@
   { "countryId": "country:nzl", "stadium": "Te Kaha Stadium", "city": "Christchurch", "capacity": 30000, "aliases": ["One New Zealand Stadium"] },
   { "countryId": "country:nzl", "stadium": "Go Media Stadium", "city": "Auckland", "capacity": 25000, "aliases": ["Mount Smart Stadium"] },
   { "countryId": "country:tah", "stadium": "Stade Pater", "city": "Pirae", "capacity": 11700 },
-  { "countryId": "country:ncl", "stadium": "Stade Numa-Daly", "city": "Nouméa", "capacity": 10000 },
+  { "countryId": "country:ncl", "stadium": "Stade Numa-Daly", "city": "Nouméa", "capacity": 10000, "aliases": ["Stade Numa-Daly Magenta"] },
   { "countryId": "country:sol", "stadium": "National Stadium Honiara", "city": "Honiara", "capacity": 10000 },
   { "countryId": "country:van", "stadium": "Freshwater Stadium", "city": "Port Vila", "capacity": 6500 }
 ]

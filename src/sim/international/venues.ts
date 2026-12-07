@@ -330,7 +330,7 @@ export function pickFixtureVenue(
     if (hostPool.length > 0) {
       const picked =
         options.fixtureIndex !== undefined
-          ? hostPool[options.fixtureIndex % hostPool.length]
+          ? hostPool[Math.floor(options.fixtureIndex / 2) % hostPool.length]
           : rng.pick(hostPool);
       return toResult(picked);
     }

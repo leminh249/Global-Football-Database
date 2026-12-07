@@ -9,6 +9,7 @@ import {
   areGeographicallyCompatible,
   canFitWorldCupDirectSlots,
   evaluateBidEligibility,
+  GEOGRAPHIC_SUBREGIONS,
   getHostingRequirementSpec,
   selectQualifiedTournamentHosts,
 } from './hosting';
@@ -176,5 +177,13 @@ describe('sim/international/hosting eligibility & geographic clustering', () => 
     const hosts = selectQualifiedTournamentHosts(state, 'competition:uefa-euro', uefa, createRng('synth-euro'));
     expect(hosts.length).toBeGreaterThanOrEqual(1);
     expect(hosts.length).toBeLessThanOrEqual(4);
+  });
+
+  it('covers every single country in countries.json in at least one GEOGRAPHIC_SUBREGIONS cluster', () => {
+    const covered = new Set(GEOGRAPHIC_SUBREGIONS.flat());
+    const missing = loadCountries()
+      .map((c) => c.id)
+      .filter((cid) => !covered.has(cid));
+    expect(missing).toEqual([]);
   });
 });

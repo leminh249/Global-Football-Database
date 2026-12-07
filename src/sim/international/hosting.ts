@@ -440,17 +440,17 @@ export function getVenuePoolOptionsForCompetition(
 export const GEOGRAPHIC_SUBREGIONS: readonly (readonly CountryId[])[] = [
   // UEFA
   ['country:eng', 'country:sco', 'country:wal', 'country:nir', 'country:irl'],
-  ['country:esp', 'country:por', 'country:and'],
-  ['country:fra', 'country:bel', 'country:ned', 'country:lux', 'country:ger', 'country:sui'],
-  ['country:ger', 'country:aut', 'country:sui', 'country:cze', 'country:svk', 'country:pol', 'country:hun'],
-  ['country:ita', 'country:esp', 'country:fra', 'country:por', 'country:gre', 'country:tur', 'country:cro', 'country:srb', 'country:svn', 'country:mlt', 'country:cyp'],
+  ['country:esp', 'country:por', 'country:and', 'country:gib'],
+  ['country:fra', 'country:bel', 'country:ned', 'country:lux', 'country:ger', 'country:sui', 'country:lie'],
+  ['country:ger', 'country:aut', 'country:sui', 'country:lie', 'country:cze', 'country:svk', 'country:pol', 'country:hun'],
+  ['country:ita', 'country:smr', 'country:esp', 'country:fra', 'country:por', 'country:gre', 'country:tur', 'country:cro', 'country:srb', 'country:svn', 'country:mlt', 'country:cyp', 'country:isr'],
   ['country:swe', 'country:nor', 'country:den', 'country:fin', 'country:isl', 'country:fro'],
   ['country:cro', 'country:srb', 'country:bih', 'country:mne', 'country:mkd', 'country:alb', 'country:kos', 'country:rou', 'country:bul', 'country:gre', 'country:tur', 'country:hun', 'country:ukr', 'country:pol', 'country:mda'],
   ['country:pol', 'country:ukr', 'country:ltu', 'country:lva', 'country:est', 'country:blr', 'country:svk', 'country:cze'],
   ['country:rus', 'country:tur', 'country:aze', 'country:geo', 'country:arm', 'country:kaz'],
 
   // AFC
-  ['country:jpn', 'country:kor', 'country:chn', 'country:hkg', 'country:tpe', 'country:prk', 'country:mng', 'country:mac'],
+  ['country:jpn', 'country:kor', 'country:chn', 'country:hkg', 'country:tpe', 'country:prk', 'country:mng', 'country:mac', 'country:gum'],
   ['country:idn', 'country:mas', 'country:tha', 'country:vie', 'country:sgp', 'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru', 'country:tls', 'country:aus'],
   ['country:ksa', 'country:qat', 'country:uae', 'country:kuw', 'country:bhr', 'country:oma', 'country:yem'],
   ['country:ksa', 'country:jor', 'country:irq', 'country:syr', 'country:lbn', 'country:ple', 'country:uae', 'country:qat', 'country:irn'],
@@ -464,16 +464,22 @@ export const GEOGRAPHIC_SUBREGIONS: readonly (readonly CountryId[])[] = [
   ['country:chi', 'country:per', 'country:bol', 'country:arg'],
 
   // CONCACAF
-  ['country:usa', 'country:can', 'country:mex'],
+  ['country:usa', 'country:can', 'country:mex', 'country:ber'],
   ['country:mex', 'country:crc', 'country:pan', 'country:hon', 'country:slv', 'country:gua', 'country:nca', 'country:blz'],
-  ['country:jam', 'country:tri', 'country:cub', 'country:dom', 'country:hai', 'country:cuw', 'country:sur', 'country:guy', 'country:pur', 'country:brb'],
+  [
+    'country:jam', 'country:tri', 'country:cub', 'country:dom', 'country:hai', 'country:cuw',
+    'country:sur', 'country:guy', 'country:pur', 'country:brb', 'country:aia', 'country:atg',
+    'country:aru', 'country:bah', 'country:ber', 'country:vgb', 'country:cay', 'country:dma',
+    'country:grn', 'country:msr', 'country:skn', 'country:lca', 'country:vin', 'country:tca',
+    'country:vir',
+  ],
 
   // CAF
   ['country:mar', 'country:alg', 'country:tun', 'country:egy', 'country:lby', 'country:mtn'],
-  ['country:nga', 'country:gha', 'country:civ', 'country:sen', 'country:mli', 'country:bfa', 'country:cmr', 'country:ben', 'country:tog', 'country:gui', 'country:gam', 'country:sle', 'country:lbr', 'country:nig', 'country:cpv'],
-  ['country:cmr', 'country:cod', 'country:gab', 'country:cgo', 'country:ang', 'country:eqg', 'country:cha', 'country:cta'],
-  ['country:ken', 'country:tan', 'country:uga', 'country:eth', 'country:rwa', 'country:bdi', 'country:sdn', 'country:ssd', 'country:som', 'country:dji', 'country:eri'],
-  ['country:rsa', 'country:zam', 'country:zim', 'country:ang', 'country:nam', 'country:bot', 'country:mwi', 'country:moz', 'country:les', 'country:swz', 'country:mad', 'country:mri', 'country:com'],
+  ['country:nga', 'country:gha', 'country:civ', 'country:sen', 'country:mli', 'country:bfa', 'country:cmr', 'country:ben', 'country:tog', 'country:gui', 'country:gam', 'country:sle', 'country:lbr', 'country:nig', 'country:cpv', 'country:gnb'],
+  ['country:cmr', 'country:cod', 'country:gab', 'country:cgo', 'country:ang', 'country:eqg', 'country:cha', 'country:cta', 'country:stp'],
+  ['country:ken', 'country:tan', 'country:uga', 'country:eth', 'country:rwa', 'country:bdi', 'country:sdn', 'country:ssd', 'country:som', 'country:dji', 'country:eri', 'country:sey'],
+  ['country:rsa', 'country:zam', 'country:zim', 'country:ang', 'country:nam', 'country:bot', 'country:mwi', 'country:moz', 'country:les', 'country:swz', 'country:mad', 'country:mri', 'country:com', 'country:sey'],
 
   // OFC
   ['country:nzl', 'country:fij', 'country:png', 'country:ncl', 'country:tah', 'country:sol', 'country:van', 'country:sam', 'country:tga', 'country:cok', 'country:asa'],

@@ -293,4 +293,43 @@ describe('sim/international/venues merged major stadiums & stage-aware allocatio
     }
     expect(groupStadiums.size).toBeGreaterThanOrEqual(10);
   });
+
+  it('deduplicates Spain Estadio Gran Canaria and New Caledonia Stade Numa-Daly Magenta against club data', () => {
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const state = makeGameState({ countries, clubs });
+
+    const espGranCanaria = getCountryStadiumPool(state, 'country:esp').filter((v) =>
+      v.stadium.toLowerCase().includes('gran canaria'),
+    );
+    expect(espGranCanaria).toHaveLength(1);
+    expect(espGranCanaria[0].capacity).toBe(44_484);
+
+    const nclNumaDaly = getCountryStadiumPool(state, 'country:ncl').filter((v) =>
+      v.stadium.toLowerCase().includes('numa-daly'),
+    );
+    expect(nclNumaDaly).toHaveLength(1);
+    expect(nclNumaDaly[0].capacity).toBe(10_000);
+  });
+
+  it('rotates a 2-venue co-host across both of its stadiums even on strictly even fixtureIndex values', () => {
+    const c1 = makeClub({ id: 'club:can1', countryId: 'country:test', stadium: 'West Dome', city: 'West', capacity: 55_000 });
+    const c2 = makeClub({ id: 'club:can2', countryId: 'country:test', stadium: 'East Field', city: 'East', capacity: 45_000 });
+    const host = nationalTeam({ id: 'nt:senior:country:test', countryId: 'country:test' });
+    const state = makeGameState({
+      clubs: { [c1.id]: c1, [c2.id]: c2 },
+      nationalTeams: { [host.id]: host },
+    });
+
+    const picked = new Set<string>();
+    for (const evenIdx of [0, 2, 4]) {
+      const v = pickFixtureVenue(state, [host.id], host.id, 'nt:other', createRng(`even-${evenIdx}`), {
+        stage: 'group_stage',
+        fixtureIndex: evenIdx,
+        poolOptions: { venuePoolMin: 2, venuePoolMax: 4, baseMatchMinCapacity: 30_000, minStadiumsPerCoHost: 2 },
+      });
+      if (v) picked.add(v.venueStadium);
+    }
+    expect(picked.size).toBe(2);
+  });
 });
