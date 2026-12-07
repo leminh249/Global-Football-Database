@@ -430,7 +430,10 @@ function scheduleSingleLegRound(
     const id = `fixture:${season.id}:${compId}:${stage}:r${round}:${homeId}:${awayId}`;
     if (existing.has(id)) return;
     existing.add(id);
-    const venue = pickFixtureVenue(state, hosts, homeId, awayId, createRng(`${id}:venue`));
+    const venue = pickFixtureVenue(state, hosts, homeId, awayId, createRng(`${id}:venue`), {
+      stage,
+      fixtureIndex: idx,
+    });
     season.fixtures.push({
       id,
       seasonId: season.id,

@@ -20,6 +20,8 @@ import {
   revealSummerTournamentDraws,
   selectArabCupHost,
 } from './tournaments';
+import { evaluateBidEligibility, getHostingRequirementSpec } from './hosting';
+import { getCountryStadiumPool } from './venues';
 import { computeFootballDevelopmentScore } from './u20Qualifiers';
 
 function makeTournamentState(seasonYear: number, activeCount = 120): GameState {
@@ -1416,5 +1418,119 @@ describe('sim/international/tournaments early draw', () => {
       );
       expect(anyWinner, `honor year 2027 for ${cid}`).toBe(true);
     }
+  });
+
+  it('stages a full World Cup across 8-12 distinct stadiums with marquee Opening/Final and >=60k Semi-Finals', () => {
+    const state = makeTournamentState(2025, 211);
+    state.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const season = state.seasons[0];
+    const coHosts = ['nt:senior:country:usa', 'nt:senior:country:can', 'nt:senior:country:mex'];
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: coHosts[0],
+      worldCupHostIds: coHosts,
+      lastHostConfederationIndex: 2,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierStage: {
+        'competition:wcq-uefa': 'complete',
+        'competition:wcq-conmebol': 'complete',
+        'competition:wcq-concacaf': 'complete',
+        'competition:wcq-caf': 'complete',
+        'competition:wcq-afc': 'complete',
+        'competition:wcq-ofc': 'complete',
+      },
+      playoffParticipants: [],
+      playoffWinners: ['nt:senior:country:per', 'nt:senior:country:aus'],
+      completedTournaments: {},
+    };
+
+    initializeSummerTournaments(state, season, createRng('wc-2026-venues'));
+    for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
+      fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
+      advanceSummerTournamentStages(state, season, offWeek, createRng(`wc-2026-adv-${offWeek}`));
+    }
+
+    const wcFixtures = season.fixtures.filter((f) => f.competitionId === 'competition:fifa-world-cup');
+    expect(wcFixtures.length).toBeGreaterThanOrEqual(64);
+
+    const distinctStadiums = new Set(wcFixtures.map((f) => f.venueStadium).filter(Boolean));
+    expect(distinctStadiums.size).toBeGreaterThanOrEqual(8);
+    expect(distinctStadiums.size).toBeLessThanOrEqual(12);
+
+    const hostUsage = new Set(wcFixtures.map((f) => f.venueHostId).filter(Boolean));
+    for (const h of coHosts) {
+      expect(hostUsage.has(h), `Co-host ${h} should stage matches`).toBe(true);
+    }
+
+    const capOf = (f: Fixture) => {
+      const hostNt = f.venueHostId ? state.nationalTeams?.[f.venueHostId] : undefined;
+      if (!hostNt || !f.venueStadium) return 0;
+      return getCountryStadiumPool(state, hostNt.countryId).find((v) => v.stadium === f.venueStadium)?.capacity ?? 0;
+    };
+
+    const openingMatch = wcFixtures.find((f) => f.stage === 'group_stage' && f.group === 'A' && f.round === 1);
+    expect(openingMatch).toBeDefined();
+    expect(capOf(openingMatch!)).toBeGreaterThanOrEqual(75_000);
+
+    const finalMatch = wcFixtures.find((f) => f.stage === 'final');
+    expect(finalMatch).toBeDefined();
+    expect(capOf(finalMatch!)).toBeGreaterThanOrEqual(75_000);
+
+    const semiFinals = wcFixtures.filter((f) => f.stage === 'semi_final');
+    expect(semiFinals).toHaveLength(2);
+    for (const sf of semiFinals) {
+      expect(capOf(sf)).toBeGreaterThanOrEqual(60_000);
+    }
+  });
+
+  it('picks criteria-qualified hosts from qualified teams and spreads Euro/Asian Cup/AFCON across multi-stadium pools', () => {
+    const runContinentalCheck = (
+      seasonYear: number,
+      compId: 'competition:uefa-euro' | 'competition:afc-asian-cup' | 'competition:caf-afcon',
+      minVenues: number,
+      maxVenues: number,
+      minFinalCap: number,
+    ) => {
+      const state = makeTournamentState(seasonYear, 211);
+      state.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+      const season = state.seasons[0];
+
+      initializeSummerTournaments(state, season, createRng(`${compId}-${seasonYear}`));
+      for (let offWeek = 1; offWeek <= 8; offWeek += 1) {
+        fakeCompleteWeek(season, SEASON_WEEKS + offWeek);
+        advanceSummerTournamentStages(state, season, offWeek, createRng(`${compId}-adv-${offWeek}`));
+      }
+
+      const hosts = season.tournamentHosts?.[compId] ?? [];
+      expect(hosts.length, `${compId} host count`).toBeGreaterThanOrEqual(1);
+      const spec = getHostingRequirementSpec(compId);
+      expect(
+        evaluateBidEligibility(
+          state,
+          hosts.map((id) => state.nationalTeams![id].countryId),
+          spec,
+          { competitionId: compId },
+        ).eligible,
+        `${compId} hosts ${hosts.join(',')} should meet criteria`,
+      ).toBe(true);
+
+      const fixtures = season.fixtures.filter((f) => f.competitionId === compId);
+      const stadiums = new Set(fixtures.map((f) => f.venueStadium).filter(Boolean));
+      expect(stadiums.size, `${compId} venue count`).toBeGreaterThanOrEqual(minVenues);
+      expect(stadiums.size, `${compId} venue max`).toBeLessThanOrEqual(maxVenues);
+
+      const finalMatch = fixtures.find((f) => f.stage === 'final');
+      expect(finalMatch).toBeDefined();
+      const hostNt = finalMatch?.venueHostId ? state.nationalTeams?.[finalMatch.venueHostId] : undefined;
+      const finalCap = hostNt
+        ? (getCountryStadiumPool(state, hostNt.countryId).find((v) => v.stadium === finalMatch?.venueStadium)?.capacity ?? 0)
+        : 0;
+      expect(finalCap, `${compId} final stadium capacity`).toBeGreaterThanOrEqual(minFinalCap);
+    };
+
+    runContinentalCheck(2027, 'competition:uefa-euro', 8, 10, 60_000);
+    runContinentalCheck(2026, 'competition:afc-asian-cup', 8, 10, 40_000);
+    runContinentalCheck(2026, 'competition:caf-afcon', 6, 8, 40_000);
   });
 });

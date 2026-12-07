@@ -37,12 +37,12 @@ export interface HostingRequirementSpec {
 
 export interface FootballInfraIndex {
   hasClubs: boolean;
-  clubsByCountry: Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string }>>;
+  clubsByCountry: Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string; city: string }>>;
   leaguesByCountry: Map<CountryId, number>;
 }
 
 export function buildFootballInfraIndex(state: GameState): FootballInfraIndex {
-  const clubsByCountry = new Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string }>>();
+  const clubsByCountry = new Map<CountryId, Array<{ reputation: number; capacity: number; stadium: string; city: string }>>();
   let clubTotal = 0;
   for (const club of Object.values(state.clubs ?? {})) {
     clubTotal += 1;
@@ -51,6 +51,7 @@ export function buildFootballInfraIndex(state: GameState): FootballInfraIndex {
       reputation: club.reputation ?? 0,
       capacity: club.capacity ?? 0,
       stadium: club.stadium ?? '',
+      city: club.city ?? '',
     };
     if (list) list.push(entry);
     else clubsByCountry.set(club.countryId, [entry]);
@@ -84,12 +85,18 @@ export function computeFootballDevelopmentScore(
   const effectiveRank = Math.round(seniorRank * 0.6 + u20Rank * 0.4);
   const rankPts = Math.max(0, Math.round(((170 - effectiveRank) / 170) * 40));
 
-  const seniorGain = seniorNt ? Math.max(0, seniorNt.previousFifaRank - seniorNt.fifaRank) : 0;
-  const u20Gain = u20Nt ? Math.max(0, u20Nt.previousFifaRank - u20Nt.fifaRank) : 0;
+  const seniorGain =
+    seniorNt && Number.isFinite(seniorNt.previousFifaRank)
+      ? Math.max(0, seniorNt.previousFifaRank - seniorNt.fifaRank)
+      : 0;
+  const u20Gain =
+    u20Nt && Number.isFinite(u20Nt.previousFifaRank)
+      ? Math.max(0, u20Nt.previousFifaRank - u20Nt.fifaRank)
+      : 0;
   const climbPts = Math.min(4, Math.floor((seniorGain + u20Gain) / 3));
   const recentWins =
-    (seniorNt?.form.filter((r) => r === 'W').length ?? 0)
-    + (u20Nt?.form.filter((r) => r === 'W').length ?? 0);
+    (seniorNt?.form?.filter((r) => r === 'W').length ?? 0)
+    + (u20Nt?.form?.filter((r) => r === 'W').length ?? 0);
   const formPts = Math.min(4, Math.floor(recentWins / 2));
 
   const strengthPts = (country.strength - 1) * 7;
@@ -108,7 +115,7 @@ export function computeFootballDevelopmentScore(
     const leagueCount = index.leaguesByCountry.get(countryId) ?? 0;
     const pyramidPts = leagueCount >= 2 ? 6 : countryClubs.length >= 14 ? 3 : 0;
 
-    const mergedPool = getCountryStadiumPool(state, countryId);
+    const mergedPool = getCountryStadiumPool(state, countryId, countryClubs, index.hasClubs);
     const distinct15k = mergedPool.filter((v) => v.capacity >= 15_000).length;
     const maxCap = mergedPool[0]?.capacity ?? 0;
     const venuePts =
@@ -150,8 +157,8 @@ const U20_CONTINENTAL_SPEC: HostingRequirementSpec = {
   semiFinalMinCapacity: 10_000,
   minStadiumsPerCoHost: 1,
   baseMatchMinCapacity: 8_000,
-  minDevScoreSolo: 18,
-  minDevScoreCoHost: 12,
+  minDevScoreSolo: 24,
+  minDevScoreCoHost: 16,
   allowedHostCounts: [1, 2, 3],
   allowCrossConfederation: false,
 };
@@ -291,7 +298,7 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     baseMatchMinCapacity: 5_000,
     minDevScoreSolo: 8,
     minDevScoreCoHost: 6,
-    allowedHostCounts: [1, 2],
+    allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: false,
   },
   'competition:uefa-u19-championship': U20_CONTINENTAL_SPEC,
@@ -578,7 +585,7 @@ export function evaluateBidEligibility(
   const getPool = (cid: CountryId): StadiumVenue[] => {
     const cached = options?.stadiumsByCountry?.get(cid);
     if (cached) return cached;
-    const pool = getCountryStadiumPool(state, cid);
+    const pool = getCountryStadiumPool(state, cid, infra.clubsByCountry.get(cid) ?? [], infra.hasClubs);
     options?.stadiumsByCountry?.set(cid, pool);
     return pool;
   };
@@ -692,7 +699,7 @@ function pickWeightedEntries<T>(
   return rng.weighted(
     entries.map((entry) => ({
       value: entry.value,
-      weight: Math.max(1, Math.round(entry.weight)),
+      weight: Number.isFinite(entry.weight) ? Math.max(1, Math.round(entry.weight)) : 1,
     })),
   );
 }
@@ -754,12 +761,13 @@ export function selectQualifiedTournamentHosts(
   const getPool = (cid: CountryId): StadiumVenue[] => {
     const cached = stadiumsByCountry.get(cid);
     if (cached) return cached;
-    const pool = getCountryStadiumPool(state, cid);
+    const pool = getCountryStadiumPool(state, cid, infra.clubsByCountry.get(cid) ?? [], infra.hasClubs);
     stadiumsByCountry.set(cid, pool);
     return pool;
   };
 
-  // Club-less synthetic world fallback (e.g. unit tests with clubs: {}): skip real stadium tiers.
+  // Club-less synthetic world fallback (e.g. unit tests with clubs: {}): skip real stadium tiers
+  // while still filtering by live development score and avoiding undeveloped minnows.
   if (!infra.hasClubs) {
     let pool = filteredByConf;
     if (options?.targetConfederation) {
@@ -767,22 +775,62 @@ export function selectQualifiedTournamentHosts(
         (t) => state.countries[t.countryId]?.confederation === options.targetConfederation,
       );
       if (competitionId === 'competition:fifa-world-cup') {
-        const capable = pool.filter((t) => HOST_CAPABLE_COUNTRY_IDS.has(t.countryId));
-        pool = capable;
+        pool = pool.filter((t) => HOST_CAPABLE_COUNTRY_IDS.has(t.countryId));
       }
       if (pool.length === 0) return [];
     }
     const nonPrev = pool.filter((t) => !prevSet.has(t.id));
     if (nonPrev.length > 0) pool = nonPrev;
 
-    const sorted = [...pool].sort(
-      (a, b) => getScore(b.countryId) - getScore(a.countryId) || a.fifaRank - b.fifaRank || a.id.localeCompare(b.id),
-    );
-    const top = sorted.slice(0, Math.min(6, sorted.length));
-    const maxAllowed = Math.min(options?.maxHosts ?? 4, top.length);
+    const clublessMinScore =
+      competitionId === 'competition:fifa-u20-world-cup'
+        ? 18
+        : Math.max(1, Math.round(spec.minDevScoreCoHost * 0.7));
+    let eligible = pool.filter((t) => getScore(t.countryId) >= clublessMinScore);
+    if (eligible.length === 0) {
+      if (options?.targetConfederation && competitionId === 'competition:fifa-u20-world-cup') {
+        return [];
+      }
+      const sortedAll = [...pool].sort(
+        (a, b) =>
+          getScore(b.countryId) - getScore(a.countryId)
+          || a.fifaRank - b.fifaRank
+          || a.id.localeCompare(b.id),
+      );
+      eligible = sortedAll.slice(0, Math.max(1, Math.ceil(sortedAll.length / 2)));
+    } else if (
+      competitionId === 'competition:ofc-nations-cup'
+      && eligible.length < Math.min(4, pool.length)
+    ) {
+      const sortedAll = [...pool].sort(
+        (a, b) =>
+          getScore(b.countryId) - getScore(a.countryId)
+          || a.fifaRank - b.fifaRank
+          || a.id.localeCompare(b.id),
+      );
+      eligible = sortedAll.slice(0, Math.min(4, Math.max(eligible.length, Math.ceil(sortedAll.length / 2))));
+    }
+
+    if (competitionId === 'competition:fifa-world-cup') {
+      eligible = [...eligible]
+        .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id))
+        .slice(0, Math.min(6, eligible.length));
+    }
+
+    const maxAllowed = Math.min(options?.maxHosts ?? 4, eligible.length);
     const kOrder = choosePreferredHostCount(spec.allowedHostCounts, rng, maxAllowed);
-    const count = Math.min(kOrder[0], top.length);
-    const picked = rng.shuffle(top).slice(0, count);
+    const count = Math.min(kOrder[0], eligible.length);
+    const remaining = [...eligible];
+    const picked: NationalTeam[] = [];
+    for (let i = 0; i < count && remaining.length > 0; i += 1) {
+      const chosen = pickWeightedEntries(
+        remaining.map((team) => ({ value: team, weight: Math.max(1, getScore(team.countryId)) })),
+        rng,
+      );
+      picked.push(chosen);
+      const idx = remaining.indexOf(chosen);
+      if (idx >= 0) remaining.splice(idx, 1);
+    }
     return orderSelectedHosts(state, picked, devScoreByCountry, options?.targetConfederation);
   }
 
@@ -925,15 +973,34 @@ export function selectQualifiedTournamentHosts(
   if (options?.targetConfederation) return [];
 
   // Final synthetic/custom-world graceful fallback for single-scope tournaments.
-  const ranked = [...filteredByConf]
-    .filter((t) => !prevSet.has(t.id) || filteredByConf.length <= 1)
-    .sort(
+  const nonPrevFallback = filteredByConf.filter((t) => !prevSet.has(t.id) || filteredByConf.length <= 1);
+  let fallbackPool = nonPrevFallback.filter((t) => getScore(t.countryId) >= spec.minDevScoreSolo);
+  if (fallbackPool.length < 2) {
+    const relaxed = nonPrevFallback.filter(
+      (t) => getScore(t.countryId) >= Math.max(5, Math.round(spec.minDevScoreCoHost * 0.5)),
+    );
+    if (relaxed.length > fallbackPool.length) fallbackPool = relaxed;
+  }
+  if (fallbackPool.length === 0) {
+    const ranked = [...nonPrevFallback].sort(
       (a, b) =>
         getScore(b.countryId) - getScore(a.countryId)
         || a.fifaRank - b.fifaRank
         || a.id.localeCompare(b.id),
     );
-  const top = ranked.slice(0, Math.min(6, Math.max(1, Math.ceil(ranked.length / 2))));
-  const count = Math.min(countOrder[0], top.length);
-  return rng.shuffle(top).slice(0, count).map((t) => t.id);
+    fallbackPool = ranked.slice(0, Math.max(1, Math.ceil(ranked.length / 2)));
+  }
+  const count = Math.min(countOrder[0], fallbackPool.length);
+  const remainingFallback = [...fallbackPool];
+  const pickedFallback: NationalTeamId[] = [];
+  for (let i = 0; i < count && remainingFallback.length > 0; i += 1) {
+    const chosen = pickWeightedEntries(
+      remainingFallback.map((t) => ({ value: t, weight: Math.max(1, getScore(t.countryId)) })),
+      rng,
+    );
+    pickedFallback.push(chosen.id);
+    const idx = remainingFallback.indexOf(chosen);
+    if (idx >= 0) remainingFallback.splice(idx, 1);
+  }
+  return pickedFallback;
 }

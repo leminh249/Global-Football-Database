@@ -49,9 +49,14 @@ export function normalizeStadiumKey(name: string): string {
 export function getCountryStadiumPool(
   state: GameState,
   countryId: CountryId,
+  countryClubsOverride?: readonly { stadium: string; city: string; capacity: number }[],
+  hasAnyClubsOverride?: boolean,
 ): StadiumVenue[] {
-  const allClubs = Object.values(state.clubs ?? {});
-  const hasAnyClubs = allClubs.length > 0;
+  const hasAnyClubs = hasAnyClubsOverride ?? Object.keys(state.clubs ?? {}).length > 0;
+  const clubsForCountry = countryClubsOverride
+    ?? (hasAnyClubs
+      ? Object.values(state.clubs ?? {}).filter((c) => c.countryId === countryId)
+      : []);
 
   const byKey = new Map<string, StadiumVenue>();
   const aliasToKey = new Map<string, string>();
@@ -77,8 +82,7 @@ export function getCountryStadiumPool(
     }
   }
 
-  for (const club of allClubs) {
-    if (club.countryId !== countryId) continue;
+  for (const club of clubsForCountry) {
     const rawName = club.stadium?.trim() ?? '';
     if (!rawName) continue;
     const rawKey = normalizeStadiumKey(rawName);
