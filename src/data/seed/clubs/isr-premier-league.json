@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/isr-maccabi-tel-aviv.svg",
-    "reputation": 76,
+    "reputation": 71,
     "transferBudget": 4300000,
     "wageBudget": 9500000,
     "competitionId": "competition:isr-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-maccabi-haifa.svg",
-    "reputation": 74,
+    "reputation": 70,
     "transferBudget": 4200000,
     "wageBudget": 9200000,
     "competitionId": "competition:isr-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-hapoel-beer-sheva.svg",
-    "reputation": 72,
+    "reputation": 68,
     "transferBudget": 4100000,
     "wageBudget": 9000000,
     "competitionId": "competition:isr-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-hapoel-tel-aviv.svg",
-    "reputation": 70,
+    "reputation": 67,
     "transferBudget": 4000000,
     "wageBudget": 8800000,
     "competitionId": "competition:isr-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isr-beitar-jerusalem.svg",
-    "reputation": 69,
+    "reputation": 66,
     "transferBudget": 3900000,
     "wageBudget": 8600000,
     "competitionId": "competition:isr-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFCC00"
     },
     "logo": "/assets/clubs/isr-maccabi-netanya.svg",
-    "reputation": 66,
+    "reputation": 64,
     "transferBudget": 3800000,
     "wageBudget": 8300000,
     "competitionId": "competition:isr-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-hapoel-haifa.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 3700000,
     "wageBudget": 8100000,
     "competitionId": "competition:isr-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFCC00"
     },
     "logo": "/assets/clubs/isr-fc-ashdod.svg",
-    "reputation": 62,
+    "reputation": 61,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:isr-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-maccabi-bnei-reineh.svg",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 3300000,
     "wageBudget": 7300000,
     "competitionId": "competition:isr-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-ironi-tiberias.svg",
-    "reputation": 57,
+    "reputation": 58,
     "transferBudget": 3300000,
     "wageBudget": 7200000,
     "competitionId": "competition:isr-premier-league",

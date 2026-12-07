@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bfa-majestic-fc.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 255000,
     "wageBudget": 650000,
     "competitionId": "competition:bfa-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-us-ouagadougou.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 250000,
     "wageBudget": 640000,
     "competitionId": "competition:bfa-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-rahimo-fc.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 260000,
     "wageBudget": 660000,
     "competitionId": "competition:bfa-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bfa-as-douanes-bfa.png",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 270000,
     "wageBudget": 680000,
     "competitionId": "competition:bfa-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bfa-vitesse-fc-bfa.png",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 240000,
     "wageBudget": 620000,
     "competitionId": "competition:bfa-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bfa-santos-ouagadougou.png",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 240000,
     "wageBudget": 620000,
     "competitionId": "competition:bfa-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-as-police-bfa.png",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 235000,
     "wageBudget": 610000,
     "competitionId": "competition:bfa-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bfa-royal-fc-bfa.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 225000,
     "wageBudget": 590000,
     "competitionId": "competition:bfa-ligue-2",

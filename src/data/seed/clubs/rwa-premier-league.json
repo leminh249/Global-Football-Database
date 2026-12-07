@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-apr.jpg",
-    "reputation": 56,
+    "reputation": 42,
     "transferBudget": 1305000,
     "wageBudget": 3260000,
     "competitionId": "competition:rwa-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-rayon-sports.png",
-    "reputation": 54,
+    "reputation": 41,
     "transferBudget": 1205000,
     "wageBudget": 3015000,
     "competitionId": "competition:rwa-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-as-kigali.png",
-    "reputation": 53,
+    "reputation": 40,
     "transferBudget": 1140000,
     "wageBudget": 2855000,
     "competitionId": "competition:rwa-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-kiyovu-sports.jpg",
-    "reputation": 51,
+    "reputation": 39,
     "transferBudget": 1045000,
     "wageBudget": 2610000,
     "competitionId": "competition:rwa-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-amagaju.png",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 1010000,
     "wageBudget": 2530000,
     "competitionId": "competition:rwa-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-as-muhanga.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 980000,
     "wageBudget": 2445000,
     "competitionId": "competition:rwa-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-etincelles.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 945000,
     "wageBudget": 2365000,
     "competitionId": "competition:rwa-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-gorilla.png",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 880000,
     "wageBudget": 2200000,
     "competitionId": "competition:rwa-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rwa-gicumbi.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 850000,
     "wageBudget": 2120000,
     "competitionId": "competition:rwa-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-marines.png",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 815000,
     "wageBudget": 2040000,
     "competitionId": "competition:rwa-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-mukura-victory.png",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 720000,
     "wageBudget": 1795000,
     "competitionId": "competition:rwa-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rwa-musanze.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 650000,
     "wageBudget": 1630000,
     "competitionId": "competition:rwa-premier-league",

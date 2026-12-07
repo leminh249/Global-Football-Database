@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-victoria-united.jpg",
-    "reputation": 63,
+    "reputation": 57,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
     "competitionId": "competition:cmr-elite-one",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-coton-sport.png",
-    "reputation": 66,
+    "reputation": 60,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
     "competitionId": "competition:cmr-elite-one",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-stade-renard.png",
-    "reputation": 61,
+    "reputation": 55,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:cmr-elite-one",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-colombe-sportive.png",
-    "reputation": 60,
+    "reputation": 55,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:cmr-elite-one",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/cmr-canon-yaounde.png",
-    "reputation": 64,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:cmr-elite-one",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cmr-gazelle-fa.png",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:cmr-elite-one",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cmr-dynamo-douala.png",
-    "reputation": 59,
+    "reputation": 54,
     "transferBudget": 700000,
     "wageBudget": 2100000,
     "competitionId": "competition:cmr-elite-one",
@@ -160,7 +160,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/cmr-young-sports-academy.png",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 420000,
     "wageBudget": 1350000,
     "competitionId": "competition:cmr-elite-one",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-union-douala.png",
-    "reputation": 60,
+    "reputation": 55,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:cmr-elite-one",
@@ -202,7 +202,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/cmr-fovu-de-baham.png",
-    "reputation": 55,
+    "reputation": 50,
     "transferBudget": 350000,
     "wageBudget": 1150000,
     "competitionId": "competition:cmr-elite-one",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cmr-aigle-royal.jpg",
-    "reputation": 54,
+    "reputation": 49,
     "transferBudget": 300000,
     "wageBudget": 1000000,
     "competitionId": "competition:cmr-elite-one",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-pwd-bamenda.png",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 420000,
     "wageBudget": 1350000,
     "competitionId": "competition:cmr-elite-one",

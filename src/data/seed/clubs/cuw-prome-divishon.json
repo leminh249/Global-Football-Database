@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-jong-holland.svg",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 450000,
     "wageBudget": 1200000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cuw-subt.svg",
-    "reputation": 48,
+    "reputation": 49,
     "transferBudget": 350000,
     "wageBudget": 950000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-scherpenheuvel.jpg",
-    "reputation": 47,
+    "reputation": 48,
     "transferBudget": 300000,
     "wageBudget": 850000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cuw-victory-boys.svg",
-    "reputation": 45,
+    "reputation": 46,
     "transferBudget": 220000,
     "wageBudget": 650000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-undeba.svg",
-    "reputation": 44,
+    "reputation": 45,
     "transferBudget": 180000,
     "wageBudget": 550000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cuw-centro-dominguito.svg",
-    "reputation": 43,
+    "reputation": 44,
     "transferBudget": 140000,
     "wageBudget": 450000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-sithoc.svg",
-    "reputation": 42,
+    "reputation": 43,
     "transferBudget": 110000,
     "wageBudget": 380000,
     "competitionId": "competition:cuw-prome-divishon",
@@ -160,7 +160,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/cuw-inter-willemstad.png",
-    "reputation": 40,
+    "reputation": 41,
     "transferBudget": 80000,
     "wageBudget": 300000,
     "competitionId": "competition:cuw-prome-divishon",

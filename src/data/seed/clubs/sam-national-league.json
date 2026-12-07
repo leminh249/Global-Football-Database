@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-lupe-o-le-soaga.png",
-    "reputation": 36,
+    "reputation": 40,
     "transferBudget": 65000,
     "wageBudget": 170000,
     "competitionId": "competition:sam-national-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-kiwi.jpg",
-    "reputation": 34,
+    "reputation": 37,
     "transferBudget": 55000,
     "wageBudget": 155000,
     "competitionId": "competition:sam-national-league",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sam-vaivase-tai.png",
-    "reputation": 33,
+    "reputation": 35,
     "transferBudget": 55000,
     "wageBudget": 140000,
     "competitionId": "competition:sam-national-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-lepea.png",
-    "reputation": 33,
+    "reputation": 35,
     "transferBudget": 50000,
     "wageBudget": 135000,
     "competitionId": "competition:sam-national-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-moataa.png",
-    "reputation": 33,
+    "reputation": 35,
     "transferBudget": 50000,
     "wageBudget": 135000,
     "competitionId": "competition:sam-national-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-vaimoso.png",
-    "reputation": 32,
+    "reputation": 34,
     "transferBudget": 45000,
     "wageBudget": 130000,
     "competitionId": "competition:sam-national-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-fc-samoa.png",
-    "reputation": 31,
+    "reputation": 32,
     "transferBudget": 45000,
     "wageBudget": 120000,
     "competitionId": "competition:sam-national-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sam-sogi.png",
-    "reputation": 31,
+    "reputation": 32,
     "transferBudget": 45000,
     "wageBudget": 120000,
     "competitionId": "competition:sam-national-league",

@@ -492,4 +492,133 @@ describe('lifecycle', () => {
     expect(Object.values(game.players).filter((player) => player.naturalized)).toHaveLength(2);
     expect(game.players['player:res-limit-7'].residencySeasons).toBe(6);
   });
+
+  describe('EA FC 30-99 multi-season progression', () => {
+    it('enforces [30, 99] attribute bounds and lets generational stars grow past 95 toward 99', () => {
+      const veteran = makePlayer({
+        id: 'player:vet-floor',
+        clubId: club.id,
+        birthDate: '1989-01-01', // age 37
+        attributes: { pace: 31, shooting: 31, passing: 31, dribbling: 31, defending: 31, physical: 31, goalkeeping: 31, potential: 35 },
+      });
+      const superstar = makePlayer({
+        id: 'player:gen-99',
+        clubId: club.id,
+        birthDate: '2004-01-01', // age 22
+        attributes: { pace: 94, shooting: 95, passing: 94, dribbling: 95, defending: 94, physical: 94, goalkeeping: 35, potential: 99 },
+      });
+      const game = gameWith([veteran, superstar]);
+      for (let i = 0; i < 4; i += 1) {
+        developPlayers(game, createRng(`bounds-prog-${i}`));
+      }
+      for (const val of Object.values(veteran.attributes)) {
+        expect(val).toBeGreaterThanOrEqual(30);
+        expect(val).toBeLessThanOrEqual(99);
+      }
+      expect(getOverallRating(superstar)).toBeGreaterThan(95);
+      expect(getOverallRating(superstar)).toBeLessThanOrEqual(99);
+    });
+
+    it('removes unconditional U23 potential inflation and uses performance-driven dynamic potential', () => {
+      const neutral = makePlayer({
+        id: 'player:u23-neutral',
+        clubId: club.id,
+        birthDate: '2006-01-01', // age 20
+        attributes: { pace: 65, shooting: 65, passing: 65, dribbling: 65, defending: 65, physical: 65, goalkeeping: 35, potential: 78 },
+      });
+      const neutralGame = gameWith([neutral]);
+      developPlayers(neutralGame, createRng('no-free-pot'));
+      expect(neutral.attributes.potential).toBe(78);
+
+      const breakout = performanceGame(8.5, 3, 0);
+      breakout.player.birthDate = '2006-01-01'; // age 20
+      breakout.player.attributes.potential = 80;
+      developPlayers(breakout.game, createRng('breakout-pot'));
+      expect(breakout.player.attributes.potential).toBeGreaterThan(80);
+
+      const slump = performanceGame(4.8, 0, 3);
+      slump.player.birthDate = '2006-01-01'; // age 20
+      slump.player.attributes.potential = 80;
+      developPlayers(slump.game, createRng('slump-pot'));
+      expect(slump.player.attributes.potential).toBe(79);
+    });
+
+    it('lets goalkeepers hold peak until 33 while outfielders begin physical decline at 30', () => {
+      let gkPhysDelta = 0;
+      let outPhysDelta = 0;
+      for (let seed = 0; seed < 25; seed += 1) {
+        const gk = makePlayer({
+          id: `player:gk31-${seed}`,
+          clubId: club.id,
+          position: 'GK',
+          birthDate: '1995-01-01', // age 31
+          attributes: { pace: 50, shooting: 40, passing: 65, dribbling: 45, defending: 45, physical: 75, goalkeeping: 80, potential: 80 },
+        });
+        const outfield = makePlayer({
+          id: `player:cm31-${seed}`,
+          clubId: club.id,
+          position: 'CM',
+          birthDate: '1995-01-01', // age 31
+          attributes: { pace: 75, shooting: 75, passing: 75, dribbling: 75, defending: 75, physical: 75, goalkeeping: 35, potential: 75 },
+        });
+        const game = gameWith([gk, outfield]);
+        developPlayers(game, createRng(`gk-peak-${seed}`));
+        gkPhysDelta += gk.attributes.physical - 75;
+        outPhysDelta += outfield.attributes.physical - 75;
+      }
+      expect(outPhysDelta / 25).toBeLessThan(-1.0);
+      expect(gkPhysDelta / 25).toBeGreaterThan(outPhysDelta / 25 + 1.0);
+    });
+
+    it('keeps cohort average OVR stable across 5 simulated seasons without global inflation', () => {
+      const cohort = Array.from({ length: 100 }, (_, i) => {
+        const age = 18 + (i % 19); // ages 18..36
+        const base = 70;
+        const pot = age <= 22 ? 78 : age <= 26 ? 73 : 70;
+        return makePlayer({
+          id: `player:cohort-${i}`,
+          clubId: club.id,
+          position: i % 10 === 0 ? 'GK' : i % 3 === 0 ? 'CB' : i % 3 === 1 ? 'CM' : 'ST',
+          birthDate: `${2026 - age}-06-15`,
+          attributes: { pace: base, shooting: base, passing: base, dribbling: base, defending: base, physical: base, goalkeeping: i % 10 === 0 ? base : 35, potential: pot },
+        });
+      });
+      const game = gameWith(cohort);
+      const startAvg = cohort.reduce((s, p) => s + getOverallRating(p), 0) / cohort.length;
+      for (let yr = 0; yr < 5; yr += 1) {
+        game.seasons[0].year = 2025 + yr;
+        developPlayers(game, createRng(`cohort-yr-${yr}`));
+      }
+      const endAvg = cohort.reduce((s, p) => s + getOverallRating(p), 0) / cohort.length;
+      expect(Math.abs(endAvg - startAvg)).toBeLessThanOrEqual(3.0);
+      for (const p of cohort) {
+        for (const val of Object.values(p.attributes)) {
+          expect(val).toBeGreaterThanOrEqual(30);
+          expect(val).toBeLessThanOrEqual(99);
+        }
+      }
+    });
+
+    it('never lets prime players (24-29, GK 24-32) drift above attributes.potential with zero match performance', () => {
+      const primeSquad = Array.from({ length: 30 }, (_, i) => {
+        const isGk = i % 5 === 0;
+        const age = isGk ? 25 + (i % 8) : 24 + (i % 6);
+        const base = 75 + (i % 10);
+        return makePlayer({
+          id: `player:prime-cap-${i}`,
+          clubId: club.id,
+          position: isGk ? 'GK' : i % 3 === 0 ? 'CB' : i % 3 === 1 ? 'CM' : 'ST',
+          birthDate: `${2026 - age}-01-01`,
+          attributes: { pace: base, shooting: base, passing: base, dribbling: base, defending: base, physical: base, goalkeeping: isGk ? base : 35, potential: base },
+        });
+      });
+      const game = gameWith(primeSquad);
+      for (let yr = 0; yr < 3; yr += 1) {
+        developPlayers(game, createRng(`prime-pot-cap-${yr}`));
+      }
+      for (const p of primeSquad) {
+        expect(getOverallRating(p), p.id).toBeLessThanOrEqual(p.attributes.potential);
+      }
+    });
+  });
 });

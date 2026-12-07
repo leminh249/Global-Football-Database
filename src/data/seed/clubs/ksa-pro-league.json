@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-hilal.svg",
-    "reputation": 83,
+    "reputation": 85,
     "transferBudget": 85000000,
     "wageBudget": 160000000,
     "competitionId": "competition:ksa-pro-league",
@@ -34,7 +34,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/ksa-al-nassr.svg",
-    "reputation": 82,
+    "reputation": 83,
     "transferBudget": 75000000,
     "wageBudget": 140000000,
     "competitionId": "competition:ksa-pro-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-ahli.svg",
-    "reputation": 80,
+    "reputation": 81,
     "transferBudget": 55000000,
     "wageBudget": 110000000,
     "competitionId": "competition:ksa-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ksa-al-ittihad.svg",
-    "reputation": 80,
+    "reputation": 82,
     "transferBudget": 55000000,
     "wageBudget": 110000000,
     "competitionId": "competition:ksa-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/ksa-al-taawoun.svg",
-    "reputation": 70,
+    "reputation": 74,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:ksa-pro-league",
@@ -118,7 +118,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/ksa-al-ittifaq.svg",
-    "reputation": 73,
+    "reputation": 77,
     "transferBudget": 12000000,
     "wageBudget": 25000000,
     "competitionId": "competition:ksa-pro-league",
@@ -139,7 +139,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/ksa-al-fateh.svg",
-    "reputation": 68,
+    "reputation": 73,
     "transferBudget": 5500000,
     "wageBudget": 12000000,
     "competitionId": "competition:ksa-pro-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-shabab.svg",
-    "reputation": 74,
+    "reputation": 78,
     "transferBudget": 14000000,
     "wageBudget": 28000000,
     "competitionId": "competition:ksa-pro-league",
@@ -181,7 +181,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/ksa-al-fayha.svg",
-    "reputation": 66,
+    "reputation": 71,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:ksa-pro-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/ksa-damac.svg",
-    "reputation": 65,
+    "reputation": 70,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:ksa-pro-league",
@@ -223,7 +223,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/ksa-al-khaleej.svg",
-    "reputation": 64,
+    "reputation": 69,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:ksa-pro-league",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ksa-al-raed.svg",
-    "reputation": 63,
+    "reputation": 68,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:ksa-pro-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-wahda.svg",
-    "reputation": 63,
+    "reputation": 68,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:ksa-pro-league",
@@ -286,7 +286,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ksa-al-riyadh.svg",
-    "reputation": 61,
+    "reputation": 67,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:ksa-pro-league",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-okhdood.svg",
-    "reputation": 60,
+    "reputation": 66,
     "transferBudget": 1600000,
     "wageBudget": 4500000,
     "competitionId": "competition:ksa-pro-league",
@@ -328,7 +328,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/ksa-al-qadsiah.svg",
-    "reputation": 72,
+    "reputation": 76,
     "transferBudget": 18000000,
     "wageBudget": 32000000,
     "competitionId": "competition:ksa-pro-league",
@@ -349,7 +349,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/ksa-al-kholood.svg",
-    "reputation": 59,
+    "reputation": 65,
     "transferBudget": 1400000,
     "wageBudget": 4000000,
     "competitionId": "competition:ksa-pro-league",
@@ -370,7 +370,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/ksa-al-orobah.svg",
-    "reputation": 59,
+    "reputation": 65,
     "transferBudget": 1400000,
     "wageBudget": 4000000,
     "competitionId": "competition:ksa-pro-league",

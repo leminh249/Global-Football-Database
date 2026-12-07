@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-cd-dragon.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 275000,
     "wageBudget": 710000,
     "competitionId": "competition:slv-segunda-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/slv-jocoro.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 270000,
     "wageBudget": 700000,
     "competitionId": "competition:slv-segunda-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-chalatenango.png",
-    "reputation": 46,
+    "reputation": 42,
     "transferBudget": 255000,
     "wageBudget": 670000,
     "competitionId": "competition:slv-segunda-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-fuerte-san-francisco.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 265000,
     "wageBudget": 690000,
     "competitionId": "competition:slv-segunda-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-cacahuatique.png",
-    "reputation": 46,
+    "reputation": 42,
     "transferBudget": 250000,
     "wageBudget": 660000,
     "competitionId": "competition:slv-segunda-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-atletico-marte.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 265000,
     "wageBudget": 685000,
     "competitionId": "competition:slv-segunda-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/slv-cd-titan.svg",
-    "reputation": 45,
+    "reputation": 39,
     "transferBudget": 240000,
     "wageBudget": 640000,
     "competitionId": "competition:slv-segunda-division",

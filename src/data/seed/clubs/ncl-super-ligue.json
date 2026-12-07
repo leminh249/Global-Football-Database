@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ncl-as-magenta.png",
-    "reputation": 42,
+    "reputation": 40,
     "transferBudget": 65000,
     "wageBudget": 210000,
     "competitionId": "competition:ncl-super-ligue",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-asc-gaica.png",
-    "reputation": 40,
+    "reputation": 38,
     "transferBudget": 45000,
     "wageBudget": 170000,
     "competitionId": "competition:ncl-super-ligue",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-hienghene-sport.png",
-    "reputation": 41,
+    "reputation": 39,
     "transferBudget": 55000,
     "wageBudget": 190000,
     "competitionId": "competition:ncl-super-ligue",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-tiga-sport.svg",
-    "reputation": 38,
+    "reputation": 37,
     "transferBudget": 40000,
     "wageBudget": 135000,
     "competitionId": "competition:ncl-super-ligue",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-as-lossi.png",
-    "reputation": 36,
+    "reputation": 35,
     "transferBudget": 25000,
     "wageBudget": 95000,
     "competitionId": "competition:ncl-super-ligue",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ncl-as-mont-dore.png",
-    "reputation": 35,
+    "reputation": 34,
     "transferBudget": 20000,
     "wageBudget": 80000,
     "competitionId": "competition:ncl-super-ligue",

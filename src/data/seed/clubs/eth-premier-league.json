@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-saint-george.svg",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 855000,
     "wageBudget": 2135000,
     "competitionId": "competition:eth-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-ethiopian-coffee.svg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 740000,
     "wageBudget": 1850000,
     "competitionId": "competition:eth-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-defence-force.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 685000,
     "wageBudget": 1710000,
     "competitionId": "competition:eth-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eth-ethio-electric.svg",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 625000,
     "wageBudget": 1565000,
     "competitionId": "competition:eth-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-ethiopian-insurance.svg",
-    "reputation": 43,
+    "reputation": 35,
     "transferBudget": 570000,
     "wageBudget": 1425000,
     "competitionId": "competition:eth-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-hawassa-city.svg",
-    "reputation": 43,
+    "reputation": 35,
     "transferBudget": 540000,
     "wageBudget": 1350000,
     "competitionId": "competition:eth-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-fasil-kenema.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 500000,
     "wageBudget": 1255000,
     "competitionId": "competition:eth-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-sidama-coffee.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 480000,
     "wageBudget": 1195000,
     "competitionId": "competition:eth-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-adama-city.jpg",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 445000,
     "wageBudget": 1110000,
     "competitionId": "competition:eth-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eth-wolaitta-dicha.jpg",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 420000,
     "wageBudget": 1055000,
     "competitionId": "competition:eth-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-bahir-dar-kenema.png",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 385000,
     "wageBudget": 970000,
     "competitionId": "competition:eth-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eth-dire-dawa-city.svg",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 365000,
     "wageBudget": 910000,
     "competitionId": "competition:eth-premier-league",

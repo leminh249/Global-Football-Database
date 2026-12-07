@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-heartland-fc.svg",
-    "reputation": 54,
+    "reputation": 53,
     "transferBudget": 300000,
     "wageBudget": 980000,
     "competitionId": "competition:nga-nnl",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/nga-wikki-tourists.png",
-    "reputation": 52,
+    "reputation": 44,
     "transferBudget": 270000,
     "wageBudget": 900000,
     "competitionId": "competition:nga-nnl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-gombe-united.png",
-    "reputation": 52,
+    "reputation": 44,
     "transferBudget": 265000,
     "wageBudget": 890000,
     "competitionId": "competition:nga-nnl",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/nga-el-kanemi-warriors.png",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 285000,
     "wageBudget": 940000,
     "competitionId": "competition:nga-nnl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-warri-wolves.jpg",
-    "reputation": 52,
+    "reputation": 44,
     "transferBudget": 275000,
     "wageBudget": 910000,
     "competitionId": "competition:nga-nnl",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-nasarawa-united.png",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 280000,
     "wageBudget": 930000,
     "competitionId": "competition:nga-nnl",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-kwara-united.svg",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 290000,
     "wageBudget": 950000,
     "competitionId": "competition:nga-nnl",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/nga-sporting-lagos.svg",
-    "reputation": 52,
+    "reputation": 44,
     "transferBudget": 280000,
     "wageBudget": 920000,
     "competitionId": "competition:nga-nnl",

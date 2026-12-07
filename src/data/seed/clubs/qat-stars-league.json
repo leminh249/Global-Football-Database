@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-arabi.svg",
-    "reputation": 70,
+    "reputation": 69,
     "transferBudget": 4200000,
     "wageBudget": 9000000,
     "competitionId": "competition:qat-stars-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-wakrah.svg",
-    "reputation": 68,
+    "reputation": 67,
     "transferBudget": 3200000,
     "wageBudget": 7200000,
     "competitionId": "competition:qat-stars-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/qat-umm-salal.svg",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:qat-stars-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/qat-qatar-sc.svg",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:qat-stars-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-shamal.svg",
-    "reputation": 62,
+    "reputation": 60,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:qat-stars-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-ahli.png",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1400000,
     "wageBudget": 3600000,
     "competitionId": "competition:qat-stars-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-qat-al-sailiya.svg",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:qat-stars-league",
@@ -244,7 +244,7 @@
       "secondary": "#FF0000"
     },
     "logo": "/assets/clubs/qat-qat-al-shahaniya.svg",
-    "reputation": 62,
+    "reputation": 60,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:qat-stars-league",

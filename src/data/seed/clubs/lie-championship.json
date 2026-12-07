@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-fc-vaduz.svg",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 130000,
     "wageBudget": 300000,
     "competitionId": "competition:lie-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-usv-eschen-mauren.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:lie-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/lie-fc-balzers.svg",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:lie-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-fc-ruggell.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:lie-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-fc-schaan.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 65000,
     "wageBudget": 160000,
     "competitionId": "competition:lie-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-fc-triesen.png",
-    "reputation": 28,
+    "reputation": 27,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:lie-championship",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lie-fc-triesenberg.png",
-    "reputation": 27,
+    "reputation": 26,
     "transferBudget": 55000,
     "wageBudget": 135000,
     "competitionId": "competition:lie-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lie-fc-vaduz-ii.svg",
-    "reputation": 28,
+    "reputation": 27,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:lie-championship",

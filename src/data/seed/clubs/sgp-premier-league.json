@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-lion-city-sailors.svg",
-    "reputation": 48,
+    "reputation": 55,
     "transferBudget": 920000,
     "wageBudget": 2140000,
     "competitionId": "competition:sgp-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sgp-tampines-rovers.svg",
-    "reputation": 45,
+    "reputation": 51,
     "transferBudget": 550000,
     "wageBudget": 1345000,
     "competitionId": "competition:sgp-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-geylang-international.svg",
-    "reputation": 43,
+    "reputation": 49,
     "transferBudget": 460000,
     "wageBudget": 1100000,
     "competitionId": "competition:sgp-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-hougang-united.svg",
-    "reputation": 42,
+    "reputation": 48,
     "transferBudget": 400000,
     "wageBudget": 980000,
     "competitionId": "competition:sgp-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/sgp-balestier-khalsa.svg",
-    "reputation": 41,
+    "reputation": 47,
     "transferBudget": 365000,
     "wageBudget": 920000,
     "competitionId": "competition:sgp-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sgp-tanjong-pagar-united.png",
-    "reputation": 40,
+    "reputation": 45,
     "transferBudget": 335000,
     "wageBudget": 825000,
     "competitionId": "competition:sgp-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sgp-warriors.png",
-    "reputation": 40,
+    "reputation": 45,
     "transferBudget": 335000,
     "wageBudget": 825000,
     "competitionId": "competition:sgp-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-brunei-dpmm.png",
-    "reputation": 39,
+    "reputation": 44,
     "transferBudget": 320000,
     "wageBudget": 795000,
     "competitionId": "competition:sgp-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-young-lions.svg",
-    "reputation": 38,
+    "reputation": 43,
     "transferBudget": 295000,
     "wageBudget": 735000,
     "competitionId": "competition:sgp-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sgp-fc-jurong.svg",
-    "reputation": 38,
+    "reputation": 43,
     "transferBudget": 275000,
     "wageBudget": 675000,
     "competitionId": "competition:sgp-premier-league",

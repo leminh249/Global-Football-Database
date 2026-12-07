@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-auckland-city.svg",
-    "reputation": 48,
+    "reputation": 57,
     "transferBudget": 200000,
     "wageBudget": 600000,
     "competitionId": "competition:nzl-national-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-wellington-olympic.png",
-    "reputation": 46,
+    "reputation": 55,
     "transferBudget": 150000,
     "wageBudget": 500000,
     "competitionId": "competition:nzl-national-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nzl-eastern-suburbs.png",
-    "reputation": 45,
+    "reputation": 54,
     "transferBudget": 120000,
     "wageBudget": 450000,
     "competitionId": "competition:nzl-national-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-christchurch-united.png",
-    "reputation": 44,
+    "reputation": 54,
     "transferBudget": 100000,
     "wageBudget": 400000,
     "competitionId": "competition:nzl-national-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-birkenhead-united.png",
-    "reputation": 42,
+    "reputation": 52,
     "transferBudget": 80000,
     "wageBudget": 350000,
     "competitionId": "competition:nzl-national-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nzl-western-suburbs.svg",
-    "reputation": 40,
+    "reputation": 50,
     "transferBudget": 60000,
     "wageBudget": 300000,
     "competitionId": "competition:nzl-national-league",
@@ -139,7 +139,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/nzl-cashmere-technical.png",
-    "reputation": 42,
+    "reputation": 52,
     "transferBudget": 80000,
     "wageBudget": 350000,
     "competitionId": "competition:nzl-national-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-napier-city-rovers.png",
-    "reputation": 39,
+    "reputation": 49,
     "transferBudget": 50000,
     "wageBudget": 250000,
     "competitionId": "competition:nzl-national-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nzl-coastal-spirit.png",
-    "reputation": 36,
+    "reputation": 47,
     "transferBudget": 40000,
     "wageBudget": 200000,
     "competitionId": "competition:nzl-national-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-western-springs.png",
-    "reputation": 40,
+    "reputation": 50,
     "transferBudget": 60000,
     "wageBudget": 300000,
     "competitionId": "competition:nzl-national-league",
@@ -223,7 +223,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/nzl-miramar-rangers.png",
-    "reputation": 41,
+    "reputation": 51,
     "transferBudget": 70000,
     "wageBudget": 320000,
     "competitionId": "competition:nzl-national-league",
@@ -244,7 +244,7 @@
       "secondary": "#C5B358"
     },
     "logo": "/assets/clubs/nzl-dunedin-city-royals.png",
-    "reputation": 35,
+    "reputation": 46,
     "transferBudget": 30000,
     "wageBudget": 180000,
     "competitionId": "competition:nzl-national-league",

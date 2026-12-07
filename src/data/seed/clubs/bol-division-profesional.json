@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-bolivar.svg",
-    "reputation": 64,
+    "reputation": 66,
     "transferBudget": 2800000,
     "wageBudget": 7000000,
     "competitionId": "competition:bol-division-profesional",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bol-the-strongest.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 2500000,
     "wageBudget": 6500000,
     "competitionId": "competition:bol-division-profesional",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-always-ready.svg",
-    "reputation": 62,
+    "reputation": 64,
     "transferBudget": 2200000,
     "wageBudget": 5500000,
     "competitionId": "competition:bol-division-profesional",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/bol-jorge-wilstermann.svg",
-    "reputation": 60,
+    "reputation": 61,
     "transferBudget": 1500000,
     "wageBudget": 4000000,
     "competitionId": "competition:bol-division-profesional",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-blooming.svg",
-    "reputation": 59,
+    "reputation": 60,
     "transferBudget": 1300000,
     "wageBudget": 3500000,
     "competitionId": "competition:bol-division-profesional",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-oriente-petrolero.svg",
-    "reputation": 59,
+    "reputation": 60,
     "transferBudget": 1300000,
     "wageBudget": 3500000,
     "competitionId": "competition:bol-division-profesional",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-nacional-potosi.svg",
-    "reputation": 57,
+    "reputation": 58,
     "transferBudget": 900000,
     "wageBudget": 2700000,
     "competitionId": "competition:bol-division-profesional",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-aurora.svg",
-    "reputation": 57,
+    "reputation": 58,
     "transferBudget": 900000,
     "wageBudget": 2700000,
     "competitionId": "competition:bol-division-profesional",

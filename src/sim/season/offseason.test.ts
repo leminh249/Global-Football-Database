@@ -39,7 +39,7 @@ function setOffseason(game: ReturnType<typeof createNewGame>): void {
 describe('off-season and season rollover', () => {
   it('leaves an unsuitable free agent available for a weaker club after a stronger club declines', () => {
     const strong = makeClub({ id: 'club:strong', reputation: 95 });
-    const mid = makeClub({ id: 'club:mid', reputation: 78 });
+    const mid = makeClub({ id: 'club:mid', reputation: 72 });
     const player = makePlayer({ clubId: null, form: 9, attributes: {
       pace: 60, shooting: 60, passing: 60, dribbling: 60, defending: 60, physical: 60, goalkeeping: 60, potential: 70,
     } });

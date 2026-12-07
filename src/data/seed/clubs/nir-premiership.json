@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-linfield.svg",
-    "reputation": 74,
+    "reputation": 58,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:nir-premiership",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-coleraine.svg",
-    "reputation": 71,
+    "reputation": 55,
     "transferBudget": 1500000,
     "wageBudget": 3400000,
     "competitionId": "competition:nir-premiership",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-larne.svg",
-    "reputation": 70,
+    "reputation": 55,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:nir-premiership",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-glentoran.svg",
-    "reputation": 69,
+    "reputation": 54,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:nir-premiership",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-cliftonville.svg",
-    "reputation": 66,
+    "reputation": 51,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:nir-premiership",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-crusaders.svg",
-    "reputation": 66,
+    "reputation": 51,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:nir-premiership",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-dungannon-swifts.svg",
-    "reputation": 64,
+    "reputation": 49,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:nir-premiership",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-carrick-rangers.svg",
-    "reputation": 62,
+    "reputation": 48,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:nir-premiership",
@@ -181,7 +181,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/nir-ballymena-united.svg",
-    "reputation": 61,
+    "reputation": 47,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:nir-premiership",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-portadown.svg",
-    "reputation": 60,
+    "reputation": 46,
     "transferBudget": 650000,
     "wageBudget": 1600000,
     "competitionId": "competition:nir-premiership",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-bangor.svg",
-    "reputation": 60,
+    "reputation": 46,
     "transferBudget": 620000,
     "wageBudget": 1500000,
     "competitionId": "competition:nir-premiership",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nir-limavady-united.svg",
-    "reputation": 60,
+    "reputation": 46,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:nir-premiership",

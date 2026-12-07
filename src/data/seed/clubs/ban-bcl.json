@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-sheikh-russel-kc.svg",
-    "reputation": 31,
+    "reputation": 33,
     "transferBudget": 155000,
     "wageBudget": 390000,
     "competitionId": "competition:ban-bcl",
@@ -34,7 +34,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/ban-sheikh-jamal-dc.png",
-    "reputation": 31,
+    "reputation": 33,
     "transferBudget": 155000,
     "wageBudget": 390000,
     "competitionId": "competition:ban-bcl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-chittagong-abahani.svg",
-    "reputation": 30,
+    "reputation": 29,
     "transferBudget": 148000,
     "wageBudget": 375000,
     "competitionId": "competition:ban-bcl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-muktijoddha-sangsad.png",
-    "reputation": 30,
+    "reputation": 29,
     "transferBudget": 145000,
     "wageBudget": 365000,
     "competitionId": "competition:ban-bcl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-wari-club.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 135000,
     "wageBudget": 345000,
     "competitionId": "competition:ban-bcl",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ban-farashganj-sc.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 135000,
     "wageBudget": 345000,
     "competitionId": "competition:ban-bcl",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ban-nofel-sc.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 132000,
     "wageBudget": 340000,
     "competitionId": "competition:ban-bcl",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ban-victoria-sc.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 130000,
     "wageBudget": 335000,
     "competitionId": "competition:ban-bcl",

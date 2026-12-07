@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-academica-do-lobito.png",
-    "reputation": 58,
+    "reputation": 50,
     "transferBudget": 640000,
     "wageBudget": 1550000,
     "competitionId": "competition:ang-segundona",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ang-asa-luanda.svg",
-    "reputation": 57,
+    "reputation": 47,
     "transferBudget": 610000,
     "wageBudget": 1480000,
     "competitionId": "competition:ang-segundona",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-sporting-cabinda.jpg",
-    "reputation": 56,
+    "reputation": 44,
     "transferBudget": 580000,
     "wageBudget": 1420000,
     "competitionId": "competition:ang-segundona",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-recreativo-caala.png",
-    "reputation": 56,
+    "reputation": 44,
     "transferBudget": 590000,
     "wageBudget": 1440000,
     "competitionId": "competition:ang-segundona",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ang-wiliete-sc.png",
-    "reputation": 58,
+    "reputation": 50,
     "transferBudget": 640000,
     "wageBudget": 1550000,
     "competitionId": "competition:ang-segundona",
@@ -118,7 +118,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/ang-cuando-cubango.png",
-    "reputation": 55,
+    "reputation": 41,
     "transferBudget": 550000,
     "wageBudget": 1360000,
     "competitionId": "competition:ang-segundona",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ang-progresso-sambizanga.png",
-    "reputation": 56,
+    "reputation": 44,
     "transferBudget": 575000,
     "wageBudget": 1400000,
     "competitionId": "competition:ang-segundona",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-benfica-luanda.svg",
-    "reputation": 57,
+    "reputation": 47,
     "transferBudget": 600000,
     "wageBudget": 1460000,
     "competitionId": "competition:ang-segundona",

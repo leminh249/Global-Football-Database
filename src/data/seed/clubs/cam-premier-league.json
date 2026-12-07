@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cam-preah-khan-reach-svay-rieng.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 185000,
     "wageBudget": 430000,
     "competitionId": "competition:cam-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cam-phnom-penh-crown.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 185000,
     "wageBudget": 430000,
     "competitionId": "competition:cam-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cam-visakha-fc.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 160000,
     "wageBudget": 375000,
     "competitionId": "competition:cam-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cam-boeung-ket.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 145000,
     "wageBudget": 345000,
     "competitionId": "competition:cam-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cam-nagaworld-fc.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 135000,
     "wageBudget": 320000,
     "competitionId": "competition:cam-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cam-tiffy-army.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 120000,
     "wageBudget": 290000,
     "competitionId": "competition:cam-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cam-angkor-tiger.png",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 110000,
     "wageBudget": 265000,
     "competitionId": "competition:cam-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cam-kirivong-sok-sen-chey.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 100000,
     "wageBudget": 240000,
     "competitionId": "competition:cam-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cam-isi-dangkor-senchey.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 100000,
     "wageBudget": 240000,
     "competitionId": "competition:cam-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cam-prey-veng-fc.svg",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:cam-premier-league",

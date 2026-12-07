@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/col-deportes-quindio.png",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:col-primera-b",
@@ -76,7 +76,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/col-atletico-huila.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:col-primera-b",
@@ -97,7 +97,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/col-real-cartagena.png",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1000000,
     "wageBudget": 2200000,
     "competitionId": "competition:col-primera-b",
@@ -118,7 +118,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/col-llaneros-fc.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 950000,
     "wageBudget": 2100000,
     "competitionId": "competition:col-primera-b",
@@ -139,7 +139,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/col-cortulua.png",
-    "reputation": 59,
+    "reputation": 55,
     "transferBudget": 850000,
     "wageBudget": 1900000,
     "competitionId": "competition:col-primera-b",
@@ -160,7 +160,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/col-barranquilla-fc.png",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 750000,
     "wageBudget": 1700000,
     "competitionId": "competition:col-primera-b",

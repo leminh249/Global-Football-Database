@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cay-scholars-international.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:cay-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cay-bodden-town.svg",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 75000,
     "wageBudget": 175000,
     "competitionId": "competition:cay-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cay-elite-sc.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:cay-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cay-academy-sc.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:cay-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cay-george-town-sc.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:cay-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cay-sunset-fc.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 55000,
     "wageBudget": 135000,
     "competitionId": "competition:cay-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cay-future-sc.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:cay-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cay-latin-fc.png",
-    "reputation": 28,
+    "reputation": 27,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:cay-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cay-east-end-united.png",
-    "reputation": 27,
+    "reputation": 26,
     "transferBudget": 40000,
     "wageBudget": 100000,
     "competitionId": "competition:cay-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cay-345-fc.png",
-    "reputation": 27,
+    "reputation": 26,
     "transferBudget": 40000,
     "wageBudget": 100000,
     "competitionId": "competition:cay-premier-league",

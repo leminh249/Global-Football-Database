@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/nor-valerenga.svg",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1100000,
     "wageBudget": 3200000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nor-stabaek.svg",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nor-ik-start.svg",
-    "reputation": 59,
+    "reputation": 55,
     "transferBudget": 900000,
     "wageBudget": 2600000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/nor-aalesunds-fk.svg",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 920000,
     "wageBudget": 2700000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nor-sogndal.svg",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 850000,
     "wageBudget": 2400000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-bryne-fk.svg",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 820000,
     "wageBudget": 2350000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-kongsvinger-il.svg",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 840000,
     "wageBudget": 2400000,
     "competitionId": "competition:nor-obos-ligaen",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-mjondalen-if.svg",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 780000,
     "wageBudget": 2200000,
     "competitionId": "competition:nor-obos-ligaen",

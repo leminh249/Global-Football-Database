@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/can-vancouver-fc.svg",
-    "reputation": 56,
+    "reputation": 57,
     "transferBudget": 650000,
     "wageBudget": 2200000,
     "competitionId": "competition:can-canadian-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/can-halifax-wanderers.svg",
-    "reputation": 57,
+    "reputation": 58,
     "transferBudget": 750000,
     "wageBudget": 2400000,
     "competitionId": "competition:can-canadian-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/can-valour-fc.svg",
-    "reputation": 55,
+    "reputation": 56,
     "transferBudget": 550000,
     "wageBudget": 1900000,
     "competitionId": "competition:can-canadian-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/can-fc-supra-quebec.svg",
-    "reputation": 54,
+    "reputation": 55,
     "transferBudget": 500000,
     "wageBudget": 1800000,
     "competitionId": "competition:can-canadian-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/can-fc-edmonton.svg",
-    "reputation": 53,
+    "reputation": 54,
     "transferBudget": 450000,
     "wageBudget": 1700000,
     "competitionId": "competition:can-canadian-premier-league",

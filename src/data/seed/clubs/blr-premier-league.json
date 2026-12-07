@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-dinamo-minsk.svg",
-    "reputation": 70,
+    "reputation": 54,
     "transferBudget": 4000000,
     "wageBudget": 8800000,
     "competitionId": "competition:blr-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/blr-maxline-vitebsk.svg",
-    "reputation": 66,
+    "reputation": 51,
     "transferBudget": 3800000,
     "wageBudget": 8300000,
     "competitionId": "competition:blr-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/blr-isloch.svg",
-    "reputation": 63,
+    "reputation": 49,
     "transferBudget": 3600000,
     "wageBudget": 7900000,
     "competitionId": "competition:blr-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-dynamo-brest.svg",
-    "reputation": 62,
+    "reputation": 49,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:blr-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-neman-grodno.svg",
-    "reputation": 61,
+    "reputation": 48,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:blr-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/blr-bate-borisov.svg",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 3400000,
     "wageBudget": 7500000,
     "competitionId": "competition:blr-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-gomel.svg",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 3400000,
     "wageBudget": 7500000,
     "competitionId": "competition:blr-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-vitebsk.svg",
-    "reputation": 58,
+    "reputation": 46,
     "transferBudget": 3300000,
     "wageBudget": 7300000,
     "competitionId": "competition:blr-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-torpedo-belaz.svg",
-    "reputation": 57,
+    "reputation": 45,
     "transferBudget": 3300000,
     "wageBudget": 7200000,
     "competitionId": "competition:blr-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/blr-minsk.svg",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:blr-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-dnepr-mogilev.svg",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:blr-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-slavia-mozyr.svg",
-    "reputation": 55,
+    "reputation": 44,
     "transferBudget": 3100000,
     "wageBudget": 6800000,
     "competitionId": "competition:blr-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-arsenal-dzerzhinsk.svg",
-    "reputation": 55,
+    "reputation": 44,
     "transferBudget": 3100000,
     "wageBudget": 6800000,
     "competitionId": "competition:blr-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blr-belshina.svg",
-    "reputation": 55,
+    "reputation": 44,
     "transferBudget": 3100000,
     "wageBudget": 6800000,
     "competitionId": "competition:blr-premier-league",

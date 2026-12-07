@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-nyasa-big-bullets.png",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 825000,
     "wageBudget": 2065000,
     "competitionId": "competition:mwi-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-mighty-wanderers.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 740000,
     "wageBudget": 1845000,
     "competitionId": "competition:mwi-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mwi-silver-strikers.svg",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 680000,
     "wageBudget": 1695000,
     "competitionId": "competition:mwi-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-blue-eagles.png",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 620000,
     "wageBudget": 1550000,
     "competitionId": "competition:mwi-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-kamuzu-barracks.svg",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 590000,
     "wageBudget": 1475000,
     "competitionId": "competition:mwi-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-moyale-barracks.png",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 545000,
     "wageBudget": 1355000,
     "competitionId": "competition:mwi-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-civil-service-united.svg",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 520000,
     "wageBudget": 1300000,
     "competitionId": "competition:mwi-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-chitipa-united.jpg",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 485000,
     "wageBudget": 1210000,
     "competitionId": "competition:mwi-super-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mwi-mighty-tigers.png",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 460000,
     "wageBudget": 1150000,
     "competitionId": "competition:mwi-super-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-mafco.svg",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 435000,
     "wageBudget": 1090000,
     "competitionId": "competition:mwi-super-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mwi-red-lions.svg",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 400000,
     "wageBudget": 1005000,
     "competitionId": "competition:mwi-super-league",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mwi-escom-united.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 385000,
     "wageBudget": 960000,
     "competitionId": "competition:mwi-super-league",

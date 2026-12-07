@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-persepolis.svg",
-    "reputation": 74,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 13500000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-esteghlal.svg",
-    "reputation": 73,
+    "reputation": 71,
     "transferBudget": 6000000,
     "wageBudget": 12500000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irn-sepahan.svg",
-    "reputation": 73,
+    "reputation": 71,
     "transferBudget": 6000000,
     "wageBudget": 12500000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-tractor.svg",
-    "reputation": 71,
+    "reputation": 69,
     "transferBudget": 4500000,
     "wageBudget": 10000000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/irn-foolad.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2200000,
     "wageBudget": 5500000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-gol-gohar.svg",
-    "reputation": 65,
+    "reputation": 64,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/irn-malavan.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-aluminium-arak.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1300000,
     "wageBudget": 3600000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-zob-ahan.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-shams-azar.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-paykan.svg",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:irn-persian-gulf-pro-league",
@@ -244,7 +244,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/irn-nassaji-mazandaran.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:irn-persian-gulf-pro-league",

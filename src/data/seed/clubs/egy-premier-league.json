@@ -34,7 +34,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/egy-zamalek.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 7000000,
     "wageBudget": 15000000,
     "competitionId": "competition:egy-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#75AADB"
     },
     "logo": "/assets/clubs/egy-pyramids.png",
-    "reputation": 71,
+    "reputation": 72,
     "transferBudget": 9000000,
     "wageBudget": 17000000,
     "competitionId": "competition:egy-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-al-masry.png",
-    "reputation": 65,
+    "reputation": 67,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:egy-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-modern-sport.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:egy-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-smouha.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:egy-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-zed-fc.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:egy-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#C5B358"
     },
     "logo": "/assets/clubs/egy-ceramica-cleopatra.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:egy-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-enppi.png",
-    "reputation": 62,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:egy-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-talaea-el-gaish.png",
-    "reputation": 60,
+    "reputation": 62,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:egy-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-al-ittihad-alexandria.png",
-    "reputation": 62,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:egy-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-el-gouna.png",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 500000,
     "wageBudget": 1400000,
     "competitionId": "competition:egy-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#F37021"
     },
     "logo": "/assets/clubs/egy-bank-el-ahly.png",
-    "reputation": 60,
+    "reputation": 62,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:egy-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/egy-ismaily.png",
-    "reputation": 62,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:egy-premier-league",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-pharco.png",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 500000,
     "wageBudget": 1400000,
     "competitionId": "competition:egy-premier-league",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-ghazl-el-mahalla.png",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 500000,
     "wageBudget": 1400000,
     "competitionId": "competition:egy-premier-league",

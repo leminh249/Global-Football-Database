@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-vipers.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:uga-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uga-kcca.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:uga-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-express.png",
-    "reputation": 54,
+    "reputation": 51,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:uga-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-villa.png",
-    "reputation": 53,
+    "reputation": 50,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:uga-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/uga-ura.png",
-    "reputation": 52,
+    "reputation": 48,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:uga-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uga-bul-jinja.svg",
-    "reputation": 51,
+    "reputation": 47,
     "transferBudget": 380000,
     "wageBudget": 950000,
     "competitionId": "competition:uga-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-kitara.png",
-    "reputation": 50,
+    "reputation": 45,
     "transferBudget": 350000,
     "wageBudget": 900000,
     "competitionId": "competition:uga-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uga-maroons.png",
-    "reputation": 49,
+    "reputation": 44,
     "transferBudget": 320000,
     "wageBudget": 850000,
     "competitionId": "competition:uga-premier-league",

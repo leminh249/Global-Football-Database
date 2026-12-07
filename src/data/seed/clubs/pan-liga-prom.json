@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pan-veraguas-united.svg",
-    "reputation": 48,
+    "reputation": 47,
     "transferBudget": 240000,
     "wageBudget": 820000,
     "competitionId": "competition:pan-liga-prom",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pan-atletico-chiriqui.jpg",
-    "reputation": 48,
+    "reputation": 47,
     "transferBudget": 235000,
     "wageBudget": 800000,
     "competitionId": "competition:pan-liga-prom",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pan-sd-atletico-nacional.jpg",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 220000,
     "wageBudget": 760000,
     "competitionId": "competition:pan-liga-prom",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pan-potros-del-este.png",
-    "reputation": 49,
+    "reputation": 50,
     "transferBudget": 250000,
     "wageBudget": 850000,
     "competitionId": "competition:pan-liga-prom",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/pan-san-martin-fc.svg",
-    "reputation": 46,
+    "reputation": 41,
     "transferBudget": 205000,
     "wageBudget": 720000,
     "competitionId": "competition:pan-liga-prom",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pan-colon-c-3.jpg",
-    "reputation": 46,
+    "reputation": 41,
     "transferBudget": 200000,
     "wageBudget": 710000,
     "competitionId": "competition:pan-liga-prom",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pan-rio-abajo.png",
-    "reputation": 46,
+    "reputation": 41,
     "transferBudget": 200000,
     "wageBudget": 700000,
     "competitionId": "competition:pan-liga-prom",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pan-chepo-fc.png",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 215000,
     "wageBudget": 740000,
     "competitionId": "competition:pan-liga-prom",

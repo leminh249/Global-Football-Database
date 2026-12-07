@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-benfica.svg",
-    "reputation": 86,
+    "reputation": 85,
     "transferBudget": 45000000,
     "wageBudget": 70000000,
     "competitionId": "competition:por-primeira-liga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-porto.svg",
-    "reputation": 85,
+    "reputation": 84,
     "transferBudget": 40000000,
     "wageBudget": 65000000,
     "competitionId": "competition:por-primeira-liga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-sporting-cp.svg",
-    "reputation": 86,
+    "reputation": 85,
     "transferBudget": 45000000,
     "wageBudget": 70000000,
     "competitionId": "competition:por-primeira-liga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-braga.svg",
-    "reputation": 78,
+    "reputation": 79,
     "transferBudget": 14000000,
     "wageBudget": 22000000,
     "competitionId": "competition:por-primeira-liga",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/por-vitoria-guimaraes.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 9000000,
     "wageBudget": 16000000,
     "competitionId": "competition:por-primeira-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-famalicao.svg",
-    "reputation": 70,
+    "reputation": 73,
     "transferBudget": 4000000,
     "wageBudget": 8000000,
     "competitionId": "competition:por-primeira-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-rio-ave.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 3000000,
     "wageBudget": 6500000,
     "competitionId": "competition:por-primeira-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-moreirense.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 3000000,
     "wageBudget": 6500000,
     "competitionId": "competition:por-primeira-liga",
@@ -181,7 +181,7 @@
       "secondary": "#0033A0"
     },
     "logo": "/assets/clubs/por-arouca.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:por-primeira-liga",
@@ -202,7 +202,7 @@
       "secondary": "#0033A0"
     },
     "logo": "/assets/clubs/por-gil-vicente.svg",
-    "reputation": 67,
+    "reputation": 71,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:por-primeira-liga",
@@ -223,7 +223,7 @@
       "secondary": "#0033A0"
     },
     "logo": "/assets/clubs/por-estoril.svg",
-    "reputation": 67,
+    "reputation": 71,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:por-primeira-liga",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-casa-pia.svg",
-    "reputation": 64,
+    "reputation": 68,
     "transferBudget": 1500000,
     "wageBudget": 4000000,
     "competitionId": "competition:por-primeira-liga",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-boavista.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 3000000,
     "wageBudget": 6500000,
     "competitionId": "competition:por-primeira-liga",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-farense.svg",
-    "reputation": 63,
+    "reputation": 68,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:por-primeira-liga",
@@ -307,7 +307,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/por-estrela-amadora.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 1000000,
     "wageBudget": 3000000,
     "competitionId": "competition:por-primeira-liga",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-santa-clara.svg",
-    "reputation": 66,
+    "reputation": 70,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:por-primeira-liga",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-nacional.svg",
-    "reputation": 63,
+    "reputation": 68,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:por-primeira-liga",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-avs.svg",
-    "reputation": 61,
+    "reputation": 66,
     "transferBudget": 900000,
     "wageBudget": 2800000,
     "competitionId": "competition:por-primeira-liga",

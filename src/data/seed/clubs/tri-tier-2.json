@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-w-connection.svg",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 270000,
     "wageBudget": 680000,
     "competitionId": "competition:tri-tier-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-joe-public.png",
-    "reputation": 49,
+    "reputation": 35,
     "transferBudget": 260000,
     "wageBudget": 650000,
     "competitionId": "competition:tri-tier-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-la-horquetta-rangers.svg",
-    "reputation": 49,
+    "reputation": 35,
     "transferBudget": 255000,
     "wageBudget": 640000,
     "competitionId": "competition:tri-tier-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tri-prisons-fc.svg",
-    "reputation": 48,
+    "reputation": 32,
     "transferBudget": 240000,
     "wageBudget": 610000,
     "competitionId": "competition:tri-tier-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tri-fc-santa-rosa.svg",
-    "reputation": 48,
+    "reputation": 32,
     "transferBudget": 235000,
     "wageBudget": 600000,
     "competitionId": "competition:tri-tier-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-guaya-united.svg",
-    "reputation": 47,
+    "reputation": 29,
     "transferBudget": 225000,
     "wageBudget": 580000,
     "competitionId": "competition:tri-tier-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tri-tobago-united.jpg",
-    "reputation": 47,
+    "reputation": 29,
     "transferBudget": 220000,
     "wageBudget": 570000,
     "competitionId": "competition:tri-tier-2",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tri-cunupia-fc.svg",
-    "reputation": 47,
+    "reputation": 29,
     "transferBudget": 225000,
     "wageBudget": 580000,
     "competitionId": "competition:tri-tier-2",

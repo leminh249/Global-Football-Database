@@ -13,7 +13,7 @@
       "secondary": "#FFF700"
     },
     "logo": "/assets/clubs/per-ada-jaen.svg",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:per-liga-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-union-comercio.svg",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:per-liga-2",
@@ -55,7 +55,7 @@
       "secondary": "#2F5FD0"
     },
     "logo": "/assets/clubs/per-union-minas.png",
-    "reputation": 55,
+    "reputation": 49,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:per-liga-2",
@@ -76,7 +76,7 @@
       "secondary": "#0C1732"
     },
     "logo": "/assets/clubs/per-universidad-san-martin.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 3200000,
     "competitionId": "competition:per-liga-2",
@@ -97,7 +97,7 @@
       "secondary": "#009A63"
     },
     "logo": "/assets/clubs/per-estudiantil-cni.png",
-    "reputation": 55,
+    "reputation": 49,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:per-liga-2",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/per-cantolao.svg",
-    "reputation": 57,
+    "reputation": 53,
     "transferBudget": 1100000,
     "wageBudget": 2800000,
     "competitionId": "competition:per-liga-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-alianza-universidad.png",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3400000,
     "competitionId": "competition:per-liga-2",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/per-ayacucho-fc.png",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:per-liga-2",

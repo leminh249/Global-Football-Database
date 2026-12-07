@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/dom-cibao.png",
-    "reputation": 54,
+    "reputation": 42,
     "transferBudget": 670000,
     "wageBudget": 1635000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-moca.png",
-    "reputation": 52,
+    "reputation": 40,
     "transferBudget": 575000,
     "wageBudget": 1440000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/dom-atlantico.png",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 480000,
     "wageBudget": 1155000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-universidad-om.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 430000,
     "wageBudget": 1055000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-pantoja.png",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 405000,
     "wageBudget": 960000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-jarabacoa.png",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 365000,
     "wageBudget": 910000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-delfines-del-este.svg",
-    "reputation": 46,
+    "reputation": 35,
     "transferBudget": 335000,
     "wageBudget": 815000,
     "competitionId": "competition:dom-liga-dominicana",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/dom-san-cristobal.png",
-    "reputation": 45,
+    "reputation": 34,
     "transferBudget": 305000,
     "wageBudget": 770000,
     "competitionId": "competition:dom-liga-dominicana",

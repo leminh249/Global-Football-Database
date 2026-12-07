@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/svk-vion-zlate-moravce.png",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 780000,
     "wageBudget": 1900000,
     "competitionId": "competition:svk-2-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-mfk-skalica.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 800000,
     "wageBudget": 1950000,
     "competitionId": "competition:svk-2-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-kfc-komarno.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 790000,
     "wageBudget": 1920000,
     "competitionId": "competition:svk-2-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-fc-petrzalka.png",
-    "reputation": 54,
+    "reputation": 47,
     "transferBudget": 740000,
     "wageBudget": 1820000,
     "competitionId": "competition:svk-2-liga",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/svk-fk-pohronie.svg",
-    "reputation": 54,
+    "reputation": 47,
     "transferBudget": 720000,
     "wageBudget": 1780000,
     "competitionId": "competition:svk-2-liga",

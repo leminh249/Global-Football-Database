@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-hudood.png",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 470000,
     "wageBudget": 1420000,
     "competitionId": "competition:irq-premier-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-karbala-sc.svg",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 480000,
     "wageBudget": 1450000,
     "competitionId": "competition:irq-premier-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-sinaa.png",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 440000,
     "wageBudget": 1350000,
     "competitionId": "competition:irq-premier-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-diwaniya.svg",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 420000,
     "wageBudget": 1300000,
     "competitionId": "competition:irq-premier-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-qasim.svg",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 450000,
     "wageBudget": 1380000,
     "competitionId": "competition:irq-premier-division",

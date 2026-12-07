@@ -24,8 +24,8 @@ const DECLINING_KEYS: readonly AttributeKey[] = ['pace', 'physical'];
 const TECHNICAL_KEYS: readonly AttributeKey[] = [
   'shooting', 'passing', 'dribbling', 'defending', 'goalkeeping',
 ];
-const MIN_ATTRIBUTE = 25;
-const MAX_ATTRIBUTE = 95;
+const MIN_ATTRIBUTE = 30;
+const MAX_ATTRIBUTE = 99;
 const MAX_POTENTIAL = 99;
 const MAX_SQUAD = 26;
 const MIN_SQUAD = 22;
@@ -129,19 +129,97 @@ export function developPlayers(state: GameState, rng: Rng, players?: readonly Pl
     const age = getAge(player.birthDate, onDate);
     const attributes = player.attributes;
     const overall = getOverallRating(player);
+    const performance = performanceChanges.get(player.id) ?? 0;
+    const isGk = player.position === 'GK';
+
+    // Dynamic potential reacts to real season performance instead of unconditional U23 inflation.
+    if (age <= 23) {
+      if (performance > 0) {
+        attributes.potential = Math.min(MAX_POTENTIAL, attributes.potential + rng.int(1, 2));
+      } else if (performance < 0) {
+        attributes.potential = Math.max(overall, attributes.potential - 1);
+      }
+    } else if (age <= 28 && overall >= 88 && performance > 0 && rng.chance(0.25)) {
+      attributes.potential = Math.min(MAX_POTENTIAL, attributes.potential + 1);
+    }
 
     if (age <= 23) {
-      const potential = attributes.potential;
-      const growthFactor = clamp((potential - overall) / 40, 0, 1);
+      const gap = Math.max(0, attributes.potential - overall);
+      const growthFactor = clamp(gap / 25, 0, 1);
       for (const key of ATTRIBUTE_KEYS) {
-        const gain = Math.round(rng.int(0, 3) * growthFactor);
+        if (key === 'goalkeeping' && !isGk) {
+          attributes[key] = clamp(attributes[key], MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          continue;
+        }
+        let gain = Math.round(rng.int(0, 3) * growthFactor);
+        if (gain === 0 && gap > 0 && rng.chance(clamp(gap / 10, 0.25, 0.65))) {
+          gain = 1;
+        }
         attributes[key] = clamp(attributes[key] + gain, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
       }
-      attributes.potential = Math.min(MAX_POTENTIAL, potential + rng.int(0, 2));
-    } else if (age <= 29) {
+      if (overall <= attributes.potential) {
+        const overshoot = getOverallRating(player) - attributes.potential;
+        if (overshoot > 0) {
+          for (const key of ATTRIBUTE_KEYS) {
+            if (key === 'goalkeeping' && !isGk) continue;
+            attributes[key] = clamp(attributes[key] - overshoot, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          }
+        }
+      }
+    } else if (age <= 29 || (isGk && age <= 32)) {
+      const atPotential = overall >= attributes.potential;
+      const converge = !atPotential && rng.chance(0.25) ? 1 : 0;
       for (const key of ATTRIBUTE_KEYS) {
+        if (key === 'goalkeeping' && !isGk) {
+          attributes[key] = clamp(attributes[key], MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          continue;
+        }
+        const delta = atPotential ? rng.int(-1, 0) : rng.int(-1, 1) + converge;
+        attributes[key] = clamp(attributes[key] + delta, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+      }
+      if (overall <= attributes.potential) {
+        const overshoot = getOverallRating(player) - attributes.potential;
+        if (overshoot > 0) {
+          for (const key of ATTRIBUTE_KEYS) {
+            if (key === 'goalkeeping' && !isGk) continue;
+            attributes[key] = clamp(attributes[key] - overshoot, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          }
+        }
+      }
+    } else if (age <= 32) {
+      for (const key of DECLINING_KEYS) {
         attributes[key] = clamp(
-          attributes[key] + rng.int(-1, 1),
+          attributes[key] - rng.int(1, 2),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+      for (const key of TECHNICAL_KEYS) {
+        if (key === 'goalkeeping' && !isGk) {
+          attributes[key] = clamp(attributes[key], MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          continue;
+        }
+        attributes[key] = clamp(
+          attributes[key] + rng.int(0, 1),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+    } else if (age <= 35) {
+      for (const key of DECLINING_KEYS) {
+        attributes[key] = clamp(
+          attributes[key] - rng.int(2, 3),
+          MIN_ATTRIBUTE,
+          MAX_ATTRIBUTE,
+        );
+      }
+      for (const key of TECHNICAL_KEYS) {
+        if (key === 'goalkeeping' && !isGk) {
+          attributes[key] = clamp(attributes[key], MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          continue;
+        }
+        attributes[key] = clamp(
+          attributes[key] - rng.int(0, 1),
           MIN_ATTRIBUTE,
           MAX_ATTRIBUTE,
         );
@@ -149,26 +227,30 @@ export function developPlayers(state: GameState, rng: Rng, players?: readonly Pl
     } else {
       for (const key of DECLINING_KEYS) {
         attributes[key] = clamp(
-          attributes[key] - rng.int(1, 3),
+          attributes[key] - rng.int(2, 4),
           MIN_ATTRIBUTE,
           MAX_ATTRIBUTE,
         );
       }
       for (const key of TECHNICAL_KEYS) {
+        if (key === 'goalkeeping' && !isGk) {
+          attributes[key] = clamp(attributes[key], MIN_ATTRIBUTE, MAX_ATTRIBUTE);
+          continue;
+        }
         attributes[key] = clamp(
-          attributes[key] + rng.int(0, 1),
+          attributes[key] - rng.int(1, 2),
           MIN_ATTRIBUTE,
           MAX_ATTRIBUTE,
         );
       }
     }
 
-    const performance = performanceChanges.get(player.id) ?? 0;
     const adjustment = performance > 0
       ? Math.min(performance, Math.max(0, attributes.potential - getOverallRating(player)))
       : performance;
     if (adjustment !== 0) {
       for (const key of ATTRIBUTE_KEYS) {
+        if (key === 'goalkeeping' && !isGk) continue;
         attributes[key] = clamp(attributes[key] + adjustment, MIN_ATTRIBUTE, MAX_ATTRIBUTE);
       }
     }

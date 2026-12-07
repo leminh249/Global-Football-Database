@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isl-ibv-vestmannaeyjar.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 350000,
     "wageBudget": 880000,
     "competitionId": "competition:isl-1-deild",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-keflavik-if.svg",
-    "reputation": 51,
+    "reputation": 46,
     "transferBudget": 340000,
     "wageBudget": 860000,
     "competitionId": "competition:isl-1-deild",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isl-fylkir.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 350000,
     "wageBudget": 880000,
     "competitionId": "competition:isl-1-deild",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/isl-ka-akureyri.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 360000,
     "wageBudget": 900000,
     "competitionId": "competition:isl-1-deild",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-hk-kopavogur.png",
-    "reputation": 51,
+    "reputation": 46,
     "transferBudget": 335000,
     "wageBudget": 850000,
     "competitionId": "competition:isl-1-deild",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/isl-fjolnir.png",
-    "reputation": 50,
+    "reputation": 41,
     "transferBudget": 320000,
     "wageBudget": 820000,
     "competitionId": "competition:isl-1-deild",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-thor-akureyri.jpg",
-    "reputation": 50,
+    "reputation": 41,
     "transferBudget": 315000,
     "wageBudget": 810000,
     "competitionId": "competition:isl-1-deild",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-afturelding.jpg",
-    "reputation": 50,
+    "reputation": 41,
     "transferBudget": 310000,
     "wageBudget": 800000,
     "competitionId": "competition:isl-1-deild",

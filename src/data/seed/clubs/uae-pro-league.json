@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-ajman.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:uae-pro-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-baniyas.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:uae-pro-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-khor-fakkan.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:uae-pro-league",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uae-uae-kalba.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:uae-pro-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-uae-al-bataeh.png",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:uae-pro-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFF00"
     },
     "logo": "/assets/clubs/uae-uae-al-dhafra.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:uae-pro-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-uae-dibba.png",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:uae-pro-league",

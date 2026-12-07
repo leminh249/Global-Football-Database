@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-wisla-krakow.svg",
-    "reputation": 64,
+    "reputation": 60,
     "transferBudget": 1600000,
     "wageBudget": 4000000,
     "competitionId": "competition:pol-i-liga",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pol-arka-gdynia.svg",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1450000,
     "wageBudget": 3600000,
     "competitionId": "competition:pol-i-liga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-ruch-chorzow.svg",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3500000,
     "competitionId": "competition:pol-i-liga",
@@ -76,7 +76,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-lks-lodz.svg",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1350000,
     "wageBudget": 3400000,
     "competitionId": "competition:pol-i-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-wisla-plock.svg",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1350000,
     "wageBudget": 3350000,
     "competitionId": "competition:pol-i-liga",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-miedz-legnica.png",
-    "reputation": 61,
+    "reputation": 53,
     "transferBudget": 1250000,
     "wageBudget": 3100000,
     "competitionId": "competition:pol-i-liga",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pol-bruk-bet-termalica.svg",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 3250000,
     "competitionId": "competition:pol-i-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-polonia-warszawa.svg",
-    "reputation": 61,
+    "reputation": 53,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:pol-i-liga",

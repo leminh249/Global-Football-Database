@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-khan-research-laboratories.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 105000,
     "wageBudget": 250000,
     "competitionId": "competition:pak-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/pak-wapda-fc.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:pak-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pak-pakistan-army-fc.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:pak-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-pakistan-air-force-fc.png",
-    "reputation": 34,
+    "reputation": 30,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:pak-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-sui-southern-gas.svg",
-    "reputation": 33,
+    "reputation": 29,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:pak-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-pakistan-navy-fc.svg",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:pak-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-karachi-port-trust.svg",
-    "reputation": 31,
+    "reputation": 28,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:pak-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pak-muslim-fc.png",
-    "reputation": 31,
+    "reputation": 28,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:pak-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pak-afghan-fc-chaman.svg",
-    "reputation": 30,
+    "reputation": 27,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:pak-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/pak-pakistan-civil-aviation.png",
-    "reputation": 29,
+    "reputation": 26,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:pak-premier-league",

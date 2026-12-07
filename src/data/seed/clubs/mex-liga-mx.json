@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-cruz-azul.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 16000000,
     "wageBudget": 30000000,
     "competitionId": "competition:mex-liga-mx",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-guadalajara.svg",
-    "reputation": 75,
+    "reputation": 76,
     "transferBudget": 14000000,
     "wageBudget": 28000000,
     "competitionId": "competition:mex-liga-mx",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-toluca.svg",
-    "reputation": 74,
+    "reputation": 75,
     "transferBudget": 12000000,
     "wageBudget": 24000000,
     "competitionId": "competition:mex-liga-mx",
@@ -139,7 +139,7 @@
       "secondary": "#C5B358"
     },
     "logo": "/assets/clubs/mex-pumas-unam.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 10000000,
     "wageBudget": 20000000,
     "competitionId": "competition:mex-liga-mx",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-pachuca.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 10000000,
     "wageBudget": 20000000,
     "competitionId": "competition:mex-liga-mx",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-leon.svg",
-    "reputation": 71,
+    "reputation": 73,
     "transferBudget": 7500000,
     "wageBudget": 16000000,
     "competitionId": "competition:mex-liga-mx",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mex-atlas.svg",
-    "reputation": 69,
+    "reputation": 72,
     "transferBudget": 5500000,
     "wageBudget": 12000000,
     "competitionId": "competition:mex-liga-mx",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-santos-laguna.svg",
-    "reputation": 70,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 14000000,
     "competitionId": "competition:mex-liga-mx",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mex-tijuana.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 4500000,
     "wageBudget": 10000000,
     "competitionId": "competition:mex-liga-mx",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-atletico-san-luis.svg",
-    "reputation": 67,
+    "reputation": 70,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:mex-liga-mx",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-necaxa.svg",
-    "reputation": 66,
+    "reputation": 70,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:mex-liga-mx",
@@ -307,7 +307,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/mex-juarez.svg",
-    "reputation": 64,
+    "reputation": 68,
     "transferBudget": 2800000,
     "wageBudget": 6500000,
     "competitionId": "competition:mex-liga-mx",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mex-queretaro.svg",
-    "reputation": 63,
+    "reputation": 67,
     "transferBudget": 2200000,
     "wageBudget": 5500000,
     "competitionId": "competition:mex-liga-mx",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-puebla.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
     "competitionId": "competition:mex-liga-mx",
@@ -370,7 +370,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mex-mazatlan.svg",
-    "reputation": 61,
+    "reputation": 66,
     "transferBudget": 1500000,
     "wageBudget": 4200000,
     "competitionId": "competition:mex-liga-mx",

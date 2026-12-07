@@ -13,7 +13,7 @@
       "secondary": "#FDB912"
     },
     "logo": "/assets/clubs/tur-galatasaray.svg",
-    "reputation": 84,
+    "reputation": 83,
     "transferBudget": 38000000,
     "wageBudget": 65000000,
     "competitionId": "competition:tur-super-lig",
@@ -34,7 +34,7 @@
       "secondary": "#00205B"
     },
     "logo": "/assets/clubs/tur-fenerbahce.svg",
-    "reputation": 83,
+    "reputation": 82,
     "transferBudget": 35000000,
     "wageBudget": 60000000,
     "competitionId": "competition:tur-super-lig",
@@ -76,7 +76,7 @@
       "secondary": "#0099CC"
     },
     "logo": "/assets/clubs/tur-trabzonspor.svg",
-    "reputation": 77,
+    "reputation": 78,
     "transferBudget": 14000000,
     "wageBudget": 26000000,
     "competitionId": "competition:tur-super-lig",
@@ -97,7 +97,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/tur-istanbul-basaksehir.svg",
-    "reputation": 74,
+    "reputation": 76,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:tur-super-lig",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-kasimpasa.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:tur-super-lig",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-sivasspor.svg",
-    "reputation": 69,
+    "reputation": 72,
     "transferBudget": 3800000,
     "wageBudget": 8000000,
     "competitionId": "competition:tur-super-lig",
@@ -160,7 +160,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/tur-alanyaspor.svg",
-    "reputation": 68,
+    "reputation": 71,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:tur-super-lig",
@@ -181,7 +181,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/tur-rizespor.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:tur-super-lig",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-antalyaspor.svg",
-    "reputation": 67,
+    "reputation": 70,
     "transferBudget": 2800000,
     "wageBudget": 6500000,
     "competitionId": "competition:tur-super-lig",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tur-gaziantep.svg",
-    "reputation": 64,
+    "reputation": 68,
     "transferBudget": 1700000,
     "wageBudget": 4500000,
     "competitionId": "competition:tur-super-lig",
@@ -244,7 +244,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/tur-adana-demirspor.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:tur-super-lig",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-samsunspor.svg",
-    "reputation": 67,
+    "reputation": 70,
     "transferBudget": 2800000,
     "wageBudget": 6500000,
     "competitionId": "competition:tur-super-lig",
@@ -286,7 +286,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/tur-kayserispor.svg",
-    "reputation": 63,
+    "reputation": 67,
     "transferBudget": 1400000,
     "wageBudget": 4000000,
     "competitionId": "competition:tur-super-lig",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-hatayspor.svg",
-    "reputation": 60,
+    "reputation": 65,
     "transferBudget": 900000,
     "wageBudget": 2800000,
     "competitionId": "competition:tur-super-lig",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tur-konyaspor.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:tur-super-lig",
@@ -349,7 +349,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/tur-eyupspor.png",
-    "reputation": 66,
+    "reputation": 70,
     "transferBudget": 2400000,
     "wageBudget": 5800000,
     "competitionId": "competition:tur-super-lig",
@@ -370,7 +370,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/tur-goztepe.svg",
-    "reputation": 66,
+    "reputation": 70,
     "transferBudget": 2400000,
     "wageBudget": 5800000,
     "competitionId": "competition:tur-super-lig",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/and-inter-escaldes.png",
-    "reputation": 42,
+    "reputation": 41,
     "transferBudget": 180000,
     "wageBudget": 420000,
     "competitionId": "competition:and-primera-divisio",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/and-fc-santa-coloma.svg",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 165000,
     "wageBudget": 390000,
     "competitionId": "competition:and-primera-divisio",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/and-ue-santa-coloma.png",
-    "reputation": 40,
+    "reputation": 39,
     "transferBudget": 150000,
     "wageBudget": 360000,
     "competitionId": "competition:and-primera-divisio",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/and-atletic-escaldes.png",
-    "reputation": 39,
+    "reputation": 38,
     "transferBudget": 140000,
     "wageBudget": 330000,
     "competitionId": "competition:and-primera-divisio",

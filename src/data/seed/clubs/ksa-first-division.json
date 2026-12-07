@@ -13,7 +13,7 @@
       "secondary": "#D4AF37"
     },
     "logo": "/assets/clubs/ksa-neom-sc.svg",
-    "reputation": 67,
+    "reputation": 62,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:ksa-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/ksa-al-hazem.svg",
-    "reputation": 65,
+    "reputation": 59,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:ksa-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/ksa-abha-club.svg",
-    "reputation": 65,
+    "reputation": 59,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:ksa-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-tai.svg",
-    "reputation": 65,
+    "reputation": 59,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:ksa-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-faisaly-ksa.svg",
-    "reputation": 64,
+    "reputation": 58,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:ksa-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/ksa-al-adalah.png",
-    "reputation": 63,
+    "reputation": 56,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:ksa-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ksa-al-batin.png",
-    "reputation": 63,
+    "reputation": 56,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:ksa-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ksa-al-jabalain.png",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1400000,
     "wageBudget": 3400000,
     "competitionId": "competition:ksa-first-division",

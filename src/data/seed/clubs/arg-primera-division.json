@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/arg-river-plate.svg",
-    "reputation": 83,
+    "reputation": 82,
     "transferBudget": 24000000,
     "wageBudget": 40000000,
     "competitionId": "competition:arg-primera-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/arg-boca-juniors.svg",
-    "reputation": 82,
+    "reputation": 81,
     "transferBudget": 20000000,
     "wageBudget": 36000000,
     "competitionId": "competition:arg-primera-division",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-belgrano.svg",
-    "reputation": 69,
+    "reputation": 70,
     "transferBudget": 2500000,
     "wageBudget": 6500000,
     "competitionId": "competition:arg-primera-division",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-union-santa-fe.svg",
-    "reputation": 68,
+    "reputation": 69,
     "transferBudget": 2000000,
     "wageBudget": 5500000,
     "competitionId": "competition:arg-primera-division",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-banfield.svg",
-    "reputation": 67,
+    "reputation": 68,
     "transferBudget": 1800000,
     "wageBudget": 5000000,
     "competitionId": "competition:arg-primera-division",
@@ -391,7 +391,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/arg-gimnasia-la-plata.svg",
-    "reputation": 66,
+    "reputation": 67,
     "transferBudget": 1500000,
     "wageBudget": 4500000,
     "competitionId": "competition:arg-primera-division",
@@ -412,7 +412,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-platense.svg",
-    "reputation": 65,
+    "reputation": 66,
     "transferBudget": 1200000,
     "wageBudget": 4000000,
     "competitionId": "competition:arg-primera-division",

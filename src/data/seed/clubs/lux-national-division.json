@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-una-strassen.svg",
-    "reputation": 62,
+    "reputation": 53,
     "transferBudget": 1225000,
     "wageBudget": 2680000,
     "competitionId": "competition:lux-national-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-differdange-03.svg",
-    "reputation": 61,
+    "reputation": 52,
     "transferBudget": 1150000,
     "wageBudget": 2525000,
     "competitionId": "competition:lux-national-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-f91-dudelange.svg",
-    "reputation": 58,
+    "reputation": 50,
     "transferBudget": 765000,
     "wageBudget": 1685000,
     "competitionId": "competition:lux-national-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-atert-bissen.svg",
-    "reputation": 58,
+    "reputation": 50,
     "transferBudget": 690000,
     "wageBudget": 1530000,
     "competitionId": "competition:lux-national-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-mondorf-les-bains.svg",
-    "reputation": 57,
+    "reputation": 49,
     "transferBudget": 650000,
     "wageBudget": 1455000,
     "competitionId": "competition:lux-national-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-racing-union.svg",
-    "reputation": 57,
+    "reputation": 49,
     "transferBudget": 650000,
     "wageBudget": 1455000,
     "competitionId": "competition:lux-national-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-progress-niederkorn.svg",
-    "reputation": 56,
+    "reputation": 48,
     "transferBudget": 615000,
     "wageBudget": 1380000,
     "competitionId": "competition:lux-national-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-swift-hespenange.svg",
-    "reputation": 55,
+    "reputation": 48,
     "transferBudget": 535000,
     "wageBudget": 1225000,
     "competitionId": "competition:lux-national-division",
@@ -181,7 +181,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/lux-kaerjeng-97.svg",
-    "reputation": 55,
+    "reputation": 48,
     "transferBudget": 535000,
     "wageBudget": 1225000,
     "competitionId": "competition:lux-national-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-jeunesse-esch.svg",
-    "reputation": 54,
+    "reputation": 47,
     "transferBudget": 500000,
     "wageBudget": 1150000,
     "competitionId": "competition:lux-national-division",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lux-rumelange.svg",
-    "reputation": 50,
+    "reputation": 44,
     "transferBudget": 370000,
     "wageBudget": 840000,
     "competitionId": "competition:lux-national-division",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-victoria-rosport.svg",
-    "reputation": 50,
+    "reputation": 44,
     "transferBudget": 385000,
     "wageBudget": 920000,
     "competitionId": "competition:lux-national-division",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-wiltz-71.svg",
-    "reputation": 49,
+    "reputation": 43,
     "transferBudget": 335000,
     "wageBudget": 765000,
     "competitionId": "competition:lux-national-division",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lux-hostert.svg",
-    "reputation": 49,
+    "reputation": 43,
     "transferBudget": 345000,
     "wageBudget": 765000,
     "competitionId": "competition:lux-national-division",

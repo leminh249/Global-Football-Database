@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-hamilton-wanderers.png",
-    "reputation": 48,
+    "reputation": 47,
     "transferBudget": 180000,
     "wageBudget": 450000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -34,7 +34,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/nzl-melville-united.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 160000,
     "wageBudget": 400000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -55,7 +55,7 @@
       "secondary": "#00205B"
     },
     "logo": "/assets/clubs/nzl-manukau-united.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 160000,
     "wageBudget": 400000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-bay-olympic.webp",
-    "reputation": 46,
+    "reputation": 43,
     "transferBudget": 150000,
     "wageBudget": 370000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nzl-east-coast-bays.png",
-    "reputation": 46,
+    "reputation": 43,
     "transferBudget": 150000,
     "wageBudget": 370000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nzl-onehunga-mangere.png",
-    "reputation": 45,
+    "reputation": 40,
     "transferBudget": 140000,
     "wageBudget": 350000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -139,7 +139,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/nzl-takapuna-afc.jpg",
-    "reputation": 45,
+    "reputation": 40,
     "transferBudget": 140000,
     "wageBudget": 350000,
     "competitionId": "competition:nzl-nrfl-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/nzl-ellerslie-afc.png",
-    "reputation": 44,
+    "reputation": 38,
     "transferBudget": 130000,
     "wageBudget": 320000,
     "competitionId": "competition:nzl-nrfl-championship",

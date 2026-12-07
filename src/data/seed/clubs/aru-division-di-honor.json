@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aru-sv-dakota.svg",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:aru-division-di-honor",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aru-sv-rca.png",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:aru-division-di-honor",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aru-sv-britannia.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 100000,
     "wageBudget": 235000,
     "competitionId": "competition:aru-division-di-honor",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aru-sv-deportivo-nacional.svg",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:aru-division-di-honor",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aru-sv-estrella.svg",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:aru-division-di-honor",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aru-sv-la-fama.svg",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:aru-division-di-honor",
@@ -139,7 +139,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/aru-sv-river-plate-aruba.svg",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 75000,
     "wageBudget": 175000,
     "competitionId": "competition:aru-division-di-honor",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/aru-sv-bubali.svg",
-    "reputation": 33,
+    "reputation": 28,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:aru-division-di-honor",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aru-sv-santa-fe-aruba.png",
-    "reputation": 31,
+    "reputation": 27,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:aru-division-di-honor",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aru-sv-united-aruba.png",
-    "reputation": 30,
+    "reputation": 26,
     "transferBudget": 55000,
     "wageBudget": 135000,
     "competitionId": "competition:aru-division-di-honor",

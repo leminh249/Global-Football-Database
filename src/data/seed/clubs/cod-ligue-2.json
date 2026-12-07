@@ -13,7 +13,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/cod-renaissance-du-congo.png",
-    "reputation": 52,
+    "reputation": 51,
     "transferBudget": 220000,
     "wageBudget": 740000,
     "competitionId": "competition:cod-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-as-dragons.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 205000,
     "wageBudget": 700000,
     "competitionId": "competition:cod-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-ac-rangers.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 210000,
     "wageBudget": 710000,
     "competitionId": "competition:cod-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-oc-bukavu-dawa.jpg",
-    "reputation": 50,
+    "reputation": 45,
     "transferBudget": 190000,
     "wageBudget": 660000,
     "competitionId": "competition:cod-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-groupe-bazano.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 205000,
     "wageBudget": 700000,
     "competitionId": "competition:cod-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-as-nyuki.jpg",
-    "reputation": 50,
+    "reputation": 45,
     "transferBudget": 190000,
     "wageBudget": 655000,
     "competitionId": "competition:cod-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-us-tshinkunku.jpg",
-    "reputation": 50,
+    "reputation": 45,
     "transferBudget": 195000,
     "wageBudget": 670000,
     "competitionId": "competition:cod-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-as-kabasha.jpg",
-    "reputation": 49,
+    "reputation": 42,
     "transferBudget": 185000,
     "wageBudget": 640000,
     "competitionId": "competition:cod-ligue-2",

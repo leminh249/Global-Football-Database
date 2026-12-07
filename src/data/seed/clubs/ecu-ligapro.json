@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ecu-ldu-quito.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 5500000,
     "wageBudget": 11000000,
     "competitionId": "competition:ecu-ligapro",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ecu-independiente-del-valle.svg",
-    "reputation": 71,
+    "reputation": 72,
     "transferBudget": 5000000,
     "wageBudget": 10000000,
     "competitionId": "competition:ecu-ligapro",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ecu-barcelona-sc.svg",
-    "reputation": 70,
+    "reputation": 71,
     "transferBudget": 4500000,
     "wageBudget": 9500000,
     "competitionId": "competition:ecu-ligapro",
@@ -76,7 +76,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/ecu-emelec.png",
-    "reputation": 69,
+    "reputation": 70,
     "transferBudget": 4000000,
     "wageBudget": 8500000,
     "competitionId": "competition:ecu-ligapro",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ecu-universidad-catolica.png",
-    "reputation": 66,
+    "reputation": 67,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:ecu-ligapro",

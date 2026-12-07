@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-mohun-bagan.svg",
-    "reputation": 54,
+    "reputation": 59,
     "transferBudget": 1720000,
     "wageBudget": 4130000,
     "competitionId": "competition:ind-isl",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/ind-east-bengal.svg",
-    "reputation": 51,
+    "reputation": 55,
     "transferBudget": 1240000,
     "wageBudget": 2890000,
     "competitionId": "competition:ind-isl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-bengaluru.svg",
-    "reputation": 52,
+    "reputation": 56,
     "transferBudget": 1375000,
     "wageBudget": 3305000,
     "competitionId": "competition:ind-isl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-mumbai-city.svg",
-    "reputation": 52,
+    "reputation": 56,
     "transferBudget": 1375000,
     "wageBudget": 3305000,
     "competitionId": "competition:ind-isl",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ind-kerala-blasters.svg",
-    "reputation": 51,
+    "reputation": 55,
     "transferBudget": 1100000,
     "wageBudget": 2615000,
     "competitionId": "competition:ind-isl",
@@ -118,7 +118,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/ind-chennaiyin.svg",
-    "reputation": 49,
+    "reputation": 53,
     "transferBudget": 895000,
     "wageBudget": 2065000,
     "competitionId": "competition:ind-isl",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-jamshedpur.svg",
-    "reputation": 48,
+    "reputation": 51,
     "transferBudget": 755000,
     "wageBudget": 1790000,
     "competitionId": "competition:ind-isl",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ind-goa.svg",
-    "reputation": 50,
+    "reputation": 54,
     "transferBudget": 965000,
     "wageBudget": 2340000,
     "competitionId": "competition:ind-isl",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ind-ind-inter-kashi.svg",
-    "reputation": 47,
+    "reputation": 50,
     "transferBudget": 655000,
     "wageBudget": 1585000,
     "competitionId": "competition:ind-isl",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-ind-mohammedan.svg",
-    "reputation": 48,
+    "reputation": 51,
     "transferBudget": 690000,
     "wageBudget": 1650000,
     "competitionId": "competition:ind-isl",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-ind-northeast-united.svg",
-    "reputation": 49,
+    "reputation": 53,
     "transferBudget": 825000,
     "wageBudget": 1925000,
     "competitionId": "competition:ind-isl",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ind-ind-odisha.svg",
-    "reputation": 50,
+    "reputation": 54,
     "transferBudget": 895000,
     "wageBudget": 2065000,
     "competitionId": "competition:ind-isl",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ind-ind-punjab.svg",
-    "reputation": 49,
+    "reputation": 53,
     "transferBudget": 825000,
     "wageBudget": 1925000,
     "competitionId": "competition:ind-isl",

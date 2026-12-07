@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-olimpija-ljubljana.svg",
-    "reputation": 68,
+    "reputation": 67,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:svn-prvaliga",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/svn-maribor.svg",
-    "reputation": 67,
+    "reputation": 66,
     "transferBudget": 2800000,
     "wageBudget": 6500000,
     "competitionId": "competition:svn-prvaliga",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/svn-celje.svg",
-    "reputation": 68,
+    "reputation": 67,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:svn-prvaliga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-bravo.svg",
-    "reputation": 56,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:svn-prvaliga",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/svn-radomlje.svg",
-    "reputation": 53,
+    "reputation": 54,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:svn-prvaliga",

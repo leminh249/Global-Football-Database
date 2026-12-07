@@ -13,7 +13,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/sur-robinhood.png",
-    "reputation": 48,
+    "reputation": 42,
     "transferBudget": 400000,
     "wageBudget": 965000,
     "competitionId": "competition:sur-major-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sur-inter-moengotapoe.svg",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 340000,
     "wageBudget": 805000,
     "competitionId": "competition:sur-major-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-transvaal.svg",
-    "reputation": 45,
+    "reputation": 39,
     "transferBudget": 320000,
     "wageBudget": 765000,
     "competitionId": "competition:sur-major-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-leo-victor.svg",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 280000,
     "wageBudget": 685000,
     "competitionId": "competition:sur-major-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-notch.svg",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 255000,
     "wageBudget": 645000,
     "competitionId": "competition:sur-major-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-voorwaarts.png",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 240000,
     "wageBudget": 605000,
     "competitionId": "competition:sur-major-league",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sur-boskamp.svg",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 225000,
     "wageBudget": 565000,
     "competitionId": "competition:sur-major-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-broki.png",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 210000,
     "wageBudget": 525000,
     "competitionId": "competition:sur-major-league",

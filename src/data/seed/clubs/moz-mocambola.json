@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-ud-songo.png",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 1190000,
     "wageBudget": 2970000,
     "competitionId": "competition:moz-mocambola",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-associacao-black-bulls.png",
-    "reputation": 53,
+    "reputation": 43,
     "transferBudget": 1080000,
     "wageBudget": 2700000,
     "competitionId": "competition:moz-mocambola",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-ferroviario-maputo.png",
-    "reputation": 53,
+    "reputation": 43,
     "transferBudget": 1010000,
     "wageBudget": 2520000,
     "competitionId": "competition:moz-mocambola",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-cd-costa-do-sol.png",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 935000,
     "wageBudget": 2340000,
     "competitionId": "competition:moz-mocambola",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-ferroviario-beira.png",
-    "reputation": 51,
+    "reputation": 42,
     "transferBudget": 865000,
     "wageBudget": 2160000,
     "competitionId": "competition:moz-mocambola",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-liga-desportiva-maputo.svg",
-    "reputation": 50,
+    "reputation": 41,
     "transferBudget": 805000,
     "wageBudget": 2015000,
     "competitionId": "competition:moz-mocambola",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-gd-maputo.png",
-    "reputation": 49,
+    "reputation": 41,
     "transferBudget": 750000,
     "wageBudget": 1875000,
     "competitionId": "competition:moz-mocambola",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-cd-maxaquene.png",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 690000,
     "wageBudget": 1730000,
     "competitionId": "competition:moz-mocambola",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-ferroviario-nampula.png",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 640000,
     "wageBudget": 1605000,
     "competitionId": "competition:moz-mocambola",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-ferroviario-nacala.svg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 590000,
     "wageBudget": 1475000,
     "competitionId": "competition:moz-mocambola",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-matchedje-maputo.svg",
-    "reputation": 45,
+    "reputation": 38,
     "transferBudget": 540000,
     "wageBudget": 1350000,
     "competitionId": "competition:moz-mocambola",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/moz-incomati-xinavane.svg",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 495000,
     "wageBudget": 1245000,
     "competitionId": "competition:moz-mocambola",

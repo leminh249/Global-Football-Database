@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/les-lioli-fc.jpg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 215000,
     "wageBudget": 505000,
     "competitionId": "competition:les-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/les-bantu-fc.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 215000,
     "wageBudget": 505000,
     "competitionId": "competition:les-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/les-matlama-fc.png",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 200000,
     "wageBudget": 470000,
     "competitionId": "competition:les-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/les-lcs-fc.png",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 185000,
     "wageBudget": 435000,
     "competitionId": "competition:les-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/les-ldf-fc.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 170000,
     "wageBudget": 400000,
     "competitionId": "competition:les-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/les-lmps-fc.svg",
-    "reputation": 42,
+    "reputation": 33,
     "transferBudget": 160000,
     "wageBudget": 375000,
     "competitionId": "competition:les-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/les-linare-fc.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 145000,
     "wageBudget": 345000,
     "competitionId": "competition:les-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/les-lifofane-fc.png",
-    "reputation": 39,
+    "reputation": 31,
     "transferBudget": 130000,
     "wageBudget": 305000,
     "competitionId": "competition:les-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/les-liphakoe-fc.jpg",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 120000,
     "wageBudget": 280000,
     "competitionId": "competition:les-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/les-machokha-fc.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 110000,
     "wageBudget": 260000,
     "competitionId": "competition:les-premier-league",

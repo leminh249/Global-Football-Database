@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-hnk-vukovar-1991.png",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 650000,
     "wageBudget": 1700000,
     "competitionId": "competition:cro-prva-nl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-hnk-cibalia.svg",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1600000,
     "competitionId": "competition:cro-prva-nl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-nk-rudes.svg",
-    "reputation": 59,
+    "reputation": 57,
     "transferBudget": 700000,
     "wageBudget": 1800000,
     "competitionId": "competition:cro-prva-nl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-hnk-orijent.svg",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 550000,
     "wageBudget": 1500000,
     "competitionId": "competition:cro-prva-nl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-nk-dugopolje.svg",
-    "reputation": 55,
+    "reputation": 51,
     "transferBudget": 500000,
     "wageBudget": 1400000,
     "competitionId": "competition:cro-prva-nl",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-nk-sesvete.svg",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 540000,
     "wageBudget": 1480000,
     "competitionId": "competition:cro-prva-nl",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cro-nk-bsk-bijelo-brdo.svg",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 480000,
     "wageBudget": 1350000,
     "competitionId": "competition:cro-prva-nl",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-nk-croatia-zmijavci.svg",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 470000,
     "wageBudget": 1300000,
     "competitionId": "competition:cro-prva-nl",

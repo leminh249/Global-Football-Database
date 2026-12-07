@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-tonnerre-yaounde.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 840000,
     "competitionId": "competition:cmr-elite-two",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-racing-bafoussam.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 245000,
     "wageBudget": 820000,
     "competitionId": "competition:cmr-elite-two",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/cmr-unisport-bafang.png",
-    "reputation": 51,
+    "reputation": 41,
     "transferBudget": 235000,
     "wageBudget": 790000,
     "competitionId": "competition:cmr-elite-two",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cmr-les-astres.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 830000,
     "competitionId": "competition:cmr-elite-two",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/cmr-bamboutos-fc.png",
-    "reputation": 53,
+    "reputation": 50,
     "transferBudget": 265000,
     "wageBudget": 880000,
     "competitionId": "competition:cmr-elite-two",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-dragon-yaounde.png",
-    "reputation": 51,
+    "reputation": 41,
     "transferBudget": 230000,
     "wageBudget": 780000,
     "competitionId": "competition:cmr-elite-two",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cmr-panthere-du-nde.png",
-    "reputation": 51,
+    "reputation": 41,
     "transferBudget": 235000,
     "wageBudget": 795000,
     "competitionId": "competition:cmr-elite-two",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cmr-apejes-academy.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 245000,
     "wageBudget": 825000,
     "competitionId": "competition:cmr-elite-two",

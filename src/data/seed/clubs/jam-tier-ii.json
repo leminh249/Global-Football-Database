@@ -13,7 +13,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/jam-humble-lion.svg",
-    "reputation": 45,
+    "reputation": 46,
     "transferBudget": 135000,
     "wageBudget": 620000,
     "competitionId": "competition:jam-tier-ii",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jam-molynes-united.png",
-    "reputation": 45,
+    "reputation": 46,
     "transferBudget": 130000,
     "wageBudget": 600000,
     "competitionId": "competition:jam-tier-ii",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jam-boys-town.png",
-    "reputation": 44,
+    "reputation": 43,
     "transferBudget": 125000,
     "wageBudget": 580000,
     "competitionId": "competition:jam-tier-ii",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jam-reno-fc.png",
-    "reputation": 44,
+    "reputation": 43,
     "transferBudget": 120000,
     "wageBudget": 570000,
     "competitionId": "competition:jam-tier-ii",
@@ -97,7 +97,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/jam-wadadah-fc.png",
-    "reputation": 43,
+    "reputation": 40,
     "transferBudget": 115000,
     "wageBudget": 550000,
     "competitionId": "competition:jam-tier-ii",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jam-chapelton-maroons.svg",
-    "reputation": 44,
+    "reputation": 43,
     "transferBudget": 120000,
     "wageBudget": 560000,
     "competitionId": "competition:jam-tier-ii",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/jam-treasure-beach.svg",
-    "reputation": 43,
+    "reputation": 40,
     "transferBudget": 112000,
     "wageBudget": 540000,
     "competitionId": "competition:jam-tier-ii",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jam-faulkland-fc.svg",
-    "reputation": 42,
+    "reputation": 37,
     "transferBudget": 108000,
     "wageBudget": 520000,
     "competitionId": "competition:jam-tier-ii",

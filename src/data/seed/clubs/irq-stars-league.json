@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-shorta.svg",
-    "reputation": 66,
+    "reputation": 64,
     "transferBudget": 3200000,
     "wageBudget": 8500000,
     "competitionId": "competition:irq-stars-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-quwa-al-jawiya.svg",
-    "reputation": 65,
+    "reputation": 63,
     "transferBudget": 2800000,
     "wageBudget": 7500000,
     "competitionId": "competition:irq-stars-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irq-al-zawraa.svg",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 2400000,
     "wageBudget": 6500000,
     "competitionId": "competition:irq-stars-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-najaf.svg",
-    "reputation": 61,
+    "reputation": 59,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:irq-stars-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-zakho.svg",
-    "reputation": 61,
+    "reputation": 59,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:irq-stars-league",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/irq-duhok.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1100000,
     "wageBudget": 3200000,
     "competitionId": "competition:irq-stars-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-talaba.svg",
-    "reputation": 62,
+    "reputation": 60,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
     "competitionId": "competition:irq-stars-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-al-minaa.svg",
-    "reputation": 59,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2700000,
     "competitionId": "competition:irq-stars-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irq-naft-maysan.svg",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 700000,
     "wageBudget": 2100000,
     "competitionId": "competition:irq-stars-league",
@@ -202,7 +202,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/irq-al-kahrabaa.svg",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:irq-stars-league",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irq-erbil.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1100000,
     "wageBudget": 3200000,
     "competitionId": "competition:irq-stars-league",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irq-al-karkh.svg",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:irq-stars-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-dinamo-zagreb.svg",
-    "reputation": 78,
+    "reputation": 76,
     "transferBudget": 14000000,
     "wageBudget": 25000000,
     "competitionId": "competition:cro-hnl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-hajduk-split.svg",
-    "reputation": 75,
+    "reputation": 73,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:cro-hnl",
@@ -55,7 +55,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/cro-rijeka.svg",
-    "reputation": 74,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 13000000,
     "competitionId": "competition:cro-hnl",
@@ -76,7 +76,7 @@
       "secondary": "#005EA6"
     },
     "logo": "/assets/clubs/cro-osijek.svg",
-    "reputation": 72,
+    "reputation": 70,
     "transferBudget": 5000000,
     "wageBudget": 10000000,
     "competitionId": "competition:cro-hnl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-lokomotiva.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:cro-hnl",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/cro-varazdin.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:cro-hnl",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cro-istra-1961.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:cro-hnl",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cro-gorica.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:cro-hnl",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cro-slaven-belupo.svg",
-    "reputation": 62,
+    "reputation": 61,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:cro-hnl",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cro-sibenik.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 800000,
     "wageBudget": 2500000,
     "competitionId": "competition:cro-hnl",

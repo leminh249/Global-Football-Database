@@ -13,7 +13,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/tan-young-africans.png",
-    "reputation": 56,
+    "reputation": 65,
     "transferBudget": 1770000,
     "wageBudget": 3915000,
     "competitionId": "competition:tan-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-simba-sc.png",
-    "reputation": 56,
+    "reputation": 65,
     "transferBudget": 1770000,
     "wageBudget": 3915000,
     "competitionId": "competition:tan-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-azam-fc.png",
-    "reputation": 53,
+    "reputation": 61,
     "transferBudget": 1010000,
     "wageBudget": 2275000,
     "competitionId": "competition:tan-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-coastal-union.png",
-    "reputation": 49,
+    "reputation": 55,
     "transferBudget": 535000,
     "wageBudget": 1265000,
     "competitionId": "competition:tan-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/tan-namungo-fc.png",
-    "reputation": 48,
+    "reputation": 53,
     "transferBudget": 475000,
     "wageBudget": 1135000,
     "competitionId": "competition:tan-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-mtibwa-sugar.jpg",
-    "reputation": 47,
+    "reputation": 52,
     "transferBudget": 410000,
     "wageBudget": 950000,
     "competitionId": "competition:tan-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/tan-kmc-fc.jpg",
-    "reputation": 47,
+    "reputation": 52,
     "transferBudget": 410000,
     "wageBudget": 950000,
     "competitionId": "competition:tan-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tan-tanzania-prisons.png",
-    "reputation": 46,
+    "reputation": 50,
     "transferBudget": 380000,
     "wageBudget": 885000,
     "competitionId": "competition:tan-premier-league",

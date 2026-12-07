@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cta-as-tempete-mocaf.svg",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 235000,
     "wageBudget": 550000,
     "competitionId": "competition:cta-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cta-olympic-real-bangui.svg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 215000,
     "wageBudget": 505000,
     "competitionId": "competition:cta-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cta-dfcw-8e-arrondissement.svg",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 185000,
     "wageBudget": 435000,
     "competitionId": "competition:cta-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cta-red-star-bangui.svg",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 170000,
     "wageBudget": 400000,
     "competitionId": "competition:cta-league",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cta-stade-centrafricain.svg",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 160000,
     "wageBudget": 375000,
     "competitionId": "competition:cta-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cta-anges-de-fatima.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 150000,
     "wageBudget": 350000,
     "competitionId": "competition:cta-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cta-as-gendarmerie-cta.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 130000,
     "wageBudget": 305000,
     "competitionId": "competition:cta-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cta-castel-foot.svg",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:cta-league",

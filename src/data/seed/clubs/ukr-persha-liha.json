@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ukr-metalist-kharkiv.svg",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 800000,
     "wageBudget": 1900000,
     "competitionId": "competition:ukr-persha-liha",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ukr-metalist-1925.png",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 820000,
     "wageBudget": 1950000,
     "competitionId": "competition:ukr-persha-liha",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ukr-epitsentr.png",
-    "reputation": 59,
+    "reputation": 54,
     "transferBudget": 720000,
     "wageBudget": 1700000,
     "competitionId": "competition:ukr-persha-liha",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ukr-bukovyna-chernivtsi.png",
-    "reputation": 58,
+    "reputation": 52,
     "transferBudget": 680000,
     "wageBudget": 1600000,
     "competitionId": "competition:ukr-persha-liha",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ukr-ahrobiznes-volochysk.png",
-    "reputation": 58,
+    "reputation": 52,
     "transferBudget": 660000,
     "wageBudget": 1580000,
     "competitionId": "competition:ukr-persha-liha",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ukr-nyva-ternopil.png",
-    "reputation": 57,
+    "reputation": 50,
     "transferBudget": 620000,
     "wageBudget": 1500000,
     "competitionId": "competition:ukr-persha-liha",
@@ -139,7 +139,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/ukr-prykarpattia.svg",
-    "reputation": 57,
+    "reputation": 50,
     "transferBudget": 600000,
     "wageBudget": 1450000,
     "competitionId": "competition:ukr-persha-liha",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ukr-mynai.png",
-    "reputation": 58,
+    "reputation": 52,
     "transferBudget": 650000,
     "wageBudget": 1550000,
     "competitionId": "competition:ukr-persha-liha",

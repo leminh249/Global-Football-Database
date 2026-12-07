@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-bars-issyk-kul.png",
-    "reputation": 56,
+    "reputation": 46,
     "transferBudget": 1225000,
     "wageBudget": 2570000,
     "competitionId": "competition:kgz-higher-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-dordoi-bishkek.svg",
-    "reputation": 51,
+    "reputation": 43,
     "transferBudget": 855000,
     "wageBudget": 1960000,
     "competitionId": "competition:kgz-higher-league",
@@ -55,7 +55,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/kgz-abdysh-ata.png",
-    "reputation": 51,
+    "reputation": 43,
     "transferBudget": 795000,
     "wageBudget": 1835000,
     "competitionId": "competition:kgz-higher-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-alay-osh.png",
-    "reputation": 50,
+    "reputation": 43,
     "transferBudget": 735000,
     "wageBudget": 1715000,
     "competitionId": "competition:kgz-higher-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-muras-united.png",
-    "reputation": 50,
+    "reputation": 43,
     "transferBudget": 705000,
     "wageBudget": 1655000,
     "competitionId": "competition:kgz-higher-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-alga-bishkek.svg",
-    "reputation": 49,
+    "reputation": 42,
     "transferBudget": 645000,
     "wageBudget": 1530000,
     "competitionId": "competition:kgz-higher-league",
@@ -139,7 +139,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/kgz-neftchi-kochkor-ata.svg",
-    "reputation": 48,
+    "reputation": 41,
     "transferBudget": 580000,
     "wageBudget": 1410000,
     "competitionId": "competition:kgz-higher-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-asia-talas.png",
-    "reputation": 47,
+    "reputation": 41,
     "transferBudget": 550000,
     "wageBudget": 1345000,
     "competitionId": "competition:kgz-higher-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kgz-uzgen.png",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 520000,
     "wageBudget": 1285000,
     "competitionId": "competition:kgz-higher-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-talant.png",
-    "reputation": 45,
+    "reputation": 40,
     "transferBudget": 460000,
     "wageBudget": 1130000,
     "competitionId": "competition:kgz-higher-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-ilbirs-bishkek.png",
-    "reputation": 44,
+    "reputation": 39,
     "transferBudget": 430000,
     "wageBudget": 1070000,
     "competitionId": "competition:kgz-higher-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kgz-oshsu-aldier.png",
-    "reputation": 43,
+    "reputation": 39,
     "transferBudget": 400000,
     "wageBudget": 980000,
     "competitionId": "competition:kgz-higher-league",
@@ -265,7 +265,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/kgz-bishkek-city.png",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 365000,
     "wageBudget": 920000,
     "competitionId": "competition:kgz-higher-league",
@@ -286,7 +286,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kgz-asiagoal-bishkek.png",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 345000,
     "wageBudget": 855000,
     "competitionId": "competition:kgz-higher-league",

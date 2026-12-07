@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bah-western-warriors.svg",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 65000,
     "wageBudget": 150000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bah-dynamos-fc-bah.png",
-    "reputation": 33,
+    "reputation": 31,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bah-bears-fc.svg",
-    "reputation": 32,
+    "reputation": 30,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bah-renagades-fc.png",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bah-ub-mingoes.png",
-    "reputation": 30,
+    "reputation": 29,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bah-united-fc-bah.svg",
-    "reputation": 29,
+    "reputation": 28,
     "transferBudget": 40000,
     "wageBudget": 100000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bah-cavalier-fc-bah.png",
-    "reputation": 28,
+    "reputation": 27,
     "transferBudget": 40000,
     "wageBudget": 95000,
     "competitionId": "competition:bah-bfa-senior-league",
@@ -160,7 +160,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/bah-baha-juniors.svg",
-    "reputation": 27,
+    "reputation": 26,
     "transferBudget": 35000,
     "wageBudget": 90000,
     "competitionId": "competition:bah-bfa-senior-league",

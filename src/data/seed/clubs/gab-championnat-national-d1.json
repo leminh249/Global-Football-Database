@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-as-mangasport.png",
-    "reputation": 67,
+    "reputation": 52,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-as-stade-mandji.png",
-    "reputation": 65,
+    "reputation": 51,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-oyem-ac.svg",
-    "reputation": 64,
+    "reputation": 50,
     "transferBudget": 1700000,
     "wageBudget": 4250000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-fc-105-libreville.svg",
-    "reputation": 62,
+    "reputation": 49,
     "transferBudget": 1600000,
     "wageBudget": 4000000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-us-oyem.svg",
-    "reputation": 61,
+    "reputation": 48,
     "transferBudget": 1500000,
     "wageBudget": 3750000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-us-bitam.png",
-    "reputation": 60,
+    "reputation": 48,
     "transferBudget": 1450000,
     "wageBudget": 3625000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gab-lozo-sport.png",
-    "reputation": 58,
+    "reputation": 47,
     "transferBudget": 1350000,
     "wageBudget": 3375000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-cercle-mberi-sportif.svg",
-    "reputation": 57,
+    "reputation": 46,
     "transferBudget": 1300000,
     "wageBudget": 3250000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-cf-mounana.png",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 1250000,
     "wageBudget": 3125000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-as-pelican.png",
-    "reputation": 55,
+    "reputation": 45,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-missile-fc.png",
-    "reputation": 53,
+    "reputation": 44,
     "transferBudget": 1050000,
     "wageBudget": 2625000,
     "competitionId": "competition:gab-championnat-national-d1",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gab-usm-libreville.png",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 950000,
     "wageBudget": 2375000,
     "competitionId": "competition:gab-championnat-national-d1",

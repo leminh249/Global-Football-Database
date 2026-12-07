@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-colon.svg",
-    "reputation": 70,
+    "reputation": 65,
     "transferBudget": 3200000,
     "wageBudget": 7500000,
     "competitionId": "competition:arg-primera-nacional",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/arg-aldosivi.svg",
-    "reputation": 67,
+    "reputation": 60,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:arg-primera-nacional",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-san-martin-tucuman.svg",
-    "reputation": 67,
+    "reputation": 60,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:arg-primera-nacional",
@@ -76,7 +76,7 @@
       "secondary": "#00205B"
     },
     "logo": "/assets/clubs/arg-quilmes.svg",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:arg-primera-nacional",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arg-ferro-carril-oeste.svg",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:arg-primera-nacional",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-chacarita-juniors.svg",
-    "reputation": 65,
+    "reputation": 57,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:arg-primera-nacional",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-nueva-chicago.svg",
-    "reputation": 65,
+    "reputation": 57,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:arg-primera-nacional",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/arg-patronato.png",
-    "reputation": 65,
+    "reputation": 57,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:arg-primera-nacional",

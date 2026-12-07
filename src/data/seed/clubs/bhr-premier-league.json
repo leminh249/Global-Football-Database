@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-al-najma.png",
-    "reputation": 51,
+    "reputation": 52,
     "transferBudget": 575000,
     "wageBudget": 1445000,
     "competitionId": "competition:bhr-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bhr-manama.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 530000,
     "wageBudget": 1345000,
     "competitionId": "competition:bhr-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-al-hidd.png",
-    "reputation": 49,
+    "reputation": 50,
     "transferBudget": 480000,
     "wageBudget": 1155000,
     "competitionId": "competition:bhr-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-east-riffa.jpg",
-    "reputation": 48,
+    "reputation": 49,
     "transferBudget": 435000,
     "wageBudget": 1060000,
     "competitionId": "competition:bhr-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-al-ahli.svg",
-    "reputation": 47,
+    "reputation": 48,
     "transferBudget": 405000,
     "wageBudget": 960000,
     "competitionId": "competition:bhr-premier-league",

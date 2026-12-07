@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bdi-vitalo-fc.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 265000,
     "wageBudget": 620000,
     "competitionId": "competition:bdi-primus-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bdi-flambeau-du-centre.png",
-    "reputation": 46,
+    "reputation": 37,
     "transferBudget": 225000,
     "wageBudget": 530000,
     "competitionId": "competition:bdi-primus-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bdi-bumamuru-fc.png",
-    "reputation": 45,
+    "reputation": 36,
     "transferBudget": 210000,
     "wageBudget": 490000,
     "competitionId": "competition:bdi-primus-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bdi-aigle-noir-makamba.png",
-    "reputation": 44,
+    "reputation": 36,
     "transferBudget": 195000,
     "wageBudget": 455000,
     "competitionId": "competition:bdi-primus-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bdi-le-messager-ngozi.png",
-    "reputation": 43,
+    "reputation": 35,
     "transferBudget": 180000,
     "wageBudget": 420000,
     "competitionId": "competition:bdi-primus-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bdi-musongati-fc.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 165000,
     "wageBudget": 385000,
     "competitionId": "competition:bdi-primus-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bdi-olympic-star-muyinga.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 155000,
     "wageBudget": 360000,
     "competitionId": "competition:bdi-primus-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bdi-inter-star.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:bdi-primus-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bdi-rukinzo-fc.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 135000,
     "wageBudget": 315000,
     "competitionId": "competition:bdi-primus-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bdi-bs-dynamik.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 125000,
     "wageBudget": 295000,
     "competitionId": "competition:bdi-primus-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-police-tero.png",
-    "reputation": 59,
+    "reputation": 54,
     "transferBudget": 1100000,
     "wageBudget": 2650000,
     "competitionId": "competition:tha-thai-league-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tha-suphanburi.png",
-    "reputation": 58,
+    "reputation": 51,
     "transferBudget": 1020000,
     "wageBudget": 2500000,
     "competitionId": "competition:tha-thai-league-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-phrae-united.jpg",
-    "reputation": 58,
+    "reputation": 51,
     "transferBudget": 1000000,
     "wageBudget": 2450000,
     "competitionId": "competition:tha-thai-league-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-lampang-fc.png",
-    "reputation": 57,
+    "reputation": 48,
     "transferBudget": 960000,
     "wageBudget": 2350000,
     "competitionId": "competition:tha-thai-league-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-chiangmai-united.png",
-    "reputation": 58,
+    "reputation": 51,
     "transferBudget": 990000,
     "wageBudget": 2400000,
     "competitionId": "competition:tha-thai-league-2",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-chainat-hornbill.png",
-    "reputation": 57,
+    "reputation": 48,
     "transferBudget": 950000,
     "wageBudget": 2300000,
     "competitionId": "competition:tha-thai-league-2",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-nakhon-si-united.png",
-    "reputation": 57,
+    "reputation": 48,
     "transferBudget": 970000,
     "wageBudget": 2360000,
     "competitionId": "competition:tha-thai-league-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-trat-fc.png",
-    "reputation": 58,
+    "reputation": 51,
     "transferBudget": 1010000,
     "wageBudget": 2460000,
     "competitionId": "competition:tha-thai-league-2",

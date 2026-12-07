@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-st-johns-grenada.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 255000,
     "wageBudget": 635000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/grn-paradise-fci.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 240000,
     "wageBudget": 595000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/grn-hurricanes-grenada.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 205000,
     "wageBudget": 520000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-hard-rock.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 190000,
     "wageBudget": 480000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-camerhogne.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 175000,
     "wageBudget": 440000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-qpr-grenada.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 160000,
     "wageBudget": 400000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-fontenoy-united.svg",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 140000,
     "wageBudget": 345000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/grn-shamrock-grenada.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 125000,
     "wageBudget": 320000,
     "competitionId": "competition:grn-gfa-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/grn-eagles-super-strikers.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 115000,
     "wageBudget": 290000,
     "competitionId": "competition:grn-gfa-premier-league",

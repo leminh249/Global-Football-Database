@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-cork-city.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 760000,
     "wageBudget": 1880000,
     "competitionId": "competition:irl-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-galway-united.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 750000,
     "wageBudget": 1850000,
     "competitionId": "competition:irl-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#5CBFEB"
     },
     "logo": "/assets/clubs/irl-drogheda-united.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 740000,
     "wageBudget": 1820000,
     "competitionId": "competition:irl-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/irl-ucd-afc.svg",
-    "reputation": 53,
+    "reputation": 46,
     "transferBudget": 660000,
     "wageBudget": 1650000,
     "competitionId": "competition:irl-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-bray-wanderers.svg",
-    "reputation": 53,
+    "reputation": 46,
     "transferBudget": 650000,
     "wageBudget": 1620000,
     "competitionId": "competition:irl-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-finn-harps.png",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 630000,
     "wageBudget": 1580000,
     "competitionId": "competition:irl-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irl-wexford-fc.svg",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 620000,
     "wageBudget": 1550000,
     "competitionId": "competition:irl-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#5CBFEB"
     },
     "logo": "/assets/clubs/irl-cobh-ramblers.svg",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 610000,
     "wageBudget": 1520000,
     "competitionId": "competition:irl-first-division",

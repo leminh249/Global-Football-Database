@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/alg-cs-constantine.png",
-    "reputation": 66,
+    "reputation": 67,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:alg-ligue-1",
@@ -139,7 +139,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/alg-paradou-ac.png",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:alg-ligue-1",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-aso-chlef.svg",
-    "reputation": 62,
+    "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 2600000,
     "competitionId": "competition:alg-ligue-1",
@@ -181,7 +181,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/alg-js-saoura.png",
-    "reputation": 62,
+    "reputation": 63,
     "transferBudget": 1200000,
     "wageBudget": 2600000,
     "competitionId": "competition:alg-ligue-1",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-usm-khenchela.png",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:alg-ligue-1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-mc-oran.png",
-    "reputation": 61,
+    "reputation": 63,
     "transferBudget": 1000000,
     "wageBudget": 2200000,
     "competitionId": "competition:alg-ligue-1",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-nc-magra.png",
-    "reputation": 54,
+    "reputation": 57,
     "transferBudget": 450000,
     "wageBudget": 1200000,
     "competitionId": "competition:alg-ligue-1",

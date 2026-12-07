@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hun-vasas-sc.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:hun-nb-ii",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hun-budapest-honved.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 1380000,
     "wageBudget": 3150000,
     "competitionId": "competition:hun-nb-ii",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hun-kisvarda-fc.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 1350000,
     "wageBudget": 3100000,
     "competitionId": "competition:hun-nb-ii",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hun-gyori-eto.svg",
-    "reputation": 62,
+    "reputation": 58,
     "transferBudget": 1450000,
     "wageBudget": 3300000,
     "competitionId": "competition:hun-nb-ii",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hun-zalaegerszeg.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 1360000,
     "wageBudget": 3100000,
     "competitionId": "competition:hun-nb-ii",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hun-mezokovesd.svg",
-    "reputation": 60,
+    "reputation": 49,
     "transferBudget": 1280000,
     "wageBudget": 2950000,
     "competitionId": "competition:hun-nb-ii",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hun-kecskemeti-te.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 1350000,
     "wageBudget": 3080000,
     "competitionId": "competition:hun-nb-ii",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hun-nyiregyhaza.svg",
-    "reputation": 60,
+    "reputation": 49,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:hun-nb-ii",

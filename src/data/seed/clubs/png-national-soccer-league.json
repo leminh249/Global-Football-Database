@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/png-hekari-united.png",
-    "reputation": 42,
+    "reputation": 40,
     "transferBudget": 120000,
     "wageBudget": 300000,
     "competitionId": "competition:png-national-soccer-league",
@@ -34,7 +34,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/png-lae-city.jpg",
-    "reputation": 39,
+    "reputation": 37,
     "transferBudget": 85000,
     "wageBudget": 215000,
     "competitionId": "competition:png-national-soccer-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-port-moresby-strikers.jpg",
-    "reputation": 36,
+    "reputation": 35,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:png-national-soccer-league",
@@ -76,7 +76,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/png-gulf-komara.jpg",
-    "reputation": 35,
+    "reputation": 34,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:png-national-soccer-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/png-morobe-wawens.png",
-    "reputation": 35,
+    "reputation": 34,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:png-national-soccer-league",
@@ -118,7 +118,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/png-madang-fc.png",
-    "reputation": 35,
+    "reputation": 34,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:png-national-soccer-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-morobe-united.png",
-    "reputation": 34,
+    "reputation": 33,
     "transferBudget": 55000,
     "wageBudget": 135000,
     "competitionId": "competition:png-national-soccer-league",
@@ -160,7 +160,7 @@
       "secondary": "#004B87"
     },
     "logo": "/assets/clubs/png-fc-bougainville.jpg",
-    "reputation": 33,
+    "reputation": 32,
     "transferBudget": 50000,
     "wageBudget": 130000,
     "competitionId": "competition:png-national-soccer-league",

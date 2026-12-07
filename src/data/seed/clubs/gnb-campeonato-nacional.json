@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gnb-sport-bissau-benfica.png",
-    "reputation": 53,
+    "reputation": 41,
     "transferBudget": 380000,
     "wageBudget": 880000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gnb-udib.png",
-    "reputation": 51,
+    "reputation": 40,
     "transferBudget": 330000,
     "wageBudget": 760000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gnb-sporting-bissau.png",
-    "reputation": 50,
+    "reputation": 39,
     "transferBudget": 305000,
     "wageBudget": 705000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gnb-fc-canchungo.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 280000,
     "wageBudget": 650000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gnb-fc-cuntum.png",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 240000,
     "wageBudget": 560000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gnb-sporting-bafata.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 220000,
     "wageBudget": 515000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gnb-fc-pelundo.png",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 200000,
     "wageBudget": 470000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gnb-cf-os-balantas.png",
-    "reputation": 44,
+    "reputation": 34,
     "transferBudget": 185000,
     "wageBudget": 435000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gnb-portos-de-bissau.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 170000,
     "wageBudget": 400000,
     "competitionId": "competition:gnb-campeonato-nacional",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gnb-flamengo-pefine.png",
-    "reputation": 42,
+    "reputation": 33,
     "transferBudget": 160000,
     "wageBudget": 375000,
     "competitionId": "competition:gnb-campeonato-nacional",

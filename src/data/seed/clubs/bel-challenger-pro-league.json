@@ -13,7 +13,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/bel-zulte-waregem.svg",
-    "reputation": 67,
+    "reputation": 63,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-eupen.svg",
-    "reputation": 66,
+    "reputation": 61,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-rwdm.png",
-    "reputation": 66,
+    "reputation": 61,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/bel-sk-beveren.svg",
-    "reputation": 65,
+    "reputation": 60,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-lommel-sk.svg",
-    "reputation": 65,
+    "reputation": 60,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-lierse.svg",
-    "reputation": 64,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-rfc-seraing.svg",
-    "reputation": 63,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:bel-challenger-pro-league",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/bel-rfc-liege.svg",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:bel-challenger-pro-league",

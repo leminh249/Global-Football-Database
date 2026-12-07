@@ -13,7 +13,7 @@
       "secondary": "#46714D"
     },
     "logo": "/assets/clubs/ger-augsburg.svg",
-    "reputation": 72,
+    "reputation": 75,
     "transferBudget": 48400000,
     "wageBudget": 116200000,
     "competitionId": "competition:ger-bundesliga",
@@ -34,7 +34,7 @@
       "secondary": "#0066B2"
     },
     "logo": "/assets/clubs/ger-bayern-munich.svg",
-    "reputation": 98,
+    "reputation": 97,
     "transferBudget": 230000000,
     "wageBudget": 552000000,
     "competitionId": "competition:ger-bundesliga",
@@ -76,7 +76,7 @@
       "secondary": "#3A8D4C"
     },
     "logo": "/assets/clubs/ger-borussia-moenchengladbach.svg",
-    "reputation": 78,
+    "reputation": 80,
     "transferBudget": 78400000,
     "wageBudget": 188200000,
     "competitionId": "competition:ger-bundesliga",
@@ -97,7 +97,7 @@
       "secondary": "#E1000F"
     },
     "logo": "/assets/clubs/ger-eintracht-frankfurt.svg",
-    "reputation": 85,
+    "reputation": 86,
     "transferBudget": 122500000,
     "wageBudget": 294000000,
     "competitionId": "competition:ger-bundesliga",
@@ -118,7 +118,7 @@
       "secondary": "#E2001A"
     },
     "logo": "/assets/clubs/ger-freiburg.svg",
-    "reputation": 80,
+    "reputation": 82,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:ger-bundesliga",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ger-hamburger-sv.svg",
-    "reputation": 80,
+    "reputation": 82,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:ger-bundesliga",
@@ -160,7 +160,7 @@
       "secondary": "#004A9F"
     },
     "logo": "/assets/clubs/ger-heidenheim.svg",
-    "reputation": 62,
+    "reputation": 66,
     "transferBudget": 14400000,
     "wageBudget": 34600000,
     "competitionId": "competition:ger-bundesliga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-hoffenheim.svg",
-    "reputation": 77,
+    "reputation": 79,
     "transferBudget": 72900000,
     "wageBudget": 175000000,
     "competitionId": "competition:ger-bundesliga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-koln.svg",
-    "reputation": 74,
+    "reputation": 76,
     "transferBudget": 57600000,
     "wageBudget": 138200000,
     "competitionId": "competition:ger-bundesliga",
@@ -265,7 +265,7 @@
       "secondary": "#666666"
     },
     "logo": "/assets/clubs/ger-mainz-05.svg",
-    "reputation": 74,
+    "reputation": 76,
     "transferBudget": 57600000,
     "wageBudget": 138200000,
     "competitionId": "competition:ger-bundesliga",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-st-pauli.svg",
-    "reputation": 71,
+    "reputation": 74,
     "transferBudget": 44100000,
     "wageBudget": 105800000,
     "competitionId": "competition:ger-bundesliga",
@@ -307,7 +307,7 @@
       "secondary": "#FFE500"
     },
     "logo": "/assets/clubs/ger-union-berlin.svg",
-    "reputation": 73,
+    "reputation": 75,
     "transferBudget": 52900000,
     "wageBudget": 127000000,
     "competitionId": "competition:ger-bundesliga",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-vfb-stuttgart.svg",
-    "reputation": 87,
+    "reputation": 88,
     "transferBudget": 136900000,
     "wageBudget": 328600000,
     "competitionId": "competition:ger-bundesliga",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-werder-bremen.svg",
-    "reputation": 78,
+    "reputation": 80,
     "transferBudget": 78400000,
     "wageBudget": 188200000,
     "competitionId": "competition:ger-bundesliga",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ger-wolfsburg.svg",
-    "reputation": 77,
+    "reputation": 79,
     "transferBudget": 72900000,
     "wageBudget": 175000000,
     "competitionId": "competition:ger-bundesliga",

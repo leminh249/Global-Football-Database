@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-real-de-banjul.png",
-    "reputation": 56,
+    "reputation": 43,
     "transferBudget": 1255000,
     "wageBudget": 3135000,
     "competitionId": "competition:gam-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-wallidan.png",
-    "reputation": 54,
+    "reputation": 42,
     "transferBudget": 1150000,
     "wageBudget": 2875000,
     "competitionId": "competition:gam-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-gambia-ports-authority.png",
-    "reputation": 53,
+    "reputation": 41,
     "transferBudget": 1045000,
     "wageBudget": 2610000,
     "competitionId": "competition:gam-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-banjul-hawks.png",
-    "reputation": 51,
+    "reputation": 40,
     "transferBudget": 975000,
     "wageBudget": 2440000,
     "competitionId": "competition:gam-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-brikama-united.png",
-    "reputation": 50,
+    "reputation": 39,
     "transferBudget": 940000,
     "wageBudget": 2350000,
     "competitionId": "competition:gam-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gam-gamtel.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 870000,
     "wageBudget": 2175000,
     "competitionId": "competition:gam-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-steve-biko.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 835000,
     "wageBudget": 2090000,
     "competitionId": "competition:gam-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-gambia-armed-forces.png",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 800000,
     "wageBudget": 2005000,
     "competitionId": "competition:gam-first-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-augustinians.png",
-    "reputation": 45,
+    "reputation": 36,
     "transferBudget": 695000,
     "wageBudget": 1740000,
     "competitionId": "competition:gam-first-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gam-bakau-united.png",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 625000,
     "wageBudget": 1565000,
     "competitionId": "competition:gam-first-division",

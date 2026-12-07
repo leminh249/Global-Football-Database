@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/msr-royal-montserrat-police.svg",
-    "reputation": 38,
+    "reputation": 34,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:msr-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/msr-ideal-sc.png",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 85000,
     "wageBudget": 195000,
     "competitionId": "competition:msr-championship",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/msr-montserrat-volcano-observatory.png",
-    "reputation": 35,
+    "reputation": 32,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:msr-championship",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/msr-bata-falcons.png",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 75000,
     "wageBudget": 175000,
     "competitionId": "competition:msr-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/msr-jolly-rodger.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:msr-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/msr-salem-fc.svg",
-    "reputation": 32,
+    "reputation": 30,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:msr-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/msr-little-bay-united.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 60000,
     "wageBudget": 145000,
     "competitionId": "competition:msr-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/msr-brades-fc.svg",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 55000,
     "wageBudget": 135000,
     "competitionId": "competition:msr-championship",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mlt-hamrun-spartans.svg",
-    "reputation": 42,
+    "reputation": 41,
     "transferBudget": 345000,
     "wageBudget": 765000,
     "competitionId": "competition:mlt-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-floriana.png",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 325000,
     "wageBudget": 725000,
     "competitionId": "competition:mlt-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-valletta.png",
-    "reputation": 40,
+    "reputation": 39,
     "transferBudget": 270000,
     "wageBudget": 610000,
     "competitionId": "competition:mlt-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-birkirkara.png",
-    "reputation": 40,
+    "reputation": 39,
     "transferBudget": 270000,
     "wageBudget": 610000,
     "competitionId": "competition:mlt-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-hibernians.png",
-    "reputation": 39,
+    "reputation": 38,
     "transferBudget": 250000,
     "wageBudget": 575000,
     "competitionId": "competition:mlt-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-marsaxlokk.png",
-    "reputation": 38,
+    "reputation": 37,
     "transferBudget": 210000,
     "wageBudget": 495000,
     "competitionId": "competition:mlt-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mlt-sliema-wanderers.png",
-    "reputation": 38,
+    "reputation": 37,
     "transferBudget": 210000,
     "wageBudget": 495000,
     "competitionId": "competition:mlt-premier-league",

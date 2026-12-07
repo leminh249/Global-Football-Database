@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-karamah.png",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:syr-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-ittihad-aleppo.png",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 480000,
     "wageBudget": 1150000,
     "competitionId": "competition:syr-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-jaish.png",
-    "reputation": 54,
+    "reputation": 51,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:syr-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-wahda.png",
-    "reputation": 54,
+    "reputation": 51,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:syr-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-shorta.png",
-    "reputation": 52,
+    "reputation": 49,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:syr-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/syr-tishreen.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 380000,
     "wageBudget": 950000,
     "competitionId": "competition:syr-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-fotuwa.png",
-    "reputation": 50,
+    "reputation": 47,
     "transferBudget": 350000,
     "wageBudget": 850000,
     "competitionId": "competition:syr-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-hutteen.png",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 300000,
     "wageBudget": 750000,
     "competitionId": "competition:syr-premier-league",

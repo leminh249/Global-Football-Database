@@ -124,7 +124,7 @@ describe('selectLineup', () => {
     const keeperless = squad.map((player) => (
       player.position === 'GK' ? { ...player, retired: true } : player
     ));
-    const youthKeeper = youth.find((player) => player.position === 'GK')!;
+    const youthKeeperIds = youth.filter((player) => player.position === 'GK').map((player) => player.id);
 
     const lineup = selectLineup({
       club,
@@ -134,7 +134,7 @@ describe('selectLineup', () => {
       rng: createRng('lineup-u19gk'),
     });
 
-    expect(lineup.starters).toContain(youthKeeper.id);
+    expect(lineup.starters.some((id) => youthKeeperIds.includes(id))).toBe(true);
   });
 
   it('calls up an available U19 youth player when senior squad is depleted by injury', () => {

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gui-fello-star.svg",
-    "reputation": 45,
+    "reputation": 42,
     "transferBudget": 220000,
     "wageBudget": 560000,
     "competitionId": "competition:gui-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gui-satellite-fc.svg",
-    "reputation": 45,
+    "reputation": 42,
     "transferBudget": 215000,
     "wageBudget": 550000,
     "competitionId": "competition:gui-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gui-soar-academy.svg",
-    "reputation": 45,
+    "reputation": 42,
     "transferBudget": 220000,
     "wageBudget": 560000,
     "competitionId": "competition:gui-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gui-flamme-olympique.svg",
-    "reputation": 45,
+    "reputation": 42,
     "transferBudget": 215000,
     "wageBudget": 550000,
     "competitionId": "competition:gui-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gui-asm-sangaredi.svg",
-    "reputation": 45,
+    "reputation": 42,
     "transferBudget": 215000,
     "wageBudget": 550000,
     "competitionId": "competition:gui-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gui-renaissance-conakry.svg",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 205000,
     "wageBudget": 530000,
     "competitionId": "competition:gui-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gui-soumba-fc.svg",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 200000,
     "wageBudget": 520000,
     "competitionId": "competition:gui-ligue-2",

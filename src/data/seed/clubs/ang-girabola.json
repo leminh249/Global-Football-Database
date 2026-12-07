@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ang-petro-de-luanda.svg",
-    "reputation": 68,
+    "reputation": 62,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:ang-girabola",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ang-primeiro-de-agosto.png",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:ang-girabola",
@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/ang-sagrada-esperanca.png",
-    "reputation": 65,
+    "reputation": 58,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:ang-girabola",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-interclube.png",
-    "reputation": 62,
+    "reputation": 53,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:ang-girabola",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-bravos-do-maquis.png",
-    "reputation": 61,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:ang-girabola",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ang-recreativo-do-libolo.png",
-    "reputation": 61,
+    "reputation": 52,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:ang-girabola",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ang-kabuscorp.png",
-    "reputation": 60,
+    "reputation": 50,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:ang-girabola",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ang-desportivo-da-huila.jpg",
-    "reputation": 59,
+    "reputation": 49,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:ang-girabola",

@@ -13,7 +13,7 @@
       "secondary": "#164A7B"
     },
     "logo": "/assets/clubs/esp-albacete.svg",
-    "reputation": 56,
+    "reputation": 65,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-almeria.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -55,7 +55,7 @@
       "secondary": "#D22030"
     },
     "logo": "/assets/clubs/esp-andorra.svg",
-    "reputation": 56,
+    "reputation": 65,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-burgos.svg",
-    "reputation": 60,
+    "reputation": 67,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -97,7 +97,7 @@
       "secondary": "#0059A8"
     },
     "logo": "/assets/clubs/esp-cadiz.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 6000000,
     "wageBudget": 5500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/esp-castellon.svg",
-    "reputation": 59,
+    "reputation": 66,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-ceuta.svg",
-    "reputation": 47,
+    "reputation": 61,
     "transferBudget": 1500000,
     "wageBudget": 3000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -160,7 +160,7 @@
       "secondary": "#009639"
     },
     "logo": "/assets/clubs/esp-cordoba.svg",
-    "reputation": 58,
+    "reputation": 66,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-cultural-leonesa.svg",
-    "reputation": 52,
+    "reputation": 63,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-deportivo-la-coruna.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -223,7 +223,7 @@
       "secondary": "#D71920"
     },
     "logo": "/assets/clubs/esp-eibar.svg",
-    "reputation": 61,
+    "reputation": 67,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -244,7 +244,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/esp-granada.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -265,7 +265,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/esp-huesca.svg",
-    "reputation": 57,
+    "reputation": 65,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -286,7 +286,7 @@
       "secondary": "#0E4A9E"
     },
     "logo": "/assets/clubs/esp-las-palmas.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-leganes.svg",
-    "reputation": 63,
+    "reputation": 68,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-malaga.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -349,7 +349,7 @@
       "secondary": "#231F20"
     },
     "logo": "/assets/clubs/esp-mirandes.svg",
-    "reputation": 54,
+    "reputation": 64,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -370,7 +370,7 @@
       "secondary": "#009B48"
     },
     "logo": "/assets/clubs/esp-racing-santander.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -391,7 +391,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-real-sociedad-b.svg",
-    "reputation": 50,
+    "reputation": 62,
     "transferBudget": 1000000,
     "wageBudget": 3000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -412,7 +412,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-sporting-gijon.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -433,7 +433,7 @@
       "secondary": "#5A2F81"
     },
     "logo": "/assets/clubs/esp-valladolid.svg",
-    "reputation": 64,
+    "reputation": 68,
     "transferBudget": 9000000,
     "wageBudget": 7000000,
     "competitionId": "competition:esp-laliga-hypermotion",
@@ -454,7 +454,7 @@
       "secondary": "#0A46A0"
     },
     "logo": "/assets/clubs/esp-zaragoza.svg",
-    "reputation": 60,
+    "reputation": 67,
     "transferBudget": 5000000,
     "wageBudget": 5000000,
     "competitionId": "competition:esp-laliga-hypermotion",

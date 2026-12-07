@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ltu-kauno-zalgiris.svg",
-    "reputation": 54,
+    "reputation": 44,
     "transferBudget": 770000,
     "wageBudget": 1670000,
     "competitionId": "competition:ltu-a-lyga",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/ltu-suduva.svg",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 580000,
     "wageBudget": 1285000,
     "competitionId": "competition:ltu-a-lyga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-zalgiris.svg",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 515000,
     "wageBudget": 1160000,
     "competitionId": "competition:ltu-a-lyga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-transinvest.svg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 290000,
     "wageBudget": 645000,
     "competitionId": "competition:ltu-a-lyga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-banga.svg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 270000,
     "wageBudget": 610000,
     "competitionId": "competition:ltu-a-lyga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-dziugas.svg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 255000,
     "wageBudget": 580000,
     "competitionId": "competition:ltu-a-lyga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-panevezys.svg",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 245000,
     "wageBudget": 545000,
     "competitionId": "competition:ltu-a-lyga",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ltu-hegelmann.svg",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 225000,
     "wageBudget": 515000,
     "competitionId": "competition:ltu-a-lyga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-siauliai.svg",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 205000,
     "wageBudget": 450000,
     "competitionId": "competition:ltu-a-lyga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ltu-riteriai.svg",
-    "reputation": 43,
+    "reputation": 36,
     "transferBudget": 180000,
     "wageBudget": 385000,
     "competitionId": "competition:ltu-a-lyga",

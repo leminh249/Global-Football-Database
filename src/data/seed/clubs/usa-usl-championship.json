@@ -13,7 +13,7 @@
       "secondary": "#D4AF37"
     },
     "logo": "/assets/clubs/usa-louisville-city.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:usa-usl-championship",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-charleston-battery.svg",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:usa-usl-championship",
@@ -55,7 +55,7 @@
       "secondary": "#D4AF37"
     },
     "logo": "/assets/clubs/usa-sacramento-republic.svg",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:usa-usl-championship",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-phoenix-rising.svg",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:usa-usl-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/usa-tampa-bay-rowdies.svg",
-    "reputation": 62,
+    "reputation": 58,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:usa-usl-championship",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/usa-indy-eleven.svg",
-    "reputation": 62,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3400000,
     "competitionId": "competition:usa-usl-championship",
@@ -139,7 +139,7 @@
       "secondary": "#D4AF37"
     },
     "logo": "/assets/clubs/usa-detroit-city.svg",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 3200000,
     "competitionId": "competition:usa-usl-championship",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-new-mexico-united.svg",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 3200000,
     "competitionId": "competition:usa-usl-championship",

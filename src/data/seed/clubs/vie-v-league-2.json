@@ -13,7 +13,7 @@
       "secondary": "#D4AF37"
     },
     "logo": "/assets/clubs/vie-phu-dong-ninh-binh.png",
-    "reputation": 50,
+    "reputation": 49,
     "transferBudget": 615000,
     "wageBudget": 1445000,
     "competitionId": "competition:vie-v-league-2",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/vie-binh-phuoc.png",
-    "reputation": 49,
+    "reputation": 47,
     "transferBudget": 540000,
     "wageBudget": 1300000,
     "competitionId": "competition:vie-v-league-2",
@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/vie-pvf-cand.svg",
-    "reputation": 49,
+    "reputation": 47,
     "transferBudget": 540000,
     "wageBudget": 1300000,
     "competitionId": "competition:vie-v-league-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-khanh-hoa.png",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 470000,
     "wageBudget": 1080000,
     "competitionId": "competition:vie-v-league-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-ba-ria-vung-tau.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 395000,
     "wageBudget": 940000,
     "competitionId": "competition:vie-v-league-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-hue-fc.svg",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 360000,
     "wageBudget": 865000,
     "competitionId": "competition:vie-v-league-2",
@@ -139,7 +139,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/vie-dong-thap.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 360000,
     "wageBudget": 865000,
     "competitionId": "competition:vie-v-league-2",
@@ -160,7 +160,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/vie-long-an.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 360000,
     "wageBudget": 865000,
     "competitionId": "competition:vie-v-league-2",

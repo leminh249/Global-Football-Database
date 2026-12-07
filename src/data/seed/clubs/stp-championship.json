@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/stp-sporting-praia-cruz.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:stp-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/stp-agro-sport.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:stp-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/stp-udra.png",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:stp-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/stp-vitoria-fc-riboko.jpg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:stp-championship",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/stp-cd-6-de-setembro.png",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:stp-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/stp-caixao-grande.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:stp-championship",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/stp-aliana-nacional.png",
-    "reputation": 31,
+    "reputation": 28,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:stp-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/stp-trindade-fc.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:stp-championship",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/stp-operarios-principe.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:stp-championship",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/stp-inter-bom-bom.png",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:stp-championship",

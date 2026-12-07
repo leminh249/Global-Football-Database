@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-as-wetr.svg",
-    "reputation": 32,
+    "reputation": 33,
     "transferBudget": 9000,
     "wageBudget": 40000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-as-thiosport.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 8500,
     "wageBudget": 38000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-js-baco.svg",
-    "reputation": 32,
+    "reputation": 33,
     "transferBudget": 9000,
     "wageBudget": 40000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ncl-rc-poindimie.svg",
-    "reputation": 30,
+    "reputation": 25,
     "transferBudget": 8000,
     "wageBudget": 36000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ncl-as-pouembout.svg",
-    "reputation": 30,
+    "reputation": 25,
     "transferBudget": 8000,
     "wageBudget": 36000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ncl-es-wacaele.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 8500,
     "wageBudget": 38000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-as-kirikitr.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 8500,
     "wageBudget": 38000,
     "competitionId": "competition:ncl-promotion-dhonneur",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ncl-dumbea-fc.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 8500,
     "wageBudget": 39000,
     "competitionId": "competition:ncl-promotion-dhonneur",

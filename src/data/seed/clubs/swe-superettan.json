@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-landskrona-bois.svg",
-    "reputation": 62,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3600000,
     "competitionId": "competition:swe-superettan",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-norrby-if.svg",
-    "reputation": 57,
+    "reputation": 53,
     "transferBudget": 1100000,
     "wageBudget": 2400000,
     "competitionId": "competition:swe-superettan",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/swe-ik-oddevold.png",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 1200000,
     "wageBudget": 2600000,
     "competitionId": "competition:swe-superettan",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-ik-brage.png",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 1400000,
     "wageBudget": 3000000,
     "competitionId": "competition:swe-superettan",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-degerfors-if.svg",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:swe-superettan",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-gif-sundsvall.svg",
-    "reputation": 59,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 2800000,
     "competitionId": "competition:swe-superettan",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swe-helsingborgs-if.svg",
-    "reputation": 63,
+    "reputation": 59,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:swe-superettan",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/swe-umea-fc.svg",
-    "reputation": 56,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2200000,
     "competitionId": "competition:swe-superettan",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-pvv-paramaribo.svg",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 175000,
     "wageBudget": 440000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sur-walking-boyz.svg",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 170000,
     "wageBudget": 430000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-sv-excelsior.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 165000,
     "wageBudget": 420000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sur-sv-santos.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 160000,
     "wageBudget": 410000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sur-sv-flora.svg",
-    "reputation": 37,
+    "reputation": 26,
     "transferBudget": 155000,
     "wageBudget": 400000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sur-sv-snl.png",
-    "reputation": 37,
+    "reputation": 26,
     "transferBudget": 155000,
     "wageBudget": 400000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sur-sv-botopasi.png",
-    "reputation": 37,
+    "reputation": 26,
     "transferBudget": 150000,
     "wageBudget": 390000,
     "competitionId": "competition:sur-tweede-divisie",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sur-inter-wanica.png",
-    "reputation": 37,
+    "reputation": 26,
     "transferBudget": 150000,
     "wageBudget": 390000,
     "competitionId": "competition:sur-tweede-divisie",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ban-bashundhara-kings.svg",
-    "reputation": 42,
+    "reputation": 40,
     "transferBudget": 595000,
     "wageBudget": 1360000,
     "competitionId": "competition:ban-bfl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-dhaka-abahani.svg",
-    "reputation": 41,
+    "reputation": 39,
     "transferBudget": 465000,
     "wageBudget": 1105000,
     "competitionId": "competition:ban-bfl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-dhaka-mohammedan.svg",
-    "reputation": 39,
+    "reputation": 38,
     "transferBudget": 380000,
     "wageBudget": 935000,
     "competitionId": "competition:ban-bfl",
@@ -76,7 +76,7 @@
       "secondary": "#5478E3"
     },
     "logo": "/assets/clubs/ban-brothers-union.png",
-    "reputation": 37,
+    "reputation": 36,
     "transferBudget": 320000,
     "wageBudget": 765000,
     "competitionId": "competition:ban-bfl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-fortis.png",
-    "reputation": 37,
+    "reputation": 36,
     "transferBudget": 295000,
     "wageBudget": 720000,
     "competitionId": "competition:ban-bfl",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-city-club.png",
-    "reputation": 32,
+    "reputation": 33,
     "transferBudget": 185000,
     "wageBudget": 465000,
     "competitionId": "competition:ban-bfl",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-dhaka-wanderers.png",
-    "reputation": 31,
+    "reputation": 32,
     "transferBudget": 180000,
     "wageBudget": 445000,
     "competitionId": "competition:ban-bfl",
@@ -244,7 +244,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/ban-fakirerpool-ymc.png",
-    "reputation": 31,
+    "reputation": 32,
     "transferBudget": 170000,
     "wageBudget": 425000,
     "competitionId": "competition:ban-bfl",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ban-pwd-sports-club.png",
-    "reputation": 31,
+    "reputation": 32,
     "transferBudget": 170000,
     "wageBudget": 425000,
     "competitionId": "competition:ban-bfl",

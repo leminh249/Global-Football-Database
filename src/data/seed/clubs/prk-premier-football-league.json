@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-april-25.svg",
-    "reputation": 62,
+    "reputation": 45,
     "transferBudget": 1530000,
     "wageBudget": 3215000,
     "competitionId": "competition:prk-premier-football-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-ryomyong.png",
-    "reputation": 57,
+    "reputation": 42,
     "transferBudget": 1070000,
     "wageBudget": 2450000,
     "competitionId": "competition:prk-premier-football-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-kigwancha.png",
-    "reputation": 57,
+    "reputation": 42,
     "transferBudget": 995000,
     "wageBudget": 2295000,
     "competitionId": "competition:prk-premier-football-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-amrokkang.png",
-    "reputation": 56,
+    "reputation": 42,
     "transferBudget": 920000,
     "wageBudget": 2145000,
     "competitionId": "competition:prk-premier-football-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/prk-hwaebul.png",
-    "reputation": 55,
+    "reputation": 41,
     "transferBudget": 840000,
     "wageBudget": 1990000,
     "competitionId": "competition:prk-premier-football-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-pyongyang-sc.png",
-    "reputation": 54,
+    "reputation": 40,
     "transferBudget": 765000,
     "wageBudget": 1840000,
     "competitionId": "competition:prk-premier-football-league",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/prk-sobaeksu.svg",
-    "reputation": 53,
+    "reputation": 40,
     "transferBudget": 725000,
     "wageBudget": 1760000,
     "competitionId": "competition:prk-premier-football-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-rimyongsu.svg",
-    "reputation": 52,
+    "reputation": 39,
     "transferBudget": 690000,
     "wageBudget": 1685000,
     "competitionId": "competition:prk-premier-football-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-jebi.png",
-    "reputation": 51,
+    "reputation": 39,
     "transferBudget": 630000,
     "wageBudget": 1530000,
     "competitionId": "competition:prk-premier-football-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-kyonggongopsong.svg",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 575000,
     "wageBudget": 1415000,
     "competitionId": "competition:prk-premier-football-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-sonbong.svg",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 535000,
     "wageBudget": 1340000,
     "competitionId": "competition:prk-premier-football-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/prk-wolmido.png",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 500000,
     "wageBudget": 1225000,
     "competitionId": "competition:prk-premier-football-league",

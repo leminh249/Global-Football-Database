@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-south-china-aa.png",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 220000,
     "wageBudget": 560000,
     "competitionId": "competition:hkg-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-happy-valley-aa.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 205000,
     "wageBudget": 520000,
     "competitionId": "competition:hkg-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-citizen-aa.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 200000,
     "wageBudget": 510000,
     "competitionId": "competition:hkg-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hkg-yuen-long-fc.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 205000,
     "wageBudget": 520000,
     "competitionId": "competition:hkg-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/hkg-pegasus-fc.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 210000,
     "wageBudget": 530000,
     "competitionId": "competition:hkg-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-wing-yee-ft.png",
-    "reputation": 34,
+    "reputation": 25,
     "transferBudget": 190000,
     "wageBudget": 490000,
     "competitionId": "competition:hkg-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-central-western-dsa.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 200000,
     "wageBudget": 510000,
     "competitionId": "competition:hkg-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-sham-shui-po-sa.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 200000,
     "wageBudget": 510000,
     "competitionId": "competition:hkg-first-division",

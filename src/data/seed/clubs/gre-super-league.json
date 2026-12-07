@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-olympiacos.svg",
-    "reputation": 78,
+    "reputation": 77,
     "transferBudget": 14000000,
     "wageBudget": 28000000,
     "competitionId": "competition:gre-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-paok.svg",
-    "reputation": 76,
+    "reputation": 75,
     "transferBudget": 11000000,
     "wageBudget": 22000000,
     "competitionId": "competition:gre-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gre-asteras-tripolis.svg",
-    "reputation": 66,
+    "reputation": 67,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:gre-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-ofi-crete.svg",
-    "reputation": 65,
+    "reputation": 66,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:gre-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-atromitos.svg",
-    "reputation": 65,
+    "reputation": 66,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:gre-super-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-ael-larissa.svg",
-    "reputation": 66,
+    "reputation": 67,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:gre-super-league",
@@ -202,7 +202,7 @@
       "secondary": "#0000FF"
     },
     "logo": "/assets/clubs/gre-panetolikos.svg",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:gre-super-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-levadiakos.svg",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1600000,
     "wageBudget": 3600000,
     "competitionId": "competition:gre-super-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-panserraikos.png",
-    "reputation": 62,
+    "reputation": 64,
     "transferBudget": 1500000,
     "wageBudget": 3300000,
     "competitionId": "competition:gre-super-league",
@@ -265,7 +265,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gre-volos.svg",
-    "reputation": 61,
+    "reputation": 63,
     "transferBudget": 1400000,
     "wageBudget": 3100000,
     "competitionId": "competition:gre-super-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-kifisia.svg",
-    "reputation": 60,
+    "reputation": 62,
     "transferBudget": 1300000,
     "wageBudget": 2900000,
     "competitionId": "competition:gre-super-league",

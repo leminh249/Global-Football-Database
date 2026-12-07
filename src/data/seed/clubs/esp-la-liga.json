@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-alaves.svg",
-    "reputation": 68,
+    "reputation": 73,
     "transferBudget": 32400000,
     "wageBudget": 77800000,
     "competitionId": "competition:esp-la-liga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-athletic-club.svg",
-    "reputation": 86,
+    "reputation": 88,
     "transferBudget": 129600000,
     "wageBudget": 311000000,
     "competitionId": "competition:esp-la-liga",
@@ -55,7 +55,7 @@
       "secondary": "#262E62"
     },
     "logo": "/assets/clubs/esp-atletico-madrid.svg",
-    "reputation": 92,
+    "reputation": 93,
     "transferBudget": 176400000,
     "wageBudget": 423400000,
     "competitionId": "competition:esp-la-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-celta-vigo.svg",
-    "reputation": 74,
+    "reputation": 78,
     "transferBudget": 57600000,
     "wageBudget": 138200000,
     "competitionId": "competition:esp-la-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-elche.svg",
-    "reputation": 66,
+    "reputation": 72,
     "transferBudget": 25600000,
     "wageBudget": 61400000,
     "competitionId": "competition:esp-la-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-espanyol.svg",
-    "reputation": 72,
+    "reputation": 77,
     "transferBudget": 48400000,
     "wageBudget": 116200000,
     "competitionId": "competition:esp-la-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-getafe.svg",
-    "reputation": 71,
+    "reputation": 76,
     "transferBudget": 44100000,
     "wageBudget": 105800000,
     "competitionId": "competition:esp-la-liga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-girona.svg",
-    "reputation": 73,
+    "reputation": 77,
     "transferBudget": 52900000,
     "wageBudget": 127000000,
     "competitionId": "competition:esp-la-liga",
@@ -202,7 +202,7 @@
       "secondary": "#9E1B32"
     },
     "logo": "/assets/clubs/esp-levante.svg",
-    "reputation": 65,
+    "reputation": 71,
     "transferBudget": 22500000,
     "wageBudget": 54000000,
     "competitionId": "competition:esp-la-liga",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/esp-mallorca.svg",
-    "reputation": 70,
+    "reputation": 75,
     "transferBudget": 40000000,
     "wageBudget": 96000000,
     "competitionId": "competition:esp-la-liga",
@@ -244,7 +244,7 @@
       "secondary": "#D95829"
     },
     "logo": "/assets/clubs/esp-osasuna.svg",
-    "reputation": 71,
+    "reputation": 76,
     "transferBudget": 44100000,
     "wageBudget": 105800000,
     "competitionId": "competition:esp-la-liga",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-oviedo.svg",
-    "reputation": 59,
+    "reputation": 66,
     "transferBudget": 8100000,
     "wageBudget": 19400000,
     "competitionId": "competition:esp-la-liga",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-rayo-vallecano.svg",
-    "reputation": 69,
+    "reputation": 74,
     "transferBudget": 36100000,
     "wageBudget": 86600000,
     "competitionId": "competition:esp-la-liga",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-real-betis.svg",
-    "reputation": 81,
+    "reputation": 84,
     "transferBudget": 96100000,
     "wageBudget": 230600000,
     "competitionId": "competition:esp-la-liga",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-real-sociedad.svg",
-    "reputation": 83,
+    "reputation": 86,
     "transferBudget": 108900000,
     "wageBudget": 261400000,
     "competitionId": "competition:esp-la-liga",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/esp-sevilla.svg",
-    "reputation": 84,
+    "reputation": 87,
     "transferBudget": 115600000,
     "wageBudget": 277400000,
     "competitionId": "competition:esp-la-liga",
@@ -391,7 +391,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/esp-valencia.svg",
-    "reputation": 79,
+    "reputation": 82,
     "transferBudget": 84100000,
     "wageBudget": 201800000,
     "competitionId": "competition:esp-la-liga",
@@ -412,7 +412,7 @@
       "secondary": "#005187"
     },
     "logo": "/assets/clubs/esp-villarreal.svg",
-    "reputation": 85,
+    "reputation": 87,
     "transferBudget": 122500000,
     "wageBudget": 294000000,
     "competitionId": "competition:esp-la-liga",

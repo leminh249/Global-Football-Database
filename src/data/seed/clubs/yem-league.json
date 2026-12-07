@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-ahli-sanaa.jpg",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 280000,
     "wageBudget": 650000,
     "competitionId": "competition:yem-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-wahda-sanaa.png",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 240000,
     "wageBudget": 560000,
     "competitionId": "competition:yem-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-tilal.png",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 240000,
     "wageBudget": 560000,
     "competitionId": "competition:yem-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/yem-al-saqr.png",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 200000,
     "wageBudget": 480000,
     "competitionId": "competition:yem-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-wahda-aden.png",
-    "reputation": 43,
+    "reputation": 36,
     "transferBudget": 185000,
     "wageBudget": 440000,
     "competitionId": "competition:yem-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-hilal-al-sahili.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 170000,
     "wageBudget": 400000,
     "competitionId": "competition:yem-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/yem-fahman-abyan.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 160000,
     "wageBudget": 380000,
     "competitionId": "competition:yem-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-shaab-ibb.png",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 150000,
     "wageBudget": 350000,
     "competitionId": "competition:yem-league",
@@ -181,7 +181,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/yem-al-oruba-zabid.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 140000,
     "wageBudget": 330000,
     "competitionId": "competition:yem-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/yem-al-yarmuk-al-rawda.jpg",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 130000,
     "wageBudget": 310000,
     "competitionId": "competition:yem-league",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isr-bnei-yehuda.svg",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 2600000,
     "wageBudget": 5800000,
     "competitionId": "competition:isr-liga-leumit",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-maccabi-petah-tikva.svg",
-    "reputation": 56,
+    "reputation": 59,
     "transferBudget": 2700000,
     "wageBudget": 6000000,
     "competitionId": "competition:isr-liga-leumit",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-hapoel-acre.png",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 2250000,
     "wageBudget": 5100000,
     "competitionId": "competition:isr-liga-leumit",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isr-hapoel-nof-hagalil.png",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 2300000,
     "wageBudget": 5200000,
     "competitionId": "competition:isr-liga-leumit",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isr-hapoel-rishon-lezion.png",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 2250000,
     "wageBudget": 5100000,
     "competitionId": "competition:isr-liga-leumit",

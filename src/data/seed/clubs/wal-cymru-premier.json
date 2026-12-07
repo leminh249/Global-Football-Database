@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/wal-the-new-saints.svg",
-    "reputation": 62,
+    "reputation": 56,
     "transferBudget": 800000,
     "wageBudget": 1800000,
     "competitionId": "competition:wal-cymru-premier",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/wal-connahs-quay-nomads.svg",
-    "reputation": 58,
+    "reputation": 51,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:wal-cymru-premier",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/wal-penybont.svg",
-    "reputation": 56,
+    "reputation": 48,
     "transferBudget": 400000,
     "wageBudget": 900000,
     "competitionId": "competition:wal-cymru-premier",
@@ -76,7 +76,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/wal-caernarfon-town.svg",
-    "reputation": 56,
+    "reputation": 48,
     "transferBudget": 380000,
     "wageBudget": 850000,
     "competitionId": "competition:wal-cymru-premier",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/wal-haverfordwest-county.svg",
-    "reputation": 54,
+    "reputation": 46,
     "transferBudget": 320000,
     "wageBudget": 750000,
     "competitionId": "competition:wal-cymru-premier",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/wal-bala-town.svg",
-    "reputation": 54,
+    "reputation": 46,
     "transferBudget": 300000,
     "wageBudget": 700000,
     "competitionId": "competition:wal-cymru-premier",
@@ -139,7 +139,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/wal-newtown.png",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 250000,
     "wageBudget": 600000,
     "competitionId": "competition:wal-cymru-premier",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/wal-barry-town-united.svg",
-    "reputation": 52,
+    "reputation": 43,
     "transferBudget": 240000,
     "wageBudget": 580000,
     "competitionId": "competition:wal-cymru-premier",

@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/crc-cartagines.svg",
-    "reputation": 60,
+    "reputation": 61,
     "transferBudget": 700000,
     "wageBudget": 1800000,
     "competitionId": "competition:crc-liga-fpd",
@@ -97,7 +97,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/crc-san-carlos.svg",
-    "reputation": 58,
+    "reputation": 60,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:crc-liga-fpd",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/crc-sporting-fc.svg",
-    "reputation": 55,
+    "reputation": 58,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:crc-liga-fpd",
@@ -139,7 +139,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/crc-guanacasteca.svg",
-    "reputation": 55,
+    "reputation": 58,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:crc-liga-fpd",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/crc-perez-zeledon.svg",
-    "reputation": 52,
+    "reputation": 56,
     "transferBudget": 280000,
     "wageBudget": 750000,
     "competitionId": "competition:crc-liga-fpd",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/crc-puntarenas.svg",
-    "reputation": 52,
+    "reputation": 56,
     "transferBudget": 280000,
     "wageBudget": 750000,
     "competitionId": "competition:crc-liga-fpd",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/crc-santos-guapiles.svg",
-    "reputation": 50,
+    "reputation": 54,
     "transferBudget": 220000,
     "wageBudget": 650000,
     "competitionId": "competition:crc-liga-fpd",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/crc-liberia.svg",
-    "reputation": 50,
+    "reputation": 54,
     "transferBudget": 220000,
     "wageBudget": 650000,
     "competitionId": "competition:crc-liga-fpd",
@@ -244,7 +244,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/crc-santa-ana.svg",
-    "reputation": 48,
+    "reputation": 53,
     "transferBudget": 180000,
     "wageBudget": 550000,
     "competitionId": "competition:crc-liga-fpd",

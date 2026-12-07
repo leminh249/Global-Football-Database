@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/por-maritimo.svg",
-    "reputation": 68,
+    "reputation": 63,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -34,7 +34,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/por-pacos-de-ferreira.svg",
-    "reputation": 67,
+    "reputation": 61,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/por-chaves.svg",
-    "reputation": 67,
+    "reputation": 61,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-vizela.svg",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/por-tondela.svg",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 1900000,
     "wageBudget": 4200000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-portimonense.svg",
-    "reputation": 66,
+    "reputation": 59,
     "transferBudget": 1900000,
     "wageBudget": 4200000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-leixoes.svg",
-    "reputation": 64,
+    "reputation": 55,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:por-liga-portugal-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/por-feirense.svg",
-    "reputation": 64,
+    "reputation": 55,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:por-liga-portugal-2",

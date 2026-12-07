@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-santos.svg",
-    "reputation": 74,
+    "reputation": 68,
     "transferBudget": 6000000,
     "wageBudget": 13000000,
     "competitionId": "competition:bra-serie-b",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-sport-recife.svg",
-    "reputation": 70,
+    "reputation": 64,
     "transferBudget": 3800000,
     "wageBudget": 8500000,
     "competitionId": "competition:bra-serie-b",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-ceara.svg",
-    "reputation": 70,
+    "reputation": 64,
     "transferBudget": 3800000,
     "wageBudget": 8500000,
     "competitionId": "competition:bra-serie-b",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-goias.svg",
-    "reputation": 69,
+    "reputation": 63,
     "transferBudget": 3200000,
     "wageBudget": 7500000,
     "competitionId": "competition:bra-serie-b",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-coritiba.svg",
-    "reputation": 69,
+    "reputation": 63,
     "transferBudget": 3200000,
     "wageBudget": 7500000,
     "competitionId": "competition:bra-serie-b",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-america-mineiro.svg",
-    "reputation": 68,
+    "reputation": 62,
     "transferBudget": 2800000,
     "wageBudget": 6500000,
     "competitionId": "competition:bra-serie-b",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-avai.svg",
-    "reputation": 66,
+    "reputation": 60,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bra-serie-b",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-chapecoense.svg",
-    "reputation": 66,
+    "reputation": 60,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bra-serie-b",

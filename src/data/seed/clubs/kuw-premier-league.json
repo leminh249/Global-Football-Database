@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-kuwait-sc.png",
-    "reputation": 48,
+    "reputation": 42,
     "transferBudget": 885000,
     "wageBudget": 1860000,
     "competitionId": "competition:kuw-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kuw-qadsia.svg",
-    "reputation": 44,
+    "reputation": 39,
     "transferBudget": 605000,
     "wageBudget": 1395000,
     "competitionId": "competition:kuw-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-arabi-kuwait.png",
-    "reputation": 44,
+    "reputation": 39,
     "transferBudget": 580000,
     "wageBudget": 1350000,
     "competitionId": "competition:kuw-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-kazma.png",
-    "reputation": 43,
+    "reputation": 38,
     "transferBudget": 535000,
     "wageBudget": 1255000,
     "competitionId": "competition:kuw-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-salmiya.png",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 490000,
     "wageBudget": 1160000,
     "competitionId": "competition:kuw-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-jahra.png",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 440000,
     "wageBudget": 1070000,
     "competitionId": "competition:kuw-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kuw-al-fahaheel.png",
-    "reputation": 41,
+    "reputation": 37,
     "transferBudget": 420000,
     "wageBudget": 1020000,
     "competitionId": "competition:kuw-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-nasr-kuwait.png",
-    "reputation": 40,
+    "reputation": 36,
     "transferBudget": 395000,
     "wageBudget": 975000,
     "competitionId": "competition:kuw-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-sahel-kuwait.png",
-    "reputation": 40,
+    "reputation": 36,
     "transferBudget": 370000,
     "wageBudget": 930000,
     "competitionId": "competition:kuw-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-shabab-kuwait.png",
-    "reputation": 38,
+    "reputation": 35,
     "transferBudget": 325000,
     "wageBudget": 815000,
     "competitionId": "competition:kuw-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/kuw-al-sulaibikhat.png",
-    "reputation": 37,
+    "reputation": 34,
     "transferBudget": 300000,
     "wageBudget": 745000,
     "competitionId": "competition:kuw-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kuw-al-tadhamon.png",
-    "reputation": 37,
+    "reputation": 34,
     "transferBudget": 280000,
     "wageBudget": 695000,
     "competitionId": "competition:kuw-premier-league",

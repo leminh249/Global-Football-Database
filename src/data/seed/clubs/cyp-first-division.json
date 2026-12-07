@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cyp-apoel.svg",
-    "reputation": 62,
+    "reputation": 69,
     "transferBudget": 3600000,
     "wageBudget": 7915000,
     "competitionId": "competition:cyp-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cyp-pafos-fc.svg",
-    "reputation": 60,
+    "reputation": 65,
     "transferBudget": 3240000,
     "wageBudget": 7195000,
     "competitionId": "competition:cyp-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cyp-aris-limassol.svg",
-    "reputation": 60,
+    "reputation": 65,
     "transferBudget": 3025000,
     "wageBudget": 6835000,
     "competitionId": "competition:cyp-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cyp-omonia-nicosia.svg",
-    "reputation": 60,
+    "reputation": 65,
     "transferBudget": 2880000,
     "wageBudget": 6475000,
     "competitionId": "competition:cyp-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/cyp-aek-larnaca.svg",
-    "reputation": 59,
+    "reputation": 63,
     "transferBudget": 2520000,
     "wageBudget": 5755000,
     "competitionId": "competition:cyp-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cyp-apollon-limassol.png",
-    "reputation": 59,
+    "reputation": 63,
     "transferBudget": 2160000,
     "wageBudget": 5040000,
     "competitionId": "competition:cyp-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cyp-anorthosis.svg",
-    "reputation": 58,
+    "reputation": 60,
     "transferBudget": 1800000,
     "wageBudget": 4320000,
     "competitionId": "competition:cyp-first-division",

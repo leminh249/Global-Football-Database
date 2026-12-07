@@ -97,7 +97,7 @@
       "secondary": "#F05323"
     },
     "logo": "/assets/clubs/usa-fc-cincinnati.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 10000000,
     "wageBudget": 20000000,
     "competitionId": "competition:usa-mls",
@@ -118,7 +118,7 @@
       "secondary": "#005595"
     },
     "logo": "/assets/clubs/usa-seattle-sounders.svg",
-    "reputation": 74,
+    "reputation": 75,
     "transferBudget": 12000000,
     "wageBudget": 24000000,
     "competitionId": "competition:usa-mls",
@@ -139,7 +139,7 @@
       "secondary": "#013A81"
     },
     "logo": "/assets/clubs/usa-real-salt-lake.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 5000000,
     "wageBudget": 11000000,
     "competitionId": "competition:usa-mls",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-houston-dynamo.svg",
-    "reputation": 67,
+    "reputation": 69,
     "transferBudget": 4500000,
     "wageBudget": 10000000,
     "competitionId": "competition:usa-mls",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/usa-new-york-red-bulls.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 8500000,
     "wageBudget": 18000000,
     "competitionId": "competition:usa-mls",
@@ -202,7 +202,7 @@
       "secondary": "#041E42"
     },
     "logo": "/assets/clubs/usa-nycfc.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 8500000,
     "wageBudget": 18000000,
     "competitionId": "competition:usa-mls",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-atlanta-united.svg",
-    "reputation": 71,
+    "reputation": 72,
     "transferBudget": 7500000,
     "wageBudget": 16000000,
     "competitionId": "competition:usa-mls",
@@ -244,7 +244,7 @@
       "secondary": "#FDE192"
     },
     "logo": "/assets/clubs/usa-orlando-city.svg",
-    "reputation": 70,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 14000000,
     "competitionId": "competition:usa-mls",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/usa-charlotte-fc.svg",
-    "reputation": 65,
+    "reputation": 68,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:usa-mls",
@@ -286,7 +286,7 @@
       "secondary": "#231F20"
     },
     "logo": "/assets/clubs/usa-minnesota-united.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:usa-mls",
@@ -307,7 +307,7 @@
       "secondary": "#8BB8E8"
     },
     "logo": "/assets/clubs/usa-colorado-rapids.svg",
-    "reputation": 64,
+    "reputation": 67,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:usa-mls",
@@ -328,7 +328,7 @@
       "secondary": "#EBE72B"
     },
     "logo": "/assets/clubs/usa-portland-timbers.svg",
-    "reputation": 69,
+    "reputation": 71,
     "transferBudget": 5500000,
     "wageBudget": 12000000,
     "competitionId": "competition:usa-mls",
@@ -349,7 +349,7 @@
       "secondary": "#B1975B"
     },
     "logo": "/assets/clubs/usa-philadelphia-union.svg",
-    "reputation": 70,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 14000000,
     "competitionId": "competition:usa-mls",
@@ -370,7 +370,7 @@
       "secondary": "#2A4076"
     },
     "logo": "/assets/clubs/usa-fc-dallas.svg",
-    "reputation": 64,
+    "reputation": 67,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:usa-mls",

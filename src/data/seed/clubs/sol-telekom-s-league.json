@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-central-coast-fc.svg",
-    "reputation": 42,
+    "reputation": 39,
     "transferBudget": 60000,
     "wageBudget": 200000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-solomon-warriors.png",
-    "reputation": 43,
+    "reputation": 40,
     "transferBudget": 70000,
     "wageBudget": 220000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-marist-fc.png",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 45000,
     "wageBudget": 160000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sol-henderson-eels.png",
-    "reputation": 41,
+    "reputation": 38,
     "transferBudget": 50000,
     "wageBudget": 180000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sol-kossa-fc.png",
-    "reputation": 38,
+    "reputation": 36,
     "transferBudget": 30000,
     "wageBudget": 120000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-laugu-united.svg",
-    "reputation": 36,
+    "reputation": 34,
     "transferBudget": 20000,
     "wageBudget": 90000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sol-waneagu-united.svg",
-    "reputation": 35,
+    "reputation": 33,
     "transferBudget": 15000,
     "wageBudget": 75000,
     "competitionId": "competition:sol-telekom-s-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-real-kakamora.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 12000,
     "wageBudget": 60000,
     "competitionId": "competition:sol-telekom-s-league",

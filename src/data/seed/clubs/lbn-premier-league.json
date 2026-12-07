@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-al-ansar.png",
-    "reputation": 55,
+    "reputation": 44,
     "transferBudget": 675000,
     "wageBudget": 1635000,
     "competitionId": "competition:lbn-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-al-nejmeh.png",
-    "reputation": 54,
+    "reputation": 43,
     "transferBudget": 625000,
     "wageBudget": 1540000,
     "competitionId": "competition:lbn-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbn-al-ahed.svg",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 720000,
     "wageBudget": 1730000,
     "competitionId": "competition:lbn-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-safa.png",
-    "reputation": 51,
+    "reputation": 41,
     "transferBudget": 480000,
     "wageBudget": 1155000,
     "competitionId": "competition:lbn-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-bourj.png",
-    "reputation": 49,
+    "reputation": 39,
     "transferBudget": 385000,
     "wageBudget": 960000,
     "competitionId": "competition:lbn-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbn-shabab-al-sahel.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 365000,
     "wageBudget": 915000,
     "competitionId": "competition:lbn-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-tadamon-sour.png",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 335000,
     "wageBudget": 820000,
     "competitionId": "competition:lbn-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-racing-beirut.png",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 335000,
     "wageBudget": 820000,
     "competitionId": "competition:lbn-premier-league",

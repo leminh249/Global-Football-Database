@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-khor.svg",
-    "reputation": 60,
+    "reputation": 61,
     "transferBudget": 1000000,
     "wageBudget": 2650000,
     "competitionId": "competition:qat-second-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-mesaimeer.svg",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 860000,
     "wageBudget": 2300000,
     "competitionId": "competition:qat-second-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/qat-al-waab.svg",
-    "reputation": 56,
+    "reputation": 52,
     "transferBudget": 820000,
     "wageBudget": 2200000,
     "competitionId": "competition:qat-second-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-al-bidda.svg",
-    "reputation": 56,
+    "reputation": 52,
     "transferBudget": 810000,
     "wageBudget": 2180000,
     "competitionId": "competition:qat-second-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/qat-lusail-sc.svg",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 850000,
     "wageBudget": 2250000,
     "competitionId": "competition:qat-second-division",

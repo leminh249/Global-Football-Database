@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-coton.png",
-    "reputation": 66,
+    "reputation": 51,
     "transferBudget": 1750000,
     "wageBudget": 4375000,
     "competitionId": "competition:ben-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-les-buffles-du-borgou.png",
-    "reputation": 63,
+    "reputation": 49,
     "transferBudget": 1500000,
     "wageBudget": 3750000,
     "competitionId": "competition:ben-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-as-dragons-fc-de-loueme.png",
-    "reputation": 62,
+    "reputation": 49,
     "transferBudget": 1400000,
     "wageBudget": 3500000,
     "competitionId": "competition:ben-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-aspac.png",
-    "reputation": 61,
+    "reputation": 48,
     "transferBudget": 1300000,
     "wageBudget": 3250000,
     "competitionId": "competition:ben-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-requins-de-latlantique.png",
-    "reputation": 60,
+    "reputation": 48,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:ben-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-esae.png",
-    "reputation": 59,
+    "reputation": 47,
     "transferBudget": 1100000,
     "wageBudget": 2750000,
     "competitionId": "competition:ben-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-as-cotonou.svg",
-    "reputation": 58,
+    "reputation": 47,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:ben-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ben-tonnerre-dabomey.jpg",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 920000,
     "wageBudget": 2300000,
     "competitionId": "competition:ben-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-pantheres.svg",
-    "reputation": 55,
+    "reputation": 45,
     "transferBudget": 860000,
     "wageBudget": 2150000,
     "competitionId": "competition:ben-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-espoir-fc-benin.svg",
-    "reputation": 53,
+    "reputation": 44,
     "transferBudget": 800000,
     "wageBudget": 2000000,
     "competitionId": "competition:ben-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-avrankou-omnisport.svg",
-    "reputation": 51,
+    "reputation": 43,
     "transferBudget": 740000,
     "wageBudget": 1850000,
     "competitionId": "competition:ben-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ben-dadje.svg",
-    "reputation": 50,
+    "reputation": 42,
     "transferBudget": 680000,
     "wageBudget": 1700000,
     "competitionId": "competition:ben-premier-league",

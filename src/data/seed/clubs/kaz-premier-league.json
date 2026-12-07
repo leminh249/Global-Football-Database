@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kaz-kairat.svg",
-    "reputation": 62,
+    "reputation": 66,
     "transferBudget": 2950000,
     "wageBudget": 6475000,
     "competitionId": "competition:kaz-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFCC00"
     },
     "logo": "/assets/clubs/kaz-astana.svg",
-    "reputation": 60,
+    "reputation": 64,
     "transferBudget": 2880000,
     "wageBudget": 6335000,
     "competitionId": "competition:kaz-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-ordabasy.svg",
-    "reputation": 59,
+    "reputation": 63,
     "transferBudget": 2805000,
     "wageBudget": 6190000,
     "competitionId": "competition:kaz-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kaz-tobol.svg",
-    "reputation": 57,
+    "reputation": 62,
     "transferBudget": 2735000,
     "wageBudget": 5975000,
     "competitionId": "competition:kaz-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-aktobe.svg",
-    "reputation": 56,
+    "reputation": 61,
     "transferBudget": 2665000,
     "wageBudget": 5830000,
     "competitionId": "competition:kaz-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-zhenis.svg",
-    "reputation": 53,
+    "reputation": 58,
     "transferBudget": 2520000,
     "wageBudget": 5540000,
     "competitionId": "competition:kaz-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-elimai.png",
-    "reputation": 53,
+    "reputation": 58,
     "transferBudget": 2520000,
     "wageBudget": 5540000,
     "competitionId": "competition:kaz-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-irtysh.svg",
-    "reputation": 52,
+    "reputation": 57,
     "transferBudget": 2445000,
     "wageBudget": 5395000,
     "competitionId": "competition:kaz-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-okzhetpes.svg",
-    "reputation": 52,
+    "reputation": 57,
     "transferBudget": 2445000,
     "wageBudget": 5395000,
     "competitionId": "competition:kaz-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-kyzylzhar.svg",
-    "reputation": 51,
+    "reputation": 56,
     "transferBudget": 2445000,
     "wageBudget": 5325000,
     "competitionId": "competition:kaz-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-atyrau.svg",
-    "reputation": 50,
+    "reputation": 56,
     "transferBudget": 2375000,
     "wageBudget": 5255000,
     "competitionId": "competition:kaz-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-zhetysu.svg",
-    "reputation": 49,
+    "reputation": 55,
     "transferBudget": 2375000,
     "wageBudget": 5180000,
     "competitionId": "competition:kaz-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kaz-caspiy.png",
-    "reputation": 48,
+    "reputation": 54,
     "transferBudget": 2305000,
     "wageBudget": 5040000,
     "competitionId": "competition:kaz-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kaz-ulytau.svg",
-    "reputation": 47,
+    "reputation": 53,
     "transferBudget": 2230000,
     "wageBudget": 4895000,
     "competitionId": "competition:kaz-premier-league",

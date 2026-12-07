@@ -55,7 +55,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/jor-al-ahli-amman.png",
-    "reputation": 50,
+    "reputation": 52,
     "transferBudget": 225000,
     "wageBudget": 800000,
     "competitionId": "competition:jor-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-al-yarmouk-jor.png",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 200000,
     "wageBudget": 730000,
     "competitionId": "competition:jor-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-that-ras.svg",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 195000,
     "wageBudget": 720000,
     "competitionId": "competition:jor-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/jor-al-arabi-irbid.png",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 200000,
     "wageBudget": 730000,
     "competitionId": "competition:jor-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jor-mansheyat-bani-hasan.jpg",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 185000,
     "wageBudget": 690000,
     "competitionId": "competition:jor-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-al-karmel.png",
-    "reputation": 47,
+    "reputation": 43,
     "transferBudget": 185000,
     "wageBudget": 690000,
     "competitionId": "competition:jor-first-division",

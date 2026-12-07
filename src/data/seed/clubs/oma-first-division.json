@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/oma-al-suwaiq.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 260000,
     "wageBudget": 910000,
     "competitionId": "competition:oma-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/oma-fanja-sc.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 265000,
     "wageBudget": 920000,
     "competitionId": "competition:oma-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/oma-al-oruba-oma.svg",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 245000,
     "wageBudget": 870000,
     "competitionId": "competition:oma-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/oma-al-shabab-oma.jpg",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 245000,
     "wageBudget": 865000,
     "competitionId": "competition:oma-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/oma-saham-club.jpg",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 240000,
     "wageBudget": 860000,
     "competitionId": "competition:oma-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/oma-al-musannah.svg",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 230000,
     "wageBudget": 830000,
     "competitionId": "competition:oma-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/oma-al-khaburah.jpg",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 225000,
     "wageBudget": 820000,
     "competitionId": "competition:oma-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/oma-mirbat-sc.svg",
-    "reputation": 47,
+    "reputation": 42,
     "transferBudget": 215000,
     "wageBudget": 790000,
     "competitionId": "competition:oma-first-division",

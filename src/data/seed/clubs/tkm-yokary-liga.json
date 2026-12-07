@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-arkadag.svg",
-    "reputation": 48,
+    "reputation": 41,
     "transferBudget": 735000,
     "wageBudget": 1715000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/tkm-altyn-asyr.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 610000,
     "wageBudget": 1470000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-kopetdag-ashgabat.png",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 460000,
     "wageBudget": 1100000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-ahal.svg",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 430000,
     "wageBudget": 1040000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-nebitci.png",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 400000,
     "wageBudget": 980000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-sagadam.png",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 365000,
     "wageBudget": 920000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-merw.png",
-    "reputation": 40,
+    "reputation": 35,
     "transferBudget": 335000,
     "wageBudget": 825000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-ashgabat.png",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 320000,
     "wageBudget": 795000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-nisa-ashgabat.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 295000,
     "wageBudget": 735000,
     "competitionId": "competition:tkm-yokary-liga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tkm-httu-ashgabat.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 275000,
     "wageBudget": 675000,
     "competitionId": "competition:tkm-yokary-liga",

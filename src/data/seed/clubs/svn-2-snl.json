@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-nd-gorica.svg",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 560000,
     "wageBudget": 1400000,
     "competitionId": "competition:svn-2-snl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-nk-aluminij.svg",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 550000,
     "wageBudget": 1380000,
     "competitionId": "competition:svn-2-snl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-nk-triglav-kranj.svg",
-    "reputation": 51,
+    "reputation": 52,
     "transferBudget": 520000,
     "wageBudget": 1320000,
     "competitionId": "competition:svn-2-snl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-nk-nafta-1903.svg",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 560000,
     "wageBudget": 1400000,
     "competitionId": "competition:svn-2-snl",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/svn-nd-primorje.svg",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 550000,
     "wageBudget": 1380000,
     "competitionId": "competition:svn-2-snl",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/svn-nk-tabor-sezana.svg",
-    "reputation": 50,
+    "reputation": 49,
     "transferBudget": 500000,
     "wageBudget": 1280000,
     "competitionId": "competition:svn-2-snl",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/svn-nk-rudar-velenje.svg",
-    "reputation": 50,
+    "reputation": 49,
     "transferBudget": 490000,
     "wageBudget": 1250000,
     "competitionId": "competition:svn-2-snl",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svn-nk-krka.png",
-    "reputation": 49,
+    "reputation": 46,
     "transferBudget": 470000,
     "wageBudget": 1200000,
     "competitionId": "competition:svn-2-snl",

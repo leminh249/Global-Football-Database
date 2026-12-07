@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-qarabag.svg",
-    "reputation": 54,
+    "reputation": 69,
     "transferBudget": 3185000,
     "wageBudget": 6905000,
     "competitionId": "competition:aze-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-neftchi-baku.svg",
-    "reputation": 48,
+    "reputation": 61,
     "transferBudget": 1330000,
     "wageBudget": 2920000,
     "competitionId": "competition:aze-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-zira.svg",
-    "reputation": 47,
+    "reputation": 60,
     "transferBudget": 1060000,
     "wageBudget": 2390000,
     "competitionId": "competition:aze-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-sabah.svg",
-    "reputation": 47,
+    "reputation": 60,
     "transferBudget": 1060000,
     "wageBudget": 2390000,
     "competitionId": "competition:aze-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-sumgayit.svg",
-    "reputation": 44,
+    "reputation": 56,
     "transferBudget": 635000,
     "wageBudget": 1485000,
     "competitionId": "competition:aze-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aze-gabala.svg",
-    "reputation": 44,
+    "reputation": 56,
     "transferBudget": 635000,
     "wageBudget": 1485000,
     "competitionId": "competition:aze-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/aze-shamakhi.svg",
-    "reputation": 41,
+    "reputation": 52,
     "transferBudget": 480000,
     "wageBudget": 1170000,
     "competitionId": "competition:aze-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/aze-araz-naxcivan.svg",
-    "reputation": 41,
+    "reputation": 52,
     "transferBudget": 425000,
     "wageBudget": 1060000,
     "competitionId": "competition:aze-premier-league",

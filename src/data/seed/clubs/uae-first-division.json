@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-emirates-club.png",
-    "reputation": 59,
+    "reputation": 61,
     "transferBudget": 880000,
     "wageBudget": 2350000,
     "competitionId": "competition:uae-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-hatta-club.svg",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 840000,
     "wageBudget": 2250000,
     "competitionId": "competition:uae-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-dibba-al-hisn.svg",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 830000,
     "wageBudget": 2220000,
     "competitionId": "competition:uae-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/uae-al-urooba.png",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 820000,
     "wageBudget": 2200000,
     "competitionId": "competition:uae-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-fujairah-fc.png",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 850000,
     "wageBudget": 2280000,
     "competitionId": "competition:uae-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-al-arabi-uae.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 760000,
     "wageBudget": 2050000,
     "competitionId": "competition:uae-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uae-al-hamriyah.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 750000,
     "wageBudget": 2020000,
     "competitionId": "competition:uae-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uae-al-taawon-uae.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 720000,
     "wageBudget": 1950000,
     "competitionId": "competition:uae-first-division",

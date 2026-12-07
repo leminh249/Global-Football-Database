@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-abu-muslim.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 595000,
     "wageBudget": 1370000,
     "competitionId": "competition:afg-champions-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-sorkh-poshan.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 435000,
     "wageBudget": 1050000,
     "competitionId": "competition:afg-champions-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-sarrafan.webp",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 390000,
     "wageBudget": 960000,
     "competitionId": "competition:afg-champions-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-arman.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 365000,
     "wageBudget": 915000,
     "competitionId": "competition:afg-champions-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-khurasan.png",
-    "reputation": 37,
+    "reputation": 32,
     "transferBudget": 340000,
     "wageBudget": 845000,
     "competitionId": "competition:afg-champions-league",
@@ -118,7 +118,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/afg-aino-mina.png",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 320000,
     "wageBudget": 800000,
     "competitionId": "competition:afg-champions-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/afg-istiqlal.png",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 295000,
     "wageBudget": 755000,
     "competitionId": "competition:afg-champions-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-sarsabz-yashlar.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 275000,
     "wageBudget": 685000,
     "competitionId": "competition:afg-champions-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-jawanan-perouzi.png",
-    "reputation": 34,
+    "reputation": 30,
     "transferBudget": 245000,
     "wageBudget": 615000,
     "competitionId": "competition:afg-champions-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/afg-ettefaq-khanzada.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 230000,
     "wageBudget": 570000,
     "competitionId": "competition:afg-champions-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-rewa.png",
-    "reputation": 38,
+    "reputation": 40,
     "transferBudget": 60000,
     "wageBudget": 220000,
     "competitionId": "competition:fij-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-lautoka.png",
-    "reputation": 38,
+    "reputation": 40,
     "transferBudget": 60000,
     "wageBudget": 220000,
     "competitionId": "competition:fij-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-ba.png",
-    "reputation": 39,
+    "reputation": 41,
     "transferBudget": 70000,
     "wageBudget": 240000,
     "competitionId": "competition:fij-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-suva.png",
-    "reputation": 37,
+    "reputation": 40,
     "transferBudget": 50000,
     "wageBudget": 200000,
     "competitionId": "competition:fij-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-labasa.png",
-    "reputation": 35,
+    "reputation": 38,
     "transferBudget": 35000,
     "wageBudget": 160000,
     "competitionId": "competition:fij-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-nadi.png",
-    "reputation": 35,
+    "reputation": 38,
     "transferBudget": 35000,
     "wageBudget": 160000,
     "competitionId": "competition:fij-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/fij-navua.png",
-    "reputation": 33,
+    "reputation": 37,
     "transferBudget": 25000,
     "wageBudget": 120000,
     "competitionId": "competition:fij-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-nadroga.png",
-    "reputation": 32,
+    "reputation": 36,
     "transferBudget": 20000,
     "wageBudget": 100000,
     "competitionId": "competition:fij-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-tailevu-naitasiri.svg",
-    "reputation": 30,
+    "reputation": 35,
     "transferBudget": 15000,
     "wageBudget": 80000,
     "competitionId": "competition:fij-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/fij-nasinu.png",
-    "reputation": 29,
+    "reputation": 34,
     "transferBudget": 15000,
     "wageBudget": 75000,
     "competitionId": "competition:fij-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/fij-tavua.png",
-    "reputation": 28,
+    "reputation": 34,
     "transferBudget": 12000,
     "wageBudget": 60000,
     "competitionId": "competition:fij-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/fij-rakiraki.svg",
-    "reputation": 27,
+    "reputation": 33,
     "transferBudget": 10000,
     "wageBudget": 50000,
     "competitionId": "competition:fij-premier-league",

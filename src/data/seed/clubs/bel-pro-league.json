@@ -34,7 +34,7 @@
       "secondary": "#0033A0"
     },
     "logo": "/assets/clubs/bel-union-sg.svg",
-    "reputation": 78,
+    "reputation": 79,
     "transferBudget": 16000000,
     "wageBudget": 28000000,
     "competitionId": "competition:bel-pro-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-anderlecht.svg",
-    "reputation": 78,
+    "reputation": 79,
     "transferBudget": 16000000,
     "wageBudget": 28000000,
     "competitionId": "competition:bel-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-genk.svg",
-    "reputation": 77,
+    "reputation": 78,
     "transferBudget": 14000000,
     "wageBudget": 25000000,
     "competitionId": "competition:bel-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-royal-antwerp.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 12000000,
     "wageBudget": 22000000,
     "competitionId": "competition:bel-pro-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-gent.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 12000000,
     "wageBudget": 22000000,
     "competitionId": "competition:bel-pro-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-cercle-brugge.svg",
-    "reputation": 71,
+    "reputation": 74,
     "transferBudget": 5000000,
     "wageBudget": 10000000,
     "competitionId": "competition:bel-pro-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/bel-mechelen.svg",
-    "reputation": 68,
+    "reputation": 72,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:bel-pro-league",
@@ -181,7 +181,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/bel-sint-truiden.svg",
-    "reputation": 66,
+    "reputation": 71,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:bel-pro-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-standard-liege.svg",
-    "reputation": 70,
+    "reputation": 73,
     "transferBudget": 4500000,
     "wageBudget": 9000000,
     "competitionId": "competition:bel-pro-league",
@@ -223,7 +223,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/bel-westerlo.svg",
-    "reputation": 66,
+    "reputation": 71,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:bel-pro-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-charleroi.svg",
-    "reputation": 68,
+    "reputation": 72,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:bel-pro-league",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-oh-leuven.svg",
-    "reputation": 64,
+    "reputation": 69,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:bel-pro-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-kortrijk.svg",
-    "reputation": 62,
+    "reputation": 68,
     "transferBudget": 1400000,
     "wageBudget": 3500000,
     "competitionId": "competition:bel-pro-league",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bel-beerschot.svg",
-    "reputation": 59,
+    "reputation": 66,
     "transferBudget": 850000,
     "wageBudget": 2500000,
     "competitionId": "competition:bel-pro-league",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bel-dender.svg",
-    "reputation": 60,
+    "reputation": 67,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:bel-pro-league",

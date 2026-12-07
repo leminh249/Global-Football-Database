@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nor-bodo-glimt.svg",
-    "reputation": 77,
+    "reputation": 75,
     "transferBudget": 12000000,
     "wageBudget": 22000000,
     "competitionId": "competition:nor-eliteserien",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-molde.svg",
-    "reputation": 75,
+    "reputation": 73,
     "transferBudget": 9000000,
     "wageBudget": 17000000,
     "competitionId": "competition:nor-eliteserien",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-brann.svg",
-    "reputation": 73,
+    "reputation": 72,
     "transferBudget": 6000000,
     "wageBudget": 13000000,
     "competitionId": "competition:nor-eliteserien",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-rosenborg.svg",
-    "reputation": 73,
+    "reputation": 72,
     "transferBudget": 6500000,
     "wageBudget": 14000000,
     "competitionId": "competition:nor-eliteserien",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-viking.svg",
-    "reputation": 72,
+    "reputation": 71,
     "transferBudget": 5000000,
     "wageBudget": 11000000,
     "competitionId": "competition:nor-eliteserien",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-tromso.svg",
-    "reputation": 68,
+    "reputation": 67,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:nor-eliteserien",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-sarpsborg-08.svg",
-    "reputation": 67,
+    "reputation": 66,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:nor-eliteserien",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nor-lillestrom.svg",
-    "reputation": 67,
+    "reputation": 66,
     "transferBudget": 2500000,
     "wageBudget": 6500000,
     "competitionId": "competition:nor-eliteserien",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-stromsgodset.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 5500000,
     "competitionId": "competition:nor-eliteserien",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nor-fredrikstad.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2200000,
     "wageBudget": 5800000,
     "competitionId": "competition:nor-eliteserien",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jor-al-hussein-irbid.png",
-    "reputation": 64,
+    "reputation": 61,
     "transferBudget": 2400000,
     "wageBudget": 6500000,
     "competitionId": "competition:jor-pro-league",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/jor-al-wehdat.png",
-    "reputation": 64,
+    "reputation": 61,
     "transferBudget": 2400000,
     "wageBudget": 6500000,
     "competitionId": "competition:jor-pro-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-al-faisaly.png",
-    "reputation": 63,
+    "reputation": 60,
     "transferBudget": 2000000,
     "wageBudget": 5800000,
     "competitionId": "competition:jor-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-shabab-al-aqaba.png",
-    "reputation": 57,
+    "reputation": 56,
     "transferBudget": 750000,
     "wageBudget": 2200000,
     "competitionId": "competition:jor-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-al-ramtha.png",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2600000,
     "competitionId": "competition:jor-pro-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-sahab.png",
-    "reputation": 51,
+    "reputation": 52,
     "transferBudget": 300000,
     "wageBudget": 1000000,
     "competitionId": "competition:jor-pro-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-al-jalil.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 250000,
     "wageBudget": 900000,
     "competitionId": "competition:jor-pro-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jor-jor-al-jazeera-amman.png",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2600000,
     "competitionId": "competition:jor-pro-league",

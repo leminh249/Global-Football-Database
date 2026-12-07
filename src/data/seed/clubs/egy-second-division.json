@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-arab-contractors.png",
-    "reputation": 64,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:egy-second-division",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/egy-wadi-degla.png",
-    "reputation": 63,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:egy-second-division",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/egy-petrojet.png",
-    "reputation": 63,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:egy-second-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/egy-haras-el-hodoud.png",
-    "reputation": 62,
+    "reputation": 54,
     "transferBudget": 1100000,
     "wageBudget": 2600000,
     "competitionId": "competition:egy-second-division",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/egy-el-dakhleya.png",
-    "reputation": 61,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:egy-second-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-baladiyat-el-mahalla.jpg",
-    "reputation": 61,
+    "reputation": 52,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:egy-second-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-aswan-sc.png",
-    "reputation": 60,
+    "reputation": 50,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:egy-second-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/egy-tersana-sc.png",
-    "reputation": 60,
+    "reputation": 50,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:egy-second-division",

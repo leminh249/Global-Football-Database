@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-ayr-united.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:sco-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-dunfermline-athletic.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:sco-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-greenock-morton.svg",
-    "reputation": 56,
+    "reputation": 55,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:sco-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-hamilton-academical.svg",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 800000,
     "wageBudget": 2000000,
     "competitionId": "competition:sco-championship",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sco-livingston.svg",
-    "reputation": 59,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:sco-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFD700"
     },
     "logo": "/assets/clubs/sco-partick-thistle.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:sco-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-queens-park.svg",
-    "reputation": 57,
+    "reputation": 56,
     "transferBudget": 1100000,
     "wageBudget": 2600000,
     "competitionId": "competition:sco-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-raith-rovers.svg",
-    "reputation": 56,
+    "reputation": 55,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:sco-championship",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-airdrieonians.svg",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:sco-championship",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-cove-rangers.svg",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 650000,
     "wageBudget": 1600000,
     "competitionId": "competition:sco-championship",

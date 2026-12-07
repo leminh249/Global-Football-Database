@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-tupuji-imere.svg",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 55000,
     "wageBudget": 145000,
     "competitionId": "competition:van-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-shepherds-united.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 52000,
     "wageBudget": 138000,
     "competitionId": "competition:van-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-sia-raga.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 50000,
     "wageBudget": 135000,
     "competitionId": "competition:van-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/van-spirit-08.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 50000,
     "wageBudget": 135000,
     "competitionId": "competition:van-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/van-seveners-united.svg",
-    "reputation": 34,
+    "reputation": 25,
     "transferBudget": 48000,
     "wageBudget": 130000,
     "competitionId": "competition:van-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/van-nalkutan-fc.svg",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 56000,
     "wageBudget": 148000,
     "competitionId": "competition:van-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/van-malampa-revivors.svg",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 55000,
     "wageBudget": 145000,
     "competitionId": "competition:van-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-north-efate-united.svg",
-    "reputation": 34,
+    "reputation": 25,
     "transferBudget": 48000,
     "wageBudget": 130000,
     "competitionId": "competition:van-first-division",

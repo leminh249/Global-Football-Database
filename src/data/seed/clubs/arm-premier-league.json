@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-noah.svg",
-    "reputation": 62,
+    "reputation": 52,
     "transferBudget": 3065000,
     "wageBudget": 6740000,
     "competitionId": "competition:arm-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-pyunik.svg",
-    "reputation": 60,
+    "reputation": 50,
     "transferBudget": 2985000,
     "wageBudget": 6585000,
     "competitionId": "competition:arm-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/arm-ararat-armenia.svg",
-    "reputation": 59,
+    "reputation": 50,
     "transferBudget": 2910000,
     "wageBudget": 6430000,
     "competitionId": "competition:arm-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-urartu.svg",
-    "reputation": 58,
+    "reputation": 49,
     "transferBudget": 2835000,
     "wageBudget": 6200000,
     "competitionId": "competition:arm-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-alashkert.svg",
-    "reputation": 56,
+    "reputation": 47,
     "transferBudget": 2755000,
     "wageBudget": 6050000,
     "competitionId": "competition:arm-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-shirak.svg",
-    "reputation": 54,
+    "reputation": 46,
     "transferBudget": 2680000,
     "wageBudget": 5895000,
     "competitionId": "competition:arm-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-ararat-yerevan.svg",
-    "reputation": 53,
+    "reputation": 45,
     "transferBudget": 2605000,
     "wageBudget": 5745000,
     "competitionId": "competition:arm-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-van.svg",
-    "reputation": 51,
+    "reputation": 44,
     "transferBudget": 2525000,
     "wageBudget": 5590000,
     "competitionId": "competition:arm-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-gandzasar.svg",
-    "reputation": 50,
+    "reputation": 43,
     "transferBudget": 2450000,
     "wageBudget": 5360000,
     "competitionId": "competition:arm-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/arm-bkma.svg",
-    "reputation": 49,
+    "reputation": 42,
     "transferBudget": 2375000,
     "wageBudget": 5205000,
     "competitionId": "competition:arm-premier-league",

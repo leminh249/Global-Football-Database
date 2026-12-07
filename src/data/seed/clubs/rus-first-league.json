@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-torpedo-moscow.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 4800000,
     "wageBudget": 12000000,
     "competitionId": "competition:rus-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rus-ural-yekaterinburg.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 5000000,
     "wageBudget": 12500000,
     "competitionId": "competition:rus-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-pfc-sochi.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 5200000,
     "wageBudget": 12800000,
     "competitionId": "competition:rus-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/rus-arsenal-tula.svg",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 4200000,
     "wageBudget": 10500000,
     "competitionId": "competition:rus-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-rotor-volgograd.png",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 4000000,
     "wageBudget": 10000000,
     "competitionId": "competition:rus-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rus-rodina-moscow.svg",
-    "reputation": 60,
+    "reputation": 54,
     "transferBudget": 3900000,
     "wageBudget": 9800000,
     "competitionId": "competition:rus-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rus-yenisey-krasnoyarsk.svg",
-    "reputation": 60,
+    "reputation": 54,
     "transferBudget": 3800000,
     "wageBudget": 9500000,
     "competitionId": "competition:rus-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rus-ska-khabarovsk.svg",
-    "reputation": 60,
+    "reputation": 54,
     "transferBudget": 3700000,
     "wageBudget": 9400000,
     "competitionId": "competition:rus-first-league",

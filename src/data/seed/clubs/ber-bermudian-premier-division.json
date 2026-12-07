@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/ber-dandy-town-hornets.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 265000,
     "wageBudget": 665000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-phc-zebras.svg",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 250000,
     "wageBudget": 625000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-north-village-rams.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 230000,
     "wageBudget": 575000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ber-devonshire-cougars.svg",
-    "reputation": 39,
+    "reputation": 31,
     "transferBudget": 200000,
     "wageBudget": 505000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-devonshire-colts.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 185000,
     "wageBudget": 465000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-st-georges-colts.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 170000,
     "wageBudget": 425000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-robin-hood-bermuda.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 155000,
     "wageBudget": 385000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-somerset-trojans.png",
-    "reputation": 36,
+    "reputation": 29,
     "transferBudget": 145000,
     "wageBudget": 360000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ber-southampton-rangers.svg",
-    "reputation": 35,
+    "reputation": 28,
     "transferBudget": 135000,
     "wageBudget": 330000,
     "competitionId": "competition:ber-bermudian-premier-division",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ber-somerset-eagles.png",
-    "reputation": 35,
+    "reputation": 28,
     "transferBudget": 120000,
     "wageBudget": 305000,
     "competitionId": "competition:ber-bermudian-premier-division",

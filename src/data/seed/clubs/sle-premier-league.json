@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sle-bo-rangers.jpg",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 270000,
     "wageBudget": 630000,
     "competitionId": "competition:sle-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sle-east-end-lions.jpg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 250000,
     "wageBudget": 580000,
     "competitionId": "competition:sle-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sle-mighty-blackpool.jpg",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 230000,
     "wageBudget": 535000,
     "competitionId": "competition:sle-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sle-fc-kallon.jpg",
-    "reputation": 45,
+    "reputation": 38,
     "transferBudget": 210000,
     "wageBudget": 490000,
     "competitionId": "competition:sle-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sle-ports-authority-sle.jpg",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 195000,
     "wageBudget": 455000,
     "competitionId": "competition:sle-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sle-diamond-stars.png",
-    "reputation": 43,
+    "reputation": 36,
     "transferBudget": 180000,
     "wageBudget": 420000,
     "competitionId": "competition:sle-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/sle-kamboi-eagles.jpg",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 165000,
     "wageBudget": 385000,
     "competitionId": "competition:sle-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sle-bai-bureh-warriors.jpg",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:sle-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sle-old-edwardians.jpg",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 135000,
     "wageBudget": 315000,
     "competitionId": "competition:sle-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sle-wusum-stars.jpg",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 125000,
     "wageBudget": 295000,
     "competitionId": "competition:sle-premier-league",

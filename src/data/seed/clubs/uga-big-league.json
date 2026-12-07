@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-wakiso-giants.png",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 275000,
     "wageBudget": 730000,
     "competitionId": "competition:uga-big-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-police-fc-uga.png",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 270000,
     "wageBudget": 720000,
     "competitionId": "competition:uga-big-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-onduparaka-fc.png",
-    "reputation": 47,
+    "reputation": 41,
     "transferBudget": 255000,
     "wageBudget": 690000,
     "competitionId": "competition:uga-big-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/uga-mbarara-city.jpg",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 265000,
     "wageBudget": 710000,
     "competitionId": "competition:uga-big-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/uga-bright-stars-fc.png",
-    "reputation": 47,
+    "reputation": 41,
     "transferBudget": 260000,
     "wageBudget": 700000,
     "competitionId": "competition:uga-big-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/uga-arua-hill.svg",
-    "reputation": 47,
+    "reputation": 41,
     "transferBudget": 255000,
     "wageBudget": 690000,
     "competitionId": "competition:uga-big-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-gaddafi-fc.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 245000,
     "wageBudget": 670000,
     "competitionId": "competition:uga-big-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uga-busoga-united.jpg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 245000,
     "wageBudget": 670000,
     "competitionId": "competition:uga-big-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-ki.svg",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 310000,
     "wageBudget": 720000,
     "competitionId": "competition:fro-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-hb.svg",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 280000,
     "wageBudget": 665000,
     "competitionId": "competition:fro-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-nsi-runavik.svg",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 255000,
     "wageBudget": 615000,
     "competitionId": "competition:fro-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-vikingur-gota.svg",
-    "reputation": 45,
+    "reputation": 44,
     "transferBudget": 215000,
     "wageBudget": 515000,
     "competitionId": "competition:fro-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/fro-b36-torshavn.svg",
-    "reputation": 44,
+    "reputation": 43,
     "transferBudget": 205000,
     "wageBudget": 490000,
     "competitionId": "competition:fro-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-b68-toftir.svg",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 165000,
     "wageBudget": 385000,
     "competitionId": "competition:fro-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fro-eb-streymur.png",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 155000,
     "wageBudget": 360000,
     "competitionId": "competition:fro-premier-league",

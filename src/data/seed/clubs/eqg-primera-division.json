@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-cd-ela-nguema.png",
-    "reputation": 56,
+    "reputation": 44,
     "transferBudget": 1160000,
     "wageBudget": 2895000,
     "competitionId": "competition:eqg-primera-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-fundacion-bata.png",
-    "reputation": 53,
+    "reputation": 42,
     "transferBudget": 1040000,
     "wageBudget": 2605000,
     "competitionId": "competition:eqg-primera-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-deportivo-mongomo.png",
-    "reputation": 52,
+    "reputation": 41,
     "transferBudget": 965000,
     "wageBudget": 2410000,
     "competitionId": "competition:eqg-primera-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-akonangui.svg",
-    "reputation": 52,
+    "reputation": 41,
     "transferBudget": 885000,
     "wageBudget": 2220000,
     "competitionId": "competition:eqg-primera-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-cano-sport-academy.png",
-    "reputation": 51,
+    "reputation": 41,
     "transferBudget": 835000,
     "wageBudget": 2085000,
     "competitionId": "competition:eqg-primera-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-leones-vegetarianos.png",
-    "reputation": 50,
+    "reputation": 40,
     "transferBudget": 770000,
     "wageBudget": 1930000,
     "competitionId": "competition:eqg-primera-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eqg-futuro-kings.png",
-    "reputation": 49,
+    "reputation": 39,
     "transferBudget": 725000,
     "wageBudget": 1815000,
     "competitionId": "competition:eqg-primera-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-racing-de-micomeseng.png",
-    "reputation": 48,
+    "reputation": 39,
     "transferBudget": 680000,
     "wageBudget": 1700000,
     "competitionId": "competition:eqg-primera-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-atletico-semu.png",
-    "reputation": 47,
+    "reputation": 38,
     "transferBudget": 635000,
     "wageBudget": 1580000,
     "competitionId": "competition:eqg-primera-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-the-panthers.png",
-    "reputation": 46,
+    "reputation": 37,
     "transferBudget": 585000,
     "wageBudget": 1465000,
     "competitionId": "competition:eqg-primera-division",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-renacimiento.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 540000,
     "wageBudget": 1350000,
     "competitionId": "competition:eqg-primera-division",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eqg-deportivo-niefang.png",
-    "reputation": 44,
+    "reputation": 36,
     "transferBudget": 500000,
     "wageBudget": 1255000,
     "competitionId": "competition:eqg-primera-division",

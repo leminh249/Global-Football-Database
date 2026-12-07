@@ -13,7 +13,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/rsa-mamelodi-sundowns.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 8000000,
     "wageBudget": 18000000,
     "competitionId": "competition:rsa-premiership",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-orlando-pirates.svg",
-    "reputation": 69,
+    "reputation": 70,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:rsa-premiership",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rsa-kaizer-chiefs.svg",
-    "reputation": 68,
+    "reputation": 69,
     "transferBudget": 3000000,
     "wageBudget": 7500000,
     "competitionId": "competition:rsa-premiership",
@@ -76,7 +76,7 @@
       "secondary": "#C5B358"
     },
     "logo": "/assets/clubs/rsa-stellenbosch.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:rsa-premiership",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rsa-sekhukhune-united.png",
-    "reputation": 61,
+    "reputation": 63,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:rsa-premiership",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-supersport-united.svg",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:rsa-premiership",
@@ -139,7 +139,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/rsa-cape-town-city.png",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:rsa-premiership",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-ts-galaxy.png",
-    "reputation": 58,
+    "reputation": 61,
     "transferBudget": 800000,
     "wageBudget": 1800000,
     "competitionId": "competition:rsa-premiership",
@@ -181,7 +181,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/rsa-lamontville-golden-arrows.svg",
-    "reputation": 58,
+    "reputation": 61,
     "transferBudget": 800000,
     "wageBudget": 1800000,
     "competitionId": "competition:rsa-premiership",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-amazulu.svg",
-    "reputation": 61,
+    "reputation": 63,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:rsa-premiership",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rsa-polokwane-city.png",
-    "reputation": 55,
+    "reputation": 58,
     "transferBudget": 500000,
     "wageBudget": 1300000,
     "competitionId": "competition:rsa-premiership",
@@ -244,7 +244,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/rsa-chippa-united.png",
-    "reputation": 55,
+    "reputation": 58,
     "transferBudget": 500000,
     "wageBudget": 1300000,
     "competitionId": "competition:rsa-premiership",

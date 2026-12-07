@@ -1,5 +1,6 @@
 import { OFFSEASON_WEEKS, POSITION_GROUP, SEASON_WEEKS, SQUAD_POSITION_QUOTA } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
+import { expectedReputationForOverall } from '../../domain/ratings';
 import { currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
@@ -287,7 +288,7 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
       const groupList = freeAgentsByGroup[group];
       while (groupPointers[group] < groupList.length && (
         signed.has(groupList[groupPointers[group]].id)
-        || recruitment.get(groupList[groupPointers[group]].id)!.rating > club.reputation + MAX_PLAYER_REPUTATION_GAP
+        || expectedReputationForOverall(recruitment.get(groupList[groupPointers[group]].id)!.rating) > club.reputation + MAX_PLAYER_REPUTATION_GAP
       )) {
         groupPointers[group] += 1;
       }
@@ -297,7 +298,7 @@ export function fillSquadsFromFreeAgents(state: GameState): Transfer[] {
       if (!player) {
         while (anyPointer < freeAgents.length && (
           signed.has(freeAgents[anyPointer].id)
-          || recruitment.get(freeAgents[anyPointer].id)!.rating > club.reputation + MAX_PLAYER_REPUTATION_GAP
+          || expectedReputationForOverall(recruitment.get(freeAgents[anyPointer].id)!.rating) > club.reputation + MAX_PLAYER_REPUTATION_GAP
         )) {
           anyPointer += 1;
         }

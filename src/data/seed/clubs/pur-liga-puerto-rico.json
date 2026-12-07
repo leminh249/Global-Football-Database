@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pur-metropolitan.svg",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 290000,
     "wageBudget": 720000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pur-academia-quintana.svg",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 275000,
     "wageBudget": 685000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pur-ponce.svg",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 240000,
     "wageBudget": 615000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pur-puerto-rico-surf.svg",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 205000,
     "wageBudget": 550000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pur-caguas-sporting.svg",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 190000,
     "wageBudget": 515000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pur-san-juan.svg",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 180000,
     "wageBudget": 480000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/pur-ef-taurinos-de-cayey.svg",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 170000,
     "wageBudget": 465000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pur-ds-edusoccer.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 165000,
     "wageBudget": 445000,
     "competitionId": "competition:pur-liga-puerto-rico",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pur-guaynabo.svg",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 150000,
     "wageBudget": 410000,
     "competitionId": "competition:pur-liga-puerto-rico",

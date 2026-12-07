@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-real-tamale-united.png",
-    "reputation": 48,
+    "reputation": 50,
     "transferBudget": 270000,
     "wageBudget": 760000,
     "competitionId": "competition:gha-division-one",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-liberty-professionals.png",
-    "reputation": 48,
+    "reputation": 50,
     "transferBudget": 265000,
     "wageBudget": 750000,
     "competitionId": "competition:gha-division-one",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-ebusua-dwarfs.svg",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 720000,
     "competitionId": "competition:gha-division-one",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-king-faisal.png",
-    "reputation": 48,
+    "reputation": 50,
     "transferBudget": 260000,
     "wageBudget": 740000,
     "competitionId": "competition:gha-division-one",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gha-eleven-wonders.svg",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 245000,
     "wageBudget": 710000,
     "competitionId": "competition:gha-division-one",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-sekondi-hasaacas.svg",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 255000,
     "wageBudget": 730000,
     "competitionId": "competition:gha-division-one",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-bofoakwa-tano.svg",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 250000,
     "wageBudget": 720000,
     "competitionId": "competition:gha-division-one",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-inter-allies.jpg",
-    "reputation": 46,
+    "reputation": 41,
     "transferBudget": 240000,
     "wageBudget": 700000,
     "competitionId": "competition:gha-division-one",

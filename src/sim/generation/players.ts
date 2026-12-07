@@ -3,7 +3,7 @@ import {
   SQUAD_POSITION_QUOTA,
   SQUAD_SIZE,
 } from '../../domain/constants';
-import { OVERALL_WEIGHTS } from '../../domain/ratings';
+import { clubBaseOverall, OVERALL_WEIGHTS } from '../../domain/ratings';
 import type {
   Club,
   Country,
@@ -16,7 +16,7 @@ import type {
   SquadType,
 } from '../../domain/types';
 import type { Rng } from '../rng';
-import { getCountryAttributeBias, getCountryPhysiqueBias, getCountryPlaystyleProfile } from '../match/profiles';
+import { getCountryAttributeBias, getCountryPhysiqueBias } from '../match/profiles';
 import { foreignOriginChoices, getRecruitmentTier, naturalizedOriginChoices, type RecruitmentTier } from './foreignOrigins';
 import {
   CLUB_HYPHENATED_SURNAME_GATE,
@@ -124,23 +124,45 @@ const PHYSIQUE: Record<Position, { height: readonly [number, number]; weight: re
   ST: { height: [175, 194], weight: [70, 90] },
 };
 
-const ATTRIBUTE_PROFILES: Record<Group, Record<AttributeKey, number>> = {
-  GK: {
-    pace: -22, shooting: -30, passing: -8, dribbling: -22,
-    defending: -20, physical: 2, goalkeeping: 14,
-  },
-  DEF: {
-    pace: 2, shooting: -16, passing: -2, dribbling: -8,
-    defending: 12, physical: 5, goalkeeping: 0,
-  },
-  MID: {
-    pace: 0, shooting: 2, passing: 10, dribbling: 8,
-    defending: 0, physical: 2, goalkeeping: 0,
-  },
-  FWD: {
-    pace: 8, shooting: 12, passing: -4, dribbling: 7,
-    defending: -15, physical: 2, goalkeeping: 0,
-  },
+const MIN_ATTR = 30;
+const MAX_ATTR = 99;
+const MAX_S1_OVR = 94;
+const MAX_S1_GENERATIONAL_OVR = 95;
+
+type SquadRole = 'key' | 'starter' | 'rotation' | 'backup';
+
+const ROLE_PRIORITY: Record<SquadRole, number> = {
+  key: 0,
+  starter: 1,
+  rotation: 2,
+  backup: 3,
+};
+
+const GROUP_ROLES: Record<Group, readonly SquadRole[]> = {
+  GK: ['key', 'rotation', 'backup'],
+  DEF: ['key', 'starter', 'starter', 'starter', 'rotation', 'rotation', 'backup', 'backup'],
+  MID: ['key', 'starter', 'starter', 'starter', 'rotation', 'rotation', 'backup', 'backup'],
+  FWD: ['key', 'starter', 'starter', 'rotation', 'rotation', 'rotation', 'backup'],
+};
+
+const PRIMARY_WEIGHT_KEY: Record<Group, AttributeKey> = {
+  GK: 'goalkeeping',
+  DEF: 'defending',
+  MID: 'passing',
+  FWD: 'shooting',
+};
+
+const SUB_POSITION_PROFILES: Record<Position, Record<AttributeKey, number>> = {
+  GK: { pace: -26, shooting: -32, passing: -10, dribbling: -26, defending: -24, physical: 0, goalkeeping: 4 },
+  CB: { pace: -3, shooting: -20, passing: -4, dribbling: -12, defending: 7, physical: 5, goalkeeping: 0 },
+  LB: { pace: 5, shooting: -14, passing: 2, dribbling: -2, defending: 1, physical: 0, goalkeeping: 0 },
+  RB: { pace: 5, shooting: -14, passing: 2, dribbling: -2, defending: 1, physical: 0, goalkeeping: 0 },
+  DM: { pace: -2, shooting: -6, passing: 3, dribbling: -2, defending: 7, physical: 4, goalkeeping: 0 },
+  CM: { pace: 0, shooting: 0, passing: 5, dribbling: 3, defending: 1, physical: 1, goalkeeping: 0 },
+  AM: { pace: 2, shooting: 5, passing: 5, dribbling: 6, defending: -10, physical: -4, goalkeeping: 0 },
+  LW: { pace: 8, shooting: 1, passing: -1, dribbling: 7, defending: -16, physical: -5, goalkeeping: 0 },
+  RW: { pace: 8, shooting: 1, passing: -1, dribbling: 7, defending: -16, physical: -5, goalkeeping: 0 },
+  ST: { pace: 1, shooting: 8, passing: -7, dribbling: 1, defending: -18, physical: 4, goalkeeping: 0 },
 };
 
 interface DraftPlayer {
@@ -189,9 +211,19 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
 
   const naturalizedCount = seniorNaturalizedCount;
   const foreignCount = seniorForeignCount;
-  const shuffledSlots = rng.shuffle(SQUAD_SLOTS.map((_, index) => index));
-  const naturalizedSlots = new Set(shuffledSlots.slice(0, naturalizedCount));
-  const foreignSlots = new Set(shuffledSlots.slice(naturalizedCount, naturalizedCount + foreignCount));
+  const slotRoles = assignSeniorSlotRoles(rng);
+
+  // In emerging/developing football countries (strength <= 2), foreign and naturalized
+  // recruits preferentially occupy Key Star and Starter roles.
+  const orderedSlotIndices = clubCountry.strength <= 2
+    ? [0, 1, 2, 3].flatMap((priority) =>
+        rng.shuffle(
+          SQUAD_SLOTS.map((_, index) => index).filter((index) => ROLE_PRIORITY[slotRoles[index]] === priority),
+        ),
+      )
+    : rng.shuffle(SQUAD_SLOTS.map((_, index) => index));
+  const naturalizedSlots = new Set(orderedSlotIndices.slice(0, naturalizedCount));
+  const foreignSlots = new Set(orderedSlotIndices.slice(naturalizedCount, naturalizedCount + foreignCount));
 
   const foreignOrigins = foreignOriginChoices({
     club,
@@ -242,14 +274,16 @@ export function generateSquad(input: PlayerGenerationInput): Player[] {
       allowHyphenatedSurname,
     );
     const group = POSITION_GROUP[position];
-    const age = rng.int(18, 36);
-    const target = targetAbility(club, rng);
+    const role = slotRoles[index];
+    const age = rollSeniorAge(role, group, rng);
     const nationalityCountry = countries[nationalityId];
-    const current = capAttributes(buildAttributes(target, group, rng, nationalityCountry), group, countryAbilityCeiling(clubCountry));
+    const birthCountry = countries[birthCountryId];
+    const target = seniorTargetOverall(club, role, foreign, naturalized, clubCountry, nationalityCountry, birthCountry, rng);
+    const current = buildCalibratedAttributes(target, position, group, age, rng, nationalityCountry);
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
-      potential: potentialFor(overall, age, rng),
+      potential: seniorPotentialFor(overall, age, club, nationalityCountry, rng),
     };
     const physique = PHYSIQUE[position];
     const physiqueBias = getCountryPhysiqueBias(countries[birthCountryId]);
@@ -367,6 +401,8 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
   }
 
   const allowHyphenatedSurname = rng.chance(CLUB_HYPHENATED_SURNAME_GATE);
+  const starSlots = new Set(shuffledSlots.slice(-3));
+  const prospectSlots = new Set(shuffledSlots.slice(-11, -3));
 
   return U19_SQUAD_SLOTS.map((position, index) => {
     const naturalized = naturalizedSlots.has(index);
@@ -405,14 +441,17 @@ export function generateYouthSquad(input: PlayerGenerationInput): Player[] {
       allowHyphenatedSurname,
     );
     const group = POSITION_GROUP[position];
-    const age = rng.int(15, 19);
-    const target = Math.max(35, targetAbility(club, rng) - rng.int(10, 16));
+    const youthRole: YouthRole = starSlots.has(index) ? 'star' : prospectSlots.has(index) ? 'prospect' : 'core';
+    const age = youthRole === 'star' ? rng.int(17, 19) : youthRole === 'prospect' ? rng.int(15, 17) : rng.int(16, 19);
     const nationalityCountry = countries[nationalityId];
-    const current = capAttributes(buildAttributes(target, group, rng, nationalityCountry), group, countryAbilityCeiling(clubCountry));
+    const birthCountry = countries[birthCountryId];
+    const originCountry = foreign ? nationalityCountry : naturalized ? birthCountry : clubCountry;
+    const target = youthTargetOverall(club, youthRole, foreign || naturalized, clubCountry, originCountry, rng);
+    const current = buildCalibratedAttributes(target, position, group, age, rng, nationalityCountry);
     const overall = calculateOverall(current, group);
     const attributes: PlayerAttributes = {
       ...current,
-      potential: clamp(overall + rng.int(10, 24), Math.max(overall, 65), 94),
+      potential: youthPotentialFor(overall, club, originCountry ?? clubCountry, rng),
     };
     const physique = PHYSIQUE[position];
     const physiqueBias = getCountryPhysiqueBias(countries[birthCountryId]);
@@ -480,9 +519,11 @@ export function generateYouthPlayer(input: YouthPlayerGenerationInput): Player {
   const position = input.position ?? rng.pick(GROUP_SLOTS[group]);
   const isU19 = input.squad === 'u19';
   const age = isU19 ? rng.int(15, 17) : rng.int(16, 18);
-  const current = capAttributes(buildYouthAttributes(group, rng, clubCountry), group, countryAbilityCeiling(clubCountry));
+  const intakeRole: YouthRole = rng.chance(0.15) ? 'star' : rng.chance(0.55) ? 'core' : 'prospect';
+  const target = youthTargetOverall(club, intakeRole, false, clubCountry, clubCountry, rng);
+  const current = buildCalibratedAttributes(target, position, group, age, rng, clubCountry);
   const overall = calculateOverall(current, group);
-  const potential = Math.max(overall, rng.int(70, 95));
+  const potential = youthPotentialFor(overall, club, clubCountry, rng);
   const attributes: PlayerAttributes = { ...current, potential };
   const physique = PHYSIQUE[position];
   const physiqueBias = getCountryPhysiqueBias(clubCountry);
@@ -620,60 +661,244 @@ function takeUniqueName(
   return { ...candidate, displayName };
 }
 
-function targetAbility(club: Club, rng: Rng): number {
-  const reputationBase = 26 + club.reputation * 0.53;
-  const tierPenalty = club.tier === 2 ? 6 : 0;
-  return clamp(Math.round(reputationBase - tierPenalty + rng.int(-8, 6)), 30, 90);
-}
-
-// The club's league quality caps ability; a high FIFA rank never raises a weak club.
-function countryAbilityCeiling(country: Country | undefined): number {
+/**
+ * Smooth national talent ceiling from FIFA rank and football development strength.
+ * Never acts as a minimum floor: strong-nation players at weaker clubs stay at club level.
+ */
+export function countryCeiling(country: Country | undefined): number {
   const rank = country?.fifaRank ?? (country ? FALLBACK_RANK[country.strength] : 211);
-  const rankCeiling = clamp(Math.round(92 - (rank - 1) * 0.26), 40, 92);
-  const stamina = country ? getCountryPlaystyleProfile(country).staminaDrainMultiplier : 1;
-  return clamp(rankCeiling + Math.round((1 - stamina) * 20), 35, 95);
+  const strength = country?.strength ?? 1;
+  const rankBase = 94 - (rank - 1) * 0.225;
+  const strengthOffset = strength >= 5 ? 2 : strength === 4 ? 1 : strength === 2 ? -1 : strength <= 1 ? -3 : 0;
+  return clamp(Math.round(rankBase + strengthOffset), 46, 95);
 }
 
-function capAttributes(attributes: AttributeValues, group: Group, ceiling: number): AttributeValues {
-  const excess = calculateOverall(attributes, group) - ceiling;
-  if (excess <= 0) return attributes;
-  const capped = {} as AttributeValues;
-  for (const key of attributeKeys()) {
-    capped[key] = clamp(attributes[key] - excess, 25, 95);
+/** Maximum Season 1 player OVR a club's stature can reasonably attract. */
+export function clubPullCeiling(club: Club): number {
+  return clamp(Math.round(clubBaseOverall(club.reputation) + 9), 42, MAX_S1_OVR);
+}
+
+function assignSeniorSlotRoles(rng: Rng): SquadRole[] {
+  const roles = new Array<SquadRole>(SQUAD_SLOTS.length);
+  const indicesByGroup: Record<Group, number[]> = { GK: [], DEF: [], MID: [], FWD: [] };
+  for (let i = 0; i < SQUAD_SLOTS.length; i += 1) {
+    indicesByGroup[POSITION_GROUP[SQUAD_SLOTS[i]]].push(i);
   }
-  return capped;
+  for (const group of ['GK', 'DEF', 'MID', 'FWD'] as const) {
+    const shuffled = rng.shuffle(GROUP_ROLES[group]);
+    const indices = indicesByGroup[group];
+    for (let i = 0; i < indices.length; i += 1) {
+      roles[indices[i]] = shuffled[i];
+    }
+  }
+  return roles;
 }
 
-function buildAttributes(target: number, group: Group, rng: Rng, country?: Country): AttributeValues {
-  const profile = ATTRIBUTE_PROFILES[group];
+function rollSeniorAge(role: SquadRole, group: Group, rng: Rng): number {
+  if (role === 'key') {
+    const roll = rng.next();
+    if (roll < 0.12) return rng.int(19, 21);
+    if (roll < 0.22) return rng.int(32, 33);
+    return rng.int(22, 31);
+  }
+  if (role === 'starter') {
+    const roll = rng.next();
+    if (roll < 0.15) return rng.int(20, 22);
+    if (roll < 0.80) return rng.int(23, 29);
+    return rng.int(30, 33);
+  }
+  if (role === 'rotation') {
+    return rng.int(20, 34);
+  }
+  // Backup / fringe: bimodal young prospects & experienced depth (especially keepers)
+  if (group === 'GK') {
+    return rng.chance(0.45) ? rng.int(18, 22) : rng.int(30, 36);
+  }
+  return rng.chance(0.55) ? rng.int(18, 22) : rng.int(29, 36);
+}
+
+function roleAbilityOffset(role: SquadRole, club: Club, rng: Rng): { offset: number; generational: boolean } {
+  switch (role) {
+    case 'key': {
+      let offset = rng.int(4, 7);
+      const generational = club.reputation >= 90 && rng.chance(0.06);
+      if (generational) offset += rng.int(2, 3);
+      return { offset, generational };
+    }
+    case 'starter':
+      return { offset: rng.int(1, 3), generational: false };
+    case 'rotation':
+      return { offset: rng.int(-2, 0), generational: false };
+    case 'backup':
+      return { offset: rng.int(-7, -3), generational: false };
+  }
+}
+
+function seniorTargetOverall(
+  club: Club,
+  role: SquadRole,
+  foreign: boolean,
+  naturalized: boolean,
+  clubCountry: Country,
+  nationalityCountry: Country | undefined,
+  birthCountry: Country | undefined,
+  rng: Rng,
+): number {
+  const base = clubBaseOverall(club.reputation);
+  const { offset, generational } = roleAbilityOffset(role, club, rng);
+  // Triangular jitter in [-2, +2] for organic EA FC variation.
+  const jitter = rng.int(-1, 1) + rng.int(-1, 1);
+  const raw = Math.round(base + offset + jitter);
+
+  const pullCap = clubPullCeiling(club);
+  let ceiling: number;
+  if (foreign) {
+    ceiling = Math.min(pullCap, countryCeiling(nationalityCountry) + 5);
+  } else if (naturalized) {
+    ceiling = Math.min(pullCap, countryCeiling(birthCountry) + 5);
+  } else {
+    let domesticCap = countryCeiling(clubCountry);
+    if (role === 'key' && rng.chance(0.04)) {
+      domesticCap = Math.min(MAX_S1_OVR, domesticCap + rng.int(3, 5));
+    }
+    ceiling = domesticCap;
+  }
+
+  const seasonOneHardMax = club.reputation >= 96 && generational ? MAX_S1_GENERATIONAL_OVR : MAX_S1_OVR;
+  const generationalMax = foreign
+    ? Math.min(MAX_S1_GENERATIONAL_OVR, countryCeiling(nationalityCountry) + 5)
+    : naturalized
+      ? Math.min(MAX_S1_GENERATIONAL_OVR, countryCeiling(birthCountry) + 5)
+      : Math.min(MAX_S1_GENERATIONAL_OVR, countryCeiling(clubCountry) + 2);
+  const effectiveMax = Math.min(seasonOneHardMax, generational && club.reputation >= 96 ? generationalMax : ceiling);
+  return clamp(raw, MIN_ATTR, Math.max(MIN_ATTR, effectiveMax));
+}
+
+function ageAttributeAdjustment(age: number, group: Group): Partial<Record<AttributeKey, number>> {
+  if (age <= 20) {
+    return group === 'GK'
+      ? { physical: -1, passing: -1 }
+      : { pace: 2, defending: -1, passing: -1 };
+  }
+  if (age >= 34) {
+    return group === 'GK'
+      ? { pace: -3, physical: -2, goalkeeping: 1, passing: 1 }
+      : { pace: -6, physical: -2, passing: 2, shooting: 1, defending: 1 };
+  }
+  if (age >= 32) {
+    return group === 'GK'
+      ? { pace: -1, physical: -1, goalkeeping: 1 }
+      : { pace: -3, physical: -1, passing: 1, defending: 1 };
+  }
+  return {};
+}
+
+function buildCalibratedAttributes(
+  targetOvr: number,
+  position: Position,
+  group: Group,
+  age: number,
+  rng: Rng,
+  country?: Country,
+): AttributeValues {
+  const profile = SUB_POSITION_PROFILES[position];
   const bias = getCountryAttributeBias(country);
+  const ageAdj = ageAttributeAdjustment(age, group);
   const attributes = {} as AttributeValues;
+
   for (const key of attributeKeys()) {
     if (key === 'goalkeeping' && group !== 'GK') {
-      // Outfield players keep a low, non-specialist goalkeeping rating.
-      attributes[key] = rng.int(30, 45);
+      attributes[key] = rng.int(MIN_ATTR, 42);
       continue;
     }
     const nationalOffset = key === 'goalkeeping' ? 0 : bias[key];
-    attributes[key] = clamp(target + profile[key] + nationalOffset + rng.int(-4, 4), 25, 95);
+    const ageOffset = ageAdj[key] ?? 0;
+    const noise = rng.int(-3, 3) + rng.int(-1, 1);
+    attributes[key] = clamp(targetOvr + profile[key] + nationalOffset + ageOffset + noise, MIN_ATTR, MAX_ATTR);
   }
+
+  // Zero-center weighted OVR onto targetOvr so GK/DEF/MID/FWD have exact parity while preserving shape.
+  const adjustableKeys: readonly AttributeKey[] = group === 'GK'
+    ? ['goalkeeping', 'physical', 'passing']
+    : ['pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical'];
+
+  for (let pass = 0; pass < 2; pass += 1) {
+    const delta = targetOvr - calculateOverall(attributes, group);
+    if (delta === 0) break;
+    for (const key of adjustableKeys) {
+      attributes[key] = clamp(attributes[key] + delta, MIN_ATTR, MAX_ATTR);
+    }
+  }
+
+  const finalDelta = targetOvr - calculateOverall(attributes, group);
+  if (finalDelta !== 0) {
+    const primary = PRIMARY_WEIGHT_KEY[group];
+    attributes[primary] = clamp(attributes[primary] + clamp(finalDelta, -2, 2), MIN_ATTR, MAX_ATTR);
+  }
+
   return attributes;
 }
 
-function buildYouthAttributes(group: Group, rng: Rng, country: Country): AttributeValues {
-  const profile = ATTRIBUTE_PROFILES[group];
-  const bias = getCountryAttributeBias(country);
-  const base = rng.int(40, 50);
-  const attributes = {} as AttributeValues;
-  for (const key of attributeKeys()) {
-    if (key === 'goalkeeping' && group !== 'GK') {
-      attributes[key] = rng.int(35, 42);
-      continue;
-    }
-    const nationalOffset = key === 'goalkeeping' ? 0 : bias[key];
-    attributes[key] = clamp(base + profile[key] + nationalOffset + rng.int(-4, 4), 35, 60);
+function seniorPotentialFor(
+  overall: number,
+  age: number,
+  club: Club,
+  nationalityCountry: Country | undefined,
+  rng: Rng,
+): number {
+  const maxGrowth = age <= 20 ? 15 : age <= 23 ? 10 : age <= 26 ? 5 : age <= 29 ? 2 : 0;
+  if (maxGrowth === 0) return overall;
+
+  const strengthBonus = ((nationalityCountry?.strength ?? 2) - 3) * 1.5;
+  const softCap = clamp(Math.round(clubBaseOverall(club.reputation) + 10 + strengthBonus), overall, MAX_S1_OVR);
+
+  // Rare generational senior prospect at elite clubs can unlock 95-99 potential.
+  if (age <= 22 && club.reputation >= 85 && overall >= 76 && rng.chance(0.04)) {
+    return clamp(rng.int(95, MAX_ATTR), overall, MAX_ATTR);
   }
-  return attributes;
+
+  const raw = overall + rng.int(1, maxGrowth);
+  return clamp(Math.min(raw, Math.max(overall, softCap)), overall, MAX_ATTR);
+}
+
+type YouthRole = 'star' | 'core' | 'prospect';
+
+function youthTargetOverall(
+  club: Club,
+  role: YouthRole,
+  imported: boolean,
+  clubCountry: Country,
+  originCountry: Country | undefined,
+  rng: Rng,
+): number {
+  const base = clamp(clubBaseOverall(club.reputation) - 16, MIN_ATTR, 69);
+  const offset = role === 'star'
+    ? rng.int(3, 6)
+    : role === 'core'
+      ? rng.int(-2, 2)
+      : rng.int(-5, -1);
+  const ceiling = imported
+    ? Math.min(76, clubPullCeiling(club), countryCeiling(originCountry) + 5)
+    : Math.min(76, countryCeiling(clubCountry));
+  return clamp(Math.round(base + offset), MIN_ATTR, Math.max(MIN_ATTR, ceiling));
+}
+
+function youthPotentialFor(
+  overall: number,
+  club: Club,
+  originCountry: Country,
+  rng: Rng,
+): number {
+  const strengthBonus = (originCountry.strength - 3) * 2;
+  const floor = Math.max(overall + 3, 38);
+  const baseCenter = Math.max(overall + 5, clubBaseOverall(club.reputation) - 3 + strengthBonus);
+  const base = baseCenter + rng.int(-4, 8);
+  const isWonderkid = rng.chance(0.03);
+  const raw = isWonderkid ? Math.max(base, floor) + rng.int(14, 24) : base;
+  const softCap = isWonderkid
+    ? MAX_ATTR
+    : Math.min(MAX_S1_OVR, countryCeiling(originCountry) + 6);
+  return clamp(Math.round(Math.min(raw, Math.max(floor, softCap))), floor, MAX_ATTR);
 }
 
 function attributeKeys(): readonly AttributeKey[] {
@@ -689,16 +914,11 @@ function calculateOverall(attributes: AttributeValues, group: Group): number {
   return Math.round(total);
 }
 
-function potentialFor(overall: number, age: number, rng: Rng): number {
-  const maxGrowth = age <= 20 ? 17 : age <= 23 ? 12 : age <= 26 ? 6 : age <= 29 ? 3 : 1;
-  return clamp(overall + rng.int(1, maxGrowth), overall, 95);
-}
-
 export function calculateValue(overall: number, age: number, club: Club): number {
-  const ability = Math.max(overall - 42, 3) ** 2.3 * 4_500;
-  const ageFactor = age <= 20 ? 1.05 : age <= 23 ? 1.2 : age <= 28 ? 1.3 : age <= 30 ? 0.9 : age <= 32 ? 0.65 : age <= 34 ? 0.45 : 0.3;
-  const reputationFactor = (club.reputation / 80) ** 2.2;
-  const tierFactor = club.tier === 1 ? 1 : 0.35;
+  const ability = Math.max(overall - 46, 2) ** 3.2 * 260;
+  const ageFactor = age <= 20 ? 1.15 : age <= 23 ? 1.3 : age <= 27 ? 1.25 : age <= 29 ? 1.0 : age <= 31 ? 0.72 : age <= 33 ? 0.48 : 0.28;
+  const reputationFactor = (club.reputation / 80) ** 3.0;
+  const tierFactor = club.tier === 1 ? 1 : 0.65;
   const raw = ability * ageFactor * reputationFactor * tierFactor;
   return Math.max(MIN_VALUE, Math.round(raw / 1000) * 1000);
 }

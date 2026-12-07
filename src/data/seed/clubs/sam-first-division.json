@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-vaitele-uta.png",
-    "reputation": 30,
+    "reputation": 33,
     "transferBudget": 38000,
     "wageBudget": 105000,
     "competitionId": "competition:sam-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-mouala-united.png",
-    "reputation": 30,
+    "reputation": 33,
     "transferBudget": 37000,
     "wageBudget": 102000,
     "competitionId": "competition:sam-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-adidas-sc.png",
-    "reputation": 30,
+    "reputation": 33,
     "transferBudget": 37000,
     "wageBudget": 102000,
     "competitionId": "competition:sam-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sam-moamoa-roosters.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 35000,
     "wageBudget": 98000,
     "competitionId": "competition:sam-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-central-united-sam.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 35000,
     "wageBudget": 98000,
     "competitionId": "competition:sam-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sam-faatoia-united.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 34000,
     "wageBudget": 96000,
     "competitionId": "competition:sam-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sam-togafuafua-saints.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 34000,
     "wageBudget": 96000,
     "competitionId": "competition:sam-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sam-apia-youth.png",
-    "reputation": 29,
+    "reputation": 25,
     "transferBudget": 34000,
     "wageBudget": 95000,
     "competitionId": "competition:sam-first-division",

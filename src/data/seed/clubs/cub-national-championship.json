@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cub-villa-clara.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 185000,
     "wageBudget": 485000,
     "competitionId": "competition:cub-national-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cub-cienfuegos.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 180000,
     "wageBudget": 460000,
     "competitionId": "competition:cub-national-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cub-camaguey.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 180000,
     "wageBudget": 460000,
     "competitionId": "competition:cub-national-championship",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cub-holguin.png",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 165000,
     "wageBudget": 430000,
     "competitionId": "competition:cub-national-championship",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cub-santiago-de-cuba.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 180000,
     "wageBudget": 460000,
     "competitionId": "competition:cub-national-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cub-la-habana.png",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 165000,
     "wageBudget": 430000,
     "competitionId": "competition:cub-national-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cub-pinar-del-rio.png",
-    "reputation": 39,
+    "reputation": 29,
     "transferBudget": 150000,
     "wageBudget": 405000,
     "competitionId": "competition:cub-national-championship",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cub-granma.svg",
-    "reputation": 39,
+    "reputation": 29,
     "transferBudget": 140000,
     "wageBudget": 390000,
     "competitionId": "competition:cub-national-championship",

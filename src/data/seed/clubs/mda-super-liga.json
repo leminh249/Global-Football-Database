@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-sheriff-tiraspol.svg",
-    "reputation": 42,
+    "reputation": 41,
     "transferBudget": 345000,
     "wageBudget": 765000,
     "competitionId": "competition:mda-super-liga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-petrocub-hincesti.svg",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 285000,
     "wageBudget": 650000,
     "competitionId": "competition:mda-super-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-real-sireti.png",
-    "reputation": 34,
+    "reputation": 35,
     "transferBudget": 135000,
     "wageBudget": 305000,
     "competitionId": "competition:mda-super-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-balti.svg",
-    "reputation": 34,
+    "reputation": 35,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:mda-super-liga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-speranta-nisporeni.png",
-    "reputation": 33,
+    "reputation": 34,
     "transferBudget": 105000,
     "wageBudget": 250000,
     "competitionId": "competition:mda-super-liga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mda-dinamo-auto.png",
-    "reputation": 32,
+    "reputation": 33,
     "transferBudget": 100000,
     "wageBudget": 230000,
     "competitionId": "competition:mda-super-liga",

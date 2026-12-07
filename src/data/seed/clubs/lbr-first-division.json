@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/lbr-watanga-fc.svg",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 240000,
     "wageBudget": 560000,
     "competitionId": "competition:lbr-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbr-lisr-fc.jpg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 220000,
     "wageBudget": 515000,
     "competitionId": "competition:lbr-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbr-bea-mountain.svg",
-    "reputation": 45,
+    "reputation": 36,
     "transferBudget": 205000,
     "wageBudget": 480000,
     "competitionId": "competition:lbr-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbr-mighty-barrolle.png",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 190000,
     "wageBudget": 445000,
     "competitionId": "competition:lbr-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/lbr-invincible-eleven.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 175000,
     "wageBudget": 410000,
     "competitionId": "competition:lbr-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbr-lprc-oilers.svg",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 175000,
     "wageBudget": 410000,
     "competitionId": "competition:lbr-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbr-heaven-eleven.svg",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 150000,
     "wageBudget": 355000,
     "competitionId": "competition:lbr-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbr-paynesville-fc.svg",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 140000,
     "wageBudget": 330000,
     "competitionId": "competition:lbr-first-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/lbr-nimba-kwado.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 130000,
     "wageBudget": 305000,
     "competitionId": "competition:lbr-first-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbr-freeport-fc.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:lbr-first-division",

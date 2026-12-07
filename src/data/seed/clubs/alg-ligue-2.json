@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-cr-temouchent.png",
-    "reputation": 50,
+    "reputation": 53,
     "transferBudget": 520000,
     "wageBudget": 1100000,
     "competitionId": "competition:alg-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#191970"
     },
     "logo": "/assets/clubs/alg-mo-constantine.png",
-    "reputation": 51,
+    "reputation": 54,
     "transferBudget": 540000,
     "wageBudget": 1150000,
     "competitionId": "competition:alg-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-jsm-tiaret.png",
-    "reputation": 49,
+    "reputation": 52,
     "transferBudget": 500000,
     "wageBudget": 1080000,
     "competitionId": "competition:alg-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-msp-batna.png",
-    "reputation": 48,
+    "reputation": 51,
     "transferBudget": 470000,
     "wageBudget": 1020000,
     "competitionId": "competition:alg-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#0000CF"
     },
     "logo": "/assets/clubs/alg-olympique-medea.png",
-    "reputation": 47,
+    "reputation": 50,
     "transferBudget": 450000,
     "wageBudget": 980000,
     "competitionId": "competition:alg-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-e-sour-el-ghozlane.png",
-    "reputation": 45,
+    "reputation": 48,
     "transferBudget": 400000,
     "wageBudget": 900000,
     "competitionId": "competition:alg-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alg-wa-mostaganem.png",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 580000,
     "wageBudget": 1250000,
     "competitionId": "competition:alg-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#0000FF"
     },
     "logo": "/assets/clubs/alg-ca-batna.png",
-    "reputation": 50,
+    "reputation": 53,
     "transferBudget": 530000,
     "wageBudget": 1120000,
     "competitionId": "competition:alg-ligue-2",

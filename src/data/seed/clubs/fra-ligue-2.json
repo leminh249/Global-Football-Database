@@ -13,7 +13,7 @@
       "secondary": "#7EA8D9"
     },
     "logo": "/assets/clubs/fra-amiens.svg",
-    "reputation": 52,
+    "reputation": 59,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#D71920"
     },
     "logo": "/assets/clubs/fra-annecy.svg",
-    "reputation": 53,
+    "reputation": 60,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-bastia.svg",
-    "reputation": 56,
+    "reputation": 61,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fra-boulogne.svg",
-    "reputation": 50,
+    "reputation": 58,
     "transferBudget": 2000000,
     "wageBudget": 3000000,
     "competitionId": "competition:fra-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#C8102E"
     },
     "logo": "/assets/clubs/fra-clermont.svg",
-    "reputation": 54,
+    "reputation": 60,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-dunkerque.svg",
-    "reputation": 54,
+    "reputation": 60,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#0A3D91"
     },
     "logo": "/assets/clubs/fra-grenoble.svg",
-    "reputation": 55,
+    "reputation": 61,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fra-guingamp.svg",
-    "reputation": 56,
+    "reputation": 61,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fra-laval.svg",
-    "reputation": 52,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
     "competitionId": "competition:fra-ligue-2",
@@ -202,7 +202,7 @@
       "secondary": "#FFD500"
     },
     "logo": "/assets/clubs/fra-le-mans.svg",
-    "reputation": 57,
+    "reputation": 62,
     "transferBudget": 5000000,
     "wageBudget": 4500000,
     "competitionId": "competition:fra-ligue-2",
@@ -223,7 +223,7 @@
       "secondary": "#13294B"
     },
     "logo": "/assets/clubs/fra-montpellier.svg",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 9000000,
     "wageBudget": 6500000,
     "competitionId": "competition:fra-ligue-2",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-nancy.svg",
-    "reputation": 55,
+    "reputation": 61,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -265,7 +265,7 @@
       "secondary": "#0A3D91"
     },
     "logo": "/assets/clubs/fra-pau.svg",
-    "reputation": 52,
+    "reputation": 59,
     "transferBudget": 2500000,
     "wageBudget": 3500000,
     "competitionId": "competition:fra-ligue-2",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-red-star.svg",
-    "reputation": 55,
+    "reputation": 61,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
     "competitionId": "competition:fra-ligue-2",
@@ -328,7 +328,7 @@
       "secondary": "#003D7C"
     },
     "logo": "/assets/clubs/fra-rodez.svg",
-    "reputation": 53,
+    "reputation": 60,
     "transferBudget": 2500000,
     "wageBudget": 3500000,
     "competitionId": "competition:fra-ligue-2",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-saint-etienne.svg",
-    "reputation": 68,
+    "reputation": 67,
     "transferBudget": 12000000,
     "wageBudget": 9000000,
     "competitionId": "competition:fra-ligue-2",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-troyes.svg",
-    "reputation": 58,
+    "reputation": 62,
     "transferBudget": 5000000,
     "wageBudget": 4500000,
     "competitionId": "competition:fra-ligue-2",

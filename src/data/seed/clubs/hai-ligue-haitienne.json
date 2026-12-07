@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-violette-ac.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 500000,
     "wageBudget": 1400000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/hai-arcahaie-fc.png",
-    "reputation": 48,
+    "reputation": 46,
     "transferBudget": 350000,
     "wageBudget": 1000000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hai-as-capoise.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 300000,
     "wageBudget": 850000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-real-du-cap.png",
-    "reputation": 46,
+    "reputation": 44,
     "transferBudget": 250000,
     "wageBudget": 750000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hai-don-bosco.png",
-    "reputation": 46,
+    "reputation": 44,
     "transferBudget": 250000,
     "wageBudget": 750000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -118,7 +118,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/hai-fica.png",
-    "reputation": 45,
+    "reputation": 43,
     "transferBudget": 220000,
     "wageBudget": 650000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-tempete-fc.svg",
-    "reputation": 44,
+    "reputation": 42,
     "transferBudget": 180000,
     "wageBudget": 550000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-baltimore-sc.png",
-    "reputation": 44,
+    "reputation": 42,
     "transferBudget": 180000,
     "wageBudget": 550000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-cavaly-as.png",
-    "reputation": 42,
+    "reputation": 41,
     "transferBudget": 120000,
     "wageBudget": 420000,
     "competitionId": "competition:hai-ligue-haitienne",
@@ -202,7 +202,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hai-racing-fc-des-gonaives.png",
-    "reputation": 41,
+    "reputation": 40,
     "transferBudget": 100000,
     "wageBudget": 350000,
     "competitionId": "competition:hai-ligue-haitienne",

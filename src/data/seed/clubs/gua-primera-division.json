@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gua-aurora-fc.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 380000,
     "wageBudget": 950000,
     "competitionId": "competition:gua-primera-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-suchitepequez.png",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 375000,
     "wageBudget": 940000,
     "competitionId": "competition:gua-primera-division",
@@ -55,7 +55,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/gua-marquense.png",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 370000,
     "wageBudget": 930000,
     "competitionId": "competition:gua-primera-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-iztapa.svg",
-    "reputation": 50,
+    "reputation": 44,
     "transferBudget": 340000,
     "wageBudget": 860000,
     "competitionId": "competition:gua-primera-division",
@@ -97,7 +97,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/gua-achuapa.svg",
-    "reputation": 51,
+    "reputation": 47,
     "transferBudget": 360000,
     "wageBudget": 900000,
     "competitionId": "competition:gua-primera-division",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/gua-zacapa.svg",
-    "reputation": 50,
+    "reputation": 44,
     "transferBudget": 335000,
     "wageBudget": 850000,
     "competitionId": "competition:gua-primera-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-santa-lucia.svg",
-    "reputation": 50,
+    "reputation": 44,
     "transferBudget": 330000,
     "wageBudget": 840000,
     "competitionId": "competition:gua-primera-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-universidad-sc.png",
-    "reputation": 49,
+    "reputation": 41,
     "transferBudget": 320000,
     "wageBudget": 820000,
     "competitionId": "competition:gua-primera-division",

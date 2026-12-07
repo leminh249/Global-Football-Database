@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ita-atalanta.svg",
-    "reputation": 87,
+    "reputation": 89,
     "transferBudget": 136900000,
     "wageBudget": 328600000,
     "competitionId": "competition:ita-serie-a",
@@ -55,7 +55,7 @@
       "secondary": "#A21C26"
     },
     "logo": "/assets/clubs/ita-bologna.svg",
-    "reputation": 82,
+    "reputation": 85,
     "transferBudget": 102400000,
     "wageBudget": 245800000,
     "competitionId": "competition:ita-serie-a",
@@ -76,7 +76,7 @@
       "secondary": "#011CA9"
     },
     "logo": "/assets/clubs/ita-cagliari.svg",
-    "reputation": 71,
+    "reputation": 76,
     "transferBudget": 44100000,
     "wageBudget": 105800000,
     "competitionId": "competition:ita-serie-a",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-como.svg",
-    "reputation": 76,
+    "reputation": 80,
     "transferBudget": 67600000,
     "wageBudget": 162200000,
     "competitionId": "competition:ita-serie-a",
@@ -118,7 +118,7 @@
       "secondary": "#455FAE"
     },
     "logo": "/assets/clubs/ita-cremonese.svg",
-    "reputation": 61,
+    "reputation": 68,
     "transferBudget": 12100000,
     "wageBudget": 29000000,
     "competitionId": "competition:ita-serie-a",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-fiorentina.svg",
-    "reputation": 80,
+    "reputation": 83,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:ita-serie-a",
@@ -160,7 +160,7 @@
       "secondary": "#01175E"
     },
     "logo": "/assets/clubs/ita-genoa.svg",
-    "reputation": 77,
+    "reputation": 81,
     "transferBudget": 72900000,
     "wageBudget": 175000000,
     "competitionId": "competition:ita-serie-a",
@@ -181,7 +181,7 @@
       "secondary": "#F7D817"
     },
     "logo": "/assets/clubs/ita-hellas-verona.svg",
-    "reputation": 64,
+    "reputation": 71,
     "transferBudget": 19600000,
     "wageBudget": 47000000,
     "competitionId": "competition:ita-serie-a",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-lazio.svg",
-    "reputation": 82,
+    "reputation": 85,
     "transferBudget": 102400000,
     "wageBudget": 245800000,
     "competitionId": "competition:ita-serie-a",
@@ -265,7 +265,7 @@
       "secondary": "#D90A14"
     },
     "logo": "/assets/clubs/ita-lecce.svg",
-    "reputation": 63,
+    "reputation": 70,
     "transferBudget": 16900000,
     "wageBudget": 40600000,
     "competitionId": "competition:ita-serie-a",
@@ -307,7 +307,7 @@
       "secondary": "#0E2E5C"
     },
     "logo": "/assets/clubs/ita-parma.svg",
-    "reputation": 68,
+    "reputation": 74,
     "transferBudget": 32400000,
     "wageBudget": 77800000,
     "competitionId": "competition:ita-serie-a",
@@ -328,7 +328,7 @@
       "secondary": "#3A3A3A"
     },
     "logo": "/assets/clubs/ita-pisa.svg",
-    "reputation": 58,
+    "reputation": 66,
     "transferBudget": 6400000,
     "wageBudget": 15400000,
     "competitionId": "competition:ita-serie-a",
@@ -349,7 +349,7 @@
       "secondary": "#F0BC42"
     },
     "logo": "/assets/clubs/ita-roma.svg",
-    "reputation": 90,
+    "reputation": 91,
     "transferBudget": 160000000,
     "wageBudget": 384000000,
     "competitionId": "competition:ita-serie-a",
@@ -370,7 +370,7 @@
       "secondary": "#00A752"
     },
     "logo": "/assets/clubs/ita-sassuolo.svg",
-    "reputation": 65,
+    "reputation": 71,
     "transferBudget": 22500000,
     "wageBudget": 54000000,
     "competitionId": "competition:ita-serie-a",
@@ -391,7 +391,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-torino.svg",
-    "reputation": 77,
+    "reputation": 81,
     "transferBudget": 72900000,
     "wageBudget": 175000000,
     "competitionId": "competition:ita-serie-a",
@@ -412,7 +412,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-udinese.svg",
-    "reputation": 78,
+    "reputation": 82,
     "transferBudget": 78400000,
     "wageBudget": 188200000,
     "competitionId": "competition:ita-serie-a",

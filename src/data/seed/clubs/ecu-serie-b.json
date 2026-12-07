@@ -13,7 +13,7 @@
       "secondary": "#96C7E2"
     },
     "logo": "/assets/clubs/ecu-9-de-octubre.png",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:ecu-serie-b",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ecu-ldu-portoviejo.png",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 1300000,
     "wageBudget": 3200000,
     "competitionId": "competition:ecu-serie-b",
@@ -55,7 +55,7 @@
       "secondary": "#0625B9"
     },
     "logo": "/assets/clubs/ecu-gualaceo.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:ecu-serie-b",
@@ -76,7 +76,7 @@
       "secondary": "#0000FF"
     },
     "logo": "/assets/clubs/ecu-imbabura.png",
-    "reputation": 59,
+    "reputation": 57,
     "transferBudget": 1100000,
     "wageBudget": 2800000,
     "competitionId": "competition:ecu-serie-b",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ecu-vinotinto-ecuador.svg",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:ecu-serie-b",
@@ -139,7 +139,7 @@
       "secondary": "#08E8DE"
     },
     "logo": "/assets/clubs/ecu-cumbaya.png",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 1100000,
     "wageBudget": 2800000,
     "competitionId": "competition:ecu-serie-b",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ecu-independiente-juniors.png",
-    "reputation": 56,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:ecu-serie-b",

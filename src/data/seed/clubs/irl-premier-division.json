@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-shamrock-rovers.svg",
-    "reputation": 68,
+    "reputation": 63,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:irl-premier-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-shelbourne.svg",
-    "reputation": 66,
+    "reputation": 61,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:irl-premier-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-derry-city.svg",
-    "reputation": 64,
+    "reputation": 59,
     "transferBudget": 1700000,
     "wageBudget": 4000000,
     "competitionId": "competition:irl-premier-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-st-patricks-athletic.svg",
-    "reputation": 64,
+    "reputation": 59,
     "transferBudget": 1700000,
     "wageBudget": 4000000,
     "competitionId": "competition:irl-premier-division",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irl-bohemians.svg",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:irl-premier-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-dundalk.svg",
-    "reputation": 60,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:irl-premier-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-sligo-rovers.svg",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:irl-premier-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irl-waterford.svg",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:irl-premier-division",

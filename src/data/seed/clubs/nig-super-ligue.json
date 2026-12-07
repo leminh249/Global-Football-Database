@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-asn-nigelec.png",
-    "reputation": 56,
+    "reputation": 43,
     "transferBudget": 1075000,
     "wageBudget": 2695000,
     "competitionId": "competition:nig-super-ligue",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-as-gnn.jpg",
-    "reputation": 54,
+    "reputation": 41,
     "transferBudget": 995000,
     "wageBudget": 2485000,
     "competitionId": "competition:nig-super-ligue",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-as-fan.png",
-    "reputation": 53,
+    "reputation": 41,
     "transferBudget": 910000,
     "wageBudget": 2280000,
     "competitionId": "competition:nig-super-ligue",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-sahel.png",
-    "reputation": 52,
+    "reputation": 40,
     "transferBudget": 845000,
     "wageBudget": 2115000,
     "competitionId": "competition:nig-super-ligue",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-as-douanes-niger.jpg",
-    "reputation": 51,
+    "reputation": 39,
     "transferBudget": 785000,
     "wageBudget": 1970000,
     "competitionId": "competition:nig-super-ligue",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-us-gn.png",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 735000,
     "wageBudget": 1845000,
     "competitionId": "competition:nig-super-ligue",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-as-police-niamey.png",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 690000,
     "wageBudget": 1720000,
     "competitionId": "competition:nig-super-ligue",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-olympic-fc-de-niamey.jpg",
-    "reputation": 49,
+    "reputation": 37,
     "transferBudget": 645000,
     "wageBudget": 1615000,
     "competitionId": "competition:nig-super-ligue",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-espoir-fc-niger.png",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 605000,
     "wageBudget": 1510000,
     "competitionId": "competition:nig-super-ligue",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nig-as-sonidep.png",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 565000,
     "wageBudget": 1410000,
     "competitionId": "competition:nig-super-ligue",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-akokana.png",
-    "reputation": 46,
+    "reputation": 35,
     "transferBudget": 520000,
     "wageBudget": 1305000,
     "competitionId": "competition:nig-super-ligue",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nig-urana.png",
-    "reputation": 46,
+    "reputation": 35,
     "transferBudget": 490000,
     "wageBudget": 1220000,
     "competitionId": "competition:nig-super-ligue",

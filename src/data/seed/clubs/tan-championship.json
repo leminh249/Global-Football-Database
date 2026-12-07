@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tan-singida-black-stars.png",
-    "reputation": 45,
+    "reputation": 51,
     "transferBudget": 330000,
     "wageBudget": 780000,
     "competitionId": "competition:tan-championship",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-kagera-sugar.png",
-    "reputation": 45,
+    "reputation": 51,
     "transferBudget": 325000,
     "wageBudget": 770000,
     "competitionId": "competition:tan-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-dodoma-jiji.png",
-    "reputation": 45,
+    "reputation": 51,
     "transferBudget": 320000,
     "wageBudget": 760000,
     "competitionId": "competition:tan-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-mbeya-city.png",
-    "reputation": 44,
+    "reputation": 47,
     "transferBudget": 300000,
     "wageBudget": 720000,
     "competitionId": "competition:tan-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tan-biashara-united.png",
-    "reputation": 44,
+    "reputation": 47,
     "transferBudget": 295000,
     "wageBudget": 710000,
     "competitionId": "competition:tan-championship",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tan-geita-gold.png",
-    "reputation": 44,
+    "reputation": 47,
     "transferBudget": 305000,
     "wageBudget": 730000,
     "competitionId": "competition:tan-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tan-ruvu-shooting.png",
-    "reputation": 43,
+    "reputation": 42,
     "transferBudget": 285000,
     "wageBudget": 690000,
     "competitionId": "competition:tan-championship",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tan-jkt-tanzania.png",
-    "reputation": 44,
+    "reputation": 47,
     "transferBudget": 310000,
     "wageBudget": 740000,
     "competitionId": "competition:tan-championship",

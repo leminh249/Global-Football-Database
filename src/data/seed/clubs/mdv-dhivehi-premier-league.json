@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-maziya.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 595000,
     "wageBudget": 1370000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-new-radiant.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 455000,
     "wageBudget": 1095000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-tc-sports.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 435000,
     "wageBudget": 1050000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-club-eagles.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 410000,
     "wageBudget": 1005000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-odi-sports.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 390000,
     "wageBudget": 960000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-victory-sc.png",
-    "reputation": 37,
+    "reputation": 32,
     "transferBudget": 355000,
     "wageBudget": 890000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-buru-sports.png",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 330000,
     "wageBudget": 820000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-dhidhdhoo-sports.png",
-    "reputation": 36,
+    "reputation": 31,
     "transferBudget": 310000,
     "wageBudget": 775000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mdv-biss-buru-sports.svg",
-    "reputation": 34,
+    "reputation": 30,
     "transferBudget": 255000,
     "wageBudget": 640000,
     "competitionId": "competition:mdv-dhivehi-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mdv-gadhdhoo-recreation.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 230000,
     "wageBudget": 570000,
     "competitionId": "competition:mdv-dhivehi-premier-league",

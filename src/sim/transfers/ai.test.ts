@@ -364,7 +364,7 @@ describe('runTransferWeek', () => {
 
   it('loans an in-form domestic player from a strong club', () => {
     const game = loanFitGame({
-      borrowerReputation: 90,
+      borrowerReputation: 88,
       lenderReputation: 80,
       lenderNationality: 'country:eng',
       form: 9,
@@ -452,7 +452,7 @@ describe('player destination realism', () => {
   });
 
   it('allows a fringe player to join a suitable mid-table club', () => {
-    const { game, player } = market(70, 74);
+    const { game, player } = market(70, 72);
     const moves = runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
     expect(moves).toContainEqual(expect.objectContaining({ type: 'player', playerId: player.id, toClubId: clubA.id }));
   });
@@ -483,9 +483,17 @@ describe('player destination realism', () => {
   });
 
   it('allows a released fringe player to sign for a suitable mid-table club', () => {
-    const { game, player } = market(70, 74, 0, true);
+    const { game, player } = market(70, 72, 0, true);
     runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
     expect(player.clubId).toBe(clubA.id);
+  });
+
+  it('allows a rep-25 micro-nation club to sign 30-OVR and 38-OVR free agents of its own tier', () => {
+    for (const ovr of [30, 38]) {
+      const { game, player } = market(25, ovr, 0, true);
+      runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
+      expect(player.clubId, `ovr=${ovr}`).toBe(clubA.id);
+    }
   });
 
   it('does not use a loan to bypass the destination floor', () => {
@@ -497,7 +505,7 @@ describe('player destination realism', () => {
   });
 
   it('offers a player to a stronger suitable club before a weaker bidder', () => {
-    const { game, player } = market(80, 74);
+    const { game, player } = market(80, 79);
     const stronger = makeClub({ id: 'club:stronger', competitionId: competition.id, reputation: 95, wageBudget: 10_000_000 });
     game.clubs[stronger.id] = stronger;
     runTransferWeek({ state: game, window: 'offseason', week: 1, rng: deterministicRng() });
@@ -506,7 +514,7 @@ describe('player destination realism', () => {
 
   it.each(['midseason', 'offseason'] as const)('lets sustained form unlock a measured step up in %s', (window) => {
     for (const hot of [false, true]) {
-      const { game, player } = market(78, 60, 10);
+      const { game, player } = market(72, 60, 10);
       game.clubs[clubB.id].reputation = 60;
       player.form = hot ? 9 : 6;
       player.seasonStats.ratingSum = hot ? 90 : 60;
@@ -526,7 +534,7 @@ describe('player destination realism', () => {
   });
 
   it('does not unlock a higher level after only two great games', () => {
-    const { game, player } = market(78, 60, 2);
+    const { game, player } = market(72, 60, 2);
     game.clubs[clubB.id].reputation = 60;
     player.form = 10;
     player.seasonStats.ratingSum = 20;
@@ -535,7 +543,7 @@ describe('player destination realism', () => {
   });
 
   it('uses the completed season for form after live stats reset', () => {
-    const { game, player } = market(78, 60);
+    const { game, player } = market(72, 60);
     game.clubs[clubB.id].reputation = 60;
     player.form = 9;
     player.clubHistory = [{ seasonId: game.currentSeasonId, clubId: clubB.id, appearances: 10, goals: 0, assists: 0, ratingSum: 90 }];
@@ -560,7 +568,7 @@ describe('player destination realism', () => {
   });
 
   it.each(['poor-average', 'old-history'] as const)('does not reward a high form value with %s', (caseName) => {
-    const { game, player } = market(78, 60, caseName === 'poor-average' ? 10 : 0);
+    const { game, player } = market(72, 60, caseName === 'poor-average' ? 10 : 0);
     game.clubs[clubB.id].reputation = 60;
     player.form = 9;
     player.seasonStats.ratingSum = caseName === 'poor-average' ? 60 : 0;
@@ -570,7 +578,7 @@ describe('player destination realism', () => {
   });
 
   it.each(['sale', 'loan'] as const)('lets an in-form settled starter stay instead of accepting a %s', (route) => {
-    const { game, player } = market(78, 60, 20);
+    const { game, player } = market(72, 60, 20);
     game.clubs[clubB.id].reputation = 60;
     player.form = 9;
     player.seasonStats.ratingSum = 180;
@@ -583,7 +591,7 @@ describe('player destination realism', () => {
   });
 
   it('lets a fringe player consider the same opportunity for more playing time', () => {
-    const { game, player } = market(78, 60, 6);
+    const { game, player } = market(72, 60, 6);
     game.clubs[clubB.id].reputation = 60;
     player.form = 9;
     player.seasonStats.ratingSum = 54;
@@ -595,7 +603,7 @@ describe('player destination realism', () => {
   });
 
   it('lets an expiring starter consider an offer that a settled starter declines', () => {
-    const { game, player } = market(78, 60, 20);
+    const { game, player } = market(72, 60, 20);
     game.clubs[clubB.id].reputation = 60;
     player.form = 9;
     player.seasonStats.ratingSum = 180;

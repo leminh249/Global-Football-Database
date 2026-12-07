@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-al-shabab-bhr.svg",
-    "reputation": 46,
+    "reputation": 49,
     "transferBudget": 340000,
     "wageBudget": 820000,
     "competitionId": "competition:bhr-second-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-sitra-club.png",
-    "reputation": 46,
+    "reputation": 49,
     "transferBudget": 345000,
     "wageBudget": 830000,
     "competitionId": "competition:bhr-second-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bhr-al-malkiya.png",
-    "reputation": 46,
+    "reputation": 49,
     "transferBudget": 340000,
     "wageBudget": 820000,
     "competitionId": "competition:bhr-second-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-budaiya-club.png",
-    "reputation": 44,
+    "reputation": 40,
     "transferBudget": 305000,
     "wageBudget": 750000,
     "competitionId": "competition:bhr-second-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhr-isa-town-club.svg",
-    "reputation": 44,
+    "reputation": 40,
     "transferBudget": 300000,
     "wageBudget": 740000,
     "competitionId": "competition:bhr-second-division",

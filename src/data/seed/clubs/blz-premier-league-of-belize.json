@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blz-verdes.png",
-    "reputation": 42,
+    "reputation": 33,
     "transferBudget": 290000,
     "wageBudget": 720000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blz-belmopan.svg",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 245000,
     "wageBudget": 620000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/blz-port-layola.svg",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 225000,
     "wageBudget": 565000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blz-police-united-belize.png",
-    "reputation": 39,
+    "reputation": 30,
     "transferBudget": 200000,
     "wageBudget": 505000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/blz-placencia-assassins.svg",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 185000,
     "wageBudget": 460000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/blz-san-pedro-pirates.png",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 175000,
     "wageBudget": 430000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blz-altitude-belize.png",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 155000,
     "wageBudget": 390000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -160,7 +160,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/blz-wagiya.png",
-    "reputation": 36,
+    "reputation": 28,
     "transferBudget": 145000,
     "wageBudget": 360000,
     "competitionId": "competition:blz-premier-league-of-belize",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/blz-fc-belize.png",
-    "reputation": 35,
+    "reputation": 27,
     "transferBudget": 130000,
     "wageBudget": 330000,
     "competitionId": "competition:blz-premier-league-of-belize",

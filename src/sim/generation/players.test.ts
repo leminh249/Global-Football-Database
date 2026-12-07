@@ -4,7 +4,13 @@ import { buildDisplayName } from '../../domain/personName';
 import { getOverallRating } from '../../domain/ratings';
 import type { Club, NamePool } from '../../domain/types';
 import { createRng } from '../rng';
-import { generateSquad, generateYouthPlayer, generateYouthSquad } from './players';
+import {
+  clubPullCeiling,
+  countryCeiling,
+  generateSquad,
+  generateYouthPlayer,
+  generateYouthSquad,
+} from './players';
 
 const countries = loadCountries();
 const namePools = loadNamePools();
@@ -377,33 +383,33 @@ describe('generateSquad', () => {
     expect(existingIds.has(second.id)).toBe(true);
   });
 
-  it('produces realistic 48-56 average player ability for developing nation clubs with reputation 40', () => {
+  it('produces realistic 43-50 average player ability for developing nation clubs with reputation 40', () => {
     const club = { ...clubs.find((c) => c.id === 'club:vie-tp-hcm')!, reputation: 40 };
     const squad = generateSquad({ club, countries: countryMap, namePools, rng: createRng('tp-hcm-low-rep'), seasonYear: 2025 });
     const avgOvr = Math.round(squad.reduce((sum, p) => sum + getOverallRating(p), 0) / squad.length);
-    expect(avgOvr).toBeLessThanOrEqual(56);
-    expect(avgOvr).toBeGreaterThanOrEqual(48);
+    expect(avgOvr).toBeLessThanOrEqual(50);
+    expect(avgOvr).toBeGreaterThanOrEqual(43);
   });
 
-  it('generates realistic squad OVR, values, and payrolls for calibrated developing nation clubs', () => {
+  it('generates realistic EA FC squad OVR, values, and payrolls for calibrated developing nation clubs', () => {
     const tpHcm = clubs.find((c) => c.id === 'club:vie-tp-hcm')!;
     const squadTpHcm = generateSquad({ club: tpHcm, countries: countryMap, namePools, rng: createRng('squad-tp-hcm'), seasonYear: 2025 });
     const ovrTpHcm = Math.round(squadTpHcm.reduce((sum, p) => sum + getOverallRating(p), 0) / squadTpHcm.length);
-    expect(ovrTpHcm).toBeGreaterThanOrEqual(50);
-    expect(ovrTpHcm).toBeLessThanOrEqual(56);
+    expect(ovrTpHcm).toBeGreaterThanOrEqual(51);
+    expect(ovrTpHcm).toBeLessThanOrEqual(59);
     expect(squadTpHcm.every((p) => p.salary < 80_000)).toBe(true);
 
     const namDinh = clubs.find((c) => c.id === 'club:vie-nam-dinh')!;
     const squadNamDinh = generateSquad({ club: namDinh, countries: countryMap, namePools, rng: createRng('squad-nam-dinh'), seasonYear: 2025 });
     const ovrNamDinh = Math.round(squadNamDinh.reduce((sum, p) => sum + getOverallRating(p), 0) / squadNamDinh.length);
-    expect(ovrNamDinh).toBeGreaterThanOrEqual(57);
+    expect(ovrNamDinh).toBeGreaterThanOrEqual(56);
     expect(ovrNamDinh).toBeLessThanOrEqual(63);
 
     const rewa = clubs.find((c) => c.id === 'club:fij-rewa')!;
     const squadRewa = generateSquad({ club: rewa, countries: countryMap, namePools, rng: createRng('squad-rewa'), seasonYear: 2025 });
     const ovrRewa = Math.round(squadRewa.reduce((sum, p) => sum + getOverallRating(p), 0) / squadRewa.length);
-    expect(ovrRewa).toBeGreaterThanOrEqual(45);
-    expect(ovrRewa).toBeLessThanOrEqual(55);
+    expect(ovrRewa).toBeGreaterThanOrEqual(41);
+    expect(ovrRewa).toBeLessThanOrEqual(49);
     expect(squadRewa.every((p) => p.value < 1_500_000)).toBe(true);
     expect(squadRewa.reduce((sum, p) => sum + p.value, 0) / squadRewa.length).toBeLessThan(400_000);
     expect(squadRewa.some((p) => p.value <= 100_000)).toBe(true);
@@ -457,44 +463,253 @@ describe('generateSquad', () => {
   });
 });
 
-describe('FIFA-rank OVR cap', () => {
-  const jdt = clubs.find((c) => c.id === 'club:mas-johor-darul-tazim')!;
+describe('EA FC 30-99 multi-criteria senior player generation', () => {
+  const realMadrid = clubs.find((c) => c.id === 'club:esp-real-madrid')!;
   const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+  const coventry = clubs.find((c) => c.id === 'club:eng-coventry-city')!;
+  const alHilal = clubs.find((c) => c.id === 'club:ksa-al-hilal')!;
+  const visselKobe = clubs.find((c) => c.id === 'club:jpn-vissel-kobe')!;
+  const namDinh = clubs.find((c) => c.id === 'club:vie-nam-dinh')!;
+  const jdt = clubs.find((c) => c.id === 'club:mas-johor-darul-tazim')!;
+  const vLeague2Club = clubs.find((c) => c.competitionId === 'competition:vie-v-league-2')!;
+  const sanMarinoClub = clubs.find((c) => c.competitionId === 'competition:smr-campionato')!;
 
   function averageOvr(squad: ReturnType<typeof generateSquad>): number {
     return squad.reduce((sum, p) => sum + getOverallRating(p), 0) / squad.length;
   }
 
-  it('caps a Malaysian club by its FIFA rank without erasing club strength', () => {
-    const weakMalaysia: Club = { ...jdt, id: 'club:test-mas-weak', reputation: 25 };
-    const strong = generateSquad({ club: jdt, countries: countryMap, namePools, rng: createRng('mas-cap-strong'), seasonYear: 2025 });
-    const weak = generateSquad({ club: weakMalaysia, countries: countryMap, namePools, rng: createRng('mas-cap-weak'), seasonYear: 2025 });
-
-    expect(strong.every((p) => getOverallRating(p) <= 60)).toBe(true);
-    expect(averageOvr(weak)).toBeLessThan(averageOvr(strong));
-    expect(averageOvr(weak)).toBeLessThanOrEqual(50);
+  it('enforces strict [30, 99] attribute and OVR bounds with Season 1 max <= 95 (<= 94 below rep 96)', () => {
+    for (const club of [realMadrid, arsenal, coventry, alHilal, visselKobe, namDinh, jdt, vLeague2Club, sanMarinoClub]) {
+      for (let seed = 0; seed < 8; seed += 1) {
+        const squad = generateSquad({ club, countries: countryMap, namePools, rng: createRng(`bounds-${club.id}-${seed}`), seasonYear: 2025 });
+        for (const p of squad) {
+          const ovr = getOverallRating(p);
+          expect(ovr, `${club.id} ${p.id}`).toBeGreaterThanOrEqual(30);
+          expect(ovr, `${club.id} ${p.id}`).toBeLessThanOrEqual(club.reputation >= 96 ? 95 : 94);
+          for (const val of Object.values(p.attributes)) {
+            expect(val, `${club.id} ${p.id}`).toBeGreaterThanOrEqual(30);
+            expect(val, `${club.id} ${p.id}`).toBeLessThanOrEqual(99);
+          }
+        }
+      }
+    }
   });
 
-  it('keeps a weak Brazilian club weak despite Brazil being top-ranked', () => {
-    const weakBrazil: Club = { ...arsenal, id: 'club:test-bra-weak', countryId: 'country:bra', reputation: 25 };
-    const strongBrazil: Club = { ...arsenal, id: 'club:test-bra-strong', countryId: 'country:bra', reputation: 95 };
-    const weak = generateSquad({ club: weakBrazil, countries: countryMap, namePools, rng: createRng('bra-weak'), seasonYear: 2025 });
-    const strong = generateSquad({ club: strongBrazil, countries: countryMap, namePools, rng: createRng('bra-strong'), seasonYear: 2025 });
-
-    expect(averageOvr(weak)).toBeLessThanOrEqual(48);
-    expect(averageOvr(strong)).toBeGreaterThan(averageOvr(weak));
+  it('achieves zero-centered position OVR parity across GK, DEF, MID, and FWD', () => {
+    for (const club of [arsenal, coventry]) {
+      const sums: Record<string, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+      const counts: Record<string, number> = { GK: 0, DEF: 0, MID: 0, FWD: 0 };
+      for (let seed = 0; seed < 25; seed += 1) {
+        const squad = generateSquad({ club, countries: countryMap, namePools, rng: createRng(`pos-parity-${club.id}-${seed}`), seasonYear: 2025 });
+        for (const p of squad) {
+          const g = p.position === 'GK' ? 'GK' : ['CB', 'LB', 'RB'].includes(p.position) ? 'DEF' : ['DM', 'CM', 'AM'].includes(p.position) ? 'MID' : 'FWD';
+          sums[g] += getOverallRating(p);
+          counts[g] += 1;
+        }
+      }
+      const means = Object.keys(sums).map((g) => sums[g] / counts[g]);
+      expect(Math.max(...means) - Math.min(...means), club.id).toBeLessThanOrEqual(1.6);
+    }
   });
 
-  it('raises the cap for higher-endurance confederations at the same FIFA rank', () => {
-    const ofcCountries = {
-      ...countryMap,
-      'country:mas': { ...countryMap['country:mas'], confederation: 'OFC' as const },
+  it('creates realistic EA FC squad hierarchy (stars > starters > backups, best XI > 26-man avg)', () => {
+    let top3Sum = 0;
+    let bottom6Sum = 0;
+    let xiDiffSum = 0;
+    const runs = 20;
+    for (let seed = 0; seed < runs; seed += 1) {
+      const squad = generateSquad({ club: arsenal, countries: countryMap, namePools, rng: createRng(`hier-${seed}`), seasonYear: 2025 });
+      const sorted = squad.map(getOverallRating).sort((a, b) => b - a);
+      const top3 = (sorted[0] + sorted[1] + sorted[2]) / 3;
+      const bottom6 = sorted.slice(-6).reduce((a, b) => a + b, 0) / 6;
+      const bestXI = sorted.slice(0, 11).reduce((a, b) => a + b, 0) / 11;
+      const avg26 = sorted.reduce((a, b) => a + b, 0) / 26;
+      top3Sum += top3;
+      bottom6Sum += bottom6;
+      xiDiffSum += bestXI - avg26;
+    }
+    expect(top3Sum / runs - bottom6Sum / runs).toBeGreaterThanOrEqual(6);
+    expect(xiDiffSum / runs).toBeGreaterThanOrEqual(2.0);
+  });
+
+  it('models age-attribute curves and sub-position flavor accurately', () => {
+    let youngPace = 0, youngPass = 0, youngN = 0;
+    let vetPace = 0, vetPass = 0, vetN = 0;
+    let cbDef = 0, cbN = 0, fbDef = 0, fbN = 0;
+    let stShot = 0, stPace = 0, stN = 0, wingShot = 0, wingPace = 0, wingN = 0;
+
+    for (let seed = 0; seed < 30; seed += 1) {
+      const squad = generateSquad({ club: arsenal, countries: countryMap, namePools, rng: createRng(`shape-${seed}`), seasonYear: 2025 });
+      for (const p of squad) {
+        if (p.position === 'GK') continue;
+        const age = 2025 - Number.parseInt(p.birthDate.slice(0, 4), 10);
+        if (age <= 20) { youngPace += p.attributes.pace; youngPass += p.attributes.passing; youngN += 1; }
+        if (age >= 34) { vetPace += p.attributes.pace; vetPass += p.attributes.passing; vetN += 1; }
+        if (p.position === 'CB') { cbDef += p.attributes.defending; cbN += 1; }
+        if (p.position === 'LB' || p.position === 'RB') { fbDef += p.attributes.defending; fbN += 1; }
+        if (p.position === 'ST') { stShot += p.attributes.shooting; stPace += p.attributes.pace; stN += 1; }
+        if (p.position === 'LW' || p.position === 'RW') { wingShot += p.attributes.shooting; wingPace += p.attributes.pace; wingN += 1; }
+      }
+    }
+    expect(youngN).toBeGreaterThan(10);
+    expect(vetN).toBeGreaterThan(10);
+    expect(youngPace / youngN).toBeGreaterThan(vetPace / vetN + 3);
+    expect(vetPass / vetN).toBeGreaterThan(youngPass / youngN);
+    expect(cbDef / cbN).toBeGreaterThan(fbDef / fbN + 2);
+    expect(stShot / stN).toBeGreaterThan(wingShot / wingN + 2);
+    expect(wingPace / wingN).toBeGreaterThan(stPace / stN + 2);
+  });
+
+  it('lets foreign and naturalized stars in emerging leagues bypass host FIFA-rank ceilings while respecting origin ceilings', () => {
+    let alHilalForeignSum = 0, alHilalForeignN = 0, alHilalDomSum = 0, alHilalDomN = 0;
+    let alHilalMaxForeign = 0;
+    for (let seed = 0; seed < 20; seed += 1) {
+      const squad = generateSquad({ club: alHilal, countries: countryMap, namePools, rng: createRng(`ksa-star-${seed}`), seasonYear: 2025 });
+      for (const p of squad) {
+        const ovr = getOverallRating(p);
+        if (p.nationalityId !== alHilal.countryId || p.naturalized) {
+          alHilalForeignSum += ovr;
+          alHilalForeignN += 1;
+          if (ovr > alHilalMaxForeign) alHilalMaxForeign = ovr;
+        } else {
+          alHilalDomSum += ovr;
+          alHilalDomN += 1;
+        }
+      }
+    }
+    expect(alHilalForeignSum / alHilalForeignN).toBeGreaterThan(alHilalDomSum / alHilalDomN + 1.5);
+    expect(alHilalMaxForeign).toBeGreaterThan(countryCeiling(countryMap['country:ksa']) - 1);
+    expect(clubPullCeiling(alHilal)).toBeGreaterThanOrEqual(84);
+
+    // A foreign player from a rank-180 nation at a strong club still respects origin ceiling + 5
+    const weakOrigin = countryMap['country:blz']; // FIFA rank 180
+    expect(countryCeiling(weakOrigin)).toBeLessThanOrEqual(58);
+  });
+
+  it('imposes no minimum OVR floor on strong nations (Brazilian players at weak clubs land in 50s-60s)', () => {
+    const weakBrazil: Club = { ...arsenal, id: 'club:test-bra-weak', countryId: 'country:bra', reputation: 45, tier: 2 };
+    const lowerBrazil: Club = { ...arsenal, id: 'club:test-bra-lower', countryId: 'country:bra', reputation: 58, tier: 2 };
+    const weakSquad = generateSquad({ club: weakBrazil, countries: countryMap, namePools, rng: createRng('bra-weak-floor'), seasonYear: 2025 });
+    const lowerSquad = generateSquad({ club: lowerBrazil, countries: countryMap, namePools, rng: createRng('bra-lower-floor'), seasonYear: 2025 });
+
+    const weakBrazilians = weakSquad.filter((p) => p.nationalityId === 'country:bra').map(getOverallRating);
+    const lowerBrazilians = lowerSquad.filter((p) => p.nationalityId === 'country:bra').map(getOverallRating);
+    expect(weakBrazilians.some((ovr) => ovr >= 45 && ovr <= 55)).toBe(true);
+    expect(averageOvr(weakSquad)).toBeLessThanOrEqual(53);
+    expect(lowerBrazilians.some((ovr) => ovr >= 55 && ovr <= 65)).toBe(true);
+    expect(averageOvr(lowerSquad)).toBeGreaterThan(averageOvr(weakSquad));
+  });
+
+  it('removes the flat Tier-2 penalty so England Championship clearly outranks V-League 1 and V-League 2', () => {
+    const covAvg = averageOvr(generateSquad({ club: coventry, countries: countryMap, namePools, rng: createRng('t2-cov'), seasonYear: 2025 }));
+    const namDinhAvg = averageOvr(generateSquad({ club: namDinh, countries: countryMap, namePools, rng: createRng('t1-vie'), seasonYear: 2025 }));
+    const v2Avg = averageOvr(generateSquad({ club: vLeague2Club, countries: countryMap, namePools, rng: createRng('t2-vie'), seasonYear: 2025 }));
+    const smrAvg = averageOvr(generateSquad({ club: sanMarinoClub, countries: countryMap, namePools, rng: createRng('t1-smr'), seasonYear: 2025 }));
+
+    expect(covAvg).toBeGreaterThanOrEqual(65);
+    expect(covAvg).toBeLessThanOrEqual(73);
+    expect(covAvg).toBeGreaterThan(namDinhAvg + 6);
+    expect(namDinhAvg).toBeGreaterThan(v2Avg + 6);
+    expect(v2Avg).toBeGreaterThan(smrAvg + 5);
+  });
+
+  it('anchors senior U23 potential to club/country tier while allowing rare 95-99 generational stars at elite clubs', () => {
+    const rmPots: number[] = [];
+    const smrPots: number[] = [];
+    for (let seed = 0; seed < 40; seed += 1) {
+      for (const p of generateSquad({ club: realMadrid, countries: countryMap, namePools, rng: createRng(`pot-rm-${seed}`), seasonYear: 2025 })) {
+        const age = 2025 - Number.parseInt(p.birthDate.slice(0, 4), 10);
+        if (age <= 23) rmPots.push(p.attributes.potential);
+      }
+      for (const p of generateSquad({ club: sanMarinoClub, countries: countryMap, namePools, rng: createRng(`pot-smr-${seed}`), seasonYear: 2025 })) {
+        const age = 2025 - Number.parseInt(p.birthDate.slice(0, 4), 10);
+        if (age <= 23) smrPots.push(p.attributes.potential);
+      }
+    }
+    const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+    expect(avg(rmPots)).toBeGreaterThan(avg(smrPots) + 25);
+    expect(avg(smrPots)).toBeLessThanOrEqual(56);
+    expect(rmPots.some((pot) => pot >= 95)).toBe(true);
+  });
+});
+
+describe('U19 and annual youth intake EA FC calibration', () => {
+  const realMadrid = clubs.find((c) => c.id === 'club:esp-real-madrid')!;
+  const arsenal = clubs.find((c) => c.id === 'club:eng-arsenal')!;
+  const namDinh = clubs.find((c) => c.id === 'club:vie-nam-dinh')!;
+  const sanMarinoClub = clubs.find((c) => c.competitionId === 'competition:smr-campionato')!;
+
+  it('scales U19 squad OVR and potential realistically with club and country tier in [30, 99]', () => {
+    const statsFor = (club: Club) => {
+      let ovrSum = 0;
+      let potSum = 0;
+      let n = 0;
+      for (let seed = 0; seed < 15; seed += 1) {
+        const u19 = generateYouthSquad({ club, countries: countryMap, namePools, rng: createRng(`u19-cal-${club.id}-${seed}`), seasonYear: 2025 });
+        for (const p of u19) {
+          const ovr = getOverallRating(p);
+          expect(ovr, `${club.id} ${p.id}`).toBeGreaterThanOrEqual(30);
+          expect(ovr, `${club.id} ${p.id}`).toBeLessThanOrEqual(99);
+          for (const val of Object.values(p.attributes)) {
+            expect(val, `${club.id} ${p.id}`).toBeGreaterThanOrEqual(30);
+            expect(val, `${club.id} ${p.id}`).toBeLessThanOrEqual(99);
+          }
+          ovrSum += ovr;
+          potSum += p.attributes.potential;
+          n += 1;
+        }
+      }
+      return { avgOvr: ovrSum / n, avgPot: potSum / n };
     };
-    const afc = generateSquad({ club: jdt, countries: countryMap, namePools, rng: createRng('afc-stamina'), seasonYear: 2025 });
-    const ofc = generateSquad({ club: jdt, countries: ofcCountries, namePools, rng: createRng('afc-stamina'), seasonYear: 2025 });
 
-    expect(Math.max(...afc.map(getOverallRating))).toBeGreaterThan(Math.max(...ofc.map(getOverallRating)));
-    expect(Math.max(...ofc.map(getOverallRating))).toBeLessThanOrEqual(57);
+    const rm = statsFor(realMadrid);
+    const vie = statsFor(namDinh);
+    const smr = statsFor(sanMarinoClub);
+
+    expect(rm.avgOvr).toBeGreaterThanOrEqual(62);
+    expect(rm.avgOvr).toBeLessThanOrEqual(73);
+    expect(rm.avgPot).toBeGreaterThanOrEqual(76);
+    expect(rm.avgPot).toBeLessThanOrEqual(91);
+
+    expect(vie.avgOvr).toBeGreaterThanOrEqual(39);
+    expect(vie.avgOvr).toBeLessThanOrEqual(50);
+    expect(vie.avgPot).toBeGreaterThanOrEqual(53);
+    expect(vie.avgPot).toBeLessThanOrEqual(68);
+
+    expect(smr.avgOvr).toBeGreaterThanOrEqual(30);
+    expect(smr.avgOvr).toBeLessThanOrEqual(40);
+    expect(smr.avgPot).toBeGreaterThanOrEqual(38);
+    expect(smr.avgPot).toBeLessThanOrEqual(56);
+
+    expect(rm.avgOvr).toBeGreaterThan(vie.avgOvr + 15);
+    expect(vie.avgOvr).toBeGreaterThan(smr.avgOvr + 6);
+    expect(rm.avgPot).toBeGreaterThan(vie.avgPot + 14);
+    expect(vie.avgPot).toBeGreaterThan(smr.avgPot + 8);
+  });
+
+  it('scales annual youth intake OVR and potential with club/country while keeping a rare wonderkid tail', () => {
+    const arsPots: number[] = [];
+    const smrPots: number[] = [];
+    for (let seed = 0; seed < 200; seed += 1) {
+      const arsY = generateYouthPlayer({ club: arsenal, countries: countryMap, namePools, rng: createRng(`intake-ars-${seed}`), seasonYear: 2025 });
+      const smrY = generateYouthPlayer({ club: sanMarinoClub, countries: countryMap, namePools, rng: createRng(`intake-smr-${seed}`), seasonYear: 2025 });
+      for (const p of [arsY, smrY]) {
+        expect(getOverallRating(p)).toBeGreaterThanOrEqual(30);
+        expect(getOverallRating(p)).toBeLessThanOrEqual(99);
+        for (const val of Object.values(p.attributes)) {
+          expect(val).toBeGreaterThanOrEqual(30);
+          expect(val).toBeLessThanOrEqual(99);
+        }
+      }
+      arsPots.push(arsY.attributes.potential);
+      smrPots.push(smrY.attributes.potential);
+    }
+    const avg = (arr: number[]) => arr.reduce((a, b) => a + b, 0) / arr.length;
+    expect(avg(arsPots)).toBeGreaterThanOrEqual(75);
+    expect(avg(smrPots)).toBeLessThanOrEqual(56);
+    expect(new Set(smrPots.filter((pot) => pot < 52)).size).toBeGreaterThanOrEqual(6);
+    expect(smrPots.some((pot) => pot >= 60)).toBe(true);
+    expect(arsPots.some((pot) => pot >= 94)).toBe(true);
   });
 });
 

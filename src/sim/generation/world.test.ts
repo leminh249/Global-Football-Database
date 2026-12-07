@@ -21,7 +21,7 @@ describe('createNewGame', () => {
     for (const people of [game.players, game.staff, game.referees]) {
       for (const person of Object.values(people)) {
         for (const name of [person.fullName, person.displayName,
-          `${person.firstName} ${person.lastName}`, `${person.lastName} ${person.firstName}`]) {
+        `${person.firstName} ${person.lastName}`, `${person.lastName} ${person.firstName}`]) {
           expect(isRealFootballName(name), name).toBe(false);
         }
       }
@@ -68,6 +68,70 @@ describe('createNewGame', () => {
       }
       expect(staffByClub.get(club.id) ?? []).toHaveLength(2);
     }
+
+    // Full-world EA FC 30-99 calibration audit across all 160,279 players, clubs, and national teams
+    for (const player of Object.values(game.players)) {
+      const ovr = getOverallRating(player);
+      expect(ovr, player.id).toBeGreaterThanOrEqual(30);
+      expect(ovr, player.id).toBeLessThanOrEqual(99);
+      for (const val of Object.values(player.attributes)) {
+        expect(val, player.id).toBeGreaterThanOrEqual(30);
+        expect(val, player.id).toBeLessThanOrEqual(99);
+      }
+    }
+    const clubAvg = (clubId: string) => {
+      const senior = (playersByClub.get(clubId) ?? []).filter((p) => (p.squad ?? 'senior') === 'senior');
+      return senior.reduce((s, p) => s + getOverallRating(p), 0) / senior.length;
+    };
+    const ntAvg = (countryId: string) => {
+      const nt = game.nationalTeams![`nt:senior:${countryId}`];
+      expect(nt, countryId).toBeDefined();
+      const squad = nt.squadPlayerIds.map((id) => game.players[id]);
+      return squad.reduce((s, p) => s + getOverallRating(p), 0) / squad.length;
+    };
+
+    const rmAvg = clubAvg('club:esp-real-madrid');
+    const arsAvg = clubAvg('club:eng-arsenal');
+    const hilalAvg = clubAvg('club:ksa-al-hilal');
+    const flamengoAvg = clubAvg('club:bra-flamengo');
+    const covAvg = clubAvg('club:eng-coventry-city');
+    const kobeAvg = clubAvg('club:jpn-vissel-kobe');
+    const buriramAvg = clubAvg('club:tha-buriram-united');
+    const namDinhAvg = clubAvg('club:vie-nam-dinh');
+    const v2ClubId = Object.values(game.clubs).find((c) => c.competitionId === 'competition:vie-v-league-2')!.id;
+    const smrClubId = Object.values(game.clubs).find((c) => c.competitionId === 'competition:smr-campionato')!.id;
+    const v2Avg = clubAvg(v2ClubId);
+    const smrAvg = clubAvg(smrClubId);
+
+    expect(rmAvg).toBeGreaterThanOrEqual(81);
+    expect(arsAvg).toBeGreaterThanOrEqual(80);
+    expect(hilalAvg).toBeGreaterThanOrEqual(73);
+    expect(flamengoAvg).toBeGreaterThanOrEqual(72);
+    expect(covAvg).toBeGreaterThanOrEqual(65);
+    expect(covAvg).toBeLessThanOrEqual(73);
+    expect(rmAvg).toBeGreaterThan(hilalAvg + 4);
+    expect(hilalAvg).toBeGreaterThan(covAvg + 2);
+    expect(covAvg).toBeGreaterThan(namDinhAvg + 6);
+    expect(kobeAvg).toBeGreaterThan(namDinhAvg + 4);
+    expect(buriramAvg).toBeGreaterThan(v2Avg + 8);
+    expect(namDinhAvg).toBeGreaterThan(v2Avg + 6);
+    expect(v2Avg).toBeGreaterThan(smrAvg + 5);
+    expect(smrAvg).toBeLessThanOrEqual(43);
+
+    for (const eliteNt of ['country:esp', 'country:arg', 'country:fra', 'country:eng', 'country:bra']) {
+      expect(ntAvg(eliteNt), eliteNt).toBeGreaterThanOrEqual(78);
+    }
+    for (const strongNt of ['country:jpn', 'country:mar', 'country:cro']) {
+      const avg = ntAvg(strongNt);
+      expect(avg, strongNt).toBeGreaterThanOrEqual(71);
+      expect(avg, strongNt).toBeLessThanOrEqual(83);
+    }
+    for (const aseanNt of ['country:tha', 'country:vie']) {
+      const avg = ntAvg(aseanNt);
+      expect(avg, aseanNt).toBeGreaterThanOrEqual(55);
+      expect(avg, aseanNt).toBeLessThanOrEqual(68);
+    }
+    expect(ntAvg('country:smr')).toBeLessThanOrEqual(45);
   }, 240_000);
 
   it('is deterministic for the same seed', () => {
@@ -287,11 +351,12 @@ describe('createNewGame', () => {
       }
     }
 
-    // With all 211 FIFA nations having Tier 1 leagues and 106 global Tier 2 leagues across 6 confederations,
-    // unweighted global foreign shares sit around ~12-16% in both tiers.
-    expect(tierOneForeigners / tierOnePlayers).toBeGreaterThanOrEqual(0.10);
+    // With calibrated reputations across all 211 Tier-1 and 106 Tier-2 global leagues,
+    // developing-nation lower-tier clubs realistically field 0-2 foreigners, putting unweighted
+    // global shares around ~8-15% in Tier 1 and ~6-15% in Tier 2.
+    expect(tierOneForeigners / tierOnePlayers).toBeGreaterThanOrEqual(0.08);
     expect(tierOneForeigners / tierOnePlayers).toBeLessThanOrEqual(0.25);
-    expect(tierTwoForeigners / tierTwoPlayers).toBeGreaterThanOrEqual(0.10);
+    expect(tierTwoForeigners / tierTwoPlayers).toBeGreaterThanOrEqual(0.06);
     expect(tierTwoForeigners / tierTwoPlayers).toBeLessThanOrEqual(0.35);
 
     // Elite & strong clubs never spawn outside-top-100 foreign or naturalized players.

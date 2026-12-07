@@ -13,7 +13,7 @@
       "secondary": "#8A1538"
     },
     "logo": "/assets/clubs/mex-atlante.svg",
-    "reputation": 66,
+    "reputation": 63,
     "transferBudget": 2000000,
     "wageBudget": 4800000,
     "competitionId": "competition:mex-liga-expansion",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/mex-leones-negros.svg",
-    "reputation": 65,
+    "reputation": 61,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:mex-liga-expansion",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/mex-atletico-morelia.svg",
-    "reputation": 65,
+    "reputation": 61,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:mex-liga-expansion",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-celaya.svg",
-    "reputation": 64,
+    "reputation": 60,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:mex-liga-expansion",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-tapatio.png",
-    "reputation": 64,
+    "reputation": 60,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:mex-liga-expansion",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mex-cancun-fc.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:mex-liga-expansion",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mex-mineros-zacatecas.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3300000,
     "competitionId": "competition:mex-liga-expansion",
@@ -160,7 +160,7 @@
       "secondary": "#00205B"
     },
     "logo": "/assets/clubs/mex-correcaminos-uat.png",
-    "reputation": 62,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:mex-liga-expansion",

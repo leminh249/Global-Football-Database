@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-shan-united.png",
-    "reputation": 42,
+    "reputation": 37,
     "transferBudget": 640000,
     "wageBudget": 1460000,
     "competitionId": "competition:mya-m-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-yangon-united.png",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 500000,
     "wageBudget": 1185000,
     "competitionId": "competition:mya-m-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-yadanarbon.png",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 455000,
     "wageBudget": 1095000,
     "competitionId": "competition:mya-m-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-hantharwady-united.png",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 435000,
     "wageBudget": 1050000,
     "competitionId": "competition:mya-m-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-ayeyawady-united.png",
-    "reputation": 38,
+    "reputation": 35,
     "transferBudget": 410000,
     "wageBudget": 1005000,
     "competitionId": "competition:mya-m-league",
@@ -118,7 +118,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/mya-dagon-star-united.png",
-    "reputation": 37,
+    "reputation": 34,
     "transferBudget": 365000,
     "wageBudget": 915000,
     "competitionId": "competition:mya-m-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-ispe.png",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 340000,
     "wageBudget": 845000,
     "competitionId": "competition:mya-m-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-sagaing-united.jpg",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 320000,
     "wageBudget": 800000,
     "competitionId": "competition:mya-m-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mya-thitsar-arman.png",
-    "reputation": 35,
+    "reputation": 33,
     "transferBudget": 295000,
     "wageBudget": 755000,
     "competitionId": "competition:mya-m-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-chinland.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 275000,
     "wageBudget": 685000,
     "competitionId": "competition:mya-m-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-myawady.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 250000,
     "wageBudget": 640000,
     "competitionId": "competition:mya-m-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mya-yangon-city.png",
-    "reputation": 32,
+    "reputation": 31,
     "transferBudget": 230000,
     "wageBudget": 570000,
     "competitionId": "competition:mya-m-league",

@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/den-ac-horsens.svg",
-    "reputation": 57,
+    "reputation": 59,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:den-1st-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-b93.png",
-    "reputation": 52,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1400000,
     "competitionId": "competition:den-1st-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-esbjerg-fb.png",
-    "reputation": 58,
+    "reputation": 60,
     "transferBudget": 2400000,
     "wageBudget": 5200000,
     "competitionId": "competition:den-1st-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/den-fc-fredericia.svg",
-    "reputation": 55,
+    "reputation": 57,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:den-1st-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-hb-koge.svg",
-    "reputation": 54,
+    "reputation": 56,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:den-1st-division",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/den-hillerod.svg",
-    "reputation": 51,
+    "reputation": 53,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:den-1st-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/den-hobro-ik.svg",
-    "reputation": 53,
+    "reputation": 55,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:den-1st-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-kolding-if.svg",
-    "reputation": 53,
+    "reputation": 55,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:den-1st-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-naestved-bk.png",
-    "reputation": 51,
+    "reputation": 53,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:den-1st-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-vendsyssel-ff.svg",
-    "reputation": 54,
+    "reputation": 56,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:den-1st-division",

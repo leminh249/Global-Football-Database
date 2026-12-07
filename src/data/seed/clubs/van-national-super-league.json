@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-ifira-black-bird.png",
-    "reputation": 42,
+    "reputation": 40,
     "transferBudget": 105000,
     "wageBudget": 260000,
     "competitionId": "competition:van-national-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/van-galaxy.svg",
-    "reputation": 41,
+    "reputation": 38,
     "transferBudget": 95000,
     "wageBudget": 240000,
     "competitionId": "competition:van-national-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/van-erakor-golden-star.png",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 85000,
     "wageBudget": 225000,
     "competitionId": "competition:van-national-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-tafea.png",
-    "reputation": 41,
+    "reputation": 38,
     "transferBudget": 95000,
     "wageBudget": 240000,
     "competitionId": "competition:van-national-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-amicale.png",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 85000,
     "wageBudget": 225000,
     "competitionId": "competition:van-national-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-vaipuna.png",
-    "reputation": 39,
+    "reputation": 35,
     "transferBudget": 75000,
     "wageBudget": 205000,
     "competitionId": "competition:van-national-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/van-yatel.svg",
-    "reputation": 38,
+    "reputation": 34,
     "transferBudget": 70000,
     "wageBudget": 190000,
     "competitionId": "competition:van-national-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/van-mauriki.svg",
-    "reputation": 37,
+    "reputation": 32,
     "transferBudget": 65000,
     "wageBudget": 170000,
     "competitionId": "competition:van-national-super-league",

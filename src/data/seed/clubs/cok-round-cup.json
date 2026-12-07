@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cok-tupapa-maraerenga.png",
-    "reputation": 35,
+    "reputation": 32,
     "transferBudget": 75000,
     "wageBudget": 170000,
     "competitionId": "competition:cok-round-cup",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cok-nikao-sokattak.png",
-    "reputation": 33,
+    "reputation": 31,
     "transferBudget": 65000,
     "wageBudget": 150000,
     "competitionId": "competition:cok-round-cup",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cok-puaikura.png",
-    "reputation": 32,
+    "reputation": 30,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:cok-round-cup",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cok-matavera-ngatangiia.svg",
-    "reputation": 30,
+    "reputation": 29,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:cok-round-cup",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cok-avatiu.png",
-    "reputation": 29,
+    "reputation": 28,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:cok-round-cup",
@@ -118,7 +118,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/cok-titikaveka.png",
-    "reputation": 29,
+    "reputation": 28,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:cok-round-cup",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-buducnost-podgorica.png",
-    "reputation": 72,
+    "reputation": 57,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:mne-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-sutjeska-niksic.png",
-    "reputation": 70,
+    "reputation": 56,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:mne-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-mornar.png",
-    "reputation": 66,
+    "reputation": 53,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:mne-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-otrant-olympic.svg",
-    "reputation": 65,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2300000,
     "competitionId": "competition:mne-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-decic.svg",
-    "reputation": 63,
+    "reputation": 51,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:mne-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-bokelj.png",
-    "reputation": 61,
+    "reputation": 49,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:mne-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-jezero.png",
-    "reputation": 60,
+    "reputation": 48,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:mne-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-petrovac.png",
-    "reputation": 60,
+    "reputation": 48,
     "transferBudget": 680000,
     "wageBudget": 1600000,
     "competitionId": "competition:mne-first-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-mladost-donja-gorica.png",
-    "reputation": 58,
+    "reputation": 47,
     "transferBudget": 600000,
     "wageBudget": 1400000,
     "competitionId": "competition:mne-first-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mne-arsenal-tivat.png",
-    "reputation": 58,
+    "reputation": 47,
     "transferBudget": 580000,
     "wageBudget": 1400000,
     "competitionId": "competition:mne-first-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-sportivo-san-lorenzo.svg",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 650000,
     "wageBudget": 1800000,
     "competitionId": "competition:par-division-intermedia",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-rubio-nu.svg",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 640000,
     "wageBudget": 1750000,
     "competitionId": "competition:par-division-intermedia",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/par-deportivo-recoleta.svg",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 680000,
     "wageBudget": 1850000,
     "competitionId": "competition:par-division-intermedia",
@@ -76,7 +76,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/par-atletico-tembetary.jpg",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 620000,
     "wageBudget": 1720000,
     "competitionId": "competition:par-division-intermedia",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-sportivo-carapegua.png",
-    "reputation": 56,
+    "reputation": 50,
     "transferBudget": 580000,
     "wageBudget": 1620000,
     "competitionId": "competition:par-division-intermedia",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-fernando-de-la-mora.png",
-    "reputation": 56,
+    "reputation": 50,
     "transferBudget": 570000,
     "wageBudget": 1600000,
     "competitionId": "competition:par-division-intermedia",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-resistencia-sc.png",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 610000,
     "wageBudget": 1700000,
     "competitionId": "competition:par-division-intermedia",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/par-independiente-cg.png",
-    "reputation": 56,
+    "reputation": 50,
     "transferBudget": 590000,
     "wageBudget": 1650000,
     "competitionId": "competition:par-division-intermedia",

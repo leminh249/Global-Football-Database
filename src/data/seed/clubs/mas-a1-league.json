@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-perak-fc.png",
-    "reputation": 38,
+    "reputation": 47,
     "transferBudget": 300000,
     "wageBudget": 720000,
     "competitionId": "competition:mas-a1-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-pdrm-fc.png",
-    "reputation": 38,
+    "reputation": 47,
     "transferBudget": 290000,
     "wageBudget": 700000,
     "competitionId": "competition:mas-a1-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-kl-rovers.png",
-    "reputation": 37,
+    "reputation": 44,
     "transferBudget": 265000,
     "wageBudget": 650000,
     "competitionId": "competition:mas-a1-league",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/mas-imigresen-fc.svg",
-    "reputation": 37,
+    "reputation": 44,
     "transferBudget": 270000,
     "wageBudget": 660000,
     "competitionId": "competition:mas-a1-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-armed-forces-fc.png",
-    "reputation": 37,
+    "reputation": 44,
     "transferBudget": 260000,
     "wageBudget": 640000,
     "competitionId": "competition:mas-a1-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mas-harini-fc.png",
-    "reputation": 36,
+    "reputation": 41,
     "transferBudget": 250000,
     "wageBudget": 620000,
     "competitionId": "competition:mas-a1-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mas-manjung-city.png",
-    "reputation": 36,
+    "reputation": 41,
     "transferBudget": 245000,
     "wageBudget": 610000,
     "competitionId": "competition:mas-a1-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-pib-shah-alam.svg",
-    "reputation": 36,
+    "reputation": 41,
     "transferBudget": 240000,
     "wageBudget": 600000,
     "competitionId": "competition:mas-a1-league",

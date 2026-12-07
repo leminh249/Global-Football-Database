@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-weymouth-wales.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 275000,
     "wageBudget": 690000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/brb-uwi-blackbirds.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 230000,
     "wageBudget": 580000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-brittons-hill-united.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 220000,
     "wageBudget": 555000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-paradise-barbados.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 205000,
     "wageBudget": 510000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/brb-kickstart-rush.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 195000,
     "wageBudget": 485000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-ellerton.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 175000,
     "wageBudget": 440000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/brb-pride-of-gall-hill.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 165000,
     "wageBudget": 415000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-parish-land.png",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 155000,
     "wageBudget": 385000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/brb-bagatelle.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 145000,
     "wageBudget": 360000,
     "competitionId": "competition:brb-barbados-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/brb-notre-dame-barbados.svg",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 135000,
     "wageBudget": 330000,
     "competitionId": "competition:brb-barbados-premier-league",

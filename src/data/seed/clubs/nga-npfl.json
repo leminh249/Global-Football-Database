@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/nga-enugu-rangers.png",
-    "reputation": 65,
+    "reputation": 61,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
     "competitionId": "competition:nga-npfl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-remo-stars.png",
-    "reputation": 64,
+    "reputation": 60,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:nga-npfl",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-enyimba.png",
-    "reputation": 66,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4800000,
     "competitionId": "competition:nga-npfl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-shooting-stars.svg",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:nga-npfl",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/nga-plateau-united.png",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:nga-npfl",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-lobi-stars.png",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:nga-npfl",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-rivers-united.png",
-    "reputation": 63,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
     "competitionId": "competition:nga-npfl",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/nga-bendel-insurance.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 700000,
     "wageBudget": 2100000,
     "competitionId": "competition:nga-npfl",
@@ -181,7 +181,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/nga-kano-pillars.svg",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:nga-npfl",
@@ -202,7 +202,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/nga-katsina-united.png",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 350000,
     "wageBudget": 1150000,
     "competitionId": "competition:nga-npfl",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nga-abia-warriors.svg",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 420000,
     "wageBudget": 1350000,
     "competitionId": "competition:nga-npfl",
@@ -244,7 +244,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/nga-sunshine-stars.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 500000,
     "wageBudget": 1600000,
     "competitionId": "competition:nga-npfl",

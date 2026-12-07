@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ken-wazito-fc.svg",
-    "reputation": 37,
+    "reputation": 45,
     "transferBudget": 135000,
     "wageBudget": 390000,
     "competitionId": "competition:ken-nsl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ken-nzoia-sugar.png",
-    "reputation": 37,
+    "reputation": 45,
     "transferBudget": 135000,
     "wageBudget": 390000,
     "competitionId": "competition:ken-nsl",

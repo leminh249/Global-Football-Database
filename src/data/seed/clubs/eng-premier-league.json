@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-arsenal.svg",
-    "reputation": 95,
+    "reputation": 96,
     "transferBudget": 202500000,
     "wageBudget": 486000000,
     "competitionId": "competition:eng-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#95BFE5"
     },
     "logo": "/assets/clubs/eng-aston-villa.svg",
-    "reputation": 88,
+    "reputation": 89,
     "transferBudget": 144400000,
     "wageBudget": 346600000,
     "competitionId": "competition:eng-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eng-bournemouth.svg",
-    "reputation": 77,
+    "reputation": 78,
     "transferBudget": 72900000,
     "wageBudget": 175000000,
     "competitionId": "competition:eng-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-brentford.svg",
-    "reputation": 79,
+    "reputation": 80,
     "transferBudget": 84100000,
     "wageBudget": 201800000,
     "competitionId": "competition:eng-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-brighton.svg",
-    "reputation": 81,
+    "reputation": 82,
     "transferBudget": 96100000,
     "wageBudget": 230600000,
     "competitionId": "competition:eng-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#99D6EA"
     },
     "logo": "/assets/clubs/eng-burnley.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 48400000,
     "wageBudget": 116200000,
     "competitionId": "competition:eng-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-chelsea.svg",
-    "reputation": 92,
+    "reputation": 93,
     "transferBudget": 176400000,
     "wageBudget": 423400000,
     "competitionId": "competition:eng-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#C4122E"
     },
     "logo": "/assets/clubs/eng-crystal-palace.svg",
-    "reputation": 80,
+    "reputation": 81,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:eng-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-everton.svg",
-    "reputation": 83,
+    "reputation": 84,
     "transferBudget": 108900000,
     "wageBudget": 261400000,
     "competitionId": "competition:eng-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eng-fulham.svg",
-    "reputation": 78,
+    "reputation": 79,
     "transferBudget": 78400000,
     "wageBudget": 188200000,
     "competitionId": "competition:eng-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFCD00"
     },
     "logo": "/assets/clubs/eng-leeds-united.svg",
-    "reputation": 80,
+    "reputation": 81,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:eng-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-liverpool.svg",
-    "reputation": 96,
+    "reputation": 97,
     "transferBudget": 211600000,
     "wageBudget": 507800000,
     "competitionId": "competition:eng-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-manchester-city.svg",
-    "reputation": 96,
+    "reputation": 97,
     "transferBudget": 211600000,
     "wageBudget": 507800000,
     "competitionId": "competition:eng-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#FBE122"
     },
     "logo": "/assets/clubs/eng-manchester-united.svg",
-    "reputation": 94,
+    "reputation": 95,
     "transferBudget": 193600000,
     "wageBudget": 464600000,
     "competitionId": "competition:eng-premier-league",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-newcastle-united.svg",
-    "reputation": 89,
+    "reputation": 90,
     "transferBudget": 152100000,
     "wageBudget": 365000000,
     "competitionId": "competition:eng-premier-league",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-nottingham-forest.svg",
-    "reputation": 81,
+    "reputation": 82,
     "transferBudget": 96100000,
     "wageBudget": 230600000,
     "competitionId": "competition:eng-premier-league",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-sunderland.svg",
-    "reputation": 75,
+    "reputation": 76,
     "transferBudget": 62500000,
     "wageBudget": 150000000,
     "competitionId": "competition:eng-premier-league",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eng-tottenham-hotspur.svg",
-    "reputation": 90,
+    "reputation": 91,
     "transferBudget": 160000000,
     "wageBudget": 384000000,
     "competitionId": "competition:eng-premier-league",
@@ -391,7 +391,7 @@
       "secondary": "#1BB1E7"
     },
     "logo": "/assets/clubs/eng-west-ham-united.svg",
-    "reputation": 83,
+    "reputation": 84,
     "transferBudget": 108900000,
     "wageBudget": 261400000,
     "competitionId": "competition:eng-premier-league",
@@ -412,7 +412,7 @@
       "secondary": "#231F20"
     },
     "logo": "/assets/clubs/eng-wolverhampton-wanderers.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 67600000,
     "wageBudget": 162200000,
     "competitionId": "competition:eng-premier-league",

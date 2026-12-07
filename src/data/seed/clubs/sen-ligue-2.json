@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sen-as-douanes-dakar.svg",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 190000,
     "wageBudget": 640000,
     "competitionId": "competition:sen-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sen-jeanne-darc.png",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 185000,
     "wageBudget": 630000,
     "competitionId": "competition:sen-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sen-us-ouakam.jpg",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 185000,
     "wageBudget": 625000,
     "competitionId": "competition:sen-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sen-niarry-tally.png",
-    "reputation": 49,
+    "reputation": 45,
     "transferBudget": 175000,
     "wageBudget": 600000,
     "competitionId": "competition:sen-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sen-mbour-petite-cote.jpg",
-    "reputation": 49,
+    "reputation": 45,
     "transferBudget": 175000,
     "wageBudget": 600000,
     "competitionId": "competition:sen-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sen-asc-port-autonome.svg",
-    "reputation": 48,
+    "reputation": 42,
     "transferBudget": 165000,
     "wageBudget": 580000,
     "competitionId": "competition:sen-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sen-cneps-excellence.svg",
-    "reputation": 48,
+    "reputation": 42,
     "transferBudget": 165000,
     "wageBudget": 575000,
     "competitionId": "competition:sen-ligue-2",

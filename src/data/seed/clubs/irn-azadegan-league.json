@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-saipa-tehran.svg",
-    "reputation": 58,
+    "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:irn-azadegan-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-fajr-sepasi-shiraz.png",
-    "reputation": 57,
+    "reputation": 59,
     "transferBudget": 1050000,
     "wageBudget": 2400000,
     "competitionId": "competition:irn-azadegan-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-chadormalou-ardakan.png",
-    "reputation": 56,
+    "reputation": 57,
     "transferBudget": 1000000,
     "wageBudget": 2300000,
     "competitionId": "competition:irn-azadegan-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/irn-kheybar-khorramabad.svg",
-    "reputation": 55,
+    "reputation": 56,
     "transferBudget": 980000,
     "wageBudget": 2250000,
     "competitionId": "competition:irn-azadegan-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/irn-pars-jonoubi-jam.png",
-    "reputation": 52,
+    "reputation": 51,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:irn-azadegan-league",
@@ -160,7 +160,7 @@
       "secondary": "#0000FF"
     },
     "logo": "/assets/clubs/irn-naft-masjed-soleyman.png",
-    "reputation": 52,
+    "reputation": 51,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:irn-azadegan-league",

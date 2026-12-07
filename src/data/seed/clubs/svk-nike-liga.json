@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-slovan-bratislava.svg",
-    "reputation": 70,
+    "reputation": 69,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:svk-nike-liga",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/svk-spartak-trnava.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:svk-nike-liga",
@@ -55,7 +55,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/svk-zilina.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:svk-nike-liga",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/svk-dac-dunajska-streda.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:svk-nike-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-ruzomberok.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:svk-nike-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-trencin.svg",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 1100000,
     "wageBudget": 2600000,
     "competitionId": "competition:svk-nike-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/svk-podbrezova.svg",
-    "reputation": 57,
+    "reputation": 55,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:svk-nike-liga",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/svk-kosice.svg",
-    "reputation": 58,
+    "reputation": 56,
     "transferBudget": 1100000,
     "wageBudget": 2600000,
     "competitionId": "competition:svk-nike-liga",

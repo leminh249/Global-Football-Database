@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-zrinjski.svg",
-    "reputation": 66,
+    "reputation": 63,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bih-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/bih-borac-banja-luka.svg",
-    "reputation": 64,
+    "reputation": 61,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:bih-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-sarajevo.svg",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:bih-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-zeljeznicar.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:bih-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-velez-mostar.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:bih-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-siroki-brijeg.png",
-    "reputation": 57,
+    "reputation": 56,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:bih-premier-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-grenades.jpg",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 295000,
     "wageBudget": 735000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-all-saints-united.jpg",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 270000,
     "wageBudget": 690000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-old-road.png",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 235000,
     "wageBudget": 590000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/atg-hoppers.svg",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 210000,
     "wageBudget": 540000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-pigotts-bullets.svg",
-    "reputation": 37,
+    "reputation": 33,
     "transferBudget": 185000,
     "wageBudget": 465000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-green-city.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 165000,
     "wageBudget": 420000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-parham.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 155000,
     "wageBudget": 395000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-five-islands.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 145000,
     "wageBudget": 370000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/atg-sap.svg",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 140000,
     "wageBudget": 345000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/atg-ottos-rangers.png",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 130000,
     "wageBudget": 320000,
     "competitionId": "competition:atg-antigua-barbuda-premier-division",

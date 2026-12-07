@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/can-vaughan-azzurri.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 320000,
     "wageBudget": 1200000,
     "competitionId": "competition:can-league1-canada",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/can-simcoe-county-rovers.png",
-    "reputation": 49,
+    "reputation": 46,
     "transferBudget": 300000,
     "wageBudget": 1120000,
     "competitionId": "competition:can-league1-canada",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/can-tss-fc-rovers.jpg",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 320000,
     "wageBudget": 1180000,
     "competitionId": "competition:can-league1-canada",
@@ -76,7 +76,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/can-cs-saint-laurent.png",
-    "reputation": 51,
+    "reputation": 55,
     "transferBudget": 340000,
     "wageBudget": 1250000,
     "competitionId": "competition:can-league1-canada",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/can-as-blainville.jpg",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 310000,
     "wageBudget": 1160000,
     "competitionId": "competition:can-league1-canada",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/can-fc-laval.png",
-    "reputation": 49,
+    "reputation": 46,
     "transferBudget": 290000,
     "wageBudget": 1100000,
     "competitionId": "competition:can-league1-canada",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/can-scrosoppi-fc.png",
-    "reputation": 49,
+    "reputation": 46,
     "transferBudget": 295000,
     "wageBudget": 1100000,
     "competitionId": "competition:can-league1-canada",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/can-calgary-foothills.png",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 310000,
     "wageBudget": 1150000,
     "competitionId": "competition:can-league1-canada",

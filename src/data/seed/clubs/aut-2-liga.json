@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-admira-wacker.svg",
-    "reputation": 61,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:aut-2-liga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-ask-voitsberg.svg",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 1000000,
     "wageBudget": 2000000,
     "competitionId": "competition:aut-2-liga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-floridsdorfer-ac.svg",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 1200000,
     "wageBudget": 2600000,
     "competitionId": "competition:aut-2-liga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-austria-lustenau.svg",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 1400000,
     "wageBudget": 3000000,
     "competitionId": "competition:aut-2-liga",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/aut-skn-st-polten.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 2800000,
     "competitionId": "competition:aut-2-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-sku-amstetten.png",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 1000000,
     "wageBudget": 2200000,
     "competitionId": "competition:aut-2-liga",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aut-sv-ried.svg",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1700000,
     "wageBudget": 4000000,
     "competitionId": "competition:aut-2-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-sv-stripfing.png",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 1000000,
     "wageBudget": 2000000,
     "competitionId": "competition:aut-2-liga",

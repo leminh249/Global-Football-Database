@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-excelsior.png",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 150000,
     "wageBudget": 320000,
     "competitionId": "competition:tah-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-olympique-de-mahina.png",
-    "reputation": 37,
+    "reputation": 27,
     "transferBudget": 120000,
     "wageBudget": 280000,
     "competitionId": "competition:tah-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-mataiea.jpg",
-    "reputation": 38,
+    "reputation": 28,
     "transferBudget": 130000,
     "wageBudget": 300000,
     "competitionId": "competition:tah-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-taiarapu.png",
-    "reputation": 39,
+    "reputation": 30,
     "transferBudget": 140000,
     "wageBudget": 310000,
     "competitionId": "competition:tah-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-papenoo.jpg",
-    "reputation": 36,
+    "reputation": 25,
     "transferBudget": 110000,
     "wageBudget": 260000,
     "competitionId": "competition:tah-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-papara.jpg",
-    "reputation": 36,
+    "reputation": 25,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:tah-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-temanava.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 160000,
     "wageBudget": 340000,
     "competitionId": "competition:tah-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tah-as-arue.jpg",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 150000,
     "wageBudget": 330000,
     "competitionId": "competition:tah-ligue-2",

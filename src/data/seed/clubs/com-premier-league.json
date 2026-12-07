@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-us-zilimadjou.svg",
-    "reputation": 56,
+    "reputation": 44,
     "transferBudget": 1120000,
     "wageBudget": 2800000,
     "competitionId": "competition:com-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-fomboni.svg",
-    "reputation": 53,
+    "reputation": 42,
     "transferBudget": 1000000,
     "wageBudget": 2500000,
     "competitionId": "competition:com-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/com-volcan-club-de-moroni.png",
-    "reputation": 52,
+    "reputation": 41,
     "transferBudget": 920000,
     "wageBudget": 2300000,
     "competitionId": "competition:com-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-coin-nord.png",
-    "reputation": 51,
+    "reputation": 40,
     "transferBudget": 840000,
     "wageBudget": 2100000,
     "competitionId": "competition:com-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-elan-club-de-mitsoudje.png",
-    "reputation": 51,
+    "reputation": 40,
     "transferBudget": 785000,
     "wageBudget": 1960000,
     "competitionId": "competition:com-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-djabal-club-diconi.webp",
-    "reputation": 50,
+    "reputation": 40,
     "transferBudget": 735000,
     "wageBudget": 1840000,
     "competitionId": "competition:com-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-ngaya-club-de-mde.png",
-    "reputation": 49,
+    "reputation": 39,
     "transferBudget": 685000,
     "wageBudget": 1720000,
     "competitionId": "competition:com-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-komorozine-de-domoni.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 640000,
     "wageBudget": 1600000,
     "competitionId": "competition:com-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/com-etoile-dor-mirontsy.svg",
-    "reputation": 47,
+    "reputation": 37,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:com-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-apache-club.png",
-    "reputation": 46,
+    "reputation": 37,
     "transferBudget": 560000,
     "wageBudget": 1400000,
     "competitionId": "competition:com-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-ajs-mutsamudu.jpg",
-    "reputation": 45,
+    "reputation": 36,
     "transferBudget": 520000,
     "wageBudget": 1300000,
     "competitionId": "competition:com-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/com-ngazi-sport.png",
-    "reputation": 45,
+    "reputation": 36,
     "transferBudget": 480000,
     "wageBudget": 1200000,
     "competitionId": "competition:com-premier-league",

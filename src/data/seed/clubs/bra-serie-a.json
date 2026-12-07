@@ -118,7 +118,7 @@
       "secondary": "#00613C"
     },
     "logo": "/assets/clubs/bra-fluminense.svg",
-    "reputation": 79,
+    "reputation": 80,
     "transferBudget": 15000000,
     "wageBudget": 32000000,
     "competitionId": "competition:bra-serie-a",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-internacional.svg",
-    "reputation": 79,
+    "reputation": 80,
     "transferBudget": 15000000,
     "wageBudget": 32000000,
     "competitionId": "competition:bra-serie-a",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-gremio.svg",
-    "reputation": 79,
+    "reputation": 80,
     "transferBudget": 15000000,
     "wageBudget": 32000000,
     "competitionId": "competition:bra-serie-a",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-corinthians.svg",
-    "reputation": 79,
+    "reputation": 80,
     "transferBudget": 15000000,
     "wageBudget": 32000000,
     "competitionId": "competition:bra-serie-a",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-cruzeiro.svg",
-    "reputation": 78,
+    "reputation": 79,
     "transferBudget": 13000000,
     "wageBudget": 28000000,
     "competitionId": "competition:bra-serie-a",
@@ -223,7 +223,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/bra-fortaleza.svg",
-    "reputation": 77,
+    "reputation": 78,
     "transferBudget": 11000000,
     "wageBudget": 25000000,
     "competitionId": "competition:bra-serie-a",
@@ -244,7 +244,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/bra-bahia.svg",
-    "reputation": 77,
+    "reputation": 78,
     "transferBudget": 14000000,
     "wageBudget": 28000000,
     "competitionId": "competition:bra-serie-a",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-athletico-paranaense.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 9000000,
     "wageBudget": 22000000,
     "competitionId": "competition:bra-serie-a",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-vasco-da-gama.svg",
-    "reputation": 75,
+    "reputation": 76,
     "transferBudget": 8000000,
     "wageBudget": 20000000,
     "competitionId": "competition:bra-serie-a",
@@ -307,7 +307,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/bra-red-bull-bragantino.svg",
-    "reputation": 74,
+    "reputation": 75,
     "transferBudget": 10000000,
     "wageBudget": 20000000,
     "competitionId": "competition:bra-serie-a",
@@ -328,7 +328,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/bra-cuiaba.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:bra-serie-a",
@@ -349,7 +349,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bra-juventude.svg",
-    "reputation": 67,
+    "reputation": 69,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:bra-serie-a",
@@ -370,7 +370,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-vitoria.svg",
-    "reputation": 67,
+    "reputation": 69,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:bra-serie-a",
@@ -391,7 +391,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-criciuma.svg",
-    "reputation": 65,
+    "reputation": 67,
     "transferBudget": 2200000,
     "wageBudget": 5500000,
     "competitionId": "competition:bra-serie-a",
@@ -412,7 +412,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bra-atletico-goianiense.svg",
-    "reputation": 64,
+    "reputation": 66,
     "transferBudget": 1800000,
     "wageBudget": 5000000,
     "competitionId": "competition:bra-serie-a",

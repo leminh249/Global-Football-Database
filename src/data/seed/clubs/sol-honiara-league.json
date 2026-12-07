@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-malaita-kingz.png",
-    "reputation": 33,
+    "reputation": 29,
     "transferBudget": 10000,
     "wageBudget": 50000,
     "competitionId": "competition:sol-honiara-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-western-united-sol.svg",
-    "reputation": 33,
+    "reputation": 29,
     "transferBudget": 10000,
     "wageBudget": 50000,
     "competitionId": "competition:sol-honiara-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-hana-fc.png",
-    "reputation": 32,
+    "reputation": 25,
     "transferBudget": 9500,
     "wageBudget": 48000,
     "competitionId": "competition:sol-honiara-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-koloale-fc.svg",
-    "reputation": 34,
+    "reputation": 33,
     "transferBudget": 11000,
     "wageBudget": 54000,
     "competitionId": "competition:sol-honiara-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-southern-united-sol.svg",
-    "reputation": 32,
+    "reputation": 25,
     "transferBudget": 9500,
     "wageBudget": 47000,
     "competitionId": "competition:sol-honiara-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-isabel-united.svg",
-    "reputation": 33,
+    "reputation": 29,
     "transferBudget": 10000,
     "wageBudget": 49000,
     "competitionId": "competition:sol-honiara-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sol-honiara-city.svg",
-    "reputation": 32,
+    "reputation": 25,
     "transferBudget": 9500,
     "wageBudget": 48000,
     "competitionId": "competition:sol-honiara-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sol-makuru-fc.svg",
-    "reputation": 33,
+    "reputation": 29,
     "transferBudget": 10000,
     "wageBudget": 50000,
     "competitionId": "competition:sol-honiara-league",

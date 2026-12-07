@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-slingerz.png",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 265000,
     "wageBudget": 660000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/guy-guyana-defence-force.svg",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 250000,
     "wageBudget": 625000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-fruta-conquerors.png",
-    "reputation": 44,
+    "reputation": 37,
     "transferBudget": 210000,
     "wageBudget": 530000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/guy-western-tigers.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 200000,
     "wageBudget": 495000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-buxton-united.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 180000,
     "wageBudget": 450000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-den-amstel.png",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 165000,
     "wageBudget": 430000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -139,7 +139,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/guy-milerock.svg",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 165000,
     "wageBudget": 420000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-santos-guyana.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 160000,
     "wageBudget": 410000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-victoria-kings.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 145000,
     "wageBudget": 395000,
     "competitionId": "competition:guy-gff-elite-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/guy-guyana-police-force.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 145000,
     "wageBudget": 395000,
     "competitionId": "competition:guy-gff-elite-league",

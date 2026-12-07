@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bru-kasuka-fc.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 105000,
     "wageBudget": 245000,
     "competitionId": "competition:bru-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bru-dpmm-fc.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 110000,
     "wageBudget": 255000,
     "competitionId": "competition:bru-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bru-indera-sc.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 95000,
     "wageBudget": 220000,
     "competitionId": "competition:bru-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bru-kota-ranger.png",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:bru-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bru-ms-abdb.svg",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:bru-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bru-ms-ppdb.svg",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:bru-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bru-wijaya-fc.png",
-    "reputation": 31,
+    "reputation": 28,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:bru-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bru-kuala-belait-fc.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:bru-super-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bru-panchor-murai.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:bru-super-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bru-jerudong-fc.png",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:bru-super-league",

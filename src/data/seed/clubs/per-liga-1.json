@@ -13,7 +13,7 @@
       "secondary": "#800000"
     },
     "logo": "/assets/clubs/per-universitario.svg",
-    "reputation": 72,
+    "reputation": 69,
     "transferBudget": 5500000,
     "wageBudget": 11500000,
     "competitionId": "competition:per-liga-1",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-alianza-lima.svg",
-    "reputation": 71,
+    "reputation": 68,
     "transferBudget": 5000000,
     "wageBudget": 10500000,
     "competitionId": "competition:per-liga-1",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-sporting-cristal.svg",
-    "reputation": 70,
+    "reputation": 67,
     "transferBudget": 4500000,
     "wageBudget": 9500000,
     "competitionId": "competition:per-liga-1",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/per-melgar.svg",
-    "reputation": 68,
+    "reputation": 65,
     "transferBudget": 3500000,
     "wageBudget": 7500000,
     "competitionId": "competition:per-liga-1",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/per-cusco-fc.svg",
-    "reputation": 64,
+    "reputation": 61,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:per-liga-1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-cienciano.png",
-    "reputation": 65,
+    "reputation": 62,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:per-liga-1",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-adt.svg",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:per-liga-1",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-deportivo-garcilaso.svg",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:per-liga-1",
@@ -181,7 +181,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/per-sport-huancayo.svg",
-    "reputation": 63,
+    "reputation": 60,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:per-liga-1",
@@ -202,7 +202,7 @@
       "secondary": "#FF8000"
     },
     "logo": "/assets/clubs/per-universidad-cesar-vallejo.png",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:per-liga-1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/per-utc.svg",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2500000,
     "competitionId": "competition:per-liga-1",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/per-sport-boys.svg",
-    "reputation": 61,
+    "reputation": 58,
     "transferBudget": 1000000,
     "wageBudget": 2800000,
     "competitionId": "competition:per-liga-1",

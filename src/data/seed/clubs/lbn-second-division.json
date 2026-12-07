@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-tripoli-sc.png",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 280000,
     "wageBudget": 700000,
     "competitionId": "competition:lbn-second-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-sagesse-sc.png",
-    "reputation": 46,
+    "reputation": 38,
     "transferBudget": 285000,
     "wageBudget": 710000,
     "competitionId": "competition:lbn-second-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-akhaa-ahli-aley.png",
-    "reputation": 45,
+    "reputation": 34,
     "transferBudget": 270000,
     "wageBudget": 680000,
     "competitionId": "competition:lbn-second-division",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/lbn-shabab-al-ghazieh.png",
-    "reputation": 45,
+    "reputation": 34,
     "transferBudget": 265000,
     "wageBudget": 670000,
     "competitionId": "competition:lbn-second-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-al-mabarrah.png",
-    "reputation": 45,
+    "reputation": 34,
     "transferBudget": 260000,
     "wageBudget": 660000,
     "competitionId": "competition:lbn-second-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-salam-zgharta.png",
-    "reputation": 45,
+    "reputation": 34,
     "transferBudget": 265000,
     "wageBudget": 670000,
     "competitionId": "competition:lbn-second-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/lbn-homenmen-beirut.svg",
-    "reputation": 44,
+    "reputation": 29,
     "transferBudget": 250000,
     "wageBudget": 640000,
     "competitionId": "competition:lbn-second-division",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/lbn-homenetmen-beirut.png",
-    "reputation": 44,
+    "reputation": 29,
     "transferBudget": 250000,
     "wageBudget": 640000,
     "competitionId": "competition:lbn-second-division",

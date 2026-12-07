@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-fc-lahti.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 740000,
     "wageBudget": 1750000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-tps-turku.svg",
-    "reputation": 54,
+    "reputation": 48,
     "transferBudget": 700000,
     "wageBudget": 1680000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-ac-oulu.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 730000,
     "wageBudget": 1720000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-ifk-mariehamn.svg",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 720000,
     "wageBudget": 1700000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-ktp-kotka.svg",
-    "reputation": 54,
+    "reputation": 48,
     "transferBudget": 680000,
     "wageBudget": 1640000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-ff-jaro.svg",
-    "reputation": 53,
+    "reputation": 43,
     "transferBudget": 650000,
     "wageBudget": 1580000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-ekenas-if.svg",
-    "reputation": 53,
+    "reputation": 43,
     "transferBudget": 640000,
     "wageBudget": 1550000,
     "competitionId": "competition:fin-ykkosliiga",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/fin-if-gnistan.svg",
-    "reputation": 54,
+    "reputation": 48,
     "transferBudget": 690000,
     "wageBudget": 1650000,
     "competitionId": "competition:fin-ykkosliiga",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-fc-nouadhibou.png",
-    "reputation": 56,
+    "reputation": 43,
     "transferBudget": 1120000,
     "wageBudget": 2800000,
     "competitionId": "competition:mtn-super-d1",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mtn-fc-tevragh-zeina.png",
-    "reputation": 55,
+    "reputation": 42,
     "transferBudget": 1040000,
     "wageBudget": 2600000,
     "competitionId": "competition:mtn-super-d1",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-as-douanes-mauritania.png",
-    "reputation": 53,
+    "reputation": 41,
     "transferBudget": 960000,
     "wageBudget": 2400000,
     "competitionId": "competition:mtn-super-d1",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-asac-concorde.png",
-    "reputation": 52,
+    "reputation": 40,
     "transferBudget": 880000,
     "wageBudget": 2200000,
     "competitionId": "competition:mtn-super-d1",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-asc-snim.svg",
-    "reputation": 51,
+    "reputation": 39,
     "transferBudget": 815000,
     "wageBudget": 2040000,
     "competitionId": "competition:mtn-super-d1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-as-garde-nationale.png",
-    "reputation": 51,
+    "reputation": 39,
     "transferBudget": 760000,
     "wageBudget": 1900000,
     "competitionId": "competition:mtn-super-d1",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-nouakchott-kings.png",
-    "reputation": 50,
+    "reputation": 39,
     "transferBudget": 710000,
     "wageBudget": 1780000,
     "competitionId": "competition:mtn-super-d1",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-acs-ksar.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 665000,
     "wageBudget": 1660000,
     "competitionId": "competition:mtn-super-d1",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-asc-police.svg",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 625000,
     "wageBudget": 1560000,
     "competitionId": "competition:mtn-super-d1",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-chemal.svg",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 585000,
     "wageBudget": 1460000,
     "competitionId": "competition:mtn-super-d1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mtn-adk-moderne-kaedi.svg",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 545000,
     "wageBudget": 1360000,
     "competitionId": "competition:mtn-super-d1",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mtn-asc-mauritel-mobile.png",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 505000,
     "wageBudget": 1260000,
     "competitionId": "competition:mtn-super-d1",

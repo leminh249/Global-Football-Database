@@ -5,7 +5,7 @@ import {
   SQUAD_SIZE,
 } from '../../domain/constants';
 import { getAge } from '../../domain/format';
-import { getOverallRating } from '../../domain/ratings';
+import { expectedReputationForOverall, getOverallRating } from '../../domain/ratings';
 import { currentSeason, getClubHistorySeasonId } from '../../domain/selectors';
 import type {
   Club,
@@ -256,7 +256,7 @@ function minimumDestinationReputation(
   seller: Club | undefined,
   recentSeasonIds: ReadonlySet<string>,
 ): number {
-  const abilityFloor = rating - MAX_PLAYER_REPUTATION_GAP;
+  const abilityFloor = expectedReputationForOverall(rating) - MAX_PLAYER_REPUTATION_GAP;
   if (!seller) return abilityFloor;
   let appearances = player.seasonStats.appearances;
   // Season rollover clears live stats; the latest club season still reflects the player's role.
@@ -304,7 +304,7 @@ function loanFitWeight(
   if (countryWeight <= 0) return 0;
 
   const fitnessFactor = 0.3 + 0.7 * (Math.max(0, Math.min(100, player.fitness)) / 100);
-  const ovrFactor = Math.max(0.2, 1 - Math.abs(getOverallRating(player) - borrower.reputation) / 45);
+  const ovrFactor = Math.max(0.2, 1 - Math.abs(expectedReputationForOverall(getOverallRating(player)) - borrower.reputation) / 45);
   const formFactor = 0.8 + 0.4 * (Math.max(0, Math.min(10, player.form)) / 10);
   // Favour fringe players, but keep in-form starters available too.
   const fringeFactor = 1 / (1 + player.seasonStats.appearances * 0.1);

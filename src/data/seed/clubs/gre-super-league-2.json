@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-pas-giannina.png",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:gre-super-league-2",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-iraklis.svg",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 1050000,
     "wageBudget": 2400000,
     "competitionId": "competition:gre-super-league-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-kalamata.svg",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 980000,
     "wageBudget": 2250000,
     "competitionId": "competition:gre-super-league-2",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gre-panionios.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 1020000,
     "wageBudget": 2350000,
     "competitionId": "competition:gre-super-league-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-chania.png",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 880000,
     "wageBudget": 2050000,
     "competitionId": "competition:gre-super-league-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-egaleo.png",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:gre-super-league-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gre-niki-volos.png",
-    "reputation": 57,
+    "reputation": 53,
     "transferBudget": 900000,
     "wageBudget": 2100000,
     "competitionId": "competition:gre-super-league-2",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gre-panachaiki.png",
-    "reputation": 57,
+    "reputation": 53,
     "transferBudget": 920000,
     "wageBudget": 2150000,
     "competitionId": "competition:gre-super-league-2",

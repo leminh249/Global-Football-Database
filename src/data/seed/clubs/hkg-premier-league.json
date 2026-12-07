@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-kitchee.svg",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 765000,
     "wageBudget": 1770000,
     "competitionId": "competition:hkg-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-eastern.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 590000,
     "wageBudget": 1415000,
     "competitionId": "competition:hkg-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hkg-lee-man.svg",
-    "reputation": 45,
+    "reputation": 38,
     "transferBudget": 560000,
     "wageBudget": 1355000,
     "competitionId": "competition:hkg-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-tai-po.svg",
-    "reputation": 43,
+    "reputation": 37,
     "transferBudget": 485000,
     "wageBudget": 1180000,
     "competitionId": "competition:hkg-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-rangers.svg",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 415000,
     "wageBudget": 1005000,
     "competitionId": "competition:hkg-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-southern.svg",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 385000,
     "wageBudget": 945000,
     "competitionId": "competition:hkg-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-north-district.svg",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 325000,
     "wageBudget": 795000,
     "competitionId": "competition:hkg-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-kowloon-city.svg",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 295000,
     "wageBudget": 740000,
     "competitionId": "competition:hkg-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hkg-eastern-district.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 285000,
     "wageBudget": 710000,
     "competitionId": "competition:hkg-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hkg-hkfc.svg",
-    "reputation": 37,
+    "reputation": 33,
     "transferBudget": 265000,
     "wageBudget": 650000,
     "competitionId": "competition:hkg-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hkg-sha-tin.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 250000,
     "wageBudget": 620000,
     "competitionId": "competition:hkg-premier-league",

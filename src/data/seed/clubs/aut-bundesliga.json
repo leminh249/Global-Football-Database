@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-red-bull-salzburg.svg",
-    "reputation": 79,
+    "reputation": 76,
     "transferBudget": 15000000,
     "wageBudget": 30000000,
     "competitionId": "competition:aut-bundesliga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-sturm-graz.svg",
-    "reputation": 76,
+    "reputation": 73,
     "transferBudget": 10000000,
     "wageBudget": 20000000,
     "competitionId": "competition:aut-bundesliga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-lask.svg",
-    "reputation": 74,
+    "reputation": 72,
     "transferBudget": 7000000,
     "wageBudget": 15000000,
     "competitionId": "competition:aut-bundesliga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-rapid-wien.svg",
-    "reputation": 74,
+    "reputation": 72,
     "transferBudget": 7000000,
     "wageBudget": 15000000,
     "competitionId": "competition:aut-bundesliga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-austria-wien.svg",
-    "reputation": 72,
+    "reputation": 70,
     "transferBudget": 5000000,
     "wageBudget": 11000000,
     "competitionId": "competition:aut-bundesliga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-wolfsberger-ac.svg",
-    "reputation": 68,
+    "reputation": 66,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:aut-bundesliga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-hartberg.svg",
-    "reputation": 66,
+    "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:aut-bundesliga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-austria-klagenfurt.svg",
-    "reputation": 65,
+    "reputation": 64,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:aut-bundesliga",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/aut-rheindorf-altach.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1500000,
     "wageBudget": 4000000,
     "competitionId": "competition:aut-bundesliga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-wsg-tirol.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:aut-bundesliga",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-blau-weiss-linz.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:aut-bundesliga",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aut-grazer-ak.svg",
-    "reputation": 64,
+    "reputation": 63,
     "transferBudget": 1500000,
     "wageBudget": 4000000,
     "competitionId": "competition:aut-bundesliga",

@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/png-eastern-stars-png.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 42000,
     "wageBudget": 108000,
     "competitionId": "competition:png-premier-conference",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/png-besta-png-united.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 41000,
     "wageBudget": 106000,
     "competitionId": "competition:png-premier-conference",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-rapatona-fc.png",
-    "reputation": 31,
+    "reputation": 25,
     "transferBudget": 39000,
     "wageBudget": 102000,
     "competitionId": "competition:png-premier-conference",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/png-vitiaz-united.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 42000,
     "wageBudget": 108000,
     "competitionId": "competition:png-premier-conference",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-star-mountain.svg",
-    "reputation": 31,
+    "reputation": 25,
     "transferBudget": 40000,
     "wageBudget": 104000,
     "competitionId": "competition:png-premier-conference",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-tusbab-stallions.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 41000,
     "wageBudget": 106000,
     "competitionId": "competition:png-premier-conference",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/png-university-inter.png",
-    "reputation": 31,
+    "reputation": 25,
     "transferBudget": 38000,
     "wageBudget": 100000,
     "competitionId": "competition:png-premier-conference",

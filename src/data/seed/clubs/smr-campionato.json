@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-tre-fiori.png",
-    "reputation": 36,
+    "reputation": 34,
     "transferBudget": 110000,
     "wageBudget": 245000,
     "competitionId": "competition:smr-campionato",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-virtus.svg",
-    "reputation": 35,
+    "reputation": 33,
     "transferBudget": 105000,
     "wageBudget": 230000,
     "competitionId": "competition:smr-campionato",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-tre-penne.png",
-    "reputation": 35,
+    "reputation": 33,
     "transferBudget": 95000,
     "wageBudget": 220000,
     "competitionId": "competition:smr-campionato",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-la-fiorita.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 90000,
     "wageBudget": 205000,
     "competitionId": "competition:smr-campionato",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-folgore-falciano.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:smr-campionato",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-domagnano.png",
-    "reputation": 33,
+    "reputation": 31,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:smr-campionato",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-fiorentino.png",
-    "reputation": 32,
+    "reputation": 30,
     "transferBudget": 60000,
     "wageBudget": 135000,
     "competitionId": "competition:smr-campionato",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-cosmos.png",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:smr-campionato",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-juvenes-dogana.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 50000,
     "wageBudget": 125000,
     "competitionId": "competition:smr-campionato",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-libertas.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:smr-campionato",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-pennarossa.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 45000,
     "wageBudget": 105000,
     "competitionId": "competition:smr-campionato",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-san-giovanni.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 40000,
     "wageBudget": 95000,
     "competitionId": "competition:smr-campionato",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-faetano.png",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 40000,
     "wageBudget": 90000,
     "competitionId": "competition:smr-campionato",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/smr-cailungo.png",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 35000,
     "wageBudget": 80000,
     "competitionId": "competition:smr-campionato",

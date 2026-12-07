@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-kaya-iloilo.png",
-    "reputation": 48,
+    "reputation": 41,
     "transferBudget": 725000,
     "wageBudget": 1715000,
     "competitionId": "competition:phi-pfl",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-manila-digger.png",
-    "reputation": 47,
+    "reputation": 40,
     "transferBudget": 690000,
     "wageBudget": 1650000,
     "competitionId": "competition:phi-pfl",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/phi-dynamic-herb-cebu.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 595000,
     "wageBudget": 1450000,
     "competitionId": "competition:phi-pfl",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-stallion-laguna.png",
-    "reputation": 45,
+    "reputation": 39,
     "transferBudget": 560000,
     "wageBudget": 1385000,
     "competitionId": "competition:phi-pfl",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-aguilas-umak.png",
-    "reputation": 44,
+    "reputation": 38,
     "transferBudget": 530000,
     "wageBudget": 1320000,
     "competitionId": "competition:phi-pfl",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/phi-maharlika.png",
-    "reputation": 42,
+    "reputation": 36,
     "transferBudget": 430000,
     "wageBudget": 1055000,
     "competitionId": "competition:phi-pfl",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-azkals-development.png",
-    "reputation": 41,
+    "reputation": 35,
     "transferBudget": 395000,
     "wageBudget": 990000,
     "competitionId": "competition:phi-pfl",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/phi-mendiola-1991.png",
-    "reputation": 40,
+    "reputation": 35,
     "transferBudget": 330000,
     "wageBudget": 825000,
     "competitionId": "competition:phi-pfl",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/phi-tuloy.png",
-    "reputation": 39,
+    "reputation": 34,
     "transferBudget": 305000,
     "wageBudget": 760000,
     "competitionId": "competition:phi-pfl",
@@ -202,7 +202,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/phi-philippine-army.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 290000,
     "wageBudget": 725000,
     "competitionId": "competition:phi-pfl",

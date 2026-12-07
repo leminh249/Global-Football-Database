@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-prishtina.svg",
-    "reputation": 68,
+    "reputation": 57,
     "transferBudget": 3900000,
     "wageBudget": 8600000,
     "competitionId": "competition:kos-superleague",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-ballkani.svg",
-    "reputation": 68,
+    "reputation": 57,
     "transferBudget": 3900000,
     "wageBudget": 8600000,
     "competitionId": "competition:kos-superleague",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-drita.svg",
-    "reputation": 66,
+    "reputation": 55,
     "transferBudget": 3800000,
     "wageBudget": 8300000,
     "competitionId": "competition:kos-superleague",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-gjilani.svg",
-    "reputation": 64,
+    "reputation": 54,
     "transferBudget": 3700000,
     "wageBudget": 8100000,
     "competitionId": "competition:kos-superleague",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/kos-llapi.svg",
-    "reputation": 63,
+    "reputation": 53,
     "transferBudget": 3600000,
     "wageBudget": 7900000,
     "competitionId": "competition:kos-superleague",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-feronikeli.svg",
-    "reputation": 62,
+    "reputation": 52,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:kos-superleague",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-dukagjini.svg",
-    "reputation": 60,
+    "reputation": 50,
     "transferBudget": 3400000,
     "wageBudget": 7500000,
     "competitionId": "competition:kos-superleague",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-malisheva.svg",
-    "reputation": 58,
+    "reputation": 49,
     "transferBudget": 3300000,
     "wageBudget": 7300000,
     "competitionId": "competition:kos-superleague",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-drenica.svg",
-    "reputation": 58,
+    "reputation": 49,
     "transferBudget": 3300000,
     "wageBudget": 7300000,
     "competitionId": "competition:kos-superleague",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/kos-vushtrria.svg",
-    "reputation": 56,
+    "reputation": 47,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:kos-superleague",

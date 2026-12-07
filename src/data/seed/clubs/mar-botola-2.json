@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-mouloudia-oujda.png",
-    "reputation": 63,
+    "reputation": 57,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:mar-botola-2",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/mar-youssoufia-berrechid.png",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:mar-botola-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-olympique-khouribga.png",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:mar-botola-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-kawkab-marrakech.png",
-    "reputation": 62,
+    "reputation": 55,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:mar-botola-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-kac-kenitra.svg",
-    "reputation": 61,
+    "reputation": 54,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:mar-botola-2",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-raja-beni-mellal.svg",
-    "reputation": 60,
+    "reputation": 52,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:mar-botola-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-stade-marocain.svg",
-    "reputation": 59,
+    "reputation": 50,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:mar-botola-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mar-racing-casablanca.png",
-    "reputation": 59,
+    "reputation": 50,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:mar-botola-2",

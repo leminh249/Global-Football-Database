@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jpn-vissel-kobe.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:jpn-j1-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jpn-sanfrecce-hiroshima.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 7000000,
     "wageBudget": 14000000,
     "competitionId": "competition:jpn-j1-league",
@@ -55,7 +55,7 @@
       "secondary": "#C5B358"
     },
     "logo": "/assets/clubs/jpn-machida-zelvia.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:jpn-j1-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jpn-gamba-osaka.svg",
-    "reputation": 69,
+    "reputation": 71,
     "transferBudget": 4500000,
     "wageBudget": 10000000,
     "competitionId": "competition:jpn-j1-league",
@@ -97,7 +97,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/jpn-kashima-antlers.svg",
-    "reputation": 70,
+    "reputation": 72,
     "transferBudget": 5500000,
     "wageBudget": 12000000,
     "competitionId": "competition:jpn-j1-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jpn-tokyo-verdy.svg",
-    "reputation": 64,
+    "reputation": 67,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:jpn-j1-league",
@@ -139,7 +139,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/jpn-fc-tokyo.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:jpn-j1-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jpn-kawasaki-frontale.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 7000000,
     "wageBudget": 14000000,
     "competitionId": "competition:jpn-j1-league",
@@ -181,7 +181,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/jpn-yokohama-f-marinos.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:jpn-j1-league",
@@ -202,7 +202,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/jpn-cerezo-osaka.svg",
-    "reputation": 67,
+    "reputation": 69,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:jpn-j1-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/jpn-nagoya-grampus.svg",
-    "reputation": 68,
+    "reputation": 70,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:jpn-j1-league",
@@ -244,7 +244,7 @@
       "secondary": "#C0C0C0"
     },
     "logo": "/assets/clubs/jpn-avispa-fukuoka.svg",
-    "reputation": 65,
+    "reputation": 68,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:jpn-j1-league",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jpn-urawa-red-diamonds.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 7000000,
     "wageBudget": 15000000,
     "competitionId": "competition:jpn-j1-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jpn-kyoto-sanga.svg",
-    "reputation": 61,
+    "reputation": 65,
     "transferBudget": 1200000,
     "wageBudget": 3500000,
     "competitionId": "competition:jpn-j1-league",
@@ -307,7 +307,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/jpn-shonan-bellmare.svg",
-    "reputation": 60,
+    "reputation": 64,
     "transferBudget": 1000000,
     "wageBudget": 3000000,
     "competitionId": "competition:jpn-j1-league",
@@ -328,7 +328,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/jpn-albirex-niigata.svg",
-    "reputation": 62,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 4000000,
     "competitionId": "competition:jpn-j1-league",
@@ -349,7 +349,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/jpn-kashiwa-reysol.svg",
-    "reputation": 64,
+    "reputation": 67,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:jpn-j1-league",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/jpn-jubilo-iwata.svg",
-    "reputation": 59,
+    "reputation": 63,
     "transferBudget": 900000,
     "wageBudget": 2800000,
     "competitionId": "competition:jpn-j1-league",

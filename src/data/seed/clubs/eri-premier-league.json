@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eri-red-sea-fc.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:eri-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eri-denden-fc.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 110000,
     "wageBudget": 260000,
     "competitionId": "competition:eri-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eri-al-tahrir-fc.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 100000,
     "wageBudget": 235000,
     "competitionId": "competition:eri-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/eri-asmara-brewery.png",
-    "reputation": 36,
+    "reputation": 29,
     "transferBudget": 95000,
     "wageBudget": 220000,
     "competitionId": "competition:eri-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/eri-adulis-club.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:eri-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/eri-mai-temenai.png",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:eri-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/eri-tesfa-fc.png",
-    "reputation": 33,
+    "reputation": 27,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:eri-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/eri-keren-fc.png",
-    "reputation": 32,
+    "reputation": 26,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:eri-premier-league",

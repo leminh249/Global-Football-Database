@@ -13,7 +13,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/tri-defence-force.png",
-    "reputation": 56,
+    "reputation": 45,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:tri-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-ac-port-of-spain.png",
-    "reputation": 55,
+    "reputation": 43,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:tri-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-police-fc-tri.png",
-    "reputation": 54,
+    "reputation": 42,
     "transferBudget": 480000,
     "wageBudget": 1200000,
     "competitionId": "competition:tri-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tri-club-sando.png",
-    "reputation": 54,
+    "reputation": 42,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:tri-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tri-central-fc.png",
-    "reputation": 53,
+    "reputation": 40,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:tri-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/tri-san-juan-jabloteh.svg",
-    "reputation": 53,
+    "reputation": 40,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:tri-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tri-caledonia-aia.png",
-    "reputation": 52,
+    "reputation": 39,
     "transferBudget": 350000,
     "wageBudget": 900000,
     "competitionId": "competition:tri-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/tri-point-fortin-civic.png",
-    "reputation": 51,
+    "reputation": 37,
     "transferBudget": 320000,
     "wageBudget": 800000,
     "competitionId": "competition:tri-premier-league",

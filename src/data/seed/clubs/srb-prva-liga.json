@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-vozdovac.png",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 1150000,
     "wageBudget": 2700000,
     "competitionId": "competition:srb-prva-liga",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/srb-macva-sabac.svg",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:srb-prva-liga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-borac-cacak.svg",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 980000,
     "wageBudget": 2350000,
     "competitionId": "competition:srb-prva-liga",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/srb-zemun.svg",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 960000,
     "wageBudget": 2300000,
     "competitionId": "competition:srb-prva-liga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-graficar-beograd.png",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 920000,
     "wageBudget": 2200000,
     "competitionId": "competition:srb-prva-liga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-indjija.svg",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 900000,
     "wageBudget": 2150000,
     "competitionId": "competition:srb-prva-liga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-smederevo-1924.png",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 900000,
     "wageBudget": 2150000,
     "competitionId": "competition:srb-prva-liga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/srb-ofk-vrsac.png",
-    "reputation": 56,
+    "reputation": 50,
     "transferBudget": 860000,
     "wageBudget": 2050000,
     "competitionId": "competition:srb-prva-liga",

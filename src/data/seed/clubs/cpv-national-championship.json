@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cpv-mindelense.png",
-    "reputation": 48,
+    "reputation": 47,
     "transferBudget": 280000,
     "wageBudget": 700000,
     "competitionId": "competition:cpv-national-championship",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cpv-derby.png",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 260000,
     "wageBudget": 650000,
     "competitionId": "competition:cpv-national-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cpv-academica-mindelo.svg",
-    "reputation": 47,
+    "reputation": 45,
     "transferBudget": 260000,
     "wageBudget": 650000,
     "competitionId": "competition:cpv-national-championship",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cpv-onze-unidos.png",
-    "reputation": 46,
+    "reputation": 43,
     "transferBudget": 240000,
     "wageBudget": 600000,
     "competitionId": "competition:cpv-national-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cpv-vulcanicos.svg",
-    "reputation": 45,
+    "reputation": 41,
     "transferBudget": 220000,
     "wageBudget": 550000,
     "competitionId": "competition:cpv-national-championship",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cpv-travadores.jpg",
-    "reputation": 45,
+    "reputation": 41,
     "transferBudget": 220000,
     "wageBudget": 550000,
     "competitionId": "competition:cpv-national-championship",

@@ -13,7 +13,7 @@
       "secondary": "#F5DE2D"
     },
     "logo": "/assets/clubs/rsa-baroka.svg",
-    "reputation": 50,
+    "reputation": 53,
     "transferBudget": 550000,
     "wageBudget": 1200000,
     "competitionId": "competition:rsa-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rsa-black-leopards.svg",
-    "reputation": 52,
+    "reputation": 55,
     "transferBudget": 600000,
     "wageBudget": 1300000,
     "competitionId": "competition:rsa-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-magesi.png",
-    "reputation": 51,
+    "reputation": 54,
     "transferBudget": 520000,
     "wageBudget": 1150000,
     "competitionId": "competition:rsa-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-university-of-pretoria.svg",
-    "reputation": 49,
+    "reputation": 52,
     "transferBudget": 480000,
     "wageBudget": 1050000,
     "competitionId": "competition:rsa-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-pretoria-callies.png",
-    "reputation": 47,
+    "reputation": 50,
     "transferBudget": 450000,
     "wageBudget": 980000,
     "competitionId": "competition:rsa-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-orbit-college.jpg",
-    "reputation": 48,
+    "reputation": 51,
     "transferBudget": 460000,
     "wageBudget": 1000000,
     "competitionId": "competition:rsa-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#CCFF00"
     },
     "logo": "/assets/clubs/rsa-marumo-gallants.jpg",
-    "reputation": 53,
+    "reputation": 56,
     "transferBudget": 650000,
     "wageBudget": 1400000,
     "competitionId": "competition:rsa-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rsa-milford.jpg",
-    "reputation": 46,
+    "reputation": 49,
     "transferBudget": 430000,
     "wageBudget": 950000,
     "competitionId": "competition:rsa-first-division",

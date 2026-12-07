@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-hjk-helsinki.svg",
-    "reputation": 68,
+    "reputation": 63,
     "transferBudget": 2500000,
     "wageBudget": 5500000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fin-kups-kuopio.svg",
-    "reputation": 66,
+    "reputation": 61,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/fin-ilves.svg",
-    "reputation": 62,
+    "reputation": 57,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-sjk.svg",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-inter-turku.svg",
-    "reputation": 60,
+    "reputation": 55,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-haka.svg",
-    "reputation": 57,
+    "reputation": 52,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fin-honka.svg",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:fin-veikkausliiga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fin-vps.svg",
-    "reputation": 56,
+    "reputation": 51,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:fin-veikkausliiga",

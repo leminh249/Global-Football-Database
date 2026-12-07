@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-ludogorets.svg",
-    "reputation": 72,
+    "reputation": 69,
     "transferBudget": 4100000,
     "wageBudget": 9000000,
     "competitionId": "competition:bul-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-levski-sofia.svg",
-    "reputation": 70,
+    "reputation": 67,
     "transferBudget": 4000000,
     "wageBudget": 8800000,
     "competitionId": "competition:bul-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-cska-sofia.svg",
-    "reputation": 70,
+    "reputation": 67,
     "transferBudget": 4000000,
     "wageBudget": 8800000,
     "competitionId": "competition:bul-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-cska-1948.svg",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 3700000,
     "wageBudget": 8100000,
     "competitionId": "competition:bul-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-lokomotiv-plovdiv.svg",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 3600000,
     "wageBudget": 7900000,
     "competitionId": "competition:bul-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-botev-plovdiv.svg",
-    "reputation": 62,
+    "reputation": 60,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:bul-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-cherno-more.svg",
-    "reputation": 61,
+    "reputation": 59,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:bul-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-slavia-sofia.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 3400000,
     "wageBudget": 7500000,
     "competitionId": "competition:bul-first-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-arda.svg",
-    "reputation": 59,
+    "reputation": 58,
     "transferBudget": 3400000,
     "wageBudget": 7400000,
     "competitionId": "competition:bul-first-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-lokomotiv-sofia.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 3300000,
     "wageBudget": 7300000,
     "competitionId": "competition:bul-first-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-spartak-varna.svg",
-    "reputation": 57,
+    "reputation": 56,
     "transferBudget": 3300000,
     "wageBudget": 7200000,
     "competitionId": "competition:bul-first-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-botev-vratsa.svg",
-    "reputation": 56,
+    "reputation": 55,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:bul-first-league",
@@ -265,7 +265,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-septemvri.svg",
-    "reputation": 56,
+    "reputation": 55,
     "transferBudget": 3200000,
     "wageBudget": 7000000,
     "competitionId": "competition:bul-first-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-dunav.svg",
-    "reputation": 55,
+    "reputation": 54,
     "transferBudget": 3100000,
     "wageBudget": 6800000,
     "competitionId": "competition:bul-first-league",

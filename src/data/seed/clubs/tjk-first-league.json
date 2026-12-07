@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-kuktosh-rudaki.svg",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 190000,
     "wageBudget": 480000,
     "competitionId": "competition:tjk-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-fc-panjshir.jpg",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 185000,
     "wageBudget": 470000,
     "competitionId": "competition:tjk-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-fc-fayzkand.svg",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 190000,
     "wageBudget": 480000,
     "competitionId": "competition:tjk-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tjk-hosilot-farkhor.svg",
-    "reputation": 42,
+    "reputation": 38,
     "transferBudget": 185000,
     "wageBudget": 470000,
     "competitionId": "competition:tjk-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-fc-barkchi.svg",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 175000,
     "wageBudget": 450000,
     "competitionId": "competition:tjk-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-fc-dushanbe-83.svg",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 175000,
     "wageBudget": 450000,
     "competitionId": "competition:tjk-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tjk-parvoz-ghafurov.svg",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 170000,
     "wageBudget": 440000,
     "competitionId": "competition:tjk-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/tjk-lokomotiv-pamir.svg",
-    "reputation": 40,
+    "reputation": 29,
     "transferBudget": 165000,
     "wageBudget": 430000,
     "competitionId": "competition:tjk-first-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-buriram-united.svg",
-    "reputation": 70,
+    "reputation": 66,
     "transferBudget": 4500000,
     "wageBudget": 10000000,
     "competitionId": "competition:tha-thai-league-1",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-bangkok-united.png",
-    "reputation": 68,
+    "reputation": 64,
     "transferBudget": 3500000,
     "wageBudget": 8000000,
     "competitionId": "competition:tha-thai-league-1",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/tha-port-fc.svg",
-    "reputation": 67,
+    "reputation": 63,
     "transferBudget": 3200000,
     "wageBudget": 7500000,
     "competitionId": "competition:tha-thai-league-1",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-bg-pathum-united.svg",
-    "reputation": 67,
+    "reputation": 63,
     "transferBudget": 3200000,
     "wageBudget": 7500000,
     "competitionId": "competition:tha-thai-league-1",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-muangthong-united.png",
-    "reputation": 66,
+    "reputation": 62,
     "transferBudget": 2500000,
     "wageBudget": 6000000,
     "competitionId": "competition:tha-thai-league-1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tha-ratchaburi.png",
-    "reputation": 64,
+    "reputation": 59,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:tha-thai-league-1",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-chiangrai-united.svg",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:tha-thai-league-1",
@@ -160,7 +160,7 @@
       "secondary": "#00AEEF"
     },
     "logo": "/assets/clubs/tha-chonburi.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:tha-thai-league-1",
@@ -181,7 +181,7 @@
       "secondary": "#AC1B1B"
     },
     "logo": "/assets/clubs/tha-tha-ayutthaya-united.png",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1400000,
     "wageBudget": 3300000,
     "competitionId": "competition:tha-thai-league-1",
@@ -202,7 +202,7 @@
       "secondary": "#0018A8"
     },
     "logo": "/assets/clubs/tha-tha-kanchanaburi-power.png",
-    "reputation": 61,
+    "reputation": 56,
     "transferBudget": 1400000,
     "wageBudget": 3300000,
     "competitionId": "competition:tha-thai-league-1",
@@ -223,7 +223,7 @@
       "secondary": "#FF0000"
     },
     "logo": "/assets/clubs/tha-tha-lamphun-warriors.png",
-    "reputation": 62,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3600000,
     "competitionId": "competition:tha-thai-league-1",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tha-tha-nakhon-ratchasima.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:tha-thai-league-1",
@@ -265,7 +265,7 @@
       "secondary": "#00E600"
     },
     "logo": "/assets/clubs/tha-tha-pt-prachuap.png",
-    "reputation": 64,
+    "reputation": 59,
     "transferBudget": 1800000,
     "wageBudget": 4200000,
     "competitionId": "competition:tha-thai-league-1",
@@ -286,7 +286,7 @@
       "secondary": "#F6C531"
     },
     "logo": "/assets/clubs/tha-tha-rayong.png",
-    "reputation": 62,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:tha-thai-league-1",
@@ -307,7 +307,7 @@
       "secondary": "#58AAA8"
     },
     "logo": "/assets/clubs/tha-tha-sukhothai.png",
-    "reputation": 62,
+    "reputation": 57,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:tha-thai-league-1",
@@ -328,7 +328,7 @@
       "secondary": "#AFA099"
     },
     "logo": "/assets/clubs/tha-tha-uthai-thani.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1600000,
     "wageBudget": 3800000,
     "competitionId": "competition:tha-thai-league-1",

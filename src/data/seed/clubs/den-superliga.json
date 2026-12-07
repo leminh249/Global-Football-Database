@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/den-copenhagen.svg",
-    "reputation": 78,
+    "reputation": 76,
     "transferBudget": 15000000,
     "wageBudget": 28000000,
     "competitionId": "competition:den-superliga",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/den-midtjylland.svg",
-    "reputation": 77,
+    "reputation": 75,
     "transferBudget": 12000000,
     "wageBudget": 24000000,
     "competitionId": "competition:den-superliga",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/den-brondby.svg",
-    "reputation": 75,
+    "reputation": 74,
     "transferBudget": 9000000,
     "wageBudget": 18000000,
     "competitionId": "competition:den-superliga",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/den-nordsjaelland.svg",
-    "reputation": 73,
+    "reputation": 72,
     "transferBudget": 6000000,
     "wageBudget": 12000000,
     "competitionId": "competition:den-superliga",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/den-agf.svg",
-    "reputation": 72,
+    "reputation": 71,
     "transferBudget": 5000000,
     "wageBudget": 11000000,
     "competitionId": "competition:den-superliga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-lyngby.svg",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 4500000,
     "competitionId": "competition:den-superliga",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-vejle.svg",
-    "reputation": 63,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 4000000,
     "competitionId": "competition:den-superliga",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/den-sonderjyske.svg",
-    "reputation": 62,
+    "reputation": 63,
     "transferBudget": 1000000,
     "wageBudget": 3500000,
     "competitionId": "competition:den-superliga",

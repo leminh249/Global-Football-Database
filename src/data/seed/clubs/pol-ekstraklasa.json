@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-jagiellonia-bialystok.svg",
-    "reputation": 74,
+    "reputation": 70,
     "transferBudget": 7000000,
     "wageBudget": 14000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -34,7 +34,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-slask-wroclaw.svg",
-    "reputation": 72,
+    "reputation": 68,
     "transferBudget": 5000000,
     "wageBudget": 11000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -55,7 +55,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/pol-legia-warsaw.svg",
-    "reputation": 76,
+    "reputation": 72,
     "transferBudget": 11000000,
     "wageBudget": 22000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-lech-poznan.svg",
-    "reputation": 75,
+    "reputation": 71,
     "transferBudget": 9500000,
     "wageBudget": 19000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pol-rakow-czestochowa.svg",
-    "reputation": 74,
+    "reputation": 70,
     "transferBudget": 8000000,
     "wageBudget": 16000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/pol-gornik-zabrze.svg",
-    "reputation": 70,
+    "reputation": 67,
     "transferBudget": 4000000,
     "wageBudget": 9000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -139,7 +139,7 @@
       "secondary": "#800000"
     },
     "logo": "/assets/clubs/pol-pogon-szczecin.svg",
-    "reputation": 72,
+    "reputation": 68,
     "transferBudget": 5500000,
     "wageBudget": 11500000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-cracovia.svg",
-    "reputation": 68,
+    "reputation": 65,
     "transferBudget": 3000000,
     "wageBudget": 7500000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-widzew-lodz.svg",
-    "reputation": 68,
+    "reputation": 65,
     "transferBudget": 3000000,
     "wageBudget": 7500000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/pol-zaglebie-lubin.svg",
-    "reputation": 67,
+    "reputation": 64,
     "transferBudget": 2500000,
     "wageBudget": 6500000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -223,7 +223,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-piast-gliwice.svg",
-    "reputation": 68,
+    "reputation": 65,
     "transferBudget": 3000000,
     "wageBudget": 7000000,
     "competitionId": "competition:pol-ekstraklasa",
@@ -244,7 +244,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/pol-korona-kielce.png",
-    "reputation": 65,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:pol-ekstraklasa",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sdn-al-hilal-omdurman.png",
-    "reputation": 56,
+    "reputation": 42,
     "transferBudget": 520000,
     "wageBudget": 1200000,
     "competitionId": "competition:sdn-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sdn-al-merrikh.png",
-    "reputation": 55,
+    "reputation": 41,
     "transferBudget": 480000,
     "wageBudget": 1100000,
     "competitionId": "competition:sdn-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sdn-al-ahly-shendi.jpg",
-    "reputation": 50,
+    "reputation": 38,
     "transferBudget": 320000,
     "wageBudget": 740000,
     "competitionId": "competition:sdn-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sdn-hay-al-arab.png",
-    "reputation": 49,
+    "reputation": 38,
     "transferBudget": 290000,
     "wageBudget": 680000,
     "competitionId": "competition:sdn-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sdn-hilal-al-sahil.png",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 265000,
     "wageBudget": 620000,
     "competitionId": "competition:sdn-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sdn-al-amal-atbara.png",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 245000,
     "wageBudget": 570000,
     "competitionId": "competition:sdn-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sdn-al-khartoum.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 225000,
     "wageBudget": 525000,
     "competitionId": "competition:sdn-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sdn-al-ahli-khartoum.png",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 210000,
     "wageBudget": 490000,
     "competitionId": "competition:sdn-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sdn-al-shorta-al-qadarif.png",
-    "reputation": 44,
+    "reputation": 35,
     "transferBudget": 195000,
     "wageBudget": 455000,
     "competitionId": "competition:sdn-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sdn-hay-al-wadi.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 180000,
     "wageBudget": 420000,
     "competitionId": "competition:sdn-premier-league",

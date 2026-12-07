@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mkd-vardar.svg",
-    "reputation": 72,
+    "reputation": 58,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:mkd-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mkd-shkendija.svg",
-    "reputation": 71,
+    "reputation": 57,
     "transferBudget": 2000000,
     "wageBudget": 4500000,
     "competitionId": "competition:mkd-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-struga.png",
-    "reputation": 70,
+    "reputation": 56,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:mkd-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-tikvesh.png",
-    "reputation": 66,
+    "reputation": 53,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:mkd-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-sileks.svg",
-    "reputation": 64,
+    "reputation": 51,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:mkd-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-bregalnica-stip.png",
-    "reputation": 62,
+    "reputation": 49,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:mkd-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-shkendija-77.png",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:mkd-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-bashkimi-1947.svg",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 680000,
     "wageBudget": 1600000,
     "competitionId": "competition:mkd-first-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-arsimi.svg",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 650000,
     "wageBudget": 1500000,
     "competitionId": "competition:mkd-first-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mkd-skopje.jpg",
-    "reputation": 60,
+    "reputation": 47,
     "transferBudget": 620000,
     "wageBudget": 1500000,
     "competitionId": "competition:mkd-first-league",

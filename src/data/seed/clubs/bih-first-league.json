@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bih-sloboda-tuzla.png",
-    "reputation": 50,
+    "reputation": 52,
     "transferBudget": 460000,
     "wageBudget": 1180000,
     "competitionId": "competition:bih-first-league",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bih-celik-zenica.svg",
-    "reputation": 50,
+    "reputation": 52,
     "transferBudget": 450000,
     "wageBudget": 1150000,
     "competitionId": "competition:bih-first-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-tuzla-city.png",
-    "reputation": 50,
+    "reputation": 52,
     "transferBudget": 470000,
     "wageBudget": 1200000,
     "competitionId": "competition:bih-first-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-gosk-gabela.png",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 430000,
     "wageBudget": 1120000,
     "competitionId": "competition:bih-first-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-igman-konjic.png",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 440000,
     "wageBudget": 1140000,
     "competitionId": "competition:bih-first-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-hsk-posusje.svg",
-    "reputation": 50,
+    "reputation": 52,
     "transferBudget": 460000,
     "wageBudget": 1180000,
     "competitionId": "competition:bih-first-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bih-stupcanica-olovo.png",
-    "reputation": 48,
+    "reputation": 43,
     "transferBudget": 410000,
     "wageBudget": 1080000,
     "competitionId": "competition:bih-first-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bih-jedinstvo-bihac.png",
-    "reputation": 48,
+    "reputation": 43,
     "transferBudget": 400000,
     "wageBudget": 1050000,
     "competitionId": "competition:bih-first-league",

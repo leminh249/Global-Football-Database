@@ -11,6 +11,16 @@ export const OVERALL_WEIGHTS: Record<PositionGroup, Partial<Record<AttributeKey,
   FWD: { shooting: 0.35, pace: 0.25, dribbling: 0.25, physical: 0.10, passing: 0.05 },
 };
 
+/** Maps club reputation (25..99) to EA FC-calibrated 26-man squad average OVR (~35..85). */
+export function clubBaseOverall(reputation: number): number {
+  return 18 + reputation * 0.68;
+}
+
+/** Inverse of clubBaseOverall: maps an individual OVR to the equivalent club reputation level. */
+export function expectedReputationForOverall(overall: number): number {
+  return (overall - 18) / 0.68;
+}
+
 export function getOverallRating(player: Player): number {
   const attr = player.attributes;
   switch (POSITION_GROUP[player.position]) {

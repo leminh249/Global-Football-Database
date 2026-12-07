@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bhu-paro-fc.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 100000,
     "wageBudget": 240000,
     "competitionId": "competition:bhu-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhu-thimphu-city.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:bhu-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhu-transport-united.png",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:bhu-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhu-rtc-fc.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 75000,
     "wageBudget": 180000,
     "competitionId": "competition:bhu-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhu-tensung-fc.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:bhu-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/bhu-ugyen-academy.png",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:bhu-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bhu-bff-academy-u19.png",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:bhu-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/bhu-tsirang-fc.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:bhu-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bhu-samtse-fc.png",
-    "reputation": 28,
+    "reputation": 27,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:bhu-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bhu-daga-united.png",
-    "reputation": 27,
+    "reputation": 26,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:bhu-premier-league",

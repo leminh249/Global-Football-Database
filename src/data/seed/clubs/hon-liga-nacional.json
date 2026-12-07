@@ -13,7 +13,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/hon-olimpia.svg",
-    "reputation": 63,
+    "reputation": 62,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:hon-liga-nacional",
@@ -34,7 +34,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/hon-motagua.png",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:hon-liga-nacional",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/hon-marathon.svg",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:hon-liga-nacional",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/hon-genesis.png",
-    "reputation": 53,
+    "reputation": 54,
     "transferBudget": 420000,
     "wageBudget": 1400000,
     "competitionId": "competition:hon-liga-nacional",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hon-real-sociedad.png",
-    "reputation": 52,
+    "reputation": 53,
     "transferBudget": 350000,
     "wageBudget": 1200000,
     "competitionId": "competition:hon-liga-nacional",
@@ -181,7 +181,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hon-lobos-upnfm.png",
-    "reputation": 51,
+    "reputation": 52,
     "transferBudget": 300000,
     "wageBudget": 1100000,
     "competitionId": "competition:hon-liga-nacional",
@@ -202,7 +202,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/hon-juticalpa.svg",
-    "reputation": 50,
+    "reputation": 51,
     "transferBudget": 250000,
     "wageBudget": 950000,
     "competitionId": "competition:hon-liga-nacional",

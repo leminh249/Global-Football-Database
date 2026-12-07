@@ -344,7 +344,7 @@ function takeUniqueName(
 
 function buildAttributes(role: StaffRole, club: Club, rng: Rng): StaffAttributes {
   const target = clamp(
-    Math.round(42 + club.reputation * 0.32 - (club.tier === 2 ? 5 : 0) + rng.int(-6, 6)),
+    Math.round(42 + club.reputation * 0.32 + rng.int(-6, 6)),
     35,
     88,
   );

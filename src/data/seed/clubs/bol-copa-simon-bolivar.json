@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bol-destroyers.png",
-    "reputation": 51,
+    "reputation": 49,
     "transferBudget": 390000,
     "wageBudget": 1350000,
     "competitionId": "competition:bol-copa-simon-bolivar",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-ciclon.png",
-    "reputation": 50,
+    "reputation": 46,
     "transferBudget": 370000,
     "wageBudget": 1300000,
     "competitionId": "competition:bol-copa-simon-bolivar",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-guabira.svg",
-    "reputation": 53,
+    "reputation": 55,
     "transferBudget": 450000,
     "wageBudget": 1550000,
     "competitionId": "competition:bol-copa-simon-bolivar",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-independiente-petrolero.png",
-    "reputation": 53,
+    "reputation": 55,
     "transferBudget": 450000,
     "wageBudget": 1550000,
     "competitionId": "competition:bol-copa-simon-bolivar",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bol-petrolero.svg",
-    "reputation": 50,
+    "reputation": 46,
     "transferBudget": 360000,
     "wageBudget": 1280000,
     "competitionId": "competition:bol-copa-simon-bolivar",

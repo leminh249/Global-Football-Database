@@ -13,7 +13,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/vie-nam-dinh.svg",
-    "reputation": 53,
+    "reputation": 60,
     "transferBudget": 1200000,
     "wageBudget": 3200000,
     "competitionId": "competition:vie-v-league-1",
@@ -34,7 +34,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/vie-ha-noi-fc.svg",
-    "reputation": 54,
+    "reputation": 59,
     "transferBudget": 1000000,
     "wageBudget": 3000000,
     "competitionId": "competition:vie-v-league-1",
@@ -55,7 +55,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/vie-cong-an-ha-noi.svg",
-    "reputation": 53,
+    "reputation": 59,
     "transferBudget": 1500000,
     "wageBudget": 3500000,
     "competitionId": "competition:vie-v-league-1",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-the-cong-viettel.svg",
-    "reputation": 52,
+    "reputation": 59,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:vie-v-league-1",
@@ -97,7 +97,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/vie-binh-duong.svg",
-    "reputation": 48,
+    "reputation": 56,
     "transferBudget": 500000,
     "wageBudget": 1500000,
     "competitionId": "competition:vie-v-league-1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-hai-phong.svg",
-    "reputation": 47,
+    "reputation": 55,
     "transferBudget": 400000,
     "wageBudget": 1300000,
     "competitionId": "competition:vie-v-league-1",
@@ -139,7 +139,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/vie-thanh-hoa.svg",
-    "reputation": 48,
+    "reputation": 56,
     "transferBudget": 450000,
     "wageBudget": 1400000,
     "competitionId": "competition:vie-v-league-1",
@@ -160,7 +160,7 @@
       "secondary": "#002B5C"
     },
     "logo": "/assets/clubs/vie-binh-dinh.png",
-    "reputation": 46,
+    "reputation": 54,
     "transferBudget": 350000,
     "wageBudget": 1100000,
     "competitionId": "competition:vie-v-league-1",
@@ -181,7 +181,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/vie-hoang-anh-gia-lai.png",
-    "reputation": 43,
+    "reputation": 52,
     "transferBudget": 250000,
     "wageBudget": 850000,
     "competitionId": "competition:vie-v-league-1",
@@ -202,7 +202,7 @@
       "secondary": "#00843D"
     },
     "logo": "/assets/clubs/vie-song-lam-nghe-an.svg",
-    "reputation": 42,
+    "reputation": 51,
     "transferBudget": 200000,
     "wageBudget": 750000,
     "competitionId": "competition:vie-v-league-1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vie-tp-hcm.svg",
-    "reputation": 41,
+    "reputation": 51,
     "transferBudget": 220000,
     "wageBudget": 800000,
     "competitionId": "competition:vie-v-league-1",
@@ -244,7 +244,7 @@
       "secondary": "#0055A4"
     },
     "logo": "/assets/clubs/vie-shb-da-nang.svg",
-    "reputation": 40,
+    "reputation": 50,
     "transferBudget": 180000,
     "wageBudget": 650000,
     "competitionId": "competition:vie-v-league-1",

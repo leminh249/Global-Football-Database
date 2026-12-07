@@ -13,7 +13,7 @@
       "secondary": "#C8102E"
     },
     "logo": "/assets/clubs/mas-johor-darul-tazim.svg",
-    "reputation": 48,
+    "reputation": 65,
     "transferBudget": 1960000,
     "wageBudget": 4360000,
     "competitionId": "competition:mas-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/mas-selangor-fc.svg",
-    "reputation": 44,
+    "reputation": 53,
     "transferBudget": 785000,
     "wageBudget": 1830000,
     "competitionId": "competition:mas-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-terengganu-fc.svg",
-    "reputation": 43,
+    "reputation": 52,
     "transferBudget": 655000,
     "wageBudget": 1570000,
     "competitionId": "competition:mas-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/mas-sabah-fc.png",
-    "reputation": 43,
+    "reputation": 52,
     "transferBudget": 610000,
     "wageBudget": 1480000,
     "competitionId": "competition:mas-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/mas-kedah-darul-aman.svg",
-    "reputation": 42,
+    "reputation": 51,
     "transferBudget": 525000,
     "wageBudget": 1220000,
     "competitionId": "competition:mas-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-kuala-lumpur-city.png",
-    "reputation": 42,
+    "reputation": 51,
     "transferBudget": 525000,
     "wageBudget": 1220000,
     "competitionId": "competition:mas-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#00205B"
     },
     "logo": "/assets/clubs/mas-sri-pahang.svg",
-    "reputation": 41,
+    "reputation": 50,
     "transferBudget": 480000,
     "wageBudget": 1135000,
     "competitionId": "competition:mas-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/mas-penang-fc.svg",
-    "reputation": 40,
+    "reputation": 49,
     "transferBudget": 415000,
     "wageBudget": 960000,
     "competitionId": "competition:mas-super-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-mas-dpmm.png",
-    "reputation": 39,
+    "reputation": 48,
     "transferBudget": 370000,
     "wageBudget": 870000,
     "competitionId": "competition:mas-super-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-mas-star-city.png",
-    "reputation": 40,
+    "reputation": 49,
     "transferBudget": 390000,
     "wageBudget": 915000,
     "competitionId": "competition:mas-super-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-mas-kelantan-the-real-warriors.png",
-    "reputation": 39,
+    "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 830000,
     "competitionId": "competition:mas-super-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mas-mas-kuching-city.jpg",
-    "reputation": 42,
+    "reputation": 51,
     "transferBudget": 480000,
     "wageBudget": 1135000,
     "competitionId": "competition:mas-super-league",
@@ -265,7 +265,7 @@
       "secondary": "#000060"
     },
     "logo": "/assets/clubs/mas-mas-melaka.png",
-    "reputation": 39,
+    "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 830000,
     "competitionId": "competition:mas-super-league",
@@ -286,7 +286,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mas-mas-negeri-sembilan.png",
-    "reputation": 41,
+    "reputation": 50,
     "transferBudget": 435000,
     "wageBudget": 1045000,
     "competitionId": "competition:mas-super-league",

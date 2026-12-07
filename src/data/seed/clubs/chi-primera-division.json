@@ -97,7 +97,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/chi-union-espanola.png",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:chi-primera-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFD100"
     },
     "logo": "/assets/clubs/chi-everton-vina.svg",
-    "reputation": 64,
+    "reputation": 65,
     "transferBudget": 1500000,
     "wageBudget": 3200000,
     "competitionId": "competition:chi-primera-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chi-coquimbo-unido.svg",
-    "reputation": 63,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:chi-primera-division",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chi-huachipato.svg",
-    "reputation": 63,
+    "reputation": 64,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:chi-primera-division",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-cobresal.svg",
-    "reputation": 60,
+    "reputation": 61,
     "transferBudget": 800000,
     "wageBudget": 2000000,
     "competitionId": "competition:chi-primera-division",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-ohiggins.svg",
-    "reputation": 61,
+    "reputation": 62,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:chi-primera-division",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-audax-italiano.svg",
-    "reputation": 59,
+    "reputation": 60,
     "transferBudget": 700000,
     "wageBudget": 1800000,
     "competitionId": "competition:chi-primera-division",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-iquique.png",
-    "reputation": 58,
+    "reputation": 59,
     "transferBudget": 600000,
     "wageBudget": 1600000,
     "competitionId": "competition:chi-primera-division",

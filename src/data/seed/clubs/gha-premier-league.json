@@ -13,7 +13,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/gha-asante-kotoko.png",
-    "reputation": 66,
+    "reputation": 60,
     "transferBudget": 1800000,
     "wageBudget": 4000000,
     "competitionId": "competition:gha-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gha-hearts-of-oak.png",
-    "reputation": 65,
+    "reputation": 59,
     "transferBudget": 1600000,
     "wageBudget": 3600000,
     "competitionId": "competition:gha-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/gha-medeama-sc.png",
-    "reputation": 63,
+    "reputation": 58,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:gha-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-fc-samartex.png",
-    "reputation": 62,
+    "reputation": 57,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:gha-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/gha-aduana-stars.png",
-    "reputation": 61,
+    "reputation": 57,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:gha-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-berekum-chelsea.png",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:gha-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gha-ashanti-gold.png",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 800000,
     "wageBudget": 1900000,
     "competitionId": "competition:gha-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-great-olympics.jpg",
-    "reputation": 59,
+    "reputation": 55,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:gha-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gha-bibiani-gold-stars.png",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 700000,
     "wageBudget": 1750000,
     "competitionId": "competition:gha-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-dreams-fc.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 650000,
     "wageBudget": 1650000,
     "competitionId": "competition:gha-premier-league",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-bechem-united.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1550000,
     "competitionId": "competition:gha-premier-league",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-karela-united.png",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 550000,
     "wageBudget": 1450000,
     "competitionId": "competition:gha-premier-league",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gha-vision-fc.png",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 500000,
     "wageBudget": 1350000,
     "competitionId": "competition:gha-premier-league",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-heart-of-lions.jpg",
-    "reputation": 53,
+    "reputation": 52,
     "transferBudget": 460000,
     "wageBudget": 1250000,
     "competitionId": "competition:gha-premier-league",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gha-swedru-all-blacks.png",
-    "reputation": 52,
+    "reputation": 51,
     "transferBudget": 420000,
     "wageBudget": 1150000,
     "competitionId": "competition:gha-premier-league",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gha-accra-lions.png",
-    "reputation": 51,
+    "reputation": 50,
     "transferBudget": 380000,
     "wageBudget": 1050000,
     "competitionId": "competition:gha-premier-league",

@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-rc-kadiogo.png",
-    "reputation": 52,
+    "reputation": 51,
     "transferBudget": 400000,
     "wageBudget": 950000,
     "competitionId": "competition:bfa-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bfa-as-sonabel.png",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 850000,
     "competitionId": "competition:bfa-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-usfa.png",
-    "reputation": 49,
+    "reputation": 47,
     "transferBudget": 320000,
     "wageBudget": 800000,
     "competitionId": "competition:bfa-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-salitas.png",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 850000,
     "competitionId": "competition:bfa-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-asec-koudougou.jpg",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 300000,
     "wageBudget": 750000,
     "competitionId": "competition:bfa-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bfa-asf-bobo.png",
-    "reputation": 48,
+    "reputation": 45,
     "transferBudget": 300000,
     "wageBudget": 750000,
     "competitionId": "competition:bfa-premier-league",

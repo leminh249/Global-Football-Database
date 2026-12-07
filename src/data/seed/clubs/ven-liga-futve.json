@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ven-carabobo.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1800000,
     "wageBudget": 4500000,
     "competitionId": "competition:ven-liga-futve",
@@ -76,7 +76,7 @@
       "secondary": "#800000"
     },
     "logo": "/assets/clubs/ven-monagas.svg",
-    "reputation": 60,
+    "reputation": 59,
     "transferBudget": 1500000,
     "wageBudget": 3800000,
     "competitionId": "competition:ven-liga-futve",
@@ -97,7 +97,7 @@
       "secondary": "#4B0082"
     },
     "logo": "/assets/clubs/ven-deportivo-la-guaira.svg",
-    "reputation": 59,
+    "reputation": 58,
     "transferBudget": 1300000,
     "wageBudget": 3400000,
     "competitionId": "competition:ven-liga-futve",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ven-metropolitanos.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1100000,
     "wageBudget": 3000000,
     "competitionId": "competition:ven-liga-futve",
@@ -139,7 +139,7 @@
       "secondary": "#FF8000"
     },
     "logo": "/assets/clubs/ven-puerto-cabello.svg",
-    "reputation": 58,
+    "reputation": 57,
     "transferBudget": 1100000,
     "wageBudget": 3000000,
     "competitionId": "competition:ven-liga-futve",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ven-portuguesa.png",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:ven-liga-futve",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ven-zamora.svg",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 700000,
     "wageBudget": 2000000,
     "competitionId": "competition:ven-liga-futve",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ven-estudiantes-de-merida.svg",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 700000,
     "wageBudget": 2000000,
     "competitionId": "competition:ven-liga-futve",

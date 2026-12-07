@@ -13,7 +13,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/asa-royal-puma.png",
-    "reputation": 34,
+    "reputation": 32,
     "transferBudget": 65000,
     "wageBudget": 150000,
     "competitionId": "competition:asa-ffas-senior-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/asa-pago-youth.png",
-    "reputation": 33,
+    "reputation": 31,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:asa-ffas-senior-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/asa-utulei-youth.jpg",
-    "reputation": 32,
+    "reputation": 31,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:asa-ffas-senior-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/asa-vaiala-tongan.svg",
-    "reputation": 31,
+    "reputation": 30,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:asa-ffas-senior-league",
@@ -97,7 +97,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/asa-black-roses.png",
-    "reputation": 29,
+    "reputation": 28,
     "transferBudget": 45000,
     "wageBudget": 105000,
     "competitionId": "competition:asa-ffas-senior-league",

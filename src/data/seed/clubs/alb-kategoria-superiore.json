@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/alb-egnatia.svg",
-    "reputation": 74,
+    "reputation": 59,
     "transferBudget": 4200000,
     "wageBudget": 9200000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-tirana.svg",
-    "reputation": 72,
+    "reputation": 57,
     "transferBudget": 4100000,
     "wageBudget": 9000000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-partizani.svg",
-    "reputation": 72,
+    "reputation": 57,
     "transferBudget": 4100000,
     "wageBudget": 9000000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/alb-vllaznia.svg",
-    "reputation": 70,
+    "reputation": 56,
     "transferBudget": 4000000,
     "wageBudget": 8800000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-skenderbeu.svg",
-    "reputation": 68,
+    "reputation": 54,
     "transferBudget": 3900000,
     "wageBudget": 8600000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-dinamo-city.svg",
-    "reputation": 66,
+    "reputation": 53,
     "transferBudget": 3800000,
     "wageBudget": 8300000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-teuta.svg",
-    "reputation": 66,
+    "reputation": 53,
     "transferBudget": 3800000,
     "wageBudget": 8300000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/alb-laci.svg",
-    "reputation": 64,
+    "reputation": 51,
     "transferBudget": 3700000,
     "wageBudget": 8100000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/alb-elbasani.svg",
-    "reputation": 62,
+    "reputation": 50,
     "transferBudget": 3500000,
     "wageBudget": 7700000,
     "competitionId": "competition:alb-kategoria-superiore",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/alb-vora.svg",
-    "reputation": 60,
+    "reputation": 48,
     "transferBudget": 3400000,
     "wageBudget": 7500000,
     "competitionId": "competition:alb-kategoria-superiore",

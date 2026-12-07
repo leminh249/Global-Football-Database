@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tun-cs-hammam-lif.png",
-    "reputation": 59,
+    "reputation": 52,
     "transferBudget": 820000,
     "wageBudget": 1950000,
     "competitionId": "competition:tun-ligue-2",
@@ -34,7 +34,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/tun-as-marsa.png",
-    "reputation": 59,
+    "reputation": 52,
     "transferBudget": 800000,
     "wageBudget": 1920000,
     "competitionId": "competition:tun-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tun-es-zarzis.png",
-    "reputation": 60,
+    "reputation": 55,
     "transferBudget": 850000,
     "wageBudget": 2020000,
     "competitionId": "competition:tun-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tun-js-kairouan.png",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 760000,
     "wageBudget": 1850000,
     "competitionId": "competition:tun-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tun-as-gabes.svg",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 770000,
     "wageBudget": 1860000,
     "competitionId": "competition:tun-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/tun-egs-gafsa.png",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 760000,
     "wageBudget": 1840000,
     "competitionId": "competition:tun-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/tun-us-tataouine.png",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 750000,
     "wageBudget": 1820000,
     "competitionId": "competition:tun-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tun-es-metlaoui.png",
-    "reputation": 59,
+    "reputation": 52,
     "transferBudget": 790000,
     "wageBudget": 1900000,
     "competitionId": "competition:tun-ligue-2",

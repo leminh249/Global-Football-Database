@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-beroe-stara-zagora.png",
-    "reputation": 54,
+    "reputation": 55,
     "transferBudget": 2400000,
     "wageBudget": 5400000,
     "competitionId": "competition:bul-second-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-pfc-montana.png",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bul-second-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-pirin-blagoevgrad.png",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 2250000,
     "wageBudget": 5100000,
     "competitionId": "competition:bul-second-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-etar-veliko-tarnovo.png",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:bul-second-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-hebar-pazardzhik.svg",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 2250000,
     "wageBudget": 5050000,
     "competitionId": "competition:bul-second-league",
@@ -118,7 +118,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/bul-dobrudzha-dobrich.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 2100000,
     "wageBudget": 4800000,
     "competitionId": "competition:bul-second-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bul-yantra-gabrovo.svg",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 2050000,
     "wageBudget": 4700000,
     "competitionId": "competition:bul-second-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bul-minyor-pernik.png",
-    "reputation": 52,
+    "reputation": 46,
     "transferBudget": 2050000,
     "wageBudget": 4700000,
     "competitionId": "competition:bul-second-league",

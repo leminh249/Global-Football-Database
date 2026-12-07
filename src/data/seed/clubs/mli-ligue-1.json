@@ -13,7 +13,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/mli-djoliba-ac.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 800000,
     "wageBudget": 2400000,
     "competitionId": "competition:mli-ligue-1",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/mli-stade-malien.jpg",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:mli-ligue-1",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mli-as-real-bamako.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:mli-ligue-1",
@@ -76,7 +76,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/mli-usfas-bamako.png",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 300000,
     "wageBudget": 950000,
     "competitionId": "competition:mli-ligue-1",
@@ -97,7 +97,7 @@
       "secondary": "#0080FF"
     },
     "logo": "/assets/clubs/mli-bakaridjan.png",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 250000,
     "wageBudget": 800000,
     "competitionId": "competition:mli-ligue-1",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-binga-fc.png",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 250000,
     "wageBudget": 800000,
     "competitionId": "competition:mli-ligue-1",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-onze-createurs.png",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 350000,
     "wageBudget": 1100000,
     "competitionId": "competition:mli-ligue-1",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-bougouni.png",
-    "reputation": 49,
+    "reputation": 47,
     "transferBudget": 150000,
     "wageBudget": 550000,
     "competitionId": "competition:mli-ligue-1",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mli-korofina.png",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 180000,
     "wageBudget": 650000,
     "competitionId": "competition:mli-ligue-1",
@@ -202,7 +202,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mli-afrique-football-elite.jpg",
-    "reputation": 51,
+    "reputation": 49,
     "transferBudget": 220000,
     "wageBudget": 750000,
     "competitionId": "competition:mli-ligue-1",

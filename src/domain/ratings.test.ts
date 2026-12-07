@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { makePlayer } from '../test/fixtures';
 import {
   calculateMatchPlayerRating,
+  clubBaseOverall,
+  expectedReputationForOverall,
   getAverageRating,
   getOverallRating,
   getPositionRating,
@@ -125,5 +127,14 @@ describe('ratings', () => {
       rngRoll: 0.5,
     });
     expect(redCardAndMissedPen).toBeLessThan(5.5);
+  });
+
+  it('maps club reputation to EA FC base OVR and inverts cleanly', () => {
+    expect(clubBaseOverall(25)).toBeCloseTo(35, 5);
+    expect(clubBaseOverall(60)).toBeCloseTo(58.8, 5);
+    expect(clubBaseOverall(98)).toBeCloseTo(84.64, 5);
+    for (const rep of [25, 45, 65, 80, 98]) {
+      expect(expectedReputationForOverall(clubBaseOverall(rep))).toBeCloseTo(rep, 5);
+    }
   });
 });

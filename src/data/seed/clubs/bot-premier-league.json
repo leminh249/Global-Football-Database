@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-gaborone-united.png",
-    "reputation": 48,
+    "reputation": 38,
     "transferBudget": 795000,
     "wageBudget": 1990000,
     "competitionId": "competition:bot-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-township-rollers.png",
-    "reputation": 46,
+    "reputation": 37,
     "transferBudget": 675000,
     "wageBudget": 1685000,
     "competitionId": "competition:bot-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-jwaneng-galaxy.png",
-    "reputation": 46,
+    "reputation": 37,
     "transferBudget": 610000,
     "wageBudget": 1530000,
     "competitionId": "competition:bot-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-mochudi-centre-chiefs.png",
-    "reputation": 44,
+    "reputation": 36,
     "transferBudget": 550000,
     "wageBudget": 1375000,
     "competitionId": "competition:bot-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-notwane.png",
-    "reputation": 43,
+    "reputation": 35,
     "transferBudget": 520000,
     "wageBudget": 1300000,
     "competitionId": "competition:bot-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-bdf-xi.png",
-    "reputation": 42,
+    "reputation": 35,
     "transferBudget": 475000,
     "wageBudget": 1195000,
     "competitionId": "competition:bot-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/bot-extension-gunners.png",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 440000,
     "wageBudget": 1100000,
     "competitionId": "competition:bot-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-police-xi.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 415000,
     "wageBudget": 1040000,
     "competitionId": "competition:bot-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-ecco-city-green.png",
-    "reputation": 38,
+    "reputation": 33,
     "transferBudget": 390000,
     "wageBudget": 980000,
     "competitionId": "competition:bot-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/bot-mogoditshane-fighters.png",
-    "reputation": 37,
+    "reputation": 32,
     "transferBudget": 365000,
     "wageBudget": 920000,
     "competitionId": "competition:bot-premier-league",

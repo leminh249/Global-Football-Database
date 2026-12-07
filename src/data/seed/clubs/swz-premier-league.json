@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-mbabane-swallows.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 185000,
     "wageBudget": 430000,
     "competitionId": "competition:swz-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-green-mamba.png",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 170000,
     "wageBudget": 395000,
     "competitionId": "competition:swz-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-royal-leopard.svg",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 170000,
     "wageBudget": 395000,
     "competitionId": "competition:swz-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/swz-young-buffaloes.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 155000,
     "wageBudget": 365000,
     "competitionId": "competition:swz-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-mbabane-highlanders.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:swz-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-manzini-wanderers.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 130000,
     "wageBudget": 310000,
     "competitionId": "competition:swz-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/swz-nsingizini-hotspurs.png",
-    "reputation": 37,
+    "reputation": 30,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:swz-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-moneni-pirates.png",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 110000,
     "wageBudget": 260000,
     "competitionId": "competition:swz-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-manzini-sea-birds.png",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 100000,
     "wageBudget": 235000,
     "competitionId": "competition:swz-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/swz-illovo-fc.png",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:swz-premier-league",

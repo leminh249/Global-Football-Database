@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-america-des-cayes.svg",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 85000,
     "wageBudget": 295000,
     "competitionId": "competition:hai-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-as-mirebalais.png",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 82000,
     "wageBudget": 290000,
     "competitionId": "competition:hai-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/hai-ouanaminthe-fc.svg",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 84000,
     "wageBudget": 295000,
     "competitionId": "competition:hai-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-cosmopolites-sc.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 78000,
     "wageBudget": 275000,
     "competitionId": "competition:hai-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/hai-triomphe-ac.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 76000,
     "wageBudget": 270000,
     "competitionId": "competition:hai-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/hai-victory-sc.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 78000,
     "wageBudget": 275000,
     "competitionId": "competition:hai-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/hai-aigle-noir-ac.png",
-    "reputation": 40,
+    "reputation": 37,
     "transferBudget": 82000,
     "wageBudget": 285000,
     "competitionId": "competition:hai-ligue-2",

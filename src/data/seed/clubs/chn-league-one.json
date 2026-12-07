@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chn-qingdao-west-coast.svg",
-    "reputation": 56,
+    "reputation": 54,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:chn-league-one",
@@ -34,7 +34,7 @@
       "secondary": "#FFF000"
     },
     "logo": "/assets/clubs/chn-nanjing-city.svg",
-    "reputation": 54,
+    "reputation": 52,
     "transferBudget": 900000,
     "wageBudget": 2100000,
     "competitionId": "competition:chn-league-one",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-shijiazhuang-gongfu.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:chn-league-one",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-suzhou-dongwu.svg",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 880000,
     "wageBudget": 2050000,
     "competitionId": "competition:chn-league-one",
@@ -97,7 +97,7 @@
       "secondary": "#0000FF"
     },
     "logo": "/assets/clubs/chn-jiangxi-lushan.svg",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:chn-league-one",
@@ -118,7 +118,7 @@
       "secondary": "#0224AC"
     },
     "logo": "/assets/clubs/chn-dandong-tengyue.svg",
-    "reputation": 49,
+    "reputation": 47,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:chn-league-one",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-yanbian-longding.svg",
-    "reputation": 51,
+    "reputation": 49,
     "transferBudget": 800000,
     "wageBudget": 1900000,
     "competitionId": "competition:chn-league-one",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chn-wuxi-wugo.svg",
-    "reputation": 50,
+    "reputation": 48,
     "transferBudget": 720000,
     "wageBudget": 1750000,
     "competitionId": "competition:chn-league-one",

@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cuw-jong-colombia.png",
-    "reputation": 39,
+    "reputation": 42,
     "transferBudget": 72000,
     "wageBudget": 265000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-hubentut-fortuna.svg",
-    "reputation": 39,
+    "reputation": 42,
     "transferBudget": 70000,
     "wageBudget": 260000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-sv-vesta.png",
-    "reputation": 38,
+    "reputation": 39,
     "transferBudget": 68000,
     "wageBudget": 250000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cuw-csd-barber.svg",
-    "reputation": 39,
+    "reputation": 42,
     "transferBudget": 72000,
     "wageBudget": 265000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-jong-curacao.svg",
-    "reputation": 37,
+    "reputation": 36,
     "transferBudget": 64000,
     "wageBudget": 240000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cuw-hubentut-korsou.svg",
-    "reputation": 37,
+    "reputation": 36,
     "transferBudget": 64000,
     "wageBudget": 240000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cuw-ch-mahuma.svg",
-    "reputation": 37,
+    "reputation": 36,
     "transferBudget": 63000,
     "wageBudget": 235000,
     "competitionId": "competition:cuw-sekshon-amatur",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cuw-deportivo-santa-rosa.svg",
-    "reputation": 36,
+    "reputation": 33,
     "transferBudget": 62000,
     "wageBudget": 230000,
     "competitionId": "competition:cuw-sekshon-amatur",

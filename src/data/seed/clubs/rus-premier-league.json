@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-zenit.svg",
-    "reputation": 76,
+    "reputation": 77,
     "transferBudget": 30000000,
     "wageBudget": 70000000,
     "competitionId": "competition:rus-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-spartak-moscow.svg",
-    "reputation": 74,
+    "reputation": 75,
     "transferBudget": 22000000,
     "wageBudget": 50000000,
     "competitionId": "competition:rus-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rus-cska-moscow.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 20000000,
     "wageBudget": 45000000,
     "competitionId": "competition:rus-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-krasnodar.svg",
-    "reputation": 73,
+    "reputation": 74,
     "transferBudget": 20000000,
     "wageBudget": 45000000,
     "competitionId": "competition:rus-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-dynamo-moscow.svg",
-    "reputation": 71,
+    "reputation": 72,
     "transferBudget": 15000000,
     "wageBudget": 35000000,
     "competitionId": "competition:rus-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rus-lokomotiv-moscow.svg",
-    "reputation": 70,
+    "reputation": 71,
     "transferBudget": 14000000,
     "wageBudget": 32000000,
     "competitionId": "competition:rus-premier-league",

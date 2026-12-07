@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-shabab-al-khalil.png",
-    "reputation": 70,
+    "reputation": 51,
     "transferBudget": 2000000,
     "wageBudget": 4200000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-hilal-al-quds.png",
-    "reputation": 64,
+    "reputation": 48,
     "transferBudget": 1400000,
     "wageBudget": 3200000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-jabal-al-mukaber.png",
-    "reputation": 64,
+    "reputation": 48,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-markaz-balata.png",
-    "reputation": 63,
+    "reputation": 47,
     "transferBudget": 1200000,
     "wageBudget": 2800000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-shabab-al-dhahiriya.png",
-    "reputation": 62,
+    "reputation": 47,
     "transferBudget": 1100000,
     "wageBudget": 2600000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-taraji-wadi-al-nes.png",
-    "reputation": 61,
+    "reputation": 46,
     "transferBudget": 1000000,
     "wageBudget": 2400000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-markaz-shabab-al-amari.png",
-    "reputation": 60,
+    "reputation": 45,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-ahli-al-khaleel.png",
-    "reputation": 58,
+    "reputation": 44,
     "transferBudget": 800000,
     "wageBudget": 2000000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-thaqafi-tulkarm.jpg",
-    "reputation": 56,
+    "reputation": 43,
     "transferBudget": 700000,
     "wageBudget": 1750000,
     "competitionId": "competition:ple-west-bank-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ple-shabab-alsamu.jpg",
-    "reputation": 54,
+    "reputation": 42,
     "transferBudget": 620000,
     "wageBudget": 1550000,
     "competitionId": "competition:ple-west-bank-premier-league",

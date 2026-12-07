@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-as-police-mli.png",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 125000,
     "wageBudget": 465000,
     "competitionId": "competition:mli-ligue-2",
@@ -55,7 +55,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/mli-cs-duguwolofila.png",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 125000,
     "wageBudget": 460000,
     "competitionId": "competition:mli-ligue-2",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-as-nianan.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 120000,
     "wageBudget": 450000,
     "competitionId": "competition:mli-ligue-2",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-as-black-stars.png",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 125000,
     "wageBudget": 460000,
     "competitionId": "competition:mli-ligue-2",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mli-yeelen-olympique.png",
-    "reputation": 47,
+    "reputation": 44,
     "transferBudget": 130000,
     "wageBudget": 475000,
     "competitionId": "competition:mli-ligue-2",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mli-lc-ba.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 118000,
     "wageBudget": 445000,
     "competitionId": "competition:mli-ligue-2",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mli-as-sigui.png",
-    "reputation": 46,
+    "reputation": 39,
     "transferBudget": 115000,
     "wageBudget": 440000,
     "competitionId": "competition:mli-ligue-2",

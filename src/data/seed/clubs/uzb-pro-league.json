@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-mashal-mubarek.svg",
-    "reputation": 54,
+    "reputation": 55,
     "transferBudget": 420000,
     "wageBudget": 1320000,
     "competitionId": "competition:uzb-pro-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-kokand-1912.png",
-    "reputation": 54,
+    "reputation": 55,
     "transferBudget": 430000,
     "wageBudget": 1350000,
     "competitionId": "competition:uzb-pro-league",
@@ -76,7 +76,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/uzb-lokomotiv-tashkent.png",
-    "reputation": 55,
+    "reputation": 57,
     "transferBudget": 460000,
     "wageBudget": 1420000,
     "competitionId": "competition:uzb-pro-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-xorazm-urganch.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 380000,
     "wageBudget": 1200000,
     "competitionId": "competition:uzb-pro-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-turon-yaypan.svg",
-    "reputation": 52,
+    "reputation": 50,
     "transferBudget": 380000,
     "wageBudget": 1220000,
     "competitionId": "competition:uzb-pro-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-aral-nukus.svg",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 360000,
     "wageBudget": 1150000,
     "competitionId": "competition:uzb-pro-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/uzb-yangiyer.svg",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 350000,
     "wageBudget": 1120000,
     "competitionId": "competition:uzb-pro-league",

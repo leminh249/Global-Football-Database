@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gua-comunicaciones.png",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:gua-liga-nacional",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gua-municipal.svg",
-    "reputation": 62,
+    "reputation": 59,
     "transferBudget": 1200000,
     "wageBudget": 3000000,
     "competitionId": "competition:gua-liga-nacional",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-antigua-gfc.jpg",
-    "reputation": 60,
+    "reputation": 57,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:gua-liga-nacional",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-coban-imperial.png",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:gua-liga-nacional",
@@ -97,7 +97,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/gua-xelaju-mc.png",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:gua-liga-nacional",
@@ -118,7 +118,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/gua-guastatoya.jpg",
-    "reputation": 56,
+    "reputation": 52,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:gua-liga-nacional",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gua-malacateco.png",
-    "reputation": 55,
+    "reputation": 50,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:gua-liga-nacional",
@@ -160,7 +160,7 @@
       "secondary": "#FDB913"
     },
     "logo": "/assets/clubs/gua-deportivo-mixco.png",
-    "reputation": 54,
+    "reputation": 49,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:gua-liga-nacional",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-angers.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 14400000,
     "wageBudget": 34600000,
     "competitionId": "competition:fra-ligue-1",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-auxerre.svg",
-    "reputation": 65,
+    "reputation": 69,
     "transferBudget": 22500000,
     "wageBudget": 54000000,
     "competitionId": "competition:fra-ligue-1",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-brest.svg",
-    "reputation": 69,
+    "reputation": 71,
     "transferBudget": 36100000,
     "wageBudget": 86600000,
     "competitionId": "competition:fra-ligue-1",
@@ -76,7 +76,7 @@
       "secondary": "#D20A0A"
     },
     "logo": "/assets/clubs/fra-lens.svg",
-    "reputation": 84,
+    "reputation": 80,
     "transferBudget": 115600000,
     "wageBudget": 277400000,
     "competitionId": "competition:fra-ligue-1",
@@ -97,7 +97,7 @@
       "secondary": "#6CACE4"
     },
     "logo": "/assets/clubs/fra-le-havre.svg",
-    "reputation": 64,
+    "reputation": 69,
     "transferBudget": 19600000,
     "wageBudget": 47000000,
     "competitionId": "competition:fra-ligue-1",
@@ -118,7 +118,7 @@
       "secondary": "#1B1B4C"
     },
     "logo": "/assets/clubs/fra-lille.svg",
-    "reputation": 85,
+    "reputation": 81,
     "transferBudget": 122500000,
     "wageBudget": 294000000,
     "competitionId": "competition:fra-ligue-1",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fra-lorient.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 14400000,
     "wageBudget": 34600000,
     "competitionId": "competition:fra-ligue-1",
@@ -160,7 +160,7 @@
       "secondary": "#12274A"
     },
     "logo": "/assets/clubs/fra-lyon.svg",
-    "reputation": 86,
+    "reputation": 82,
     "transferBudget": 129600000,
     "wageBudget": 311000000,
     "competitionId": "competition:fra-ligue-1",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-marseille.svg",
-    "reputation": 90,
+    "reputation": 84,
     "transferBudget": 160000000,
     "wageBudget": 384000000,
     "competitionId": "competition:fra-ligue-1",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-metz.svg",
-    "reputation": 59,
+    "reputation": 66,
     "transferBudget": 8100000,
     "wageBudget": 19400000,
     "competitionId": "competition:fra-ligue-1",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-monaco.svg",
-    "reputation": 88,
+    "reputation": 83,
     "transferBudget": 144400000,
     "wageBudget": 346600000,
     "competitionId": "competition:fra-ligue-1",
@@ -244,7 +244,7 @@
       "secondary": "#005231"
     },
     "logo": "/assets/clubs/fra-nantes.svg",
-    "reputation": 69,
+    "reputation": 71,
     "transferBudget": 36100000,
     "wageBudget": 86600000,
     "competitionId": "competition:fra-ligue-1",
@@ -286,7 +286,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-paris-fc.svg",
-    "reputation": 58,
+    "reputation": 65,
     "transferBudget": 6400000,
     "wageBudget": 15400000,
     "competitionId": "competition:fra-ligue-1",
@@ -307,7 +307,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/fra-paris-saint-germain.svg",
-    "reputation": 97,
+    "reputation": 96,
     "transferBudget": 220900000,
     "wageBudget": 530200000,
     "competitionId": "competition:fra-ligue-1",
@@ -328,7 +328,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fra-rennes.svg",
-    "reputation": 80,
+    "reputation": 78,
     "transferBudget": 90000000,
     "wageBudget": 216000000,
     "competitionId": "competition:fra-ligue-1",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fra-toulouse.svg",
-    "reputation": 72,
+    "reputation": 73,
     "transferBudget": 48400000,
     "wageBudget": 116200000,
     "competitionId": "competition:fra-ligue-1",

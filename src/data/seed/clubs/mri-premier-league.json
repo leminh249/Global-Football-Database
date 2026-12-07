@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mri-cercle-de-joachim.png",
-    "reputation": 41,
+    "reputation": 32,
     "transferBudget": 155000,
     "wageBudget": 365000,
     "competitionId": "competition:mri-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mri-pamplemousses-sc.png",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:mri-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mri-as-port-louis-2000.png",
-    "reputation": 40,
+    "reputation": 31,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:mri-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mri-grse-wanderers.png",
-    "reputation": 39,
+    "reputation": 31,
     "transferBudget": 130000,
     "wageBudget": 310000,
     "competitionId": "competition:mri-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mri-petite-riviere-noire.png",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 120000,
     "wageBudget": 285000,
     "competitionId": "competition:mri-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mri-as-vacoas-phoenix.png",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 110000,
     "wageBudget": 260000,
     "competitionId": "competition:mri-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mri-la-cure-sylvester.png",
-    "reputation": 36,
+    "reputation": 28,
     "transferBudget": 100000,
     "wageBudget": 235000,
     "competitionId": "competition:mri-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mri-savanne-sc.png",
-    "reputation": 35,
+    "reputation": 28,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:mri-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mri-entente-boulet-rouge.png",
-    "reputation": 34,
+    "reputation": 27,
     "transferBudget": 85000,
     "wageBudget": 195000,
     "competitionId": "competition:mri-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mri-chebel-citizens.png",
-    "reputation": 33,
+    "reputation": 26,
     "transferBudget": 75000,
     "wageBudget": 180000,
     "competitionId": "competition:mri-premier-league",

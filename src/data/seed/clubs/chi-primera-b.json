@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-deportes-la-serena.svg",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:chi-primera-b",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-santiago-wanderers.png",
-    "reputation": 61,
+    "reputation": 60,
     "transferBudget": 1100000,
     "wageBudget": 2500000,
     "competitionId": "competition:chi-primera-b",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chi-rangers-de-talca.svg",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:chi-primera-b",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-magallanes.png",
-    "reputation": 60,
+    "reputation": 58,
     "transferBudget": 950000,
     "wageBudget": 2200000,
     "competitionId": "competition:chi-primera-b",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-deportes-antofagasta.png",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:chi-primera-b",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/chi-deportes-temuco.jpg",
-    "reputation": 59,
+    "reputation": 56,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:chi-primera-b",
@@ -139,7 +139,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/chi-universidad-concepcion.svg",
-    "reputation": 58,
+    "reputation": 53,
     "transferBudget": 750000,
     "wageBudget": 1800000,
     "competitionId": "competition:chi-primera-b",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/chi-san-luis-quillota.png",
-    "reputation": 57,
+    "reputation": 51,
     "transferBudget": 700000,
     "wageBudget": 1600000,
     "competitionId": "competition:chi-primera-b",

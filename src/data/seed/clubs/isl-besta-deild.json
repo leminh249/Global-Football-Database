@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-vikingur-reykjavik.svg",
-    "reputation": 64,
+    "reputation": 60,
     "transferBudget": 900000,
     "wageBudget": 2200000,
     "competitionId": "competition:isl-besta-deild",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-breidablik.png",
-    "reputation": 63,
+    "reputation": 59,
     "transferBudget": 850000,
     "wageBudget": 2000000,
     "competitionId": "competition:isl-besta-deild",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-kr-reykjavik.svg",
-    "reputation": 60,
+    "reputation": 56,
     "transferBudget": 700000,
     "wageBudget": 1700000,
     "competitionId": "competition:isl-besta-deild",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-valur.svg",
-    "reputation": 59,
+    "reputation": 55,
     "transferBudget": 650000,
     "wageBudget": 1600000,
     "competitionId": "competition:isl-besta-deild",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-fh-hafnarfjordur.svg",
-    "reputation": 58,
+    "reputation": 54,
     "transferBudget": 600000,
     "wageBudget": 1500000,
     "competitionId": "competition:isl-besta-deild",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-stjarnan.png",
-    "reputation": 57,
+    "reputation": 53,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:isl-besta-deild",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/isl-ia-akranes.svg",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:isl-besta-deild",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/isl-fram-reykjavik.svg",
-    "reputation": 53,
+    "reputation": 49,
     "transferBudget": 400000,
     "wageBudget": 1000000,
     "competitionId": "competition:isl-besta-deild",

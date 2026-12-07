@@ -13,7 +13,7 @@
       "secondary": "#009A40"
     },
     "logo": "/assets/clubs/ita-avellino.svg",
-    "reputation": 55,
+    "reputation": 63,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-bari.svg",
-    "reputation": 60,
+    "reputation": 66,
     "transferBudget": 6000000,
     "wageBudget": 5000000,
     "competitionId": "competition:ita-serie-b",
@@ -55,7 +55,7 @@
       "secondary": "#003D7C"
     },
     "logo": "/assets/clubs/ita-carrarese.svg",
-    "reputation": 51,
+    "reputation": 61,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
     "competitionId": "competition:ita-serie-b",
@@ -76,7 +76,7 @@
       "secondary": "#FFDD00"
     },
     "logo": "/assets/clubs/ita-catanzaro.svg",
-    "reputation": 56,
+    "reputation": 64,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ita-cesena.svg",
-    "reputation": 56,
+    "reputation": 64,
     "transferBudget": 4000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-empoli.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 8000000,
     "wageBudget": 6500000,
     "competitionId": "competition:ita-serie-b",
@@ -139,7 +139,7 @@
       "secondary": "#0A3D91"
     },
     "logo": "/assets/clubs/ita-frosinone.svg",
-    "reputation": 62,
+    "reputation": 67,
     "transferBudget": 6000000,
     "wageBudget": 6000000,
     "competitionId": "competition:ita-serie-b",
@@ -160,7 +160,7 @@
       "secondary": "#003DA5"
     },
     "logo": "/assets/clubs/ita-juve-stabia.svg",
-    "reputation": 52,
+    "reputation": 62,
     "transferBudget": 2000000,
     "wageBudget": 3500000,
     "competitionId": "competition:ita-serie-b",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-mantova.svg",
-    "reputation": 54,
+    "reputation": 63,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -202,7 +202,7 @@
       "secondary": "#123190"
     },
     "logo": "/assets/clubs/ita-modena.svg",
-    "reputation": 58,
+    "reputation": 65,
     "transferBudget": 5000000,
     "wageBudget": 4500000,
     "competitionId": "competition:ita-serie-b",
@@ -223,7 +223,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-monza.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
     "competitionId": "competition:ita-serie-b",
@@ -244,7 +244,7 @@
       "secondary": "#D71920"
     },
     "logo": "/assets/clubs/ita-padova.svg",
-    "reputation": 55,
+    "reputation": 63,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -265,7 +265,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ita-palermo.svg",
-    "reputation": 65,
+    "reputation": 68,
     "transferBudget": 9000000,
     "wageBudget": 6500000,
     "competitionId": "competition:ita-serie-b",
@@ -286,7 +286,7 @@
       "secondary": "#1478AF"
     },
     "logo": "/assets/clubs/ita-pescara.svg",
-    "reputation": 53,
+    "reputation": 62,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -307,7 +307,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-reggiana.svg",
-    "reputation": 56,
+    "reputation": 64,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
     "competitionId": "competition:ita-serie-b",
@@ -328,7 +328,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-sampdoria.svg",
-    "reputation": 64,
+    "reputation": 68,
     "transferBudget": 10000000,
     "wageBudget": 8000000,
     "competitionId": "competition:ita-serie-b",
@@ -349,7 +349,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/ita-spezia.svg",
-    "reputation": 57,
+    "reputation": 64,
     "transferBudget": 4000000,
     "wageBudget": 4500000,
     "competitionId": "competition:ita-serie-b",
@@ -370,7 +370,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/ita-sudtirol.svg",
-    "reputation": 53,
+    "reputation": 62,
     "transferBudget": 3000000,
     "wageBudget": 4000000,
     "competitionId": "competition:ita-serie-b",
@@ -391,7 +391,7 @@
       "secondary": "#F47B20"
     },
     "logo": "/assets/clubs/ita-venezia.svg",
-    "reputation": 66,
+    "reputation": 69,
     "transferBudget": 10000000,
     "wageBudget": 7500000,
     "competitionId": "competition:ita-serie-b",
@@ -412,7 +412,7 @@
       "secondary": "#5BA3D0"
     },
     "logo": "/assets/clubs/ita-virtus-entella.svg",
-    "reputation": 49,
+    "reputation": 60,
     "transferBudget": 2000000,
     "wageBudget": 3000000,
     "competitionId": "competition:ita-serie-b",

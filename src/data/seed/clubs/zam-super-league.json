@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/zam-power-dynamos.png",
-    "reputation": 55,
+    "reputation": 54,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:zam-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-zanaco.png",
-    "reputation": 55,
+    "reputation": 54,
     "transferBudget": 550000,
     "wageBudget": 1400000,
     "competitionId": "competition:zam-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-green-buffaloes.jpg",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:zam-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-red-arrows.jpg",
-    "reputation": 53,
+    "reputation": 51,
     "transferBudget": 450000,
     "wageBudget": 1100000,
     "competitionId": "competition:zam-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-nkana.png",
-    "reputation": 54,
+    "reputation": 53,
     "transferBudget": 500000,
     "wageBudget": 1200000,
     "competitionId": "competition:zam-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-napsa-stars.png",
-    "reputation": 51,
+    "reputation": 48,
     "transferBudget": 380000,
     "wageBudget": 950000,
     "competitionId": "competition:zam-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-green-eagles.png",
-    "reputation": 50,
+    "reputation": 47,
     "transferBudget": 350000,
     "wageBudget": 900000,
     "competitionId": "competition:zam-super-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vin-hope-international.png",
-    "reputation": 40,
+    "reputation": 35,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:vin-premier-division",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/vin-north-leeward-predators.svg",
-    "reputation": 38,
+    "reputation": 34,
     "transferBudget": 100000,
     "wageBudget": 235000,
     "competitionId": "competition:vin-premier-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/vin-system-3.jpg",
-    "reputation": 37,
+    "reputation": 33,
     "transferBudget": 90000,
     "wageBudget": 215000,
     "competitionId": "competition:vin-premier-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vin-jebelles.svg",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 85000,
     "wageBudget": 200000,
     "competitionId": "competition:vin-premier-division",
@@ -97,7 +97,7 @@
       "secondary": "#007A33"
     },
     "logo": "/assets/clubs/vin-pastures-united.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:vin-premier-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vin-avenues-united.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:vin-premier-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/vin-sion-hill.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:vin-premier-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/vin-besco-pastures.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:vin-premier-division",

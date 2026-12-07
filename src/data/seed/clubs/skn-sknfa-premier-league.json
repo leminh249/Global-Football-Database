@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-united-old-road-jets.png",
-    "reputation": 48,
+    "reputation": 37,
     "transferBudget": 430000,
     "wageBudget": 1070000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-village-superstars.png",
-    "reputation": 47,
+    "reputation": 36,
     "transferBudget": 400000,
     "wageBudget": 995000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/skn-st-pauls-united.png",
-    "reputation": 46,
+    "reputation": 36,
     "transferBudget": 335000,
     "wageBudget": 840000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/skn-newtown-united.svg",
-    "reputation": 45,
+    "reputation": 35,
     "transferBudget": 305000,
     "wageBudget": 765000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-cayon-rockets.png",
-    "reputation": 43,
+    "reputation": 34,
     "transferBudget": 265000,
     "wageBudget": 660000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-conaree.png",
-    "reputation": 42,
+    "reputation": 33,
     "transferBudget": 245000,
     "wageBudget": 610000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/skn-dieppe-bay-eagles.svg",
-    "reputation": 41,
+    "reputation": 33,
     "transferBudget": 210000,
     "wageBudget": 520000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-garden-hotspurs.png",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 175000,
     "wageBudget": 445000,
     "competitionId": "competition:skn-sknfa-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/skn-bath-united.png",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 145000,
     "wageBudget": 365000,
     "competitionId": "competition:skn-sknfa-premier-league",

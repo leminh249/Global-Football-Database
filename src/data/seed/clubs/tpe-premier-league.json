@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tpe-tainan-city.png",
-    "reputation": 42,
+    "reputation": 34,
     "transferBudget": 180000,
     "wageBudget": 420000,
     "competitionId": "competition:tpe-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tpe-taichung-futuro.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 155000,
     "wageBudget": 365000,
     "competitionId": "competition:tpe-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/tpe-taipower.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 155000,
     "wageBudget": 365000,
     "competitionId": "competition:tpe-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tpe-tatung-fc.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 145000,
     "wageBudget": 340000,
     "competitionId": "competition:tpe-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tpe-hang-yuan.svg",
-    "reputation": 38,
+    "reputation": 31,
     "transferBudget": 135000,
     "wageBudget": 315000,
     "competitionId": "competition:tpe-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/tpe-ac-taipei.png",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:tpe-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/tpe-ming-chuan-university.png",
-    "reputation": 34,
+    "reputation": 29,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:tpe-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/tpe-taipei-vikings.png",
-    "reputation": 33,
+    "reputation": 28,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:tpe-premier-league",

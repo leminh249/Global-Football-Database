@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-juventus-managua.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 165000,
     "wageBudget": 420000,
     "competitionId": "competition:nca-segunda-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-chinandega-fc.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 160000,
     "wageBudget": 410000,
     "competitionId": "competition:nca-segunda-division",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/nca-real-madriz.png",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 160000,
     "wageBudget": 410000,
     "competitionId": "competition:nca-segunda-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-deportivo-masaya.svg",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 150000,
     "wageBudget": 390000,
     "competitionId": "competition:nca-segunda-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/nca-sport-sebaco.svg",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 165000,
     "wageBudget": 420000,
     "competitionId": "competition:nca-segunda-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-deportivo-las-sabanas.svg",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 150000,
     "wageBudget": 385000,
     "competitionId": "competition:nca-segunda-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-rancho-santana.svg",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 155000,
     "wageBudget": 400000,
     "competitionId": "competition:nca-segunda-division",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-san-marcos-fc.svg",
-    "reputation": 36,
+    "reputation": 25,
     "transferBudget": 145000,
     "wageBudget": 375000,
     "competitionId": "competition:nca-segunda-division",

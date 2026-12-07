@@ -13,7 +13,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nca-real-esteli.png",
-    "reputation": 48,
+    "reputation": 40,
     "transferBudget": 500000,
     "wageBudget": 1210000,
     "competitionId": "competition:nca-liga-primera",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-diriangen.png",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 465000,
     "wageBudget": 1140000,
     "competitionId": "competition:nca-liga-primera",
@@ -55,7 +55,7 @@
       "secondary": "#E30613"
     },
     "logo": "/assets/clubs/nca-managua.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 390000,
     "wageBudget": 995000,
     "competitionId": "competition:nca-liga-primera",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-walter-ferretti.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 355000,
     "wageBudget": 855000,
     "competitionId": "competition:nca-liga-primera",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nca-ocotal.png",
-    "reputation": 41,
+    "reputation": 34,
     "transferBudget": 250000,
     "wageBudget": 605000,
     "competitionId": "competition:nca-liga-primera",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-unan-managua.png",
-    "reputation": 40,
+    "reputation": 33,
     "transferBudget": 230000,
     "wageBudget": 570000,
     "competitionId": "competition:nca-liga-primera",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/nca-jalapa.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 215000,
     "wageBudget": 535000,
     "competitionId": "competition:nca-liga-primera",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/nca-matagalpa.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 200000,
     "wageBudget": 500000,
     "competitionId": "competition:nca-liga-primera",

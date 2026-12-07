@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cha-as-psi.png",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 135000,
     "wageBudget": 320000,
     "competitionId": "competition:cha-premier-league",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cha-elect-sport.png",
-    "reputation": 40,
+    "reputation": 32,
     "transferBudget": 135000,
     "wageBudget": 320000,
     "competitionId": "competition:cha-premier-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cha-gazelle-fc.png",
-    "reputation": 39,
+    "reputation": 31,
     "transferBudget": 125000,
     "wageBudget": 295000,
     "competitionId": "competition:cha-premier-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cha-as-coton-tchad.png",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:cha-premier-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cha-renaissance-fc-cha.png",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:cha-premier-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cha-foullah-edifice.png",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 105000,
     "wageBudget": 245000,
     "competitionId": "competition:cha-premier-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cha-tourbillon-fc.png",
-    "reputation": 36,
+    "reputation": 29,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:cha-premier-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cha-as-dgssie.png",
-    "reputation": 35,
+    "reputation": 28,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:cha-premier-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cha-as-tp-elect.png",
-    "reputation": 34,
+    "reputation": 27,
     "transferBudget": 80000,
     "wageBudget": 185000,
     "competitionId": "competition:cha-premier-league",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cha-as-koke.png",
-    "reputation": 33,
+    "reputation": 26,
     "transferBudget": 75000,
     "wageBudget": 175000,
     "competitionId": "competition:cha-premier-league",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-chao-pak-kei.png",
-    "reputation": 36,
+    "reputation": 32,
     "transferBudget": 105000,
     "wageBudget": 245000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-benfica-de-macau.png",
-    "reputation": 35,
+    "reputation": 31,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-cheng-fung.png",
-    "reputation": 34,
+    "reputation": 31,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/mac-monte-carlo-macau.png",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-hang-sai.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-sporting-macau.jpg",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 70000,
     "wageBudget": 170000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mac-ka-i-macau.svg",
-    "reputation": 31,
+    "reputation": 28,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/mac-lun-lok.svg",
-    "reputation": 30,
+    "reputation": 28,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -181,7 +181,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/mac-gala-macau.png",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 55000,
     "wageBudget": 130000,
     "competitionId": "competition:mac-liga-de-elite",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/mac-university-of-macau.svg",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:mac-liga-de-elite",

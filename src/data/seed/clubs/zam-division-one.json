@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-kabwe-warriors.png",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 300000,
     "wageBudget": 780000,
     "competitionId": "competition:zam-division-one",
@@ -34,7 +34,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/zam-forest-rangers.png",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 295000,
     "wageBudget": 770000,
     "competitionId": "competition:zam-division-one",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-lusaka-dynamos.png",
-    "reputation": 48,
+    "reputation": 44,
     "transferBudget": 280000,
     "wageBudget": 740000,
     "competitionId": "competition:zam-division-one",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-nkwazi-fc.png",
-    "reputation": 48,
+    "reputation": 44,
     "transferBudget": 280000,
     "wageBudget": 740000,
     "competitionId": "competition:zam-division-one",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/zam-buildcon-fc.png",
-    "reputation": 47,
+    "reputation": 39,
     "transferBudget": 265000,
     "wageBudget": 710000,
     "competitionId": "competition:zam-division-one",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/zam-kansanshi-dynamos.png",
-    "reputation": 48,
+    "reputation": 44,
     "transferBudget": 275000,
     "wageBudget": 730000,
     "competitionId": "competition:zam-division-one",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-mufulira-wanderers.png",
-    "reputation": 49,
+    "reputation": 48,
     "transferBudget": 290000,
     "wageBudget": 760000,
     "competitionId": "competition:zam-division-one",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/zam-konkola-blades.png",
-    "reputation": 48,
+    "reputation": 44,
     "transferBudget": 275000,
     "wageBudget": 730000,
     "competitionId": "competition:zam-division-one",

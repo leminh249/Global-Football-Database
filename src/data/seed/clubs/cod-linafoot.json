@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-tp-mazembe.svg",
-    "reputation": 67,
+    "reputation": 65,
     "transferBudget": 2000000,
     "wageBudget": 5000000,
     "competitionId": "competition:cod-linafoot",
@@ -34,7 +34,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-as-maniema-union.png",
-    "reputation": 63,
+    "reputation": 61,
     "transferBudget": 1200000,
     "wageBudget": 3400000,
     "competitionId": "competition:cod-linafoot",
@@ -55,7 +55,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/cod-fc-saint-eloi-lupopo.png",
-    "reputation": 64,
+    "reputation": 62,
     "transferBudget": 1400000,
     "wageBudget": 3800000,
     "competitionId": "competition:cod-linafoot",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/cod-as-vita-club.png",
-    "reputation": 65,
+    "reputation": 63,
     "transferBudget": 1600000,
     "wageBudget": 4200000,
     "competitionId": "competition:cod-linafoot",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-cs-don-bosco.png",
-    "reputation": 58,
+    "reputation": 55,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:cod-linafoot",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-dauphins-noirs.png",
-    "reputation": 56,
+    "reputation": 53,
     "transferBudget": 420000,
     "wageBudget": 1350000,
     "competitionId": "competition:cod-linafoot",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-fc-les-aigles-du-congo.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 500000,
     "wageBudget": 1600000,
     "competitionId": "competition:cod-linafoot",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-dc-motema-pembe.png",
-    "reputation": 61,
+    "reputation": 59,
     "transferBudget": 950000,
     "wageBudget": 2800000,
     "competitionId": "competition:cod-linafoot",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-lubumbashi-sport.png",
-    "reputation": 57,
+    "reputation": 54,
     "transferBudget": 500000,
     "wageBudget": 1600000,
     "competitionId": "competition:cod-linafoot",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-blessing-fc.png",
-    "reputation": 54,
+    "reputation": 51,
     "transferBudget": 300000,
     "wageBudget": 1000000,
     "competitionId": "competition:cod-linafoot",
@@ -223,7 +223,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/cod-sm-sanga-balende.png",
-    "reputation": 55,
+    "reputation": 52,
     "transferBudget": 350000,
     "wageBudget": 1150000,
     "competitionId": "competition:cod-linafoot",
@@ -244,7 +244,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/cod-as-simba.jpg",
-    "reputation": 53,
+    "reputation": 50,
     "transferBudget": 250000,
     "wageBudget": 850000,
     "competitionId": "competition:cod-linafoot",

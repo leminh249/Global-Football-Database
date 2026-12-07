@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-fci-levadia.png",
-    "reputation": 56,
+    "reputation": 47,
     "transferBudget": 2760000,
     "wageBudget": 6040000,
     "competitionId": "competition:est-meistriliiga",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-flora.svg",
-    "reputation": 55,
+    "reputation": 46,
     "transferBudget": 2685000,
     "wageBudget": 5890000,
     "competitionId": "competition:est-meistriliiga",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-nomme-kalju.svg",
-    "reputation": 53,
+    "reputation": 45,
     "transferBudget": 2535000,
     "wageBudget": 5590000,
     "competitionId": "competition:est-meistriliiga",
@@ -76,7 +76,7 @@
       "secondary": "#FFCC00"
     },
     "logo": "/assets/clubs/est-paide.svg",
-    "reputation": 51,
+    "reputation": 43,
     "transferBudget": 2460000,
     "wageBudget": 5440000,
     "competitionId": "competition:est-meistriliiga",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-narva-trans.svg",
-    "reputation": 50,
+    "reputation": 43,
     "transferBudget": 2460000,
     "wageBudget": 5365000,
     "competitionId": "competition:est-meistriliiga",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-tammeka.svg",
-    "reputation": 48,
+    "reputation": 41,
     "transferBudget": 2310000,
     "wageBudget": 5070000,
     "competitionId": "competition:est-meistriliiga",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-kuressaare.svg",
-    "reputation": 47,
+    "reputation": 40,
     "transferBudget": 2310000,
     "wageBudget": 4995000,
     "competitionId": "competition:est-meistriliiga",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-vaprus.svg",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 2235000,
     "wageBudget": 4920000,
     "competitionId": "competition:est-meistriliiga",
@@ -181,7 +181,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/est-nomme-united.svg",
-    "reputation": 46,
+    "reputation": 40,
     "transferBudget": 2160000,
     "wageBudget": 4845000,
     "competitionId": "competition:est-meistriliiga",
@@ -202,7 +202,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/est-harju.png",
-    "reputation": 45,
+    "reputation": 39,
     "transferBudget": 2160000,
     "wageBudget": 4770000,
     "competitionId": "competition:est-meistriliiga",

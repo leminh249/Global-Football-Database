@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-celtic.svg",
-    "reputation": 80,
+    "reputation": 78,
     "transferBudget": 22000000,
     "wageBudget": 38000000,
     "competitionId": "competition:sco-premiership",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-rangers.svg",
-    "reputation": 79,
+    "reputation": 77,
     "transferBudget": 18000000,
     "wageBudget": 34000000,
     "competitionId": "competition:sco-premiership",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-hearts.svg",
-    "reputation": 67,
+    "reputation": 68,
     "transferBudget": 2800000,
     "wageBudget": 6000000,
     "competitionId": "competition:sco-premiership",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-aberdeen.svg",
-    "reputation": 67,
+    "reputation": 68,
     "transferBudget": 2800000,
     "wageBudget": 6000000,
     "competitionId": "competition:sco-premiership",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-kilmarnock.svg",
-    "reputation": 62,
+    "reputation": 65,
     "transferBudget": 1100000,
     "wageBudget": 3000000,
     "competitionId": "competition:sco-premiership",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-st-mirren.svg",
-    "reputation": 61,
+    "reputation": 64,
     "transferBudget": 950000,
     "wageBudget": 2600000,
     "competitionId": "competition:sco-premiership",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-dundee.svg",
-    "reputation": 59,
+    "reputation": 62,
     "transferBudget": 700000,
     "wageBudget": 2000000,
     "competitionId": "competition:sco-premiership",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-hibernian.svg",
-    "reputation": 66,
+    "reputation": 68,
     "transferBudget": 2200000,
     "wageBudget": 5000000,
     "competitionId": "competition:sco-premiership",
@@ -181,7 +181,7 @@
       "secondary": "#800020"
     },
     "logo": "/assets/clubs/sco-motherwell.svg",
-    "reputation": 60,
+    "reputation": 63,
     "transferBudget": 800000,
     "wageBudget": 2200000,
     "competitionId": "competition:sco-premiership",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sco-st-johnstone.svg",
-    "reputation": 58,
+    "reputation": 62,
     "transferBudget": 600000,
     "wageBudget": 1800000,
     "competitionId": "competition:sco-premiership",
@@ -223,7 +223,7 @@
       "secondary": "#DA291C"
     },
     "logo": "/assets/clubs/sco-ross-county.svg",
-    "reputation": 56,
+    "reputation": 60,
     "transferBudget": 450000,
     "wageBudget": 1500000,
     "competitionId": "competition:sco-premiership",
@@ -244,7 +244,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sco-dundee-united.svg",
-    "reputation": 63,
+    "reputation": 65,
     "transferBudget": 1400000,
     "wageBudget": 3500000,
     "competitionId": "competition:sco-premiership",

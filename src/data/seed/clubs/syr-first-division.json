@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-wathba.png",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 260000,
     "wageBudget": 660000,
     "competitionId": "competition:syr-first-division",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-jableh-sc.svg",
-    "reputation": 47,
+    "reputation": 46,
     "transferBudget": 255000,
     "wageBudget": 650000,
     "competitionId": "competition:syr-first-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-taliya.svg",
-    "reputation": 46,
+    "reputation": 42,
     "transferBudget": 245000,
     "wageBudget": 630000,
     "competitionId": "competition:syr-first-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-majd.png",
-    "reputation": 46,
+    "reputation": 42,
     "transferBudget": 240000,
     "wageBudget": 620000,
     "competitionId": "competition:syr-first-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-nawair.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 230000,
     "wageBudget": 600000,
     "competitionId": "competition:syr-first-division",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-hurriya.png",
-    "reputation": 46,
+    "reputation": 42,
     "transferBudget": 240000,
     "wageBudget": 615000,
     "competitionId": "competition:syr-first-division",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/syr-al-sahel-syr.svg",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 225000,
     "wageBudget": 590000,
     "competitionId": "competition:syr-first-division",
@@ -160,7 +160,7 @@
       "secondary": "#008751"
     },
     "logo": "/assets/clubs/syr-al-jihad.png",
-    "reputation": 45,
+    "reputation": 37,
     "transferBudget": 225000,
     "wageBudget": 590000,
     "competitionId": "competition:syr-first-division",

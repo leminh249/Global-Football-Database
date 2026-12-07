@@ -13,7 +13,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rou-csa-steaua.svg",
-    "reputation": 61,
+    "reputation": 55,
     "transferBudget": 1350000,
     "wageBudget": 3100000,
     "competitionId": "competition:rou-liga-ii",
@@ -34,7 +34,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rou-fc-voluntari.svg",
-    "reputation": 61,
+    "reputation": 55,
     "transferBudget": 1300000,
     "wageBudget": 3000000,
     "competitionId": "competition:rou-liga-ii",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rou-corvinul-hunedoara.svg",
-    "reputation": 60,
+    "reputation": 53,
     "transferBudget": 1250000,
     "wageBudget": 2900000,
     "competitionId": "competition:rou-liga-ii",
@@ -76,7 +76,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/rou-csm-resita.png",
-    "reputation": 59,
+    "reputation": 50,
     "transferBudget": 1180000,
     "wageBudget": 2700000,
     "competitionId": "competition:rou-liga-ii",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/rou-fc-u-craiova.png",
-    "reputation": 60,
+    "reputation": 53,
     "transferBudget": 1250000,
     "wageBudget": 2850000,
     "competitionId": "competition:rou-liga-ii",
@@ -118,7 +118,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rou-chindia-targoviste.png",
-    "reputation": 59,
+    "reputation": 50,
     "transferBudget": 1150000,
     "wageBudget": 2650000,
     "competitionId": "competition:rou-liga-ii",
@@ -139,7 +139,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/rou-concordia-chiajna.png",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 1100000,
     "wageBudget": 2550000,
     "competitionId": "competition:rou-liga-ii",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/rou-bihor-oradea.png",
-    "reputation": 58,
+    "reputation": 48,
     "transferBudget": 1080000,
     "wageBudget": 2500000,
     "competitionId": "competition:rou-liga-ii",

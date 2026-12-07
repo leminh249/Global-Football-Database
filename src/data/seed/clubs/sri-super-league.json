@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sri-blue-star-sc.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 125000,
     "wageBudget": 295000,
     "competitionId": "competition:sri-super-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sri-colombo-fc.png",
-    "reputation": 39,
+    "reputation": 33,
     "transferBudget": 125000,
     "wageBudget": 295000,
     "competitionId": "competition:sri-super-league",
@@ -55,7 +55,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sri-renown-sc.svg",
-    "reputation": 38,
+    "reputation": 32,
     "transferBudget": 115000,
     "wageBudget": 270000,
     "competitionId": "competition:sri-super-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/sri-sea-hawks-fc.svg",
-    "reputation": 37,
+    "reputation": 31,
     "transferBudget": 105000,
     "wageBudget": 250000,
     "competitionId": "competition:sri-super-league",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sri-defenders-fc.jpg",
-    "reputation": 37,
+    "reputation": 31,
     "transferBudget": 105000,
     "wageBudget": 250000,
     "competitionId": "competition:sri-super-league",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sri-up-country-lions.png",
-    "reputation": 36,
+    "reputation": 30,
     "transferBudget": 95000,
     "wageBudget": 225000,
     "competitionId": "competition:sri-super-league",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sri-new-youngs-sc.svg",
-    "reputation": 35,
+    "reputation": 29,
     "transferBudget": 85000,
     "wageBudget": 205000,
     "competitionId": "competition:sri-super-league",
@@ -160,7 +160,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/sri-blue-eagles-sc.svg",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:sri-super-league",
@@ -181,7 +181,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/sri-ratnam-sc.png",
-    "reputation": 34,
+    "reputation": 28,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:sri-super-league",
@@ -202,7 +202,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/sri-red-star-sc.svg",
-    "reputation": 33,
+    "reputation": 27,
     "transferBudget": 75000,
     "wageBudget": 175000,
     "competitionId": "competition:sri-super-league",

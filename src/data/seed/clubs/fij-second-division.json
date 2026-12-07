@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-lami.svg",
-    "reputation": 37,
+    "reputation": 29,
     "transferBudget": 120000,
     "wageBudget": 280000,
     "competitionId": "competition:fij-second-division",
@@ -34,7 +34,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-tailevu-north.svg",
-    "reputation": 36,
+    "reputation": 27,
     "transferBudget": 110000,
     "wageBudget": 265000,
     "competitionId": "competition:fij-second-division",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-bua.png",
-    "reputation": 40,
+    "reputation": 34,
     "transferBudget": 150000,
     "wageBudget": 330000,
     "competitionId": "competition:fij-second-division",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-dreketi.svg",
-    "reputation": 39,
+    "reputation": 32,
     "transferBudget": 140000,
     "wageBudget": 310000,
     "competitionId": "competition:fij-second-division",
@@ -97,7 +97,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/fij-nadogo.svg",
-    "reputation": 35,
+    "reputation": 25,
     "transferBudget": 100000,
     "wageBudget": 255000,
     "competitionId": "competition:fij-second-division",
@@ -118,7 +118,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-seaqaqa.svg",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 130000,
     "wageBudget": 295000,
     "competitionId": "competition:fij-second-division",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-savusavu.svg",
-    "reputation": 38,
+    "reputation": 30,
     "transferBudget": 130000,
     "wageBudget": 290000,
     "competitionId": "competition:fij-second-division",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/fij-taveuni.svg",
-    "reputation": 36,
+    "reputation": 27,
     "transferBudget": 105000,
     "wageBudget": 260000,
     "competitionId": "competition:fij-second-division",

@@ -13,7 +13,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gum-wings-fc-guam.svg",
-    "reputation": 35,
+    "reputation": 32,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:gum-soccer-league",
@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gum-rovers-fc-guam.jpg",
-    "reputation": 35,
+    "reputation": 32,
     "transferBudget": 80000,
     "wageBudget": 190000,
     "competitionId": "competition:gum-soccer-league",
@@ -55,7 +55,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gum-bank-of-guam-strykers.svg",
-    "reputation": 33,
+    "reputation": 30,
     "transferBudget": 70000,
     "wageBudget": 165000,
     "competitionId": "competition:gum-soccer-league",
@@ -76,7 +76,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gum-quality-distributors.png",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:gum-soccer-league",
@@ -97,7 +97,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gum-guam-shipyard.jpg",
-    "reputation": 32,
+    "reputation": 29,
     "transferBudget": 65000,
     "wageBudget": 155000,
     "competitionId": "competition:gum-soccer-league",
@@ -118,7 +118,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/gum-napa-rovers.svg",
-    "reputation": 31,
+    "reputation": 29,
     "transferBudget": 60000,
     "wageBudget": 140000,
     "competitionId": "competition:gum-soccer-league",
@@ -139,7 +139,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/gum-islanders-fc-guam.svg",
-    "reputation": 29,
+    "reputation": 27,
     "transferBudget": 50000,
     "wageBudget": 120000,
     "competitionId": "competition:gum-soccer-league",
@@ -160,7 +160,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/gum-sidekick-sc.svg",
-    "reputation": 28,
+    "reputation": 26,
     "transferBudget": 45000,
     "wageBudget": 110000,
     "competitionId": "competition:gum-soccer-league",

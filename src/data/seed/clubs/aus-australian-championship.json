@@ -34,7 +34,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-sydney-olympic.png",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 490000,
     "wageBudget": 1380000,
     "competitionId": "competition:aus-australian-championship",
@@ -55,7 +55,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-marconi-stallions.png",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 480000,
     "wageBudget": 1360000,
     "competitionId": "competition:aus-australian-championship",
@@ -76,7 +76,7 @@
       "secondary": "#003399"
     },
     "logo": "/assets/clubs/aus-apia-leichhardt.jpg",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 480000,
     "wageBudget": 1350000,
     "competitionId": "competition:aus-australian-championship",
@@ -97,7 +97,7 @@
       "secondary": "#FFDE00"
     },
     "logo": "/assets/clubs/aus-preston-lions.png",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 450000,
     "wageBudget": 1300000,
     "competitionId": "competition:aus-australian-championship",
@@ -118,7 +118,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-avondale-fc.png",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 470000,
     "wageBudget": 1340000,
     "competitionId": "competition:aus-australian-championship",
@@ -139,7 +139,7 @@
       "secondary": "#FFFFFF"
     },
     "logo": "/assets/clubs/aus-sydney-united-58.png",
-    "reputation": 55,
+    "reputation": 53,
     "transferBudget": 485000,
     "wageBudget": 1370000,
     "competitionId": "competition:aus-australian-championship",
@@ -160,7 +160,7 @@
       "secondary": "#000000"
     },
     "logo": "/assets/clubs/aus-wollongong-wolves.png",
-    "reputation": 54,
+    "reputation": 50,
     "transferBudget": 460000,
     "wageBudget": 1320000,
     "competitionId": "competition:aus-australian-championship",
