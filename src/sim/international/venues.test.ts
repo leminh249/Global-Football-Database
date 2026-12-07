@@ -2,8 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { gameStateSchema } from '../../domain/schema';
 import type { Club, Country, NationalTeam } from '../../domain/types';
 import { makeClub, makeCountry, makeGameState } from '../../test/fixtures';
+import { loadClubs, loadCountries } from '../../data/seedData';
 import { createRng } from '../rng';
-import { deriveCountryVenues, deriveNationalTeamVenue, pickFixtureVenue, pickVenueHost } from './venues';
+import {
+  deriveCountryVenues,
+  deriveNationalTeamVenue,
+  getCountryStadiumPool,
+  pickFixtureVenue,
+  pickVenueHost,
+  selectTournamentVenuePool,
+} from './venues';
 
 function nationalTeam(overrides: Partial<NationalTeam> = {}): NationalTeam {
   return {
@@ -133,5 +141,156 @@ describe('sim/international/venues multi-stadium selection', () => {
       if (picked) stadiums.add(picked.venueStadium);
     }
     expect(stadiums.size).toBeGreaterThan(1);
+  });
+});
+
+describe('sim/international/venues merged major stadiums & stage-aware allocation', () => {
+  it('merges club and major stadiums, deduplicates accents/aliases, and prefers live higher capacities', () => {
+    const oldTrafford = makeClub({
+      id: 'club:mu',
+      countryId: 'country:eng',
+      stadium: 'Old Trafford',
+      city: 'Manchester',
+      capacity: 74_310,
+    });
+    const maracanaClub = makeClub({
+      id: 'club:fla',
+      countryId: 'country:bra',
+      stadium: 'Maracana',
+      city: 'Rio de Janeiro',
+      capacity: 78_000,
+    });
+    const meazzaClub = makeClub({
+      id: 'club:inter',
+      countryId: 'country:ita',
+      stadium: 'Giuseppe Meazza',
+      city: 'Milan',
+      capacity: 75_000,
+    });
+    const expandedWembleyClub = makeClub({
+      id: 'club:wembley-edit',
+      countryId: 'country:eng',
+      stadium: 'Wembley Stadium',
+      city: 'London',
+      capacity: 95_000,
+    });
+
+    const state = makeGameState({
+      clubs: {
+        [oldTrafford.id]: oldTrafford,
+        [maracanaClub.id]: maracanaClub,
+        [meazzaClub.id]: meazzaClub,
+      },
+    });
+
+    const engPool = getCountryStadiumPool(state, 'country:eng');
+    expect(engPool[0]).toMatchObject({ stadium: 'Wembley Stadium', capacity: 90_000 });
+    expect(deriveNationalTeamVenue(state, 'country:eng')).toEqual({
+      stadium: 'Wembley Stadium',
+      city: 'London',
+    });
+
+    const braPool = getCountryStadiumPool(state, 'country:bra');
+    const maracanas = braPool.filter((v) => v.stadium.toLowerCase().includes('maracan'));
+    expect(maracanas).toHaveLength(1);
+    expect(maracanas[0].capacity).toBe(78_838);
+
+    const itaPool = getCountryStadiumPool(state, 'country:ita');
+    const milanSanSiros = itaPool.filter(
+      (v) => v.stadium.toLowerCase().includes('meazza') || v.stadium.toLowerCase().includes('san siro'),
+    );
+    expect(milanSanSiros).toHaveLength(1);
+    expect(milanSanSiros[0].capacity).toBe(75_817);
+
+    // World Editor override: higher live club capacity beats seed capacity
+    const editedState = makeGameState({
+      clubs: { [oldTrafford.id]: oldTrafford, [expandedWembleyClub.id]: expandedWembleyClub },
+    });
+    const editedEngPool = getCountryStadiumPool(editedState, 'country:eng');
+    expect(editedEngPool[0]).toMatchObject({ stadium: 'Wembley Stadium', capacity: 95_000 });
+  });
+
+  it('skips major-stadiums.json when state.clubs is completely empty (club-less synthetic world)', () => {
+    const eng: Country = { ...makeCountry({ id: 'country:eng' }), name: 'England' };
+    const state = makeGameState({ countries: { [eng.id]: eng }, clubs: {} });
+    expect(getCountryStadiumPool(state, 'country:eng')).toEqual([]);
+    expect(deriveNationalTeamVenue(state, 'country:eng')).toEqual({
+      stadium: 'England National Stadium',
+      city: 'England',
+    });
+  });
+
+  it('builds a balanced 8-12 stadium World Cup pool and assigns marquee/SF/group stages appropriately', () => {
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const usa = nationalTeam({ id: 'nt:senior:country:usa', countryId: 'country:usa' });
+    const can = nationalTeam({ id: 'nt:senior:country:can', countryId: 'country:can' });
+    const mex = nationalTeam({ id: 'nt:senior:country:mex', countryId: 'country:mex' });
+    const state = makeGameState({
+      countries,
+      clubs,
+      nationalTeams: { [usa.id]: usa, [can.id]: can, [mex.id]: mex },
+    });
+
+    const wcPoolOpts = {
+      venuePoolMin: 8,
+      venuePoolMax: 12,
+      baseMatchMinCapacity: 40_000,
+      minStadiumsPerCoHost: 1,
+    };
+    const coHosts = [usa.id, can.id, mex.id];
+    const pool = selectTournamentVenuePool(state, coHosts, wcPoolOpts);
+    expect(pool.length).toBe(12);
+    expect(new Set(pool.map((v) => v.stadium)).size).toBe(12);
+    expect(pool.some((v) => v.hostId === usa.id)).toBe(true);
+    expect(pool.some((v) => v.hostId === can.id)).toBe(true);
+    expect(pool.some((v) => v.hostId === mex.id)).toBe(true);
+
+    const capByStadium = new Map(pool.map((v) => [v.stadium, v.capacity]));
+    const opening = pickFixtureVenue(state, coHosts, usa.id, 'nt:senior:country:bra', createRng('open'), {
+      stage: 'group_stage',
+      isOpeningMatch: true,
+      fixtureIndex: 0,
+      poolOptions: wcPoolOpts,
+      marqueeMinCapacity: 75_000,
+      semiFinalMinCapacity: 60_000,
+    });
+    expect(opening).not.toBeNull();
+    expect(capByStadium.get(opening!.venueStadium)!).toBeGreaterThanOrEqual(75_000);
+
+    const finalVenue = pickFixtureVenue(state, coHosts, 'nt:senior:country:bra', 'nt:senior:country:fra', createRng('final'), {
+      stage: 'final',
+      fixtureIndex: 0,
+      poolOptions: wcPoolOpts,
+      marqueeMinCapacity: 75_000,
+      semiFinalMinCapacity: 60_000,
+    });
+    expect(finalVenue).not.toBeNull();
+    expect(capByStadium.get(finalVenue!.venueStadium)!).toBeGreaterThanOrEqual(75_000);
+
+    for (let i = 0; i < 2; i += 1) {
+      const sf = pickFixtureVenue(state, coHosts, 'nt:senior:country:bra', 'nt:senior:country:arg', createRng(`sf-${i}`), {
+        stage: 'semi_final',
+        fixtureIndex: i,
+        poolOptions: wcPoolOpts,
+        marqueeMinCapacity: 75_000,
+        semiFinalMinCapacity: 60_000,
+      });
+      expect(sf).not.toBeNull();
+      expect(capByStadium.get(sf!.venueStadium)!).toBeGreaterThanOrEqual(60_000);
+    }
+
+    const groupStadiums = new Set<string>();
+    for (let i = 0; i < 48; i += 1) {
+      const v = pickFixtureVenue(state, coHosts, 'nt:senior:country:bra', 'nt:senior:country:ger', createRng(`g-${i}`), {
+        stage: 'group_stage',
+        fixtureIndex: i,
+        poolOptions: wcPoolOpts,
+        marqueeMinCapacity: 75_000,
+        semiFinalMinCapacity: 60_000,
+      });
+      if (v) groupStadiums.add(v.venueStadium);
+    }
+    expect(groupStadiums.size).toBeGreaterThanOrEqual(10);
   });
 });
