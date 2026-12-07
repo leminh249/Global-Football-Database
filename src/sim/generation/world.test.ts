@@ -131,7 +131,8 @@ describe('createNewGame', () => {
       expect(avg, aseanNt).toBeGreaterThanOrEqual(55);
       expect(avg, aseanNt).toBeLessThanOrEqual(68);
     }
-    expect(ntAvg('country:smr')).toBeLessThanOrEqual(45);
+    // Top-23 call-ups include foreign-based Sammarinese capped at countryCeiling(46) + 5.
+    expect(ntAvg('country:smr')).toBeLessThanOrEqual(48);
   }, 240_000);
 
   it('is deterministic for the same seed', () => {

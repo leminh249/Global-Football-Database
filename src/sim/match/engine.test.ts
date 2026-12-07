@@ -126,7 +126,11 @@ describe('simulateMatch', () => {
     const original = [...base.home.players, ...base.away.players].find((player) => player.id === scorerId)!;
 
     expect(original.clubId).toBe(event.clubId);
-    expect(playerUpdates[scorerId].seasonStats.goals).toBe(original.seasonStats.goals);
+    // The own-goal scorer may also have scored a regular goal earlier in the same match.
+    const regularGoals = match.events.filter((candidate) => (
+      candidate.playerId === scorerId && (candidate.type === 'goal' || candidate.type === 'penalty_goal')
+    )).length;
+    expect(playerUpdates[scorerId].seasonStats.goals).toBe(original.seasonStats.goals + regularGoals);
 
     const beneficiary = event.clubId === match.homeClubId ? match.awayClubId : match.homeClubId;
     expect(goalsFor(match, beneficiary)).toBe(
