@@ -1820,6 +1820,13 @@ export function advanceWorldCupQualifiers(
       const legacyR2Groups = cycle.qualifierRound2Groups?.[compId];
       if (legacyR2Groups && Object.keys(legacyR2Groups).length > 0) {
         cycle.qualifierStage![compId] = 'round3';
+        for (const s of cycleSeasons) {
+          for (const f of s.fixtures) {
+            if (f.competitionId === compId && f.stage === 'group_stage' && f.wcqRound === 2 && f.id.includes(':r2:')) {
+              f.wcqRound = 3;
+            }
+          }
+        }
         // Fall through to round3 handler below
       } else if (conf === 'CONCACAF') {
         const concPlayoffs = cycleSeasons.flatMap((s) =>
@@ -2696,8 +2703,21 @@ export function getConfirmedQualifierTeams(
     const excluded = new Set(tournamentHosts);
     const locked = cycle.continentalQualifiers?.[conf];
     if (locked) return locked.filter((id) => !excluded.has(id)).slice(0, quota);
+    const isCompressed = cycle.targetWorldCupYear <= 2026;
+    const preQualified = conf === 'CONCACAF' && !isCompressed && (cycle.qualifierByeTeams?.[compId]?.length ?? 0) > 0
+      ? [...new Set([
+        ...getWorldCupHostIds(state).filter((id) => {
+          const cid = state.nationalTeams?.[id]?.countryId;
+          return cid && state.countries[cid]?.confederation === 'CONCACAF';
+        }),
+        ...(cycle.qualifierByeTeams?.[compId] ?? []),
+      ])].filter((id) => !excluded.has(id))
+      : [];
+    const remainingQuota = Math.max(0, quota - preQualified.length);
+    if (remainingQuota === 0) return preQualified.slice(0, quota);
     const rows = stage === 'round1' ? season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [] : cycle.qualifierRound1Standings?.[compId] ?? [];
-    return getSecuredGroupBerths(r1Groups, rows, quota, format.singleRoundRobin, excluded);
+    const groupExcluded = new Set<string>([...excluded, ...preQualified]);
+    return [...preQualified, ...getSecuredGroupBerths(r1Groups, rows, remainingQuota, format.singleRoundRobin, groupExcluded)].slice(0, quota);
   }
   const confirmed = cycle.qualifierDirectQualified?.[conf] ?? [];
   const direct = getConfederationDirectSlots(
@@ -2707,6 +2727,7 @@ export function getConfirmedQualifierTeams(
   );
   const r2Groups = cycle.qualifierRound2Groups?.[compId];
   if ((stage === 'round2' || stage === 'round3') && r2Groups && Object.keys(r2Groups).length > 0) {
+    if (conf === 'AFC' && direct <= 1) return confirmed;
     return [...new Set([...confirmed, ...getSecuredGroupBerths(r2Groups, season.standings[compId] ?? cycle.qualifierRound2Standings?.[compId] ?? [], direct, false, hostSet)])];
   }
   if (stage !== 'round1' || (format.usesTwoRounds && conf !== 'UEFA')) return confirmed;
@@ -3034,7 +3055,7 @@ export function getWcqBestRankedSpecs(
       qualifyingCount: runnersDirect,
       qualificationLabel: 'Qualified',
       ...(runnersPlayoff > 0 ? { playoffCount: runnersPlayoff, playoffLabel: 'Play-off' } : {}),
-      excludedTeamIds: runnerUpExcluded,
+      excludedTeamIds: hostSet,
     });
   }
 

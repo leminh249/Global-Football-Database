@@ -155,4 +155,64 @@ describe('applyMatchResult', () => {
     expect(season.standings[compId][0].played).toBe(1);
     expect(season.standings[compId][0].points).toBe(3);
   });
+
+  it('still updates Round 3 standings for legacy pre-update :r2: fixtures tagged with wcqRound 2', () => {
+    const compId = 'competition:wcq-afc';
+    const legacyR2Fixture = makeFixture({
+      id: 'fixture:season:2028-29:competition:wcq-afc:r2:A:1:nt:senior:country:jpn:nt:senior:country:vie',
+      homeClubId: 'nt:senior:country:jpn',
+      awayClubId: 'nt:senior:country:vie',
+      competitionId: compId,
+      stage: 'group_stage',
+      wcqRound: 2,
+      week: 14,
+      date: '2028-11-10',
+      isInternational: true,
+    });
+    const season = makeSeason({
+      id: 'season:2028-29',
+      year: 2028,
+      currentWeek: 14,
+      fixtures: [legacyR2Fixture],
+      standings: {
+        [compId]: [
+          makeStanding({ competitionId: compId, clubId: 'nt:senior:country:jpn', group: 'A', played: 0, points: 0 }),
+          makeStanding({ competitionId: compId, clubId: 'nt:senior:country:vie', group: 'A', played: 0, points: 0 }),
+        ],
+      },
+    });
+    const game = makeGameState({
+      seasons: [season],
+      currentSeasonId: season.id,
+      internationalCycle: {
+        targetWorldCupYear: 2030,
+        worldCupHostId: null,
+        lastHostConfederationIndex: 0,
+        qualifierStandings: {},
+        qualifierGroups: {},
+        qualifierStage: { [compId]: 'round3' },
+        qualifierRound2Groups: { [compId]: { A: ['nt:senior:country:jpn', 'nt:senior:country:vie'] } },
+        playoffParticipants: [],
+        playoffWinners: [],
+        completedTournaments: {},
+      },
+    });
+
+    applyMatchResult(game, legacyR2Fixture, {
+      match: makeMatch({
+        id: 'match:legacy-r2',
+        fixtureId: legacyR2Fixture.id,
+        competitionId: compId,
+        homeClubId: 'nt:senior:country:jpn',
+        awayClubId: 'nt:senior:country:vie',
+        homeScore: 2,
+        awayScore: 0,
+      }),
+      playerUpdates: {},
+      refereeUpdate: makeReferee({ id: 'referee:1', matches: 1 }),
+    });
+
+    expect(season.standings[compId][0].played).toBe(1);
+    expect(season.standings[compId][0].points).toBe(3);
+  });
 });

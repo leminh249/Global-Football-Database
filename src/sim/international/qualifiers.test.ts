@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadClubs, loadCountries } from '../../data/seedData';
 import type { Confederation, GameState, NationalTeam, Season } from '../../domain/types';
-import { makeMatch, makeStanding } from '../../test/fixtures';
+import { makeFixture, makeMatch, makeReferee, makeStanding } from '../../test/fixtures';
+import { applyMatchResult } from '../season/apply';
 import { createRng } from '../rng';
 import {
   INTERNATIONAL_COMPETITIONS, WCQ_COMPETITION_BY_CONFEDERATION, WORLD_CUP_SLOTS,
@@ -25,6 +26,7 @@ import {
   selectWorldCupHosts,
 } from './qualifiers';
 import { revealSummerTournamentDraws, initializeSummerTournaments } from './tournaments';
+import { getBestRankedTierRows } from './crossGroup';
 import { seedFifaPoints } from './rankings';
 
 function makeQualifiersState(year = 2025): GameState {
@@ -1964,5 +1966,158 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(uefaHistoricalSpecs.some((s) => s.tierIndex === 1)).toBe(true);
     const uefaHistoricalStatuses = getQualifierDetailedStatuses(state, season2025, 'competition:wcq-uefa', 1);
     expect([...uefaHistoricalStatuses.values()].filter((v) => v.wcStatus === 'qualified').length).toBeGreaterThanOrEqual(10);
+  });
+
+  it('migrates legacy pre-update AFC round2 saves to round3 and allows remaining :r2: fixtures to complete without deadlocking', () => {
+    const state = makeQualifiersState(2028);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    const compId = 'competition:wcq-afc';
+    const afcTeams = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'AFC')
+      .map((t) => t.id);
+    const groupA = afcTeams.slice(0, 2);
+    const groupB = afcTeams.slice(2, 4);
+
+    // Pre-update save state: stage is still 'round2', qualifierRound2Groups is populated,
+    // and remaining :r2: group fixtures carry legacy wcqRound: 2
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: 'nt:senior:country:esp',
+      worldCupHostIds: ['nt:senior:country:esp'],
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: { [compId]: { A: groupA, B: groupB } },
+      qualifierRound1Groups: { [compId]: { A: afcTeams.slice(0, 6), B: afcTeams.slice(6, 12) } },
+      qualifierRound1Standings: { [compId]: [] },
+      qualifierRound2Groups: { [compId]: { A: groupA, B: groupB } },
+      qualifierStage: { [compId]: 'round2' },
+      qualifierDirectQualified: {},
+      qualifierPlayoffCandidate: {},
+      continentalQualifiers: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    season.standings[compId] = [
+      makeStanding({ competitionId: compId, clubId: groupA[0], group: 'A', played: 1, won: 1, points: 3 }),
+      makeStanding({ competitionId: compId, clubId: groupA[1], group: 'A', played: 1, lost: 1, points: 0 }),
+      makeStanding({ competitionId: compId, clubId: groupB[0], group: 'B', played: 1, won: 1, points: 3 }),
+      makeStanding({ competitionId: compId, clubId: groupB[1], group: 'B', played: 1, lost: 1, points: 0 }),
+    ];
+    const fixA = makeFixture({
+      id: `fixture:${season.id}:${compId}:r2:A:2:${groupA[1]}:${groupA[0]}`,
+      seasonId: season.id,
+      competitionId: compId,
+      week: 8,
+      round: 2,
+      date: '2028-10-12',
+      homeClubId: groupA[1],
+      awayClubId: groupA[0],
+      stage: 'group_stage',
+      group: 'A',
+      wcqRound: 2,
+      isInternational: true,
+    });
+    const fixB = makeFixture({
+      id: `fixture:${season.id}:${compId}:r2:B:2:${groupB[1]}:${groupB[0]}`,
+      seasonId: season.id,
+      competitionId: compId,
+      week: 8,
+      round: 2,
+      date: '2028-10-12',
+      homeClubId: groupB[1],
+      awayClubId: groupB[0],
+      stage: 'group_stage',
+      group: 'B',
+      wcqRound: 2,
+      isInternational: true,
+    });
+    season.fixtures.push(fixA, fixB);
+
+    // Week 4 advance triggers legacy round2 -> round3 migration
+    advanceWorldCupQualifiers(state, season, 4, createRng('legacy-mig-w4'));
+    expect(state.internationalCycle.qualifierStage?.[compId]).toBe('round3');
+    expect(fixA.wcqRound).toBe(3);
+    expect(fixB.wcqRound).toBe(3);
+
+    // Week 8 matches complete via applyMatchResult and advanceWorldCupQualifiers finishes Round 3
+    const referee = makeReferee({ id: 'referee:1', matches: 1 });
+    applyMatchResult(state, fixA, {
+      match: makeMatch({ id: 'match:mig-a', fixtureId: fixA.id, competitionId: compId, homeClubId: fixA.homeClubId, awayClubId: fixA.awayClubId, homeScore: 0, awayScore: 2 }),
+      playerUpdates: {},
+      refereeUpdate: referee,
+    });
+    applyMatchResult(state, fixB, {
+      match: makeMatch({ id: 'match:mig-b', fixtureId: fixB.id, competitionId: compId, homeClubId: fixB.homeClubId, awayClubId: fixB.awayClubId, homeScore: 0, awayScore: 1 }),
+      playerUpdates: {},
+      refereeUpdate: referee,
+    });
+    advanceWorldCupQualifiers(state, season, 8, createRng('legacy-mig-w8'));
+    expect(season.standings[compId][0].played).toBe(2);
+    expect(state.internationalCycle.qualifierDirectQualified?.AFC).toContain(groupA[0]);
+    expect(state.internationalCycle.qualifierDirectQualified?.AFC).toContain(groupB[0]);
+  });
+
+  it('does not exclude a host group runner-up from compressed Best runners-up table when the host finishes 1st', () => {
+    const state = makeQualifiersState(2025);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    const compId = 'competition:wcq-uefa';
+    const uefaTeams = Object.values(state.nationalTeams!)
+      .filter((t) => t.tier === 'senior' && t.active && state.countries[t.countryId]?.confederation === 'UEFA')
+      .map((t) => t.id);
+    const hostId = uefaTeams[0];
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: hostId,
+      worldCupHostIds: [hostId],
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierRound1Groups: {},
+      qualifierRound1Standings: {},
+      qualifierStage: { [compId]: 'round1' },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    const groups: Record<string, string[]> = {};
+    const standings: ReturnType<typeof makeStanding>[] = [];
+    for (let g = 0; g < 10; g += 1) {
+      const letter = String.fromCharCode(65 + g);
+      const members = uefaTeams.slice(g * 5, (g + 1) * 5);
+      groups[letter] = members;
+      members.forEach((clubId, idx) => {
+        // Host finishes 1st in Group A; Group A runner-up (members[1]) has 12 pts (the best runner-up across all 10 groups!)
+        const points = idx === 0 ? 15 : idx === 1 ? (g === 0 ? 12 : 9 - Math.min(g, 8)) : 3;
+        standings.push(makeStanding({ competitionId: compId, clubId, group: letter, played: 4, points }));
+      });
+    }
+    state.internationalCycle.qualifierGroups[compId] = groups;
+    state.internationalCycle.qualifierRound1Groups![compId] = groups;
+    season.standings[compId] = standings;
+
+    const specs = getWcqBestRankedSpecs(state, compId, 1, season);
+    const runnersSpec = specs.find((s) => s.tierIndex === 1);
+    expect(runnersSpec).toBeDefined();
+    const hostGroupRunnerUp = groups.A[1];
+    expect(runnersSpec!.excludedTeamIds.has(hostGroupRunnerUp)).toBe(false);
+
+    const rows = getBestRankedTierRows(
+      standings,
+      1,
+      runnersSpec!.qualifyingCount,
+      runnersSpec!.excludedTeamIds,
+      undefined,
+      runnersSpec!.playoffCount ?? 0,
+    );
+    const hostRunnerRow = rows.find((r) => r.clubId === hostGroupRunnerUp);
+    expect(hostRunnerRow?.excluded).toBe(false);
+    expect(hostRunnerRow?.qualified).toBe(true);
   });
 });

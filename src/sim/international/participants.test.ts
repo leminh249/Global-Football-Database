@@ -195,4 +195,89 @@ describe('getTournamentTeamIds', () => {
     expect(getTournamentTeamIds(game, season2027, 'competition:fifa-arab-cup')).toEqual([]);
     expect(getTournamentTeamIds(game, season2027, 'competition:waff-championship')).toHaveLength(12);
   });
+
+  it('does not prematurely confirm an AFC Round 3 leader when direct slots <= 1 (4 AFC hosts -> Round 4 decider)', () => {
+    const { game, season, cycle, ids } = setup(2029);
+    cycle.targetWorldCupYear = 2030;
+    const afcCountries = Array.from({ length: 16 }, (_, i) => `country:afc${i}`);
+    game.countries = Object.fromEntries(
+      afcCountries.map((cid, idx) => [cid, makeCountry({ id: cid, confederation: 'AFC', fifaRank: idx + 1 })]),
+    );
+    game.nationalTeams = Object.fromEntries(
+      afcCountries.map((cid, idx) => {
+        const id = `nt:senior:${cid}`;
+        return [id, { id, countryId: cid, active: true, tier: 'senior', fifaRank: idx + 1 } as NationalTeam];
+      }),
+    );
+    const afcIds = Object.keys(game.nationalTeams);
+    // 4 AFC hosts -> directSlots = 1 (the two R3 group winners must contest Round 4 decider)
+    cycle.worldCupHostId = afcIds[0];
+    cycle.worldCupHostIds = afcIds.slice(0, 4);
+    const compId = 'competition:wcq-afc';
+    cycle.qualifierStage = { [compId]: 'round3' };
+    cycle.qualifierRound2Groups = {
+      [compId]: {
+        A: afcIds.slice(4, 10),
+        B: afcIds.slice(10, 16),
+      },
+    };
+    season.standings[compId] = [
+      ...afcIds.slice(4, 10).map((clubId, idx) => makeStanding({
+        competitionId: compId, clubId, group: 'A', played: 10, points: idx === 0 ? 30 : 6,
+      })),
+      ...afcIds.slice(10, 16).map((clubId, idx) => makeStanding({
+        competitionId: compId, clubId, group: 'B', played: 9, points: idx === 0 ? 21 : 6,
+      })),
+    ];
+
+    expect(getConfirmedQualifierTeams(game, season, 'AFC')).toEqual([]);
+    expect(ids.length).toBeGreaterThan(0);
+  });
+
+  it('reserves CONCACAF WC hosts and Top-5 bye teams when confirming Gold Cup berths during full-cycle Round 1', () => {
+    const { game, season, cycle } = setup(2027);
+    cycle.targetWorldCupYear = 2030;
+    const concCountries = Array.from({ length: 18 }, (_, i) => `country:conc${i}`);
+    game.countries = Object.fromEntries(
+      concCountries.map((cid, idx) => [cid, makeCountry({ id: cid, confederation: 'CONCACAF', fifaRank: idx + 1 })]),
+    );
+    game.nationalTeams = Object.fromEntries(
+      concCountries.map((cid, idx) => {
+        const id = `nt:senior:${cid}`;
+        return [id, { id, countryId: cid, active: true, tier: 'senior', fifaRank: idx + 1 } as NationalTeam];
+      }),
+    );
+    const concIds = Object.keys(game.nationalTeams);
+    const hostId = concIds[0];
+    const byeTeams = concIds.slice(1, 6); // 5 bye teams
+    const r1Teams = concIds.slice(6, 18); // 6 groups x 2 teams = 12 teams
+    const compId = 'competition:wcq-concacaf';
+    cycle.worldCupHostId = hostId;
+    cycle.worldCupHostIds = [hostId];
+    cycle.qualifierStage = { [compId]: 'round1' };
+    cycle.qualifierByeTeams = { [compId]: byeTeams };
+    const r1Groups: Record<string, string[]> = {
+      A: r1Teams.slice(0, 2),
+      B: r1Teams.slice(2, 4),
+      C: r1Teams.slice(4, 6),
+      D: r1Teams.slice(6, 8),
+      E: r1Teams.slice(8, 10),
+      F: r1Teams.slice(10, 12),
+    };
+    cycle.qualifierGroups[compId] = r1Groups;
+    cycle.qualifierRound1Groups = { [compId]: r1Groups };
+    // Every group finished all 2 matches (singleRoundRobin=true for CONCACAF R1? No, 2 teams -> 1 match).
+    // Give group winners 3 pts and all 6 runners-up 0 pts; quota = 16 - 1 host - 5 byes = 10 remaining from R1.
+    // With 6 winners + 6 tied runners-up (0 pts each), NO runner-up is mathematically guaranteed top-10 (since 6 tied for 4 spots),
+    // whereas without reserving host+byes (quota=16), all 12 R1 teams would be over-confirmed!
+    season.standings[compId] = Object.entries(r1Groups).flatMap(([group, members]) => [
+      makeStanding({ competitionId: compId, clubId: members[0], group, played: 1, points: 3 }),
+      makeStanding({ competitionId: compId, clubId: members[1], group, played: 1, points: 0 }),
+    ]);
+
+    const confirmed = getConfirmedQualifierTeams(game, season, 'CONCACAF', true, [hostId]);
+    // Must include all 5 bye teams, plus the 6 guaranteed group winners, and NOT over-confirm all 6 tied 0-pt runners-up
+    for (const bye of byeTeams) expect(confirmed).toContain(bye);
+    expect(confirmed).toHaveLength(11); // 5 byes + 6 winners (quota is 15 excluding tournamentHost)
+  });
 });

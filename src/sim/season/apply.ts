@@ -26,7 +26,7 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
         wcqStage === 'playoff'
         || wcqStage === 'complete'
         || (fixture.wcqRound === 1 && (wcqStage === 'round2' || wcqStage === 'round3'))
-        || (fixture.wcqRound === 2 && wcqStage === 'round3' && hasSecondGroupStage)
+        || (fixture.wcqRound === 2 && wcqStage === 'round3' && hasSecondGroupStage && !fixture.id.includes(':r2:'))
       );
     const current = skipArchivedWcqGroup ? undefined : season.standings[fixture.competitionId];
     if (current) {
