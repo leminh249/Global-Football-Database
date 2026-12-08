@@ -482,9 +482,14 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
   }
 
-  it('caps compressed 2025/26 qualifier groups at 4 teams so every round fits in 6 FIFA slots', () => {
+  function advancePreliminaryWeek(state: GameState, season: Season, seed = 'prelim-adv') {
+    completeFixtures(season, (id) => id.startsWith('competition:wcq-') && id !== 'competition:wcq-intercontinental-playoff');
+    advanceWorldCupQualifiers(state, season, 4, createRng(seed));
+  }
+
+  it('aligns compressed 2025/26 qualifier groups with Wikipedia 2022 layouts so all rounds fit before Week 25', () => {
     const state = makeQualifiersState(2025);
-    // Activate all 10 CONMEBOL nations so even with 0 or 1 host there are 9 or 10 teams
+    // Activate all 10 CONMEBOL nations so CONMEBOL uses a single 10-team league
     for (const nt of Object.values(state.nationalTeams!)) {
       if (nt.tier === 'senior' && state.countries[nt.countryId]?.confederation === 'CONMEBOL') {
         nt.active = true;
@@ -493,13 +498,17 @@ describe('sim/international/qualifiers & friendlies', () => {
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('wcq-compressed'));
 
-    for (const [compId, groups] of Object.entries(state.internationalCycle!.qualifierGroups)) {
-      for (const [groupName, members] of Object.entries(groups)) {
-        expect(members.length).toBeLessThanOrEqual(4);
-        const fixtures = season.fixtures.filter((f) => f.competitionId === compId && f.group === groupName);
-        const expectedRounds = members.length % 2 === 0 ? 2 * (members.length - 1) : 2 * members.length;
-        const uniqueRounds = new Set(fixtures.map((f) => f.round));
-        expect(uniqueRounds.size).toBe(expectedRounds);
+    // CONMEBOL uses 1 single group of 10 playing 6 rounds across W4, W8, W14
+    const conmebolGroups = state.internationalCycle!.qualifierGroups['competition:wcq-conmebol'];
+    expect(Object.keys(conmebolGroups)).toEqual(['A']);
+    expect(conmebolGroups.A).toHaveLength(10);
+    const conmebolRounds = new Set(
+      season.fixtures.filter((f) => f.competitionId === 'competition:wcq-conmebol').map((f) => f.round),
+    );
+    expect(conmebolRounds.size).toBe(6);
+    for (const f of season.fixtures) {
+      if (f.competitionId.startsWith('competition:wcq-')) {
+        expect(f.week).toBeLessThan(25);
       }
     }
   });
@@ -568,7 +577,11 @@ describe('sim/international/qualifiers & friendlies', () => {
     const hosts = getWorldCupHostIds(state);
     expect(hosts.length).toBeGreaterThanOrEqual(1);
 
-    completeFixtures(season, (id) => id.startsWith('competition:wcq-') && id !== 'competition:wcq-intercontinental-playoff');
+    // Complete compressed 2025/26 across W4 (prelims + group MDs), W8, W14, and W23 (CAF R3 / AFC MD5 / OFC Final)
+    for (const week of [4, 8, 14, 23]) {
+      completeFixtures(season, (id) => id.startsWith('competition:wcq-') && id !== 'competition:wcq-intercontinental-playoff');
+      advanceWorldCupQualifiers(state, season, week, createRng(`wcq-exact-adv:w${week}`));
+    }
     scheduleIntercontinentalPlayoffs(state, season, 25, createRng('wcq-exact-po'));
     completeFixtures(season, (id) => id === 'competition:wcq-intercontinental-playoff');
     const playoffWinners = recordIntercontinentalPlayoffWinners(state, season);
@@ -630,7 +643,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
 
     const seasons = [state.seasons[0], appendSeason(state, 2028), appendSeason(state, 2029)];
-    const breakWeeks = [4, 8, 14, 25];
+    const breakWeeks = [4, 8, 14, 23, 25];
 
     for (const season of seasons) {
       state.currentSeasonId = season.id;
@@ -640,8 +653,10 @@ describe('sim/international/qualifiers & friendlies', () => {
         for (const f of season.fixtures) {
           if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
           f.status = 'completed';
-          f.homeScore = 2;
-          f.awayScore = 1;
+          const hg = f.leg === 2 ? 1 : 2;
+          const ag = 1;
+          f.homeScore = hg;
+          f.awayScore = ag;
           f.matchId = `match:${f.id}`;
           season.matches[f.matchId] = {
             id: f.matchId,
@@ -651,8 +666,8 @@ describe('sim/international/qualifiers & friendlies', () => {
             date: f.date,
             homeClubId: f.homeClubId,
             awayClubId: f.awayClubId,
-            homeScore: 2,
-            awayScore: 1,
+            homeScore: hg,
+            awayScore: ag,
             homePenaltyScore: null,
             awayPenaltyScore: null,
             duration: 90,
@@ -671,14 +686,28 @@ describe('sim/international/qualifiers & friendlies', () => {
           };
           if (f.stage === 'group_stage') {
             const wcqStage = state.internationalCycle?.qualifierStage?.[f.competitionId];
-            const skipArchived = f.wcqRound === 1 && wcqStage !== 'round1' && wcqStage !== undefined;
+            const hasSecondGroup = Boolean(
+              state.internationalCycle?.qualifierRound2Groups?.[f.competitionId]
+              && Object.keys(state.internationalCycle.qualifierRound2Groups[f.competitionId]).length > 0,
+            );
+            const skipArchived =
+              wcqStage === 'playoff'
+              || wcqStage === 'complete'
+              || (f.wcqRound === 1 && (wcqStage === 'round2' || wcqStage === 'round3'))
+              || (f.wcqRound === 2 && wcqStage === 'round3' && hasSecondGroup);
             const rows = skipArchived ? undefined : season.standings[f.competitionId];
             if (rows) {
               for (const r of rows) {
                 if (r.clubId === f.homeClubId) {
-                  r.played += 1; r.won += 1; r.goalsFor += 2; r.goalsAgainst += 1; r.points += 3;
+                  r.played += 1;
+                  r.goalsFor += hg;
+                  r.goalsAgainst += ag;
+                  if (hg > ag) { r.won += 1; r.points += 3; } else if (hg === ag) { r.drawn += 1; r.points += 1; } else { r.lost += 1; }
                 } else if (r.clubId === f.awayClubId) {
-                  r.played += 1; r.lost += 1; r.goalsFor += 1; r.goalsAgainst += 2;
+                  r.played += 1;
+                  r.goalsFor += ag;
+                  r.goalsAgainst += hg;
+                  if (ag > hg) { r.won += 1; r.points += 3; } else if (ag === hg) { r.drawn += 1; r.points += 1; } else { r.lost += 1; }
                 }
               }
             }
@@ -691,16 +720,16 @@ describe('sim/international/qualifiers & friendlies', () => {
     const cycle = state.internationalCycle!;
     // All 6 confederations completed
     expect(areConfederationQualifiersComplete(state, seasons[2])).toBe(true);
-    // AFC & CONCACAF ran Round 2 group stages
+    // AFC & CONCACAF ran Round 3 final group stages
     expect(Object.keys(cycle.qualifierRound2Groups?.['competition:wcq-afc'] ?? {})).toHaveLength(2);
     expect(Object.values(cycle.qualifierRound2Groups?.['competition:wcq-afc'] ?? {}).flat()).toHaveLength(12);
     expect(Object.keys(cycle.qualifierRound2Groups?.['competition:wcq-concacaf'] ?? {})).toHaveLength(1);
     expect(Object.values(cycle.qualifierRound2Groups?.['competition:wcq-concacaf'] ?? {}).flat()).toHaveLength(8);
-    // UEFA, CAF, OFC ran Round 2 knockout play-offs
+    // UEFA, CAF, OFC ran knockout play-offs
     const allFixtures = seasons.flatMap((s) => s.fixtures);
-    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-uefa' && f.wcqRound === 2 && f.stage === 'final')).toBe(true);
-    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-caf' && f.wcqRound === 2 && f.stage === 'playoff')).toBe(true);
-    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-ofc' && f.wcqRound === 2 && f.stage === 'final')).toBe(true);
+    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-uefa' && f.stage === 'final')).toBe(true);
+    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-caf' && f.stage === 'playoff')).toBe(true);
+    expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-ofc' && f.stage === 'final')).toBe(true);
     // Continental qualifiers recorded for every confederation
     expect(cycle.continentalQualifiers?.AFC?.length).toBeGreaterThanOrEqual(24);
     expect(cycle.continentalQualifiers?.UEFA?.length).toBeGreaterThanOrEqual(24);
@@ -708,10 +737,21 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(cycle.continentalQualifiers?.CONCACAF?.length).toBeGreaterThanOrEqual(16);
     expect(cycle.continentalQualifiers?.OFC?.length).toBeGreaterThanOrEqual(8);
     expect(cycle.continentalQualifiers?.CONMEBOL?.length).toBe(10);
-    // WC hosts were included in Round 1 and do not appear in Round 2
+    // WC hosts never enter WC-only final group stages or play-off knockouts
     const hostIds = getWorldCupHostIds(state);
+    const finalRoundTeams = new Set([
+      ...Object.values(cycle.qualifierRound2Groups?.['competition:wcq-afc'] ?? {}).flat(),
+      ...Object.values(cycle.qualifierRound2Groups?.['competition:wcq-concacaf'] ?? {}).flat(),
+    ]);
     for (const hostId of hostIds) {
-      expect(allFixtures.some((f) => f.wcqRound === 2 && (f.homeClubId === hostId || f.awayClubId === hostId))).toBe(false);
+      expect(finalRoundTeams.has(hostId)).toBe(false);
+      expect(
+        allFixtures.some(
+          (f) =>
+            (f.stage === 'playoff' || f.stage === 'semi_final' || f.stage === 'final')
+            && (f.homeClubId === hostId || f.awayClubId === hostId),
+        ),
+      ).toBe(false);
     }
 
     // Intercontinental playoffs and final 32 unique WC teams
@@ -854,12 +894,14 @@ describe('sim/international/qualifiers & friendlies', () => {
     for (const season of seasons) {
       state.currentSeasonId = season.id;
       initializeWorldCupQualifiersForSeason(state, season, createRng(`status-2030-${season.year}`));
-      for (const week of [4, 8, 14, 25]) {
+      for (const week of [4, 8, 14, 23, 25]) {
         for (const f of season.fixtures) {
           if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
           f.status = 'completed';
-          f.homeScore = 2;
-          f.awayScore = 1;
+          const hg = f.leg === 2 ? 1 : 2;
+          const ag = 1;
+          f.homeScore = hg;
+          f.awayScore = ag;
           f.matchId = `match:${f.id}`;
           season.matches[f.matchId] = {
             id: f.matchId,
@@ -869,8 +911,8 @@ describe('sim/international/qualifiers & friendlies', () => {
             date: f.date,
             homeClubId: f.homeClubId,
             awayClubId: f.awayClubId,
-            homeScore: 2,
-            awayScore: 1,
+            homeScore: hg,
+            awayScore: ag,
             homePenaltyScore: null,
             awayPenaltyScore: null,
             duration: 90,
@@ -889,14 +931,25 @@ describe('sim/international/qualifiers & friendlies', () => {
           };
           if (f.stage === 'group_stage') {
             const wcqStage = state.internationalCycle?.qualifierStage?.[f.competitionId];
-            if (!wcqStage || wcqStage === 'round1' || f.wcqRound === 2) {
+            const hasSecondGroup = Boolean(
+              state.internationalCycle?.qualifierRound2Groups?.[f.competitionId]
+              && Object.keys(state.internationalCycle.qualifierRound2Groups[f.competitionId]).length > 0,
+            );
+            const skipArchived =
+              wcqStage === 'playoff'
+              || wcqStage === 'complete'
+              || (f.wcqRound === 1 && (wcqStage === 'round2' || wcqStage === 'round3'))
+              || (f.wcqRound === 2 && wcqStage === 'round3' && hasSecondGroup);
+            if (!skipArchived) {
               const rows = season.standings[f.competitionId];
               if (rows) {
                 for (const r of rows) {
                   if (r.clubId === f.homeClubId) {
-                    r.played += 1; r.won += 1; r.goalsFor += 2; r.goalsAgainst += 1; r.points += 3;
+                    r.played += 1; r.goalsFor += hg; r.goalsAgainst += ag;
+                    if (hg > ag) { r.won += 1; r.points += 3; } else if (hg === ag) { r.drawn += 1; r.points += 1; } else { r.lost += 1; }
                   } else if (r.clubId === f.awayClubId) {
-                    r.played += 1; r.lost += 1; r.goalsFor += 1; r.goalsAgainst += 2;
+                    r.played += 1; r.goalsFor += ag; r.goalsAgainst += hg;
+                    if (ag > hg) { r.won += 1; r.points += 3; } else if (ag === hg) { r.drawn += 1; r.points += 1; } else { r.lost += 1; }
                   }
                 }
               }
@@ -942,6 +995,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('host-edge-2027'));
+    advancePreliminaryWeek(state, season, 'host-edge-2027-prelim');
     const cycle = state.internationalCycle!;
 
     // Force OFC Group A's 1st-place team to be the World Cup host, and make Group B's 3rd-place team have higher points than Group A's 3rd-place team
@@ -986,6 +1040,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('ten-groups-2027'));
+    advancePreliminaryWeek(state, season, 'ten-groups-2027-prelim');
 
     const cycle = state.internationalCycle!;
     const cafGroups = cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {};
@@ -1005,18 +1060,19 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('compressed-winners-2025'));
+    advancePreliminaryWeek(state, season, 'compressed-winners-2025-prelim');
 
-    const cafSpec = getWcqBestRankedSpec(state, 'competition:wcq-caf', 1);
-    expect(cafSpec).not.toBeNull();
-    expect(cafSpec!.tierIndex).toBe(0);
-    expect(cafSpec!.title).toMatch(/best group winners/i);
-    expect(cafSpec!.qualifyingCount).toBeLessThanOrEqual(5);
+    const afcSpec = getWcqBestRankedSpec(state, 'competition:wcq-afc', 1);
+    expect(afcSpec).not.toBeNull();
+    expect(afcSpec!.tierIndex).toBe(0);
+    expect(afcSpec!.title).toMatch(/best group winners/i);
+    expect(afcSpec!.qualifyingCount).toBeLessThanOrEqual(4);
 
     const ofcSpec = getWcqBestRankedSpec(state, 'competition:wcq-ofc', 1);
     expect(ofcSpec).not.toBeNull();
     expect(ofcSpec!.tierIndex).toBe(0);
-    expect(ofcSpec!.qualifyingCount).toBe(1);
-    expect(ofcSpec!.qualificationLabel).toBe('Play-off');
+    expect(ofcSpec!.qualifyingCount).toBe(2);
+    expect(ofcSpec!.qualificationLabel).toBe('Final');
   });
 
   it('draws randomized pot-seeded WCQ Round 1 groups across different world seeds while staying deterministic per seed', () => {
@@ -1027,6 +1083,7 @@ describe('sim/international/qualifiers & friendlies', () => {
         if (nt.tier === 'senior') nt.active = true;
       }
       initializeWorldCupQualifiersForSeason(state, state.seasons[0], createRng(seed));
+      advancePreliminaryWeek(state, state.seasons[0], `${seed}-prelim`);
       return state.internationalCycle!.qualifierRound1Groups!;
     };
 
@@ -1071,6 +1128,7 @@ describe('sim/international/qualifiers & friendlies', () => {
       if (nt.tier === 'senior') nt.active = true;
     }
     initializeWorldCupQualifiersForSeason(full, full.seasons[0], createRng('leaders-full-2027'));
+    advancePreliminaryWeek(full, full.seasons[0], 'leaders-full-2027-prelim');
 
     for (const conf of ['UEFA', 'CAF', 'AFC', 'CONCACAF', 'OFC'] as const) {
       const compId = WCQ_COMPETITION_BY_CONFEDERATION[conf];
@@ -1079,10 +1137,10 @@ describe('sim/international/qualifiers & friendlies', () => {
       expect(specs[0].tierIndex, `${conf} leaders table first`).toBe(0);
     }
 
-    // OFC 2030 Round 1 must advance both group winners to Round 2 Semi-finals, NOT fall back to 1 Play-off slot
+    // OFC 2030 Round 2 (2x4) must advance both group winners to Round 3 Semi-finals
     const ofcSpecs = getWcqBestRankedSpecs(full, 'competition:wcq-ofc', 1);
     expect(ofcSpecs[0].qualifyingCount).toBe(2);
-    expect(ofcSpecs[0].qualificationLabel).toBe('Round 2');
+    expect(ofcSpecs[0].qualificationLabel).toBe('Round 3');
     expect(ofcSpecs[0].playoffCount ?? 0).toBe(0);
 
     // UEFA 2030 Round 1 exposes Group Leaders (WC direct), Best Runners-up (Play-offs), and Best 3rd (Euro)
@@ -1096,6 +1154,7 @@ describe('sim/international/qualifiers & friendlies', () => {
       if (nt.tier === 'senior') nt.active = true;
     }
     initializeWorldCupQualifiersForSeason(compressed, compressed.seasons[0], createRng('leaders-comp-2025'));
+    advancePreliminaryWeek(compressed, compressed.seasons[0], 'leaders-comp-2025-prelim');
     compressed.internationalCycle!.worldCupHostId = 'nt:senior:country:fra';
     compressed.internationalCycle!.worldCupHostIds = ['nt:senior:country:fra'];
 
@@ -1105,23 +1164,15 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(afcCompSpecs[0].playoffCount).toBe(1);
     expect(afcCompSpecs[0].qualificationLabel).toBe('Qualified');
 
-    // CONMEBOL compressed (3 groups, 4 direct + 1 playoff): Group Leaders + Runners-up with exact direct & playoff split
-    const conmebolCompSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-conmebol', 1);
-    expect(conmebolCompSpecs.map((s) => s.tierIndex)).toEqual([0, 1]);
-    expect(conmebolCompSpecs[0].qualifyingCount).toBe(3);
-    expect(conmebolCompSpecs[1].qualifyingCount).toBe(1);
-    expect(conmebolCompSpecs[1].playoffCount).toBe(1);
+    // UEFA compressed (10 groups, 13 direct): Group Leaders (10 direct) + Best Runners-up (3 direct)
+    const uefaCompSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-uefa', 1);
+    expect(uefaCompSpecs.map((s) => s.tierIndex)).toEqual([0, 1]);
+    expect(uefaCompSpecs[0].qualifyingCount).toBe(9);
+    expect(uefaCompSpecs[1].qualifyingCount).toBe(4);
 
-    // If a CONMEBOL host wins Group A in compressed mode, only 2 non-host winners exist -> 2 direct + 1 playoff runners-up
-    const conmebolRows = compressed.seasons[0].standings['competition:wcq-conmebol']!;
-    const conmebolGroupA = conmebolRows.filter((r) => r.group === 'A');
-    const conmebolHost = conmebolGroupA[0].clubId;
-    compressed.internationalCycle!.worldCupHostId = conmebolHost;
-    compressed.internationalCycle!.worldCupHostIds = [conmebolHost];
-    conmebolGroupA.forEach((r, idx) => { r.played = 4; r.points = 12 - idx * 3; });
-    const conmebolHostSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-conmebol', 1);
-    expect(conmebolHostSpecs[1].qualifyingCount).toBe(2);
-    expect(conmebolHostSpecs[1].playoffCount).toBe(1);
+    // CONMEBOL compressed is a single 10-team league table (no cross-group comparison table needed)
+    const conmebolCompSpecs = getWcqBestRankedSpecs(compressed, 'competition:wcq-conmebol', 1);
+    expect(conmebolCompSpecs).toEqual([]);
   });
 
   it('includes top UEFA Nations League group winners outside top 2 in 2022-style UEFA Round 2 play-offs', () => {
@@ -1566,5 +1617,352 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(getConfederationDirectSlots('OFC', twoOfc, 'OFC')).toBe(0);
     expect(getConfederationDirectSlots('UEFA', twoOfc, 'OFC')).toBe(12);
     expect(totalBerths(twoOfc, 'OFC')).toBe(32);
+  });
+
+  it('completes the full 2022 multi-round 2030 cycle across all 6 confederations (211 nations) with 32 unique WC finalists', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: 'nt:senior:country:bra',
+      worldCupHostIds: ['nt:senior:country:bra'],
+      lastHostConfederationIndex: 1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    const seasons = [state.seasons[0], appendSeason(state, 2028), appendSeason(state, 2029)];
+    const simWeeks = [4, 8, 14, 23, 25];
+
+    const simulateWcqWeek = (season: Season, week: number) => {
+      for (const f of season.fixtures) {
+        if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
+        f.status = 'completed';
+        // Give leg 1 and leg 2 non-tied aggregate (2-1, 1-1 => leg1 home wins 3-2)
+        const homeGoals = f.leg === 2 ? 1 : 2;
+        const awayGoals = 1;
+        f.homeScore = homeGoals;
+        f.awayScore = awayGoals;
+        f.matchId = `match:${f.id}`;
+        season.matches[f.matchId] = makeMatch({
+          id: f.matchId,
+          fixtureId: f.id,
+          competitionId: f.competitionId,
+          week: f.week,
+          date: f.date,
+          homeClubId: f.homeClubId,
+          awayClubId: f.awayClubId,
+          homeScore: homeGoals,
+          awayScore: awayGoals,
+        });
+        if (f.stage === 'group_stage') {
+          const rows = season.standings[f.competitionId] ?? [];
+          for (const row of rows) {
+            if (row.clubId === f.homeClubId) {
+              row.played += 1;
+              row.goalsFor += homeGoals;
+              row.goalsAgainst += awayGoals;
+              if (homeGoals > awayGoals) { row.won += 1; row.points += 3; }
+              else if (homeGoals === awayGoals) { row.drawn += 1; row.points += 1; }
+              else { row.lost += 1; }
+            } else if (row.clubId === f.awayClubId) {
+              row.played += 1;
+              row.goalsFor += awayGoals;
+              row.goalsAgainst += homeGoals;
+              if (awayGoals > homeGoals) { row.won += 1; row.points += 3; }
+              else if (awayGoals === homeGoals) { row.drawn += 1; row.points += 1; }
+              else { row.lost += 1; }
+            }
+          }
+        }
+      }
+      advanceWorldCupQualifiers(state, season, week, createRng(`adv-2030:${season.year}:w${week}`));
+    };
+
+    for (const season of seasons) {
+      state.currentSeasonId = season.id;
+      initializeWorldCupQualifiersForSeason(state, season, createRng(`init-2030:${season.year}`));
+      for (const week of simWeeks) {
+        if (season.year === 2029 && week === 25) {
+          expect(areConfederationQualifiersComplete(state, season)).toBe(true);
+          scheduleIntercontinentalPlayoffs(state, season, 25, createRng('ic-po-2030'));
+        }
+        simulateWcqWeek(season, week);
+      }
+    }
+
+    const cycle = state.internationalCycle!;
+    // AFC: R2 = 8 groups of 5, R3 = 2 groups of 6, R4 single-leg playoff played in 2029 W23
+    const afcR2Groups = cycle.qualifierRound1Groups?.['competition:wcq-afc'] ?? {};
+    expect(Object.keys(afcR2Groups)).toHaveLength(8);
+    expect(Object.values(afcR2Groups).every((g) => g.length === 5)).toBe(true);
+    const afcR3Groups = cycle.qualifierRound2Groups?.['competition:wcq-afc'] ?? {};
+    expect(Object.keys(afcR3Groups)).toHaveLength(2);
+    expect(Object.values(afcR3Groups).every((g) => g.length === 6)).toBe(true);
+    const afcR4 = seasons[2].fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'playoff');
+    expect(afcR4).toHaveLength(1);
+    expect(afcR4[0].week).toBe(23);
+    expect(cycle.continentalQualifiers?.AFC?.length).toBeGreaterThanOrEqual(24);
+
+    // CAF: R2 = 10 groups of 4, R3 = 5 two-legged ties -> 5 direct
+    const cafR2Groups = cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {};
+    expect(Object.keys(cafR2Groups)).toHaveLength(10);
+    expect(Object.values(cafR2Groups).every((g) => g.length === 4)).toBe(true);
+    expect(cycle.qualifierDirectQualified?.CAF).toHaveLength(5);
+    expect(cycle.continentalQualifiers?.CAF?.length).toBeGreaterThanOrEqual(24);
+
+    // CONCACAF: R1 = 6 groups of 5 -> R2 = 3 two-legged ties (6 fixtures) -> R3 Octagonal = 1 group of 8
+    const concR2Ties = seasons.flatMap((s) =>
+      s.fixtures.filter((f) => f.competitionId === 'competition:wcq-concacaf' && f.stage === 'playoff'),
+    );
+    expect(concR2Ties).toHaveLength(6);
+    const concOct = cycle.qualifierRound2Groups?.['competition:wcq-concacaf'] ?? {};
+    expect(Object.keys(concOct)).toEqual(['A']);
+    expect(concOct.A).toHaveLength(8);
+    expect(cycle.qualifierDirectQualified?.CONCACAF).toHaveLength(3);
+    expect(cycle.qualifierPlayoffCandidate?.CONCACAF).toBeDefined();
+
+    // OFC: R2 = 2 groups of 4 -> R3 SF + Final -> 1 playoff candidate
+    const ofcR2Groups = cycle.qualifierRound1Groups?.['competition:wcq-ofc'] ?? {};
+    expect(Object.keys(ofcR2Groups)).toHaveLength(2);
+    expect(Object.values(ofcR2Groups).every((g) => g.length === 4)).toBe(true);
+    expect(cycle.qualifierPlayoffCandidate?.OFC).toBeDefined();
+    expect(cycle.continentalQualifiers?.OFC).toHaveLength(8);
+
+    // UEFA: 13 direct qualifiers; CONMEBOL: 4 direct + 1 PO
+    expect(cycle.qualifierDirectQualified?.UEFA).toHaveLength(13);
+    expect(cycle.qualifierDirectQualified?.CONMEBOL).toHaveLength(4);
+    expect(cycle.qualifierPlayoffCandidate?.CONMEBOL).toBeDefined();
+
+    // Final World Cup field: exactly 32 unique active nations
+    recordIntercontinentalPlayoffWinners(state, seasons[2]);
+    const qualified = resolveWorldCupQualifiedTeams(state, seasons[2], 32);
+    expect(qualified).toHaveLength(32);
+    expect(new Set(qualified).size).toBe(32);
+    expect(cycle.wcqCycleSnapshots?.['2030']).toBeDefined();
+  });
+
+  it('completes compressed 2025/26 with Wikipedia group formats (AFC 8x5, CAF 10x4 + R3, OFC 2x4 + Final) and 32 WC teams', () => {
+    const state = makeQualifiersState(2025);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('comp-2025-full'));
+
+    for (const week of [4, 8, 14, 23, 25]) {
+      if (week === 25) {
+        expect(areConfederationQualifiersComplete(state, season)).toBe(true);
+        scheduleIntercontinentalPlayoffs(state, season, 25, createRng('ic-po-2026'));
+      }
+      for (const f of season.fixtures) {
+        if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
+        f.status = 'completed';
+        const homeGoals = f.leg === 2 ? 1 : 2;
+        const awayGoals = 1;
+        f.homeScore = homeGoals;
+        f.awayScore = awayGoals;
+        f.matchId = `match:${f.id}`;
+        season.matches[f.matchId] = makeMatch({
+          id: f.matchId,
+          fixtureId: f.id,
+          competitionId: f.competitionId,
+          week: f.week,
+          date: f.date,
+          homeClubId: f.homeClubId,
+          awayClubId: f.awayClubId,
+          homeScore: homeGoals,
+          awayScore: awayGoals,
+        });
+        if (f.stage === 'group_stage') {
+          const rows = season.standings[f.competitionId] ?? [];
+          for (const row of rows) {
+            if (row.clubId === f.homeClubId) {
+              row.played += 1; row.goalsFor += homeGoals; row.goalsAgainst += awayGoals;
+              if (homeGoals > awayGoals) { row.won += 1; row.points += 3; }
+              else if (homeGoals === awayGoals) { row.drawn += 1; row.points += 1; }
+              else { row.lost += 1; }
+            } else if (row.clubId === f.awayClubId) {
+              row.played += 1; row.goalsFor += awayGoals; row.goalsAgainst += homeGoals;
+              if (awayGoals > homeGoals) { row.won += 1; row.points += 3; }
+              else if (awayGoals === homeGoals) { row.drawn += 1; row.points += 1; }
+              else { row.lost += 1; }
+            }
+          }
+        }
+      }
+      advanceWorldCupQualifiers(state, season, week, createRng(`comp-2025-adv:w${week}`));
+    }
+
+    const cycle = state.internationalCycle!;
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-afc'] ?? {})).toHaveLength(8);
+    expect(Object.values(cycle.qualifierRound1Groups?.['competition:wcq-afc'] ?? {}).every((g) => g.length === 5)).toBe(true);
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {})).toHaveLength(10);
+    expect(Object.values(cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {}).every((g) => g.length === 4)).toBe(true);
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-ofc'] ?? {})).toHaveLength(2);
+    expect(Object.values(cycle.qualifierRound1Groups?.['competition:wcq-ofc'] ?? {}).every((g) => g.length === 4)).toBe(true);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:wcq-caf' && f.stage === 'playoff' && f.week === 23).length).toBeGreaterThanOrEqual(4);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:wcq-ofc' && f.stage === 'final' && f.week === 23)).toHaveLength(1);
+
+    recordIntercontinentalPlayoffWinners(state, season);
+    const qualified = resolveWorldCupQualifiedTeams(state, season, 32);
+    expect(qualified).toHaveLength(32);
+    expect(new Set(qualified).size).toBe(32);
+  });
+
+  it('balances 4 AFC co-hosts (direct=1), 3 CAF co-hosts (direct=3), 4 CONCACAF co-hosts (direct=0), and 4 UEFA co-hosts (direct=10) cleanly', () => {
+    const runCoHostScenario = (hosts: string[]) => {
+      const state = makeQualifiersState(2027);
+      for (const nt of Object.values(state.nationalTeams!)) {
+        if (nt.tier === 'senior') nt.active = true;
+      }
+      state.internationalCycle = {
+        targetWorldCupYear: 2030,
+        worldCupHostId: hosts[0],
+        worldCupHostIds: hosts,
+        lastHostConfederationIndex: 0,
+        qualifierStandings: {},
+        qualifierGroups: {},
+        playoffParticipants: [],
+        playoffWinners: [],
+        completedTournaments: {},
+      };
+      const seasons = [state.seasons[0], appendSeason(state, 2028), appendSeason(state, 2029)];
+      for (const season of seasons) {
+        state.currentSeasonId = season.id;
+        initializeWorldCupQualifiersForSeason(state, season, createRng(`cohost:${hosts.join(',')}:${season.year}`));
+        for (const week of [4, 8, 14, 23, 25]) {
+          if (season.year === 2029 && week === 25) {
+            scheduleIntercontinentalPlayoffs(state, season, 25, createRng(`cohost-po:${hosts.join(',')}`));
+          }
+          for (const f of season.fixtures) {
+            if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
+            f.status = 'completed';
+            const hg = f.leg === 2 ? 1 : 2;
+            const ag = 1;
+            f.homeScore = hg; f.awayScore = ag;
+            f.matchId = `match:${f.id}`;
+            season.matches[f.matchId] = makeMatch({
+              id: f.matchId, fixtureId: f.id, competitionId: f.competitionId,
+              week: f.week, date: f.date, homeClubId: f.homeClubId, awayClubId: f.awayClubId,
+              homeScore: hg, awayScore: ag,
+            });
+            if (f.stage === 'group_stage') {
+              for (const row of season.standings[f.competitionId] ?? []) {
+                if (row.clubId === f.homeClubId) {
+                  row.played += 1; row.goalsFor += hg; row.goalsAgainst += ag;
+                  if (hg > ag) { row.won += 1; row.points += 3; } else if (hg === ag) { row.drawn += 1; row.points += 1; } else { row.lost += 1; }
+                } else if (row.clubId === f.awayClubId) {
+                  row.played += 1; row.goalsFor += ag; row.goalsAgainst += hg;
+                  if (ag > hg) { row.won += 1; row.points += 3; } else if (ag === hg) { row.drawn += 1; row.points += 1; } else { row.lost += 1; }
+                }
+              }
+            }
+          }
+          advanceWorldCupQualifiers(state, season, week, createRng(`cohost-adv:${hosts.join(',')}:${season.year}:${week}`));
+        }
+      }
+      recordIntercontinentalPlayoffWinners(state, seasons[2]);
+      return { state, finalSeason: seasons[2], qualified: resolveWorldCupQualifiedTeams(state, seasons[2], 32) };
+    };
+
+    // 4 AFC hosts (direct = 1): R4 decider between the 2 R3 winners -> winner direct, loser IC PO
+    const afc4 = runCoHostScenario([
+      'nt:senior:country:jpn', 'nt:senior:country:kor', 'nt:senior:country:aus', 'nt:senior:country:ksa',
+    ]);
+    expect(afc4.state.internationalCycle!.qualifierDirectQualified?.AFC).toHaveLength(1);
+    expect(afc4.state.internationalCycle!.qualifierPlayoffCandidate?.AFC).toBeDefined();
+    expect(afc4.state.internationalCycle!.qualifierDirectQualified?.AFC?.[0]).not.toBe(
+      afc4.state.internationalCycle!.qualifierPlayoffCandidate?.AFC,
+    );
+    expect(afc4.qualified).toHaveLength(32);
+    expect(new Set(afc4.qualified).size).toBe(32);
+
+    // 3 CAF hosts (direct = 3): 3 two-legged R3 ties -> 3 direct qualifiers
+    const caf3 = runCoHostScenario([
+      'nt:senior:country:mar', 'nt:senior:country:egy', 'nt:senior:country:tun',
+    ]);
+    expect(caf3.state.internationalCycle!.qualifierDirectQualified?.CAF).toHaveLength(3);
+    expect(caf3.qualified).toHaveLength(32);
+    expect(new Set(caf3.qualified).size).toBe(32);
+
+    // 4 CONCACAF hosts (direct = 0): Octagonal still 8 non-hosts, 1st -> IC PO, hosts top Gold Cup list
+    const conc4 = runCoHostScenario([
+      'nt:senior:country:usa', 'nt:senior:country:mex', 'nt:senior:country:can', 'nt:senior:country:crc',
+    ]);
+    expect(conc4.state.internationalCycle!.qualifierDirectQualified?.CONCACAF).toHaveLength(0);
+    expect(conc4.state.internationalCycle!.qualifierPlayoffCandidate?.CONCACAF).toBeDefined();
+    expect(conc4.state.internationalCycle!.qualifierRound2Groups?.['competition:wcq-concacaf']?.A).toHaveLength(8);
+    expect(conc4.state.internationalCycle!.continentalQualifiers?.CONCACAF?.slice(0, 4)).toEqual([
+      'nt:senior:country:usa', 'nt:senior:country:mex', 'nt:senior:country:can', 'nt:senior:country:crc',
+    ]);
+    expect(conc4.qualified).toHaveLength(32);
+    expect(new Set(conc4.qualified).size).toBe(32);
+
+    // 4 UEFA hosts (direct = 10): 10 R1 winners direct, no R2 play-offs scheduled
+    const uefa4 = runCoHostScenario([
+      'nt:senior:country:esp', 'nt:senior:country:por', 'nt:senior:country:ita', 'nt:senior:country:fra',
+    ]);
+    expect(uefa4.state.internationalCycle!.qualifierDirectQualified?.UEFA).toHaveLength(10);
+    expect(uefa4.state.seasons.flatMap((s) => s.fixtures).filter(
+      (f) => f.competitionId === 'competition:wcq-uefa' && (f.stage === 'semi_final' || f.stage === 'final'),
+    )).toHaveLength(0);
+    expect(uefa4.qualified).toHaveLength(32);
+    expect(new Set(uefa4.qualified).size).toBe(32);
+  });
+
+  it('preserves Best Group Winners / Best Runners-Up specs across non-WC off-years (2026/27) and historical seasons', () => {
+    const state = makeQualifiersState(2025);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season2025 = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season2025, createRng('snapshot-2025'));
+    for (const week of [4, 8, 14, 23]) {
+      for (const f of season2025.fixtures) {
+        if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
+        f.status = 'completed';
+        f.homeScore = f.leg === 2 ? 1 : 2;
+        f.awayScore = 1;
+        f.matchId = `match:${f.id}`;
+        season2025.matches[f.matchId] = makeMatch({
+          id: f.matchId, fixtureId: f.id, competitionId: f.competitionId,
+          week: f.week, date: f.date, homeClubId: f.homeClubId, awayClubId: f.awayClubId,
+          homeScore: f.homeScore, awayScore: f.awayScore,
+        });
+        if (f.stage === 'group_stage') {
+          for (const row of season2025.standings[f.competitionId] ?? []) {
+            if (row.clubId === f.homeClubId) { row.played += 1; row.won += 1; row.points += 3; row.goalsFor += 2; row.goalsAgainst += 1; }
+            else if (row.clubId === f.awayClubId) { row.played += 1; row.lost += 1; row.goalsFor += 1; row.goalsAgainst += 2; }
+          }
+        }
+      }
+      advanceWorldCupQualifiers(state, season2025, week, createRng(`snapshot-adv:${week}`));
+    }
+
+    // Roll into off-year 2026/27 (no new WCQ matches yet)
+    const season2026 = appendSeason(state, 2026);
+    state.currentSeasonId = season2026.id;
+    initializeWorldCupQualifiersForSeason(state, season2026, createRng('offyear-2026'));
+
+    const afcOffYearSpecs = getWcqBestRankedSpecs(state, 'competition:wcq-afc', 1, season2026);
+    expect(afcOffYearSpecs.length).toBeGreaterThanOrEqual(1);
+    expect(afcOffYearSpecs[0].tierIndex).toBe(0);
+
+    // Roll into 2027/28 (new 2030 cycle starts), then inspect historical 2025/26
+    const season2027 = appendSeason(state, 2027);
+    state.currentSeasonId = season2027.id;
+    initializeWorldCupQualifiersForSeason(state, season2027, createRng('cycle-2030'));
+
+    const uefaHistoricalSpecs = getWcqBestRankedSpecs(state, 'competition:wcq-uefa', 1, season2025);
+    expect(uefaHistoricalSpecs.some((s) => s.tierIndex === 0)).toBe(true);
+    expect(uefaHistoricalSpecs.some((s) => s.tierIndex === 1)).toBe(true);
+    const uefaHistoricalStatuses = getQualifierDetailedStatuses(state, season2025, 'competition:wcq-uefa', 1);
+    expect([...uefaHistoricalStatuses.values()].filter((v) => v.wcStatus === 'qualified').length).toBeGreaterThanOrEqual(10);
   });
 });

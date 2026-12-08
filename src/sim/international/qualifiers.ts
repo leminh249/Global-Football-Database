@@ -708,15 +708,20 @@ function getCycleSeasons(state: GameState, targetYear: number): Season[] {
 export function getWcqRound1Fixtures(
   state: GameState,
   compId: CompetitionId,
+  cycleSeasonsOverride?: readonly Season[],
 ): Fixture[] {
   const targetYear = state.internationalCycle?.targetWorldCupYear;
-  const seasons = targetYear ? getCycleSeasons(state, targetYear) : state.seasons;
+  const seasons = cycleSeasonsOverride ?? (targetYear ? getCycleSeasons(state, targetYear) : state.seasons);
+  const hadPrelim = seasons.some((s) =>
+    s.fixtures.some((f) => f.competitionId === compId && f.stage === 'preliminary'),
+  );
+  const firstGroupRound = hadPrelim ? 2 : 1;
   const fixtures: Fixture[] = [];
   for (const s of seasons) {
     for (const f of s.fixtures) {
       if (
         f.competitionId === compId
-        && (f.wcqRound ?? 1) === 1
+        && (f.wcqRound ?? 1) === firstGroupRound
         && f.stage === 'group_stage'
         && f.status === 'completed'
       ) {
@@ -727,12 +732,95 @@ export function getWcqRound1Fixtures(
   return fixtures;
 }
 
+function scheduleRound1GroupBatch(
+  state: GameState,
+  season: Season,
+  compId: CompetitionId,
+  targetYear: number,
+  afterWeek: number,
+  singleRoundRobin: boolean,
+  wcqRound: 1 | 2,
+  includePrePlayoff = false,
+): void {
+  const cycle = state.internationalCycle;
+  const groups = cycle?.qualifierRound1Groups?.[compId] ?? cycle?.qualifierGroups?.[compId];
+  if (!cycle || !groups) return;
+
+  const slots = getBreakSlotsForSeason(season.year, targetYear, afterWeek, includePrePlayoff);
+  if (slots.length === 0) return;
+
+  const cycleSeasons = getCycleSeasons(state, targetYear);
+  const existingFixtureIds = new Set(season.fixtures.map((f) => f.id));
+
+  for (const [groupName, members] of Object.entries(groups)) {
+    if (members.length < 2) continue;
+    const rounds = generateGroupRounds(
+      members,
+      `${state.seed}:wcq:${targetYear}:${compId}:${groupName}`,
+      singleRoundRobin,
+    );
+
+    const alreadyScheduledRounds = new Set<number>();
+    for (const s of cycleSeasons) {
+      for (const f of s.fixtures) {
+        if (
+          f.competitionId === compId
+          && (f.wcqRound ?? 1) === wcqRound
+          && f.stage === 'group_stage'
+          && f.group === groupName
+        ) {
+          alreadyScheduledRounds.add(f.round);
+        }
+      }
+    }
+
+    const pendingRoundIndices: number[] = [];
+    for (let r = 0; r < rounds.length; r += 1) {
+      if (!alreadyScheduledRounds.has(r + 1)) pendingRoundIndices.push(r);
+    }
+
+    const toSchedule = pendingRoundIndices.slice(0, slots.length);
+    for (let i = 0; i < toSchedule.length; i += 1) {
+      const r = toSchedule[i];
+      const slot = slots[i];
+      const roundNumber = r + 1;
+      const date = getInternationalBreakDate(season.year, slot.week, slot.matchday);
+      for (const pair of rounds[r]) {
+        const id = `fixture:${season.id}:${compId}:${groupName}:${roundNumber}:${pair.homeClubId}:${pair.awayClubId}`;
+        if (existingFixtureIds.has(id)) continue;
+        existingFixtureIds.add(id);
+        season.fixtures.push({
+          id,
+          seasonId: season.id,
+          competitionId: compId,
+          week: slot.week,
+          round: roundNumber,
+          date,
+          homeClubId: pair.homeClubId,
+          awayClubId: pair.awayClubId,
+          status: 'scheduled',
+          homeScore: null,
+          awayScore: null,
+          matchId: null,
+          stage: 'group_stage',
+          leg: null,
+          group: groupName,
+          wcqRound,
+          isInternational: true,
+          isNeutralVenue: false,
+        });
+      }
+    }
+  }
+}
+
 function scheduleRound2GroupBatch(
   state: GameState,
   season: Season,
   compId: CompetitionId,
   targetYear: number,
   afterWeek: number,
+  wcqRound: 2 | 3 = 3,
 ): void {
   const cycle = state.internationalCycle;
   const groups = cycle?.qualifierRound2Groups?.[compId];
@@ -757,9 +845,10 @@ function scheduleRound2GroupBatch(
       for (const f of s.fixtures) {
         if (
           f.competitionId === compId
-          && f.wcqRound === 2
+          && (f.wcqRound === wcqRound || f.wcqRound === 2 || f.wcqRound === 3)
           && f.stage === 'group_stage'
           && f.group === groupName
+          && f.id.includes(':r2:')
         ) {
           alreadyScheduledRounds.add(f.round);
         }
@@ -797,7 +886,7 @@ function scheduleRound2GroupBatch(
           stage: 'group_stage',
           leg: null,
           group: groupName,
-          wcqRound: 2,
+          wcqRound,
           isInternational: true,
           isNeutralVenue: false,
         });
@@ -1086,6 +1175,7 @@ function scheduleWcqKnockoutTies(
   pairs: Array<[NationalTeamId, NationalTeamId]>,
   week: number,
   twoLegged: boolean,
+  wcqRound: 2 | 3 | 4 = 2,
 ): void {
   const date1 = getInternationalBreakDate(season.year, week, 1);
   const date2 = getInternationalBreakDate(season.year, week, 2);
@@ -1094,7 +1184,7 @@ function scheduleWcqKnockoutTies(
   for (let i = 0; i < pairs.length; i += 1) {
     const [home, away] = pairs[i];
     const tieRound = i + 1;
-    const id1 = `fixture:${season.id}:${compId}:r2:${stage}:t${tieRound}:l1:${home}:${away}`;
+    const id1 = `fixture:${season.id}:${compId}:r${wcqRound}:${stage}:t${tieRound}:l1:${home}:${away}`;
     if (!existing.has(id1)) {
       existing.add(id1);
       season.fixtures.push({
@@ -1112,13 +1202,13 @@ function scheduleWcqKnockoutTies(
         matchId: null,
         stage,
         leg: twoLegged ? 1 : null,
-        wcqRound: 2,
+        wcqRound,
         isInternational: true,
         isNeutralVenue: !twoLegged && stage === 'playoff',
       });
     }
     if (twoLegged) {
-      const id2 = `fixture:${season.id}:${compId}:r2:${stage}:t${tieRound}:l2:${away}:${home}`;
+      const id2 = `fixture:${season.id}:${compId}:r${wcqRound}:${stage}:t${tieRound}:l2:${away}:${home}`;
       if (!existing.has(id2)) {
         existing.add(id2);
         season.fixtures.push({
@@ -1136,7 +1226,7 @@ function scheduleWcqKnockoutTies(
           matchId: null,
           stage,
           leg: 2,
-          wcqRound: 2,
+          wcqRound,
           isInternational: true,
           isNeutralVenue: false,
         });
@@ -1296,6 +1386,131 @@ function buildUefaPlayoffPairs(
   return pairs;
 }
 
+function buildConcacafRound2Pairs(
+  r1Standings: readonly Standing[],
+  hostSet: ReadonlySet<NationalTeamId>,
+): Array<[NationalTeamId, NationalTeamId]> {
+  const byGroup = new Map<string, Standing[]>();
+  for (const row of r1Standings) {
+    const g = row.group ?? 'A';
+    const list = byGroup.get(g) ?? [];
+    list.push(row);
+    byGroup.set(g, list);
+  }
+  const winnerOf = (g: string): NationalTeamId | undefined =>
+    sortStandings(byGroup.get(g) ?? []).find((r) => !hostSet.has(r.clubId))?.clubId;
+
+  const groupKeys = [...byGroup.keys()].sort();
+  if (groupKeys.length >= 6) {
+    const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+    for (const [left, right] of [['A', 'F'], ['B', 'E'], ['C', 'D']] as const) {
+      const a = winnerOf(left);
+      const b = winnerOf(right);
+      if (a && b && a !== b) pairs.push([a, b]);
+    }
+    return pairs;
+  }
+
+  const winners = groupKeys.map((g) => winnerOf(g)).filter((id): id is NationalTeamId => Boolean(id));
+  const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+  for (let i = 0; i + 1 < winners.length; i += 2) {
+    pairs.push([winners[i], winners[i + 1]]);
+  }
+  return pairs;
+}
+
+function buildCafPlayoffPairs(
+  state: GameState,
+  archivedR1: readonly Standing[],
+  r1Fixtures: readonly Fixture[],
+  hostSet: ReadonlySet<NationalTeamId>,
+  directSlots: number,
+  rng: Rng,
+): Array<[NationalTeamId, NationalTeamId]> {
+  const tieCount = Math.max(1, directSlots);
+  const poolSize = tieCount * 2;
+  const selected: NationalTeamId[] = [];
+  const picked = new Set<NationalTeamId>();
+  const add = (id: NationalTeamId) => {
+    if (!hostSet.has(id) && !picked.has(id) && selected.length < poolSize) {
+      picked.add(id);
+      selected.push(id);
+    }
+  };
+  for (const id of pickGroupWinnersSkippingHosts(archivedR1, hostSet, r1Fixtures)) add(id);
+  for (const id of rankTeamsByGroupTier(archivedR1, r1Fixtures)) add(id);
+
+  // 2022 CAF Rule: seed the 10 (or direct*2) advancing teams by FIFA rank into Pot 1 vs Pot 2
+  const byFifa = [...selected].sort(
+    (a, b) =>
+      (state.nationalTeams?.[a]?.fifaRank ?? 211) - (state.nationalTeams?.[b]?.fifaRank ?? 211)
+      || a.localeCompare(b),
+  );
+  const seeded = byFifa.slice(0, tieCount);
+  const unseeded = rng.shuffle(byFifa.slice(tieCount));
+  const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+  for (let i = 0; i < tieCount; i += 1) {
+    const home = seeded[i];
+    const away = unseeded[i];
+    if (home && away && home !== away) pairs.push([home, away]);
+  }
+  return pairs;
+}
+
+function resolveAfcRound3Outcome(
+  r2Standings: readonly Standing[],
+  hostSet: ReadonlySet<NationalTeamId>,
+  directSlots: number,
+): { direct: NationalTeamId[]; playoffPair: [NationalTeamId, NationalTeamId] | null; fallbackPlayoff?: NationalTeamId } {
+  const byGroup = new Map<string, Standing[]>();
+  for (const row of r2Standings) {
+    const g = row.group ?? 'A';
+    const list = byGroup.get(g) ?? [];
+    list.push(row);
+    byGroup.set(g, list);
+  }
+  const groupKeys = [...byGroup.keys()].sort();
+  const sortedGroups = groupKeys.map((g) =>
+    sortStandings(byGroup.get(g) ?? []).filter((r) => !hostSet.has(r.clubId)),
+  );
+  const tierSorted = (tier: number) =>
+    sortCrossGroupStandings(
+      sortedGroups.map((rows) => rows[tier]).filter((r): r is Standing => Boolean(r)),
+    ).map((r) => r.clubId);
+
+  const winners = tierSorted(0);
+  const runners = tierSorted(1);
+  const thirds = tierSorted(2);
+
+  if (directSlots >= 4) {
+    const direct = [...winners, ...runners].slice(0, directSlots);
+    const pair: [NationalTeamId, NationalTeamId] | null =
+      thirds[0] && thirds[1] ? [thirds[0], thirds[1]] : null;
+    return { direct, playoffPair: pair, fallbackPlayoff: thirds[0] };
+  }
+  if (directSlots === 3) {
+    const direct = [...winners, ...(runners[0] ? [runners[0]] : [])];
+    const pair: [NationalTeamId, NationalTeamId] | null =
+      runners[1] && thirds[0] ? [runners[1], thirds[0]] : null;
+    return { direct, playoffPair: pair, fallbackPlayoff: runners[1] ?? thirds[0] };
+  }
+  if (directSlots === 2) {
+    const direct = winners.slice(0, 2);
+    const pair: [NationalTeamId, NationalTeamId] | null =
+      runners[0] && runners[1] ? [runners[0], runners[1]] : null;
+    return { direct, playoffPair: pair, fallbackPlayoff: runners[0] };
+  }
+  // directSlots === 1 (4 AFC hosts) or 0: two group winners play R4 decider
+  // (when directSlots === 1: winner gets direct WC berth, loser gets IC play-off berth!)
+  const pair: [NationalTeamId, NationalTeamId] | null =
+    winners[0] && winners[1] ? [winners[0], winners[1]] : null;
+  return {
+    direct: directSlots === 1 && !pair && winners[0] ? [winners[0]] : [],
+    playoffPair: pair,
+    fallbackPlayoff: pair ? undefined : winners[0],
+  };
+}
+
 export function advanceWorldCupQualifiers(
   state: GameState,
   season: Season,
@@ -1325,32 +1540,104 @@ export function advanceWorldCupQualifiers(
     const stage: WcqStage = cycle.qualifierStage?.[compId] ?? 'round1';
     if (stage === 'complete') continue;
 
+    const directSlots = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
+
+    // 0. Round 1 Preliminary two-legged knockout (AFC 12->6, CAF 28->14, OFC 6->3)
+    if (stage === 'preliminary') {
+      const prelimFixtures = cycleSeasons.flatMap((s) =>
+        s.fixtures.filter((f) => f.competitionId === compId && f.stage === 'preliminary'),
+      );
+      if (prelimFixtures.length === 0 || prelimFixtures.some((f) => f.status !== 'completed')) {
+        continue;
+      }
+
+      const byTie = new Map<number, Fixture[]>();
+      for (const f of prelimFixtures) {
+        const list = byTie.get(f.round) ?? [];
+        list.push(f);
+        byTie.set(f.round, list);
+      }
+      const winners: NationalTeamId[] = [];
+      for (const roundKey of [...byTie.keys()].sort((a, b) => a - b)) {
+        const tieFixtures = byTie.get(roundKey)!;
+        const ownerSeason = cycleSeasons.find((s) => s.id === tieFixtures[0].seasonId) ?? season;
+        const winner = getTwoLeggedWinner(ownerSeason, tieFixtures);
+        if (winner) winners.push(winner);
+      }
+
+      const byes = cycle.qualifierByeTeams?.[compId] ?? [];
+      const groupPool = [...new Set([...byes, ...winners])].sort(
+        (a, b) =>
+          (state.nationalTeams?.[a]?.fifaRank ?? 211) - (state.nationalTeams?.[b]?.fifaRank ?? 211)
+          || a.localeCompare(b),
+      );
+      const nonHostPoolCount = groupPool.filter((id) => !hostSet.has(id)).length;
+      const format = getRound1Format(conf, groupPool.length, nonHostPoolCount, isCompressed);
+
+      const groups = partitionIntoFixedGroups(
+        groupPool,
+        format.groupCount,
+        createRng(`${state.seed}:wcq-r1-draw:${targetYear}:${compId}`),
+      );
+      const initialRows = Object.entries(groups).flatMap(([g, members]) =>
+        members.map((id) => createEmptyStanding(compId, id, g)),
+      );
+      cycle.qualifierGroups[compId] = groups;
+      cycle.qualifierRound1Groups![compId] = groups;
+      cycle.qualifierStandings[compId] = initialRows;
+      cycle.qualifierRound1Standings![compId] = initialRows.map((r) => ({ ...r, form: [...r.form] }));
+      season.standings[compId] = initialRows.map((r) => ({ ...r, form: [...r.form] }));
+      season.competitionClubs[compId] = groupPool;
+      cycle.qualifierStage![compId] = 'round1';
+
+      scheduleRound1GroupBatch(
+        state,
+        season,
+        compId,
+        targetYear,
+        completedWeek,
+        format.singleRoundRobin,
+        2,
+        isCompressed && conf === 'AFC',
+      );
+      continue;
+    }
+
     const r1Groups = cycle.qualifierRound1Groups?.[compId] ?? cycle.qualifierGroups[compId];
     if (!r1Groups || Object.keys(r1Groups).length === 0) continue;
 
     const allR1Teams = Object.values(r1Groups).flat();
     const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
     const format = getRound1Format(conf, allR1Teams.length, nonHostCount, isCompressed);
-    const directSlots = getConfederationDirectSlots(conf, hostConfCounts, primaryHostConf);
 
     if (stage === 'round1') {
       const r1Standings = season.standings[compId] ?? cycle.qualifierRound1Standings?.[compId] ?? [];
       const hasIncompleteR1 = season.fixtures.some(
-        (f) => f.competitionId === compId && (f.wcqRound ?? 1) === 1 && f.status !== 'completed',
+        (f) => f.competitionId === compId && f.stage === 'group_stage' && f.status !== 'completed',
       );
       if (hasIncompleteR1) continue;
 
       const finishedAllR1 = isCompressed
-        ? season.fixtures.some((f) => f.competitionId === compId && f.status === 'completed')
+        ? season.fixtures.some((f) => f.competitionId === compId && f.stage === 'group_stage' && f.status === 'completed')
         : isGroupStageComplete(r1Groups, r1Standings, format.singleRoundRobin);
       if (!finishedAllR1) continue;
 
-      // Archive Round 1 standings and lock Continental Cup qualifiers
-      const r1Fixtures = getWcqRound1Fixtures(state, compId);
+      // Archive first group stage standings and lock Continental Cup qualifiers
+      const r1Fixtures = getWcqRound1Fixtures(state, compId, cycleSeasons);
       const archivedR1 = r1Standings.map((r) => ({ ...r, form: [...r.form] }));
       cycle.qualifierRound1Standings![compId] = archivedR1;
       const rankedR1All = rankTeamsByGroupTier(archivedR1, r1Fixtures);
-      cycle.continentalQualifiers![conf] = rankedR1All;
+
+      if (conf === 'CONCACAF' && !isCompressed && (cycle.qualifierByeTeams?.[compId]?.length ?? 0) > 0) {
+        const concHosts = hostIds.filter((id) => {
+          const cid = state.nationalTeams?.[id]?.countryId;
+          return cid && state.countries[cid]?.confederation === 'CONCACAF';
+        });
+        const concByes = cycle.qualifierByeTeams?.[compId] ?? [];
+        cycle.continentalQualifiers![conf] = [...new Set([...concHosts, ...concByes, ...rankedR1All])];
+      } else {
+        cycle.continentalQualifiers![conf] = rankedR1All;
+      }
 
       if (!format.usesTwoRounds) {
         const nonHostRanked = rankedR1All.filter((id) => !hostSet.has(id));
@@ -1362,7 +1649,7 @@ export function advanceWorldCupQualifiers(
         continue;
       }
 
-      // Transition into Round 2 per confederation
+      // Transition out of first group stage per confederation
       if (conf === 'AFC') {
         const r2Target = nonHostCount >= 18 ? 12 : 8;
         const selected: NationalTeamId[] = [];
@@ -1393,12 +1680,26 @@ export function advanceWorldCupQualifiers(
         cycle.qualifierStandings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
         season.standings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
         season.competitionClubs[compId] = selected;
-        cycle.qualifierStage![compId] = 'round2';
-        scheduleRound2GroupBatch(state, season, compId, targetYear, completedWeek);
+        cycle.qualifierStage![compId] = 'round3';
+        scheduleRound2GroupBatch(state, season, compId, targetYear, completedWeek, 3);
         continue;
       }
 
       if (conf === 'CONCACAF') {
+        const concByes = cycle.qualifierByeTeams?.[compId] ?? [];
+        if (concByes.length > 0) {
+          // 2022 CONCACAF Round 2: 6 group winners -> 3 two-legged ties (A-F, B-E, C-D)
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          cycle.qualifierStage![compId] = 'round2';
+          if (nextWeek !== null) {
+            const pairs = buildConcacafRound2Pairs(archivedR1, hostSet);
+            if (pairs.length > 0) {
+              scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true, 2);
+            }
+          }
+          continue;
+        }
+        // Sparse-world fallback without Top-5 byes: advance directly to Octagonal
         const r2Target = Math.min(8, nonHostCount);
         const selected: NationalTeamId[] = [];
         const picked = new Set<NationalTeamId>();
@@ -1422,8 +1723,8 @@ export function advanceWorldCupQualifiers(
         cycle.qualifierStandings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
         season.standings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
         season.competitionClubs[compId] = selected;
-        cycle.qualifierStage![compId] = 'round2';
-        scheduleRound2GroupBatch(state, season, compId, targetYear, completedWeek);
+        cycle.qualifierStage![compId] = 'round3';
+        scheduleRound2GroupBatch(state, season, compId, targetYear, completedWeek, 3);
         continue;
       }
 
@@ -1456,48 +1757,34 @@ export function advanceWorldCupQualifiers(
             createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`),
           );
           if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false);
+            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false, 2);
           }
         }
         continue;
       }
 
       if (conf === 'CAF') {
-        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek, isCompressed);
         cycle.qualifierStage![compId] = 'playoff';
         if (nextWeek !== null) {
-          const tieCount = Math.max(1, directSlots);
-          const poolSize = tieCount * 2;
-          const selected: NationalTeamId[] = [];
-          const picked = new Set<NationalTeamId>();
-          const add = (id: NationalTeamId) => {
-            if (!hostSet.has(id) && !picked.has(id) && selected.length < poolSize) {
-              picked.add(id);
-              selected.push(id);
-            }
-          };
-          for (const id of pickGroupWinnersSkippingHosts(archivedR1, hostSet, r1Fixtures)) add(id);
-          for (const id of rankedR1All) add(id);
-
-          const playoffRng = createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`);
-          const seeded = selected.slice(0, tieCount);
-          const unseeded = playoffRng.shuffle(selected.slice(tieCount));
-          const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
-          for (let i = 0; i < tieCount; i += 1) {
-            const home = seeded[i];
-            const away = unseeded[i];
-            if (home && away && home !== away) pairs.push([home, away]);
-          }
+          const pairs = buildCafPlayoffPairs(
+            state,
+            archivedR1,
+            r1Fixtures,
+            hostSet,
+            directSlots,
+            createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`),
+          );
           if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true);
+            scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true, 3);
           }
         }
         continue;
       }
 
       if (conf === 'OFC') {
-        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
-        cycle.qualifierStage![compId] = 'round2';
+        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek, isCompressed);
+        cycle.qualifierStage![compId] = 'round3';
         if (nextWeek !== null) {
           const byGroup = new Map<string, Standing[]>();
           for (const row of archivedR1) {
@@ -1508,11 +1795,20 @@ export function advanceWorldCupQualifiers(
           }
           const groupA = sortStandings(byGroup.get('A') ?? []).filter((r) => !hostSet.has(r.clubId));
           const groupB = sortStandings(byGroup.get('B') ?? []).filter((r) => !hostSet.has(r.clubId));
-          const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
-          if (groupA[0] && groupB[1]) pairs.push([groupA[0].clubId, groupB[1].clubId]);
-          if (groupB[0] && groupA[1]) pairs.push([groupB[0].clubId, groupA[1].clubId]);
-          if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false);
+          if (isCompressed) {
+            if (groupA[0] && groupB[0]) {
+              scheduleWcqKnockoutTies(season, compId, 'final', [[groupA[0].clubId, groupB[0].clubId]], nextWeek, false, 3);
+            } else if (groupA[0] || groupB[0]) {
+              cycle.qualifierPlayoffCandidate!.OFC = (groupA[0] ?? groupB[0])!.clubId;
+              cycle.qualifierStage![compId] = 'complete';
+            }
+          } else {
+            const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+            if (groupA[0] && groupB[1]) pairs.push([groupA[0].clubId, groupB[1].clubId]);
+            if (groupB[0] && groupA[1]) pairs.push([groupB[0].clubId, groupA[1].clubId]);
+            if (pairs.length > 0) {
+              scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false, 3);
+            }
           }
         }
         continue;
@@ -1520,76 +1816,236 @@ export function advanceWorldCupQualifiers(
     }
 
     if (stage === 'round2') {
-      // AFC / CONCACAF group-stage Round 2
+      // Legacy save compatibility: AFC/CONCACAF group stage stored under stage === 'round2'
+      const legacyR2Groups = cycle.qualifierRound2Groups?.[compId];
+      if (legacyR2Groups && Object.keys(legacyR2Groups).length > 0) {
+        cycle.qualifierStage![compId] = 'round3';
+        // Fall through to round3 handler below
+      } else if (conf === 'CONCACAF') {
+        const concPlayoffs = cycleSeasons.flatMap((s) =>
+          s.fixtures.filter((f) => f.competitionId === compId && f.stage === 'playoff'),
+        );
+        if (concPlayoffs.length === 0) {
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          if (nextWeek !== null) {
+            const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
+            const pairs = buildConcacafRound2Pairs(archivedR1, hostSet);
+            if (pairs.length > 0) {
+              scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true, 2);
+            }
+          }
+          continue;
+        }
+        if (concPlayoffs.some((f) => f.status !== 'completed')) continue;
+
+        const byTie = new Map<number, Fixture[]>();
+        for (const f of concPlayoffs) {
+          const list = byTie.get(f.round) ?? [];
+          list.push(f);
+          byTie.set(f.round, list);
+        }
+        const r2Winners: NationalTeamId[] = [];
+        for (const roundKey of [...byTie.keys()].sort((a, b) => a - b)) {
+          const tieFixtures = byTie.get(roundKey)!;
+          const ownerSeason = cycleSeasons.find((s) => s.id === tieFixtures[0].seasonId) ?? season;
+          const winner = getTwoLeggedWinner(ownerSeason, tieFixtures);
+          if (winner) r2Winners.push(winner);
+        }
+        const concByes = cycle.qualifierByeTeams?.[compId] ?? [];
+        const octTeams = [...new Set([...concByes, ...r2Winners])]
+          .filter((id) => !hostSet.has(id))
+          .sort(
+            (a, b) =>
+              (state.nationalTeams?.[a]?.fifaRank ?? 211) - (state.nationalTeams?.[b]?.fifaRank ?? 211)
+              || a.localeCompare(b),
+          );
+        const r2Groups: Record<string, NationalTeamId[]> = { A: octTeams };
+        const r2Standings = octTeams.map((id) => createEmptyStanding(compId, id, 'A'));
+        cycle.qualifierRound2Groups![compId] = r2Groups;
+        cycle.qualifierRound2Standings![compId] = r2Standings;
+        cycle.qualifierStandings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
+        season.standings[compId] = r2Standings.map((r) => ({ ...r, form: [...r.form] }));
+        season.competitionClubs[compId] = octTeams;
+        cycle.qualifierStage![compId] = 'round3';
+        scheduleRound2GroupBatch(state, season, compId, targetYear, completedWeek, 3);
+        continue;
+      } else {
+        // UEFA / legacy OFC knockout Round 2 (SF -> Final)
+        const allKoFixtures = cycleSeasons.flatMap((s) =>
+          s.fixtures.filter((f) => f.competitionId === compId && (f.stage === 'semi_final' || f.stage === 'final')),
+        );
+        const sfFixtures = allKoFixtures.filter((f) => f.stage === 'semi_final');
+        const finalFixtures = allKoFixtures.filter((f) => f.stage === 'final');
+
+        if (sfFixtures.length === 0) {
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          if (nextWeek === null) continue;
+          const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
+          const r1Fixtures = getWcqRound1Fixtures(state, compId, cycleSeasons);
+          if (conf === 'UEFA') {
+            const directFromR1 = cycle.qualifierDirectQualified?.UEFA ?? [];
+            const remainingDirect = Math.max(0, directSlots - directFromR1.length);
+            if (remainingDirect === 0) {
+              cycle.qualifierStage![compId] = 'complete';
+              continue;
+            }
+            const pool = buildUefaPlayoffPool(
+              state,
+              archivedR1,
+              r1Fixtures,
+              hostSet,
+              directFromR1,
+              remainingDirect * 4,
+              targetYear,
+            );
+            const pairs = buildUefaPlayoffPairs(
+              pool,
+              remainingDirect,
+              createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`),
+            );
+            if (pairs.length > 0) {
+              scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false, 2);
+            }
+          } else if (conf === 'OFC') {
+            const byGroup = new Map<string, Standing[]>();
+            for (const row of archivedR1) {
+              const g = row.group ?? 'A';
+              const list = byGroup.get(g) ?? [];
+              list.push(row);
+              byGroup.set(g, list);
+            }
+            const groupA = sortStandings(byGroup.get('A') ?? []).filter((r) => !hostSet.has(r.clubId));
+            const groupB = sortStandings(byGroup.get('B') ?? []).filter((r) => !hostSet.has(r.clubId));
+            const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
+            if (groupA[0] && groupB[1]) pairs.push([groupA[0].clubId, groupB[1].clubId]);
+            if (groupB[0] && groupA[1]) pairs.push([groupB[0].clubId, groupA[1].clubId]);
+            if (pairs.length > 0) {
+              scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false, 3);
+            }
+          }
+          continue;
+        }
+
+        if (sfFixtures.some((f) => f.status !== 'completed')) continue;
+
+        if (finalFixtures.length === 0) {
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          if (nextWeek === null) continue;
+          const sortedSfs = [...sfFixtures].sort((a, b) => a.round - b.round);
+          const sfWinners: NationalTeamId[] = [];
+          for (const sf of sortedSfs) {
+            const ownerSeason = cycleSeasons.find((s) => s.id === sf.seasonId) ?? season;
+            const winner = getSingleMatchWinner(ownerSeason, sf);
+            if (winner) sfWinners.push(winner);
+          }
+          const finalPairs: Array<[NationalTeamId, NationalTeamId]> = [];
+          for (let i = 0; i + 1 < sfWinners.length; i += 2) {
+            finalPairs.push([sfWinners[i], sfWinners[i + 1]]);
+          }
+          if (finalPairs.length > 0) {
+            scheduleWcqKnockoutTies(season, compId, 'final', finalPairs, nextWeek, false, 2);
+          }
+          continue;
+        }
+
+        if (finalFixtures.some((f) => f.status !== 'completed')) continue;
+
+        const sortedFinals = [...finalFixtures].sort((a, b) => a.round - b.round);
+        const finalWinners: NationalTeamId[] = [];
+        for (const fin of sortedFinals) {
+          const ownerSeason = cycleSeasons.find((s) => s.id === fin.seasonId) ?? season;
+          const winner = getSingleMatchWinner(ownerSeason, fin);
+          if (winner) finalWinners.push(winner);
+        }
+
+        if (conf === 'UEFA') {
+          const existing = cycle.qualifierDirectQualified?.UEFA ?? [];
+          cycle.qualifierDirectQualified!.UEFA = [...existing, ...finalWinners.filter((id) => !existing.includes(id))];
+        } else if (conf === 'OFC' && finalWinners[0]) {
+          cycle.qualifierPlayoffCandidate!.OFC = finalWinners[0];
+        }
+        cycle.qualifierStage![compId] = 'complete';
+        continue;
+      }
+    }
+
+    const effectiveStage: WcqStage = cycle.qualifierStage?.[compId] ?? stage;
+    if (effectiveStage === 'round3') {
+      // AFC 2x6 Final Groups & CONCACAF 1x8 Octagonal
       const r2Groups = cycle.qualifierRound2Groups?.[compId];
       if (r2Groups && Object.keys(r2Groups).length > 0) {
         const r2Standings = season.standings[compId] ?? cycle.qualifierRound2Standings?.[compId] ?? [];
-        const hasIncompleteR2 = season.fixtures.some(
-          (f) => f.competitionId === compId && f.wcqRound === 2 && f.stage === 'group_stage' && f.status !== 'completed',
+        const hasIncompleteR3 = season.fixtures.some(
+          (f) => f.competitionId === compId && f.stage === 'group_stage' && f.id.includes(':r2:') && f.status !== 'completed',
         );
-        if (hasIncompleteR2) continue;
+        if (hasIncompleteR3) continue;
         if (!isGroupStageComplete(r2Groups, r2Standings, false)) continue;
 
-        const rankedR2 = rankTeamsByGroupTier(r2Standings).filter((id) => !hostSet.has(id));
-        cycle.qualifierDirectQualified![conf] = rankedR2.slice(0, directSlots);
-
         if (conf === 'CONCACAF') {
+          const rankedR2 = rankTeamsByGroupTier(r2Standings).filter((id) => !hostSet.has(id));
+          cycle.qualifierDirectQualified!.CONCACAF = rankedR2.slice(0, directSlots);
           if (rankedR2[directSlots]) {
             cycle.qualifierPlayoffCandidate!.CONCACAF = rankedR2[directSlots];
           }
           cycle.qualifierStage![compId] = 'complete';
         } else if (conf === 'AFC') {
-          // AFC 4th-round single-leg play-off between the two 3rd-place teams
-          const thirdA = rankedR2[directSlots];
-          const thirdB = rankedR2[directSlots + 1];
-          if (thirdA && thirdB) {
-            const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          const outcome = resolveAfcRound3Outcome(r2Standings, hostSet, directSlots);
+          cycle.qualifierDirectQualified!.AFC = outcome.direct;
+          if (outcome.playoffPair) {
+            const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek, true);
             cycle.qualifierStage![compId] = 'playoff';
             if (nextWeek !== null) {
-              scheduleWcqKnockoutTies(season, compId, 'playoff', [[thirdA, thirdB]], nextWeek, false);
+              scheduleWcqKnockoutTies(season, compId, 'playoff', [outcome.playoffPair], nextWeek, false, 4);
             }
           } else {
-            if (thirdA) cycle.qualifierPlayoffCandidate!.AFC = thirdA;
+            if (outcome.fallbackPlayoff) cycle.qualifierPlayoffCandidate!.AFC = outcome.fallbackPlayoff;
             cycle.qualifierStage![compId] = 'complete';
           }
         }
         continue;
       }
 
-      // UEFA / OFC knockout Round 2 (SF -> Final)
-      const allR2Fixtures = cycleSeasons.flatMap((s) =>
-        s.fixtures.filter((f) => f.competitionId === compId && f.wcqRound === 2),
-      );
-      const sfFixtures = allR2Fixtures.filter((f) => f.stage === 'semi_final');
-      const finalFixtures = allR2Fixtures.filter((f) => f.stage === 'final');
+      // OFC Round 3 knockout (full: SF -> Final; compressed: direct Final)
+      if (conf === 'OFC') {
+        const allKoFixtures = cycleSeasons.flatMap((s) =>
+          s.fixtures.filter((f) => f.competitionId === compId && (f.stage === 'semi_final' || f.stage === 'final')),
+        );
+        const sfFixtures = allKoFixtures.filter((f) => f.stage === 'semi_final');
+        const finalFixtures = allKoFixtures.filter((f) => f.stage === 'final');
 
-      if (sfFixtures.length === 0) {
-        // Rolled over from previous season: schedule SF now
-        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
-        if (nextWeek === null) continue;
-        const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
-        const r1Fixtures = getWcqRound1Fixtures(state, compId);
-        if (conf === 'UEFA') {
-          const directFromR1 = cycle.qualifierDirectQualified?.UEFA ?? [];
-          const remainingDirect = Math.max(0, directSlots - directFromR1.length);
-          const pool = buildUefaPlayoffPool(
-            state,
-            archivedR1,
-            r1Fixtures,
-            hostSet,
-            directFromR1,
-            remainingDirect * 4,
-            targetYear,
-          );
-          const pairs = buildUefaPlayoffPairs(
-            pool,
-            remainingDirect,
-            createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`),
-          );
-          if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false);
+        if (isCompressed) {
+          if (finalFixtures.length === 0) {
+            const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek, true);
+            if (nextWeek !== null) {
+              const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
+              const byGroup = new Map<string, Standing[]>();
+              for (const row of archivedR1) {
+                const g = row.group ?? 'A';
+                const list = byGroup.get(g) ?? [];
+                list.push(row);
+                byGroup.set(g, list);
+              }
+              const groupA = sortStandings(byGroup.get('A') ?? []).filter((r) => !hostSet.has(r.clubId));
+              const groupB = sortStandings(byGroup.get('B') ?? []).filter((r) => !hostSet.has(r.clubId));
+              if (groupA[0] && groupB[0]) {
+                scheduleWcqKnockoutTies(season, compId, 'final', [[groupA[0].clubId, groupB[0].clubId]], nextWeek, false, 3);
+              }
+            }
+            continue;
           }
-        } else if (conf === 'OFC') {
+          if (finalFixtures.some((f) => f.status !== 'completed')) continue;
+          const fin = finalFixtures[0];
+          const ownerSeason = cycleSeasons.find((s) => s.id === fin.seasonId) ?? season;
+          const winner = getSingleMatchWinner(ownerSeason, fin);
+          if (winner) cycle.qualifierPlayoffCandidate!.OFC = winner;
+          cycle.qualifierStage![compId] = 'complete';
+          continue;
+        }
+
+        if (sfFixtures.length === 0) {
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          if (nextWeek === null) continue;
+          const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
           const byGroup = new Map<string, Standing[]>();
           for (const row of archivedR1) {
             const g = row.group ?? 'A';
@@ -1603,97 +2059,66 @@ export function advanceWorldCupQualifiers(
           if (groupA[0] && groupB[1]) pairs.push([groupA[0].clubId, groupB[1].clubId]);
           if (groupB[0] && groupA[1]) pairs.push([groupB[0].clubId, groupA[1].clubId]);
           if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false);
+            scheduleWcqKnockoutTies(season, compId, 'semi_final', pairs, nextWeek, false, 3);
           }
+          continue;
         }
-        continue;
-      }
 
-      if (sfFixtures.some((f) => f.status !== 'completed')) continue;
+        if (sfFixtures.some((f) => f.status !== 'completed')) continue;
 
-      if (finalFixtures.length === 0) {
-        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
-        if (nextWeek === null) continue;
-        const sortedSfs = [...sfFixtures].sort((a, b) => a.round - b.round);
-        const sfWinners: NationalTeamId[] = [];
-        for (const sf of sortedSfs) {
-          const ownerSeason = cycleSeasons.find((s) => s.id === sf.seasonId) ?? season;
-          const winner = getSingleMatchWinner(ownerSeason, sf);
-          if (winner) sfWinners.push(winner);
+        if (finalFixtures.length === 0) {
+          const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+          if (nextWeek === null) continue;
+          const sortedSfs = [...sfFixtures].sort((a, b) => a.round - b.round);
+          const sfWinners: NationalTeamId[] = [];
+          for (const sf of sortedSfs) {
+            const ownerSeason = cycleSeasons.find((s) => s.id === sf.seasonId) ?? season;
+            const winner = getSingleMatchWinner(ownerSeason, sf);
+            if (winner) sfWinners.push(winner);
+          }
+          if (sfWinners.length >= 2) {
+            scheduleWcqKnockoutTies(season, compId, 'final', [[sfWinners[0], sfWinners[1]]], nextWeek, false, 3);
+          }
+          continue;
         }
-        const finalPairs: Array<[NationalTeamId, NationalTeamId]> = [];
-        for (let i = 0; i + 1 < sfWinners.length; i += 2) {
-          finalPairs.push([sfWinners[i], sfWinners[i + 1]]);
-        }
-        if (finalPairs.length > 0) {
-          scheduleWcqKnockoutTies(season, compId, 'final', finalPairs, nextWeek, false);
-        }
-        continue;
-      }
 
-      if (finalFixtures.some((f) => f.status !== 'completed')) continue;
-
-      const sortedFinals = [...finalFixtures].sort((a, b) => a.round - b.round);
-      const finalWinners: NationalTeamId[] = [];
-      for (const fin of sortedFinals) {
+        if (finalFixtures.some((f) => f.status !== 'completed')) continue;
+        const fin = finalFixtures[0];
         const ownerSeason = cycleSeasons.find((s) => s.id === fin.seasonId) ?? season;
         const winner = getSingleMatchWinner(ownerSeason, fin);
-        if (winner) finalWinners.push(winner);
+        if (winner) cycle.qualifierPlayoffCandidate!.OFC = winner;
+        cycle.qualifierStage![compId] = 'complete';
+        continue;
       }
-
-      if (conf === 'UEFA') {
-        const existing = cycle.qualifierDirectQualified?.UEFA ?? [];
-        cycle.qualifierDirectQualified!.UEFA = [...existing, ...finalWinners.filter((id) => !existing.includes(id))];
-      } else if (conf === 'OFC' && finalWinners[0]) {
-        cycle.qualifierPlayoffCandidate!.OFC = finalWinners[0];
-      }
-      cycle.qualifierStage![compId] = 'complete';
-      continue;
     }
 
-    if (stage === 'playoff') {
+    if (effectiveStage === 'playoff') {
       const playoffFixtures = cycleSeasons.flatMap((s) =>
-        s.fixtures.filter((f) => f.competitionId === compId && f.wcqRound === 2 && f.stage === 'playoff'),
+        s.fixtures.filter((f) => f.competitionId === compId && f.stage === 'playoff'),
       );
 
       if (playoffFixtures.length === 0) {
-        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek);
+        const nextWeek = getNextBreakWeek(season.year, targetYear, completedWeek, true);
         if (nextWeek === null) continue;
         if (conf === 'CAF') {
           const archivedR1 = cycle.qualifierRound1Standings?.[compId] ?? [];
-          const r1Fixtures = getWcqRound1Fixtures(state, compId);
-          const rankedR1All = rankTeamsByGroupTier(archivedR1, r1Fixtures);
-          const tieCount = Math.max(1, directSlots);
-          const poolSize = tieCount * 2;
-          const selected: NationalTeamId[] = [];
-          const picked = new Set<NationalTeamId>();
-          const add = (id: NationalTeamId) => {
-            if (!hostSet.has(id) && !picked.has(id) && selected.length < poolSize) {
-              picked.add(id);
-              selected.push(id);
-            }
-          };
-          for (const id of pickGroupWinnersSkippingHosts(archivedR1, hostSet, r1Fixtures)) add(id);
-          for (const id of rankedR1All) add(id);
-          const playoffRng = createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`);
-          const seeded = selected.slice(0, tieCount);
-          const unseeded = playoffRng.shuffle(selected.slice(tieCount));
-          const pairs: Array<[NationalTeamId, NationalTeamId]> = [];
-          for (let i = 0; i < tieCount; i += 1) {
-            const home = seeded[i];
-            const away = unseeded[i];
-            if (home && away && home !== away) pairs.push([home, away]);
-          }
+          const r1Fixtures = getWcqRound1Fixtures(state, compId, cycleSeasons);
+          const pairs = buildCafPlayoffPairs(
+            state,
+            archivedR1,
+            r1Fixtures,
+            hostSet,
+            directSlots,
+            createRng(`${state.seed}:wcq-playoff-draw:${targetYear}:${compId}`),
+          );
           if (pairs.length > 0) {
-            scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true);
+            scheduleWcqKnockoutTies(season, compId, 'playoff', pairs, nextWeek, true, 3);
           }
         } else if (conf === 'AFC') {
           const r2Standings = cycle.qualifierRound2Standings?.[compId] ?? [];
-          const rankedR2 = rankTeamsByGroupTier(r2Standings).filter((id) => !hostSet.has(id));
-          const thirdA = rankedR2[directSlots];
-          const thirdB = rankedR2[directSlots + 1];
-          if (thirdA && thirdB) {
-            scheduleWcqKnockoutTies(season, compId, 'playoff', [[thirdA, thirdB]], nextWeek, false);
+          const outcome = resolveAfcRound3Outcome(r2Standings, hostSet, directSlots);
+          if (outcome.playoffPair) {
+            scheduleWcqKnockoutTies(season, compId, 'playoff', [outcome.playoffPair], nextWeek, false, 4);
           }
         }
         continue;
@@ -1721,10 +2146,22 @@ export function advanceWorldCupQualifiers(
         const f = playoffFixtures[0];
         const ownerSeason = cycleSeasons.find((s) => s.id === f.seasonId) ?? season;
         const winner = getSingleMatchWinner(ownerSeason, f);
-        if (winner) cycle.qualifierPlayoffCandidate!.AFC = winner;
+        const loser = winner === f.homeClubId ? f.awayClubId : f.homeClubId;
+        if (directSlots === 1 && (cycle.qualifierDirectQualified?.AFC?.length ?? 0) === 0 && winner) {
+          cycle.qualifierDirectQualified!.AFC = [winner];
+          cycle.qualifierPlayoffCandidate!.AFC = loser;
+        } else if (winner) {
+          cycle.qualifierPlayoffCandidate!.AFC = winner;
+        }
         cycle.qualifierStage![compId] = 'complete';
       }
     }
+  }
+
+  // Archive snapshot whenever all active WCQ competitions have completed
+  const wcqIds = Object.values(WCQ_COMPETITION_BY_CONFEDERATION).filter((id) => Boolean(state.competitions[id]));
+  if (wcqIds.length > 0 && wcqIds.every((id) => cycle.qualifierStage?.[id] === 'complete')) {
+    saveCycleSnapshot(cycle);
   }
 }
 
@@ -1787,6 +2224,208 @@ function rankConfederationQualifiers(
   return rankTeamsByGroupTier(standings, r1Fixtures).filter((id) => !hostSet.has(id));
 }
 
+export interface WcqCycleView {
+  targetWorldCupYear: number;
+  worldCupHostIds: NationalTeamId[];
+  isCompressed: boolean;
+  isHistorical: boolean;
+  isOffYearFallback: boolean;
+  stage: WcqStage;
+  r1Groups: Record<string, NationalTeamId[]>;
+  r1Standings: Standing[];
+  r2Groups: Record<string, NationalTeamId[]>;
+  r2Standings: Standing[];
+  directQualified: NationalTeamId[];
+  playoffCandidate?: NationalTeamId;
+  continentalQualifiers: NationalTeamId[];
+  byeTeams: NationalTeamId[];
+  cycleSeasons: Season[];
+}
+
+function groupsFromStandings(rows: readonly Standing[]): Record<string, NationalTeamId[]> {
+  const groups: Record<string, NationalTeamId[]> = {};
+  for (const row of rows) {
+    const g = row.group ?? 'A';
+    if (!groups[g]) groups[g] = [];
+    if (!groups[g].includes(row.clubId)) groups[g].push(row.clubId);
+  }
+  return groups;
+}
+
+function getHostCountsFromIds(
+  state: GameState,
+  hostIds: readonly NationalTeamId[],
+): Map<Confederation, number> {
+  const counts = new Map<Confederation, number>();
+  for (const hostId of hostIds) {
+    const host = state.nationalTeams?.[hostId];
+    if (!host?.active) continue;
+    const conf = state.countries[host.countryId]?.confederation;
+    if (conf) counts.set(conf, (counts.get(conf) ?? 0) + 1);
+  }
+  return counts;
+}
+
+export function resolveWcqCycleView(
+  state: GameState,
+  season: Season,
+  competitionId: CompetitionId,
+): WcqCycleView | null {
+  const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
+  if (!conf) return null;
+  const cycle = state.internationalCycle;
+  const activeTarget = cycle?.targetWorldCupYear;
+  const isActiveCycleSeason = Boolean(
+    cycle && activeTarget !== undefined && season.year >= activeTarget - 3 && season.year < activeTarget,
+  );
+
+  if (isActiveCycleSeason && cycle && activeTarget !== undefined) {
+    const r2Groups = cycle.qualifierRound2Groups?.[competitionId] ?? {};
+    const hasRound2Groups = Object.keys(r2Groups).length > 0;
+    const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId] ?? {};
+    const r1Standings = hasRound2Groups
+      ? (cycle.qualifierRound1Standings?.[competitionId] ?? [])
+      : (season.standings[competitionId] ?? cycle.qualifierRound1Standings?.[competitionId] ?? cycle.qualifierStandings[competitionId] ?? []);
+    const r2Standings = hasRound2Groups
+      ? (cycle.qualifierRound2Standings?.[competitionId] ?? season.standings[competitionId] ?? [])
+      : [];
+    const effectiveR1Groups = Object.keys(r1Groups).length > 0 ? r1Groups : groupsFromStandings(r1Standings);
+    return {
+      targetWorldCupYear: activeTarget,
+      worldCupHostIds: getWorldCupHostIds(state),
+      isCompressed: activeTarget <= 2026,
+      isHistorical: false,
+      isOffYearFallback: false,
+      stage: cycle.qualifierStage?.[competitionId] ?? 'round1',
+      r1Groups: effectiveR1Groups,
+      r1Standings,
+      r2Groups,
+      r2Standings,
+      directQualified: cycle.qualifierDirectQualified?.[conf] ?? [],
+      playoffCandidate: cycle.qualifierPlayoffCandidate?.[conf],
+      continentalQualifiers: cycle.continentalQualifiers?.[conf] ?? [],
+      byeTeams: cycle.qualifierByeTeams?.[competitionId] ?? [],
+      cycleSeasons: getCycleSeasons(state, activeTarget),
+    };
+  }
+
+  const seasonTargetYear = nextWorldCupYearForSeason(season.year);
+  const seasonHasWcqData =
+    (season.standings[competitionId]?.length ?? 0) > 0
+    || season.fixtures.some((f) => f.competitionId === competitionId);
+  const isOffYear = !seasonHasWcqData && season.year < seasonTargetYear - 3;
+
+  // Off-year (e.g. 2026/27 before 2030 qualifiers start): show the most recent completed cycle
+  if (isOffYear) {
+    const snapshots = cycle?.wcqCycleSnapshots ?? {};
+    const priorYears = Object.keys(snapshots)
+      .map((y) => Number(y))
+      .filter((y) => Number.isFinite(y) && y <= season.year)
+      .sort((a, b) => b - a);
+    if (priorYears.length > 0) {
+      const snap = snapshots[String(priorYears[0])];
+      const r1Groups = snap.qualifierRound1Groups[competitionId] ?? {};
+      const r1Standings = snap.qualifierRound1Standings[competitionId] ?? [];
+      const r2Groups = snap.qualifierRound2Groups[competitionId] ?? {};
+      const r2Standings = snap.qualifierRound2Standings[competitionId] ?? [];
+      return {
+        targetWorldCupYear: snap.targetWorldCupYear,
+        worldCupHostIds: snap.worldCupHostIds,
+        isCompressed: snap.isCompressed,
+        isHistorical: true,
+        isOffYearFallback: true,
+        stage: snap.qualifierStage[competitionId] ?? 'complete',
+        r1Groups: Object.keys(r1Groups).length > 0 ? r1Groups : groupsFromStandings(r1Standings),
+        r1Standings,
+        r2Groups,
+        r2Standings,
+        directQualified: snap.qualifierDirectQualified[conf] ?? [],
+        playoffCandidate: snap.qualifierPlayoffCandidate[conf],
+        continentalQualifiers: snap.continentalQualifiers[conf] ?? [],
+        byeTeams: snap.qualifierByeTeams?.[competitionId] ?? [],
+        cycleSeasons: getCycleSeasons(state, snap.targetWorldCupYear),
+      };
+    }
+
+    // Legacy fallback: look for latest earlier season with WCQ standings
+    const priorSeason = [...state.seasons]
+      .filter((s) => s.year < season.year && (s.standings[competitionId]?.length ?? 0) > 0)
+      .sort((a, b) => b.year - a.year)[0];
+    if (priorSeason) {
+      const priorTarget = nextWorldCupYearForSeason(priorSeason.year);
+      const rows = priorSeason.standings[competitionId] ?? [];
+      const wcSeason = state.seasons.find((s) => s.year + 1 === priorTarget);
+      const hosts = wcSeason?.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
+      return {
+        targetWorldCupYear: priorTarget,
+        worldCupHostIds: hosts,
+        isCompressed: priorTarget <= 2026,
+        isHistorical: true,
+        isOffYearFallback: true,
+        stage: 'complete',
+        r1Groups: groupsFromStandings(rows),
+        r1Standings: rows,
+        r2Groups: {},
+        r2Standings: [],
+        directQualified: [],
+        playoffCandidate: undefined,
+        continentalQualifiers: [],
+        byeTeams: [],
+        cycleSeasons: getCycleSeasons(state, priorTarget),
+      };
+    }
+    return null;
+  }
+
+  // Historical WCQ season: prefer saved cycle snapshot, else synthesize strictly from that season
+  const snap = cycle?.wcqCycleSnapshots?.[String(seasonTargetYear)];
+  if (snap) {
+    const r1Groups = snap.qualifierRound1Groups[competitionId] ?? {};
+    const r1Standings = snap.qualifierRound1Standings[competitionId] ?? [];
+    const r2Groups = snap.qualifierRound2Groups[competitionId] ?? {};
+    const r2Standings = snap.qualifierRound2Standings[competitionId] ?? [];
+    return {
+      targetWorldCupYear: snap.targetWorldCupYear,
+      worldCupHostIds: snap.worldCupHostIds,
+      isCompressed: snap.isCompressed,
+      isHistorical: true,
+      isOffYearFallback: false,
+      stage: snap.qualifierStage[competitionId] ?? 'complete',
+      r1Groups: Object.keys(r1Groups).length > 0 ? r1Groups : groupsFromStandings(r1Standings),
+      r1Standings,
+      r2Groups,
+      r2Standings,
+      directQualified: snap.qualifierDirectQualified[conf] ?? [],
+      playoffCandidate: snap.qualifierPlayoffCandidate[conf],
+      continentalQualifiers: snap.continentalQualifiers[conf] ?? [],
+      byeTeams: snap.qualifierByeTeams?.[competitionId] ?? [],
+      cycleSeasons: getCycleSeasons(state, snap.targetWorldCupYear),
+    };
+  }
+
+  const rows = season.standings[competitionId] ?? [];
+  if (rows.length === 0) return null;
+  const wcSeason = state.seasons.find((s) => s.year + 1 === seasonTargetYear);
+  const hosts = wcSeason?.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
+  return {
+    targetWorldCupYear: seasonTargetYear,
+    worldCupHostIds: hosts,
+    isCompressed: seasonTargetYear <= 2026,
+    isHistorical: true,
+    isOffYearFallback: false,
+    stage: 'complete',
+    r1Groups: groupsFromStandings(rows),
+    r1Standings: rows,
+    r2Groups: {},
+    r2Standings: [],
+    directQualified: [],
+    playoffCandidate: undefined,
+    continentalQualifiers: [],
+    byeTeams: [],
+    cycleSeasons: [season],
+  };
+}
+
 export function getQualifierDetailedStatuses(
   state: GameState,
   season: Season,
@@ -1797,10 +2436,12 @@ export function getQualifierDetailedStatuses(
   const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
   if (!conf) return statuses;
 
-  const cycle = state.internationalCycle;
-  const hostIds = getWorldCupHostIds(state);
+  const view = resolveWcqCycleView(state, season, competitionId);
+  if (!view) return statuses;
+
+  const hostIds = view.worldCupHostIds;
   const hostSet = new Set(hostIds);
-  const hostConfCounts = getHostConfederationCounts(state);
+  const hostConfCounts = getHostCountsFromIds(state, hostIds);
   const direct = getConfederationDirectSlots(
     conf,
     hostConfCounts,
@@ -1809,17 +2450,17 @@ export function getQualifierDetailedStatuses(
   const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
   const continentalMeta = CONTINENTAL_CUP_QUOTA[conf];
 
-  const r2Groups = cycle?.qualifierRound2Groups?.[competitionId];
-  const hasRound2Groups = Boolean(r2Groups && Object.keys(r2Groups).length > 0);
-  const r1Standings = hasRound2Groups
-    ? (cycle?.qualifierRound1Standings?.[competitionId] ?? [])
-    : (season.standings[competitionId] ?? cycle?.qualifierRound1Standings?.[competitionId] ?? []);
-  const stage: WcqStage = cycle?.qualifierStage?.[competitionId] ?? 'round1';
-  const effectiveRound: 1 | 2 = round ?? (stage === 'round1' ? 1 : 2);
+  const hasRound2Groups = Object.keys(view.r2Groups).length > 0;
+  const r1Standings = view.r1Standings;
+  const stage = view.stage;
+  const effectiveRound: 1 | 2 = round ?? (stage === 'round1' || stage === 'preliminary' ? 1 : hasRound2Groups ? 2 : 1);
 
-  // Continental qualification always derives from Round 1 rankings
-  const r1Fixtures = getWcqRound1Fixtures(state, competitionId);
-  const continentalRanked = cycle?.continentalQualifiers?.[conf] ?? rankTeamsByGroupTier(r1Standings, r1Fixtures);
+  // Continental qualification always derives from first group stage rankings
+  const r1Fixtures = getWcqRound1Fixtures(state, competitionId, view.cycleSeasons);
+  const continentalRanked =
+    view.continentalQualifiers.length > 0
+      ? view.continentalQualifiers
+      : rankTeamsByGroupTier(r1Standings, r1Fixtures);
   const continentalSet = new Set(continentalRanked.slice(0, continentalMeta.targetTeams));
 
   const ensureEntry = (id: NationalTeamId): QualifierStatusDetail => {
@@ -1838,9 +2479,18 @@ export function getQualifierDetailedStatuses(
   for (const id of continentalRanked) {
     ensureEntry(id);
   }
+  for (const row of r1Standings) ensureEntry(row.clubId);
+  for (const row of view.r2Standings) ensureEntry(row.clubId);
 
   if (effectiveRound === 1 && hasRound2Groups) {
-    const r2TeamSet = new Set(Object.values(r2Groups!).flat());
+    if (conf === 'CONCACAF' && view.byeTeams.length > 0) {
+      for (const id of pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures)) {
+        const entry = ensureEntry(id);
+        if (entry.wcStatus !== 'host') entry.wcStatus = 'round2';
+      }
+      return statuses;
+    }
+    const r2TeamSet = new Set(Object.values(view.r2Groups).flat());
     for (const id of r2TeamSet) {
       const entry = ensureEntry(id);
       if (entry.wcStatus !== 'host') entry.wcStatus = 'round2';
@@ -1848,12 +2498,9 @@ export function getQualifierDetailedStatuses(
     return statuses;
   }
 
-  // Check if this confederation uses 2 rounds in Round 1 live preview (before R2 is generated)
-  const r1Groups = cycle?.qualifierRound1Groups?.[competitionId] ?? cycle?.qualifierGroups[competitionId] ?? {};
-  const allR1Teams = Object.values(r1Groups).flat();
+  const allR1Teams = Object.values(view.r1Groups).flat();
   const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
-  const isCompressed = (cycle?.targetWorldCupYear ?? 2026) <= 2026;
-  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, isCompressed);
+  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, view.isCompressed);
 
   if (
     effectiveRound === 1
@@ -1865,10 +2512,10 @@ export function getQualifierDetailedStatuses(
       conf === 'AFC'
         ? (nonHostCount >= 18 ? 12 : 8)
         : conf === 'CONCACAF'
-          ? Math.min(8, nonHostCount)
+          ? (view.byeTeams.length > 0 ? Object.keys(view.r1Groups).length : Math.min(8, nonHostCount))
           : conf === 'CAF'
             ? Math.max(1, direct) * 2
-            : 4;
+            : (view.isCompressed ? 2 : 4);
     const advancing: NationalTeamId[] = [];
     const seen = new Set<NationalTeamId>();
     const add = (id: NationalTeamId) => {
@@ -1885,13 +2532,16 @@ export function getQualifierDetailedStatuses(
         list.push(row);
         byGroup.set(g, list);
       }
+      const perGroup = view.isCompressed ? 1 : 2;
       for (const g of ['A', 'B']) {
         const eligible = sortStandings(byGroup.get(g) ?? []).filter((r) => !hostSet.has(r.clubId));
-        for (const row of eligible.slice(0, 2)) add(row.clubId);
+        for (const row of eligible.slice(0, perGroup)) add(row.clubId);
       }
     } else {
       for (const id of pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures)) add(id);
-      for (const id of rankTeamsByGroupTier(r1Standings, r1Fixtures)) add(id);
+      if (!(conf === 'CONCACAF' && view.byeTeams.length > 0)) {
+        for (const id of rankTeamsByGroupTier(r1Standings, r1Fixtures)) add(id);
+      }
     }
     for (const id of advancing) {
       const entry = ensureEntry(id);
@@ -1900,9 +2550,8 @@ export function getQualifierDetailedStatuses(
     return statuses;
   }
 
-  // Direct + Play-off statuses (Round 2 or single-round confederations or UEFA R1)
   if (effectiveRound === 1 && stage !== 'complete' && format.usesTwoRounds && conf === 'UEFA') {
-    const lockedDirect = stage === 'round2' ? (cycle?.qualifierDirectQualified?.UEFA ?? []) : [];
+    const lockedDirect = stage === 'round2' ? view.directQualified : [];
     const directFromR1 = lockedDirect.length > 0
       ? lockedDirect
       : pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures).slice(0, direct);
@@ -1911,7 +2560,6 @@ export function getQualifierDetailedStatuses(
       if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
     }
     const remaining = Math.max(0, direct - directFromR1.length);
-    const targetYear = cycle?.targetWorldCupYear ?? (season.year + 1);
     const playoffPool = buildUefaPlayoffPool(
       state,
       r1Standings,
@@ -1919,7 +2567,7 @@ export function getQualifierDetailedStatuses(
       hostSet,
       directFromR1,
       remaining * 4,
-      targetYear,
+      view.targetWorldCupYear,
     );
     for (const id of playoffPool) {
       const entry = ensureEntry(id);
@@ -1928,7 +2576,52 @@ export function getQualifierDetailedStatuses(
     return statuses;
   }
 
-  const ranked = rankConfederationQualifiers(state, season, conf);
+  // Final/completed or Round 2/3 statuses (supports both active & historical/snapshot views)
+  const lockedDirect = view.directQualified.filter((id) => !hostSet.has(id));
+  const lockedPlayoff = view.playoffCandidate;
+  if (lockedDirect.length > 0 || lockedPlayoff) {
+    for (const id of lockedDirect) {
+      const entry = ensureEntry(id);
+      if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
+    }
+    if (lockedPlayoff) {
+      const entry = ensureEntry(lockedPlayoff);
+      if (entry.wcStatus !== 'host' && entry.wcStatus !== 'qualified') entry.wcStatus = 'playoff';
+    }
+    if (effectiveRound === 2 && conf === 'AFC' && stage !== 'complete') {
+      const outcome = resolveAfcRound3Outcome(view.r2Standings, hostSet, direct);
+      for (const id of outcome.direct) {
+        const entry = ensureEntry(id);
+        if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
+      }
+      if (outcome.playoffPair) {
+        for (const id of outcome.playoffPair) {
+          const entry = ensureEntry(id);
+          if (entry.wcStatus !== 'host' && entry.wcStatus !== 'qualified') entry.wcStatus = 'playoff';
+        }
+      }
+    }
+    return statuses;
+  }
+
+  if (effectiveRound === 2 && conf === 'AFC' && format.usesTwoRounds && view.r2Standings.length > 0) {
+    const outcome = resolveAfcRound3Outcome(view.r2Standings, hostSet, direct);
+    for (const id of outcome.direct) {
+      const entry = ensureEntry(id);
+      if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
+    }
+    if (outcome.playoffPair) {
+      for (const id of outcome.playoffPair) {
+        const entry = ensureEntry(id);
+        if (entry.wcStatus !== 'host' && entry.wcStatus !== 'qualified') entry.wcStatus = 'playoff';
+      }
+    }
+    return statuses;
+  }
+
+  const activeRows = effectiveRound === 2 && view.r2Standings.length > 0 ? view.r2Standings : r1Standings;
+  const activeFixtures = effectiveRound === 1 ? r1Fixtures : undefined;
+  const ranked = rankTeamsByGroupTier(activeRows, activeFixtures).filter((id) => !hostSet.has(id));
   for (let i = 0; i < direct && i < ranked.length; i += 1) {
     const entry = ensureEntry(ranked[i]);
     if (entry.wcStatus !== 'host') entry.wcStatus = 'qualified';
@@ -1936,15 +2629,6 @@ export function getQualifierDetailedStatuses(
   for (let i = 0; i < playoffSlots && direct + i < ranked.length; i += 1) {
     const entry = ensureEntry(ranked[direct + i]);
     if (entry.wcStatus !== 'host') entry.wcStatus = 'playoff';
-  }
-  // AFC Round 2 also sends two 3rd-place teams to the AFC 4th-round play-off (while still in progress)
-  if (effectiveRound === 2 && conf === 'AFC' && format.usesTwoRounds && stage !== 'complete') {
-    const r2Standings = cycle?.qualifierRound2Standings?.[competitionId] ?? season.standings[competitionId] ?? [];
-    const rankedR2 = rankTeamsByGroupTier(r2Standings).filter((id) => !hostSet.has(id));
-    for (let i = direct; i < direct + 2 && i < rankedR2.length; i += 1) {
-      const entry = ensureEntry(rankedR2[i]);
-      if (entry.wcStatus !== 'host') entry.wcStatus = 'playoff';
-    }
   }
   return statuses;
 }
@@ -2022,7 +2706,7 @@ export function getConfirmedQualifierTeams(
     getPrimaryHostConfederation(state, getWorldCupHostIds(state)),
   );
   const r2Groups = cycle.qualifierRound2Groups?.[compId];
-  if (stage === 'round2' && r2Groups && Object.keys(r2Groups).length > 0) {
+  if ((stage === 'round2' || stage === 'round3') && r2Groups && Object.keys(r2Groups).length > 0) {
     return [...new Set([...confirmed, ...getSecuredGroupBerths(r2Groups, season.standings[compId] ?? cycle.qualifierRound2Standings?.[compId] ?? [], direct, false, hostSet)])];
   }
   if (stage !== 'round1' || (format.usesTwoRounds && conf !== 'UEFA')) return confirmed;
@@ -2070,15 +2754,18 @@ export function getWcqBestRankedSpecs(
   state: GameState,
   competitionId: CompetitionId,
   round: 1 | 2,
+  season?: Season,
 ): WcqBestRankedSpec[] {
   const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
   if (!conf) return [];
-  const cycle = state.internationalCycle;
-  if (!cycle) return [];
+  const targetSeason = season ?? state.seasons.find((s) => s.id === state.currentSeasonId);
+  if (!targetSeason) return [];
+  const view = resolveWcqCycleView(state, targetSeason, competitionId);
+  if (!view) return [];
 
-  const hostIds = getWorldCupHostIds(state);
+  const hostIds = view.worldCupHostIds;
   const hostSet = new Set(hostIds);
-  const hostConfCounts = getHostConfederationCounts(state);
+  const hostConfCounts = getHostCountsFromIds(state, hostIds);
   const direct = getConfederationDirectSlots(
     conf,
     hostConfCounts,
@@ -2087,15 +2774,15 @@ export function getWcqBestRankedSpecs(
   const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
 
   if (round === 2) {
-    const r2Groups = cycle.qualifierRound2Groups?.[competitionId];
-    if (!r2Groups) return [];
+    const r2Groups = view.r2Groups;
     const r2GroupCount = Object.keys(r2Groups).length;
     if (r2GroupCount < 2) return [];
     const specs: WcqBestRankedSpec[] = [];
-    const winnersDirect = Math.min(r2GroupCount, direct);
-    const winnersPlayoff = direct < r2GroupCount && conf === 'AFC'
-      ? Math.min(r2GroupCount - winnersDirect, 2)
-      : 0;
+    const winnersDirect = conf === 'AFC' && direct === 1 ? 0 : Math.min(r2GroupCount, direct);
+    const winnersPlayoff =
+      conf === 'AFC' && direct === 1
+        ? r2GroupCount
+        : (direct < r2GroupCount && conf === 'AFC' ? Math.min(r2GroupCount - winnersDirect, 2) : 0);
     specs.push({
       title: 'Group winners ranking (World Cup qualification)',
       tierIndex: 0,
@@ -2104,37 +2791,72 @@ export function getWcqBestRankedSpecs(
       ...(winnersPlayoff > 0 ? { playoffCount: winnersPlayoff, playoffLabel: 'Play-off' } : {}),
       excludedTeamIds: hostSet,
     });
-    if (conf === 'AFC' && direct === 3) {
-      specs.push({
-        title: 'Best runners-up (World Cup qualification)',
-        tierIndex: 1,
-        qualifyingCount: 1,
-        qualificationLabel: 'Qualified',
-        playoffCount: 1,
-        playoffLabel: 'Play-off',
-        excludedTeamIds: hostSet,
-      });
+    if (conf === 'AFC') {
+      if (direct >= 4) {
+        specs.push(
+          {
+            title: 'Best runners-up (World Cup qualification)',
+            tierIndex: 1,
+            qualifyingCount: r2GroupCount,
+            qualificationLabel: 'Qualified',
+            excludedTeamIds: hostSet,
+          },
+          {
+            title: 'Third-placed teams (AFC Play-off)',
+            tierIndex: 2,
+            qualifyingCount: 0,
+            qualificationLabel: 'Play-off',
+            playoffCount: r2GroupCount,
+            playoffLabel: 'Play-off',
+            excludedTeamIds: hostSet,
+          },
+        );
+      } else if (direct === 3) {
+        specs.push(
+          {
+            title: 'Best runners-up (World Cup qualification)',
+            tierIndex: 1,
+            qualifyingCount: 1,
+            qualificationLabel: 'Qualified',
+            playoffCount: 1,
+            playoffLabel: 'Play-off',
+            excludedTeamIds: hostSet,
+          },
+          {
+            title: 'Best third-placed team (AFC Play-off)',
+            tierIndex: 2,
+            qualifyingCount: 0,
+            qualificationLabel: 'Play-off',
+            playoffCount: 1,
+            playoffLabel: 'Play-off',
+            excludedTeamIds: hostSet,
+          },
+        );
+      } else if (direct === 2) {
+        specs.push({
+          title: 'Runners-up (AFC Play-off)',
+          tierIndex: 1,
+          qualifyingCount: 0,
+          qualificationLabel: 'Play-off',
+          playoffCount: r2GroupCount,
+          playoffLabel: 'Play-off',
+          excludedTeamIds: hostSet,
+        });
+      }
     }
     return specs;
   }
 
-  const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId];
-  if (!r1Groups) return [];
+  const r1Groups = view.r1Groups;
   const groupCount = Object.keys(r1Groups).length;
   if (groupCount < 2) return [];
 
   const allR1Teams = Object.values(r1Groups).flat();
   const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
-  const isCompressed = cycle.targetWorldCupYear <= 2026;
-  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, isCompressed);
+  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, view.isCompressed);
 
-  const r2Groups = cycle.qualifierRound2Groups?.[competitionId];
-  const hasRound2Groups = Boolean(r2Groups && Object.keys(r2Groups).length > 0);
-  const activeSeason = state.seasons.find((s) => s.id === state.currentSeasonId);
-  const r1Standings = hasRound2Groups
-    ? (cycle.qualifierRound1Standings?.[competitionId] ?? [])
-    : (activeSeason?.standings[competitionId] ?? cycle.qualifierRound1Standings?.[competitionId] ?? cycle.qualifierStandings[competitionId] ?? []);
-  const r1Fixtures = getWcqRound1Fixtures(state, competitionId);
+  const r1Standings = view.r1Standings;
+  const r1Fixtures = getWcqRound1Fixtures(state, competitionId, view.cycleSeasons);
   const promotedGroupWinners = pickGroupWinnersSkippingHosts(r1Standings, hostSet, r1Fixtures);
   const runnerUpExcluded = new Set<NationalTeamId>([...hostSet, ...promotedGroupWinners]);
 
@@ -2143,23 +2865,49 @@ export function getWcqBestRankedSpecs(
     const neededRunners = Math.max(1, r2Target - groupCount);
     return [
       {
-        title: 'Group winners ranking (Round 2 qualification)',
+        title: 'Group winners ranking (Round 3 qualification)',
         tierIndex: 0,
         qualifyingCount: groupCount,
-        qualificationLabel: 'Round 2',
+        qualificationLabel: 'Round 3',
         excludedTeamIds: hostSet,
       },
       {
-        title: 'Best runners-up (Round 2 qualification)',
+        title: 'Best runners-up (Round 3 qualification)',
         tierIndex: 1,
         qualifyingCount: neededRunners,
-        qualificationLabel: 'Round 2',
+        qualificationLabel: 'Round 3',
         excludedTeamIds: runnerUpExcluded,
       },
     ];
   }
 
   if (format.usesTwoRounds && conf === 'CONCACAF') {
+    if (view.byeTeams.length > 0) {
+      const concHostsCount = hostIds.filter((id) => {
+        const cid = state.nationalTeams?.[id]?.countryId;
+        return cid && state.countries[cid]?.confederation === 'CONCACAF';
+      }).length;
+      const neededGoldCupRunners = Math.max(
+        1,
+        CONTINENTAL_CUP_QUOTA.CONCACAF.targetTeams - concHostsCount - view.byeTeams.length - groupCount,
+      );
+      return [
+        {
+          title: 'Group winners ranking (Round 2 Play-offs)',
+          tierIndex: 0,
+          qualifyingCount: groupCount,
+          qualificationLabel: 'Round 2',
+          excludedTeamIds: hostSet,
+        },
+        {
+          title: `Best runners-up (${CONTINENTAL_CUP_QUOTA.CONCACAF.label} qualification)`,
+          tierIndex: 1,
+          qualifyingCount: Math.min(groupCount, neededGoldCupRunners),
+          qualificationLabel: CONTINENTAL_CUP_QUOTA.CONCACAF.label,
+          excludedTeamIds: runnerUpExcluded,
+        },
+      ];
+    }
     const r2Target = Math.min(8, nonHostCount);
     const neededRunners = Math.max(1, r2Target - groupCount);
     return [
@@ -2221,10 +2969,10 @@ export function getWcqBestRankedSpecs(
     const neededThirds = Math.max(1, continentalTarget - groupCount * 2);
     return [
       {
-        title: 'Group winners ranking (Round 2 Play-offs)',
+        title: 'Group winners ranking (Round 3 Play-offs)',
         tierIndex: 0,
         qualifyingCount: Math.min(groupCount, playoffPool),
-        qualificationLabel: 'Round 2',
+        qualificationLabel: 'Round 3',
         excludedTeamIds: hostSet,
       },
       {
@@ -2240,10 +2988,12 @@ export function getWcqBestRankedSpecs(
   if (format.usesTwoRounds && conf === 'OFC') {
     return [
       {
-        title: 'Group winners ranking (Round 2 Semi-finals)',
+        title: view.isCompressed
+          ? 'Group winners ranking (OFC Final)'
+          : 'Group winners ranking (Round 3 Semi-finals)',
         tierIndex: 0,
         qualifyingCount: Math.min(2, groupCount),
-        qualificationLabel: 'Round 2',
+        qualificationLabel: view.isCompressed ? 'Final' : 'Round 3',
         excludedTeamIds: hostSet,
       },
     ];
@@ -2283,7 +3033,7 @@ export function getWcqBestRankedSpecs(
       qualifyingCount: runnersDirect,
       qualificationLabel: 'Qualified',
       ...(runnersPlayoff > 0 ? { playoffCount: runnersPlayoff, playoffLabel: 'Play-off' } : {}),
-      excludedTeamIds: hostSet,
+      excludedTeamIds: runnerUpExcluded,
     });
   }
 
@@ -2294,21 +3044,22 @@ export function getWcqBestRankedSpec(
   state: GameState,
   competitionId: CompetitionId,
   round: 1 | 2,
+  season?: Season,
 ): WcqBestRankedSpec | null {
   const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
   if (!conf || round !== 1) return null;
-  const specs = getWcqBestRankedSpecs(state, competitionId, round);
+  const specs = getWcqBestRankedSpecs(state, competitionId, round, season);
   if (specs.length === 0) return null;
 
-  const cycle = state.internationalCycle;
-  if (!cycle) return null;
-  const r1Groups = cycle.qualifierRound1Groups?.[competitionId] ?? cycle.qualifierGroups[competitionId];
-  if (!r1Groups) return null;
-  const groupCount = Object.keys(r1Groups).length;
-  const hostSet = new Set(getWorldCupHostIds(state));
-  const allR1Teams = Object.values(r1Groups).flat();
+  const targetSeason = season ?? state.seasons.find((s) => s.id === state.currentSeasonId);
+  if (!targetSeason) return specs[0];
+  const view = resolveWcqCycleView(state, targetSeason, competitionId);
+  if (!view) return specs[0];
+  const groupCount = Object.keys(view.r1Groups).length;
+  const hostSet = new Set(view.worldCupHostIds);
+  const allR1Teams = Object.values(view.r1Groups).flat();
   const nonHostCount = allR1Teams.filter((id) => !hostSet.has(id)).length;
-  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, cycle.targetWorldCupYear <= 2026);
+  const format = getRound1Format(conf, allR1Teams.length, nonHostCount, view.isCompressed);
 
   if (format.usesTwoRounds) {
     if (conf === 'AFC' || conf === 'CONCACAF') {
@@ -2322,8 +3073,8 @@ export function getWcqBestRankedSpec(
 
   const direct = getConfederationDirectSlots(
     conf,
-    getHostConfederationCounts(state),
-    getPrimaryHostConfederation(state, getWorldCupHostIds(state)),
+    getHostCountsFromIds(state, view.worldCupHostIds),
+    getPrimaryHostConfederation(state, view.worldCupHostIds),
   );
   const playoff = WORLD_CUP_SLOTS[conf].playoff;
   const totalSlots = direct + playoff;
@@ -2376,13 +3127,13 @@ export function areConfederationQualifiersComplete(
       return false;
     }
   }
-  // If any confederation has an active multi-round stage still in round2/playoff with
-  // unscheduled knockout matches pending, qualifiers are not complete yet.
+  // If any confederation has an active multi-round stage still in preliminary/round2/round3/playoff,
+  // qualifiers are not complete yet.
   const stages = state.internationalCycle?.qualifierStage;
   if (stages) {
     for (const compId of wcqCompIds) {
       const s = stages[compId];
-      if (s === 'round2' || s === 'playoff') return false;
+      if (s === 'preliminary' || s === 'round2' || s === 'round3' || s === 'playoff') return false;
     }
   }
   return true;
@@ -2591,7 +3342,7 @@ export function syncQualifierStandingsToCycle(state: GameState, season: Season):
     if (stage === 'round1') {
       cycle.qualifierStandings[compId] = copy;
       cycle.qualifierRound1Standings[compId] = copy.map((r) => ({ ...r, form: [...r.form] }));
-    } else if (stage === 'round2' && cycle.qualifierRound2Groups?.[compId]) {
+    } else if ((stage === 'round2' || stage === 'round3') && cycle.qualifierRound2Groups?.[compId]) {
       cycle.qualifierStandings[compId] = copy;
       cycle.qualifierRound2Standings[compId] = copy.map((r) => ({ ...r, form: [...r.form] }));
     }

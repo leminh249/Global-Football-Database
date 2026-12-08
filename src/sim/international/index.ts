@@ -162,11 +162,14 @@ export {
   initializeWorldCupQualifiersForSeason,
   isWorldCupQualificationComplete,
   recordIntercontinentalPlayoffWinners,
+  resolveWcqCycleView,
   scheduleIntercontinentalPlayoffs,
   resolveWorldCupQualifiedTeams,
   syncQualifierStandingsToCycle,
+  WCQ_PRE_PLAYOFF_WEEK,
   type QualifierStatusDetail,
   type WcqBestRankedSpec,
+  type WcqCycleView,
 } from './qualifiers';
 export {
   getBestRankedTierRows,
