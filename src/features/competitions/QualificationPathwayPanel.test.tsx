@@ -63,7 +63,7 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
       init: async () => undefined,
     });
 
-    // 1. AFC WCQ page -> Qualification tab shows Round 1, Round 2, AFC Play-off, Asian Cup
+    // 1. AFC WCQ page -> Qualification tab shows Round 1 Prelim, Round 2 Groups, Round 3 Final Groups, Asian Cup
     const { unmount } = render(
       <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
@@ -71,8 +71,9 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     );
     fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
     expect(screen.getByText(/Road to World Cup 2030 · AFC/i)).toBeInTheDocument();
-    expect(screen.getByText(/Round 1 · Group Stage/i)).toBeInTheDocument();
-    expect(screen.getByText(/Round 2 · Final Groups/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 2 · Group Stage/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 3 · Final Groups/i)).toBeInTheDocument();
     expect(screen.getByText(/Top 24 from Round 1 qualify for Asian Cup/i)).toBeInTheDocument();
     unmount();
 
@@ -391,5 +392,84 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     );
     expect(screen.getByText('Vietnam')).toBeInTheDocument();
     expect(screen.queryByText('Japan')).not.toBeInTheDocument();
+  });
+
+  it('describes 2022 multi-round preliminary and Top-5 bye pathways for AFC, CAF, CONCACAF, and OFC in full cycles', () => {
+    const fra = makeCountry({ id: 'country:fra', name: 'France', code: 'FRA', confederation: 'UEFA' });
+    const ntFra = makeNt('country:fra', 2);
+    const season2027 = makeSeason({ id: '2027-28', year: 2027 });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [fra.id]: fra },
+        competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+        nationalTeams: { [ntFra.id]: ntFra },
+        seasons: [season2027],
+        currentSeasonId: season2027.id,
+        internationalCycle: {
+          targetWorldCupYear: 2030,
+          worldCupHostId: ntFra.id,
+          worldCupHostIds: [ntFra.id],
+          lastHostConfederationIndex: 0,
+          qualifierStandings: {},
+          qualifierGroups: {},
+          qualifierStage: {
+            'competition:wcq-afc': 'preliminary',
+            'competition:wcq-caf': 'preliminary',
+            'competition:wcq-concacaf': 'round1',
+            'competition:wcq-ofc': 'preliminary',
+          },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    const afcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 2 · Group Stage/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 3 · Final Groups/i)).toBeInTheDocument();
+    afcView.unmount();
+
+    const cafView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-caf']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
+    expect(screen.getByText(/10 groups of 4/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 3 · Play-off Ties/i)).toBeInTheDocument();
+    cafView.unmount();
+
+    const concView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-concacaf']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/Round 2 · Play-off Ties/i)).toBeInTheDocument();
+    expect(screen.getByText(/Round 3 · Final Octagonal/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Top 5/i).length).toBeGreaterThanOrEqual(1);
+    concView.unmount();
+
+    const ofcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-ofc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
+    expect(screen.getByText(/2 groups of 4/i)).toBeInTheDocument();
+    ofcView.unmount();
   });
 });

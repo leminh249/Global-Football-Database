@@ -1874,4 +1874,137 @@ describe('CompetitionPage', () => {
     );
     expect(screen.getByRole('option', { name: 'Preliminary round' })).toBeInTheDocument();
   });
+
+  it('keeps Best group winners / runners-up tables visible on WCQ pages in non-WC off-years (2026/27) and historical seasons, and renders Preliminary brackets', () => {
+    const wcqAfc = makeCompetition({
+      id: 'competition:wcq-afc',
+      name: 'World Cup Qualifiers (AFC)',
+      shortName: 'WCQ AFC',
+      type: 'international_qualifier',
+      countryId: null,
+      tier: 1,
+      teamCount: 46,
+      format: 'wc_qualifier',
+    });
+    const jpn = makeCountry({ id: 'country:jpn', name: 'Japan', code: 'JPN', flagCode: 'jp', confederation: 'AFC', fifaRank: 18 });
+    const kor = makeCountry({ id: 'country:kor', name: 'South Korea', code: 'KOR', flagCode: 'kr', confederation: 'AFC', fifaRank: 22 });
+    const irn = makeCountry({ id: 'country:irn', name: 'Iran', code: 'IRN', flagCode: 'ir', confederation: 'AFC', fifaRank: 20 });
+    const aus = makeCountry({ id: 'country:aus', name: 'Australia', code: 'AUS', flagCode: 'au', confederation: 'AFC', fifaRank: 25 });
+    const vie = makeCountry({ id: 'country:vie', name: 'Vietnam', code: 'VIE', flagCode: 'vn', confederation: 'AFC', fifaRank: 95 });
+    const tha = makeCountry({ id: 'country:tha', name: 'Thailand', code: 'THA', flagCode: 'th', confederation: 'AFC', fifaRank: 99 });
+    const makeNt = (c: typeof jpn): NationalTeam => ({
+      id: `nt:senior:${c.id}`, countryId: c.id, tier: 'senior', active: true,
+      fifaPoints: 1500, fifaRank: c.fifaRank ?? 50, previousFifaRank: c.fifaRank ?? 50,
+      strengthTier: 'average', headCoachId: null, assistantCoachId: null,
+      squadPlayerIds: [], form: [], honors: [],
+    });
+    const r1Standings = [
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:jpn', group: 'A', played: 4, points: 12, goalsFor: 10, goalsAgainst: 1 }),
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:vie', group: 'A', played: 4, points: 6, goalsFor: 5, goalsAgainst: 5 }),
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:kor', group: 'B', played: 4, points: 10, goalsFor: 8, goalsAgainst: 2 }),
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:tha', group: 'B', played: 4, points: 4, goalsFor: 3, goalsAgainst: 6 }),
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:irn', group: 'C', played: 4, points: 9, goalsFor: 7, goalsAgainst: 3 }),
+      makeStanding({ competitionId: wcqAfc.id, clubId: 'nt:senior:country:aus', group: 'D', played: 4, points: 8, goalsFor: 6, goalsAgainst: 3 }),
+    ];
+    const prelimFixture = makeFixture({
+      id: 'fixture:2025-26:wcq-afc:r1:prelim:t1:l1',
+      seasonId: 'season:2025-26',
+      competitionId: wcqAfc.id,
+      week: 4,
+      round: 1,
+      stage: 'preliminary',
+      leg: 1,
+      wcqRound: 1,
+      homeClubId: 'nt:senior:country:vie',
+      awayClubId: 'nt:senior:country:tha',
+      isInternational: true,
+    });
+    const season2025 = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      standings: { [wcqAfc.id]: r1Standings },
+      fixtures: [prelimFixture],
+    });
+    const season2026 = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      standings: {},
+      fixtures: [],
+    });
+
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [jpn.id]: jpn, [kor.id]: kor, [irn.id]: irn, [aus.id]: aus, [vie.id]: vie, [tha.id]: tha },
+        competitions: { [wcqAfc.id]: wcqAfc },
+        nationalTeams: {
+          'nt:senior:country:jpn': makeNt(jpn),
+          'nt:senior:country:kor': makeNt(kor),
+          'nt:senior:country:irn': makeNt(irn),
+          'nt:senior:country:aus': makeNt(aus),
+          'nt:senior:country:vie': makeNt(vie),
+          'nt:senior:country:tha': makeNt(tha),
+        },
+        seasons: [season2025, season2026],
+        currentSeasonId: season2026.id,
+        internationalCycle: {
+          targetWorldCupYear: 2030,
+          worldCupHostId: null,
+          worldCupHostIds: [],
+          lastHostConfederationIndex: 0,
+          qualifierStandings: {},
+          qualifierGroups: {},
+          qualifierStage: {},
+          wcqCycleSnapshots: {
+            '2026': {
+              targetWorldCupYear: 2026,
+              worldCupHostIds: [],
+              isCompressed: true,
+              qualifierStage: { [wcqAfc.id]: 'complete' },
+              qualifierRound1Groups: {
+                [wcqAfc.id]: {
+                  A: ['nt:senior:country:jpn', 'nt:senior:country:vie'],
+                  B: ['nt:senior:country:kor', 'nt:senior:country:tha'],
+                  C: ['nt:senior:country:irn'],
+                  D: ['nt:senior:country:aus'],
+                },
+              },
+              qualifierRound1Standings: { [wcqAfc.id]: r1Standings },
+              qualifierRound2Groups: {},
+              qualifierRound2Standings: {},
+              qualifierDirectQualified: { AFC: ['nt:senior:country:jpn', 'nt:senior:country:kor', 'nt:senior:country:irn', 'nt:senior:country:aus'] },
+              qualifierPlayoffCandidate: { AFC: 'nt:senior:country:vie' },
+              continentalQualifiers: { AFC: r1Standings.map((r) => r.clubId) },
+            },
+          },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    // 1. Off-year 2026/27 shows completed 2026 banner, Best group winners table, and Preliminary round bracket
+    const offYear = render(
+      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/Completed 2026 World Cup qualification/i)).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: /best group winners/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Preliminary round' })).toBeInTheDocument();
+    offYear.unmount();
+
+    // 2. Historical 2025/26 viewed via season selector still renders Best group winners & runners-up tables
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2025-26`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('table', { name: /best group winners/i })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: /best runners-up/i })).toBeInTheDocument();
+  });
 });

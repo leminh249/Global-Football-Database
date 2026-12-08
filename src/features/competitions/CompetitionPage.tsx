@@ -42,6 +42,7 @@ import {
   getTournamentHostIds,
   isDrawnTournament,
   isInternationalCompetition,
+  resolveWcqCycleView,
   type BestRankedRow,
 } from '../../sim/international';
 import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
@@ -367,18 +368,13 @@ function TablePanel({
   );
 
   const isConfedQualifier = competition.format === 'wc_qualifier';
-  const isActiveCycleSeason = !game.internationalCycle || (
-    season.year >= game.internationalCycle.targetWorldCupYear - 3
-    && season.year < game.internationalCycle.targetWorldCupYear
+  const wcqView = useMemo(
+    () => (isConfedQualifier ? resolveWcqCycleView(game, season, competition.id) : null),
+    [game, season, competition.id, isConfedQualifier],
   );
   const wcqBracketSeason: Season = useMemo(() => {
-    const cycle = game.internationalCycle;
-    if (!isConfedQualifier || !cycle || !isActiveCycleSeason) return season;
-    const firstYear = cycle.targetWorldCupYear - 3;
-    const cycleSeasons = game.seasons.filter(
-      (s) => s.year >= firstYear && s.year < cycle.targetWorldCupYear,
-    );
-    if (cycleSeasons.length <= 1) return season;
+    if (!isConfedQualifier || !wcqView) return season;
+    const cycleSeasons = wcqView.cycleSeasons.length > 0 ? wcqView.cycleSeasons : [season];
     const mergedFixtures: Fixture[] = [];
     const mergedMatches = { ...season.matches };
     const seenFixtureIds = new Set<string>();
@@ -386,7 +382,7 @@ function TablePanel({
       for (const f of s.fixtures) {
         if (
           f.competitionId === competition.id
-          && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff')
+          && (f.stage === 'preliminary' || f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff')
           && !seenFixtureIds.has(f.id)
         ) {
           seenFixtureIds.add(f.id);
@@ -406,7 +402,7 @@ function TablePanel({
       ],
       matches: mergedMatches,
     };
-  }, [game.internationalCycle, game.seasons, isActiveCycleSeason, isConfedQualifier, competition.id, season]);
+  }, [wcqView, isConfedQualifier, competition.id, season]);
 
   if (competition.type === 'cup') {
     return (
@@ -437,18 +433,14 @@ function TablePanel({
       competition.type === 'international_nations_league' || competition.format === 'nations_league';
 
     const cycle = game.internationalCycle;
-    const r2Standings = isConfedQualifier && isActiveCycleSeason
-      ? (cycle?.qualifierRound2Standings?.[competition.id] ?? [])
-      : [];
-    const hasRound2Groups = isConfedQualifier && isActiveCycleSeason && r2Standings.length > 0;
+    const r2Standings = isConfedQualifier && wcqView ? wcqView.r2Standings : [];
+    const hasRound2Groups = isConfedQualifier && r2Standings.length > 0;
     const r1Standings = isConfedQualifier
-      ? (hasRound2Groups
-        ? (cycle?.qualifierRound1Standings?.[competition.id] ?? [])
-        : (season.standings[competition.id] ?? (isActiveCycleSeason ? cycle?.qualifierRound1Standings?.[competition.id] : undefined) ?? []))
+      ? (wcqView ? wcqView.r1Standings : (season.standings[competition.id] ?? []))
       : [];
     const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? (wcqRoundChoice ?? 2) : 1;
 
-    const qualifierDetailedStatuses = isConfedQualifier && isActiveCycleSeason
+    const qualifierDetailedStatuses = isConfedQualifier && wcqView
       ? getQualifierDetailedStatuses(game, season, competition.id, activeWcqRound)
       : null;
 
@@ -497,11 +489,11 @@ function TablePanel({
         : [],
     );
 
-    const wcqBestSpecs = isConfedQualifier && isActiveCycleSeason
-      ? getWcqBestRankedSpecs(game, competition.id, activeWcqRound)
+    const wcqBestSpecs = isConfedQualifier && wcqView
+      ? getWcqBestRankedSpecs(game, competition.id, activeWcqRound, season)
       : [];
-    const wcqR1Fixtures = isConfedQualifier && isActiveCycleSeason && activeWcqRound === 1
-      ? getWcqRound1Fixtures(game, competition.id)
+    const wcqR1Fixtures = isConfedQualifier && wcqView && activeWcqRound === 1
+      ? getWcqRound1Fixtures(game, competition.id, wcqView.cycleSeasons)
       : undefined;
     const wcqBestTables = wcqBestSpecs
       .map((spec) => ({
@@ -520,8 +512,24 @@ function TablePanel({
     const hasWcqKnockoutFixtures = isConfedQualifier && wcqBracketSeason.fixtures.some(
       (f) =>
         f.competitionId === competition.id
-        && (f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff'),
+        && (f.stage === 'preliminary' || f.stage === 'semi_final' || f.stage === 'final' || f.stage === 'playoff'),
     );
+    const hasWcqPrelim = isConfedQualifier && Boolean(
+      (wcqView?.byeTeams.length ?? 0) > 0
+      || wcqBracketSeason.fixtures.some((f) => f.competitionId === competition.id && f.stage === 'preliminary'),
+    );
+    const wcqRound1Label =
+      competition.id === 'competition:wcq-afc' && hasWcqPrelim
+        ? 'Round 2 (Groups)'
+        : competition.id === 'competition:wcq-concacaf' && hasWcqPrelim
+          ? 'Round 1 (Groups)'
+          : 'Round 1';
+    const wcqRound2Label =
+      competition.id === 'competition:wcq-afc' && hasWcqPrelim
+        ? 'Round 3 (Final)'
+        : competition.id === 'competition:wcq-concacaf' && hasWcqPrelim
+          ? 'Round 3 (Octagonal)'
+          : 'Round 2';
 
     const groupColumns: Array<DataTableColumn<Standing>> = [
       {
@@ -654,7 +662,9 @@ function TablePanel({
                         ? 'Preliminary U-20 continental play-off for the final tournament berth.'
                         : `Continental U-20 qualification. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                       : isConfedQualifier
-                        ? `World Cup & Continental qualification${hasRound2Groups ? ` · Round ${activeWcqRound}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                        ? groupKeys.length === 0 && hasWcqKnockoutFixtures
+                          ? 'World Cup qualification · Preliminary round knockout ties determine the remaining group-stage entrants.'
+                          : `World Cup & Continental qualification${hasRound2Groups ? ` · ${activeWcqRound === 1 ? wcqRound1Label : wcqRound2Label}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                         : isIntl
                           ? groupKeys.length === 0
                             ? competition.type === 'international_regional'
@@ -670,7 +680,14 @@ function TablePanel({
     return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs leading-5 text-[var(--muted)]">{subtitleText}</p>
+          <div className="space-y-1">
+            <p className="text-xs leading-5 text-[var(--muted)]">{subtitleText}</p>
+            {wcqView?.isOffYearFallback ? (
+              <p className="text-xs font-medium text-[var(--accent)]">
+                Completed {wcqView.targetWorldCupYear} World Cup qualification results — {wcqView.targetWorldCupYear + 4} qualifiers begin next season.
+              </p>
+            ) : null}
+          </div>
           {hasRound2Groups ? (
             <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1">
               <button
@@ -681,7 +698,7 @@ function TablePanel({
                   size: 'sm',
                 })}
               >
-                Round 1
+                {wcqRound1Label}
               </button>
               <button
                 type="button"
@@ -691,7 +708,7 @@ function TablePanel({
                   size: 'sm',
                 })}
               >
-                Round 2
+                {wcqRound2Label}
               </button>
             </div>
           ) : null}
@@ -721,7 +738,7 @@ function TablePanel({
               );
             })}
           </div>
-        ) : isFriendly || isSingleElimPlayoff || hasU20QualifierPlayoff ? null : (
+        ) : isFriendly || isSingleElimPlayoff || hasU20QualifierPlayoff || (isConfedQualifier && hasWcqKnockoutFixtures) ? null : (
           <EmptyState
             title="No table data for this season."
             description={

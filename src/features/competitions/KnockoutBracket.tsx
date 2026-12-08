@@ -331,11 +331,14 @@ export function KnockoutBracket({
     || (competition?.type === 'international_regional' && competition.id !== 'competition:aff-championship')
     || (competition?.type === 'international_u20' && competition?.format !== 'u20_qualifier');
   const isNationsLeague = competition?.type === 'international_nations_league';
+  const isWcqQualifier = competition?.format === 'wc_qualifier';
   const ruleCopy = isNationsLeague
     ? 'Quarter-finals and promotion/relegation play-offs are two-legged; Finals are single-match.'
-    : isSingleLegTournament
-      ? 'Single match; level after 90 minutes goes to extra time and penalties.'
-      : 'Aggregate level after 180 minutes: extra time, then penalties.';
+    : isWcqQualifier
+      ? 'Two-legged ties decided on aggregate (extra time & penalties if level); single-match ties go straight to extra time and penalties.'
+      : isSingleLegTournament
+        ? 'Single match; level after 90 minutes goes to extra time and penalties.'
+        : 'Aggregate level after 180 minutes: extra time, then penalties.';
   const emptyCopy = isPlayoffComp
     ? 'Play-off fixtures appear after the confederation qualifiers conclude.'
     : competition?.type === 'international_tournament'

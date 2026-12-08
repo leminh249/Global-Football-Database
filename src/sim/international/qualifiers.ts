@@ -2863,19 +2863,20 @@ export function getWcqBestRankedSpecs(
   if (format.usesTwoRounds && conf === 'AFC') {
     const r2Target = nonHostCount >= 18 ? 12 : 8;
     const neededRunners = Math.max(1, r2Target - groupCount);
+    const nextRoundLabel = view.byeTeams.length > 0 ? 'Round 3' : 'Round 2';
     return [
       {
-        title: 'Group winners ranking (Round 3 qualification)',
+        title: `Group winners ranking (${nextRoundLabel} qualification)`,
         tierIndex: 0,
         qualifyingCount: groupCount,
-        qualificationLabel: 'Round 3',
+        qualificationLabel: nextRoundLabel,
         excludedTeamIds: hostSet,
       },
       {
-        title: 'Best runners-up (Round 3 qualification)',
+        title: `Best runners-up (${nextRoundLabel} qualification)`,
         tierIndex: 1,
         qualifyingCount: neededRunners,
-        qualificationLabel: 'Round 3',
+        qualificationLabel: nextRoundLabel,
         excludedTeamIds: runnerUpExcluded,
       },
     ];

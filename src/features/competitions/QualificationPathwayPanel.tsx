@@ -91,7 +91,9 @@ interface PathwayStep {
 function stageBadge(stage: WcqStage | undefined): { label: string; tone: 'success' | 'warning' | 'info' } {
   if (stage === 'complete') return { label: 'Complete', tone: 'success' };
   if (stage === 'playoff') return { label: 'Play-off', tone: 'warning' };
+  if (stage === 'round3') return { label: 'Round 3', tone: 'info' };
   if (stage === 'round2') return { label: 'Round 2', tone: 'info' };
+  if (stage === 'preliminary') return { label: 'Preliminary', tone: 'info' };
   return { label: 'Round 1', tone: 'info' };
 }
 
@@ -128,38 +130,105 @@ function buildConfederationSteps(
   const r2GroupCount = Object.keys(r2Groups).length;
   const r2TeamCount = Object.values(r2Groups).flat().length;
 
-  const r1Status: PathwayStep['status'] = stage === 'round1' ? 'active' : 'complete';
+  const prelimStatus: PathwayStep['status'] =
+    stage === 'preliminary' ? 'active' : 'complete';
+  const r1Status: PathwayStep['status'] =
+    stage === 'preliminary' ? 'upcoming' : stage === 'round1' ? 'active' : 'complete';
   const r2Status: PathwayStep['status'] =
-    stage === 'round1' ? 'upcoming' : stage === 'round2' ? 'active' : 'complete';
+    stage === 'preliminary' || stage === 'round1' ? 'upcoming' : stage === 'round2' ? 'active' : 'complete';
+  const r3Status: PathwayStep['status'] =
+    stage === 'preliminary' || stage === 'round1' || stage === 'round2'
+      ? 'upcoming'
+      : stage === 'round3'
+        ? 'active'
+        : 'complete';
   const playoffStatus: PathwayStep['status'] =
     stage === 'playoff' ? 'active' : stage === 'complete' ? 'complete' : 'upcoming';
 
-  if (isCompressed || conf === 'CONMEBOL') {
-    const totalSlots = directSlots + playoffSlots;
-    const isBestGroupWinnersCut = isCompressed && r1GroupCount > totalSlots;
-    const detail = isBestGroupWinnersCut
-      ? (
-        directSlots > 0
-          ? `Top ${directSlots} non-host group winner${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup.`
-            + (playoffSlots > 0 ? ' The next best group winner enters the Intercontinental Play-offs.' : '')
-          : 'Only the best non-host group winner advances to the Intercontinental Play-offs.'
-      )
-      : (
-        `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup.`
-        + (playoffSlots > 0 ? ' Next highest team enters the Intercontinental Play-offs.' : '')
-      );
+  if (conf === 'CONMEBOL') {
     const steps: PathwayStep[] = [
       {
-        title: conf === 'CONMEBOL' ? 'Single League Table (18 Matchdays)' : 'Compressed Group Stage',
-        subtitle: conf === 'CONMEBOL' ? '10 nations · Home & away' : `${r1GroupCount || 1} groups · Home & away`,
-        detail,
+        title: isCompressed ? 'Single League Table (6 Matchdays)' : 'Single League Table (18 Matchdays)',
+        subtitle: isCompressed ? '10 nations · Single round-robin (6 rounds)' : '10 nations · Home & away',
+        detail: `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} qualify directly for the FIFA World Cup. Next highest team enters the Intercontinental Play-offs.`,
         status: r1Status,
       },
+      {
+        title: 'Intercontinental Play-offs',
+        subtitle: '4 confederation representatives · 2 World Cup spots',
+        detail: 'Single-match neutral-venue ties in March of the World Cup year.',
+        status: stage === 'complete' ? 'active' : 'upcoming',
+        linkTo: '/competitions/competition:wcq-intercontinental-playoff',
+        linkLabel: 'View play-offs',
+      },
+      {
+        title: 'FIFA World Cup Finals',
+        subtitle: '32 nations · 8 groups of 4',
+        detail: 'Direct qualifiers and play-off winners join the host nation(s).',
+        status: stage === 'complete' ? 'complete' : 'upcoming',
+        linkTo: '/competitions/competition:fifa-world-cup',
+        linkLabel: 'View World Cup',
+      },
     ];
+    return steps;
+  }
+
+  if (isCompressed) {
+    const steps: PathwayStep[] = [];
+    if (conf === 'AFC' || conf === 'CAF' || conf === 'OFC') {
+      const prelimDetail =
+        conf === 'AFC'
+          ? 'Lowest 12 non-host nations contest 6 two-legged ties for the final places in the 40-team group stage.'
+          : conf === 'CAF'
+            ? 'Lowest 28 non-host nations contest 14 two-legged ties for the final places in the 40-team group stage.'
+            : 'Lowest 6 non-host nations contest 3 two-legged ties for the final places in the 8-team group stage.';
+      steps.push({
+        title: 'Round 1 · Preliminary Knockout',
+        subtitle: 'Two-legged home & away ties',
+        detail: prelimDetail,
+        status: prelimStatus,
+      });
+    }
+    const groupMeta =
+      conf === 'UEFA'
+        ? { title: 'Group Stage (10 Groups)', sub: `${r1GroupCount || 10} groups of 5–6 · Single round-robin` }
+        : conf === 'AFC'
+          ? { title: 'Round 2 · Group Stage', sub: `${r1GroupCount || 8} groups of 5 · Single round-robin` }
+          : conf === 'CAF'
+            ? { title: 'Round 2 · Group Stage', sub: `${r1GroupCount || 10} groups of 4 · Single round-robin` }
+            : conf === 'CONCACAF'
+              ? { title: 'Group Stage (6 Groups)', sub: `${r1GroupCount || 6} groups · Single round-robin` }
+              : { title: 'Round 2 · Group Stage', sub: '2 groups of 4 · Single round-robin' };
+    steps.push({
+      title: groupMeta.title,
+      subtitle: groupMeta.sub,
+      detail:
+        conf === 'CAF'
+          ? `Top ${directSlots * 2} non-host group winners advance to the Round 3 play-off ties. Top 24 overall qualify for AFCON.`
+          : conf === 'OFC'
+            ? 'Group winners advance to the OFC Final for the Intercontinental Play-off berth. All 8 qualify for the OFC Cup.'
+            : `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} (group winners first) qualify directly for the World Cup.${playoffSlots > 0 ? ' Next highest team enters the Intercontinental Play-offs.' : ''}`,
+      status: r1Status,
+    });
+    if (conf === 'CAF') {
+      steps.push({
+        title: 'Round 3 · Play-off Ties',
+        subtitle: `${directSlots} two-legged home & away ties`,
+        detail: `Seeded pairing of the top ${directSlots * 2} group winners; aggregate winners qualify directly for the World Cup.`,
+        status: playoffStatus,
+      });
+    } else if (conf === 'OFC') {
+      steps.push({
+        title: 'Round 3 · OFC Final',
+        subtitle: 'A1 vs B1 · Single match',
+        detail: 'Winner represents Oceania in the Intercontinental Play-offs.',
+        status: r3Status,
+      });
+    }
     if (playoffSlots > 0) {
       steps.push({
         title: 'Intercontinental Play-offs',
-        subtitle: '4 confederation runners-up · 2 World Cup spots',
+        subtitle: '4 confederation representatives · 2 World Cup spots',
         detail: 'Single-match neutral-venue ties in March of the World Cup year.',
         status: stage === 'complete' ? 'active' : 'upcoming',
         linkTo: '/competitions/competition:wcq-intercontinental-playoff',
@@ -170,7 +239,7 @@ function buildConfederationSteps(
       title: 'FIFA World Cup Finals',
       subtitle: '32 nations · 8 groups of 4',
       detail: 'Direct qualifiers and play-off winners join the host nation(s).',
-      status: 'upcoming',
+      status: stage === 'complete' ? 'complete' : 'upcoming',
       linkTo: '/competitions/competition:fifa-world-cup',
       linkLabel: 'View World Cup',
     });
@@ -178,34 +247,40 @@ function buildConfederationSteps(
   }
 
   if (conf === 'AFC') {
+    const r4Detail =
+      directSlots === 1
+        ? 'The two Round 3 group winners contest a single-leg decider: winner qualifies directly, loser enters the Intercontinental Play-offs.'
+        : directSlots === 2
+          ? 'Both Round 3 group winners qualify directly; the two runners-up contest the single-leg AFC Play-off.'
+          : directSlots === 3
+            ? 'Both winners and the best runner-up qualify directly; the other runner-up faces the best third-placed team in the AFC Play-off.'
+            : 'Top 2 per group (4 teams) qualify directly; the two third-placed teams contest the single-leg AFC Play-off.';
     return [
       {
-        title: 'Round 1 · Group Stage',
-        subtitle: `${r1GroupCount || 8} groups · Home & away`,
-        detail: `Group winners plus best runners-up (${r2TeamCount || 12} non-host nations) advance to Round 2. Top 24 overall qualify for the AFC Asian Cup.`,
+        title: 'Round 1 · Preliminary Knockout',
+        subtitle: '12 lowest-ranked nations · 6 two-legged ties',
+        detail: '6 aggregate winners join the top 34 nations (including any AFC host) in Round 2.',
+        status: prelimStatus,
+      },
+      {
+        title: 'Round 2 · Group Stage',
+        subtitle: `${r1GroupCount || 8} groups of 5 · Home & away`,
+        detail: `8 non-host group winners plus 4 best runners-up (${r2TeamCount || 12} nations) advance to Round 3. Top 24 overall qualify for the AFC Asian Cup.`,
         status: r1Status,
       },
       {
-        title: 'Round 2 · Final Groups',
+        title: 'Round 3 · Final Groups',
         subtitle: `${r2GroupCount || 2} groups of ${(r2TeamCount || 12) / (r2GroupCount || 2)} · Home & away`,
-        detail: `Top ${directSlots} nations qualify directly for the World Cup. The next two teams contest the AFC 4th-round play-off.`,
-        status: r2Status,
+        detail: r4Detail,
+        status: r3Status,
       },
       {
-        title: 'AFC Play-off → Intercontinental',
+        title: 'Round 4 · AFC Play-off → Intercontinental',
         subtitle: 'Single-leg AFC decider → 4-team Intercontinental Play-offs',
-        detail: 'Winner of the AFC play-off represents Asia in March for one of the final 2 World Cup spots.',
+        detail: 'Determines Asia’s representative in March for one of the final 2 World Cup spots.',
         status: playoffStatus,
         linkTo: '/competitions/competition:wcq-intercontinental-playoff',
         linkLabel: 'View play-offs',
-      },
-      {
-        title: 'FIFA World Cup Finals',
-        subtitle: `${directSlots} direct + up to 1 play-off spot`,
-        detail: 'Direct qualifiers and any intercontinental play-off winner enter the 32-team finals.',
-        status: stage === 'complete' ? 'complete' : 'upcoming',
-        linkTo: '/competitions/competition:fifa-world-cup',
-        linkLabel: 'View World Cup',
       },
     ];
   }
@@ -214,28 +289,33 @@ function buildConfederationSteps(
     const groupCount = r1GroupCount || 10;
     const r1Direct = Math.min(groupCount, directSlots);
     const playoffSpots = Math.max(0, directSlots - r1Direct);
-    return [
+    const steps: PathwayStep[] = [
       {
         title: 'Round 1 · Group Stage',
-        subtitle: `${groupCount} groups · Home & away`,
+        subtitle: `${groupCount} groups (5×5 + 5×6) · Home & away`,
         detail: `${r1Direct} non-host group winners qualify directly for the World Cup. Top 24 overall qualify for UEFA Euro.`,
         status: r1Status,
       },
-      {
+    ];
+    if (playoffSpots > 0) {
+      steps.push({
         title: 'Round 2 · Play-off Paths',
         subtitle: `${playoffSpots} seeded 4-team paths · Single-leg SF & Final`,
         detail: `Group runners-up plus the best UEFA Nations League group winners outside the top two (${playoffSpots * 4} nations) are seeded across ${playoffSpots} paths (Pot 1–4). Each path winner claims a World Cup berth.`,
         status: r2Status,
-      },
-      {
-        title: 'FIFA World Cup Finals',
-        subtitle: `${directSlots} direct European berths`,
-        detail: `${r1Direct} Round 1 group winners + ${playoffSpots} Round 2 path winners qualify for the World Cup.`,
-        status: stage === 'complete' ? 'complete' : 'upcoming',
-        linkTo: '/competitions/competition:fifa-world-cup',
-        linkLabel: 'View World Cup',
-      },
-    ];
+      });
+    }
+    steps.push({
+      title: 'FIFA World Cup Finals',
+      subtitle: `${directSlots} direct European berths`,
+      detail: playoffSpots > 0
+        ? `${r1Direct} Round 1 group winners + ${playoffSpots} Round 2 path winners qualify for the World Cup.`
+        : `All ${r1Direct} Round 1 group winners qualify directly alongside the European co-hosts.`,
+      status: stage === 'complete' ? 'complete' : 'upcoming',
+      linkTo: '/competitions/competition:fifa-world-cup',
+      linkLabel: 'View World Cup',
+    });
+    return steps;
   }
 
   if (conf === 'CAF') {
@@ -243,24 +323,30 @@ function buildConfederationSteps(
     const playoffPool = directSlots * 2;
     return [
       {
-        title: 'Round 1 · Group Stage',
-        subtitle: `${groupCount} groups · Home & away`,
+        title: 'Round 1 · Preliminary Knockout',
+        subtitle: '28 lowest-ranked nations · 14 two-legged ties',
+        detail: '14 aggregate winners join the top 26 nations (including any CAF host) in the 40-team Round 2 group stage.',
+        status: prelimStatus,
+      },
+      {
+        title: 'Round 2 · Group Stage',
+        subtitle: `${groupCount} groups of 4 · Home & away`,
         detail:
           groupCount === playoffPool
-            ? `All ${groupCount} non-host group winners advance to the Round 2 play-offs. Top 24 overall qualify for AFCON.`
-            : `${playoffPool} top non-host nations (group winners first) advance to the Round 2 play-offs. Top 24 overall qualify for AFCON.`,
+            ? `All ${groupCount} non-host group winners advance to Round 3 play-offs. Top 24 overall qualify for AFCON.`
+            : `Top ${playoffPool} non-host group winners advance to Round 3 play-offs. Top 24 overall qualify for AFCON.`,
         status: r1Status,
       },
       {
-        title: 'Round 2 · Play-off Ties',
+        title: 'Round 3 · Play-off Ties',
         subtitle: `${directSlots} two-legged home & away ties`,
-        detail: `The ${playoffPool} advancing teams are paired by seeding. Aggregate winners qualify directly for the World Cup.`,
+        detail: `The ${playoffPool} advancing teams are seeded by FIFA rank into ${directSlots} ties. Aggregate winners qualify directly for the World Cup.`,
         status: playoffStatus,
       },
       {
         title: 'FIFA World Cup Finals',
         subtitle: `${directSlots} direct African berths`,
-        detail: `All ${directSlots} Round 2 tie winners advance directly to the 32-team World Cup finals.`,
+        detail: `All ${directSlots} Round 3 tie winners advance directly to the 32-team World Cup finals.`,
         status: stage === 'complete' ? 'complete' : 'upcoming',
         linkTo: '/competitions/competition:fifa-world-cup',
         linkLabel: 'View World Cup',
@@ -269,34 +355,36 @@ function buildConfederationSteps(
   }
 
   if (conf === 'CONCACAF') {
+    const octDetail =
+      directSlots > 0
+        ? `Top ${directSlots} qualify directly for the World Cup; position ${directSlots + 1} advances to the Intercontinental Play-offs.`
+        : '1st place advances to the Intercontinental Play-offs (all direct CONCACAF slots held by co-hosts).';
     return [
       {
         title: 'Round 1 · Group Stage',
-        subtitle: `${r1GroupCount || 6} groups · Single round-robin`,
-        detail: 'Group winners plus best runners-up (8 non-host nations) advance to the Final Round. Top 16 qualify for the Gold Cup.',
+        subtitle: `${r1GroupCount || 6} groups of 5 · Single round-robin`,
+        detail: 'Top 5 non-host nations receive byes to Round 3 (CONCACAF hosts skip WCQ and retain automatic Gold Cup berths). The 6 group winners advance to Round 2.',
         status: r1Status,
       },
       {
-        title: 'Round 2 · Final Octagonal',
-        subtitle: '1 group of 8 · Home & away (14 matchdays)',
-        detail: `Top ${directSlots} qualify directly for the World Cup; 4th place advances to the Intercontinental Play-offs.`,
+        title: 'Round 2 · Play-off Ties',
+        subtitle: '3 two-legged ties (A–F, B–E, C–D)',
+        detail: 'The 6 Round 1 group winners contest home-and-away ties; the 3 aggregate winners join the Top 5 in the Octagonal.',
         status: r2Status,
       },
       {
+        title: 'Round 3 · Final Octagonal',
+        subtitle: '1 group of 8 · Home & away (14 matchdays)',
+        detail: octDetail,
+        status: r3Status,
+      },
+      {
         title: 'Intercontinental Play-offs',
-        subtitle: '4th-place finisher · Single-match neutral tie',
-        detail: 'Competes in March against AFC, CONMEBOL, and OFC representatives for 2 final World Cup berths.',
+        subtitle: 'Single-match neutral tie in March',
+        detail: 'Competes against AFC, CONMEBOL, and OFC representatives for 2 final World Cup berths.',
         status: stage === 'complete' ? 'active' : 'upcoming',
         linkTo: '/competitions/competition:wcq-intercontinental-playoff',
         linkLabel: 'View play-offs',
-      },
-      {
-        title: 'FIFA World Cup Finals',
-        subtitle: `${directSlots} direct + up to 1 play-off spot`,
-        detail: 'Direct qualifiers and any intercontinental play-off winner join the 32-team finals.',
-        status: stage === 'complete' ? 'complete' : 'upcoming',
-        linkTo: '/competitions/competition:fifa-world-cup',
-        linkLabel: 'View World Cup',
       },
     ];
   }
@@ -304,16 +392,22 @@ function buildConfederationSteps(
   // OFC
   return [
     {
-      title: 'Round 1 · Group Stage',
-      subtitle: '2 groups · Home & away',
-      detail: 'Top 2 non-host nations from each group (4 teams) advance to the Round 2 Semi-finals. Top 8 overall qualify for the OFC Nations Cup.',
+      title: 'Round 1 · Preliminary Knockout',
+      subtitle: '6 lowest-ranked nations · 3 two-legged ties',
+      detail: '3 aggregate winners join the top 5 seeded nations in the 8-team Round 2 group stage.',
+      status: prelimStatus,
+    },
+    {
+      title: 'Round 2 · Group Stage',
+      subtitle: '2 groups of 4 · Home & away',
+      detail: 'Top 2 non-host nations from each group (4 teams) advance to Round 3 Semi-finals. All 8 teams qualify for the OFC Nations Cup.',
       status: r1Status,
     },
     {
-      title: 'Round 2 · Semi-finals & Final',
+      title: 'Round 3 · Semi-finals & Final',
       subtitle: 'A1 vs B2, B1 vs A2 → OFC Final',
-      detail: 'Single-leg knockout rounds determine Oceania’s lone representative for the Intercontinental Play-offs.',
-      status: r2Status,
+      detail: 'Single-leg knockout rounds determine Oceania’s representative for the Intercontinental Play-offs.',
+      status: r3Status,
     },
     {
       title: 'Intercontinental Play-offs',
@@ -327,12 +421,12 @@ function buildConfederationSteps(
 }
 
 function confederationSummaryLine(conf: Confederation, directSlots: number, playoffSlots: number): string {
-  if (conf === 'UEFA') return `Round 1 groups → group winners direct + seeded 4-team play-off paths (${directSlots} direct).`;
-  if (conf === 'AFC') return `Round 1 groups → 2×6 Round 2 groups → AFC play-off (${directSlots} direct + ${playoffSlots} play-off).`;
-  if (conf === 'CAF') return `Round 1 groups → ${directSlots} two-legged play-off ties (${directSlots} direct).`;
-  if (conf === 'CONCACAF') return `Round 1 groups → 8-team Final Round (${directSlots} direct + ${playoffSlots} play-off).`;
+  if (conf === 'UEFA') return `10 Round 1 groups → group winners direct + ${Math.max(0, directSlots - 10)} seeded 4-team play-off paths (${directSlots} direct).`;
+  if (conf === 'AFC') return `R1 prelim (12→6) → R2 8×5 groups → R3 2×6 groups → R4 AFC play-off (${directSlots} direct + ${playoffSlots} play-off).`;
+  if (conf === 'CAF') return `R1 prelim (28→14) → R2 10×4 groups → R3 ${directSlots} two-legged play-off ties (${directSlots} direct).`;
+  if (conf === 'CONCACAF') return `R1 6×5 groups → R2 3 two-legged ties → R3 8-team Octagonal with Top 5 byes (${directSlots} direct + ${playoffSlots} play-off).`;
   if (conf === 'CONMEBOL') return `Single 10-team home & away league (${directSlots} direct + ${playoffSlots} play-off).`;
-  return `2 Round 1 groups → Semi-finals & Final (${playoffSlots} intercontinental play-off).`;
+  return `R1 prelim (6→3) → R2 2×4 groups → R3 Semi-finals & Final (${playoffSlots} intercontinental play-off).`;
 }
 
 export interface QualificationPathwayPanelProps {
