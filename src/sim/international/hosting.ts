@@ -26,8 +26,6 @@ export interface HostingRequirementSpec {
   marqueeMinCapacity: number;
   semiFinalMinCapacity: number;
   minStadiumsPerCoHost: number;
-  coHostPrimaryMinCapacity?: number;
-  coHostSecondaryMinCapacity?: number;
   baseMatchMinCapacity: number;
   minDevScoreSolo: number;
   minDevScoreCoHost: number;
@@ -169,17 +167,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 12,
     capacityTiers: [
       { minCapacity: 75_000, minCount: 1 },
-      { minCapacity: 60_000, minCount: 2 },
-      { minCapacity: 40_000, minCount: 8 },
+      { minCapacity: 15_000, minCount: 8 },
     ],
     marqueeMinCapacity: 75_000,
     semiFinalMinCapacity: 60_000,
     minStadiumsPerCoHost: 2,
-    coHostPrimaryMinCapacity: 40_000,
-    coHostSecondaryMinCapacity: 30_000,
-    baseMatchMinCapacity: 40_000,
+    baseMatchMinCapacity: 15_000,
     minDevScoreSolo: 36,
-    minDevScoreCoHost: 24,
+    minDevScoreCoHost: 16,
     allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: true,
   },
@@ -188,14 +183,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 10,
     capacityTiers: [
       { minCapacity: 45_000, minCount: 1 },
-      { minCapacity: 15_000, minCount: 6 },
+      { minCapacity: 10_000, minCount: 6 },
     ],
     marqueeMinCapacity: 45_000,
     semiFinalMinCapacity: 30_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 15_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 28,
-    minDevScoreCoHost: 20,
+    minDevScoreCoHost: 16,
     allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: true,
   },
@@ -204,16 +199,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 10,
     capacityTiers: [
       { minCapacity: 60_000, minCount: 1 },
-      { minCapacity: 50_000, minCount: 2 },
-      { minCapacity: 40_000, minCount: 6 },
-      { minCapacity: 30_000, minCount: 8 },
+      { minCapacity: 10_000, minCount: 8 },
     ],
     marqueeMinCapacity: 60_000,
     semiFinalMinCapacity: 50_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 30_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 30,
-    minDevScoreCoHost: 22,
+    minDevScoreCoHost: 18,
     allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: false,
   },
@@ -222,15 +215,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 10,
     capacityTiers: [
       { minCapacity: 40_000, minCount: 1 },
-      { minCapacity: 25_000, minCount: 4 },
-      { minCapacity: 20_000, minCount: 8 },
+      { minCapacity: 10_000, minCount: 8 },
     ],
     marqueeMinCapacity: 40_000,
     semiFinalMinCapacity: 30_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 20_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 26,
-    minDevScoreCoHost: 18,
+    minDevScoreCoHost: 16,
     allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: false,
   },
@@ -238,14 +230,13 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMin: 6,
     venuePoolMax: 8,
     capacityTiers: [
-      { minCapacity: 40_000, minCount: 2 },
-      { minCapacity: 20_000, minCount: 4 },
-      { minCapacity: 15_000, minCount: 6 },
+      { minCapacity: 40_000, minCount: 1 },
+      { minCapacity: 10_000, minCount: 6 },
     ],
     marqueeMinCapacity: 40_000,
     semiFinalMinCapacity: 30_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 15_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 22,
     minDevScoreCoHost: 14,
     allowedHostCounts: [1, 2, 3],
@@ -256,15 +247,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 10,
     capacityTiers: [
       { minCapacity: 50_000, minCount: 1 },
-      { minCapacity: 30_000, minCount: 4 },
-      { minCapacity: 20_000, minCount: 6 },
+      { minCapacity: 10_000, minCount: 6 },
     ],
     marqueeMinCapacity: 50_000,
     semiFinalMinCapacity: 40_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 20_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 28,
-    minDevScoreCoHost: 20,
+    minDevScoreCoHost: 18,
     allowedHostCounts: [1, 2, 3],
     allowCrossConfederation: false,
   },
@@ -273,15 +263,14 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 12,
     capacityTiers: [
       { minCapacity: 50_000, minCount: 1 },
-      { minCapacity: 25_000, minCount: 4 },
-      { minCapacity: 18_000, minCount: 8 },
+      { minCapacity: 10_000, minCount: 8 },
     ],
     marqueeMinCapacity: 50_000,
     semiFinalMinCapacity: 35_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 18_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 28,
-    minDevScoreCoHost: 18,
+    minDevScoreCoHost: 16,
     allowedHostCounts: [1, 2, 3],
     allowCrossConfederation: false,
   },
@@ -324,12 +313,12 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     venuePoolMax: 8,
     capacityTiers: [
       { minCapacity: 40_000, minCount: 1 },
-      { minCapacity: 15_000, minCount: 4 },
+      { minCapacity: 10_000, minCount: 4 },
     ],
     marqueeMinCapacity: 40_000,
     semiFinalMinCapacity: 25_000,
     minStadiumsPerCoHost: 2,
-    baseMatchMinCapacity: 15_000,
+    baseMatchMinCapacity: 10_000,
     minDevScoreSolo: 32,
     minDevScoreCoHost: 32,
     allowedHostCounts: [1],
@@ -563,11 +552,6 @@ function meetsCoHostStadiumFloor(
   stadiums: readonly StadiumVenue[],
   spec: HostingRequirementSpec,
 ): boolean {
-  if (spec.coHostPrimaryMinCapacity !== undefined && spec.coHostSecondaryMinCapacity !== undefined) {
-    const primaryCount = stadiums.filter((v) => v.capacity >= spec.coHostPrimaryMinCapacity!).length;
-    const secondaryCount = stadiums.filter((v) => v.capacity >= spec.coHostSecondaryMinCapacity!).length;
-    return primaryCount >= 1 && secondaryCount >= spec.minStadiumsPerCoHost;
-  }
   const count = stadiums.filter((v) => v.capacity >= spec.baseMatchMinCapacity).length;
   return count >= spec.minStadiumsPerCoHost;
 }

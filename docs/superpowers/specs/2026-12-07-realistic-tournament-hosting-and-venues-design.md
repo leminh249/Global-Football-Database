@@ -136,18 +136,18 @@ export interface HostingRequirementSpec {
 
 Calibrated specifications (based on official FIFA, UEFA, AFC, CAF, CONMEBOL, CONCACAF, OFC standards and in-game tournament sizes):
 
-| Competition | Teams | Venue Pool | Cumulative Capacity Tiers | Marquee (Open/Final) | Semi-Final | Per-Co-Host Min *(Builder-check call)* | Allowed Hosts | Cross-Confed |
+| Competition | Teams | Venue Pool | Cumulative Capacity Tiers | Marquee (Open/Final) | Semi-Final | Per-Co-Host Min | Allowed Hosts | Cross-Confed |
 |---|---|---|---|---|---|---|---|---|
-| **FIFA World Cup** | 32 | 8–12 | `1×75k+` (prefer `80k+`), `2×60k+`, `8×40k+` | 75,000+ (prefer 80k+) | 60,000+ | ≥ 1 stadium ≥ 40k **and** ≥ 2 stadiums ≥ 30k (combined bid must still hit full `8×40k+, 2×60k+, 1×75k+`) | 1–4 | Yes |
-| **FIFA U-20 World Cup** | 48 | 6–10 | `1×45k+`, `6×15k+` | 45,000+ | 30,000+ | ≥ 2 stadiums ≥ 15k | 1–4 | Yes |
-| **UEFA Euro** | 24 | 8–10 | `1×60k+`, `2×50k+`, `6×40k+`, `10×30k+` (or `8×30k+` fallback) | 60,000+ | 50,000+ | ≥ 2 stadiums ≥ 30k | 1–4 | No |
-| **AFC Asian Cup** | 24 | 8–10 | `1×40k+`, `4×25k+`, `8×20k+` | 40,000+ | 30,000+ | ≥ 2 stadiums ≥ 20k | 1–4 | No |
-| **CAF AFCON** | 24 | 6–8 | `2×40k+`, `4×20k+`, `6×15k+` | 40,000+ | 30,000+ | ≥ 2 stadiums ≥ 15k | 1–3 | No |
-| **CONMEBOL Copa América** | 10 | 6–10 | `1×50k+`, `4×30k+`, `6×20k+` | 50,000+ | 40,000+ | ≥ 2 stadiums ≥ 20k | 1–3 | No |
-| **CONCACAF Gold Cup** | 16 | 8–12 | `1×50k+`, `4×25k+`, `8×18k+` | 50,000+ | 35,000+ | ≥ 2 stadiums ≥ 18k | 1–3 | No |
-| **OFC Nations Cup** | 8 | 2–4 | `1×15k+`, `2×5k+` | 15,000+ | 10,000+ | ≥ 1 stadium ≥ 5k | 1–2 | No |
+| **FIFA World Cup** | 32 | 8–12 | `1×75k+` (Final), `8×15k+` (club/national) | 75,000+ (prefer 80k+) | 60,000+ | ≥ 2 stadiums ≥ 15k | 1–4 | Yes |
+| **FIFA U-20 World Cup** | 48 | 6–10 | `1×45k+`, `6×10k+` | 45,000+ | 30,000+ | ≥ 2 stadiums ≥ 10k | 1–4 | Yes |
+| **UEFA Euro** | 24 | 8–10 | `1×60k+`, `8×10k+` | 60,000+ | 50,000+ | ≥ 2 stadiums ≥ 10k | 1–4 | No |
+| **AFC Asian Cup** | 24 | 8–10 | `1×40k+`, `8×10k+` | 40,000+ | 30,000+ | ≥ 2 stadiums ≥ 10k | 1–4 | No |
+| **CAF AFCON** | 24 | 6–8 | `1×40k+`, `6×10k+` | 40,000+ | 30,000+ | ≥ 2 stadiums ≥ 10k | 1–3 | No |
+| **CONMEBOL Copa América** | 10 | 6–10 | `1×50k+`, `6×10k+` | 50,000+ | 40,000+ | ≥ 2 stadiums ≥ 10k | 1–3 | No |
+| **CONCACAF Gold Cup** | 16 | 8–12 | `1×50k+`, `8×10k+` | 50,000+ | 35,000+ | ≥ 2 stadiums ≥ 10k | 1–3 | No |
+| **OFC Nations Cup** | 8 | 2–4 | `1×15k+`, `2×5k+` | 15,000+ | 10,000+ | ≥ 1 stadium ≥ 5k | 1–4 | No |
 | **U-19/U-20 Continental Cups** (UEFA/AFC/CAF/CONCACAF/CONMEBOL/OFC) | 8–16 | 3–6 (OFC: 1–3) | `1×15k+`, `3×8k+` (OFC: `1×5k+`) | 15,000+ (OFC 5k+) | 10,000+ | ≥ 1 stadium ≥ 8k (OFC ≥ 5k) | 1–3 (OFC 1–2) | No |
-| **FIFA Arab Cup** | 16 | 4–8 | `1×40k+`, `4×15k+` | 40,000+ | 25,000+ | N/A (solo) | 1 | No |
+| **FIFA Arab Cup** | 16 | 4–8 | `1×40k+`, `4×10k+` | 40,000+ | 25,000+ | N/A (solo) | 1 | No |
 | **Regional Cups** (AFF, WAFF, SAFF, EAFF, CAFA) | 4–12 | 2–6 (EAFF: 1–3) | `1×20k+`, `2×10k+` (SAFF/CAFA: `1×12k+`, `2×8k+`) | 20,000+ | 15,000+ | ≥ 1 stadium ≥ 10k | 1–2 (EAFF 1) | No |
 
 *Note on FIFA World Cup 75k vs 80k*: Official FIFA 48-team bidding requires 80,000+ for the Opening Match and Final, while historical 32-team finals have used 68,000–80,000+ (e.g. Maracanã 78,838 in Brazil 2014, Luzhniki 78,360 in Russia 2018, Olympiastadion/Signal Iduna/etc.). Setting the solo/bid marquee tier to **75,000+** (while preferring 80,000+ when assigning the Opening/Final stadium) ensures proven 32-team hosts like Brazil (78.8k), Russia (78.3k), and Italy (75.9k San Siro) qualify cleanly alongside 80k+ nations (England, France, Spain, Germany, USA, Mexico, Argentina, Qatar, Egypt, South Africa, Australia, Indonesia).
