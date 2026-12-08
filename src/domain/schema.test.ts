@@ -632,4 +632,128 @@ describe('schema and referential integrity', () => {
     expect(parsed.success).toBe(true);
     if (parsed.success) expect(parsed.data.seasons[0].transfers.find(t => t.id === 'transfer:nt')).toMatchObject({ fromNationalTeamId: 'nt:senior:country:eng', toNationalTeamId: null });
   });
+
+  it('accepts widened 2022 multi-round WCQ stages, wcqRound 3/4, bye teams, and cycle snapshots while remaining backward-compatible with legacy saves', () => {
+    const state = validState();
+    const comp = makeCompetition({
+      id: 'competition:wcq-afc',
+      name: 'World Cup Qualifiers (AFC)',
+      shortName: 'WCQ AFC',
+      countryId: null,
+      teamCount: 46,
+      tier: 1,
+      type: 'international_qualifier',
+      format: 'wc_qualifier',
+    });
+    state.competitions[comp.id] = comp;
+    state.nationalTeams = {
+      'nt:senior:country:eng': {
+        id: 'nt:senior:country:eng',
+        countryId: 'country:eng',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1800,
+        fifaRank: 1,
+        previousFifaRank: 1,
+        strengthTier: 'strong',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+      'nt:senior:country:eng2': {
+        id: 'nt:senior:country:eng2',
+        countryId: 'country:eng',
+        tier: 'senior',
+        active: true,
+        fifaPoints: 1700,
+        fifaRank: 2,
+        previousFifaRank: 2,
+        strengthTier: 'strong',
+        headCoachId: null,
+        assistantCoachId: null,
+        squadPlayerIds: [],
+        form: [],
+        honors: [],
+      },
+    };
+
+    const withNewWcq = structuredClone(state);
+    withNewWcq.seasons[0].fixtures.push({
+      id: 'fixture:wcq-afc-r4',
+      seasonId: withNewWcq.seasons[0].id,
+      competitionId: comp.id,
+      week: 23,
+      round: 1,
+      date: '2026-03-01',
+      homeClubId: 'nt:senior:country:eng',
+      awayClubId: 'nt:senior:country:eng2',
+      status: 'scheduled',
+      homeScore: null,
+      awayScore: null,
+      matchId: null,
+      stage: 'playoff',
+      leg: null,
+      wcqRound: 4,
+      isInternational: true,
+      isNeutralVenue: true,
+    });
+    withNewWcq.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: 'nt:senior:country:eng',
+      worldCupHostIds: ['nt:senior:country:eng'],
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierStage: {
+        'competition:wcq-afc': 'preliminary',
+        'competition:wcq-concacaf': 'round3',
+      },
+      qualifierByeTeams: {
+        'competition:wcq-afc': ['nt:senior:country:eng'],
+      },
+      wcqCycleSnapshots: {
+        '2026': {
+          targetWorldCupYear: 2026,
+          worldCupHostIds: ['nt:senior:country:eng'],
+          isCompressed: true,
+          qualifierStage: { 'competition:wcq-afc': 'complete' },
+          qualifierRound1Groups: { 'competition:wcq-afc': { A: ['nt:senior:country:eng', 'nt:senior:country:eng2'] } },
+          qualifierRound1Standings: {},
+          qualifierRound2Groups: {},
+          qualifierRound2Standings: {},
+          qualifierDirectQualified: { AFC: ['nt:senior:country:eng2'] },
+          qualifierPlayoffCandidate: {},
+          continentalQualifiers: { AFC: ['nt:senior:country:eng', 'nt:senior:country:eng2'] },
+        },
+      },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    // Must pass both Zod schema and fast-path export/import round-trip
+    expect(gameStateSchema.safeParse(withNewWcq).success).toBe(true);
+    const parsedNew = parseExportJson(JSON.stringify(createExportEnvelope(withNewWcq, '1.6.6')));
+    expect(parsedNew.envelope.career.seasons[0].fixtures[0].wcqRound).toBe(4);
+    expect(parsedNew.envelope.career.internationalCycle?.qualifierStage?.['competition:wcq-afc']).toBe('preliminary');
+
+    // Legacy save without qualifierByeTeams or wcqCycleSnapshots must still pass
+    const legacy = structuredClone(state);
+    legacy.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: 'nt:senior:country:eng',
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      qualifierStage: { 'competition:wcq-afc': 'round1' },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    expect(gameStateSchema.safeParse(legacy).success).toBe(true);
+    const parsedLegacy = parseExportJson(JSON.stringify(createExportEnvelope(legacy, '1.6.5')));
+    expect(parsedLegacy.envelope.career.internationalCycle?.targetWorldCupYear).toBe(2026);
+  });
 });

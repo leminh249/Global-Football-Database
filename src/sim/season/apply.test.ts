@@ -85,4 +85,74 @@ describe('applyMatchResult', () => {
     expect(season.standings[compId][0].played).toBe(1);
     expect(season.standings[compId][0].points).toBe(3);
   });
+
+  it('does not corrupt AFC Round 3 standings when an archived Round 2 group fixture is applied', () => {
+    const compId = 'competition:wcq-afc';
+    const r2Fixture = makeFixture({
+      id: 'fixture:afc-r2',
+      homeClubId: 'nt:senior:country:jpn',
+      awayClubId: 'nt:senior:country:vie',
+      competitionId: compId,
+      stage: 'group_stage',
+      wcqRound: 2,
+      week: 8,
+      date: '2027-10-10',
+      isInternational: true,
+    });
+    const r3Fixture = makeFixture({
+      id: 'fixture:afc-r3',
+      homeClubId: 'nt:senior:country:jpn',
+      awayClubId: 'nt:senior:country:vie',
+      competitionId: compId,
+      stage: 'group_stage',
+      wcqRound: 3,
+      week: 14,
+      date: '2028-11-10',
+      isInternational: true,
+    });
+    const season = makeSeason({
+      id: 'season:2028-29',
+      year: 2028,
+      currentWeek: 14,
+      fixtures: [r2Fixture, r3Fixture],
+      standings: {
+        [compId]: [
+          makeStanding({ competitionId: compId, clubId: 'nt:senior:country:jpn', group: 'A', played: 0, points: 0 }),
+          makeStanding({ competitionId: compId, clubId: 'nt:senior:country:vie', group: 'A', played: 0, points: 0 }),
+        ],
+      },
+    });
+    const game = makeGameState({
+      seasons: [season],
+      currentSeasonId: season.id,
+      internationalCycle: {
+        targetWorldCupYear: 2030,
+        worldCupHostId: null,
+        lastHostConfederationIndex: 0,
+        qualifierStandings: {},
+        qualifierGroups: {},
+        qualifierStage: { [compId]: 'round3' },
+        qualifierRound2Groups: { [compId]: { A: ['nt:senior:country:jpn', 'nt:senior:country:vie'] } },
+        playoffParticipants: [],
+        playoffWinners: [],
+        completedTournaments: {},
+      },
+    });
+    const referee = makeReferee({ id: 'referee:1', matches: 1 });
+
+    applyMatchResult(game, r2Fixture, {
+      match: makeMatch({ id: 'match:r2', fixtureId: r2Fixture.id, competitionId: compId, homeClubId: 'nt:senior:country:jpn', awayClubId: 'nt:senior:country:vie', homeScore: 4, awayScore: 0 }),
+      playerUpdates: {},
+      refereeUpdate: referee,
+    });
+    expect(season.standings[compId][0].played).toBe(0);
+
+    applyMatchResult(game, r3Fixture, {
+      match: makeMatch({ id: 'match:r3', fixtureId: r3Fixture.id, competitionId: compId, homeClubId: 'nt:senior:country:jpn', awayClubId: 'nt:senior:country:vie', homeScore: 1, awayScore: 0 }),
+      playerUpdates: {},
+      refereeUpdate: referee,
+    });
+    expect(season.standings[compId][0].played).toBe(1);
+    expect(season.standings[compId][0].points).toBe(3);
+  });
 });

@@ -548,15 +548,23 @@ export function advanceWeek(state: GameState): void {
     ? season.fixtures.filter((f) => f.week === week && f.status === 'scheduled' && f.isInternational)
     : [];
   const hasScheduledIntl = scheduledNonBreakIntl.length > 0;
-  // Refresh call-ups at the start of each 2-match Nations League window (group windows, QF/PO Leg 1, Finals SF),
-  // while keeping the same window call-up across Leg 2 or Final/3rd-place and never mutating primary squads
-  // during mid-season regional alternate-squad cups.
-  const startsNewIntlWindow =
+  const hasScheduledWcq =
     hasScheduledIntl
     && scheduledNonBreakIntl.some(
-      (f) =>
-        state.competitions[f.competitionId]?.type === 'international_nations_league'
-        && (f.stage === 'group_stage' || f.leg === 1 || f.stage === 'semi_final'),
+      (f) => state.competitions[f.competitionId]?.type === 'international_qualifier',
+    );
+  // Refresh call-ups at the start of each 2-match Nations League window (group windows, QF/PO Leg 1, Finals SF)
+  // or a non-break WCQ pre-playoff window (e.g. Week 23), while keeping the same window call-up across Leg 2
+  // or Final/3rd-place and never mutating primary squads during mid-season regional alternate-squad cups.
+  const startsNewIntlWindow =
+    hasScheduledWcq
+    || (
+      hasScheduledIntl
+      && scheduledNonBreakIntl.some(
+        (f) =>
+          state.competitions[f.competitionId]?.type === 'international_nations_league'
+          && (f.stage === 'group_stage' || f.leg === 1 || f.stage === 'semi_final'),
+      )
     );
   if (isBreakWeek && state.nationalTeams) {
     const breakDate = getInternationalBreakDate(season.year, week, 1);
@@ -615,7 +623,7 @@ export function advanceWeek(state: GameState): void {
     }
   }
 
-  if (isBreakWeek && state.nationalTeams) {
+  if ((isBreakWeek || hasScheduledWcq) && state.nationalTeams) {
     syncQualifierStandingsToCycle(state, season);
     advanceWorldCupQualifiers(
       state,
@@ -623,7 +631,9 @@ export function advanceWeek(state: GameState): void {
       week,
       createRng(`${state.seed}:${season.id}:wcq-advance:w${week}`),
     );
-    advanceU20Qualifiers(state, season, week);
+    if (isBreakWeek) {
+      advanceU20Qualifiers(state, season, week);
+    }
   }
 
   if ((isBreakWeek || hasScheduledIntl) && state.nationalTeams) {

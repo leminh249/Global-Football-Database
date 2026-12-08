@@ -348,7 +348,22 @@ export interface NationalTeam {
   city?: string;
 }
 
-export type WcqStage = 'round1' | 'round2' | 'playoff' | 'complete';
+export type WcqStage = 'preliminary' | 'round1' | 'round2' | 'round3' | 'playoff' | 'complete';
+
+export interface WcqCycleSnapshot {
+  targetWorldCupYear: number;
+  worldCupHostIds: NationalTeamId[];
+  isCompressed: boolean;
+  qualifierStage: Record<CompetitionId, WcqStage>;
+  qualifierRound1Groups: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  qualifierRound1Standings: Record<CompetitionId, Standing[]>;
+  qualifierRound2Groups: Record<CompetitionId, Record<string, NationalTeamId[]>>;
+  qualifierRound2Standings: Record<CompetitionId, Standing[]>;
+  qualifierDirectQualified: Partial<Record<Confederation, NationalTeamId[]>>;
+  qualifierPlayoffCandidate: Partial<Record<Confederation, NationalTeamId>>;
+  continentalQualifiers: Partial<Record<Confederation, NationalTeamId[]>>;
+  qualifierByeTeams?: Partial<Record<CompetitionId, NationalTeamId[]>>;
+}
 
 export interface InternationalCycleState {
   targetWorldCupYear: number;
@@ -360,18 +375,22 @@ export interface InternationalCycleState {
   qualifierGroups: Record<CompetitionId, Record<string, NationalTeamId[]>>;
   /** Current stage of each confederation's WCQ competition in this cycle. */
   qualifierStage?: Record<CompetitionId, WcqStage>;
-  /** Archived Round 1 groups & standings once a confederation advances to Round 2. */
+  /** Archived first group stage groups & standings (AFC R2, CAF R2, OFC R2, UEFA/CONCACAF/CONMEBOL R1). */
   qualifierRound1Groups?: Record<CompetitionId, Record<string, NationalTeamId[]>>;
   qualifierRound1Standings?: Record<CompetitionId, Standing[]>;
-  /** Round 2 group-stage groups & standings (for AFC / CONCACAF). */
+  /** Second group stage groups & standings (AFC R3 2x6, CONCACAF R3 Octagonal). */
   qualifierRound2Groups?: Record<CompetitionId, Record<string, NationalTeamId[]>>;
   qualifierRound2Standings?: Record<CompetitionId, Standing[]>;
+  /** Teams receiving a bye past Round 1 (AFC/CAF/OFC prelim byes; CONCACAF Top-5 Octagonal byes). */
+  qualifierByeTeams?: Partial<Record<CompetitionId, NationalTeamId[]>>;
   /** Direct World Cup qualifiers locked in by each confederation upon completion. */
   qualifierDirectQualified?: Partial<Record<Confederation, NationalTeamId[]>>;
   /** Intercontinental play-off representative locked in by each confederation. */
   qualifierPlayoffCandidate?: Partial<Record<Confederation, NationalTeamId>>;
   /** Ordered continental cup qualifiers per confederation from the latest WCQ cycle. */
   continentalQualifiers?: Partial<Record<Confederation, NationalTeamId[]>>;
+  /** Completed WCQ cycle snapshots keyed by World Cup year (e.g. "2026", "2030") for off-year and historical UI. */
+  wcqCycleSnapshots?: Record<string, WcqCycleSnapshot>;
   playoffParticipants: NationalTeamId[];
   playoffWinners: NationalTeamId[];
   completedTournaments: Record<string, NationalTeamId>;
@@ -431,8 +450,8 @@ export interface Fixture {
   group?: string;
   isInternational?: boolean;
   isNeutralVenue?: boolean;
-  /** Which WCQ round this fixture belongs to (1 = opening round, 2 = final/play-off round). */
-  wcqRound?: 1 | 2;
+  /** Which WCQ round this fixture belongs to (1..4 across multi-round 2022 formats). */
+  wcqRound?: 1 | 2 | 3 | 4;
   /** National team whose stadium hosts this fixture (senior international tournaments). */
   venueHostId?: NationalTeamId;
   /** Stadium name hosting this fixture (multi-stadium tournament venues). */

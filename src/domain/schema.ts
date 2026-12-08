@@ -362,7 +362,7 @@ const fixtureSchema = z.object({
   venueHostId: idSchema.optional(),
   venueStadium: z.string().min(1).optional(),
   venueCity: z.string().min(1).optional(),
-  wcqRound: z.union([z.literal(1), z.literal(2)]).optional(),
+  wcqRound: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
 }).superRefine((fixture, ctx) => {
   if (fixture.homeClubId === fixture.awayClubId) {
     ctx.addIssue({
@@ -593,6 +593,23 @@ export const worldTemplateSchema = z.object({
   clubs: z.record(z.string(), clubSchema),
 });
 
+const wcqStageSchema = z.enum(['preliminary', 'round1', 'round2', 'round3', 'playoff', 'complete']);
+
+const wcqCycleSnapshotSchema = z.object({
+  targetWorldCupYear: z.number().int().min(2026).max(2300),
+  worldCupHostIds: z.array(idSchema),
+  isCompressed: z.boolean(),
+  qualifierStage: z.record(z.string(), wcqStageSchema),
+  qualifierRound1Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))),
+  qualifierRound1Standings: z.record(z.string(), z.array(standingSchema)),
+  qualifierRound2Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))),
+  qualifierRound2Standings: z.record(z.string(), z.array(standingSchema)),
+  qualifierDirectQualified: z.record(z.string(), z.array(idSchema)),
+  qualifierPlayoffCandidate: z.record(z.string(), idSchema),
+  continentalQualifiers: z.record(z.string(), z.array(idSchema)),
+  qualifierByeTeams: z.record(z.string(), z.array(idSchema)).optional(),
+});
+
 const internationalCycleSchema = z.object({
   targetWorldCupYear: z.number().int().min(2026).max(2300),
   worldCupHostId: idSchema.nullable(),
@@ -600,14 +617,16 @@ const internationalCycleSchema = z.object({
   lastHostConfederationIndex: z.number().int().min(-1).max(10),
   qualifierStandings: z.record(z.string(), z.array(standingSchema)),
   qualifierGroups: z.record(z.string(), z.record(z.string(), z.array(idSchema))),
-  qualifierStage: z.record(z.string(), z.enum(['round1', 'round2', 'playoff', 'complete'])).optional(),
+  qualifierStage: z.record(z.string(), wcqStageSchema).optional(),
   qualifierRound1Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))).optional(),
   qualifierRound1Standings: z.record(z.string(), z.array(standingSchema)).optional(),
   qualifierRound2Groups: z.record(z.string(), z.record(z.string(), z.array(idSchema))).optional(),
   qualifierRound2Standings: z.record(z.string(), z.array(standingSchema)).optional(),
+  qualifierByeTeams: z.record(z.string(), z.array(idSchema)).optional(),
   qualifierDirectQualified: z.record(z.string(), z.array(idSchema)).optional(),
   qualifierPlayoffCandidate: z.record(z.string(), idSchema).optional(),
   continentalQualifiers: z.record(z.string(), z.array(idSchema)).optional(),
+  wcqCycleSnapshots: z.record(z.string(), wcqCycleSnapshotSchema).optional(),
   playoffParticipants: z.array(idSchema),
   playoffWinners: z.array(idSchema),
   completedTournaments: z.record(z.string(), idSchema),
@@ -964,7 +983,7 @@ function isValidFixtureFast(v: unknown): boolean {
     || !isOptNonEmptyStr(v.venueHostId)
     || !isOptNonEmptyStr(v.venueStadium)
     || !isOptNonEmptyStr(v.venueCity)
-    || (v.wcqRound !== undefined && v.wcqRound !== 1 && v.wcqRound !== 2)
+    || (v.wcqRound !== undefined && v.wcqRound !== 1 && v.wcqRound !== 2 && v.wcqRound !== 3 && v.wcqRound !== 4)
   ) return false;
   return true;
 }

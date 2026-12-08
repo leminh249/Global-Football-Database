@@ -490,6 +490,87 @@ describe('advanceWeek', () => {
     expect(usedIds).not.toContain(calledUp.id);
   });
 
+  it('refreshes senior squads and advances WCQ stages on non-break pre-playoff Week 23', () => {
+    const game = makeMiniGame();
+    const season = game.seasons[0];
+    season.currentWeek = 23;
+    season.fixtures = [];
+    const afcComp = makeCompetition({
+      id: 'competition:wcq-afc',
+      name: 'World Cup Qualifiers (AFC)',
+      shortName: 'WCQ AFC',
+      countryId: null,
+      teamCount: 46,
+      tier: 1,
+      type: 'international_qualifier',
+      format: 'wc_qualifier',
+    });
+    game.competitions[afcComp.id] = afcComp;
+    game.countries = countries;
+
+    const allPlayers = Object.values(game.players);
+    const jpnPlayers = allPlayers.slice(0, 23);
+    const korPlayers = allPlayers.slice(23, 46);
+    for (const p of jpnPlayers) {
+      p.nationalityId = 'country:jpn';
+      p.birthCountryId = 'country:jpn';
+    }
+    for (const p of korPlayers) {
+      p.nationalityId = 'country:kor';
+      p.birthCountryId = 'country:kor';
+    }
+    const coachId = Object.keys(game.staff)[0];
+    game.nationalTeams = {
+      'nt:senior:country:jpn': {
+        id: 'nt:senior:country:jpn', countryId: 'country:jpn', tier: 'senior', active: true,
+        fifaPoints: 1650, fifaRank: 18, previousFifaRank: 18, strengthTier: 'strong',
+        headCoachId: coachId, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+      },
+      'nt:senior:country:kor': {
+        id: 'nt:senior:country:kor', countryId: 'country:kor', tier: 'senior', active: true,
+        fifaPoints: 1620, fifaRank: 22, previousFifaRank: 22, strengthTier: 'strong',
+        headCoachId: coachId, assistantCoachId: null, squadPlayerIds: [], form: [], honors: [],
+      },
+    };
+    game.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: { [afcComp.id]: { A: ['nt:senior:country:jpn', 'nt:senior:country:kor'] } },
+      qualifierRound1Groups: { [afcComp.id]: { A: ['nt:senior:country:jpn', 'nt:senior:country:kor'] } },
+      qualifierStage: { [afcComp.id]: 'playoff' },
+      qualifierDirectQualified: {},
+      qualifierPlayoffCandidate: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    season.fixtures.push(makeFixture({
+      id: 'fixture:wcq-afc-w23-playoff',
+      seasonId: season.id,
+      competitionId: afcComp.id,
+      week: 23,
+      round: 1,
+      date: '2026-03-04',
+      homeClubId: 'nt:senior:country:jpn',
+      awayClubId: 'nt:senior:country:kor',
+      stage: 'playoff',
+      leg: null,
+      wcqRound: 2,
+      isInternational: true,
+      isNeutralVenue: true,
+    }));
+
+    advanceWeek(game);
+
+    expect(game.nationalTeams['nt:senior:country:jpn'].squadPlayerIds.length).toBeGreaterThanOrEqual(11);
+    expect(season.fixtures[0].status).toBe('completed');
+    expect(game.internationalCycle.qualifierStage?.[afcComp.id]).toBe('complete');
+    expect(game.internationalCycle.qualifierPlayoffCandidate?.AFC).toBeDefined();
+  });
+
   it('is deterministic', () => {
     const a = makeMiniGame();
     const b = structuredClone(a);

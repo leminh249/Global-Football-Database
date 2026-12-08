@@ -16,10 +16,19 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
 
   if (fixture.stage === null || fixture.stage === 'league_phase' || fixture.stage === 'group_stage') {
     const wcqStage = state.internationalCycle?.qualifierStage?.[fixture.competitionId];
-    const skipArchivedWcqRound1 =
-      fixture.wcqRound === 1
-      && (wcqStage === 'round2' || wcqStage === 'playoff' || wcqStage === 'complete');
-    const current = skipArchivedWcqRound1 ? undefined : season.standings[fixture.competitionId];
+    const hasSecondGroupStage = Boolean(
+      state.internationalCycle?.qualifierRound2Groups?.[fixture.competitionId]
+      && Object.keys(state.internationalCycle.qualifierRound2Groups[fixture.competitionId]).length > 0,
+    );
+    const skipArchivedWcqGroup =
+      fixture.wcqRound !== undefined
+      && (
+        wcqStage === 'playoff'
+        || wcqStage === 'complete'
+        || (fixture.wcqRound === 1 && (wcqStage === 'round2' || wcqStage === 'round3'))
+        || (fixture.wcqRound === 2 && wcqStage === 'round3' && hasSecondGroupStage)
+      );
+    const current = skipArchivedWcqGroup ? undefined : season.standings[fixture.competitionId];
     if (current) {
       let updated = 0;
       for (let i = 0; i < current.length; i += 1) {
