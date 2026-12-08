@@ -1419,4 +1419,152 @@ describe('sim/international/qualifiers & friendlies', () => {
       prevHosts = new Set(nextHosts);
     }
   });
+
+  it('initializes 2022 preliminary knockouts and Wikipedia group structures for all 211 nations in full 2030 cycle', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    // Fix a non-CONCACAF host (Brazil) to verify exact 0-CONCACAF-host 30-team 6x5 R1 + Top-5 bye
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: 'nt:senior:country:bra',
+      worldCupHostIds: ['nt:senior:country:bra'],
+      lastHostConfederationIndex: 1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    initializeWorldCupQualifiersForSeason(state, season, createRng('init-2022-full-2030'));
+    const cycle = state.internationalCycle!;
+
+    // AFC (46): R1 prelim = 6 two-legged ties (12 fixtures in W4) + 34 byes
+    expect(cycle.qualifierStage?.['competition:wcq-afc']).toBe('preliminary');
+    const afcPrelim = season.fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'preliminary');
+    expect(afcPrelim).toHaveLength(12);
+    expect(afcPrelim.every((f) => f.week === 4 && f.wcqRound === 1)).toBe(true);
+    expect(cycle.qualifierByeTeams?.['competition:wcq-afc']).toHaveLength(34);
+
+    // CAF (54): R1 prelim = 14 two-legged ties (28 fixtures in W4) + 26 byes
+    expect(cycle.qualifierStage?.['competition:wcq-caf']).toBe('preliminary');
+    const cafPrelim = season.fixtures.filter((f) => f.competitionId === 'competition:wcq-caf' && f.stage === 'preliminary');
+    expect(cafPrelim).toHaveLength(28);
+    expect(cycle.qualifierByeTeams?.['competition:wcq-caf']).toHaveLength(26);
+
+    // OFC (11): R1 prelim = 3 two-legged ties (6 fixtures in W4) + 5 byes
+    expect(cycle.qualifierStage?.['competition:wcq-ofc']).toBe('preliminary');
+    const ofcPrelim = season.fixtures.filter((f) => f.competitionId === 'competition:wcq-ofc' && f.stage === 'preliminary');
+    expect(ofcPrelim).toHaveLength(6);
+    expect(cycle.qualifierByeTeams?.['competition:wcq-ofc']).toHaveLength(5);
+
+    // UEFA (55): 10 groups (5x5 + 5x6)
+    expect(cycle.qualifierStage?.['competition:wcq-uefa']).toBe('round1');
+    const uefaGroups = cycle.qualifierRound1Groups?.['competition:wcq-uefa'] ?? {};
+    expect(Object.keys(uefaGroups)).toHaveLength(10);
+    const uefaSizes = Object.values(uefaGroups).map((g) => g.length).sort((a, b) => a - b);
+    expect(uefaSizes).toEqual([5, 5, 5, 5, 5, 6, 6, 6, 6, 6]);
+
+    // CONMEBOL (10): 1 group of 10
+    expect(cycle.qualifierStage?.['competition:wcq-conmebol']).toBe('round1');
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-conmebol'] ?? {})).toHaveLength(1);
+    expect(cycle.qualifierRound1Groups?.['competition:wcq-conmebol']?.A).toHaveLength(10);
+
+    // CONCACAF (35): Top-5 bye + 6 groups of 5 (30 teams), single RR
+    expect(cycle.qualifierStage?.['competition:wcq-concacaf']).toBe('round1');
+    expect(cycle.qualifierByeTeams?.['competition:wcq-concacaf']).toHaveLength(5);
+    const concGroups = cycle.qualifierRound1Groups?.['competition:wcq-concacaf'] ?? {};
+    expect(Object.keys(concGroups)).toHaveLength(6);
+    expect(Object.values(concGroups).every((g) => g.length === 5)).toBe(true);
+  });
+
+  it('excludes CONCACAF co-hosts from full-cycle WCQ so Top-5 non-hosts get Octagonal byes and hosts keep Gold Cup credit', () => {
+    const state = makeQualifiersState(2027);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    const coHosts = ['nt:senior:country:usa', 'nt:senior:country:mex', 'nt:senior:country:can'];
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: coHosts[0],
+      worldCupHostIds: coHosts,
+      lastHostConfederationIndex: 2,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    initializeWorldCupQualifiersForSeason(state, season, createRng('concacaf-3-hosts-2030'));
+    const cycle = state.internationalCycle!;
+    const byes = cycle.qualifierByeTeams?.['competition:wcq-concacaf'] ?? [];
+    const r1Teams = Object.values(cycle.qualifierRound1Groups?.['competition:wcq-concacaf'] ?? {}).flat();
+    expect(byes).toHaveLength(5);
+    expect(r1Teams).toHaveLength(27);
+    for (const host of coHosts) {
+      expect(byes).not.toContain(host);
+      expect(r1Teams).not.toContain(host);
+    }
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-concacaf'] ?? {})).toHaveLength(6);
+  });
+
+  it('uses Wikipedia 2022 group layouts and preliminary rounds even in compressed 2025/26 inaugural season', () => {
+    const state = makeQualifiersState(2025);
+    for (const nt of Object.values(state.nationalTeams!)) {
+      if (nt.tier === 'senior') nt.active = true;
+    }
+    const season = state.seasons[0];
+    initializeWorldCupQualifiersForSeason(state, season, createRng('compressed-wiki-2025'));
+    const cycle = state.internationalCycle!;
+
+    // UEFA: 10 groups (5x5 + 5x6), single RR (5 matchdays)
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-uefa'] ?? {})).toHaveLength(10);
+    // CONMEBOL: 1 group of 10, 6 matchdays (30 fixtures across W4, W8, W14)
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-conmebol'] ?? {})).toHaveLength(1);
+    expect(cycle.qualifierRound1Groups?.['competition:wcq-conmebol']?.A).toHaveLength(10);
+    const conmebolFixtures = season.fixtures.filter((f) => f.competitionId === 'competition:wcq-conmebol');
+    expect(conmebolFixtures).toHaveLength(30);
+    // CONCACAF: 6 groups (A-F)
+    expect(Object.keys(cycle.qualifierRound1Groups?.['competition:wcq-concacaf'] ?? {})).toHaveLength(6);
+    // AFC, CAF, OFC start in R1 preliminary knockouts (6, 14, 3 two-legged ties)
+    expect(cycle.qualifierStage?.['competition:wcq-afc']).toBe('preliminary');
+    expect(cycle.qualifierStage?.['competition:wcq-caf']).toBe('preliminary');
+    expect(cycle.qualifierStage?.['competition:wcq-ofc']).toBe('preliminary');
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'preliminary')).toHaveLength(12);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:wcq-caf' && f.stage === 'preliminary')).toHaveLength(28);
+    expect(season.fixtures.filter((f) => f.competitionId === 'competition:wcq-ofc' && f.stage === 'preliminary')).toHaveLength(6);
+  });
+
+  it('guarantees exactly 32 total World Cup berths for every 1-4 co-host configuration including multi-OFC overflow', () => {
+    const confs: Confederation[] = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'];
+    const totalBerths = (counts: Map<Confederation, number>, primaryHostConf?: Confederation) => {
+      const hostTotal = [...counts.values()].reduce((a, b) => a + b, 0);
+      const directTotal = confs.reduce(
+        (sum, conf) => sum + getConfederationDirectSlots(conf, counts, primaryHostConf),
+        0,
+      );
+      return hostTotal + directTotal + 2;
+    };
+
+    // 4 co-hosts in CONCACAF (direct drops 3 -> 0)
+    const fourConcacaf = new Map<Confederation, number>([['CONCACAF', 4]]);
+    expect(getConfederationDirectSlots('CONCACAF', fourConcacaf, 'CONCACAF')).toBe(0);
+    expect(totalBerths(fourConcacaf, 'CONCACAF')).toBe(32);
+
+    // 4 co-hosts in AFC (direct drops 4 -> 1)
+    const fourAfc = new Map<Confederation, number>([['AFC', 4]]);
+    expect(getConfederationDirectSlots('AFC', fourAfc, 'AFC')).toBe(1);
+    expect(totalBerths(fourAfc, 'AFC')).toBe(32);
+
+    // 2 co-hosts in OFC (direct is 0 -> overflow deducted from UEFA so total stays 32)
+    const twoOfc = new Map<Confederation, number>([['OFC', 2]]);
+    expect(getConfederationDirectSlots('OFC', twoOfc, 'OFC')).toBe(0);
+    expect(getConfederationDirectSlots('UEFA', twoOfc, 'OFC')).toBe(12);
+    expect(totalBerths(twoOfc, 'OFC')).toBe(32);
+  });
 });
