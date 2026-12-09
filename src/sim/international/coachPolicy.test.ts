@@ -46,4 +46,15 @@ describe('sim/international/coachPolicy', () => {
     const eng = weights.find((w) => w.value === 'country:eng')?.weight ?? 0;
     expect(kor).toBeGreaterThan(eng);
   });
+
+  it.each(['country:vie', 'country:tha', 'country:idn'])(
+    'includes regional and international sources for %s U20 staff',
+    (countryId) => {
+      const team = teamFor(countryId, countries[countryId].fifaRank ?? 211);
+      const origins = foreignCoachSourceWeights({ ...team, tier: 'u20' }, countries, namePools)
+        .map((candidate) => candidate.value);
+      expect(origins).toEqual(expect.arrayContaining(['country:kor', 'country:jpn', 'country:esp', 'country:bra']));
+      expect(origins).not.toContain(countryId);
+    },
+  );
 });

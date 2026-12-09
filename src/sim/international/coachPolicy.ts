@@ -111,6 +111,9 @@ export function foreignCoachSourceWeights(
   const allowed = policy.preferredForeignCountries
     ? new Set<string>(policy.preferredForeignCountries)
     : null;
+  if (allowed && team.tier === 'u20') {
+    for (const countryId of ELITE_COACHING_NATIONS) allowed.add(countryId);
+  }
   return base
     .filter((candidate) => !allowed || allowed.has(candidate.value))
     .map((candidate) => ({ ...candidate, weight: allowed ? candidate.weight * 8 : candidate.weight }));
