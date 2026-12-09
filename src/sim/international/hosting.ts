@@ -178,6 +178,22 @@ export const HOSTING_REQUIREMENTS: Readonly<Record<string, HostingRequirementSpe
     allowedHostCounts: [1, 2, 3, 4],
     allowCrossConfederation: true,
   },
+  'competition:fifa-club-world-cup': {
+    venuePoolMin: 8,
+    venuePoolMax: 12,
+    capacityTiers: [
+      { minCapacity: 65_000, minCount: 1 },
+      { minCapacity: 20_000, minCount: 8 },
+    ],
+    marqueeMinCapacity: 65_000,
+    semiFinalMinCapacity: 50_000,
+    minStadiumsPerCoHost: 2,
+    baseMatchMinCapacity: 20_000,
+    minDevScoreSolo: 44,
+    minDevScoreCoHost: 26,
+    allowedHostCounts: [1, 2, 3, 4],
+    allowCrossConfederation: true,
+  },
   'competition:fifa-u20-world-cup': {
     venuePoolMin: 6,
     venuePoolMax: 10,
@@ -915,7 +931,11 @@ export function selectQualifiedTournamentHosts(
             devScoreByCountry,
             options?.targetConfederation,
           );
-          const orderedCountryIds = orderedIds.map((id) => state.nationalTeams![id].countryId);
+          const comboById = new Map(combo.map((t) => [t.id, t]));
+          const orderedTeams = orderedIds
+            .map((id) => comboById.get(id) ?? state.nationalTeams?.[id])
+            .filter((t): t is NationalTeam => Boolean(t));
+          const orderedCountryIds = orderedTeams.map((t) => t.countryId);
           const check = evaluateBidEligibility(state, orderedCountryIds, spec, {
             competitionId,
             infra,
@@ -927,7 +947,7 @@ export function selectQualifiedTournamentHosts(
           const confs = new Set(orderedCountryIds.map((cid) => state.countries[cid]?.confederation));
           const cohesionBonus = confs.size === 1 ? 1.15 : 1.0;
           validBids.push({
-            value: orderedIds.map((id) => state.nationalTeams![id]),
+            value: orderedTeams,
             weight: Math.max(1, check.avgDevScore * cohesionBonus),
           });
         }

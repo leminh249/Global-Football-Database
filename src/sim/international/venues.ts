@@ -171,8 +171,8 @@ export function selectTournamentVenuePool(
   const perHostFallback = new Map<NationalTeamId, HostStadiumVenue[]>();
 
   for (const hostId of hosts) {
-    const nt = state.nationalTeams?.[hostId];
-    if (!nt) {
+    const countryId = state.nationalTeams?.[hostId]?.countryId ?? state.clubs?.[hostId]?.countryId;
+    if (!countryId) {
       const synth: HostStadiumVenue = {
         hostId,
         countryId: hostId,
@@ -185,12 +185,12 @@ export function selectTournamentVenuePool(
       continue;
     }
 
-    const fullPool = getCountryStadiumPool(state, nt.countryId);
+    const fullPool = getCountryStadiumPool(state, countryId);
     if (fullPool.length === 0) {
-      const fallbackVenue = deriveNationalTeamVenue(state, nt.countryId);
+      const fallbackVenue = deriveNationalTeamVenue(state, countryId);
       const synth: HostStadiumVenue = {
         hostId,
-        countryId: nt.countryId,
+        countryId,
         stadium: fallbackVenue.stadium,
         city: fallbackVenue.city,
         capacity: 0,
@@ -272,8 +272,8 @@ export function pickFixtureVenue(
     const venueHostId = pickVenueHost(hosts, home, away, rng);
     if (!venueHostId) return null;
 
-    const host = state.nationalTeams?.[venueHostId];
-    if (!host) {
+    const countryId = state.nationalTeams?.[venueHostId]?.countryId ?? state.clubs?.[venueHostId]?.countryId;
+    if (!countryId) {
       return {
         venueHostId,
         venueStadium: `${venueHostId} National Stadium`,
@@ -281,7 +281,7 @@ export function pickFixtureVenue(
       };
     }
 
-    const venues = deriveCountryVenues(state, host.countryId);
+    const venues = deriveCountryVenues(state, countryId);
     const picked = rng.pick(venues);
     return {
       venueHostId,

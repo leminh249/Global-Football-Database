@@ -7,7 +7,15 @@ import { makeFixture } from '../../test/fixtures';
 import { loadClubs, loadCountries } from '../../data/seedData';
 import { makePlayer, makeReferee } from '../../test/fixtures';
 import { applyMatchResult } from '../season/apply';
-import { advanceClubWorldCup, CLUB_WORLD_CUP, initializeClubWorldCup, registerClubWorldCup } from './clubWorldCup';
+import {
+  advanceClubWorldCup,
+  CLUB_WORLD_CUP,
+  getClubWorldCupConfederationSlots,
+  initializeClubWorldCup,
+  registerClubWorldCup,
+  selectClubWorldCupHostCountries,
+} from './clubWorldCup';
+import { getHostingRequirementSpec } from '../international/hosting';
 
 function world(year = 2028) {
   const season = makeSeason({ year, fixtures: [], competitionClubs: {}, standings: {}, phase: 'offseason' });
@@ -130,5 +138,120 @@ describe('Club World Cup', () => {
     state.seasons[0].year = 2028;
     initializeClubWorldCup(state, state.seasons[0], createRng('cwc'));
     expect(state.seasons[0].competitionClubs[CLUB_WORLD_CUP]).toBeUndefined();
+  });
+
+  it('elects 1-4 strong random host nations (not hardcoded USA or weak nations), picks strong domestic host clubs, balances 32 clubs, and uses multi-stadium venues', () => {
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const spec = getHostingRequirementSpec(CLUB_WORLD_CUP);
+    expect(spec.allowedHostCounts).toEqual([1, 2, 3, 4]);
+
+    const seenHostSets = new Set<string>();
+    const seenHostCounts = new Set<number>();
+    const weakNations = new Set(['country:aia', 'country:aru', 'country:smr', 'country:gib', 'country:asa', 'country:vgb']);
+
+    for (let i = 0; i < 20; i += 1) {
+      const season = makeSeason({ year: 2024, fixtures: [], competitionClubs: {}, standings: {}, phase: 'offseason' });
+      const state = makeGameState({ seasons: [season], currentSeasonId: season.id, countries, clubs });
+      initializeClubWorldCup(state, season, createRng(`cwc-real-2025-${i}`));
+
+      const hosts = season.tournamentHosts?.[CLUB_WORLD_CUP] ?? [];
+      expect(hosts.length).toBeGreaterThanOrEqual(1);
+      expect(hosts.length).toBeLessThanOrEqual(4);
+      seenHostCounts.add(hosts.length);
+
+      const hostCountries = hosts.map((id) => state.clubs[id].countryId);
+      seenHostSets.add([...hostCountries].sort().join('+'));
+      expect(new Set(hostCountries).size).toBe(hosts.length);
+
+      for (const hostId of hosts) {
+        const club = state.clubs[hostId];
+        expect(weakNations.has(club.countryId)).toBe(false);
+        expect(club.tier).toBe(1);
+        expect(club.reputation).toBeGreaterThanOrEqual(65);
+      }
+
+      const participants = season.competitionClubs[CLUB_WORLD_CUP] ?? [];
+      expect(participants).toHaveLength(32);
+      expect(new Set(participants).size).toBe(32);
+
+      // Every host club is placed in a distinct group in Pot 1
+      const draw = season.tournamentDraws![CLUB_WORLD_CUP];
+      expect(draw.hosts).toEqual(hosts);
+      const hostGroups = new Set<string>();
+      for (const hostId of hosts) {
+        expect(draw.pots![0]).toContain(hostId);
+        const groupKey = Object.entries(draw.groups).find(([, members]) => members.includes(hostId))?.[0];
+        expect(groupKey).toBeDefined();
+        hostGroups.add(groupKey!);
+      }
+      expect(hostGroups.size).toBe(hosts.length);
+
+      // Multi-stadium venue pool across host country/countries
+      const stadiums = new Set(season.fixtures.map((f) => f.venueStadium).filter(Boolean));
+      expect(stadiums.size).toBeGreaterThanOrEqual(4);
+    }
+
+    // Must not hardcode USA across all seeds; should produce variety in host countries & 1-4 host counts
+    expect(seenHostSets.size).toBeGreaterThan(3);
+    expect(seenHostCounts.size).toBeGreaterThan(1);
+  });
+
+  it('picks the current season Tier-1 domestic champion for each host nation and avoids consecutive repeat hosts', () => {
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const season2024 = makeSeason({ id: 'season:2024-25', year: 2024, fixtures: [], competitionClubs: {}, standings: {}, phase: 'offseason' });
+    const state = makeGameState({ seasons: [season2024], currentSeasonId: season2024.id, countries, clubs });
+
+    const firstHostCountries = selectClubWorldCupHostCountries(state, season2024, createRng('cwc-champ-test'));
+    expect(firstHostCountries.length).toBeGreaterThanOrEqual(1);
+
+    // Register Tier-1 domestic league + champion for the first elected host country
+    const firstCountry = firstHostCountries[0];
+    const countryTier1Clubs = Object.values(clubs)
+      .filter((c) => c.countryId === firstCountry && c.tier === 1)
+      .sort((a, b) => b.reputation - a.reputation);
+    const championClub = countryTier1Clubs[Math.min(1, countryTier1Clubs.length - 1)];
+    const leagueId = championClub.competitionId;
+    state.competitions[leagueId] = {
+      id: leagueId,
+      name: 'Top League',
+      shortName: 'Top',
+      type: 'league',
+      countryId: firstCountry,
+      tier: 1,
+      logo: null,
+      teamCount: countryTier1Clubs.length,
+      format: 'league',
+    };
+    season2024.standings[leagueId] = [
+      { competitionId: leagueId, clubId: championClub.id, played: 38, won: 30, drawn: 5, lost: 3, goalsFor: 80, goalsAgainst: 20, points: 95, form: [] },
+      ...countryTier1Clubs
+        .filter((c) => c.id !== championClub.id)
+        .map((c) => ({ competitionId: leagueId, clubId: c.id, played: 38, won: 10, drawn: 10, lost: 18, goalsFor: 40, goalsAgainst: 55, points: 40, form: [] })),
+    ];
+
+    initializeClubWorldCup(state, season2024, createRng('cwc-champ-test'));
+    expect(season2024.tournamentHosts![CLUB_WORLD_CUP]).toContain(championClub.id);
+
+    // Next edition (2029) avoids repeating the exact same solo/primary host when alternatives exist
+    const season2028 = makeSeason({ id: 'season:2028-29', year: 2028, fixtures: [], competitionClubs: {}, standings: {}, phase: 'offseason' });
+    state.seasons.push(season2028);
+    state.currentSeasonId = season2028.id;
+    const nextHosts = selectClubWorldCupHostCountries(state, season2028, createRng('cwc-next-2029'));
+    expect(nextHosts.some((c) => firstHostCountries.includes(c))).toBe(false);
+  });
+
+  it('balances confederation quotas to strictly 32 clubs for any 1-4 host configuration', () => {
+    const fourUefa = new Map<Confederation, number>([['UEFA', 4]]);
+    const slotsUefa = getClubWorldCupConfederationSlots(fourUefa, 'UEFA');
+    expect(slotsUefa.UEFA).toBe(9);
+    expect(Object.values(slotsUefa).reduce((a, b) => a + b, 0) + 4).toBe(32);
+
+    const crossConf = new Map<Confederation, number>([['UEFA', 2], ['CAF', 1]]);
+    const slotsCross = getClubWorldCupConfederationSlots(crossConf, 'UEFA');
+    expect(slotsCross.UEFA).toBe(11);
+    expect(slotsCross.CAF).toBe(3);
+    expect(Object.values(slotsCross).reduce((a, b) => a + b, 0) + 3).toBe(32);
   });
 });
