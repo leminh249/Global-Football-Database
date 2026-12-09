@@ -47,9 +47,37 @@ export function drawYouthGroups(
   }
 
   const groups: Record<string, ClubId[]> = {};
+  const leagueOf = (id: ClubId) => state.clubs[id].competitionId;
+  const remaining = new Map<CompetitionId, number>();
+  for (const id of clubIds) {
+    const league = leagueOf(id);
+    remaining.set(league, (remaining.get(league) ?? 0) + 1);
+  }
   for (let g = 0; g < groupCount; g++) {
-    const letter = GROUP_LETTERS[g];
-    groups[letter] = [pots[0][g], pots[1][g], pots[2][g], pots[3][g]];
+    // A league with one club per remaining group needs a place in this group.
+    const required = [...remaining].filter(([, count]) => count === groupCount - g);
+    const group: ClubId[] = [];
+    const leagues = new Set<CompetitionId>();
+    function fill(pot: number): boolean {
+      if (pot === pots.length) return required.every(([league]) => leagues.has(league));
+      for (const id of pots[pot]) {
+        const league = leagueOf(id);
+        if (leagues.has(league)) continue;
+        group.push(id);
+        leagues.add(league);
+        if (fill(pot + 1)) return true;
+        group.pop();
+        leagues.delete(league);
+      }
+      return false;
+    }
+    if (!fill(0)) throw new Error('Cannot draw Youth League groups from these domestic leagues');
+    group.forEach((id, pot) => {
+      pots[pot].splice(pots[pot].indexOf(id), 1);
+      const league = leagueOf(id);
+      remaining.set(league, remaining.get(league)! - 1);
+    });
+    groups[GROUP_LETTERS[g]] = group;
   }
 
   return groups;
@@ -287,7 +315,7 @@ export function buildRankedYouthSlotTable(
   const packages = CONFEDERATION_YOUTH_SLOT_PACKAGES[config.confederation];
   const slotTable: Record<CompetitionId, number> = {};
   const capacity = (leagueId: CompetitionId) => (
-    leagueClubCounts ? (leagueClubCounts.get(leagueId) ?? 0) : Infinity
+    Math.min(config.youthClubCount / 4, leagueClubCounts?.get(leagueId) ?? (leagueClubCounts ? 0 : Infinity))
   );
 
   rankedLeagueIds.forEach((leagueId, index) => {
@@ -400,8 +428,12 @@ export function selectConfederationYouthClubs(
           const championClub = state.clubs[defendingChampion];
           if (championClub && config.countries.includes(championClub.countryId)) {
             selected.sort((a, b) => (state.clubs[a]?.reputation ?? 0) - (state.clubs[b]?.reputation ?? 0));
-            const replaced = selected.shift()!;
-            selectedSet.delete(replaced);
+            const sameLeague = selected.filter((id) => state.clubs[id].competitionId === championClub.competitionId);
+            const replaced = sameLeague.length >= count / 4 ? sameLeague[0] : selected[0];
+            if (replaced && (selected.length >= count || sameLeague.length >= count / 4)) {
+              selected.splice(selected.indexOf(replaced), 1);
+              selectedSet.delete(replaced);
+            }
             selected.push(defendingChampion);
             selectedSet.add(defendingChampion);
           }
@@ -419,6 +451,7 @@ export function selectConfederationYouthClubs(
 
     for (const club of pool) {
       if (selected.length >= count) break;
+      if (selected.filter((id) => state.clubs[id].competitionId === club.competitionId).length >= count / 4) continue;
       selected.push(club.id);
       selectedSet.add(club.id);
     }

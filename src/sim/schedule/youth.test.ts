@@ -30,10 +30,13 @@ describe('UEFA Youth League Scheduling and Simulation', () => {
     const groups = new Set(standings.map((s) => s.group));
     expect([...groups].sort()).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']);
 
-    // Check each group has 4 clubs
-    for (const group of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']) {
-      const inGroup = standings.filter((s) => s.group === group);
-      expect(inGroup).toHaveLength(4);
+    for (const { youthLeague } of CONFEDERATION_PYRAMIDS) {
+      const rows = season.standings[youthLeague];
+      for (const group of groups) {
+        const inGroup = rows.filter((s) => s.group === group);
+        expect(inGroup).toHaveLength(4);
+        expect(new Set(inGroup.map((s) => game.clubs[s.clubId].competitionId)).size).toBe(4);
+      }
     }
   });
 
