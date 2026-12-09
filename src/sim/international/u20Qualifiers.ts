@@ -16,6 +16,7 @@ import { generateRoundRobin } from '../schedule/roundRobin';
 import {
   getSummerTournamentsForYear,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
+  U20_WORLD_CUP_SLOTS,
   U20Q_COMPETITION_BY_CONFEDERATION,
 } from './competitions';
 import {
@@ -40,6 +41,26 @@ const U20Q_CONFEDERATION_BY_COMPETITION = Object.fromEntries(
 
 export function isU20QualifierCompetition(competitionId: CompetitionId): boolean {
   return Boolean(U20Q_CONFEDERATION_BY_COMPETITION[competitionId]);
+}
+
+/**
+ * In worlds starting on an odd-summer U-20 World Cup season (2022/23 -> Summer 2023),
+ * no prior even-summer U-20 continental championships occurred, so the 6 `u20q-*`
+ * competitions qualify teams directly for the 48-team FIFA U-20 World Cup.
+ */
+export function isInauguralU20WcQualifierSeason(state: GameState, season: Season): boolean {
+  const startYear = state.seasons[0]?.year ?? season.year;
+  return (season.year + 1) % 2 === 1 && season.year <= 2022 && season.year === startYear;
+}
+
+function getInauguralU20WcConfHosts(
+  state: GameState,
+  season: Season,
+  conf: Confederation,
+): NationalTeamId[] {
+  return (season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? []).filter(
+    (id) => state.nationalTeams?.[id]?.active && state.countries[state.nationalTeams[id].countryId]?.confederation === conf,
+  );
 }
 
 function getActiveU20ForConfederation(state: GameState, conf: Confederation): NationalTeam[] {
@@ -174,11 +195,15 @@ export function selectContinentalU20Hosts(
 }
 
 export function getU20QualifierTargetSlots(
-  _state: GameState,
+  state: GameState,
   season: Season,
   conf: Confederation,
 ): number {
   const summerYear = season.year + 1;
+  if (isInauguralU20WcQualifierSeason(state, season)) {
+    const hosts = getInauguralU20WcConfHosts(state, season, conf);
+    return Math.max(0, U20_WORLD_CUP_SLOTS[conf] - hosts.length);
+  }
   if (summerYear % 2 !== 0) return 0;
   const targetTeams = getContinentalTargetTeams(conf, summerYear);
   const finalsCompId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
@@ -217,12 +242,14 @@ export function initializeU20QualifiersForSeason(
   rng: Rng,
 ): void {
   const summerYear = season.year + 1;
-  if (summerYear % 2 !== 0) return;
+  const inaugural = isInauguralU20WcQualifierSeason(state, season);
+  if (summerYear % 2 !== 0 && !inaugural) return;
   if (!state.nationalTeams) return;
   // Mid-season pre-update saves past Week 4 skip initializing past-week U-20 qualifiers.
   if (season.phase !== 'regular' || season.currentWeek > 4) return;
 
   const cycle = ensureCycleU20Map(state, summerYear);
+  cycle.u20Qualifiers = cycle.u20Qualifiers ?? {};
   season.tournamentHosts = season.tournamentHosts ?? {};
   const slots = getBreakSlots();
   const existingFixtureIds = new Set(season.fixtures.map((f) => f.id));
@@ -230,34 +257,40 @@ export function initializeU20QualifiersForSeason(
   for (const conf of CONFEDERATIONS) {
     const qCompId = U20Q_COMPETITION_BY_CONFEDERATION[conf];
     const finalsCompId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
-    if (!state.competitions[qCompId] || !state.competitions[finalsCompId]) continue;
+    if (!state.competitions[qCompId]) continue;
+    if (!inaugural && !state.competitions[finalsCompId]) continue;
 
     // Idempotent: skip if already scheduled or resolved for this season.
     const qualKey = `${conf}:${summerYear}`;
-    if (
-      season.fixtures.some((f) => f.competitionId === qCompId)
-      || (cycle.u20ContinentalQualifiers?.[qualKey]?.length ?? 0) > 0
-    ) {
+    const alreadyLocked = inaugural
+      ? (cycle.u20Qualifiers?.[qualKey]?.length ?? 0) > 0
+      : (cycle.u20ContinentalQualifiers?.[qualKey]?.length ?? 0) > 0;
+    if (season.fixtures.some((f) => f.competitionId === qCompId) || alreadyLocked) {
       continue;
     }
 
     const activeConf = getActiveU20ForConfederation(state, conf);
     if (activeConf.length < 4) continue;
 
-    const targetTeams = getContinentalTargetTeams(conf, summerYear);
+    const targetTeams = inaugural ? U20_WORLD_CUP_SLOTS[conf] : getContinentalTargetTeams(conf, summerYear);
 
-    let hosts = season.tournamentHosts[finalsCompId]?.filter(
-      (id) => state.nationalTeams?.[id]?.active && state.countries[state.nationalTeams[id].countryId]?.confederation === conf,
-    );
-    if (!hosts || hosts.length === 0) {
-      hosts = selectContinentalU20Hosts(
-        state,
-        conf,
-        activeConf,
-        targetTeams,
-        createRng(`${state.seed}:${season.id}:${finalsCompId}:hosts`),
-      );
-      if (hosts.length > 0) season.tournamentHosts[finalsCompId] = hosts;
+    let hosts: NationalTeamId[];
+    if (inaugural) {
+      hosts = getInauguralU20WcConfHosts(state, season, conf);
+    } else {
+      hosts = season.tournamentHosts[finalsCompId]?.filter(
+        (id) => state.nationalTeams?.[id]?.active && state.countries[state.nationalTeams[id].countryId]?.confederation === conf,
+      ) ?? [];
+      if (hosts.length === 0) {
+        hosts = selectContinentalU20Hosts(
+          state,
+          conf,
+          activeConf,
+          targetTeams,
+          createRng(`${state.seed}:${season.id}:${finalsCompId}:hosts`),
+        );
+        if (hosts.length > 0) season.tournamentHosts[finalsCompId] = hosts;
+      }
     }
 
     const hostSet = new Set(hosts);
@@ -265,13 +298,15 @@ export function initializeU20QualifiersForSeason(
     const slotsNeeded = Math.max(0, targetTeams - hosts.length);
 
     if (nonHosts.length <= slotsNeeded) {
-      cycle.u20ContinentalQualifiers![qualKey] = [...hosts, ...nonHosts].slice(0, targetTeams);
+      const locked = [...hosts, ...nonHosts].slice(0, targetTeams);
+      if (inaugural) cycle.u20Qualifiers![qualKey] = locked;
+      else cycle.u20ContinentalQualifiers![qualKey] = locked;
       season.continentalStages[qCompId] = 'complete';
       continue;
     }
 
-    // OFC: only the weakest excess teams contest the final berth; stronger teams receive direct byes.
-    if (conf === 'OFC') {
+    // OFC continental finals: only the weakest excess teams contest the final berth; stronger teams receive direct byes.
+    if (!inaugural && conf === 'OFC') {
       const excess = nonHosts.length - slotsNeeded;
       const prelimCount = excess + 1;
       const prelimTeams = nonHosts.slice(nonHosts.length - prelimCount);
@@ -366,10 +401,12 @@ export function initializeU20QualifiersForSeason(
       continue;
     }
 
-    // UEFA, AFC, CAF, CONCACAF, CONMEBOL: seeded pot groups, single round-robin (<= 5 matchdays).
+    // UEFA, AFC, CAF, CONCACAF, CONMEBOL (and inaugural OFC): seeded pot groups, single round-robin (<= 5 matchdays).
     const groupCount = conf === 'CONMEBOL'
       ? Math.min(2, Math.max(1, Math.floor(nonHosts.length / 3)))
-      : Math.min(10, Math.max(2, Math.ceil(nonHosts.length / 5)));
+      : conf === 'OFC'
+        ? Math.min(2, Math.max(1, Math.floor(nonHosts.length / 4)))
+        : Math.min(10, Math.max(2, Math.ceil(nonHosts.length / 5)));
     const groups = partitionSeededGroups(
       nonHosts,
       groupCount,
@@ -428,28 +465,35 @@ export function advanceU20Qualifiers(
   _completedWeek: number,
 ): void {
   const summerYear = season.year + 1;
-  if (summerYear % 2 !== 0 || !state.nationalTeams) return;
+  const inaugural = isInauguralU20WcQualifierSeason(state, season);
+  if ((summerYear % 2 !== 0 && !inaugural) || !state.nationalTeams) return;
 
   const cycle = ensureCycleU20Map(state, summerYear);
+  cycle.u20Qualifiers = cycle.u20Qualifiers ?? {};
 
   for (const conf of CONFEDERATIONS) {
     const qCompId = U20Q_COMPETITION_BY_CONFEDERATION[conf];
     const finalsCompId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
     const qualKey = `${conf}:${summerYear}`;
-    if ((cycle.u20ContinentalQualifiers?.[qualKey]?.length ?? 0) > 0) continue;
+    const alreadyLocked = inaugural
+      ? (cycle.u20Qualifiers?.[qualKey]?.length ?? 0) > 0
+      : (cycle.u20ContinentalQualifiers?.[qualKey]?.length ?? 0) > 0;
+    if (alreadyLocked) continue;
 
     const compFixtures = season.fixtures.filter((f) => f.competitionId === qCompId);
     if (compFixtures.length === 0) continue;
     if (compFixtures.some((f) => f.status !== 'completed')) continue;
 
-    const targetTeams = getContinentalTargetTeams(conf, summerYear);
-    const hosts = (season.tournamentHosts?.[finalsCompId] ?? []).filter(
-      (id) => state.nationalTeams?.[id]?.active,
-    );
+    const targetTeams = inaugural ? U20_WORLD_CUP_SLOTS[conf] : getContinentalTargetTeams(conf, summerYear);
+    const hosts = inaugural
+      ? getInauguralU20WcConfHosts(state, season, conf)
+      : (season.tournamentHosts?.[finalsCompId] ?? []).filter(
+        (id) => state.nationalTeams?.[id]?.active,
+      );
     const hostSet = new Set(hosts);
     const slotsNeeded = Math.max(0, targetTeams - hosts.length);
 
-    if (conf === 'OFC') {
+    if (!inaugural && conf === 'OFC') {
       const activeOfc = getActiveU20ForConfederation(state, 'OFC')
         .filter((t) => !hostSet.has(t.id))
         .map((t) => t.id);
@@ -479,7 +523,11 @@ export function advanceU20Qualifiers(
     const rankedNonHosts = rankTeamsByGroupTier(standings, compFixtures)
       .filter((id) => !hostSet.has(id));
     const qualified = [...hosts, ...rankedNonHosts.slice(0, slotsNeeded)].slice(0, targetTeams);
-    cycle.u20ContinentalQualifiers![qualKey] = qualified;
+    if (inaugural) {
+      cycle.u20Qualifiers![qualKey] = qualified;
+    } else {
+      cycle.u20ContinentalQualifiers![qualKey] = qualified;
+    }
     season.continentalStages[qCompId] = 'complete';
   }
 }
@@ -490,5 +538,8 @@ export function getU20QualifierQualifiedTeams(
   conf: Confederation,
 ): NationalTeamId[] {
   const summerYear = season.year + 1;
+  if (isInauguralU20WcQualifierSeason(state, season)) {
+    return state.internationalCycle?.u20Qualifiers?.[`${conf}:${summerYear}`] ?? [];
+  }
   return state.internationalCycle?.u20ContinentalQualifiers?.[`${conf}:${summerYear}`] ?? [];
 }

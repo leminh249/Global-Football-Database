@@ -52,6 +52,8 @@ export function ensureInternationalState(state: GameState): void {
       createRng(`${state.seed}:${season.id}:wcq`),
     );
   }
+  ensureSummerTournamentHosts(state, season);
+  ensureMidseasonTournamentHosts(state, season);
   initializeU20QualifiersForSeason(
     state,
     season,
@@ -62,8 +64,6 @@ export function ensureInternationalState(state: GameState): void {
     season,
     createRng(`${state.seed}:${season.id}:nations-league`),
   );
-  ensureSummerTournamentHosts(state, season);
-  ensureMidseasonTournamentHosts(state, season);
 }
 
 export function buildNationalTeamClubAdapter(
@@ -211,6 +211,7 @@ export {
   getU20QualifierQualifiedTeams,
   getU20QualifierTargetSlots,
   initializeU20QualifiersForSeason,
+  isInauguralU20WcQualifierSeason,
   isU20QualifierCompetition,
   selectContinentalU20Hosts,
 } from './u20Qualifiers';

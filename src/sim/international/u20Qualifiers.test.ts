@@ -6,15 +6,18 @@ import { createRng } from '../rng';
 import {
   INTERNATIONAL_COMPETITIONS,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
+  U20_WORLD_CUP_SLOTS,
   U20Q_COMPETITION_BY_CONFEDERATION,
 } from './competitions';
 import { ensureInternationalState } from './index';
+import { resolveU20WorldCupParticipants } from './tournaments';
 import {
   advanceU20Qualifiers,
   computeFootballDevelopmentScore,
   getU20QualifierQualifiedTeams,
   getU20QualifierTargetSlots,
   initializeU20QualifiersForSeason,
+  isInauguralU20WcQualifierSeason,
   isU20QualifierCompetition,
   selectContinentalU20Hosts,
 } from './u20Qualifiers';
@@ -366,5 +369,55 @@ describe('sim/international/u20Qualifiers', () => {
     expect(u20qFixtures).toHaveLength(0);
     // Competitions are still registered cleanly in the catalog
     expect(state.competitions['competition:u20q-afc']?.format).toBe('u20_qualifier');
+  });
+
+  it('runs inaugural 2022/23 U-20 qualifiers across all 6 confederations directly for the 48-team FIFA U-20 World Cup 2023', () => {
+    const state = buildU20World(
+      { UEFA: 54, CAF: 54, AFC: 46, CONCACAF: 35, CONMEBOL: 10, OFC: 11 },
+      2022,
+    );
+    const season = state.seasons[0];
+    expect(isInauguralU20WcQualifierSeason(state, season)).toBe(true);
+
+    // Non-inaugural even season in same world is NOT inaugural
+    const season2024 = makeSeason({ id: 'season:2024-25', year: 2024 });
+    expect(isInauguralU20WcQualifierSeason(state, season2024)).toBe(false);
+
+    ensureInternationalState(state);
+
+    const wcHosts = season.tournamentHosts?.['competition:fifa-u20-world-cup'] ?? [];
+    expect(wcHosts.length).toBeGreaterThanOrEqual(1);
+    expect(wcHosts.length).toBeLessThanOrEqual(4);
+
+    for (const conf of ['UEFA', 'CAF', 'AFC', 'CONCACAF', 'CONMEBOL', 'OFC'] as const) {
+      const qCompId = U20Q_COMPETITION_BY_CONFEDERATION[conf];
+      const qFixtures = season.fixtures.filter((f) => f.competitionId === qCompId);
+      expect(qFixtures.length, `${conf} 2022/23 U-20 Q fixtures`).toBeGreaterThan(0);
+      // Every matchday finishes strictly before Week 25 draw reveal
+      expect(qFixtures.every((f) => f.week < 25)).toBe(true);
+      const confHosts = wcHosts.filter((id) => state.countries[state.nationalTeams![id].countryId]?.confederation === conf);
+      for (const h of confHosts) {
+        expect(qFixtures.some((f) => f.homeClubId === h || f.awayClubId === h)).toBe(false);
+      }
+      expect(getU20QualifierTargetSlots(state, season, conf)).toBe(U20_WORLD_CUP_SLOTS[conf] - confHosts.length);
+
+      completeFixturesInComp(state, qCompId);
+      advanceU20Qualifiers(state, season, 14);
+
+      const qualified = getU20QualifierQualifiedTeams(state, season, conf);
+      expect(qualified).toHaveLength(U20_WORLD_CUP_SLOTS[conf]);
+      expect(new Set(qualified).size).toBe(U20_WORLD_CUP_SLOTS[conf]);
+      for (const h of confHosts) expect(qualified).toContain(h);
+      expect(state.internationalCycle?.u20Qualifiers?.[`${conf}:2023`]).toEqual(qualified);
+    }
+
+    const resolved = resolveU20WorldCupParticipants(state, 2023, createRng('u20-wc-2023'));
+    expect(resolved.participants).toHaveLength(48);
+    expect(new Set(resolved.participants).size).toBe(48);
+    for (const conf of ['UEFA', 'CAF', 'AFC', 'CONCACAF', 'CONMEBOL', 'OFC'] as const) {
+      for (const id of state.internationalCycle!.u20Qualifiers![`${conf}:2023`]) {
+        expect(resolved.participants).toContain(id);
+      }
+    }
   });
 });

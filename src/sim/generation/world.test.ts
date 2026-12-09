@@ -416,7 +416,7 @@ describe('createNewGame', () => {
         && row.form.length === 0)).toBe(true);
     }
 
-    expect(Object.keys(season.continentalStages)).toHaveLength(354);
+    expect(Object.keys(season.continentalStages)).toHaveLength(360);
     expect(season.continentalStages['competition:uefa-champions-league']).toBe('preliminary');
     expect(season.continentalStages['competition:conmebol-libertadores']).toBe('preliminary');
     expect(season.continentalStages['competition:concacaf-champions-cup']).toBe('preliminary');
