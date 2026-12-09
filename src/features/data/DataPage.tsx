@@ -520,7 +520,7 @@ export function DataPage() {
                   </div>
                   <div>
                     <dt className="text-[var(--muted)]">Season data</dt>
-                    <dd className="font-medium text-[var(--text)]">2025/26</dd>
+                    <dd className="font-medium text-[var(--text)]">{formatSeasonLabel(career?.seasons[0]?.year ?? 2022)}</dd>
                   </div>
                   <div>
                     <dt className="text-[var(--muted)]">Storage</dt>

@@ -387,8 +387,10 @@ export interface InternationalCycleState {
   qualifierDirectQualified?: Partial<Record<Confederation, NationalTeamId[]>>;
   /** Intercontinental play-off representative locked in by each confederation. */
   qualifierPlayoffCandidate?: Partial<Record<Confederation, NationalTeamId>>;
-  /** Ordered continental cup qualifiers per confederation from the latest WCQ cycle. */
+  /** Ordered continental cup qualifiers per confederation from the latest Nations League / legacy WCQ cycle. */
   continentalQualifiers?: Partial<Record<Confederation, NationalTeamId[]>>;
+  /** Ordered continental cup qualifiers keyed by `${confederation}:${nationsLeagueSeasonYear}`. */
+  continentalQualifiersByEdition?: Record<string, NationalTeamId[]>;
   /** Completed WCQ cycle snapshots keyed by World Cup year (e.g. "2026", "2030") for off-year and historical UI. */
   wcqCycleSnapshots?: Record<string, WcqCycleSnapshot>;
   playoffParticipants: NationalTeamId[];

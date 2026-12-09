@@ -10,7 +10,7 @@ export interface RefereeGenerationInput {
 
 // Referee input has no season anchor (per the plan's pinned interface), so
 // ages are relative to the game's initial season.
-const REFEREE_ANCHOR_YEAR = 2025;
+const REFEREE_ANCHOR_YEAR = 2022;
 
 export function refereeFifaRankWeight(fifaRank: number | null | undefined): number {
   if (fifaRank == null || fifaRank < 1) {

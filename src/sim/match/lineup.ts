@@ -223,9 +223,9 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
   }
 
   let captain = starters[0];
-  let bestCaptainScore = starterOveralls[0] + (2025 - Number(captain.birthDate.slice(0, 4))) * 0.1;
+  let bestCaptainScore = starterOveralls[0] + (2022 - Number(captain.birthDate.slice(0, 4))) * 0.1;
   for (let i = 1; i < starters.length; i += 1) {
-    const s = starterOveralls[i] + (2025 - Number(starters[i].birthDate.slice(0, 4))) * 0.1;
+    const s = starterOveralls[i] + (2022 - Number(starters[i].birthDate.slice(0, 4))) * 0.1;
     if (s > bestCaptainScore) {
       bestCaptainScore = s;
       captain = starters[i];

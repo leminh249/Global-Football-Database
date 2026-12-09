@@ -205,14 +205,22 @@ function cloneStandingsMap(
   return out;
 }
 
-export function buildWcqCycleSnapshot(cycle: InternationalCycleState): WcqCycleSnapshot {
+export function isCompressedWcqCycle(state: GameState, targetWorldCupYear: number): boolean {
+  const startYear = state.seasons[0]?.year ?? 2022;
+  return startYear > targetWorldCupYear - 3;
+}
+
+export function buildWcqCycleSnapshot(
+  cycle: InternationalCycleState,
+  isCompressed?: boolean,
+): WcqCycleSnapshot {
   const hostIds = cycle.worldCupHostIds && cycle.worldCupHostIds.length > 0
     ? [...cycle.worldCupHostIds]
     : (cycle.worldCupHostId ? [cycle.worldCupHostId] : []);
   return {
     targetWorldCupYear: cycle.targetWorldCupYear,
     worldCupHostIds: hostIds,
-    isCompressed: cycle.targetWorldCupYear <= 2026,
+    isCompressed: isCompressed ?? cycle.targetWorldCupYear <= 2026,
     qualifierStage: { ...(cycle.qualifierStage ?? {}) },
     qualifierRound1Groups: cloneGroupsMap(cycle.qualifierRound1Groups ?? cycle.qualifierGroups),
     qualifierRound1Standings: cloneStandingsMap(cycle.qualifierRound1Standings ?? cycle.qualifierStandings),
@@ -231,13 +239,16 @@ export function buildWcqCycleSnapshot(cycle: InternationalCycleState): WcqCycleS
   };
 }
 
-function saveCycleSnapshot(cycle: InternationalCycleState): void {
+function saveCycleSnapshot(state: GameState, cycle: InternationalCycleState): void {
   const hasAnyGroups =
     Object.keys(cycle.qualifierRound1Groups ?? {}).length > 0
     || Object.keys(cycle.qualifierGroups ?? {}).length > 0;
   if (!hasAnyGroups) return;
   cycle.wcqCycleSnapshots = cycle.wcqCycleSnapshots ?? {};
-  cycle.wcqCycleSnapshots[String(cycle.targetWorldCupYear)] = buildWcqCycleSnapshot(cycle);
+  cycle.wcqCycleSnapshots[String(cycle.targetWorldCupYear)] = buildWcqCycleSnapshot(
+    cycle,
+    isCompressedWcqCycle(state, cycle.targetWorldCupYear),
+  );
 }
 
 function ensureCycleState(
@@ -251,13 +262,14 @@ function ensureCycleState(
     state.internationalCycle.targetWorldCupYear !== targetWcYear
   ) {
     if (state.internationalCycle) {
-      saveCycleSnapshot(state.internationalCycle);
+      saveCycleSnapshot(state, state.internationalCycle);
     }
     const prevLastConf = state.internationalCycle?.lastHostConfederationIndex ?? -1;
     const prevCompleted = state.internationalCycle?.completedTournaments ?? {};
     const prevU20Qualifiers = state.internationalCycle?.u20Qualifiers ?? {};
     const prevU20ContinentalQualifiers = state.internationalCycle?.u20ContinentalQualifiers ?? {};
     const prevContinentalQualifiers = state.internationalCycle?.continentalQualifiers ?? {};
+    const prevContinentalQualifiersByEdition = state.internationalCycle?.continentalQualifiersByEdition ?? {};
     const prevNationsLeagueTiers = state.internationalCycle?.nationsLeagueTiers ?? {};
     const prevSnapshots = state.internationalCycle?.wcqCycleSnapshots ?? {};
     state.internationalCycle = {
@@ -276,6 +288,7 @@ function ensureCycleState(
       qualifierDirectQualified: {},
       qualifierPlayoffCandidate: {},
       continentalQualifiers: { ...prevContinentalQualifiers },
+      continentalQualifiersByEdition: { ...prevContinentalQualifiersByEdition },
       wcqCycleSnapshots: { ...prevSnapshots },
       playoffParticipants: [],
       playoffWinners: [],
@@ -295,6 +308,7 @@ function ensureCycleState(
     state.internationalCycle.qualifierDirectQualified = state.internationalCycle.qualifierDirectQualified ?? {};
     state.internationalCycle.qualifierPlayoffCandidate = state.internationalCycle.qualifierPlayoffCandidate ?? {};
     state.internationalCycle.continentalQualifiers = state.internationalCycle.continentalQualifiers ?? {};
+    state.internationalCycle.continentalQualifiersByEdition = state.internationalCycle.continentalQualifiersByEdition ?? {};
     state.internationalCycle.wcqCycleSnapshots = state.internationalCycle.wcqCycleSnapshots ?? {};
     if (getWorldCupHostIds(state).length === 0) {
       selectWorldCupHosts(state, targetWcYear, rng);
@@ -906,7 +920,7 @@ export function initializeWorldCupQualifiersForSeason(
   const seasonIndex = season.year - firstQualifyingYear;
 
   if (seasonIndex < 0 || seasonIndex > 2) return;
-  const isInauguralCompressed = targetYear <= 2026;
+  const isInauguralCompressed = isCompressedWcqCycle(state, targetYear);
   const slots = getBreakSlotsForSeason(season.year, targetYear, 0);
   const activeSenior = getActiveSeniorTeams(state);
   const hostIds = new Set(getWorldCupHostIds(state));
@@ -1526,7 +1540,7 @@ export function advanceWorldCupQualifiers(
 
   syncQualifierStandingsToCycle(state, season);
 
-  const isCompressed = targetYear <= 2026;
+  const isCompressed = isCompressedWcqCycle(state, targetYear);
   const hostIds = getWorldCupHostIds(state);
   const hostSet = new Set(hostIds);
   const hostConfCounts = getHostConfederationCounts(state);
@@ -2168,7 +2182,7 @@ export function advanceWorldCupQualifiers(
   // Archive snapshot whenever all active WCQ competitions have completed
   const wcqIds = Object.values(WCQ_COMPETITION_BY_CONFEDERATION).filter((id) => Boolean(state.competitions[id]));
   if (wcqIds.length > 0 && wcqIds.every((id) => cycle.qualifierStage?.[id] === 'complete')) {
-    saveCycleSnapshot(cycle);
+    saveCycleSnapshot(state, cycle);
   }
 }
 
@@ -2300,7 +2314,7 @@ export function resolveWcqCycleView(
     return {
       targetWorldCupYear: activeTarget,
       worldCupHostIds: getWorldCupHostIds(state),
-      isCompressed: activeTarget <= 2026,
+      isCompressed: isCompressedWcqCycle(state, activeTarget),
       isHistorical: false,
       isOffYearFallback: false,
       stage: cycle.qualifierStage?.[competitionId] ?? 'round1',
@@ -2366,7 +2380,7 @@ export function resolveWcqCycleView(
       return {
         targetWorldCupYear: priorTarget,
         worldCupHostIds: hosts,
-        isCompressed: priorTarget <= 2026,
+        isCompressed: isCompressedWcqCycle(state, priorTarget),
         isHistorical: true,
         isOffYearFallback: true,
         stage: 'complete',
@@ -2417,7 +2431,7 @@ export function resolveWcqCycleView(
   return {
     targetWorldCupYear: seasonTargetYear,
     worldCupHostIds: hosts,
-    isCompressed: seasonTargetYear <= 2026,
+    isCompressed: isCompressedWcqCycle(state, seasonTargetYear),
     isHistorical: true,
     isOffYearFallback: false,
     stage: 'complete',
@@ -2696,14 +2710,14 @@ export function getConfirmedQualifierTeams(
   const r1Groups = cycle.qualifierRound1Groups?.[compId] ?? cycle.qualifierGroups[compId] ?? {};
   const hostSet = new Set(getWorldCupHostIds(state));
   const teams = Object.values(r1Groups).flat();
-  const format = getRound1Format(conf, teams.length, teams.filter((id) => !hostSet.has(id)).length, cycle.targetWorldCupYear <= 2026);
+  const isCompressed = isCompressedWcqCycle(state, cycle.targetWorldCupYear);
+  const format = getRound1Format(conf, teams.length, teams.filter((id) => !hostSet.has(id)).length, isCompressed);
   const stage = cycle.qualifierStage?.[compId] ?? 'round1';
   if (continental) {
     const quota = Math.max(0, CONTINENTAL_CUP_QUOTA[conf].targetTeams - tournamentHosts.length);
     const excluded = new Set(tournamentHosts);
     const locked = cycle.continentalQualifiers?.[conf];
     if (locked) return locked.filter((id) => !excluded.has(id)).slice(0, quota);
-    const isCompressed = cycle.targetWorldCupYear <= 2026;
     const preQualified = conf === 'CONCACAF' && !isCompressed && (cycle.qualifierByeTeams?.[compId]?.length ?? 0) > 0
       ? [...new Set([
         ...getWorldCupHostIds(state).filter((id) => {

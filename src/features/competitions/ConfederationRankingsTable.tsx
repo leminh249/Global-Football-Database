@@ -97,7 +97,7 @@ export function ConfederationRankingsTable({ game }: { game: GameState }) {
   );
   const years = rows[0]?.seasonPoints.map((entry) => entry.year) ?? [];
   const currentYear = game.seasons.find((season) => season.id === game.currentSeasonId)?.year
-    ?? game.seasons.at(-1)?.year ?? 2025;
+    ?? game.seasons.at(-1)?.year ?? 2022;
 
   const tierMeta = useMemo(
     () => getConfederationTierMeta(selectedConf, game.competitions),

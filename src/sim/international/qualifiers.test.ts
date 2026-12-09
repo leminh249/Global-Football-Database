@@ -19,6 +19,7 @@ import {
   getWcqBestRankedSpecs,
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
+  isCompressedWcqCycle,
   isWorldCupQualificationComplete,
   recordIntercontinentalPlayoffWinners,
   resolveWorldCupQualifiedTeams,
@@ -27,6 +28,7 @@ import {
 } from './qualifiers';
 import { revealSummerTournamentDraws, initializeSummerTournaments } from './tournaments';
 import { getBestRankedTierRows } from './crossGroup';
+import { gameStateSchema } from '../../domain/schema';
 import { seedFifaPoints } from './rankings';
 
 function makeQualifiersState(year = 2025): GameState {
@@ -2119,5 +2121,33 @@ describe('sim/international/qualifiers & friendlies', () => {
     const hostRunnerRow = rows.find((r) => r.clubId === hostGroupRunnerUp);
     expect(hostRunnerRow?.excluded).toBe(false);
     expect(hostRunnerRow?.qualified).toBe(true);
+  });
+
+  it('detects compressed WCQ dynamically from world start year (2022/23 gets full 3-season 2026 cycle; legacy 2025/26 stays compressed)', () => {
+    const fresh2022 = makeQualifiersState(2022);
+    expect(isCompressedWcqCycle(fresh2022, 2026)).toBe(false);
+    expect(isCompressedWcqCycle(fresh2022, 2030)).toBe(false);
+
+    const legacy2025 = makeQualifiersState(2025);
+    expect(isCompressedWcqCycle(legacy2025, 2026)).toBe(true);
+    expect(isCompressedWcqCycle(legacy2025, 2030)).toBe(false);
+  });
+
+  it('validates optional continentalQualifiersByEdition and targetWorldCupYear >= 2022 in gameStateSchema', () => {
+    const state = makeQualifiersState(2022);
+    state.internationalCycle = {
+      targetWorldCupYear: 2022,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: -1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      continentalQualifiersByEdition: { 'UEFA:2022': ['nt:senior:country:esp'] },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    const parsed = gameStateSchema.safeParse(state);
+    expect(parsed.success).toBe(true);
   });
 });

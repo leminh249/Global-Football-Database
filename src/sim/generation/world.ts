@@ -28,7 +28,7 @@ import { generateSquad, generateYouthSquad } from './players';
 import { generateReferees } from './referees';
 import { generateClubStaff, seedPreCareerStaffHistory } from './staff';
 
-const INITIAL_SEASON_YEAR = 2025;
+const INITIAL_SEASON_YEAR = 2022;
 const INITIAL_SEASON_ID = seasonIdFor(INITIAL_SEASON_YEAR);
 const REFEREE_COUNT = 240;
 

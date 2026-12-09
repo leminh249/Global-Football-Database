@@ -596,7 +596,7 @@ export const worldTemplateSchema = z.object({
 const wcqStageSchema = z.enum(['preliminary', 'round1', 'round2', 'round3', 'playoff', 'complete']);
 
 const wcqCycleSnapshotSchema = z.object({
-  targetWorldCupYear: z.number().int().min(2026).max(2300),
+  targetWorldCupYear: z.number().int().min(2022).max(2300),
   worldCupHostIds: z.array(idSchema),
   isCompressed: z.boolean(),
   qualifierStage: z.record(z.string(), wcqStageSchema),
@@ -611,7 +611,7 @@ const wcqCycleSnapshotSchema = z.object({
 });
 
 const internationalCycleSchema = z.object({
-  targetWorldCupYear: z.number().int().min(2026).max(2300),
+  targetWorldCupYear: z.number().int().min(2022).max(2300),
   worldCupHostId: idSchema.nullable(),
   worldCupHostIds: z.array(idSchema).optional(),
   lastHostConfederationIndex: z.number().int().min(-1).max(10),
@@ -626,6 +626,7 @@ const internationalCycleSchema = z.object({
   qualifierDirectQualified: z.record(z.string(), z.array(idSchema)).optional(),
   qualifierPlayoffCandidate: z.record(z.string(), idSchema).optional(),
   continentalQualifiers: z.record(z.string(), z.array(idSchema)).optional(),
+  continentalQualifiersByEdition: z.record(z.string(), z.array(idSchema)).optional(),
   wcqCycleSnapshots: z.record(z.string(), wcqCycleSnapshotSchema).optional(),
   playoffParticipants: z.array(idSchema),
   playoffWinners: z.array(idSchema),

@@ -452,7 +452,7 @@ export function computeAllConfederationRankings(
 ): Record<Confederation, LeagueCoefficientRow[]> {
   const currentSeasonObj = game.seasons.find((s) => s.id === game.currentSeasonId)
     ?? game.seasons[game.seasons.length - 1];
-  const currentYear = currentSeasonObj?.year ?? 2025;
+  const currentYear = currentSeasonObj?.year ?? 2022;
 
   const result = {} as Record<Confederation, LeagueCoefficientRow[]>;
   for (const config of CONFEDERATION_PYRAMIDS) {

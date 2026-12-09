@@ -34,7 +34,7 @@ describe('generateReferees', () => {
       expect(referee.displayName).toBe(buildDisplayName(
         referee, namePools[referee.nationalityId]!.nameOrder ?? 'given-first',
       ));
-      const age = 2025 - Number(referee.birthDate.slice(0, 4));
+      const age = 2022 - Number(referee.birthDate.slice(0, 4));
       expect(age).toBeGreaterThanOrEqual(28);
       expect(age).toBeLessThanOrEqual(55);
       expect(referee.strictness).toBeGreaterThanOrEqual(30);

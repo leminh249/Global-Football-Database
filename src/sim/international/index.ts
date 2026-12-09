@@ -160,6 +160,7 @@ export {
   getWcqRound1Fixtures,
   getWorldCupHostIds,
   initializeWorldCupQualifiersForSeason,
+  isCompressedWcqCycle,
   isWorldCupQualificationComplete,
   recordIntercontinentalPlayoffWinners,
   resolveWcqCycleView,

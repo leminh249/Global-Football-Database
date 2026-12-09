@@ -19,7 +19,7 @@ import { normalizeText } from '../lib/normalize';
 import type { ReadinessIssue } from './editor';
 
 const TIERS: readonly CompetitionTier[] = [1, 2, 3];
-const INITIAL_FOUNDED_YEAR = 2025;
+const INITIAL_FOUNDED_YEAR = 2022;
 
 const STRENGTH_BUDGETS: Record<ClubStrength, { transferBudget: number; wageBudget: number }> = {
   strong: { transferBudget: 80_000_000, wageBudget: 200_000_000 },

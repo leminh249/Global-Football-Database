@@ -39,7 +39,7 @@ describe('createNewGame', () => {
     const activeSenior = Object.values(game.nationalTeams ?? {}).filter((t) => t.tier === 'senior' && t.active);
     expect(activeSenior.length).toBe(211);
     expect(game.seasons).toHaveLength(1);
-    expect(game.seasons[0].year).toBe(2025);
+    expect(game.seasons[0].year).toBe(2022);
     const playersByClub = new Map<string, (typeof game.players)[string][]>();
     for (const p of Object.values(game.players)) {
       if (!p.clubId) continue;
@@ -63,7 +63,7 @@ describe('createNewGame', () => {
       expect(youthSquad).toHaveLength(23);
       for (const yp of youthSquad) {
         const birthYear = Number.parseInt(yp.birthDate.slice(0, 4), 10);
-        const age = 2025 - birthYear;
+        const age = 2022 - birthYear;
         expect(age).toBeLessThanOrEqual(19);
       }
       expect(staffByClub.get(club.id) ?? []).toHaveLength(2);
@@ -386,8 +386,11 @@ describe('createNewGame', () => {
   it('creates the initial season with domestic tables and all 18 continental qualification phases across 6 confederations', () => {
     const game = createNewGame('shell-seed');
     const season = game.seasons[0];
-    expect(season.id).toBe('season:2025-26');
+    expect(season.id).toBe('season:2022-23');
     expect(game.currentSeasonId).toBe(season.id);
+    // 2022/23 is an even Nations League season with WCQ 2026 starting next season (2023/24).
+    expect(season.fixtures.some((f) => f.competitionId === 'competition:uefa-nations-league')).toBe(true);
+    expect(season.fixtures.some((f) => f.competitionId === 'competition:wcq-uefa')).toBe(false);
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
@@ -432,7 +435,7 @@ describe('createNewGame', () => {
     let olderPlayers = 0;
     let olderPlayersWithHistory = 0;
     for (const player of Object.values(game.players)) {
-      const age = 2025 - Number(player.birthDate.slice(0, 4));
+      const age = 2022 - Number(player.birthDate.slice(0, 4));
       if (age < 20) {
         expect(player.clubHistory).toEqual([]);
       } else {
