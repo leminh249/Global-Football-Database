@@ -742,7 +742,7 @@ function TablePanel({
         </div>
 
         {groupKeys.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className={groupKeys.length === 1 ? 'grid grid-cols-1 gap-6' : 'grid grid-cols-1 gap-6 lg:grid-cols-2'}>
             {groupKeys.map((group) => {
               const rows = [...(byGroup.get(group) ?? [])].sort((a, b) => (
                 b.points - a.points

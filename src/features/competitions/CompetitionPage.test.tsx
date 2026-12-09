@@ -359,6 +359,10 @@ describe('CompetitionPage', () => {
 
     expect(screen.getByRole('heading', { name: 'UEFA Youth League' })).toBeInTheDocument();
     expect(screen.getByText('Group A')).toBeInTheDocument();
+    // A single group table spans the full width instead of leaving the
+    // right half of the two-column grid empty.
+    const groupGrid = screen.getByText('Group A').closest('div[class*="grid"]');
+    expect(groupGrid).not.toHaveClass('lg:grid-cols-2');
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
   });
 
