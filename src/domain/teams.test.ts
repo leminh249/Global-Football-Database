@@ -60,7 +60,7 @@ const ntVie: NationalTeam = {
 
 describe('domain/teams & international constants', () => {
   it('defines international constants', () => {
-    expect(INTERNATIONAL_BREAK_WEEKS).toEqual([4, 8, 14, 25]);
+    expect(INTERNATIONAL_BREAK_WEEKS).toEqual([4, 8, 12, 16, 25, 31]);
     expect(MIN_NT_SQUAD).toBe(21);
     expect(STANDARD_NT_SQUAD).toBe(23);
     expect(MAJOR_NT_SQUAD).toBe(26);

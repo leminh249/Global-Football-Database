@@ -40,12 +40,12 @@ const NON_WCQ_GROUP_SLOTS: ReadonlyArray<{ week: number; matchday: 1 | 2 }> = [
 ];
 
 // Used in WCQ-overlapping even seasons (2028-29, 2032-33...) so Nations League
-// runs in three 2-match in-season windows without colliding with FIFA break weeks [4, 8, 14, 25].
+// runs in three 2-match in-season windows without colliding with FIFA break weeks [4, 8, 12, 16, 25, 31].
 const WCQ_OVERLAP_GROUP_SLOTS: ReadonlyArray<{ week: number; matchday: 1 | 2 }> = [
   { week: 6, matchday: 1 },
   { week: 6, matchday: 2 },
-  { week: 12, matchday: 1 },
-  { week: 12, matchday: 2 },
+  { week: 14, matchday: 1 },
+  { week: 14, matchday: 2 },
   { week: 20, matchday: 1 },
   { week: 20, matchday: 2 },
 ];

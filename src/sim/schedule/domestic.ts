@@ -9,6 +9,10 @@ const BREAK_WEEK_SET = new Set<number>(INTERNATIONAL_BREAK_WEEKS);
 const CONTINENTAL_MIDWEEK_SET = new Set<number>([
   1, 3, 5, 7, 9, 11, 13, 15, 17, 21, 22, 23, 24, 27, 28, 29, 30, 33,
 ]);
+// League-phase matchdays (see continental.ts LEAGUE_PHASE_WEEKS) land on
+// Mon/Tue/Wed, so a Wednesday domestic round in those weeks collides with
+// continental fixtures for the same clubs.
+const LEAGUE_PHASE_WEEK_SET = new Set<number>([3, 5, 7, 9, 11, 13, 15, 17]);
 // Weeks that host domestic cup midweek rounds
 const DOMESTIC_CUP_MIDWEEK_SET = new Set<number>([2, 6, 10, 24, 28, 32]);
 
@@ -76,7 +80,17 @@ export function buildDomesticSlots(competitionId: CompetitionId, seasonYear: num
     }
   }
 
-  // Pass 2: avoid domestic cup weeks (for 2nd-tier 24-club leagues that don't play continental cups)
+  // Pass 2: avoid domestic cup and continental league-phase weeks
+  for (const week of nonBreakWeeks) {
+    if (chosenMidweekWeeks.length >= midweekCount) break;
+    if (!DOMESTIC_CUP_MIDWEEK_SET.has(week) && !LEAGUE_PHASE_WEEK_SET.has(week) && !used.has(week)) {
+      chosenMidweekWeeks.push(week);
+      used.add(week);
+    }
+  }
+
+  // Pass 3: any non-cup week (continental weeks included; leagues whose
+  // clubs do not play continental cups are unaffected by the overlap)
   for (const week of nonBreakWeeks) {
     if (chosenMidweekWeeks.length >= midweekCount) break;
     if (!DOMESTIC_CUP_MIDWEEK_SET.has(week) && !used.has(week)) {
@@ -85,7 +99,7 @@ export function buildDomesticSlots(competitionId: CompetitionId, seasonYear: num
     }
   }
 
-  // Pass 3: any remaining non-break week
+  // Pass 4: any remaining non-break week
   for (const week of nonBreakWeeks) {
     if (chosenMidweekWeeks.length >= midweekCount) break;
     if (!used.has(week)) {

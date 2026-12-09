@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { INTERNATIONAL_BREAK_WEEKS } from '../../domain/constants';
 import { loadClubs, loadCountries } from '../../data/seedData';
 import type { Confederation, GameState, NationalTeam, Season } from '../../domain/types';
 import { makeFixture, makeMatch, makeReferee, makeStanding } from '../../test/fixtures';
@@ -25,7 +26,10 @@ import {
   resolveWorldCupQualifiedTeams,
   scheduleIntercontinentalPlayoffs,
   selectWorldCupHosts,
+  WCQ_PRE_PLAYOFF_WEEK,
 } from './qualifiers';
+
+const WCQ_SIM_WEEKS = [...INTERNATIONAL_BREAK_WEEKS, WCQ_PRE_PLAYOFF_WEEK].sort((a, b) => a - b);
 import { revealSummerTournamentDraws, initializeSummerTournaments } from './tournaments';
 import { getBestRankedTierRows } from './crossGroup';
 import { gameStateSchema } from '../../domain/schema';
@@ -582,7 +586,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(hosts.length).toBeGreaterThanOrEqual(1);
 
     // Complete compressed 2025/26 across W4 (prelims + group MDs), W8, W14, and W23 (CAF R3 / AFC MD5 / OFC Final)
-    for (const week of [4, 8, 14, 23]) {
+    for (const week of WCQ_SIM_WEEKS) {
       completeFixtures(season, (id) => id.startsWith('competition:wcq-') && id !== 'competition:wcq-intercontinental-playoff');
       advanceWorldCupQualifiers(state, season, week, createRng(`wcq-exact-adv:w${week}`));
     }
@@ -647,7 +651,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
 
     const seasons = [state.seasons[0], appendSeason(state, 2028), appendSeason(state, 2029)];
-    const breakWeeks = [4, 8, 14, 23, 25];
+    const breakWeeks = WCQ_SIM_WEEKS;
 
     for (const season of seasons) {
       state.currentSeasonId = season.id;
@@ -782,7 +786,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     for (const season of seasons) {
       state.currentSeasonId = season.id;
       initializeWorldCupQualifiersForSeason(state, season, createRng(`uefa-seed-${season.year}`));
-      for (const week of [4, 8, 14, 25]) {
+      for (const week of WCQ_SIM_WEEKS) {
         for (const f of season.fixtures) {
           if (f.week !== week || f.competitionId !== 'competition:wcq-uefa' || f.status === 'completed') continue;
           f.status = 'completed';
@@ -896,7 +900,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     for (const season of seasons) {
       state.currentSeasonId = season.id;
       initializeWorldCupQualifiersForSeason(state, season, createRng(`status-2030-${season.year}`));
-      for (const week of [4, 8, 14, 23, 25]) {
+      for (const week of WCQ_SIM_WEEKS) {
         for (const f of season.fixtures) {
           if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
           f.status = 'completed';
@@ -1642,7 +1646,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     };
 
     const seasons = [state.seasons[0], appendSeason(state, 2028), appendSeason(state, 2029)];
-    const simWeeks = [4, 8, 14, 23, 25];
+    const simWeeks = WCQ_SIM_WEEKS;
 
     const simulateWcqWeek = (season: Season, week: number) => {
       for (const f of season.fixtures) {
@@ -1709,9 +1713,12 @@ describe('sim/international/qualifiers & friendlies', () => {
     const afcR3Groups = cycle.qualifierRound2Groups?.['competition:wcq-afc'] ?? {};
     expect(Object.keys(afcR3Groups)).toHaveLength(2);
     expect(Object.values(afcR3Groups).every((g) => g.length === 6)).toBe(true);
-    const afcR4 = seasons[2].fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'playoff');
+    // With six break windows per season the AFC R3 group stage can finish in
+    // 2028, so the R4 decider is scheduled at the next break (2028 W31)
+    // instead of the WC-summer pre-playoff week.
+    const afcR4 = seasons.flatMap((s) => s.fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'playoff'));
     expect(afcR4).toHaveLength(1);
-    expect(afcR4[0].week).toBe(23);
+    expect(afcR4[0].week).toBe(31);
 
     // CAF: R2 = 10 groups of 4, R3 = 5 two-legged ties -> 5 direct
     const cafR2Groups = cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {};
@@ -1757,7 +1764,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('comp-2025-full'));
 
-    for (const week of [4, 8, 14, 23, 25]) {
+    for (const week of WCQ_SIM_WEEKS) {
       if (week === 25) {
         expect(areConfederationQualifiersComplete(state, season)).toBe(true);
         scheduleIntercontinentalPlayoffs(state, season, 25, createRng('ic-po-2026'));
@@ -1838,7 +1845,7 @@ describe('sim/international/qualifiers & friendlies', () => {
       for (const season of seasons) {
         state.currentSeasonId = season.id;
         initializeWorldCupQualifiersForSeason(state, season, createRng(`cohost:${hosts.join(',')}:${season.year}`));
-        for (const week of [4, 8, 14, 23, 25]) {
+        for (const week of WCQ_SIM_WEEKS) {
           if (season.year === 2029 && week === 25) {
             scheduleIntercontinentalPlayoffs(state, season, 25, createRng(`cohost-po:${hosts.join(',')}`));
           }
@@ -1922,7 +1929,7 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
     const season2025 = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season2025, createRng('snapshot-2025'));
-    for (const week of [4, 8, 14, 23]) {
+    for (const week of WCQ_SIM_WEEKS) {
       for (const f of season2025.fixtures) {
         if (f.week !== week || !f.competitionId.startsWith('competition:wcq-') || f.status === 'completed') continue;
         f.status = 'completed';

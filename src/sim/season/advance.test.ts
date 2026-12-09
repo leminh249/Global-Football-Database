@@ -479,9 +479,9 @@ describe('advanceWeek', () => {
       id: 'fixture:club-break',
       seasonId: season.id,
       competitionId: 'competition:mini',
-      week: 14,
+      week: 12,
       round: 1,
-      date: getWeekDate(2025, 14, 'midweek'),
+      date: getWeekDate(2025, 12, 'midweek'),
       homeClubId: clubs[0].id,
       awayClubId: clubs[1].id,
     });

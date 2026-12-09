@@ -206,8 +206,8 @@ describe('sim/international/nationsLeague', () => {
       expect(w).toBeGreaterThanOrEqual(1);
       expect(w).toBeLessThanOrEqual(26);
     }
-    // 3 two-match in-season windows (Weeks 6, 12, 20), each with MD1 & MD2
-    expect([...weeks2028].sort((a, b) => a - b)).toEqual([6, 12, 20]);
+    // 3 two-match in-season windows (Weeks 6, 14, 20), each with MD1 & MD2
+    expect([...weeks2028].sort((a, b) => a - b)).toEqual([6, 14, 20]);
   });
 
   it('runs League A Quarter-Finals, Promotion/Relegation Play-offs, Semi-Finals, Final & 3rd Place in-season and persists promotion/relegation', () => {
