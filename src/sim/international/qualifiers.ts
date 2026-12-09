@@ -2893,14 +2893,6 @@ export function getWcqBestRankedSpecs(
 
   if (format.usesTwoRounds && conf === 'CONCACAF') {
     if (view.byeTeams.length > 0) {
-      const concHostsCount = hostIds.filter((id) => {
-        const cid = state.nationalTeams?.[id]?.countryId;
-        return cid && state.countries[cid]?.confederation === 'CONCACAF';
-      }).length;
-      const neededGoldCupRunners = Math.max(
-        1,
-        CONTINENTAL_CUP_QUOTA.CONCACAF.targetTeams - concHostsCount - view.byeTeams.length - groupCount,
-      );
       return [
         {
           title: 'Group winners ranking (Round 2 Play-offs)',
@@ -2908,13 +2900,6 @@ export function getWcqBestRankedSpecs(
           qualifyingCount: groupCount,
           qualificationLabel: 'Round 2',
           excludedTeamIds: hostSet,
-        },
-        {
-          title: `Best runners-up (${CONTINENTAL_CUP_QUOTA.CONCACAF.label} qualification)`,
-          tierIndex: 1,
-          qualifyingCount: Math.min(groupCount, neededGoldCupRunners),
-          qualificationLabel: CONTINENTAL_CUP_QUOTA.CONCACAF.label,
-          excludedTeamIds: runnerUpExcluded,
         },
       ];
     }
@@ -2941,8 +2926,6 @@ export function getWcqBestRankedSpecs(
   if (format.usesTwoRounds && conf === 'UEFA') {
     const r1Direct = Math.min(groupCount, direct);
     const remainingDirect = Math.max(0, direct - r1Direct);
-    const continentalTarget = CONTINENTAL_CUP_QUOTA.UEFA.targetTeams;
-    const neededThirds = Math.max(1, continentalTarget - groupCount * 2);
     const specs: WcqBestRankedSpec[] = [
       {
         title: 'Group winners ranking (World Cup qualification)',
@@ -2963,20 +2946,11 @@ export function getWcqBestRankedSpecs(
         excludedTeamIds: runnerUpExcluded,
       });
     }
-    specs.push({
-      title: `Best third-placed teams (${CONTINENTAL_CUP_QUOTA.UEFA.label} qualification)`,
-      tierIndex: 2,
-      qualifyingCount: neededThirds,
-      qualificationLabel: CONTINENTAL_CUP_QUOTA.UEFA.label,
-      excludedTeamIds: new Set<NationalTeamId>(),
-    });
     return specs;
   }
 
   if (format.usesTwoRounds && conf === 'CAF') {
     const playoffPool = Math.max(1, direct) * 2;
-    const continentalTarget = CONTINENTAL_CUP_QUOTA.CAF.targetTeams;
-    const neededThirds = Math.max(1, continentalTarget - groupCount * 2);
     return [
       {
         title: 'Group winners ranking (Round 3 Play-offs)',
@@ -2984,13 +2958,6 @@ export function getWcqBestRankedSpecs(
         qualifyingCount: Math.min(groupCount, playoffPool),
         qualificationLabel: 'Round 3',
         excludedTeamIds: hostSet,
-      },
-      {
-        title: `Best third-placed teams (${CONTINENTAL_CUP_QUOTA.CAF.label} qualification)`,
-        tierIndex: 2,
-        qualifyingCount: neededThirds,
-        qualificationLabel: CONTINENTAL_CUP_QUOTA.CAF.label,
-        excludedTeamIds: new Set<NationalTeamId>(),
       },
     ];
   }
@@ -3074,9 +3041,6 @@ export function getWcqBestRankedSpec(
   if (format.usesTwoRounds) {
     if (conf === 'AFC' || conf === 'CONCACAF') {
       return specs.find((s) => s.tierIndex === 1) ?? specs[0];
-    }
-    if (conf === 'UEFA' || conf === 'CAF') {
-      return specs.find((s) => s.tierIndex === 2) ?? specs[0];
     }
     return specs[0];
   }

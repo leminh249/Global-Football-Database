@@ -1050,9 +1050,9 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(Object.keys(cafGroups)).toHaveLength(10);
     expect(Object.keys(uefaGroups)).toHaveLength(10);
 
-    // Best 3rd-place table for Euro / AFCON should select 4 teams (24 - 10*2 = 4)
-    expect(getWcqBestRankedSpec(state, 'competition:wcq-caf', 1)?.qualifyingCount).toBe(4);
-    expect(getWcqBestRankedSpec(state, 'competition:wcq-uefa', 1)?.qualifyingCount).toBe(4);
+    // Pure WCQ: no continental cup best-3rd tables in UEFA/CAF; CAF targets Round 3 winners (tier 0), UEFA targets R2 play-offs (tier 1) or R1 winners (tier 0)
+    expect(getWcqBestRankedSpecs(state, 'competition:wcq-caf', 1).every((s) => s.tierIndex !== 2)).toBe(true);
+    expect(getWcqBestRankedSpecs(state, 'competition:wcq-uefa', 1).every((s) => s.tierIndex !== 2)).toBe(true);
   });
 
   it('provides a Best group winners spec in compressed 2025/26 mode when groups exceed total WC slots', () => {
@@ -1145,10 +1145,13 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(ofcSpecs[0].qualificationLabel).toBe('Round 3');
     expect(ofcSpecs[0].playoffCount ?? 0).toBe(0);
 
-    // UEFA 2030 Round 1 exposes Group Leaders (WC direct), Best Runners-up (Play-offs), and Best 3rd (Euro)
+    // UEFA 2030 Round 1 exposes pure WCQ tables: Group Leaders (WC direct) and Best Runners-up (Play-offs) — no Euro table
     const uefaSpecs = getWcqBestRankedSpecs(full, 'competition:wcq-uefa', 1);
-    expect(uefaSpecs.map((s) => s.tierIndex)).toEqual([0, 1, 2]);
+    expect(uefaSpecs.map((s) => s.tierIndex)).toEqual([0, 1]);
     expect(uefaSpecs[0].qualificationLabel).toBe('Qualified');
+    // CONCACAF 2030 Round 1 exposes only Group Leaders (Round 2 Play-offs) — no Gold Cup table
+    const concSpecs = getWcqBestRankedSpecs(full, 'competition:wcq-concacaf', 1);
+    expect(concSpecs.map((s) => s.tierIndex)).toEqual([0]);
 
     // Compressed 2025/26 cycle distinguishes direct Qualified vs Play-off slots on Group Leaders table
     const compressed = makeQualifiersState(2025);

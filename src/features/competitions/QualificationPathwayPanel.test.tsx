@@ -551,5 +551,49 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
     expect(screen.getAllByText(/FIFA U-20 World Cup 2023/i).length).toBeGreaterThanOrEqual(1);
     u20qView.unmount();
+
+    // 5. FIFA U-20 World Cup in inaugural 2022/23 links confederations to U-20 Qualifiers (not continental U-20 finals)
+    const u20WcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:fifa-u20-world-cup?season=season:2022-23']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByRole('link', { name: /Open UEFA U-19 Championship Qualifiers|Open UEFA U-20 Qualifiers/i })).toHaveAttribute(
+      'href',
+      '/competitions/competition:u20q-uefa',
+    );
+    u20WcView.unmount();
+
+    // 6. WCQ AFC pathway & subtitle have zero continental-cup qualification copy
+    const wcqAfcView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/World Cup & Continental qualification/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.queryByText(/AFC Asian Cup/i)).not.toBeInTheDocument();
+    wcqAfcView.unmount();
+
+    // 7. Non-qualifying 2024/25 UEFA Nations League edition explains promotion/relegation & next qualifying edition (2026/27)
+    const season2024 = makeSeason({ id: 'season:2024-25', year: 2024 });
+    useCareerStore.setState({
+      career: {
+        ...useCareerStore.getState().career!,
+        seasons: [season2022, season2023, season2024],
+        currentSeasonId: season2024.id,
+      },
+    });
+    const nl2024View = render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-nations-league?season=season:2024-25']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(
+      screen.getByText(/ahead of the 2026\/27 qualifying edition for UEFA European Championship/i),
+    ).toBeInTheDocument();
+    nl2024View.unmount();
   });
 });

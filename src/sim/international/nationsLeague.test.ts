@@ -491,4 +491,42 @@ describe('sim/international/nationsLeague', () => {
     expect(uefaQualSet.size).toBe(24);
     expect(getContinentalQualifiersForSummer(state, 'UEFA', 2024).slice(0, 24)).toEqual(uefaOrder.slice(0, 24));
   });
+
+  it('only records continental qualification and badges on feeding Nations League editions (2024/25 feeds CAF/CONCACAF, not UEFA/AFC/CONMEBOL/OFC)', () => {
+    const state = makeNationsLeagueState(2024);
+    const season = state.seasons[0];
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: null,
+      lastHostConfederationIndex: 0,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      continentalQualifiers: { UEFA: ['nt:senior:country:esp'] },
+      continentalQualifiersByEdition: { 'UEFA:2022': ['nt:senior:country:esp'] },
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+    initializeNationsLeagueForSeason(state, season, createRng('nl-nonfeed-2024'));
+    for (const f of season.fixtures) {
+      if (f.stage !== 'group_stage') continue;
+      f.status = 'completed';
+      f.homeScore = 1;
+      f.awayScore = 0;
+    }
+    advanceNationsLeagueStages(state, season, 20, createRng('nl-nonfeed-adv'));
+
+    // Biennial cups (CAF AFCON 2025, CONCACAF Gold Cup 2025) ARE fed by 2024/25
+    expect(state.internationalCycle.continentalQualifiersByEdition?.['CAF:2024']?.length).toBeGreaterThanOrEqual(24);
+    expect(getNationsLeagueContinentalQualifiedSet(state, season, 'CAF').size).toBe(24);
+    expect(state.internationalCycle.continentalQualifiersByEdition?.['CONCACAF:2024']?.length).toBeGreaterThanOrEqual(16);
+    expect(getNationsLeagueContinentalQualifiedSet(state, season, 'CONCACAF').size).toBe(16);
+
+    // Quadrennial cups (UEFA Euro, AFC Asian Cup, Copa America, OFC Cup) are NOT fed by 2024/25
+    for (const conf of ['UEFA', 'AFC', 'CONMEBOL', 'OFC'] as const) {
+      expect(state.internationalCycle.continentalQualifiersByEdition?.[`${conf}:2024`]).toBeUndefined();
+      expect(getNationsLeagueContinentalQualifiedSet(state, season, conf).size).toBe(0);
+    }
+    expect(state.internationalCycle.continentalQualifiers?.UEFA).toEqual(['nt:senior:country:esp']);
+  });
 });

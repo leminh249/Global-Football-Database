@@ -184,6 +184,7 @@ export {
   advanceNationsLeagueStages,
   computeNationsLeagueContinentalQualifiers,
   getContinentalQualifiersForSummer,
+  getFedContinentalTournament,
   getFeedingNationsLeagueYear,
   getNationsLeagueContinentalQualifiedSet,
   getNationsLeaguePositionZone,

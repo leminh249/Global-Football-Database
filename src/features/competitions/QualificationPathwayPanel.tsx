@@ -6,6 +6,7 @@ import {
   CONTINENTAL_CUP_QUOTA,
   getConfederationDirectSlots,
   getContinentalQualifiersForSummer,
+  getFedContinentalTournament,
   getFeedingNationsLeagueYear,
   getWorldCupHostIds,
   isCompressedWcqCycle,
@@ -214,9 +215,9 @@ function buildConfederationSteps(
       subtitle: groupMeta.sub,
       detail:
         conf === 'CAF'
-          ? `Top ${directSlots * 2} non-host group winners advance to the Round 3 play-off ties. Top 24 overall qualify for AFCON.`
+          ? `Top ${directSlots * 2} non-host group winners advance to the Round 3 play-off ties.`
           : conf === 'OFC'
-            ? 'Group winners advance to the OFC Final for the Intercontinental Play-off berth. All 8 qualify for the OFC Cup.'
+            ? 'Group winners advance to the OFC Final for the Intercontinental Play-off berth.'
             : `Top ${directSlots} non-host nation${directSlots === 1 ? '' : 's'} (group winners first) qualify directly for the World Cup.${playoffSlots > 0 ? ' Next highest team enters the Intercontinental Play-offs.' : ''}`,
       status: r1Status,
     });
@@ -275,7 +276,7 @@ function buildConfederationSteps(
       {
         title: 'Round 2 · Group Stage',
         subtitle: `${r1GroupCount || 8} groups of 5 · Home & away`,
-        detail: `8 non-host group winners plus 4 best runners-up (${r2TeamCount || 12} nations) advance to Round 3. Top 24 overall qualify for the AFC Asian Cup.`,
+        detail: `8 non-host group winners plus 4 best runners-up (${r2TeamCount || 12} nations) advance to Round 3.`,
         status: r1Status,
       },
       {
@@ -303,7 +304,7 @@ function buildConfederationSteps(
       {
         title: 'Round 1 · Group Stage',
         subtitle: `${groupCount} groups (5×5 + 5×6) · Home & away`,
-        detail: `${r1Direct} non-host group winners qualify directly for the World Cup. Top 24 overall qualify for UEFA Euro.`,
+        detail: `${r1Direct} non-host group winners qualify directly for the World Cup.`,
         status: r1Status,
       },
     ];
@@ -343,8 +344,8 @@ function buildConfederationSteps(
         subtitle: `${groupCount} groups of 4 · Home & away`,
         detail:
           groupCount === playoffPool
-            ? `All ${groupCount} non-host group winners advance to Round 3 play-offs. Top 24 overall qualify for AFCON.`
-            : `Top ${playoffPool} non-host group winners advance to Round 3 play-offs. Top 24 overall qualify for AFCON.`,
+            ? `All ${groupCount} non-host group winners advance to Round 3 play-offs.`
+            : `Top ${playoffPool} non-host group winners advance to Round 3 play-offs.`,
         status: r1Status,
       },
       {
@@ -373,7 +374,7 @@ function buildConfederationSteps(
       {
         title: 'Round 1 · Group Stage',
         subtitle: `${r1GroupCount || 6} groups of 5 · Single round-robin`,
-        detail: 'Top 5 non-host nations receive byes to Round 3 (CONCACAF hosts skip WCQ and retain automatic Gold Cup berths). The 6 group winners advance to Round 2.',
+        detail: 'Top 5 non-host nations receive byes to Round 3 (CONCACAF World Cup hosts skip WCQ). The 6 group winners advance to Round 2.',
         status: r1Status,
       },
       {
@@ -410,7 +411,7 @@ function buildConfederationSteps(
     {
       title: 'Round 2 · Group Stage',
       subtitle: '2 groups of 4 · Home & away',
-      detail: 'Top 2 non-host nations from each group (4 teams) advance to Round 3 Semi-finals. All 8 teams qualify for the OFC Nations Cup.',
+      detail: 'Top 2 non-host nations from each group (4 teams) advance to Round 3 Semi-finals.',
       status: r1Status,
     },
     {
@@ -481,8 +482,12 @@ export function QualificationPathwayPanel({
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {CONFEDERATIONS.map((conf) => {
-              const finalsId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
+              const inaugural = isInauguralU20WcQualifierSeason(game, season);
+              const targetId = inaugural
+                ? U20Q_COMPETITION_BY_CONFEDERATION[conf]
+                : U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[conf];
               const meta = U20_CONTINENTAL_META[conf];
+              const qName = game.competitions[U20Q_COMPETITION_BY_CONFEDERATION[conf]]?.name ?? `${conf} U-20 Qualifiers`;
               const slots = U20_WORLD_CUP_SLOTS[conf];
               const locked = Boolean(cycle?.u20Qualifiers?.[`${conf}:${u20Year}`]?.length);
               return (
@@ -496,17 +501,19 @@ export function QualificationPathwayPanel({
                       <Badge tone={locked ? 'success' : 'info'}>{locked ? 'Locked' : 'Qualifying'}</Badge>
                     </div>
                     <p className="text-xs font-medium text-[var(--accent)]">
-                      {slots} berths (via {meta.label})
+                      {slots} berths (via {inaugural ? qName : meta.label})
                     </p>
                     <p className="text-xs leading-5 text-[var(--muted)]">
-                      Top {slots} from the {meta.targetTeams}-team {meta.label} qualify directly for the 48-team FIFA U-20 World Cup (hosts included within confederation quota).
+                      {inaugural
+                        ? `In the inaugural ${season.year}/${String(u20Year).slice(-2)} season, top ${slots} from ${qName} qualify directly for the 48-team FIFA U-20 World Cup ${u20Year} (hosts included within confederation quota).`
+                        : `Top ${slots} from the ${meta.targetTeams}-team ${meta.label} qualify directly for the 48-team FIFA U-20 World Cup (hosts included within confederation quota).`}
                     </p>
                   </div>
                   <Link
-                    to={`/competitions/${finalsId}`}
+                    to={`/competitions/${targetId}`}
                     className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
                   >
-                    Open {meta.label}
+                    Open {inaugural ? qName : meta.label}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -751,13 +758,18 @@ export function QualificationPathwayPanel({
     );
   }
 
-  // 1b. Confederation Nations League view (feeds Continental Cup)
+  // 1b. Confederation Nations League view (feeds Continental Cup on qualifying editions)
   const nlConf = CONFEDERATION_BY_NL_COMP[competition.id];
   if (nlConf) {
     const contCompId = CONTINENTAL_COMPETITION_BY_CONF[nlConf];
     const contMeta = CONTINENTAL_CUP_QUOTA[nlConf];
     const contCompName = game.competitions[contCompId]?.name ?? contMeta.label;
-    const lockedCount = cycle?.continentalQualifiersByEdition?.[`${nlConf}:${season.year}`]?.length ?? 0;
+    const fedContinental = getFedContinentalTournament(nlConf, season.year);
+    const lockedCount = fedContinental
+      ? (cycle?.continentalQualifiersByEdition?.[`${nlConf}:${season.year}`]?.length ?? 0)
+      : 0;
+    const nextQualYear = season.year + 2;
+    const nextQualLabel = `${nextQualYear}/${String(nextQualYear + 1).slice(-2)}`;
 
     return (
       <div className="space-y-6">
@@ -768,15 +780,17 @@ export function QualificationPathwayPanel({
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                   Step 1 · Nations League Group Stage
                 </span>
-                <Badge tone={lockedCount > 0 ? 'success' : 'info'}>
-                  {lockedCount > 0 ? 'Locked' : 'In progress'}
+                <Badge tone={!fedContinental ? 'neutral' : lockedCount > 0 ? 'success' : 'info'}>
+                  {!fedContinental ? 'Promotion & Finals edition' : lockedCount > 0 ? 'Locked' : 'In progress'}
                 </Badge>
               </div>
               <h4 className="text-sm font-semibold text-[var(--text)]">{competition.name}</h4>
               <p className="text-xs leading-5 text-[var(--muted)]">
-                {nlConf === 'CONMEBOL'
-                  ? 'All 10 CONMEBOL nations qualify for Copa América; Nations League group standings establish seeding across Leagues A–B.'
-                  : `Completed Leagues A–D group standings (with direct-promoted lower-tier group winners prioritized ahead of relegated teams) lock the top ${contMeta.targetTeams} berths for ${contMeta.label}.`}
+                {!fedContinental
+                  ? `This edition determines League A Finals and Leagues A–D promotion/relegation ahead of the ${nextQualLabel} qualifying edition for ${contCompName}.`
+                  : nlConf === 'CONMEBOL'
+                    ? 'All 10 CONMEBOL nations qualify for Copa América; Nations League group standings establish seeding across Leagues A–B.'
+                    : `Completed Leagues A–D group standings (with direct-promoted lower-tier group winners prioritized ahead of relegated teams) lock the top ${contMeta.targetTeams} berths for ${contMeta.label}.`}
               </p>
             </div>
 
@@ -789,7 +803,9 @@ export function QualificationPathwayPanel({
               </div>
               <h4 className="text-sm font-semibold text-[var(--text)]">{contCompName}</h4>
               <p className="text-xs leading-5 text-[var(--muted)]">
-                Elected host nation(s) qualify automatically, and the remaining berths go to the highest-ranked nations from {competition.name}.
+                {fedContinental
+                  ? `Elected host nation(s) qualify automatically, and the remaining berths for ${contCompName} ${fedContinental.summerYear} go to the highest-ranked nations from ${competition.name}.`
+                  : `Promotion into higher tiers during this edition positions teams for automatic qualification in the ${nextQualLabel} Nations League cycle.`}
               </p>
               <Link
                 to={`/competitions/${contCompId}`}

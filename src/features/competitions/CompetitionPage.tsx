@@ -689,7 +689,7 @@ function TablePanel({
                       : isConfedQualifier
                         ? groupKeys.length === 0 && hasWcqKnockoutFixtures
                           ? 'World Cup qualification · Preliminary round knockout ties determine the remaining group-stage entrants.'
-                          : `World Cup & Continental qualification${hasRound2Groups ? ` · ${activeWcqRound === 1 ? wcqRound1Label : wcqRound2Label}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                          : `World Cup qualification${hasRound2Groups ? ` · ${activeWcqRound === 1 ? wcqRound1Label : wcqRound2Label}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
                         : isIntl
                           ? groupKeys.length === 0
                             ? competition.type === 'international_regional'
