@@ -433,7 +433,7 @@ describe('National team squad ordering and search', () => {
 });
 
 describe('National team fixtures AET/PEN formatting and alignment', () => {
-  it('shows current season first down to world-creation season for both senior and U-20 teams, keeping recentMatches newest-first', async () => {
+  it('defaults fixtures to the current season for both senior and U-20 teams, with All seasons descending to world creation, keeping recentMatches newest-first', async () => {
     seedStore();
     const career = useCareerStore.getState().career!;
     const current = career.seasons[0];
@@ -555,13 +555,11 @@ describe('National team fixtures AET/PEN formatting and alignment', () => {
         <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
       </MemoryRouter>,
     );
-    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(3);
-    expect(screen.getByText('5–4 pens')).toBeInTheDocument();
-    // Current season first, descending down to world-creation season (2022/23)
+    // Default: only the current season, like the other season selectors
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
+    expect(screen.queryByText('5–4 pens')).not.toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       '2025/26',
-      '2024/25',
-      '2022/23',
     ]);
     // Header recentMatches pills remain newest completed first (2025/26 -> 2024/25 -> 2022/23)
     const matchLinks = screen
@@ -572,18 +570,36 @@ describe('National team fixtures AET/PEN formatting and alignment', () => {
     expect(matchLinks).toEqual(['/matches/match:cur-done', '/matches/match:old', '/matches/match:start']);
 
     const user = userEvent.setup();
+    // All seasons: current season first, descending down to world-creation season (2022/23)
+    await user.click(screen.getByRole('combobox', { name: 'Season' }));
+    await user.click(screen.getByText('All seasons'));
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(3);
+    expect(screen.getByText('5–4 pens')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '2025/26',
+      '2024/25',
+      '2022/23',
+    ]);
+
     await user.type(screen.getByRole('combobox', { name: 'Season' }), '2024');
     await user.click(screen.getByRole('option', { name: /2024/ }));
     expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
     expect(screen.getByText('5–4 pens')).toBeInTheDocument();
     seniorView.unmount();
 
-    // U-20 team follows the same descending season order (current -> lower -> world-creation season)
+    // U-20 team also defaults to its current season; All seasons keeps the descending order
     const u20View = render(
       <MemoryRouter initialEntries={[`/national-teams/${ntVieU20.id}?tab=fixtures`]}>
         <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
       </MemoryRouter>,
     );
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '2025/26',
+    ]);
+    const u20User = userEvent.setup();
+    await u20User.click(screen.getByRole('combobox', { name: 'Season' }));
+    await u20User.click(screen.getByText('All seasons'));
     expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(3);
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       '2025/26',
@@ -591,6 +607,53 @@ describe('National team fixtures AET/PEN formatting and alignment', () => {
       '2022/23',
     ]);
     u20View.unmount();
+  });
+
+  it('defaults fixtures to the latest season with fixtures when the team has none in the current season', async () => {
+    seedStore();
+    const career = useCareerStore.getState().career!;
+    const current = career.seasons[0];
+    const oldFixture = makeFixture({
+      id: 'fixture:old-only',
+      seasonId: '2024-25',
+      date: '2025-06-01',
+      homeClubId: ntVie.id,
+      awayClubId: ntSmr.id,
+      status: 'completed',
+      homeScore: 1,
+      awayScore: 0,
+    });
+    const startFixture = makeFixture({
+      id: 'fixture:start-only',
+      seasonId: '2022-23',
+      date: '2023-03-20',
+      homeClubId: ntVie.id,
+      awayClubId: ntSmr.id,
+      status: 'completed',
+      homeScore: 0,
+      awayScore: 3,
+    });
+
+    useCareerStore.setState({
+      career: {
+        ...career,
+        seasons: [
+          { ...current, id: '2022-23', year: 2022, fixtures: [startFixture], matches: {} },
+          { ...current, id: '2024-25', year: 2024, fixtures: [oldFixture], matches: {} },
+          { ...current, fixtures: [], matches: {} },
+        ],
+      },
+    });
+
+    render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}?tab=fixtures`]}>
+        <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '2024/25',
+    ]);
   });
   it('shows AET and pens badges with win/loss styling and aligned matchup grid on Fixtures tab', async () => {
     seedStore();

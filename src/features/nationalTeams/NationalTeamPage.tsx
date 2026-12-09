@@ -309,7 +309,7 @@ export function NationalTeamPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<PositionFilter>('all');
-  const [fixtureSeasonId, setFixtureSeasonId] = useState('all');
+  const [fixtureSeasonId, setFixtureSeasonId] = useState('');
   const career = useCareerStore((s) => s.career);
   const rawTab = searchParams.get('tab') as Tab | null;
   const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
@@ -379,7 +379,7 @@ export function NationalTeamPage() {
   const effectiveFixtureSeasonId =
     fixtureSeasonId === 'all' || fixtureSeasons.some(({ season }) => season.id === fixtureSeasonId)
       ? fixtureSeasonId
-      : 'all';
+      : fixtureSeasons[0]?.season.id ?? 'all';
 
   const recentMatches = useMemo(() => {
     const completed: typeof teamFixtures = [];
