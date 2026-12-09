@@ -77,7 +77,7 @@ describe('off-season and season rollover', () => {
     setOffseason(game);
     const oldSeason = currentSeason(game);
     const oldPlayer = Object.values(game.players)[0];
-    const oldAge = getAge(oldPlayer.birthDate, '2025-08-09');
+    const oldAge = getAge(oldPlayer.birthDate, '2022-08-09');
 
     for (let week = 0; week < 8; week += 1) {
       advanceOffseasonWeek(game);
@@ -97,14 +97,14 @@ describe('off-season and season rollover', () => {
     expect(game.teamOfTournament?.[nextSeason.id]).toBeUndefined();
 
     expect(game.seasons).toHaveLength(2);
-    expect(nextSeason.id).toBe('season:2026-27');
-    expect(nextSeason.year).toBe(2026);
+    expect(nextSeason.id).toBe('season:2023-24');
+    expect(nextSeason.year).toBe(2023);
     expect(nextSeason.phase).toBe('regular');
     expect(nextSeason.currentWeek).toBe(1);
     expect(game.currentSeasonId).toBe(nextSeason.id);
     expect(game.seasons[0]).toBe(oldSeason);
     expect(Object.keys(oldSeason.matches)).toHaveLength(oldMatchCount);
-    expect(getAge(oldPlayer.birthDate, '2026-08-09')).toBe(oldAge + 1);
+    expect(getAge(oldPlayer.birthDate, '2023-08-09')).toBe(oldAge + 1);
     expect(oldSeason.phase).toBe('offseason');
     expect(oldSeason.offseasonWeek).toBe(8);
     expect(() => startNextSeason(game)).toThrow(/Start next season is only available/);
@@ -118,9 +118,9 @@ describe('off-season and season rollover', () => {
         .filter((fixture) => fixture.week === 1)
         .map((fixture) => fixture.date)
         .every((date) => (
-          date === getWeekDate(2026, 1, 'weekend')
-          || date === getWeekDate(2026, 1, 'midweek')
-          || date === getEuropeanDate(2026, 1, 'mon')
+          date === getWeekDate(2023, 1, 'weekend')
+          || date === getWeekDate(2023, 1, 'midweek')
+          || date === getEuropeanDate(2023, 1, 'mon')
         )),
     ).toBe(true);
 

@@ -222,7 +222,7 @@ describe('Club World Cup', () => {
       tier: 1,
       logo: null,
       teamCount: countryTier1Clubs.length,
-      format: 'league',
+      format: 'round_robin',
     };
     season2024.standings[leagueId] = [
       { competitionId: leagueId, clubId: championClub.id, played: 38, won: 30, drawn: 5, lost: 3, goalsFor: 80, goalsAgainst: 20, points: 95, form: [] },

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { SANCTIONED_COUNTRIES } from '../domain/constants';
 import { createNewGame } from './generation/world';
+import { initializeWorldCupQualifiersForSeason } from './international/qualifiers';
+import { createRng } from './rng';
 import { computeAllConfederationRankings } from './schedule/coefficients';
 import { CONFEDERATION_PYRAMIDS } from './schedule/continental';
 
@@ -41,8 +43,21 @@ describe('Russia international and UEFA club eligibility', () => {
     expect(enteredRussianClubs.length).toBeGreaterThan(0);
   });
 
-  it('includes Russia in UEFA World Cup / Euro qualifying fixtures', () => {
-    const russiaWcqFixtures = season.fixtures.filter(
+  it('includes Russia in UEFA Nations League (2022/23) and UEFA World Cup qualifying fixtures (2023/24)', () => {
+    const russiaNlFixtures = season.fixtures.filter(
+      (fixture) =>
+        fixture.competitionId === 'competition:uefa-nations-league'
+        && (fixture.homeClubId === RUSSIA_NT || fixture.awayClubId === RUSSIA_NT),
+    );
+    expect(russiaNlFixtures.length).toBeGreaterThan(0);
+
+    const wcqSeason = structuredClone(season);
+    wcqSeason.id = 'season:2023-24';
+    wcqSeason.year = 2023;
+    wcqSeason.fixtures = [];
+    const wcqState = { ...game, seasons: [...game.seasons, wcqSeason], currentSeasonId: wcqSeason.id };
+    initializeWorldCupQualifiersForSeason(wcqState, wcqSeason, createRng('russia-wcq'));
+    const russiaWcqFixtures = wcqSeason.fixtures.filter(
       (fixture) =>
         fixture.competitionId === 'competition:wcq-uefa'
         && (fixture.homeClubId === RUSSIA_NT || fixture.awayClubId === RUSSIA_NT),

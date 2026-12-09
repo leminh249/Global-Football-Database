@@ -13,13 +13,13 @@ describe('loans in a generated world', () => {
     for (let week = 0; week < 4; week += 1) advanceMidseasonWeek(game);
     const winterLoans = season.transfers.filter((t) => t.type === 'loan');
     expect(winterLoans.length).toBeGreaterThan(0);
-    expect(winterLoans.every((t) => t.loanUntilSeason === 2025)).toBe(true);
+    expect(winterLoans.every((t) => t.loanUntilSeason === 2022)).toBe(true);
 
     const loan = winterLoans[0];
     const player = game.players[loan.playerId!];
     expect(getClubPlayers(game.players, loan.toClubId!, 'senior')).toContain(player);
     expect(getClubPlayers(game.players, loan.fromClubId!, 'senior')).not.toContain(player);
-    expect(isPlayerEligibleForNationalTeam(player, 'senior', player.nationalityId, '2026-01-01')).toBe(true);
+    expect(isPlayerEligibleForNationalTeam(player, 'senior', player.nationalityId, '2023-01-01')).toBe(true);
     player.injury = null;
     expect(selectNationalSquad([player], 23)).toContain(player.id);
     player.seasonStats = { appearances: 8, goals: 3, assists: 2, minutes: 720, yellowCards: 0, redCards: 0, ratingSum: 60 };
@@ -36,8 +36,8 @@ describe('loans in a generated world', () => {
     expect(archivedLoan!.appearances).toBeGreaterThanOrEqual(8);
     const summerLoans = season.transfers.filter((t) => t.type === 'loan' && t.window === 'offseason');
     expect(summerLoans.length).toBeGreaterThan(0);
-    expect(summerLoans.some((t) => t.loanUntilSeason === 2026)).toBe(true);
-    expect(summerLoans.some((t) => t.loanUntilSeason === 2027)).toBe(true);
+    expect(summerLoans.some((t) => t.loanUntilSeason === 2023)).toBe(true);
+    expect(summerLoans.some((t) => t.loanUntilSeason === 2024)).toBe(true);
     startNextSeason(game);
     expect(game.players[loan.playerId!].loan).toBeUndefined();
     expect(season.transfers.some((t) => t.type === 'loan' && t.playerId === player.id && t.toClubId === loan.fromClubId)).toBe(true);
@@ -47,6 +47,6 @@ describe('loans in a generated world', () => {
     for (let week = 0; week < 4; week += 1) advanceMidseasonWeek(game);
     const nextWinterLoans = nextSeason.transfers.filter((t) => t.type === 'loan');
     expect(nextWinterLoans.length).toBeGreaterThan(0);
-    expect(nextWinterLoans.every((t) => t.loanUntilSeason === 2026)).toBe(true);
+    expect(nextWinterLoans.every((t) => t.loanUntilSeason === 2023)).toBe(true);
   }, 240_000);
 });
