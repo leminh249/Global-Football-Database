@@ -674,9 +674,61 @@ export function selectEuropeanClubs(input: EuropeanSelectionInput): { ucl: ClubI
 export interface ContinentalLeaguePhaseInput {
   competitionId: CompetitionId;
   clubIds: ClubId[];
+  clubs?: Readonly<Record<ClubId, Club>>;
   seasonId: SeasonId;
   seasonYear: number;
   rng: Rng;
+}
+
+function drawLeaguePhaseRounds(input: ContinentalLeaguePhaseInput): Round[] {
+  const { clubIds, clubs, rng } = input;
+  const league = clubIds.map((id) => clubs?.[id]?.competitionId ?? id);
+  if (new Set(league).size === league.length) return generateRoundRobin(clubIds, rng).slice(0, 8);
+  if (league.some((id) => league.filter((other) => other === id).length > clubIds.length / 2)) {
+    throw new Error('Cannot draw a full matchday with more than half the clubs from one league');
+  }
+
+  // Contiguous league blocks fit in half the field, so opposite positions
+  // always form a pair of clubs from different leagues.
+  const shuffled = rng.shuffle(clubIds);
+  const leagueOf = (id: ClubId) => clubs?.[id]?.competitionId ?? id;
+  const ordered = shuffled.sort((a, b) => leagueOf(a).localeCompare(leagueOf(b)));
+  const half = ordered.length / 2;
+  const partners = new Map(ordered.slice(0, half).map((id, i) => [id, ordered[i + half]]));
+  const leaders = [...partners.keys()];
+  const internal = leaders.map((id) => ({ homeClubId: id, awayClubId: partners.get(id)! }));
+  const rounds: Round[] = [internal];
+  const returnRounds: Round[] = [];
+  for (const round of generateRoundRobin(leaders, rng).slice(0, half - 1)) {
+    const matches: Round = [];
+    const returns: Round = [];
+    for (const { homeClubId: a, awayClubId: b } of round) {
+      const partnerA = partners.get(a)!;
+      const partnerB = partners.get(b)!;
+      // Each pair contains two different leagues. At least one of the two
+      // ways to match these pairs therefore avoids both domestic clashes.
+      const straight = leagueOf(a) !== leagueOf(b) && leagueOf(partnerA) !== leagueOf(partnerB);
+      const crossed = leagueOf(a) !== leagueOf(partnerB) && leagueOf(partnerA) !== leagueOf(b);
+      const swap = crossed && (!straight || rng.chance(0.5));
+      matches.push(
+        { homeClubId: a, awayClubId: swap ? partnerB : b },
+        { homeClubId: partnerA, awayClubId: swap ? b : partnerB },
+      );
+      if (clubIds.length === 8) {
+        const swapReturn = straight && crossed ? !swap : swap;
+        returns.push(
+          { homeClubId: a, awayClubId: swapReturn ? partnerB : b },
+          { homeClubId: partnerA, awayClubId: swapReturn ? b : partnerB },
+        );
+      }
+    }
+    rounds.push(matches);
+    if (returns.length) returnRounds.push(returns);
+    if (rounds.length === 8) break;
+  }
+  // Eight entrants have only seven possible opponents per club.
+  if (clubIds.length === 8) rounds.push(...returnRounds, internal.map((pair) => ({ ...pair })));
+  return rng.shuffle(rounds);
 }
 
 function balanceHomeAway(rounds: Round[]): void {
@@ -693,22 +745,24 @@ function balanceHomeAway(rounds: Round[]): void {
   // Every club has degree 8, so the graph is Eulerian. Orienting every edge
   // along one Eulerian circuit gives every club exactly 4 home and 4 away games.
   const used = new Set<number>();
-  const stack: Array<{ clubId: ClubId; via?: number }> = [{ clubId: [...adjacency.keys()][0] }];
+  const stack: Array<{ clubId: ClubId; via?: number }> = [];
   const oriented: Array<{ from: ClubId; index: number }> = [];
-  while (stack.length > 0) {
-    const top = stack[stack.length - 1];
-    const next = adjacency.get(top.clubId)!.find((edge) => !used.has(edge.index));
-    if (next) {
-      used.add(next.index);
-      stack.push({ clubId: next.to, via: next.index });
-    } else {
-      const popped = stack.pop()!;
-      if (popped.via !== undefined && stack.length > 0) {
-        oriented.push({ from: stack[stack.length - 1].clubId, index: popped.via });
+  for (const clubId of adjacency.keys()) {
+    stack.push({ clubId });
+    while (stack.length > 0) {
+      const top = stack[stack.length - 1];
+      const next = adjacency.get(top.clubId)!.find((edge) => !used.has(edge.index));
+      if (next) {
+        used.add(next.index);
+        stack.push({ clubId: next.to, via: next.index });
+      } else {
+        const popped = stack.pop()!;
+        if (popped.via !== undefined && stack.length > 0) {
+          oriented.push({ from: stack[stack.length - 1].clubId, index: popped.via });
+        }
       }
     }
   }
-  if (used.size !== pairs.length) throw new Error('Continental schedule is not Eulerian');
   for (const step of oriented) {
     const pair = pairs[step.index];
     if (pair.homeClubId !== step.from) {
@@ -725,7 +779,7 @@ export function generateContinentalLeaguePhase(input: ContinentalLeaguePhaseInpu
   if (![36, 24, 16, 8].includes(input.clubIds.length)) {
     throw new Error(`Continental league phase requires 36, 24, 16, or 8 clubs, got ${input.clubIds.length}`);
   }
-  const rounds = generateRoundRobin(input.clubIds, input.rng).slice(0, 8);
+  const rounds = drawLeaguePhaseRounds(input);
   balanceHomeAway(rounds);
   const weeks = LEAGUE_PHASE_WEEKS;
   // Third-tier continental clubs can also play domestic midweek fixtures, so

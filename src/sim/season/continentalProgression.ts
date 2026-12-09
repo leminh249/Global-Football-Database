@@ -389,6 +389,7 @@ function advanceQualificationToLeaguePhase(
       const { fixtures, standings } = generateContinentalLeaguePhase({
         competitionId,
         clubIds: [...clubIds],
+        clubs: state.clubs,
         seasonId: season.id,
         seasonYear: season.year,
         rng,

@@ -93,6 +93,28 @@ describe('selectEuropeanClubs', () => {
 });
 
 describe('generateContinentalLeaguePhase', () => {
+  it.each(CONFEDERATION_PYRAMIDS)('keeps domestic opponents apart across all three $confederation cups', (config) => {
+    const field = selectConfederationClubs(config, { clubs, season });
+    const byId = Object.fromEntries(clubs.map((club) => [club.id, club]));
+    for (const tier of ['c1', 'c2', 'c3'] as const) {
+      const { fixtures } = generateContinentalLeaguePhase({
+        competitionId: config[tier], clubIds: field[tier], clubs: byId,
+        seasonId: season.id, seasonYear: season.year, rng: createRng(config[tier]),
+      });
+      for (const f of fixtures) {
+        expect(byId[f.homeClubId].competitionId).not.toBe(byId[f.awayClubId].competitionId);
+      }
+      for (const id of field[tier]) {
+        const own = fixtures.filter((f) => f.homeClubId === id || f.awayClubId === id);
+        expect(new Set(own.map((f) => f.round)).size).toBe(8);
+        expect(own.filter((f) => f.homeClubId === id)).toHaveLength(4);
+        if (config.clubCount > 8) {
+          expect(new Set(own.map((f) => f.homeClubId === id ? f.awayClubId : f.homeClubId)).size).toBe(8);
+        }
+      }
+    }
+  });
+
   it('creates eight balanced league-phase rounds', () => {
     const allTop = clubs.filter((c) => topLeagueIds.includes(c.competitionId)).slice(0, 36).map((c) => c.id);
     const { fixtures, standings } = generateContinentalLeaguePhase({
