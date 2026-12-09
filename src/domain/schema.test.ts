@@ -402,6 +402,28 @@ describe('schema and referential integrity', () => {
       expect(() => assertReferentialIntegrity(state)).not.toThrow();
     });
 
+    it('treats historical-season free-agent lists as snapshots, not current status', () => {
+      const state = validState();
+      const pastSeason = makeSeason({
+        id: 'season:2024-25',
+        year: 2024,
+        competitionClubs: { 'competition:mini': ['club:a'] },
+        fixtures: [],
+        standings: { 'competition:mini': [] },
+        // player:a and staff:a were free agents in 2024-25 but have since
+        // signed for club:a; the historical snapshot must stay loadable.
+        freeAgentPlayerIds: ['player:a'],
+        freeAgentStaffIds: ['staff:a'],
+      });
+      state.seasons.unshift(pastSeason);
+
+      expect(() => assertReferentialIntegrity(state)).not.toThrow();
+
+      // The current season's list is a live working set and must stay accurate.
+      state.seasons[1].freeAgentPlayerIds = ['player:a'];
+      expect(() => assertReferentialIntegrity(state)).toThrow(/freeAgentPlayerIds: player player:a has a club/);
+    });
+
     it('loads without any of the optional editor fields and accepts them when present', () => {
       const state = validState();
       expect(gameStateSchema.safeParse(state).success).toBe(true);

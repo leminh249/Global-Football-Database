@@ -1560,13 +1560,17 @@ export function assertReferentialIntegrity(state: GameState): void {
       checkClub(transfer.toClubId, `transfers.${transfer.id}.toClubId`);
     }
 
+    // Free-agent lists are live working sets only on the current season;
+    // historical lists are snapshots whose members may since have signed
+    // or retired, so only existence is checked for past seasons.
+    const isCurrentSeason = season.id === state.currentSeasonId;
     for (const playerId of season.freeAgentPlayerIds) {
       const player = state.players[playerId];
       if (!player) {
         add(`seasons.${season.id}.freeAgentPlayerIds: player ${playerId} does not exist`);
-      } else if (player.clubId !== null) {
+      } else if (isCurrentSeason && player.clubId !== null) {
         add(`seasons.${season.id}.freeAgentPlayerIds: player ${playerId} has a club`);
-      } else if (player.retired) {
+      } else if (isCurrentSeason && player.retired) {
         add(`seasons.${season.id}.freeAgentPlayerIds: player ${playerId} is retired`);
       }
     }
@@ -1575,9 +1579,9 @@ export function assertReferentialIntegrity(state: GameState): void {
       const staff = state.staff[staffId];
       if (!staff) {
         add(`seasons.${season.id}.freeAgentStaffIds: staff ${staffId} does not exist`);
-      } else if (staff.clubId !== null) {
+      } else if (isCurrentSeason && staff.clubId !== null) {
         add(`seasons.${season.id}.freeAgentStaffIds: staff ${staffId} has a club`);
-      } else if (staff.retired) {
+      } else if (isCurrentSeason && staff.retired) {
         add(`seasons.${season.id}.freeAgentStaffIds: staff ${staffId} is retired`);
       }
     }

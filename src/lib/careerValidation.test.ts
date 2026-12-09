@@ -51,6 +51,22 @@ describe('validateCareer', () => {
     expect(validateCareer(broken)).toBeNull();
   });
 
+  it('loads a multi-season career whose historical free-agent snapshots have since signed', () => {
+    const career = validCareer('multi-season');
+    const playerId = Object.keys(career.players)[0];
+    const pastSeason = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      competitionClubs: { 'competition:mini': ['club:a'] },
+      fixtures: [],
+      standings: { 'competition:mini': [] },
+      freeAgentPlayerIds: [playerId],
+    });
+    career.seasons.unshift(pastSeason);
+
+    expect(validateCareer(career)).not.toBeNull();
+  });
+
   it('normalizes display names', () => {
     // The brief's club-name assertion cannot hold: normalizeCareerDisplayNames
     // rebuilds player/staff/referee displayNames and never touches club.name.
