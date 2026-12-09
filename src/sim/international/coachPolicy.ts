@@ -1,6 +1,7 @@
 import type { Confederation, Country, CountryId, NamePool, NationalTeam } from '../../domain/types';
 import {
   ELITE_COACHING_NATIONS,
+  ESTABLISHED_UEFA_COACHING_NATIONS,
   foreignCoachOriginChoices,
   type CoachMarketTier,
 } from '../generation/staff';
@@ -115,6 +116,11 @@ export function foreignCoachSourceWeights(
     for (const countryId of ELITE_COACHING_NATIONS) allowed.add(countryId);
   }
   return base
+    .filter(({ value }) =>
+      (countries[value].fifaRank ?? 211) <= 80
+      || ELITE_COACHING_NATIONS.includes(value)
+      || ESTABLISHED_UEFA_COACHING_NATIONS.includes(value),
+    )
     .filter((candidate) => !allowed || allowed.has(candidate.value))
     .map((candidate) => ({ ...candidate, weight: allowed ? candidate.weight * 8 : candidate.weight }));
 }

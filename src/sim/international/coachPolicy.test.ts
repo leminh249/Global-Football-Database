@@ -26,6 +26,15 @@ function teamFor(countryId: string, fifaRank: number): NationalTeam {
 }
 
 describe('sim/international/coachPolicy', () => {
+  it.each(['senior', 'u20'] as const)('rejects unlikely foreign sources for %s vacancies even in a small world', (tier) => {
+    const host = 'country:smr';
+    const limited = Object.fromEntries([host, 'country:mlt', 'country:vie'].map((id) => [id, countries[id]]));
+    const team = { ...teamFor(host, 210), tier };
+    expect(foreignCoachSourceWeights(team, limited, namePools)).toEqual([]);
+    const malteseTeam = { ...teamFor('country:mlt', 170), tier };
+    expect(foreignCoachSourceWeights(malteseTeam, limited, namePools)).toEqual([]);
+  });
+
   it('uses researched overrides and confederation defaults', () => {
     expect(getNationalCoachPolicy(countries['country:bra']).foreignBias).toBe(0.05);
     expect(getNationalCoachPolicy(countries['country:vie']).foreignBias).toBe(0.85);
