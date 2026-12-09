@@ -31,7 +31,9 @@ import { useCareerStore } from '../../store/careerStore';
 import { isNationalTeamId } from '../../domain/teams';
 import { getTournamentTeamIds } from '../../sim/international/participants';
 import {
+  CONTINENTAL_CUP_QUOTA,
   getBestRankedTierRows,
+  getNationsLeagueContinentalQualifiedSet,
   getNationsLeaguePositionZone,
   getQualifierDetailedStatuses,
   getWcqBestRankedSpecs,
@@ -41,10 +43,13 @@ import {
   getSummerTournamentsForYear,
   getTournamentHostIds,
   isDrawnTournament,
+  isInauguralU20WcQualifierSeason,
   isInternationalCompetition,
+  NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
   resolveWcqCycleView,
   type BestRankedRow,
 } from '../../sim/international';
+import { getCompetitionSeasons } from './competitionSeasons';
 import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
 import {
   getCompetitionFixtures,
@@ -485,9 +490,19 @@ function TablePanel({
     const u20ConfKey = isU20Qualifier ? confederationLabel(competition.id) : '';
     const u20QualifiedSet = new Set(
       isU20Qualifier
-        ? (cycle?.u20ContinentalQualifiers?.[`${u20ConfKey}:${season.year + 1}`] ?? [])
+        ? (
+          isInauguralU20WcQualifierSeason(game, season)
+            ? (cycle?.u20Qualifiers?.[`${u20ConfKey}:${season.year + 1}`] ?? [])
+            : (cycle?.u20ContinentalQualifiers?.[`${u20ConfKey}:${season.year + 1}`] ?? [])
+        )
         : [],
     );
+    const nlConfKey = isNationsLeague
+      ? (Object.entries(NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION).find(([, id]) => id === competition.id)?.[0] as keyof typeof CONTINENTAL_CUP_QUOTA | undefined)
+      : undefined;
+    const nlContinentalQualifiedSet = nlConfKey
+      ? getNationsLeagueContinentalQualifiedSet(game, season, nlConfKey)
+      : null;
 
     const wcqBestSpecs = isConfedQualifier && wcqView
       ? getWcqBestRankedSpecs(game, competition.id, activeWcqRound, season)
@@ -618,7 +633,17 @@ function TablePanel({
             const gName = row.group ?? 'A1';
             const gSize = byGroup.get(gName)?.length ?? 4;
             const zone = getNationsLeaguePositionZone(gName, index, gSize, groupKeys);
-            return zone ? <Badge tone={zone.tone}>{zone.label}</Badge> : <span className="text-xs text-[var(--muted)]">—</span>;
+            const contQualified = Boolean(nlContinentalQualifiedSet?.has(row.clubId));
+            const contLabel = nlConfKey ? CONTINENTAL_CUP_QUOTA[nlConfKey].label : null;
+            if (!zone && !contQualified) {
+              return <span className="text-xs text-[var(--muted)]">—</span>;
+            }
+            return (
+              <div className="flex flex-wrap items-center gap-1">
+                {zone ? <Badge tone={zone.tone}>{zone.label}</Badge> : null}
+                {contQualified && contLabel ? <Badge tone="info">{contLabel}</Badge> : null}
+              </div>
+            );
           }
           if (isU20Qualifier) {
             if (u20QualifiedSet.size > 0) {
@@ -743,7 +768,7 @@ function TablePanel({
             title="No table data for this season."
             description={
               isNationsLeague
-                ? 'The Nations League runs biennially in even-numbered seasons (2026–27, 2028–29, …).'
+                ? 'The Nations League runs biennially in even-numbered seasons (2022–23, 2024–25, …).'
                 : competition.type === 'international_regional'
                   ? getMidseasonTournamentsForYear(season.year).some((s) => s.competitionId === competition.id)
                     ? competition.id === 'competition:fifa-arab-cup'
@@ -1366,10 +1391,13 @@ export function CompetitionPage() {
   }
 
   const current = currentSeason(game);
-  const seasons = [...game.seasons].sort((a, b) => b.year - a.year);
+  const allSeasons = [...game.seasons].sort((a, b) => b.year - a.year);
+  const availableSeasons = getCompetitionSeasons(game, competition);
   const requestedSeasonId = searchParams.get('season');
-  const season = seasons.find((candidate) => candidate.id === requestedSeasonId)
-    ?? seasons.find((candidate) => candidate.id === current.id)
+  const season =
+    (requestedSeasonId ? allSeasons.find((candidate) => candidate.id === requestedSeasonId) : undefined)
+    ?? availableSeasons.find((candidate) => candidate.id === current.id)
+    ?? availableSeasons[0]
     ?? current;
   const progress = getCompetitionProgress(season, competition.id);
   const countryName = competition.countryId
@@ -1494,12 +1522,14 @@ export function CompetitionPage() {
           actions={
             <>
               <BackButton fallbackTo="/competitions" fallbackLabel="Back to competitions" />
-              <SeasonSelector
-                seasons={game.seasons}
-                value={season.id}
-                onChange={changeSeason}
-                className="w-48"
-              />
+              {availableSeasons.length > 0 ? (
+                <SeasonSelector
+                  seasons={availableSeasons}
+                  value={season.id}
+                  onChange={changeSeason}
+                  className="w-48"
+                />
+              ) : null}
               <Link
                 to="/fixtures"
                 className={buttonClasses({ variant: 'secondary', size: 'sm' })}

@@ -7,6 +7,7 @@ import {
 } from '../../test/fixtures';
 import type { NationalTeam } from '../../domain/types';
 import { useCareerStore } from '../../store/careerStore';
+import { INTERNATIONAL_COMPETITIONS } from '../../sim/international';
 import { MatchPage } from '../matches/MatchPage';
 import { PlayerPage } from '../players/PlayerPage';
 import { CompetitionPage } from './CompetitionPage';
@@ -1401,10 +1402,10 @@ describe('CompetitionPage', () => {
     expect(screen.getByRole('button', { name: 'Round 2' })).toBeInTheDocument();
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
 
-    // Switch to Round 1 -> shows Best runners-up table and Asian Cup qualification badges
+    // Switch to Round 1 -> shows Best runners-up table (pure WCQ, no Asian Cup badges)
     fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
     expect(screen.getByText('Best runners-up (Round 2 qualification)')).toBeInTheDocument();
-    expect(screen.getAllByText('Asian Cup').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('Asian Cup')).not.toBeInTheDocument();
   });
 
   it('renders 48-team FIFA U-20 World Cup with 12 groups, top-8 best third-placed table, and Round of 32 copy', () => {
@@ -1987,9 +1988,9 @@ describe('CompetitionPage', () => {
       init: async () => undefined,
     });
 
-    // 1. Off-year 2026/27 shows completed 2026 banner, Best group winners table, and Preliminary round bracket
+    // 1. Explicit off-year deep link 2026/27 shows completed 2026 banner, Best group winners table, and Preliminary round bracket
     const offYear = render(
-      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}`]}>
+      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2026-27`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -2006,5 +2007,55 @@ describe('CompetitionPage', () => {
     );
     expect(screen.getByRole('table', { name: /best group winners/i })).toBeInTheDocument();
     expect(screen.getByRole('table', { name: /best runners-up/i })).toBeInTheDocument();
+  });
+
+  it('filters periodic competition SeasonSelector to only seasons with an edition, defaults to latest edition, and omits selector before first edition', () => {
+    const wc = INTERNATIONAL_COMPETITIONS.find((c) => c.id === 'competition:fifa-world-cup')!;
+    const season2022 = makeSeason({ id: 'season:2022-23', year: 2022 });
+    const season2025 = makeSeason({ id: 'season:2025-26', year: 2025 });
+    const season2026 = makeSeason({ id: 'season:2026-27', year: 2026 });
+
+    // 1. Before first edition (2022/23 only): SeasonSelector is omitted
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [wc.id]: wc },
+        seasons: [season2022],
+        currentSeasonId: season2022.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+    const beforeFirst = render(
+      <MemoryRouter initialEntries={[`/competitions/${wc.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('combobox', { name: /season/i })).not.toBeInTheDocument();
+    beforeFirst.unmount();
+
+    // 2. Off-year 2026/27 after 2025/26 World Cup: SeasonSelector lists ONLY 2025/26 and auto-selects it
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [wc.id]: wc },
+        seasons: [season2022, season2025, season2026],
+        currentSeasonId: season2026.id,
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+    render(
+      <MemoryRouter initialEntries={[`/competitions/${wc.id}`]}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    const combobox = screen.getByRole('combobox', { name: /season/i }) as HTMLInputElement;
+    expect(combobox.value).toBe('2025/26');
+    fireEvent.focus(combobox);
+    const optionTexts = screen.getAllByRole('option').map((o) => o.textContent);
+    expect(optionTexts).toEqual(['2025/26']);
   });
 });

@@ -200,6 +200,7 @@ function cloneStandingsMap(
 }
 
 export function isCompressedWcqCycle(state: GameState, targetWorldCupYear: number): boolean {
+  if (targetWorldCupYear > 2026) return false;
   const startYear = state.seasons[0]?.year ?? 2022;
   return startYear > targetWorldCupYear - 3;
 }

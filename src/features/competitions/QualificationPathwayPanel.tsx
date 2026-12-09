@@ -1,11 +1,16 @@
-import { ArrowRight, Globe2, Trophy } from 'lucide-react';
+import { ArrowRight, Globe2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Card } from '../../components/ui';
 import type { Competition, CompetitionId, Confederation, GameState, Season, WcqStage } from '../../domain/types';
 import {
   CONTINENTAL_CUP_QUOTA,
   getConfederationDirectSlots,
+  getContinentalQualifiersForSummer,
+  getFeedingNationsLeagueYear,
   getWorldCupHostIds,
+  isCompressedWcqCycle,
+  isInauguralU20WcQualifierSeason,
+  NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
   U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION,
   U20_WORLD_CUP_SLOTS,
   U20Q_COMPETITION_BY_CONFEDERATION,
@@ -50,6 +55,10 @@ const CONFEDERATION_BY_WCQ_COMP: Partial<Record<CompetitionId, Confederation>> =
   'competition:wcq-ofc': 'OFC',
 };
 
+const CONFEDERATION_BY_NL_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
+  Object.entries(NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
+);
+
 const CONFEDERATION_BY_U20Q_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
   Object.entries(U20Q_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
 );
@@ -74,6 +83,7 @@ export function hasQualificationPathway(competitionId: CompetitionId): boolean {
     || competitionId === 'competition:wcq-intercontinental-playoff'
     || Boolean(CONFEDERATION_BY_WCQ_COMP[competitionId])
     || Boolean(CONFEDERATION_BY_CONTINENTAL_COMP[competitionId])
+    || Boolean(CONFEDERATION_BY_NL_COMP[competitionId])
     || Boolean(CONFEDERATION_BY_U20Q_COMP[competitionId])
     || Boolean(CONFEDERATION_BY_U20_CONTINENTAL_COMP[competitionId])
   );
@@ -442,7 +452,7 @@ export function QualificationPathwayPanel({
 }: QualificationPathwayPanelProps) {
   const cycle = game.internationalCycle;
   const targetYear = cycle?.targetWorldCupYear ?? (season.year + 1);
-  const isCompressed = targetYear <= 2026;
+  const isCompressed = isCompressedWcqCycle(game, targetYear);
   const hostIds = getWorldCupHostIds(game);
   const hostConfCounts = getHostConfederationCounts(game);
   const hostNames = hostIds.map((id) => getClubDisplay(game, id).name);
@@ -508,13 +518,60 @@ export function QualificationPathwayPanel({
     );
   }
 
-  // 0b. U-20 Continental Qualifiers
+  // 0b. U-20 Continental / Inaugural U-20 World Cup Qualifiers
   const u20qConf = CONFEDERATION_BY_U20Q_COMP[competition.id];
   if (u20qConf) {
     const finalsId = U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION[u20qConf];
     const meta = U20_CONTINENTAL_META[u20qConf];
     const wcSlots = U20_WORLD_CUP_SLOTS[u20qConf];
     const qualDone = season.continentalStages[competition.id] === 'complete';
+    const inaugural = isInauguralU20WcQualifierSeason(game, season);
+
+    if (inaugural) {
+      const u20Year = season.year + 1;
+      return (
+        <div className="space-y-6">
+          <Card title={`${competition.name} → FIFA U-20 World Cup ${u20Year}`}>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                    Stage 1 · Inaugural Qualifiers
+                  </span>
+                  <Badge tone={qualDone ? 'success' : 'info'}>{qualDone ? 'Complete' : 'In progress'}</Badge>
+                </div>
+                <h4 className="text-sm font-semibold text-[var(--text)]">{competition.name}</h4>
+                <p className="text-xs leading-5 text-[var(--muted)]">
+                  In the inaugural {season.year}/{String(u20Year).slice(-2)} season, non-host {u20qConf} U-20 teams compete directly in seeded single round-robin groups for {u20qConf}&apos;s {wcSlots} FIFA U-20 World Cup {u20Year} berths.
+                </p>
+              </div>
+
+              <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                    Stage 2 · Finals
+                  </span>
+                  <Badge tone="success">{wcSlots} U-20 WC berths</Badge>
+                </div>
+                <h4 className="text-sm font-semibold text-[var(--text)]">
+                  FIFA U-20 World Cup {u20Year} (48 teams)
+                </h4>
+                <p className="text-xs leading-5 text-[var(--muted)]">
+                  Qualified nations join 1–4 host nations at the 48-team FIFA U-20 World Cup {u20Year}. Starting next season, continental U-20 finals feed future editions.
+                </p>
+                <Link
+                  to="/competitions/competition:fifa-u20-world-cup"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+                >
+                  Open FIFA U-20 World Cup
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Card>
+        </div>
+      );
+    }
 
     return (
       <div className="space-y-6">
@@ -626,7 +683,7 @@ export function QualificationPathwayPanel({
     );
   }
 
-  // 1. Confederation WCQ view
+  // 1. Confederation WCQ view (pure World Cup qualification)
   const primaryHostConf = hostIds[0]
     ? game.countries[game.nationalTeams?.[hostIds[0]]?.countryId ?? '']?.confederation
     : undefined;
@@ -637,9 +694,6 @@ export function QualificationPathwayPanel({
     const stage: WcqStage = cycle?.qualifierStage?.[competition.id] ?? 'round1';
     const badge = stageBadge(stage);
     const steps = buildConfederationSteps(game, wcqConf, directSlots, playoffSlots, stage, isCompressed);
-    const contMeta = CONTINENTAL_CUP_QUOTA[wcqConf];
-    const contCompId = CONTINENTAL_COMPETITION_BY_CONF[wcqConf];
-    const contLocked = Boolean(cycle?.continentalQualifiers?.[wcqConf]?.length);
 
     return (
       <div className="space-y-6">
@@ -693,43 +747,73 @@ export function QualificationPathwayPanel({
             })}
           </div>
         </Card>
+      </div>
+    );
+  }
 
-        <Card title={`Continental Qualification · ${contMeta.label}`}>
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span className="text-sm font-semibold text-[var(--text)]">
-                  Top {contMeta.targetTeams} from Round 1 qualify for {contMeta.label}
+  // 1b. Confederation Nations League view (feeds Continental Cup)
+  const nlConf = CONFEDERATION_BY_NL_COMP[competition.id];
+  if (nlConf) {
+    const contCompId = CONTINENTAL_COMPETITION_BY_CONF[nlConf];
+    const contMeta = CONTINENTAL_CUP_QUOTA[nlConf];
+    const contCompName = game.competitions[contCompId]?.name ?? contMeta.label;
+    const lockedCount = cycle?.continentalQualifiersByEdition?.[`${nlConf}:${season.year}`]?.length ?? 0;
+
+    return (
+      <div className="space-y-6">
+        <Card title={`Continental Qualification · ${contCompName}`}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Step 1 · Nations League Group Stage
                 </span>
-                <Badge tone={contLocked ? 'success' : 'info'}>
-                  {contLocked ? 'Locked' : 'In progress'}
+                <Badge tone={lockedCount > 0 ? 'success' : 'info'}>
+                  {lockedCount > 0 ? 'Locked' : 'In progress'}
                 </Badge>
               </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">{competition.name}</h4>
               <p className="text-xs leading-5 text-[var(--muted)]">
-                World Cup hosts still play Round 1 so they can earn their continental championship berth.
+                {nlConf === 'CONMEBOL'
+                  ? 'All 10 CONMEBOL nations qualify for Copa América; Nations League group standings establish seeding across Leagues A–B.'
+                  : `Completed Leagues A–D group standings (with direct-promoted lower-tier group winners prioritized ahead of relegated teams) lock the top ${contMeta.targetTeams} berths for ${contMeta.label}.`}
               </p>
             </div>
-            <Link
-              to={`/competitions/${contCompId}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
-            >
-              Open {contMeta.label}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+
+            <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+                  Step 2 · Continental Finals
+                </span>
+                <Badge tone="success">{contMeta.targetTeams} teams</Badge>
+              </div>
+              <h4 className="text-sm font-semibold text-[var(--text)]">{contCompName}</h4>
+              <p className="text-xs leading-5 text-[var(--muted)]">
+                Elected host nation(s) qualify automatically, and the remaining berths go to the highest-ranked nations from {competition.name}.
+              </p>
+              <Link
+                to={`/competitions/${contCompId}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+              >
+                Open {contCompName}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </Card>
       </div>
     );
   }
 
-  // 2. Continental Cup view
+  // 2. Continental Cup view (qualified via Nations League)
   const contConf = CONFEDERATION_BY_CONTINENTAL_COMP[competition.id];
   if (contConf) {
-    const wcqCompId = WCQ_COMPETITION_BY_CONFEDERATION[contConf];
+    const nlCompId = NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION[contConf];
     const contMeta = CONTINENTAL_CUP_QUOTA[contConf];
-    const lockedList = cycle?.continentalQualifiers?.[contConf] ?? [];
-    const wcqStage = cycle?.qualifierStage?.[wcqCompId] ?? 'round1';
+    const summerYear = season.year + 1;
+    const feedingNlYear = getFeedingNationsLeagueYear(summerYear);
+    const lockedList = getContinentalQualifiersForSummer(game, contConf, summerYear);
+    const isLocked = lockedList.length >= Math.min(contMeta.targetTeams, 4);
 
     return (
       <div className="space-y-6">
@@ -738,23 +822,23 @@ export function QualificationPathwayPanel({
             <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-                  Step 1 · Qualifier
+                  Step 1 · Qualifier ({feedingNlYear}/{String(feedingNlYear + 1).slice(-2)})
                 </span>
-                <Badge tone={stageBadge(wcqStage).tone}>{stageBadge(wcqStage).label}</Badge>
+                <Badge tone={isLocked ? 'success' : 'info'}>{isLocked ? 'Complete' : 'In progress'}</Badge>
               </div>
               <h4 className="text-sm font-semibold text-[var(--text)]">
-                World Cup Qualifiers ({contConf}) — Round 1
+                {contConf} Nations League
               </h4>
               <p className="text-xs leading-5 text-[var(--muted)]">
                 {contConf === 'CONMEBOL'
-                  ? 'All 10 CONMEBOL nations qualify automatically for Copa América (no guest nations).'
-                  : `All active ${contConf} nations (including any World Cup hosts) compete in Round 1. Cross-group rankings determine the top ${contMeta.targetTeams} qualifiers.`}
+                  ? 'All 10 CONMEBOL nations qualify automatically for Copa América (seeded by CONMEBOL Nations League standings; no guest nations).'
+                  : `Elected host nation(s) qualify automatically. All active ${contConf} nations compete in the ${contConf} Nations League (Leagues A–D); group-stage rankings with promotion priority decide the remaining ${contMeta.targetTeams}-team field.`}
               </p>
               <Link
-                to={`/competitions/${wcqCompId}`}
+                to={`/competitions/${nlCompId}`}
                 className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
               >
-                View {contConf} qualifiers
+                View {contConf} Nations League
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -764,8 +848,8 @@ export function QualificationPathwayPanel({
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                   Step 2 · Finals
                 </span>
-                <Badge tone={lockedList.length >= contMeta.targetTeams ? 'success' : 'info'}>
-                  {lockedList.length >= contMeta.targetTeams ? 'Field locked' : 'Pending Round 1'}
+                <Badge tone={isLocked ? 'success' : 'info'}>
+                  {isLocked ? 'Field locked' : 'Pending Nations League'}
                 </Badge>
               </div>
               <h4 className="text-sm font-semibold text-[var(--text)]">

@@ -74,7 +74,7 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
     expect(screen.getByText(/Round 2 · Group Stage/i)).toBeInTheDocument();
     expect(screen.getByText(/Round 3 · Final Groups/i)).toBeInTheDocument();
-    expect(screen.getByText(/Top 24 from Round 1 qualify for Asian Cup/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Top 24 from Round 1 qualify for Asian Cup/i)).not.toBeInTheDocument();
     unmount();
 
     // 2. FIFA World Cup page -> Qualification tab shows 6 confederations
@@ -89,7 +89,7 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     expect(screen.getByRole('link', { name: /Open AFC qualifiers/i })).toBeInTheDocument();
     wcView.unmount();
 
-    // 3. UEFA Euro page -> Qualification tab explains UEFA Round 1 -> Euro
+    // 3. UEFA Euro page -> Qualification tab explains UEFA Nations League -> Euro
     const euroView = render(
       <MemoryRouter initialEntries={['/competitions/competition:uefa-euro']}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
@@ -97,7 +97,7 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     );
     fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
     expect(screen.getByText(/How teams qualify for UEFA European Championship/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /View UEFA qualifiers/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View UEFA Nations League/i })).toBeInTheDocument();
     euroView.unmount();
   });
 
@@ -471,5 +471,85 @@ describe('QualificationPathwayPanel & multi-season WCQ bracket', () => {
     expect(screen.getByText(/Round 1 · Preliminary/i)).toBeInTheDocument();
     expect(screen.getByText(/2 groups of 4/i)).toBeInTheDocument();
     ofcView.unmount();
+  });
+
+  it('links Continental Cups to Nations League, gives Nations League a Qualification tab, removes continental card from WCQ, and shows inaugural 2022/23 U-20 WCQ pathway', () => {
+    const fra = makeCountry({ id: 'country:fra', name: 'France', code: 'FRA', confederation: 'UEFA' });
+    const ntFra = makeNt('country:fra', 2);
+    const season2022 = makeSeason({ id: 'season:2022-23', year: 2022 });
+    const season2023 = makeSeason({ id: 'season:2023-24', year: 2023 });
+    useCareerStore.setState({
+      career: makeGameState({
+        countries: { [fra.id]: fra },
+        competitions: Object.fromEntries(INTERNATIONAL_COMPETITIONS.map((c) => [c.id, c])),
+        nationalTeams: { [ntFra.id]: ntFra },
+        seasons: [season2022, season2023],
+        currentSeasonId: season2023.id,
+        internationalCycle: {
+          targetWorldCupYear: 2026,
+          worldCupHostId: ntFra.id,
+          worldCupHostIds: [ntFra.id],
+          lastHostConfederationIndex: 0,
+          qualifierStandings: {},
+          qualifierGroups: {},
+          qualifierStage: { 'competition:wcq-uefa': 'round1' },
+          playoffParticipants: [],
+          playoffWinners: [],
+          completedTournaments: {},
+        },
+      }),
+      status: 'ready',
+      error: null,
+      restoredFromBackup: false,
+      init: async () => undefined,
+    });
+
+    // 1. Euro pathway links to UEFA Nations League (not WCQ)
+    const euroView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-euro']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getAllByText(/UEFA Nations League/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole('link', { name: /View UEFA Nations League/i })).toHaveAttribute(
+      'href',
+      '/competitions/competition:uefa-nations-league',
+    );
+    euroView.unmount();
+
+    // 2. Nations League has a Qualification tab linking to Euro
+    const nlView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-nations-league']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getByRole('link', { name: /Open UEFA European Championship|Open Euro/i })).toHaveAttribute(
+      'href',
+      '/competitions/competition:uefa-euro',
+    );
+    nlView.unmount();
+
+    // 3. WCQ 2026 in a 2022/23-start world is NOT compressed and has no Continental Qualification card
+    const wcqView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-uefa']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.queryByText(/Compressed 2025\/26 cycle/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Continental Qualification/i)).not.toBeInTheDocument();
+    wcqView.unmount();
+
+    // 4. Inaugural 2022/23 U-20 Qualifier points directly to 48-team FIFA U-20 World Cup 2023
+    const u20qView = render(
+      <MemoryRouter initialEntries={['/competitions/competition:u20q-uefa?season=season:2022-23']}>
+        <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Qualification' }));
+    expect(screen.getAllByText(/FIFA U-20 World Cup 2023/i).length).toBeGreaterThanOrEqual(1);
+    u20qView.unmount();
   });
 });
