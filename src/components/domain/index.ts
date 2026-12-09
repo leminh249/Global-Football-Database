@@ -12,3 +12,4 @@ export * from './OvrBadge';
 export * from './NationalTeamLogo';
 export * from './StrengthTierBadge';
 export * from './PlayerAvailabilityBadge';
+export * from './playerAvailability';

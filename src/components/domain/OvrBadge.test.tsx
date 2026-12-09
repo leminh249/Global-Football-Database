@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { getOvrToneClasses, OvrBadge } from './OvrBadge';
+import { OvrBadge } from './OvrBadge';
+import { getOvrToneClasses } from './ovrToneClasses';
 
 describe('OvrBadge', () => {
   it('maps OVR tiers to the exact color and contrast palette', () => {

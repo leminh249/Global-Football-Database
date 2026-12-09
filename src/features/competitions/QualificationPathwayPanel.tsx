@@ -1,7 +1,7 @@
 import { ArrowRight, Globe2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Card } from '../../components/ui';
-import type { Competition, CompetitionId, Confederation, GameState, Season, WcqStage } from '../../domain/types';
+import type { Competition, Confederation, GameState, Season, WcqStage } from '../../domain/types';
 import {
   CONTINENTAL_CUP_QUOTA,
   getConfederationDirectSlots,
@@ -19,6 +19,14 @@ import {
   WORLD_CUP_SLOTS,
 } from '../../sim/international';
 import { getClubDisplay } from '../display';
+import {
+  CONFEDERATION_BY_CONTINENTAL_COMP,
+  CONFEDERATION_BY_NL_COMP,
+  CONFEDERATION_BY_U20_CONTINENTAL_COMP,
+  CONFEDERATION_BY_U20Q_COMP,
+  CONFEDERATION_BY_WCQ_COMP,
+  CONTINENTAL_COMPETITION_BY_CONF,
+} from './qualificationPathway';
 
 const CONFEDERATIONS: readonly Confederation[] = [
   'UEFA',
@@ -29,45 +37,6 @@ const CONFEDERATIONS: readonly Confederation[] = [
   'OFC',
 ];
 
-const CONTINENTAL_COMPETITION_BY_CONF: Record<Confederation, CompetitionId> = {
-  UEFA: 'competition:uefa-euro',
-  AFC: 'competition:afc-asian-cup',
-  CAF: 'competition:caf-afcon',
-  CONCACAF: 'competition:concacaf-gold-cup',
-  CONMEBOL: 'competition:conmebol-copa-america',
-  OFC: 'competition:ofc-nations-cup',
-};
-
-const CONFEDERATION_BY_CONTINENTAL_COMP: Partial<Record<CompetitionId, Confederation>> = {
-  'competition:uefa-euro': 'UEFA',
-  'competition:afc-asian-cup': 'AFC',
-  'competition:caf-afcon': 'CAF',
-  'competition:concacaf-gold-cup': 'CONCACAF',
-  'competition:conmebol-copa-america': 'CONMEBOL',
-  'competition:ofc-nations-cup': 'OFC',
-};
-
-const CONFEDERATION_BY_WCQ_COMP: Partial<Record<CompetitionId, Confederation>> = {
-  'competition:wcq-uefa': 'UEFA',
-  'competition:wcq-afc': 'AFC',
-  'competition:wcq-caf': 'CAF',
-  'competition:wcq-concacaf': 'CONCACAF',
-  'competition:wcq-conmebol': 'CONMEBOL',
-  'competition:wcq-ofc': 'OFC',
-};
-
-const CONFEDERATION_BY_NL_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
-  Object.entries(NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
-);
-
-const CONFEDERATION_BY_U20Q_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
-  Object.entries(U20Q_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
-);
-
-const CONFEDERATION_BY_U20_CONTINENTAL_COMP: Partial<Record<CompetitionId, Confederation>> = Object.fromEntries(
-  Object.entries(U20_CONTINENTAL_COMPETITION_BY_CONFEDERATION).map(([conf, id]) => [id, conf as Confederation]),
-);
-
 const U20_CONTINENTAL_META: Record<Confederation, { label: string; targetTeams: number }> = {
   UEFA: { label: 'UEFA U-19 Championship', targetTeams: 16 },
   CAF: { label: 'CAF U-20 AFCON', targetTeams: 16 },
@@ -76,19 +45,6 @@ const U20_CONTINENTAL_META: Record<Confederation, { label: string; targetTeams: 
   CONMEBOL: { label: 'CONMEBOL U-20 Championship', targetTeams: 8 },
   OFC: { label: 'OFC U-19 Championship', targetTeams: 8 },
 };
-
-export function hasQualificationPathway(competitionId: CompetitionId): boolean {
-  return (
-    competitionId === 'competition:fifa-world-cup'
-    || competitionId === 'competition:fifa-u20-world-cup'
-    || competitionId === 'competition:wcq-intercontinental-playoff'
-    || Boolean(CONFEDERATION_BY_WCQ_COMP[competitionId])
-    || Boolean(CONFEDERATION_BY_CONTINENTAL_COMP[competitionId])
-    || Boolean(CONFEDERATION_BY_NL_COMP[competitionId])
-    || Boolean(CONFEDERATION_BY_U20Q_COMP[competitionId])
-    || Boolean(CONFEDERATION_BY_U20_CONTINENTAL_COMP[competitionId])
-  );
-}
 
 interface PathwayStep {
   title: string;

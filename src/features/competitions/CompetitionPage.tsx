@@ -65,7 +65,8 @@ import { formatMatchScore } from '../matches/scoreFormat';
 import { getFixtureTeamOptions } from '../matches/fixtureTeams';
 import { KnockoutBracket } from './KnockoutBracket';
 import { PlayoffBracket } from './PlayoffBracket';
-import { hasQualificationPathway, QualificationPathwayPanel } from './QualificationPathwayPanel';
+import { QualificationPathwayPanel } from './QualificationPathwayPanel';
+import { hasQualificationPathway } from './qualificationPathway';
 import { TournamentDrawPanel } from './TournamentDrawPanel';
 import { getActivePromotionPairs, type ActivePromotionPair } from '../../sim/season/promotion';
 import {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { CountryId } from '../domain/types';
 import { loadCountries, loadNamePools } from './seedData';
 
 describe('country seed data', () => {
@@ -25,7 +26,7 @@ describe('country seed data', () => {
     const poolKeys = Object.keys(pools);
     expect(poolKeys).toHaveLength(211);
     for (const country of loadCountries()) {
-      expect(pools[country.id as any], `Missing name pool for ${country.id}`).toBeDefined();
+      expect(pools[country.id], `Missing name pool for ${country.id}`).toBeDefined();
     }
 
     const domestic107 = [
@@ -73,10 +74,10 @@ describe('country seed data', () => {
     expect(domestic107).toHaveLength(107);
     expect(curatedNonLeague22).toHaveLength(22);
     for (const countryId of [...domestic107, ...curatedNonLeague22]) {
-      expect(pools[countryId as any], `Missing name pool for ${countryId}`).toBeDefined();
+      expect(pools[countryId as CountryId], `Missing name pool for ${countryId}`).toBeDefined();
     }
     for (const countryId of curatedNonLeague22) {
-      const pool = pools[countryId as any]!;
+      const pool = pools[countryId as CountryId]!;
       expect(new Set(pool.firstNames).size, `${countryId} unique firstNames count`).toBeGreaterThanOrEqual(24);
       expect(new Set(pool.lastNames).size, `${countryId} unique lastNames count`).toBeGreaterThanOrEqual(24);
     }
@@ -105,7 +106,7 @@ describe('country seed data', () => {
 
     expect(new25ExpansionNations).toHaveLength(25);
     for (const countryId of new25ExpansionNations) {
-      const pool = pools[countryId as any];
+      const pool = pools[countryId as CountryId];
       expect(pool, `Missing new expansion name pool for ${countryId}`).toBeDefined();
       const uniqueFirst = new Set(pool.firstNames);
       const uniqueLast = new Set(pool.lastNames);
@@ -118,7 +119,7 @@ describe('country seed data', () => {
     const countries = loadCountries();
     expect(countries).toHaveLength(211);
 
-    const ranks = countries.map((c) => (c as any).fifaRank);
+    const ranks = countries.map((c) => c.fifaRank);
     for (const [idx, rank] of ranks.entries()) {
       expect(typeof rank, `Country ${countries[idx].id} missing valid fifaRank`).toBe('number');
       expect(rank).toBeGreaterThanOrEqual(1);
@@ -145,7 +146,7 @@ describe('country seed data', () => {
     };
 
     for (const [id, expectedRank] of Object.entries(novemberTop10)) {
-      expect((countryMap.get(id as any) as any)?.fifaRank, id).toBe(expectedRank);
+      expect(countryMap.get(id as CountryId)?.fifaRank, id).toBe(expectedRank);
     }
   });
 

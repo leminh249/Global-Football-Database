@@ -1,23 +1,6 @@
 import { formatSeasonLabel } from '../../domain/format';
-import type { Player } from '../../domain/types';
 import { InjuryCrossIcon, RedCardIcon } from './MatchEventIcons';
-
-export type AvailabilityScope = 'all' | 'club' | 'international';
-
-type PlayerAvailabilitySlice = Pick<
-  Player,
-  'injury' | 'suspensionMatches' | 'internationalSuspensionMatches' | 'loan'
->;
-
-export function hasPlayerAvailabilityIssue(
-  player: PlayerAvailabilitySlice,
-  scope: AvailabilityScope = 'all',
-): boolean {
-  if (player.injury !== null) return true;
-  if (scope !== 'international' && player.suspensionMatches > 0) return true;
-  if (scope !== 'club' && (player.internationalSuspensionMatches ?? 0) > 0) return true;
-  return false;
-}
+import type { AvailabilityScope, PlayerAvailabilitySlice } from './playerAvailability';
 
 export interface PlayerAvailabilityBadgesProps {
   player: PlayerAvailabilitySlice;
