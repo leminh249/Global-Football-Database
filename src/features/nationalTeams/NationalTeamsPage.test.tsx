@@ -433,29 +433,164 @@ describe('National team squad ordering and search', () => {
 });
 
 describe('National team fixtures AET/PEN formatting and alignment', () => {
-  it('shows previous seasons before the current season with archived penalty results', async () => {
+  it('shows current season first down to world-creation season for both senior and U-20 teams, keeping recentMatches newest-first', async () => {
     seedStore();
     const career = useCareerStore.getState().career!;
     const current = career.seasons[0];
-    const oldFixture = makeFixture({ id: 'fixture:old', seasonId: '2024-25', date: '2025-06-01',
-      homeClubId: ntVie.id, awayClubId: ntSmr.id, status: 'completed', matchId: 'match:old', homeScore: 1, awayScore: 1 });
-    const oldMatch = makeMatch({ id: 'match:old', fixtureId: oldFixture.id,
-      homeScore: 1, awayScore: 1, duration: 120, homePenaltyScore: 5, awayPenaltyScore: 4 });
-    useCareerStore.setState({ career: { ...career, seasons: [
-      { ...current, fixtures: [makeFixture({ id: 'fixture:new', seasonId: current.id, date: '2025-09-01', homeClubId: ntVie.id, awayClubId: ntSmr.id })] },
-      { ...current, id: '2024-25', year: 2024, fixtures: [oldFixture], matches: { [oldMatch.id]: oldMatch } },
-    ] } });
-    render(<MemoryRouter initialEntries={[`/national-teams/${ntVie.id}?tab=fixtures`]}>
-      <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
-    </MemoryRouter>);
-    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(2);
+    const ntVieU20: NationalTeam = {
+      ...ntVie,
+      id: 'nt:u20:country:vie',
+      tier: 'u20',
+    };
+    const ntSmrU20: NationalTeam = {
+      ...ntSmr,
+      id: 'nt:u20:country:smr',
+      tier: 'u20',
+    };
+
+    const startFixture = makeFixture({
+      id: 'fixture:start',
+      seasonId: '2022-23',
+      date: '2023-03-20',
+      homeClubId: ntVie.id,
+      awayClubId: ntSmr.id,
+      status: 'completed',
+      matchId: 'match:start',
+      homeScore: 0,
+      awayScore: 3,
+    });
+    const startMatch = makeMatch({
+      id: 'match:start',
+      fixtureId: startFixture.id,
+      homeScore: 0,
+      awayScore: 3,
+    });
+    const oldFixture = makeFixture({
+      id: 'fixture:old',
+      seasonId: '2024-25',
+      date: '2025-06-01',
+      homeClubId: ntVie.id,
+      awayClubId: ntSmr.id,
+      status: 'completed',
+      matchId: 'match:old',
+      homeScore: 1,
+      awayScore: 1,
+    });
+    const oldMatch = makeMatch({
+      id: 'match:old',
+      fixtureId: oldFixture.id,
+      homeScore: 1,
+      awayScore: 1,
+      duration: 120,
+      homePenaltyScore: 5,
+      awayPenaltyScore: 4,
+    });
+    const currentCompletedFixture = makeFixture({
+      id: 'fixture:cur-done',
+      seasonId: current.id,
+      date: '2025-09-01',
+      homeClubId: ntVie.id,
+      awayClubId: ntSmr.id,
+      status: 'completed',
+      matchId: 'match:cur-done',
+      homeScore: 4,
+      awayScore: 0,
+    });
+    const currentCompletedMatch = makeMatch({
+      id: 'match:cur-done',
+      fixtureId: currentCompletedFixture.id,
+      homeScore: 4,
+      awayScore: 0,
+    });
+    const u20StartFixture = makeFixture({
+      id: 'fixture:u20-start',
+      seasonId: '2022-23',
+      date: '2023-05-15',
+      homeClubId: ntVieU20.id,
+      awayClubId: ntSmrU20.id,
+      status: 'completed',
+      homeScore: 2,
+      awayScore: 1,
+    });
+    const u20MidFixture = makeFixture({
+      id: 'fixture:u20-mid',
+      seasonId: '2023-24',
+      date: '2024-06-15',
+      homeClubId: ntVieU20.id,
+      awayClubId: ntSmrU20.id,
+      status: 'completed',
+      homeScore: 3,
+      awayScore: 0,
+    });
+    const u20CurFixture = makeFixture({
+      id: 'fixture:u20-cur',
+      seasonId: current.id,
+      date: '2025-10-10',
+      homeClubId: ntVieU20.id,
+      awayClubId: ntSmrU20.id,
+      status: 'completed',
+      homeScore: 1,
+      awayScore: 0,
+    });
+
+    useCareerStore.setState({
+      career: {
+        ...career,
+        nationalTeams: {
+          ...career.nationalTeams,
+          [ntVieU20.id]: ntVieU20,
+          [ntSmrU20.id]: ntSmrU20,
+        },
+        seasons: [
+          { ...current, id: '2022-23', year: 2022, fixtures: [startFixture, u20StartFixture], matches: { [startMatch.id]: startMatch } },
+          { ...current, id: '2023-24', year: 2023, fixtures: [u20MidFixture], matches: {} },
+          { ...current, id: '2024-25', year: 2024, fixtures: [oldFixture], matches: { [oldMatch.id]: oldMatch } },
+          { ...current, fixtures: [currentCompletedFixture, u20CurFixture], matches: { [currentCompletedMatch.id]: currentCompletedMatch } },
+        ],
+      },
+    });
+
+    const seniorView = render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVie.id}?tab=fixtures`]}>
+        <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(3);
     expect(screen.getByText('5–4 pens')).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual(['2024/25', '2025/26']);
+    // Current season first, descending down to world-creation season (2022/23)
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '2025/26',
+      '2024/25',
+      '2022/23',
+    ]);
+    // Header recentMatches pills remain newest completed first (2025/26 -> 2024/25 -> 2022/23)
+    const matchLinks = screen
+      .getAllByRole('link')
+      .filter((a) => a.getAttribute('href')?.startsWith('/matches/'))
+      .slice(0, 3)
+      .map((a) => a.getAttribute('href'));
+    expect(matchLinks).toEqual(['/matches/match:cur-done', '/matches/match:old', '/matches/match:start']);
+
     const user = userEvent.setup();
     await user.type(screen.getByRole('combobox', { name: 'Season' }), '2024');
     await user.click(screen.getByRole('option', { name: /2024/ }));
     expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(1);
     expect(screen.getByText('5–4 pens')).toBeInTheDocument();
+    seniorView.unmount();
+
+    // U-20 team follows the same descending season order (current -> lower -> world-creation season)
+    const u20View = render(
+      <MemoryRouter initialEntries={[`/national-teams/${ntVieU20.id}?tab=fixtures`]}>
+        <Routes><Route path="/national-teams/:nationalTeamId" element={<NationalTeamPage />} /></Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getAllByTestId('nt-fixture-matchup')).toHaveLength(3);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '2025/26',
+      '2023/24',
+      '2022/23',
+    ]);
+    u20View.unmount();
   });
   it('shows AET and pens badges with win/loss styling and aligned matchup grid on Fixtures tab', async () => {
     seedStore();

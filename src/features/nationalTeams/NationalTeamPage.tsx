@@ -362,20 +362,35 @@ export function NationalTeamPage() {
     const currentYear = currentSeason(career).year;
     return career.seasons
       .filter((season) => season.year <= currentYear)
-      .sort((a, b) => a.year - b.year)
-      .map((season) => ({ season, fixtures: season.fixtures
-        .filter((f) => f.homeClubId === nt.id || f.awayClubId === nt.id)
-        .sort((a, b) => a.date.localeCompare(b.date)) }))
+      .sort((a, b) => b.year - a.year)
+      .map((season) => ({
+        season,
+        fixtures: season.fixtures
+          .filter((f) => f.homeClubId === nt.id || f.awayClubId === nt.id)
+          .sort((a, b) => a.date.localeCompare(b.date) || a.week - b.week || a.id.localeCompare(b.id)),
+      }))
       .filter(({ fixtures }) => fixtures.length > 0);
   }, [career, nt]);
 
   const teamFixtures = useMemo(() => fixtureSeasons.flatMap(({ fixtures }) => fixtures), [fixtureSeasons]);
   const seasonsById = useMemo(() => new Map(career?.seasons.map((season) => [season.id, season])), [career?.seasons]);
+  const effectiveFixtureSeasonId =
+    fixtureSeasonId === 'all' || fixtureSeasons.some(({ season }) => season.id === fixtureSeasonId)
+      ? fixtureSeasonId
+      : 'all';
 
-  const recentMatches = useMemo(
-    () => teamFixtures.filter((f) => f.status === 'completed').slice(-5).reverse(),
-    [teamFixtures],
-  );
+  const recentMatches = useMemo(() => {
+    const completed: typeof teamFixtures = [];
+    for (const { fixtures } of fixtureSeasons) {
+      for (let i = fixtures.length - 1; i >= 0; i -= 1) {
+        if (fixtures[i].status === 'completed') {
+          completed.push(fixtures[i]);
+          if (completed.length === 5) return completed;
+        }
+      }
+    }
+    return completed;
+  }, [fixtureSeasons]);
 
   if (!career || !nt || !country) {
     return (
@@ -748,7 +763,7 @@ export function NationalTeamPage() {
         <div className="space-y-5">
           <SeasonSelector
             seasons={fixtureSeasons.map(({ season }) => season)}
-            value={fixtureSeasonId}
+            value={effectiveFixtureSeasonId}
             onChange={setFixtureSeasonId}
             allOptionLabel="All seasons"
             className="max-w-64"
@@ -758,7 +773,7 @@ export function NationalTeamPage() {
               No international fixtures recorded yet.
             </div>
           ) : (
-            fixtureSeasons.filter(({ season }) => fixtureSeasonId === 'all' || season.id === fixtureSeasonId)
+            fixtureSeasons.filter(({ season }) => effectiveFixtureSeasonId === 'all' || season.id === effectiveFixtureSeasonId)
               .map(({ season, fixtures }) => (
               <section key={season.id} className="space-y-2" aria-label={`Fixtures ${formatSeasonLabel(season.year)}`}>
                 <h2 className="text-sm font-semibold text-[var(--text)]">{formatSeasonLabel(season.year)}</h2>
