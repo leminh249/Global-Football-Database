@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Crown, LayoutGrid, List } from 'lucide-react';
+import Crown from 'lucide-react/icons/crown';
+import LayoutGrid from 'lucide-react/icons/layout-grid';
+import List from 'lucide-react/icons/list';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ClubLogo,

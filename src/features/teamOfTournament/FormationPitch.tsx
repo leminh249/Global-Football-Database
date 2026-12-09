@@ -1,4 +1,5 @@
-import { Crown, Shield } from 'lucide-react';
+import Crown from 'lucide-react/icons/crown';
+import Shield from 'lucide-react/icons/shield';
 import { Link } from 'react-router-dom';
 import { ClubLogo, Flag, PositionBadge, RatingBadge, SoccerBallIcon } from '../../components/domain';
 import { cn } from '../../domain/format';

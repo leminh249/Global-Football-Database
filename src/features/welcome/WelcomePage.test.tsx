@@ -191,7 +191,7 @@ describe('WelcomePage', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Import World/i }));
-    fireEvent.change(screen.getByLabelText(/Import world file/i), {
+    fireEvent.change(await screen.findByLabelText(/Import world file/i), {
       target: { files: [file] },
     });
 
@@ -218,7 +218,7 @@ describe('WelcomePage', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: /Import World/i }));
-    fireEvent.change(screen.getByLabelText(/Import world file/i), {
+    fireEvent.change(await screen.findByLabelText(/Import world file/i), {
       target: { files: [new File(['{not json'], 'broken.json', { type: 'application/json' })] },
     });
 

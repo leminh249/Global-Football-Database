@@ -1,4 +1,6 @@
-import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import ChevronDown from 'lucide-react/icons/chevron-down';
+import ChevronUp from 'lucide-react/icons/chevron-up';
+import RotateCcw from 'lucide-react/icons/rotate-ccw';
 import { useMemo } from 'react';
 import { Combobox, type ComboboxOption } from '../../components/ui';
 import { cn } from '../../domain/format';

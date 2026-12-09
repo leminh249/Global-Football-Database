@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import X from 'lucide-react/icons/x';
 import { ClubLogo, CompetitionLogo, Flag, NationalTeamLogo } from '../../components/domain';
 import {
   Badge,

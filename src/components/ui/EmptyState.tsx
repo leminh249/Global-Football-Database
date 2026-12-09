@@ -1,4 +1,4 @@
-import { CircleDot } from 'lucide-react';
+import CircleDot from 'lucide-react/icons/circle-dot';
 import type { ReactNode } from 'react';
 import { cn } from '../../domain/format';
 

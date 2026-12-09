@@ -1,4 +1,6 @@
-import { ArrowRight, Globe, Trophy } from 'lucide-react';
+import ArrowRight from 'lucide-react/icons/arrow-right';
+import Globe from 'lucide-react/icons/globe';
+import Trophy from 'lucide-react/icons/trophy';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClubLogo, Flag } from '../../components/domain';

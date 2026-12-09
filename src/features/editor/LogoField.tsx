@@ -1,4 +1,5 @@
-import { ImagePlus, Trash2 } from 'lucide-react';
+import ImagePlus from 'lucide-react/icons/image-plus';
+import Trash2 from 'lucide-react/icons/trash-2';
 import { useId, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { Button, buttonClasses } from '../../components/ui';

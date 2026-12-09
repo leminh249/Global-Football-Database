@@ -1,4 +1,6 @@
-import { AlertTriangle, Info, X } from 'lucide-react';
+import AlertTriangle from 'lucide-react/icons/alert-triangle';
+import Info from 'lucide-react/icons/info';
+import X from 'lucide-react/icons/x';
 import { useCareerStore } from '../../store/careerStore';
 
 export function ErrorBanner() {

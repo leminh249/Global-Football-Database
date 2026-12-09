@@ -1,6 +1,10 @@
-import {
-  AlertTriangle, Download, HardDrive, Info, ShieldCheck, Trash2, Upload,
-} from 'lucide-react';
+import AlertTriangle from 'lucide-react/icons/alert-triangle';
+import Download from 'lucide-react/icons/download';
+import HardDrive from 'lucide-react/icons/hard-drive';
+import Info from 'lucide-react/icons/info';
+import ShieldCheck from 'lucide-react/icons/shield-check';
+import Trash2 from 'lucide-react/icons/trash-2';
+import Upload from 'lucide-react/icons/upload';
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';

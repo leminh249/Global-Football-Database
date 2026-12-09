@@ -1,4 +1,7 @@
-import { Award, Crown, Shield, Sparkles } from 'lucide-react';
+import Award from 'lucide-react/icons/award';
+import Crown from 'lucide-react/icons/crown';
+import Shield from 'lucide-react/icons/shield';
+import Sparkles from 'lucide-react/icons/sparkles';
 import { Link } from 'react-router-dom';
 import {
   ClubLogo,

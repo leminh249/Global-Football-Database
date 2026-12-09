@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react';
+import Loader2 from 'lucide-react/icons/loader-2';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { buttonClasses } from './buttonStyles';
 import type { ButtonSize, ButtonVariant } from './buttonStyles';

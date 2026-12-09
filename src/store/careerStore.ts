@@ -1,30 +1,16 @@
 import { create } from 'zustand';
-import { assertReferentialIntegrity } from '../domain/schema';
 import type { GameState, WorldTemplate } from '../domain/types';
 import { currentSeason } from '../domain/selectors';
-import { ensureInternationalState, registerInternationalCompetitions } from '../sim/international';
-import { createSimulationClient, type SimulationClient } from '../lib/simulationClient';
+import type { SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
-import {
-  clearCareer as clearStoredCareer,
-  deleteWorld,
-  deleteWorldTemplate,
-  getActiveWorldId,
-  hasCustomWorldTemplate,
-  listSavedWorlds,
-  loadCareer,
-  loadWorldTemplate,
-  saveCareer,
-  saveWorld,
-  saveWorldTemplate,
-  setWorldCreatedBy,
-  type SavedWorldSummary,
-} from '../lib/storage';
+import type { SavedWorldSummary } from '../lib/storage';
 import type { SimulationDelta } from '../sim/delta';
 import type { SimulationCommand } from '../sim/workerProtocol';
-import { useAuthStore } from './authStore';
-import { useCloudStore } from './cloudStore';
 import { loadWorldForBrowser as loadWorld } from '../lib/worldLoader';
+
+// Heavy modules (storage/schema/sim engine) are imported lazily inside the
+// async actions below so the welcome screen does not pay their module-graph
+// cost on first load.
 
 export type CareerStatus = 'loading' | 'ready' | 'simulating' | 'error';
 
@@ -79,10 +65,10 @@ export function mergeWorkerState(career: GameState, workerState: GameState): Gam
   return { ...workerState, seasons: [...history, ...workerState.seasons] };
 }
 
-let simulationClient: SimulationClient | null = null;
+let simulationClient: Promise<SimulationClient> | null = null;
 
-function getSimulationClient(): SimulationClient {
-  if (!simulationClient) simulationClient = createSimulationClient();
+async function getSimulationClient(): Promise<SimulationClient> {
+  simulationClient ??= import('../lib/simulationClient').then((m) => m.createSimulationClient());
   return simulationClient;
 }
 
@@ -104,6 +90,8 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       delta?: SimulationDelta;
     } = {},
   ): Promise<void> => {
+    const { saveCareer, saveWorld, setWorldCreatedBy, listSavedWorlds } = await import('../lib/storage');
+    const { useCloudStore } = await import('./cloudStore');
     const worldId = options.worldId ?? get().currentWorldId ?? newWorldId();
     if (!worldId) {
       await saveCareer(state);
@@ -132,8 +120,11 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     set({ status: 'simulating', error: null });
 
     try {
+      const { loadWorldTemplate, listSavedWorlds } = await import('../lib/storage');
+      const { useAuthStore } = await import('./authStore');
+      const { useCloudStore } = await import('./cloudStore');
       const template = await loadWorldTemplate();
-      const response = await getSimulationClient().request(
+      const response = await (await getSimulationClient()).request(
         template
           ? { type: 'new-game', seed: trimmedSeed, template }
           : { type: 'new-game', seed: trimmedSeed },
@@ -179,7 +170,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     set({ status: 'simulating', error: null });
 
     try {
-      const response = await getSimulationClient().request(command(career));
+      const response = await (await getSimulationClient()).request(command(career));
       if (!response.ok) {
         set({ status: 'ready', error: response.error });
         return;
@@ -213,6 +204,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async initWelcome() {
       try {
+        const { listSavedWorlds, getActiveWorldId, hasCustomWorldTemplate } = await import('../lib/storage');
         const [worlds, activeId, customTemplate] = await Promise.all([
           listSavedWorlds(),
           getActiveWorldId(),
@@ -245,6 +237,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       // If a career is already active in memory, keep it and refresh saved worlds list
       if (get().career) {
         try {
+          const { listSavedWorlds } = await import('../lib/storage');
           const worlds = await listSavedWorlds();
           set({ savedWorlds: worlds });
         } catch {
@@ -255,13 +248,15 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
       set({ status: 'loading', error: null });
       try {
+        const { listSavedWorlds, getActiveWorldId, loadCareer } = await import('../lib/storage');
+        const { ensureInternationalState } = await import('../sim/international');
         const worlds = await listSavedWorlds();
         const activeId = await getActiveWorldId();
         const targetWorldId = activeId || (worlds.length > 0 ? worlds[0].id : null);
         if (targetWorldId) {
           const activeRecord = await loadWorld(targetWorldId);
           if (activeRecord) {
-            getSimulationClient().syncState(toWorkerState(activeRecord.record.state));
+            (await getSimulationClient()).syncState(toWorkerState(activeRecord.record.state));
             set({
               career: activeRecord.record.state,
               currentWorldId: activeRecord.record.id,
@@ -290,7 +285,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
         const worldSummary = worlds[0];
         ensureInternationalState(loaded.career);
-        getSimulationClient().syncState(toWorkerState(loaded.career));
+        (await getSimulationClient()).syncState(toWorkerState(loaded.career));
         set({
           career: loaded.career,
           currentWorldId: worldSummary?.id ?? 'legacy-world',
@@ -325,6 +320,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       const worldId = newWorldId();
       set({ status: 'simulating', error: null });
       try {
+        const { saveWorld, setWorldCreatedBy, listSavedWorlds } = await import('../lib/storage');
+        const { registerInternationalCompetitions } = await import('../sim/international');
+        const { useAuthStore } = await import('./authStore');
+        const { useCloudStore } = await import('./cloudStore');
         const normalized = normalizeCareerDisplayNames(career);
         if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
           registerInternationalCompetitions(normalized);
@@ -332,7 +331,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const user = useAuthStore.getState().user;
         await saveWorld(worldId, worldName, normalized);
         if (user) await setWorldCreatedBy(worldId, user.id);
-        getSimulationClient().syncState(toWorkerState(normalized));
+        (await getSimulationClient()).syncState(toWorkerState(normalized));
         const worlds = await listSavedWorlds();
         set({
           career: normalized,
@@ -355,13 +354,14 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     async loadNamedCareer(worldId) {
       set({ status: 'loading', error: null });
       try {
+        const { listSavedWorlds } = await import('../lib/storage');
         const result = await loadWorld(worldId);
         if (!result) {
           set({ status: 'error', error: 'Could not load world' });
           return false;
         }
         const worlds = await listSavedWorlds();
-        getSimulationClient().syncState(toWorkerState(result.record.state));
+        (await getSimulationClient()).syncState(toWorkerState(result.record.state));
         set({
           career: result.record.state,
           currentWorldId: result.record.id,
@@ -379,6 +379,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async deleteSavedCareer(worldId) {
       try {
+        const { deleteWorld, listSavedWorlds } = await import('../lib/storage');
         await deleteWorld(worldId);
         const worlds = await listSavedWorlds();
         const isCurrent = get().currentWorldId === worldId;
@@ -403,6 +404,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async refreshSavedWorlds() {
       try {
+        const { listSavedWorlds } = await import('../lib/storage');
         const worlds = await listSavedWorlds();
         set({ savedWorlds: worlds });
       } catch {
@@ -447,7 +449,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       });
 
       try {
-        const response = await getSimulationClient().request(
+        const response = await (await getSimulationClient()).request(
           {
             type: 'simulate-weeks',
             weeks: targetWeeks,
@@ -486,6 +488,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     async replaceCareer(career) {
       set({ status: 'simulating', error: null });
       try {
+        const { registerInternationalCompetitions } = await import('../sim/international');
+        const { useAuthStore } = await import('./authStore');
+        const { useCloudStore } = await import('./cloudStore');
         const normalized = normalizeCareerDisplayNames(career);
         if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
           registerInternationalCompetitions(normalized);
@@ -493,7 +498,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const worldId = get().currentWorldId ?? newWorldId();
         const user = useAuthStore.getState().user;
         await persistWorld(normalized, { worldId, creatorUserId: user?.id });
-        getSimulationClient().syncState(toWorkerState(normalized));
+        (await getSimulationClient()).syncState(toWorkerState(normalized));
         if (user) void useCloudStore.getState().syncWorld(worldId, { allowUnlinked: true });
         set({ career: normalized, status: 'ready', error: null, restoredFromBackup: false });
       } catch (error) {
@@ -502,6 +507,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
     },
 
     async loadGlobalTemplate() {
+      const { loadWorldTemplate } = await import('../lib/storage');
       const stored = await loadWorldTemplate();
       if (stored) {
         set({ worldTemplate: stored, hasCustomTemplate: true, error: null });
@@ -527,9 +533,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const next = structuredClone(career);
         edit(next);
         next.updatedAt = new Date().toISOString();
+        const { assertReferentialIntegrity } = await import('../domain/schema');
         assertReferentialIntegrity(next);
         await persistWorld(next);
-        getSimulationClient().syncState(toWorkerState(next));
+        (await getSimulationClient()).syncState(toWorkerState(next));
         set({ career: next, status: 'ready', error: null });
         return true;
       } catch (error) {
@@ -540,6 +547,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async applyTemplateEdit(edit) {
       try {
+        const { saveWorldTemplate } = await import('../lib/storage');
         const base = get().worldTemplate ?? (await get().loadGlobalTemplate());
         const next = structuredClone(base);
         edit(next);
@@ -554,6 +562,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async resetGlobalTemplate() {
       try {
+        const { deleteWorldTemplate } = await import('../lib/storage');
         await deleteWorldTemplate();
         const { createDefaultWorldTemplate } = await import('../sim/worldTemplate');
         const fresh = createDefaultWorldTemplate();
@@ -567,6 +576,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
 
     async clearCareer() {
       try {
+        const { clearCareer: clearStoredCareer } = await import('../lib/storage');
         await clearStoredCareer();
         set({
           career: null,

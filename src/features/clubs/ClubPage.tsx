@@ -1,4 +1,6 @@
-import { ExternalLink, Medal, Trophy } from 'lucide-react';
+import ExternalLink from 'lucide-react/icons/external-link';
+import Medal from 'lucide-react/icons/medal';
+import Trophy from 'lucide-react/icons/trophy';
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import {

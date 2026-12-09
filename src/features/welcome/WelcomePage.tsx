@@ -1,11 +1,20 @@
-import { Clock, Dices, FolderDown, Loader2, Plus, Trash2, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import Clock from 'lucide-react/icons/clock';
+import Dices from 'lucide-react/icons/dices';
+import FolderDown from 'lucide-react/icons/folder-down';
+import Loader2 from 'lucide-react/icons/loader-2';
+import Plus from 'lucide-react/icons/plus';
+import Trash2 from 'lucide-react/icons/trash-2';
+import X from 'lucide-react/icons/x';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '../../components/ui';
 import { formatDate, formatSeasonLabel } from '../../domain/format';
 import { APP_VERSION } from '../../lib/version';
 import { useCareerStore } from '../../store/careerStore';
-import { ImportWorldModal } from './ImportWorldModal';
+
+const ImportWorldModal = lazy(() =>
+  import('./ImportWorldModal').then((m) => ({ default: m.ImportWorldModal })),
+);
 
 function generateRandomSeed(): string {
   const adjectives = ['golden', 'premier', 'stellar', 'tactical', 'apex', 'legendary', 'classic', 'elite'];
@@ -213,7 +222,9 @@ export function WelcomePage() {
 
       {/* Modal: Import world */}
       {showImportModal && (
-        <ImportWorldModal onClose={() => setShowImportModal(false)} />
+        <Suspense fallback={null}>
+          <ImportWorldModal onClose={() => setShowImportModal(false)} />
+        </Suspense>
       )}
 
       {/* Modal: New Game */}

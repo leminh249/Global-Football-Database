@@ -1,4 +1,8 @@
-import { CalendarClock, CalendarPlus, Minus, Play, Plus } from 'lucide-react';
+import CalendarClock from 'lucide-react/icons/calendar-clock';
+import CalendarPlus from 'lucide-react/icons/calendar-plus';
+import Minus from 'lucide-react/icons/minus';
+import Play from 'lucide-react/icons/play';
+import Plus from 'lucide-react/icons/plus';
 import { useState } from 'react';
 import { Button } from '../../components/ui';
 import { cn } from '../../domain/format';

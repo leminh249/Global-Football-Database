@@ -1,16 +1,14 @@
-import {
-  ArrowLeftRight,
-  Award,
-  CalendarDays,
-  Database,
-  Gavel,
-  Globe,
-  LayoutDashboard,
-  Shield,
-  Trophy,
-  UserCog,
-  Users,
-} from 'lucide-react';
+import ArrowLeftRight from 'lucide-react/icons/arrow-left-right';
+import Award from 'lucide-react/icons/award';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import Database from 'lucide-react/icons/database';
+import Gavel from 'lucide-react/icons/gavel';
+import Globe from 'lucide-react/icons/globe';
+import LayoutDashboard from 'lucide-react/icons/layout-dashboard';
+import Shield from 'lucide-react/icons/shield';
+import Trophy from 'lucide-react/icons/trophy';
+import UserCog from 'lucide-react/icons/user-cog';
+import Users from 'lucide-react/icons/users';
 import type { LucideIcon } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { ProjectLogo } from '../../components/domain';

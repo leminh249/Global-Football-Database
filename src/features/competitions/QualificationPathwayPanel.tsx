@@ -1,4 +1,5 @@
-import { ArrowRight, Globe2 } from 'lucide-react';
+import ArrowRight from 'lucide-react/icons/arrow-right';
+import Globe2 from 'lucide-react/icons/globe-2';
 import { Link } from 'react-router-dom';
 import { Badge, Card } from '../../components/ui';
 import type { Competition, Confederation, GameState, Season, WcqStage } from '../../domain/types';

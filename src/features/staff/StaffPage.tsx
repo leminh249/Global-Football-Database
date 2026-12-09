@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Trophy, X } from 'lucide-react';
+import Trophy from 'lucide-react/icons/trophy';
+import X from 'lucide-react/icons/x';
 import { ClubLogo, Flag, OvrBadge } from '../../components/domain';
 import {
   Card,

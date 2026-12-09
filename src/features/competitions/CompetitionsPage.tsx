@@ -1,5 +1,8 @@
 import { useCallback, useMemo } from 'react';
-import { ArrowUpRight, CalendarDays, RotateCcw, X } from 'lucide-react';
+import ArrowUpRight from 'lucide-react/icons/arrow-up-right';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import RotateCcw from 'lucide-react/icons/rotate-ccw';
+import X from 'lucide-react/icons/x';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CompetitionLogo, Flag } from '../../components/domain';
 import {

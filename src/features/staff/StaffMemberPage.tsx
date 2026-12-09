@@ -1,4 +1,4 @@
-import { Trophy } from 'lucide-react';
+import Trophy from 'lucide-react/icons/trophy';
 import { Link, useParams } from 'react-router-dom';
 import {
   BackButton,

@@ -1,4 +1,7 @@
-import { ArrowDown, ArrowUp, Globe, Minus } from 'lucide-react';
+import ArrowDown from 'lucide-react/icons/arrow-down';
+import ArrowUp from 'lucide-react/icons/arrow-up';
+import Globe from 'lucide-react/icons/globe';
+import Minus from 'lucide-react/icons/minus';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {

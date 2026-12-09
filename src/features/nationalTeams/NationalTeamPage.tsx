@@ -1,4 +1,6 @@
-import { CalendarDays, Trophy, Users } from 'lucide-react';
+import CalendarDays from 'lucide-react/icons/calendar-days';
+import Trophy from 'lucide-react/icons/trophy';
+import Users from 'lucide-react/icons/users';
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {

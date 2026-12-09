@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import ArrowLeft from 'lucide-react/icons/arrow-left';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { buttonClasses } from './buttonStyles';
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import X from 'lucide-react/icons/x';
 import { Flag, OvrBadge } from '../../components/domain';
 import { Card, Combobox, DataTable, Input, PageHeader, Select } from '../../components/ui';
 import type { DataTableColumn } from '../../components/ui';
