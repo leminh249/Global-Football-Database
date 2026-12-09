@@ -7,6 +7,7 @@ import {
   U20_WORLD_CUP_SLOTS,
   WCQ_COMPETITION_BY_CONFEDERATION,
 } from './competitions';
+import { getContinentalQualifiersForSummer } from './nationsLeague';
 import { getConfirmedQualifierTeams } from './qualifiers';
 import { getDirectTournamentParticipants, getTournamentHostIds } from './tournaments';
 
@@ -29,7 +30,11 @@ export function getTournamentTeamIds(state: GameState, season: Season, competiti
     qualified = [...Object.keys(WCQ_COMPETITION_BY_CONFEDERATION).flatMap((conf) =>
       getConfirmedQualifierTeams(state, season, conf as keyof typeof WCQ_COMPETITION_BY_CONFEDERATION)), ...cycle.playoffWinners];
   } else if (spec.kind === 'continental' && spec.confederation) {
-    qualified = getConfirmedQualifierTeams(state, season, spec.confederation, true, hosts);
+    const excluded = new Set(hosts);
+    const quota = Math.max(0, spec.targetTeams - hosts.length);
+    qualified = getContinentalQualifiersForSummer(state, spec.confederation, season.year + 1)
+      .filter((id) => !excluded.has(id))
+      .slice(0, quota);
   } else if (spec.kind === 'regional') {
     if (spec.hasPreliminaryPlayoff && spec.regionalZone) {
       const members = new Set(REGIONAL_MEMBERSHIP[spec.regionalZone]);

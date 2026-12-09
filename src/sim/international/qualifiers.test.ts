@@ -734,13 +734,11 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-uefa' && f.stage === 'final')).toBe(true);
     expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-caf' && f.stage === 'playoff')).toBe(true);
     expect(allFixtures.some((f) => f.competitionId === 'competition:wcq-ofc' && f.stage === 'final')).toBe(true);
-    // Continental qualifiers recorded for every confederation
-    expect(cycle.continentalQualifiers?.AFC?.length).toBeGreaterThanOrEqual(24);
-    expect(cycle.continentalQualifiers?.UEFA?.length).toBeGreaterThanOrEqual(24);
-    expect(cycle.continentalQualifiers?.CAF?.length).toBeGreaterThanOrEqual(24);
-    expect(cycle.continentalQualifiers?.CONCACAF?.length).toBeGreaterThanOrEqual(16);
-    expect(cycle.continentalQualifiers?.OFC?.length).toBeGreaterThanOrEqual(8);
-    expect(cycle.continentalQualifiers?.CONMEBOL?.length).toBe(10);
+    // WCQ is decoupled from continental cup qualification (owned by Nations League)
+    expect(cycle.continentalQualifiers?.AFC).toBeUndefined();
+    expect(cycle.continentalQualifiers?.UEFA).toBeUndefined();
+    const uefaStatuses = getQualifierDetailedStatuses(state, seasons[2], 'competition:wcq-uefa');
+    expect([...uefaStatuses.values()].every((s) => !s.continentalQualified && s.continentalLabel === null)).toBe(true);
     // WC hosts never enter WC-only final group stages or play-off knockouts
     const hostIds = getWorldCupHostIds(state);
     const finalRoundTeams = new Set([
@@ -1711,14 +1709,12 @@ describe('sim/international/qualifiers & friendlies', () => {
     const afcR4 = seasons[2].fixtures.filter((f) => f.competitionId === 'competition:wcq-afc' && f.stage === 'playoff');
     expect(afcR4).toHaveLength(1);
     expect(afcR4[0].week).toBe(23);
-    expect(cycle.continentalQualifiers?.AFC?.length).toBeGreaterThanOrEqual(24);
 
     // CAF: R2 = 10 groups of 4, R3 = 5 two-legged ties -> 5 direct
     const cafR2Groups = cycle.qualifierRound1Groups?.['competition:wcq-caf'] ?? {};
     expect(Object.keys(cafR2Groups)).toHaveLength(10);
     expect(Object.values(cafR2Groups).every((g) => g.length === 4)).toBe(true);
     expect(cycle.qualifierDirectQualified?.CAF).toHaveLength(5);
-    expect(cycle.continentalQualifiers?.CAF?.length).toBeGreaterThanOrEqual(24);
 
     // CONCACAF: R1 = 6 groups of 5 -> R2 = 3 two-legged ties (6 fixtures) -> R3 Octagonal = 1 group of 8
     const concR2Ties = seasons.flatMap((s) =>
@@ -1736,7 +1732,6 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(Object.keys(ofcR2Groups)).toHaveLength(2);
     expect(Object.values(ofcR2Groups).every((g) => g.length === 4)).toBe(true);
     expect(cycle.qualifierPlayoffCandidate?.OFC).toBeDefined();
-    expect(cycle.continentalQualifiers?.OFC).toHaveLength(8);
 
     // UEFA: 13 direct qualifiers; CONMEBOL: 4 direct + 1 PO
     expect(cycle.qualifierDirectQualified?.UEFA).toHaveLength(13);
@@ -1902,9 +1897,6 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(conc4.state.internationalCycle!.qualifierDirectQualified?.CONCACAF).toHaveLength(0);
     expect(conc4.state.internationalCycle!.qualifierPlayoffCandidate?.CONCACAF).toBeDefined();
     expect(conc4.state.internationalCycle!.qualifierRound2Groups?.['competition:wcq-concacaf']?.A).toHaveLength(8);
-    expect(conc4.state.internationalCycle!.continentalQualifiers?.CONCACAF?.slice(0, 4)).toEqual([
-      'nt:senior:country:usa', 'nt:senior:country:mex', 'nt:senior:country:can', 'nt:senior:country:crc',
-    ]);
     expect(conc4.qualified).toHaveLength(32);
     expect(new Set(conc4.qualified).size).toBe(32);
 

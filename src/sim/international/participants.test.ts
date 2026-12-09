@@ -3,6 +3,7 @@ import type { InternationalCycleState, NationalTeam } from '../../domain/types';
 import { makeCompetition, makeCountry, makeFixture, makeGameState, makeSeason, makeStanding } from '../../test/fixtures';
 import { getTournamentTeamIds } from './participants';
 import { getConfirmedQualifierTeams } from './qualifiers';
+import { getContinentalQualifiersForSummer } from './nationsLeague';
 
 function setup(year = 2025) {
   const season = makeSeason({ year });
@@ -279,5 +280,40 @@ describe('getTournamentTeamIds', () => {
     // Must include all 5 bye teams, plus the 6 guaranteed group winners, and NOT over-confirm all 6 tied 0-pt runners-up
     for (const bye of byeTeams) expect(confirmed).toContain(bye);
     expect(confirmed).toHaveLength(11); // 5 byes + 6 winners (quota is 15 excluding tournamentHost)
+  });
+
+  it('never leaks stale previous-edition Nations League qualifiers while the feeding Nations League is still in progress', () => {
+    const { game, season, cycle } = setup(2024);
+    const cafCountries = Array.from({ length: 30 }, (_, i) => `country:caf${i}`);
+    game.countries = Object.fromEntries(
+      cafCountries.map((cid, idx) => [cid, makeCountry({ id: cid, confederation: 'CAF', fifaRank: idx + 1 })]),
+    );
+    game.nationalTeams = Object.fromEntries(
+      cafCountries.map((cid, idx) => {
+        const id = `nt:senior:${cid}`;
+        return [id, { id, countryId: cid, active: true, tier: 'senior', fifaRank: idx + 1 } as NationalTeam];
+      }),
+    );
+    const cafIds = Object.keys(game.nationalTeams);
+    season.tournamentHosts = { 'competition:caf-afcon': [cafIds[29]] };
+    season.continentalStages['competition:caf-nations-league'] = 'group_stage';
+    cycle.continentalQualifiers = { CAF: cafIds.slice(0, 24) };
+    cycle.continentalQualifiersByEdition = { 'CAF:2022': cafIds.slice(0, 24) };
+
+    // Before CAF:2024 finishes, only the elected host should appear in Summer 2025 AFCON preview
+    expect(getTournamentTeamIds(game, season, 'competition:caf-afcon')).toEqual([cafIds[29]]);
+
+    // Once CAF:2024 locks, host (even ranked outside top 24) + top 23 non-hosts = exact 24 teams
+    cycle.continentalQualifiersByEdition['CAF:2024'] = cafIds.slice(0, 24);
+    const confirmed = getTournamentTeamIds(game, season, 'competition:caf-afcon');
+    expect(confirmed).toHaveLength(24);
+    expect(confirmed[0]).toBe(cafIds[29]);
+    expect(confirmed.includes(cafIds[23])).toBe(false);
+  });
+
+  it('falls back to legacy continentalQualifiers when continentalQualifiersByEdition is absent and no active feeding NL is running', () => {
+    const { game, cycle, ids } = setup(2027);
+    cycle.continentalQualifiers = { CONMEBOL: ids.slice(0, 10) };
+    expect(getContinentalQualifiersForSummer(game, 'CONMEBOL', 2028)).toEqual(ids.slice(0, 10));
   });
 });

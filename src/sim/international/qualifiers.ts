@@ -18,6 +18,7 @@ import { getMatchWinner } from '../match/knockout';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
 import {
+  CONTINENTAL_CUP_QUOTA,
   WCQ_COMPETITION_BY_CONFEDERATION,
   WORLD_CUP_SLOTS,
 } from './competitions';
@@ -47,14 +48,7 @@ const WCQ_CONFEDERATION_BY_COMPETITION = Object.fromEntries(
   Object.entries(WCQ_COMPETITION_BY_CONFEDERATION).map(([conf, compId]) => [compId, conf as Confederation]),
 ) as Record<CompetitionId, Confederation>;
 
-export const CONTINENTAL_CUP_QUOTA: Record<Confederation, { targetTeams: number; label: string }> = {
-  UEFA: { targetTeams: 24, label: 'Euro' },
-  AFC: { targetTeams: 24, label: 'Asian Cup' },
-  CAF: { targetTeams: 24, label: 'AFCON' },
-  CONCACAF: { targetTeams: 16, label: 'Gold Cup' },
-  CONMEBOL: { targetTeams: 10, label: 'Copa América' },
-  OFC: { targetTeams: 8, label: 'OFC Cup' },
-};
+export { CONTINENTAL_CUP_QUOTA };
 
 export interface QualifierStatusDetail {
   wcStatus: 'host' | 'qualified' | 'round2' | 'playoff' | null;
@@ -1636,22 +1630,11 @@ export function advanceWorldCupQualifiers(
         : isGroupStageComplete(r1Groups, r1Standings, format.singleRoundRobin);
       if (!finishedAllR1) continue;
 
-      // Archive first group stage standings and lock Continental Cup qualifiers
+      // Archive first group stage standings (continental cup qualification is owned by Nations League)
       const r1Fixtures = getWcqRound1Fixtures(state, compId, cycleSeasons);
       const archivedR1 = r1Standings.map((r) => ({ ...r, form: [...r.form] }));
       cycle.qualifierRound1Standings![compId] = archivedR1;
       const rankedR1All = rankTeamsByGroupTier(archivedR1, r1Fixtures);
-
-      if (conf === 'CONCACAF' && !isCompressed && (cycle.qualifierByeTeams?.[compId]?.length ?? 0) > 0) {
-        const concHosts = hostIds.filter((id) => {
-          const cid = state.nationalTeams?.[id]?.countryId;
-          return cid && state.countries[cid]?.confederation === 'CONCACAF';
-        });
-        const concByes = cycle.qualifierByeTeams?.[compId] ?? [];
-        cycle.continentalQualifiers![conf] = [...new Set([...concHosts, ...concByes, ...rankedR1All])];
-      } else {
-        cycle.continentalQualifiers![conf] = rankedR1All;
-      }
 
       if (!format.usesTwoRounds) {
         const nonHostRanked = rankedR1All.filter((id) => !hostSet.has(id));
@@ -2469,37 +2452,27 @@ export function getQualifierDetailedStatuses(
     getPrimaryHostConfederation(state, hostIds),
   );
   const playoffSlots = WORLD_CUP_SLOTS[conf].playoff;
-  const continentalMeta = CONTINENTAL_CUP_QUOTA[conf];
 
   const hasRound2Groups = Object.keys(view.r2Groups).length > 0;
   const r1Standings = view.r1Standings;
   const stage = view.stage;
   const effectiveRound: 1 | 2 = round ?? (stage === 'round1' || stage === 'preliminary' ? 1 : hasRound2Groups ? 2 : 1);
 
-  // Continental qualification always derives from first group stage rankings
   const r1Fixtures = getWcqRound1Fixtures(state, competitionId, view.cycleSeasons);
-  const continentalRanked =
-    view.continentalQualifiers.length > 0
-      ? view.continentalQualifiers
-      : rankTeamsByGroupTier(r1Standings, r1Fixtures);
-  const continentalSet = new Set(continentalRanked.slice(0, continentalMeta.targetTeams));
 
   const ensureEntry = (id: NationalTeamId): QualifierStatusDetail => {
     let entry = statuses.get(id);
     if (!entry) {
       entry = {
         wcStatus: hostSet.has(id) ? 'host' : null,
-        continentalQualified: continentalSet.has(id),
-        continentalLabel: continentalSet.has(id) ? continentalMeta.label : null,
+        continentalQualified: false,
+        continentalLabel: null,
       };
       statuses.set(id, entry);
     }
     return entry;
   };
 
-  for (const id of continentalRanked) {
-    ensureEntry(id);
-  }
   for (const row of r1Standings) ensureEntry(row.clubId);
   for (const row of view.r2Standings) ensureEntry(row.clubId);
 

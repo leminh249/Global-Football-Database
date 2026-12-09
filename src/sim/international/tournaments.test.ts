@@ -726,11 +726,15 @@ describe('sim/international/tournaments early draw', () => {
     const season2026 = state.seasons[0];
     initializeSummerTournaments(state, season2026, createRng('continental-2027'));
 
+    const afcHosts = season2026.tournamentHosts?.['competition:afc-asian-cup'] ?? [];
+    const expectedAfc = [...afcHosts, ...allAfc.slice(0, 24).filter((id) => !afcHosts.includes(id))].slice(0, 24);
     expect(new Set(season2026.competitionClubs['competition:afc-asian-cup'])).toEqual(
-      new Set(allAfc.slice(0, 24)),
+      new Set(expectedAfc),
     );
+    const cafHosts = season2026.tournamentHosts?.['competition:caf-afcon'] ?? [];
+    const expectedCaf = [...cafHosts, ...allCaf.slice(0, 24).filter((id) => !cafHosts.includes(id))].slice(0, 24);
     expect(new Set(season2026.competitionClubs['competition:caf-afcon'])).toEqual(
-      new Set(allCaf.slice(0, 24)),
+      new Set(expectedCaf),
     );
 
     // Biennial second AFCON in summer 2029 (seasonYear = 2028) reuses the same WCQ continentalQualifiers
@@ -748,8 +752,10 @@ describe('sim/international/tournaments early draw', () => {
     state.currentSeasonId = season2028.id;
     initializeSummerTournaments(state, season2028, createRng('continental-2029'));
 
+    const cafHosts2028 = season2028.tournamentHosts?.['competition:caf-afcon'] ?? [];
+    const expectedCaf2028 = [...cafHosts2028, ...allCaf.slice(0, 24).filter((id) => !cafHosts2028.includes(id))].slice(0, 24);
     expect(new Set(season2028.competitionClubs['competition:caf-afcon'])).toEqual(
-      new Set(allCaf.slice(0, 24)),
+      new Set(expectedCaf2028),
     );
   });
 

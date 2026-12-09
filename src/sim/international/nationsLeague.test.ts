@@ -18,6 +18,9 @@ import {
 } from './competitions';
 import {
   advanceNationsLeagueStages,
+  getContinentalQualifiersForSummer,
+  getFeedingNationsLeagueYear,
+  getNationsLeagueContinentalQualifiedSet,
   getNationsLeagueTierSizes,
   initializeNationsLeagueForSeason,
   isNationsLeagueSeason,
@@ -423,5 +426,69 @@ describe('sim/international/nationsLeague', () => {
       expect(specs.every((s) => s.size >= 2)).toBe(true);
       expect(specs.reduce((sum, s) => sum + s.size, 0)).toBe(count);
     }
+  });
+
+  it('maps each continental cup summer year to its feeding Nations League season year', () => {
+    expect(getFeedingNationsLeagueYear(2023)).toBe(2022);
+    expect(getFeedingNationsLeagueYear(2024)).toBe(2022);
+    expect(getFeedingNationsLeagueYear(2025)).toBe(2024);
+    expect(getFeedingNationsLeagueYear(2027)).toBe(2026);
+    expect(getFeedingNationsLeagueYear(2028)).toBe(2026);
+  });
+
+  it('locks continental cup qualifiers from Nations League group stage with promotion priority (CONCACAF 16, UEFA 24)', () => {
+    const state = makeNationsLeagueState(2022);
+    const season = state.seasons[0];
+    initializeNationsLeagueForSeason(state, season, createRng('nl-qual-2022'));
+
+    // Complete all group stage matches deterministically (home wins 2-0 so group order is clean)
+    for (const f of season.fixtures) {
+      if (f.stage !== 'group_stage') continue;
+      f.status = 'completed';
+      f.homeScore = 2;
+      f.awayScore = 0;
+    }
+    // Populate standings deterministically by group slot index (0=1st, 1=2nd, 2=3rd, 3=4th)
+    for (const compId of Object.values(NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION)) {
+      const rows = season.standings[compId] ?? [];
+      const byGroup = new Map<string, typeof rows>();
+      for (const row of rows) {
+        const g = row.group ?? 'A1';
+        const list = byGroup.get(g) ?? [];
+        list.push(row);
+        byGroup.set(g, list);
+      }
+      for (const members of byGroup.values()) {
+        members.forEach((row, idx) => {
+          row.played = 6;
+          row.won = Math.max(0, 5 - idx);
+          row.lost = idx;
+          row.goalsFor = 10 - idx * 2;
+          row.goalsAgainst = idx * 2;
+          row.points = row.won * 3;
+        });
+      }
+    }
+
+    advanceNationsLeagueStages(state, season, 14, createRng('nl-qual-adv'));
+
+    // CONCACAF (35 teams: A=16 in 4 groups, B=12 in 3 groups): 13 retained A + 3 promoted B winners = top 16
+    const concOrder = state.internationalCycle?.continentalQualifiersByEdition?.['CONCACAF:2022'] ?? [];
+    expect(concOrder).toHaveLength(35);
+    const concStandings = season.standings['competition:concacaf-nations-league'] ?? [];
+    const concBWinners = ['B1', 'B2', 'B3'].map(
+      (g) => concStandings.filter((r) => r.group === g).sort((a, b) => b.points - a.points)[0].clubId,
+    );
+    const top16Conc = new Set(concOrder.slice(0, 16));
+    for (const bWinner of concBWinners) {
+      expect(top16Conc.has(bWinner)).toBe(true);
+    }
+
+    // UEFA (55 teams: A=16, B=16): top 24 includes 12 retained A + 4 B winners + 4 A 4th + 4 B runners-up
+    const uefaOrder = state.internationalCycle?.continentalQualifiersByEdition?.['UEFA:2022'] ?? [];
+    expect(uefaOrder).toHaveLength(55);
+    const uefaQualSet = getNationsLeagueContinentalQualifiedSet(state, season, 'UEFA');
+    expect(uefaQualSet.size).toBe(24);
+    expect(getContinentalQualifiersForSummer(state, 'UEFA', 2024).slice(0, 24)).toEqual(uefaOrder.slice(0, 24));
   });
 });

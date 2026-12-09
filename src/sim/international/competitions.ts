@@ -63,6 +63,15 @@ export const NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION: Record<Confederation, 
   OFC: 'competition:ofc-nations-league',
 };
 
+export const CONTINENTAL_CUP_QUOTA: Record<Confederation, { targetTeams: number; label: string }> = {
+  UEFA: { targetTeams: 24, label: 'Euro' },
+  AFC: { targetTeams: 24, label: 'Asian Cup' },
+  CAF: { targetTeams: 24, label: 'AFCON' },
+  CONCACAF: { targetTeams: 16, label: 'Gold Cup' },
+  CONMEBOL: { targetTeams: 10, label: 'Copa América' },
+  OFC: { targetTeams: 8, label: 'OFC Cup' },
+};
+
 export const WORLD_CUP_SLOTS: Record<Confederation, { direct: number; playoff: number }> = {
   UEFA: { direct: 13, playoff: 0 },
   CAF: { direct: 5, playoff: 0 },

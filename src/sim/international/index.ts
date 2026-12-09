@@ -182,6 +182,10 @@ export {
 export { scheduleFriendliesForBreakWeek, scheduleU20FriendliesForBreakWeek } from './friendlies';
 export {
   advanceNationsLeagueStages,
+  computeNationsLeagueContinentalQualifiers,
+  getContinentalQualifiersForSummer,
+  getFeedingNationsLeagueYear,
+  getNationsLeagueContinentalQualifiedSet,
   getNationsLeaguePositionZone,
   getNationsLeagueTierSizes,
   initializeNationsLeagueForSeason,

@@ -34,6 +34,7 @@ import {
   getVenuePoolOptionsForCompetition,
   selectQualifiedTournamentHosts,
 } from './hosting';
+import { getContinentalQualifiersForSummer } from './nationsLeague';
 import {
   getWorldCupHostIds,
   isWorldCupQualificationComplete,
@@ -334,10 +335,9 @@ function selectParticipantsWithoutHosts(
   if (spec.kind === 'continental' && spec.confederation) {
     const activeSenior = activeTeamsForTier(state, 'senior');
     const activeSet = new Set(activeSenior.map((t) => t.id));
-    const continentalQuals = state.internationalCycle?.continentalQualifiers ?? {};
 
     const buildConfPool = (conf: Confederation): NationalTeamId[] => {
-      const qualified = (continentalQuals[conf] ?? []).filter(
+      const qualified = getContinentalQualifiersForSummer(state, conf, season.year + 1).filter(
         (id) => activeSet.has(id) && state.countries[state.nationalTeams?.[id]?.countryId ?? '']?.confederation === conf,
       );
       const seen = new Set(qualified);
@@ -405,6 +405,14 @@ export function getTournamentHostIds(
       .filter((team) => state.countries[team.countryId]?.confederation === spec.confederation);
     return activeConfU20.length >= 4
       ? selectContinentalU20Hosts(state, spec.confederation, activeConfU20, spec.targetTeams, rng)
+      : [];
+  }
+  if (spec.kind === 'continental' && spec.confederation) {
+    const activeConfSenior = activeTeamsForTier(state, 'senior')
+      .filter((team) => state.countries[team.countryId]?.confederation === spec.confederation)
+      .map((team) => team.id);
+    return activeConfSenior.length >= 4
+      ? pickTournamentHosts(state, activeConfSenior, spec, season.year, rng)
       : [];
   }
   const candidates = selectParticipantsWithoutHosts(state, season, spec);

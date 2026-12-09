@@ -15,8 +15,12 @@ import { createRng, type Rng } from '../rng';
 import { getInternationalBreakDate } from '../schedule/calendar';
 import { generateRoundRobin } from '../schedule/roundRobin';
 import { sortStandings } from '../season/standings';
-import { NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION } from './competitions';
-import { sortCrossGroupStandings } from './crossGroup';
+import {
+  CONTINENTAL_CUP_QUOTA,
+  getSummerTournamentsForYear,
+  NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION,
+} from './competitions';
+import { rankTeamsByGroupTier, sortCrossGroupStandings } from './crossGroup';
 import { pickFixtureVenue } from './venues';
 
 export type NationsLeagueTier = 'A' | 'B' | 'C' | 'D';
@@ -52,6 +56,112 @@ const FINALS_FINAL_WEEK = 32;
 
 export function isNationsLeagueSeason(seasonYear: number): boolean {
   return seasonYear % 2 === 0;
+}
+
+/** Maps a continental cup summer year to the even-numbered Nations League season that feeds it. */
+export function getFeedingNationsLeagueYear(summerYear: number): number {
+  return summerYear % 2 === 1 ? summerYear - 1 : summerYear - 2;
+}
+
+export function computeNationsLeagueContinentalQualifiers(
+  tierGroups: Map<NationsLeagueTier, Array<{ group: string; rows: Standing[] }>>,
+  nextTiers: Record<NationalTeamId, NationsLeagueTier>,
+  compFixtures: readonly Fixture[],
+): NationalTeamId[] {
+  const presentTiers = TIER_ORDER.filter((t) => (tierGroups.get(t)?.length ?? 0) > 0);
+  const tierIndex = new Map<NationsLeagueTier, number>(presentTiers.map((t, i) => [t, i]));
+  const ordered: NationalTeamId[] = [];
+  const seen = new Set<NationalTeamId>();
+  const pushAll = (ids: readonly NationalTeamId[]) => {
+    for (const id of ids) {
+      if (!seen.has(id)) {
+        seen.add(id);
+        ordered.push(id);
+      }
+    }
+  };
+
+  for (let i = 0; i < presentTiers.length; i += 1) {
+    const tier = presentTiers[i];
+    const lowerTier = presentTiers[i + 1];
+    const groups = tierGroups.get(tier) ?? [];
+    const tierRows = groups.flatMap((g) => g.rows);
+    const rankedInTier = rankTeamsByGroupTier(tierRows, compFixtures);
+    const curIdx = tierIndex.get(tier) ?? i;
+
+    const retained = rankedInTier.filter((id) => (tierIndex.get(nextTiers[id] ?? tier) ?? curIdx) <= curIdx);
+    const relegated = rankedInTier.filter((id) => (tierIndex.get(nextTiers[id] ?? tier) ?? curIdx) > curIdx);
+
+    // Direct-promoted group winners from the tier immediately below enter ahead of direct-relegated teams.
+    const promotedFromLower = lowerTier
+      ? sortCrossGroupStandings(
+        (tierGroups.get(lowerTier) ?? [])
+          .flatMap((g) => g.rows)
+          .filter((row) => nextTiers[row.clubId] === tier),
+      ).map((row) => row.clubId)
+      : [];
+
+    pushAll(retained);
+    pushAll(promotedFromLower);
+    pushAll(relegated);
+  }
+
+  return ordered;
+}
+
+export function getContinentalQualifiersForSummer(
+  state: GameState,
+  conf: Confederation,
+  summerYear: number,
+): NationalTeamId[] {
+  const cycle = state.internationalCycle;
+  if (!cycle) return [];
+  const feedingYear = getFeedingNationsLeagueYear(summerYear);
+  const editionKey = `${conf}:${feedingYear}`;
+  const editionLocked = cycle.continentalQualifiersByEdition?.[editionKey];
+  if (editionLocked && editionLocked.length > 0) return editionLocked;
+
+  const nlCompId = NATIONS_LEAGUE_COMPETITION_BY_CONFEDERATION[conf];
+  const feedingSeason = state.seasons.find((s) => s.year === feedingYear);
+  if (feedingSeason) {
+    const nlStage = feedingSeason.continentalStages[nlCompId];
+    const hasNlFixtures = feedingSeason.fixtures.some((f) => f.competitionId === nlCompId);
+    if (nlStage === 'group_stage' || (hasNlFixtures && !nlStage)) {
+      return [];
+    }
+  }
+
+  return cycle.continentalQualifiers?.[conf] ?? [];
+}
+
+export function getNationsLeagueContinentalQualifiedSet(
+  state: GameState,
+  season: Season,
+  conf: Confederation,
+): ReadonlySet<NationalTeamId> {
+  const quota = CONTINENTAL_CUP_QUOTA[conf].targetTeams;
+  const editionKey = `${conf}:${season.year}`;
+  const ordered = state.internationalCycle?.continentalQualifiersByEdition?.[editionKey] ?? [];
+  if (ordered.length === 0) return new Set();
+
+  // Check if a continental cup fed by this Nations League already has elected host(s).
+  const candidateSummers = [season.year + 1, season.year + 2];
+  let hosts: NationalTeamId[] = [];
+  for (const summerYear of candidateSummers) {
+    const spec = getSummerTournamentsForYear(summerYear).find(
+      (s) => s.kind === 'continental' && s.confederation === conf,
+    );
+    if (!spec) continue;
+    const hostSeason = state.seasons.find((s) => s.year + 1 === summerYear);
+    const storedHosts = hostSeason?.tournamentHosts?.[spec.competitionId] ?? [];
+    if (storedHosts.length > 0) {
+      hosts = storedHosts;
+      break;
+    }
+  }
+  const hostSet = new Set(hosts);
+  const combined = [...hosts, ...ordered.filter((id) => !hostSet.has(id))].slice(0, quota);
+  return new Set(combined);
 }
 
 export function getNationsLeagueTierSizes(teamCount: number): Array<{ tier: NationsLeagueTier; size: number }> {
@@ -658,6 +768,14 @@ export function advanceNationsLeagueStages(
       );
       const storedTiers = ensureCycleTiers(state, compId);
       Object.assign(storedTiers, nextTiers);
+
+      const continentalOrder = computeNationsLeagueContinentalQualifiers(tierGroups, nextTiers, compFixtures);
+      if (state.internationalCycle && continentalOrder.length > 0) {
+        state.internationalCycle.continentalQualifiersByEdition ??= {};
+        state.internationalCycle.continentalQualifiersByEdition[`${conf}:${season.year}`] = continentalOrder;
+        state.internationalCycle.continentalQualifiers ??= {};
+        state.internationalCycle.continentalQualifiers[conf] = continentalOrder;
+      }
 
       const leg1Week = Math.min(28, Math.max(week + 1, QF_PLAYOFF_LEG1_WEEK));
       const leg2Week = Math.min(29, leg1Week + 1);
