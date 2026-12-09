@@ -309,7 +309,7 @@ export function NationalTeamPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<PositionFilter>('all');
-  const [fixtureSeasonId, setFixtureSeasonId] = useState('');
+  const [fixtureSeasonId, setFixtureSeasonId] = useState('all');
   const career = useCareerStore((s) => s.career);
   const rawTab = searchParams.get('tab') as Tab | null;
   const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
@@ -369,7 +369,7 @@ export function NationalTeamPage() {
         season,
         fixtures: season.fixtures
           .filter((f) => f.homeClubId === nt.id || f.awayClubId === nt.id)
-          .sort((a, b) => a.date.localeCompare(b.date) || a.week - b.week || a.id.localeCompare(b.id)),
+          .sort((a, b) => b.date.localeCompare(a.date) || b.week - a.week || b.id.localeCompare(a.id)),
       }))
       .filter(({ fixtures }) => fixtures.length > 0);
   }, [career, nt]);
@@ -379,14 +379,14 @@ export function NationalTeamPage() {
   const effectiveFixtureSeasonId =
     fixtureSeasonId === 'all' || fixtureSeasons.some(({ season }) => season.id === fixtureSeasonId)
       ? fixtureSeasonId
-      : fixtureSeasons[0]?.season.id ?? 'all';
+      : 'all';
 
   const recentMatches = useMemo(() => {
     const completed: typeof teamFixtures = [];
     for (const { fixtures } of fixtureSeasons) {
-      for (let i = fixtures.length - 1; i >= 0; i -= 1) {
-        if (fixtures[i].status === 'completed') {
-          completed.push(fixtures[i]);
+      for (const fixture of fixtures) {
+        if (fixture.status === 'completed') {
+          completed.push(fixture);
           if (completed.length === 5) return completed;
         }
       }
