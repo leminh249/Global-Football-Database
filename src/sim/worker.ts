@@ -13,6 +13,32 @@ import type {
   SimulationWireResponse,
 } from './workerProtocol';
 
+const WORKER_SEASON_HISTORY_YEARS = 6;
+
+/**
+ * The worker only simulates the current season. Past seasons stay just long
+ * enough for the coefficient window (5y), Club World Cup seeding (3y), and
+ * supercup/transfer lookbacks; older ones live on the client and on disk.
+ */
+export function trimWorkerSeasons(state: GameState): void {
+  const keepFromYear = currentSeason(state).year - WORKER_SEASON_HISTORY_YEARS;
+  state.seasons = state.seasons.filter((season) => season.year >= keepFromYear);
+  // Past seasons here only feed coefficient/CWC/supercup seeding, which reads
+  // continental+final fixtures and standings — domestic fixtures and transfer
+  // lists are UI data and stay on the client.
+  for (const season of state.seasons) {
+    if (season.id === state.currentSeasonId) continue;
+    season.transfers = [];
+    season.fixtures = season.fixtures.filter((fixture) => {
+      if (fixture.isInternational || fixture.stage === 'final') return true;
+      const type = state.competitions[fixture.competitionId]?.type;
+      return type === 'continental'
+        || type === 'continental_super_cup'
+        || type === 'club_world_cup';
+    });
+  }
+}
+
 export function createSimulationHandler(
   postProgress?: (message: SimulationProgressMessage) => void,
 ): (request: SimulationRequest) => SimulationResponse {
@@ -76,6 +102,7 @@ export function createSimulationHandler(
           };
           const delta = buildSimulationDelta(state, checkpoint, rollover);
           state.currentSeasonId = rolledSeasonId;
+          trimWorkerSeasons(state);
           return delta ? { id: request.id, ok: true, state, delta } : { id: request.id, ok: true, state };
         }
         case 'simulate-weeks': {

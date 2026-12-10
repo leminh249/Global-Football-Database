@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Match, Player, Season, Staff } from '../../domain/types';
 import { makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
-import { computeSeasonAwards } from './awards';
+import { clearAwardsTallyCache, computeSeasonAwards } from './awards';
 import { advanceOffseasonWeek } from './offseason';
 
 function seasonWith(matches: Match[]): Season {
@@ -221,5 +221,23 @@ describe('computeSeasonAwards', () => {
     expect(awards.goldenBoot).toHaveLength(10);
     expect(awards.goldenBoot[0]).toMatchObject({ personId: scorer.id, score: 10 });
     expect(awards.goldenBoot[1]).toMatchObject({ personId: assister.id, detail: '0 goals · 10 assists' });
+  });
+
+  it('drops cached match tallies when clearAwardsTallyCache is called for an archived season', () => {
+    const player = makePlayer({ id: 'player:cached', birthDate: '1995-01-01' });
+    const matches = Array.from({ length: 10 }, (_, i) => matchAt(i, { [player.id]: 8 }, [goalBy(player.id)]));
+    const season = seasonWith(matches);
+    const game = gameFor([player], season);
+
+    const before = computeSeasonAwards(game, season);
+    expect(before.goldenBoot).toHaveLength(1);
+    expect(before.goldenBoot[0].score).toBe(10);
+
+    // Clear the cache and drop the matches, mimicking season rollover archiving.
+    clearAwardsTallyCache(season);
+    season.matches = {};
+
+    const after = computeSeasonAwards(game, season);
+    expect(after.goldenBoot).toEqual([]);
   });
 });

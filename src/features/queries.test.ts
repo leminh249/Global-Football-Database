@@ -66,6 +66,40 @@ describe('read models', () => {
     expect(getTopAssists(game, season.id, competition.id)[0]).toMatchObject({ goals: 0, assists: 6 });
   });
 
+  it('falls back to club history for archived past-season scorers', () => {
+    const pastSeason = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      competitionClubs: { [competition.id]: clubs.map((club) => club.id) },
+      // Archived at rollover: club match events are dropped, ratings/scores kept.
+      matches: {
+        'match:archived': makeMatch({
+          id: 'match:archived',
+          competitionId: competition.id,
+          homeClubId: clubs[0].id,
+          awayClubId: clubs[1].id,
+          events: [],
+        }),
+      },
+    });
+    const scorer = makePlayer({
+      id: 'player:past-star',
+      clubId: clubs[0].id,
+      clubHistory: [
+        { seasonId: pastSeason.id, clubId: clubs[0].id, appearances: 30, goals: 7, assists: 3 },
+      ],
+    });
+    const archivedGame = makeGameState({
+      competitions: { [competition.id]: competition },
+      clubs: Object.fromEntries(clubs.map((club) => [club.id, club])),
+      players: { [scorer.id]: scorer },
+      seasons: [pastSeason, season],
+      currentSeasonId: season.id,
+    });
+    const rows = getTopScorers(archivedGame, pastSeason.id, competition.id);
+    expect(rows[0]).toMatchObject({ playerId: 'player:past-star', goals: 7, assists: 3 });
+  });
+
   it('breaks ties identically by primary stat, secondary stat, displayName, then playerId across large player pools', () => {
     const bulkPlayers: Record<string, ReturnType<typeof makePlayer>> = {};
     for (let i = 0; i < 5_000; i += 1) {

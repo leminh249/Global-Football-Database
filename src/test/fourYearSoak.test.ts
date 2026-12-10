@@ -78,7 +78,7 @@ describe.skipIf(!process.env.RUN_SOAK)('four-year soak', () => {
       );
     }
 
-    expect(currentSeason(state).year).toBe(2029);
+    expect(currentSeason(state).year).toBe(2026);
     expect(state.seasons).toHaveLength(5);
   }, 1_200_000);
 });

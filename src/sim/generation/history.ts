@@ -5,7 +5,7 @@ import type { Club, Player, PlayerClubHistory, PlayerTransferHistory, Position }
 import type { Rng } from '../rng';
 
 const MIN_HISTORY_AGE = 20;
-const MAX_HISTORY_YEARS = 8;
+const MAX_HISTORY_YEARS = 5;
 const DEBUT_AGE = 18;
 
 interface ClubLookupIndex {
@@ -115,7 +115,7 @@ export function seedPreCareerHistory(
       : Math.round(Math.max(50_000, player.value * (0.4 + rng.next() * 0.7)) / 10_000) * 10_000;
 
     transferHistory.push({
-      transferId: `pre-transfer:${player.id}:${previousClubId ?? 'free'}:${stintClub.id}:${transferSeasonId}`,
+      transferId: `pre-transfer:${transferSeasonId}`,
       seasonId: transferSeasonId,
       fromClubId: previousClubId,
       toClubId: stintClub.id,
@@ -158,7 +158,7 @@ export function seedPreCareerHistory(
   if (player.clubId && (gapBeforeCurrent > 0 || (previousClubId && previousClubId !== player.clubId))) {
     const joinSeasonId = seasonIdFor(currentSeasonYear);
     transferHistory.push({
-      transferId: `pre-transfer:${player.id}:${previousClubId ?? 'free'}:${player.clubId}:${joinSeasonId}`,
+      transferId: `pre-transfer:${joinSeasonId}`,
       seasonId: joinSeasonId,
       fromClubId: previousClubId,
       toClubId: player.clubId,

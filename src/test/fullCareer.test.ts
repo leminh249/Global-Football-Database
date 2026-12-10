@@ -55,8 +55,12 @@ describe('full career', () => {
       transfer.fromClubId !== null && transfer.toClubId !== null
     ))).toBe(true);
 
-    const oldMatchId = Object.keys(oldSeason.matches)[0];
-    const oldEvents = oldSeason.matches[oldMatchId].events;
+    // Continental matches survive rollover as stubs; domestic ones are dropped.
+    const oldMatch = Object.values(oldSeason.matches)
+      .find((match) => game.competitions[match.competitionId]?.type === 'continental')!;
+    const oldMatchId = oldMatch.id;
+    const oldRatings = oldMatch.playerRatings;
+    const oldScore = [oldMatch.homeScore, oldMatch.awayScore];
 
     for (let week = 0; week < 8; week += 1) {
       advanceOffseasonWeek(game);
@@ -70,7 +74,14 @@ describe('full career', () => {
     expect(game.seasons.map((season) => season.id)).toEqual([oldSeason.id, nextSeason.id]);
     expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35430);
     expect(findMatch(game, oldMatchId)?.season.id).toBe(oldSeason.id);
-    expect(findMatch(game, oldMatchId)?.match.events).toEqual(oldEvents);
+    // Rollover archives the outgoing season: club timelines are dropped to
+    // bound memory, but the match, its score, and its ratings survive.
+    expect(findMatch(game, oldMatchId)?.match.events).toEqual([]);
+    expect(findMatch(game, oldMatchId)?.match.playerRatings).toEqual(oldRatings);
+    expect([
+      findMatch(game, oldMatchId)?.match.homeScore,
+      findMatch(game, oldMatchId)?.match.awayScore,
+    ]).toEqual(oldScore);
     expect(Object.values(game.clubs).filter((club) => club.promotionHistory.length > 0)).toHaveLength(636);
 
     const seniorCountByClub = new Map<string, number>();

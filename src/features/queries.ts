@@ -387,7 +387,12 @@ function topSeasonPlayers(
   if (!season) return [];
   const compare = byAssists ? compareAssisters : compareScorers;
 
-  if (competitionId !== undefined && Object.keys(season.matches).length > 0) {
+  // Archived club seasons drop match events, so their scorer charts must come
+  // from club history; international matches keep events at every age.
+  const competition = competitionId ? state.competitions[competitionId] : undefined;
+  const matchesHaveScorers = season.id === state.currentSeasonId
+    || competition?.type.startsWith('international') === true;
+  if (competitionId !== undefined && matchesHaveScorers && Object.keys(season.matches).length > 0) {
     return competitionMatchScorers(state, season, competitionId).sort(compare).slice(0, limit);
   }
   if (season.id !== state.currentSeasonId) {

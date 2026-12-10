@@ -1,7 +1,7 @@
 import { OFFSEASON_WEEKS, POSITION_GROUP, SEASON_WEEKS, SQUAD_POSITION_QUOTA } from '../../domain/constants';
 import { seasonIdFor } from '../../domain/format';
 import { expectedReputationForOverall } from '../../domain/ratings';
-import { currentSeason } from '../../domain/selectors';
+import { archiveSeasonMatches, currentSeason } from '../../domain/selectors';
 import type {
   ClubId,
   CompetitionId,
@@ -39,7 +39,7 @@ import { generateDomesticFixtures } from '../schedule/domestic';
 import { MAX_PLAYER_REPUTATION_GAP, runStaffMarket, runTransferWeek } from '../transfers/ai';
 import { getPlayerRecruitment } from '../transfers/playerFit';
 import { applyMatchResult } from './apply';
-import { computeSeasonAwards } from './awards';
+import { clearAwardsTallyCache, computeSeasonAwards } from './awards';
 import { buildClubRosterBuckets, simulateFixture } from './advance';
 import { computeTeamOfTournament } from './teamOfTournament';
 import { createStandings } from './standings';
@@ -537,6 +537,17 @@ export function startNextSeason(state: GameState): Season {
     ensureSummerTournamentHosts(state, nextSeason);
     ensureMidseasonTournamentHosts(state, nextSeason);
   }
+  // Bound per-player history retention; oldest rows are backstory by now.
+  for (const player of Object.values(state.players)) {
+    if (player.clubHistory.length > 8) player.clubHistory = player.clubHistory.slice(-8);
+    if (player.transferHistory.length > 8) player.transferHistory = player.transferHistory.slice(-8);
+  }
+  // Last step: every rollover reader of outgoing matches (performance,
+  // awards, coefficients, supercups) has run by now. Clear the awards tally
+  // cache too so its seenMatches map cannot pin archived domestic matches.
+  clearAwardsTallyCache(oldSeason);
+  lastAwardsMatchCount.delete(oldSeason);
+  archiveSeasonMatches(state, oldSeason);
   state.updatedAt = new Date().toISOString();
   return nextSeason;
 }

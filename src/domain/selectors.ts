@@ -1,4 +1,5 @@
 import { getAge, seasonIdFor } from './format';
+import { isNationalTeamId } from './teams';
 import type {
   Club,
   ClubId,
@@ -71,6 +72,54 @@ export function currentSeason(state: GameState): Season {
 
 export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
   return state.seasons.find((season) => season.id === seasonId) ?? null;
+}
+
+/**
+ * Bounds the memory a finished season retains, in place. Domestic league/cup
+ * and youth match records are dropped entirely (their fixtures keep the
+ * scores); continental matches and cup finals stay as stubs with scores,
+ * penalties, lineups, ratings, and stats because coefficients, CWC/supercup
+ * seeding, and achievement indexes read them for past seasons — only their
+ * timelines go. International matches stay intact (few per season; NT
+ * indexes derive goals and honors from their events).
+ */
+export function archiveSeasonMatches(state: GameState, season: Season): void {
+  const finalMatchIds = new Set<string>();
+  for (const fixture of season.fixtures ?? []) {
+    if ((fixture.stage === 'final' || fixture.stage === 'third_place') && fixture.matchId) {
+      finalMatchIds.add(fixture.matchId);
+    }
+  }
+  const kept: Season['matches'] = {};
+  for (const id in season.matches) {
+    const match = season.matches[id];
+    if (isNationalTeamId(match.homeClubId) || isNationalTeamId(match.awayClubId)) {
+      kept[id] = match;
+      continue;
+    }
+    const type = state.competitions[match.competitionId]?.type;
+    const keepStub = type === 'continental'
+      || type === 'continental_super_cup'
+      || type === 'club_world_cup'
+      || finalMatchIds.has(id);
+    if (keepStub) {
+      match.events = [];
+      kept[id] = match;
+    }
+  }
+  season.matches = kept;
+  for (const fixture of season.fixtures ?? []) {
+    if (fixture.matchId && !Object.prototype.hasOwnProperty.call(kept, fixture.matchId)) {
+      fixture.matchId = null;
+    }
+  }
+}
+
+/** Archives every season except the current one; call when loading a save. */
+export function archivePastSeasons(state: GameState): void {
+  for (const season of state.seasons ?? []) {
+    if (season.id !== state.currentSeasonId) archiveSeasonMatches(state, season);
+  }
 }
 
 export function getCompetition(

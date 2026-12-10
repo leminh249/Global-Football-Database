@@ -94,6 +94,10 @@ interface AwardsTallyCache {
 
 const awardsTallyCache = new WeakMap<Season, AwardsTallyCache>();
 
+export function clearAwardsTallyCache(season: Season): void {
+  awardsTallyCache.delete(season);
+}
+
 function tallyMatch(
   match: Season['matches'][string],
   playerTallies: Map<string, PlayerTally>,

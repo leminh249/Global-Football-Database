@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getAge } from '../../domain/format';
 import { currentSeason } from '../../domain/selectors';
-import { makeClub, makeCompetition, makeGameState, makePlayer, makeSeason, makeStanding } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStanding } from '../../test/fixtures';
 import { createNewGame } from '../generation/world';
 import { getEuropeanDate, getWeekDate } from '../schedule/calendar';
 import {
@@ -103,7 +103,10 @@ describe('off-season and season rollover', () => {
     expect(nextSeason.currentWeek).toBe(1);
     expect(game.currentSeasonId).toBe(nextSeason.id);
     expect(game.seasons[0]).toBe(oldSeason);
-    expect(Object.keys(oldSeason.matches)).toHaveLength(oldMatchCount);
+    // Rollover archives the outgoing season: domestic match records are
+    // dropped, continental/international/final stubs are kept.
+    expect(Object.keys(oldSeason.matches).length).toBeLessThan(oldMatchCount);
+    expect(Object.keys(oldSeason.matches).length).toBeGreaterThan(0);
     expect(getAge(oldPlayer.birthDate, '2023-08-09')).toBe(oldAge + 1);
     expect(oldSeason.phase).toBe('offseason');
     expect(oldSeason.offseasonWeek).toBe(8);
@@ -185,6 +188,95 @@ describe('off-season and season rollover', () => {
       expect(game.players[id].clubId).toBeNull();
       expect(game.players[id].retired).toBe(false);
     }
+  }, 240_000);
+
+  it('archives the outgoing season at rollover: domestic matches dropped, continental stubbed, international kept', () => {
+    const game = createNewGame('offseason-archive');
+    const oldSeason = currentSeason(game);
+    oldSeason.phase = 'offseason';
+    oldSeason.offseasonWeek = 8;
+
+    const homeClub = Object.values(game.clubs)[0];
+    const homeStarters = Object.values(game.players)
+      .filter((player) => player.clubId === homeClub.id && player.squad !== 'u19')
+      .slice(0, 11)
+      .map((player) => player.id);
+    const clubMatch = makeMatch({
+      id: 'match:archive-club',
+      fixtureId: 'fixture:archive-club',
+      competitionId: homeClub.competitionId,
+      homeClubId: homeClub.id,
+      awayClubId: Object.values(game.clubs)[1].id,
+      homeLineup: { formation: '4-3-3', starters: homeStarters, bench: [], captainId: homeStarters[0] },
+      events: [{ id: 'event:archive-1', minute: 12, type: 'goal', playerId: homeStarters[0] }],
+      playerRatings: { [homeStarters[0]]: 8.1 },
+    });
+    const continentalMatch = makeMatch({
+      id: 'match:archive-cont',
+      fixtureId: 'fixture:archive-cont',
+      competitionId: UCL,
+      homeClubId: homeClub.id,
+      awayClubId: Object.values(game.clubs)[1].id,
+      homeLineup: { formation: '4-3-3', starters: homeStarters, bench: [], captainId: homeStarters[0] },
+      events: [{ id: 'event:archive-3', minute: 30, type: 'goal', playerId: homeStarters[0] }],
+      playerRatings: { [homeStarters[0]]: 8.4 },
+    });
+    const internationalMatch = makeMatch({
+      id: 'match:archive-intl',
+      fixtureId: 'fixture:archive-intl',
+      competitionId: 'competition:fifa-world-cup',
+      homeClubId: 'nt:senior:country:eng',
+      awayClubId: 'nt:senior:country:fra',
+      events: [{ id: 'event:archive-2', minute: 20, type: 'goal', playerId: homeStarters[1] }],
+    });
+    const veteran = makePlayer({
+      id: 'player:veteran-cap',
+      clubId: null,
+      retired: true,
+      clubHistory: Array.from({ length: 10 }, (_, i) => ({
+        seasonId: `season:${2012 + i}-${13 + i}`,
+        clubId: homeClub.id,
+        appearances: 10,
+        goals: 1,
+        assists: 0,
+      })),
+      transferHistory: Array.from({ length: 10 }, (_, i) => ({
+        transferId: `transfer:cap-${i}`,
+        seasonId: `season:${2012 + i}-${13 + i}`,
+        fromClubId: null,
+        toClubId: homeClub.id,
+        fee: 0,
+      })),
+    });
+    game.players[veteran.id] = veteran;
+    oldSeason.matches[clubMatch.id] = clubMatch;
+    oldSeason.matches[continentalMatch.id] = continentalMatch;
+    oldSeason.matches[internationalMatch.id] = internationalMatch;
+    oldSeason.fixtures.push(makeFixture({
+      id: 'fixture:archive-club',
+      seasonId: oldSeason.id,
+      competitionId: homeClub.competitionId,
+      homeClubId: homeClub.id,
+      awayClubId: clubMatch.awayClubId,
+      status: 'completed',
+      homeScore: clubMatch.homeScore,
+      awayScore: clubMatch.awayScore,
+      matchId: clubMatch.id,
+    }));
+
+    startNextSeason(game);
+
+    expect(game.awards?.[oldSeason.id]).toBeDefined();
+    expect(game.teamOfTournament?.[oldSeason.id]).toBeDefined();
+    expect(oldSeason.matches[clubMatch.id]).toBeUndefined();
+    expect(oldSeason.fixtures.some((fixture) => fixture.id === 'fixture:archive-club')).toBe(true);
+    expect(oldSeason.matches[continentalMatch.id].events).toEqual([]);
+    expect(oldSeason.matches[continentalMatch.id].playerRatings).toEqual({ [homeStarters[0]]: 8.4 });
+    expect(oldSeason.matches[continentalMatch.id].homeScore).toBe(continentalMatch.homeScore);
+    expect(oldSeason.matches[internationalMatch.id].events).toHaveLength(1);
+    expect(veteran.clubHistory).toHaveLength(8);
+    expect(veteran.clubHistory[0].seasonId).toBe('season:2014-15');
+    expect(veteran.transferHistory).toHaveLength(8);
   }, 240_000);
 
   it('heals injuries across off-season weeks so they do not carry into the new season', () => {

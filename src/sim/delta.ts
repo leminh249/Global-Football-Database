@@ -1,4 +1,4 @@
-import { currentSeason } from '../domain/selectors';
+import { archiveSeasonMatches, currentSeason } from '../domain/selectors';
 import type {
   Club,
   ClubId,
@@ -385,18 +385,22 @@ export function buildSimulationDelta(
     if (currentCount !== checkpoint.playerIds.length) return null;
   }
 
-  const matchKeys = Object.keys(season.matches);
-  if (matchKeys.length < checkpoint.prevMatchCount) return null;
+  // Rollover archives outgoing domestic matches in place and adds no new
+  // matches to the outgoing season, so skip the append-only match count check.
+  const matchKeys = rollover ? [] : Object.keys(season.matches);
+  if (!rollover && matchKeys.length < checkpoint.prevMatchCount) return null;
   if (season.fixtures.length < checkpoint.prevFixtureCount) return null;
 
   const newMatches: Record<MatchId, Match> = {};
   const dirtyStandingCompetitions = new Set<CompetitionId>();
-  for (let i = checkpoint.prevMatchCount; i < matchKeys.length; i += 1) {
-    const id = matchKeys[i];
-    const match = season.matches[id];
-    newMatches[id] = match;
-    if (season.standings[match.competitionId]) {
-      dirtyStandingCompetitions.add(match.competitionId);
+  if (!rollover) {
+    for (let i = checkpoint.prevMatchCount; i < matchKeys.length; i += 1) {
+      const id = matchKeys[i];
+      const match = season.matches[id];
+      newMatches[id] = match;
+      if (season.standings[match.competitionId]) {
+        dirtyStandingCompetitions.add(match.competitionId);
+      }
     }
   }
 
@@ -776,7 +780,7 @@ export function applySimulationDelta(
   }
   const prevSeason = base.seasons[seasonIdx];
 
-  const nextMatches = { ...prevSeason.matches };
+  const nextMatches = delta.rollover ? prevSeason.matches : { ...prevSeason.matches };
   for (const id in delta.newMatches) {
     nextMatches[id] = delta.newMatches[id];
   }
@@ -862,16 +866,17 @@ export function applySimulationDelta(
       if (idx >= count) break;
       const player = base.players[id];
       const baseOff = idx * 8;
-      player.attributes = {
-        pace: rolloverAttrs[baseOff],
-        shooting: rolloverAttrs[baseOff + 1],
-        passing: rolloverAttrs[baseOff + 2],
-        dribbling: rolloverAttrs[baseOff + 3],
-        defending: rolloverAttrs[baseOff + 4],
-        physical: rolloverAttrs[baseOff + 5],
-        goalkeeping: rolloverAttrs[baseOff + 6],
-        potential: rolloverAttrs[baseOff + 7],
-      };
+      // Mutate in place: replacing ~190k attribute objects per rollover is
+      // pure churn on an already huge heap.
+      const attrs = player.attributes;
+      attrs.pace = rolloverAttrs[baseOff];
+      attrs.shooting = rolloverAttrs[baseOff + 1];
+      attrs.passing = rolloverAttrs[baseOff + 2];
+      attrs.dribbling = rolloverAttrs[baseOff + 3];
+      attrs.defending = rolloverAttrs[baseOff + 4];
+      attrs.physical = rolloverAttrs[baseOff + 5];
+      attrs.goalkeeping = rolloverAttrs[baseOff + 6];
+      attrs.potential = rolloverAttrs[baseOff + 7];
       player.value = rolloverValues[idx];
       player.squad = rolloverSquads[idx] === 1 ? 'u19' : 'senior';
       idx += 1;
@@ -930,7 +935,11 @@ export function applySimulationDelta(
   const nextSeasons = base.seasons.slice();
   nextSeasons[seasonIdx] = nextSeason;
   const rollover = delta.rollover;
-  if (rollover) nextSeasons.push(rollover.newSeason);
+  if (rollover) {
+    nextSeasons.push(rollover.newSeason);
+    // The worker archived its copy during rollover; mirror it on this side.
+    archiveSeasonMatches(base, nextSeason);
+  }
 
   return {
     ...base,

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { loadClubs, loadCountries, loadNamePools } from '../data/seedData';
-import { currentSeason } from '../domain/selectors';
+import { archiveSeasonMatches, currentSeason } from '../domain/selectors';
 import type { GameState } from '../domain/types';
-import { makeCompetition, makeFixture, makeGameState, makePlayer, makeSeason, makeStaff } from '../test/fixtures';
+import { makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../test/fixtures';
 import { generateSquad, generateYouthSquad } from './generation/players';
 import { generateReferees } from './generation/referees';
 import { generateClubStaff } from './generation/staff';
@@ -556,10 +556,92 @@ describe('simulation delta round-trip', () => {
       referees: workerState.referees,
     };
     const delta = buildSimulationDelta(workerState, checkpoint, rollover)!;
-    const replayed = applySimulationDelta(structuredClone(baseState), delta);
+    const replayBase = structuredClone(baseState);
+    const attrsRef = replayBase.players[senior.id].attributes;
+    const replayed = applySimulationDelta(replayBase, delta);
 
+    expect(replayed.players[senior.id].attributes).toBe(attrsRef);
     expect(replayed.players[senior.id].attributes).toEqual(senior.attributes);
     expect(replayed.players[senior.id].value).toBe(senior.value);
     expect(replayed.players[youth.id].squad).toBe('senior');
+  });
+
+  it('archives the outgoing season when a rollover delta is applied', () => {
+    const workerState = makeMiniCareer('delta-rollover-archive');
+    const season = currentSeason(workerState);
+    const continental = makeCompetition({
+      id: 'competition:uefa-champions-league',
+      type: 'continental',
+      format: 'continental_league_phase',
+    });
+    workerState.competitions[continental.id] = continental;
+    const leagueMatch = makeMatch({
+      id: 'match:archive-league',
+      events: [{ id: 'event:archive-1', minute: 9, type: 'goal', playerId: 'player:eng-001' }],
+    });
+    const continentalMatch = makeMatch({
+      id: 'match:archive-cont',
+      competitionId: continental.id,
+      events: [{ id: 'event:archive-2', minute: 11, type: 'goal', playerId: 'player:eng-001' }],
+    });
+    season.matches[leagueMatch.id] = leagueMatch;
+    season.matches[continentalMatch.id] = continentalMatch;
+    const baseState = structuredClone(workerState);
+
+    const checkpoint = captureStateCheckpoint(workerState);
+    const newSeason = makeSeason({ id: 'season:2026-27', year: 2026, currentWeek: 1 });
+    const rollover = {
+      newSeason,
+      countries: workerState.countries,
+      competitions: workerState.competitions,
+      clubs: workerState.clubs,
+      staff: workerState.staff,
+      referees: workerState.referees,
+    };
+    const delta = buildSimulationDelta(workerState, checkpoint, rollover)!;
+    const replayed = applySimulationDelta(baseState, delta);
+
+    const archived = replayed.seasons.find((s) => s.id === season.id)!;
+    expect(archived.matches[leagueMatch.id]).toBeUndefined();
+    expect(archived.matches[continentalMatch.id].events).toEqual([]);
+    expect(archived.matches[continentalMatch.id].playerRatings).toEqual(continentalMatch.playerRatings);
+    expect(archived.matches[continentalMatch.id].homeScore).toBe(continentalMatch.homeScore);
+    expect(replayed.currentSeasonId).toBe(newSeason.id);
+  });
+
+  it('still builds a rollover delta after startNextSeason archives outgoing domestic matches', () => {
+    const workerState = makeMiniCareer('delta-rollover-after-archive');
+    const season = currentSeason(workerState);
+    const leagueMatch = makeMatch({
+      id: 'match:rolled-league',
+      competitionId: 'competition:mini',
+      events: [{ id: 'event:rolled-1', minute: 12, type: 'goal', playerId: 'player:eng-001' }],
+    });
+    season.matches[leagueMatch.id] = leagueMatch;
+    const baseState = structuredClone(workerState);
+
+    // Capture checkpoint before rollover (prevMatchCount = 1), then archive outgoing
+    // matches just as startNextSeason() does before buildSimulationDelta() runs.
+    const checkpoint = captureStateCheckpoint(workerState);
+    archiveSeasonMatches(workerState, season);
+    expect(Object.keys(season.matches)).toHaveLength(0);
+
+    const newSeason = makeSeason({ id: 'season:2026-27', year: 2026, currentWeek: 1 });
+    const rollover = {
+      newSeason,
+      countries: workerState.countries,
+      competitions: workerState.competitions,
+      clubs: workerState.clubs,
+      staff: workerState.staff,
+      referees: workerState.referees,
+    };
+    const delta = buildSimulationDelta(workerState, checkpoint, rollover);
+    expect(delta).not.toBeNull();
+    expect(delta!.newMatches).toEqual({});
+
+    const replayed = applySimulationDelta(baseState, delta!);
+    const archived = replayed.seasons.find((s) => s.id === season.id)!;
+    expect(archived.matches[leagueMatch.id]).toBeUndefined();
+    expect(replayed.currentSeasonId).toBe(newSeason.id);
   });
 });

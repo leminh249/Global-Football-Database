@@ -762,4 +762,68 @@ describe('world revision and cloud metadata', () => {
       db.close();
     }
   });
+
+  it('reloads a rolled-over world whose past season domestic matches were archived', async () => {
+    const state = career('archived-reload');
+    const season1 = state.seasons[0];
+    const compId = Object.keys(state.competitions)[0];
+    const clubA = Object.keys(state.clubs)[0];
+    const clubB = 'club:b';
+    state.clubs[clubB] = makeClub({ id: clubB, competitionId: compId, countryId: 'country:eng' });
+    state.competitions[compId].teamCount = 2;
+    season1.competitionClubs[compId] = [clubA, clubB];
+    const refId = Object.keys(state.referees)[0];
+    const staffIds = Object.keys(state.staff);
+    const playerIds = Object.keys(state.players);
+    const fixture1 = makeFixture({
+      id: 'fixture:archived-s1',
+      seasonId: season1.id,
+      competitionId: compId,
+      homeClubId: clubA,
+      awayClubId: clubB,
+      status: 'completed',
+      homeScore: 2,
+      awayScore: 1,
+      matchId: 'match:archived-s1',
+    });
+    const match1 = makeMatch({
+      id: 'match:archived-s1',
+      fixtureId: fixture1.id,
+      competitionId: compId,
+      homeClubId: clubA,
+      awayClubId: clubB,
+      homeCoachId: staffIds[0],
+      awayCoachId: staffIds[1] ?? staffIds[0],
+      refereeId: refId,
+      homeLineup: { formation: '4-3-3', starters: playerIds.slice(0, 1), bench: [], captainId: playerIds[0] },
+      awayLineup: { formation: '4-3-3', starters: playerIds.slice(0, 1), bench: [], captainId: playerIds[0] },
+      playerRatings: { [playerIds[0]]: 7.2 },
+      events: [],
+    });
+    season1.fixtures.push(fixture1);
+    season1.matches[match1.id] = match1;
+    await saveWorld('archived-reload', 'Archived Reload', state);
+
+    const newSeason = makeSeason({
+      id: 'season:2026-27',
+      year: 2026,
+      currentWeek: 1,
+      competitionClubs: season1.competitionClubs,
+      fixtures: [],
+      matches: {},
+      standings: { [compId]: [] },
+    });
+    state.seasons.push(newSeason);
+    state.currentSeasonId = newSeason.id;
+    await saveWorld('archived-reload', 'Archived Reload', state);
+
+    const loaded = await loadWorld('archived-reload');
+    expect(loaded).not.toBeNull();
+    expect(loaded!.record.state.currentSeasonId).toBe(newSeason.id);
+    expect(loaded!.record.state.seasons[0].matches[match1.id]).toBeUndefined();
+    expect(loaded!.record.state.seasons[0].fixtures[0].matchId).toBeNull();
+
+    const record = await getWorldRecord('archived-reload');
+    expect(record?.state.seasons[0].matches[match1.id]).toBeUndefined();
+  });
 });

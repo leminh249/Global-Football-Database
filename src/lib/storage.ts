@@ -1,6 +1,6 @@
 import { deleteDB, openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import { worldTemplateSchema } from '../domain/schema';
-import { currentSeason } from '../domain/selectors';
+import { archivePastSeasons, currentSeason } from '../domain/selectors';
 import type { GameState, WorldTemplate } from '../domain/types';
 import {
   applyPlayerScalars,
@@ -418,26 +418,26 @@ export async function loadWorld(
     if (count !== raw.chunkCount) throw new CareerStorageError('World snapshot is incomplete.');
   }
 
-  const [deltas, scalars] = await Promise.all([
-    tx.objectStore('worldDeltas').getAll(worldDeltaRange(id)),
-    tx.objectStore('worldPlayerScalars').get(id),
-  ]);
-
+  const scalars = await tx.objectStore('worldPlayerScalars').get(id);
   let reconstructed: GameState = raw.state;
-  if (deltas.length > 0) {
-    try {
-      for (const delta of deltas) {
-        reconstructed = applySimulationDelta(reconstructed, delta);
-      }
-      if (scalars) {
-        applyPlayerScalars(reconstructed, scalars);
-      }
-    } catch {
-      await tx.done;
-      return null;
+  let appliedDeltas = 0;
+  try {
+    let deltaCursor = await tx.objectStore('worldDeltas').openCursor(worldDeltaRange(id));
+    while (deltaCursor) {
+      reconstructed = applySimulationDelta(reconstructed, deltaCursor.value);
+      appliedDeltas += 1;
+      deltaCursor = await deltaCursor.continue();
     }
+    if (appliedDeltas > 0 && scalars) {
+      applyPlayerScalars(reconstructed, scalars);
+    }
+  } catch {
+    await tx.done;
+    return null;
   }
 
+  // Archive before validation so the parser never clones dropped timelines.
+  archivePastSeasons(reconstructed);
   const valid = validateCareer(reconstructed);
   if (!valid) {
     await tx.done;
@@ -524,10 +524,9 @@ export async function getWorldRecord(id: string): Promise<SavedWorldRecord | nul
     ['worlds', 'worldChunks', 'worldSummaries', 'worldDeltas', 'worldPlayerScalars'],
     'readonly',
   );
-  const [record, summary, deltas, scalars] = await Promise.all([
+  const [record, summary, scalars] = await Promise.all([
     tx.objectStore('worlds').get(id),
     tx.objectStore('worldSummaries').get(id),
-    tx.objectStore('worldDeltas').getAll(worldDeltaRange(id)),
     tx.objectStore('worldPlayerScalars').get(id),
   ]);
   if (!record) return null;
@@ -541,14 +540,18 @@ export async function getWorldRecord(id: string): Promise<SavedWorldRecord | nul
     }
     if (count !== record.chunkCount) throw new CareerStorageError('World snapshot is incomplete.');
   }
+  let reconstructed: GameState = record.state;
+  let appliedDeltas = 0;
+  let deltaCursor = await tx.objectStore('worldDeltas').openCursor(worldDeltaRange(id));
+  while (deltaCursor) {
+    reconstructed = applySimulationDelta(reconstructed, deltaCursor.value);
+    appliedDeltas += 1;
+    deltaCursor = await deltaCursor.continue();
+  }
   await tx.done;
   delete record.chunkCount;
 
-  if (deltas.length > 0) {
-    let reconstructed: GameState = record.state;
-    for (const delta of deltas) {
-      reconstructed = applySimulationDelta(reconstructed, delta);
-    }
+  if (appliedDeltas > 0) {
     if (scalars) {
       applyPlayerScalars(reconstructed, scalars);
     }
@@ -572,6 +575,7 @@ export async function getWorldRecord(id: string): Promise<SavedWorldRecord | nul
   }
   if (summary?.cloudUserId !== undefined) record.cloudUserId = summary.cloudUserId;
   if (summary?.createdByUserId !== undefined) record.createdByUserId = summary.createdByUserId;
+  archivePastSeasons(record.state);
   return record;
 }
 
@@ -723,6 +727,7 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 
   const currentCareer = validateCareer(current);
   if (currentCareer) {
+    archivePastSeasons(currentCareer);
     lastSavedCareer = currentCareer;
     const careerMeta = isStorageMeta(storedMeta) && storedMeta.seed === currentCareer.seed
       ? storedMeta
@@ -732,6 +737,7 @@ export async function loadCareer(): Promise<LoadedCareer | null> {
 
   const backupCareer = validateCareer(backup);
   if (backupCareer) {
+    archivePastSeasons(backupCareer);
     lastSavedCareer = backupCareer;
     return { career: backupCareer, meta: metaFor(backupCareer), restoredFromBackup: true };
   }

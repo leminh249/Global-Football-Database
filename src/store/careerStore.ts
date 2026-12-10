@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { GameState, WorldTemplate } from '../domain/types';
-import { currentSeason } from '../domain/selectors';
+import { archivePastSeasons, currentSeason } from '../domain/selectors';
 import type { SimulationClient } from '../lib/simulationClient';
 import { normalizeCareerDisplayNames } from '../lib/personNames';
 import type { SavedWorldSummary } from '../lib/storage';
@@ -54,6 +54,10 @@ export interface CareerStore {
 }
 
 const SAVE_WARNING = 'Career updated in memory but could not be saved. Export it now.';
+
+// One worker round-trip per chunk keeps a single delta from carrying a whole
+// season of new matches across the worker boundary at once.
+const SIMULATE_CHUNK_WEEKS = 4;
 
 export function toWorkerState(career: GameState): GameState {
   return { ...career, seasons: [currentSeason(career)] };
@@ -325,6 +329,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const { useAuthStore } = await import('./authStore');
         const { useCloudStore } = await import('./cloudStore');
         const normalized = normalizeCareerDisplayNames(career);
+        archivePastSeasons(normalized);
         if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
           registerInternationalCompetitions(normalized);
         }
@@ -448,38 +453,53 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         },
       });
 
+      let latest = career;
+      let consumed = 0;
       try {
-        const response = await (await getSimulationClient()).request(
-          {
-            type: 'simulate-weeks',
-            weeks: targetWeeks,
-            includeOffseason: Boolean(includeOffseason),
-          },
-          (progress) => {
-            set({
-              simulationProgress: {
-                current: progress.currentStep,
-                total: progress.totalSteps,
-                label: progress.label,
-              },
-            });
-          },
-        );
+        const client = await getSimulationClient();
+        while (consumed < targetWeeks) {
+          const chunkWeeks = Math.min(SIMULATE_CHUNK_WEEKS, targetWeeks - consumed);
+          let chunkConsumed = 0;
+          const response = await client.request(
+            {
+              type: 'simulate-weeks',
+              weeks: chunkWeeks,
+              includeOffseason: Boolean(includeOffseason),
+            },
+            (progress) => {
+              chunkConsumed = Math.max(chunkConsumed, progress.currentStep);
+              set({
+                simulationProgress: {
+                  current: consumed + progress.currentStep,
+                  total: targetWeeks,
+                  label: progress.label,
+                },
+              });
+            },
+          );
 
-        if (!response.ok) {
-          set({ status: 'ready', simulationProgress: null, error: response.error });
-          return;
+          if (!response.ok) {
+            set({ status: 'ready', simulationProgress: null, error: response.error });
+            return;
+          }
+
+          const next = mergeWorkerState(latest, response.state);
+          latest = next;
+          set({ career: next });
+
+          try {
+            await persistWorld(next, { delta: response.delta });
+          } catch {
+            set({ status: 'ready', simulationProgress: null, error: SAVE_WARNING });
+            return;
+          }
+
+          consumed += chunkConsumed;
+          // The worker stops short only at a phase boundary the caller did
+          // not ask to cross; a single-shot request would stop there too.
+          if (chunkConsumed < chunkWeeks) break;
         }
-
-        const next = mergeWorkerState(career, response.state);
-        set({ career: next, simulationProgress: null });
-
-        try {
-          await persistWorld(next, { delta: response.delta });
-          set({ status: 'ready', error: null });
-        } catch {
-          set({ status: 'ready', error: SAVE_WARNING });
-        }
+        set({ status: 'ready', simulationProgress: null, error: null });
       } catch (error) {
         set({ status: 'ready', simulationProgress: null, error: errorMessage(error) });
       }
@@ -492,6 +512,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
         const { useAuthStore } = await import('./authStore');
         const { useCloudStore } = await import('./cloudStore');
         const normalized = normalizeCareerDisplayNames(career);
+        archivePastSeasons(normalized);
         if (normalized.nationalTeams && Object.keys(normalized.nationalTeams).length > 0) {
           registerInternationalCompetitions(normalized);
         }

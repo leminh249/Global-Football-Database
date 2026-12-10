@@ -1415,6 +1415,7 @@ export function assertReferentialIntegrity(state: GameState): void {
       }
     }
 
+    const isCurrentSeason = season.id === state.currentSeasonId;
     const fixtureById = new Map<string, (typeof season.fixtures)[number]>();
     for (let i = 0; i < season.fixtures.length; i += 1) {
       const fixture = season.fixtures[i];
@@ -1437,7 +1438,7 @@ export function assertReferentialIntegrity(state: GameState): void {
       }
       if (fixture.status === 'completed') {
         if (!fixture.matchId) {
-          add(`fixtures.${fixture.id}: completed fixture has no matchId`);
+          if (isCurrentSeason) add(`fixtures.${fixture.id}: completed fixture has no matchId`);
         } else if (!hasOwn.call(season.matches, fixture.matchId)) {
           add(`fixtures.${fixture.id}.matchId: ${fixture.matchId} does not exist`);
         }
@@ -1563,7 +1564,6 @@ export function assertReferentialIntegrity(state: GameState): void {
     // Free-agent lists are live working sets only on the current season;
     // historical lists are snapshots whose members may since have signed
     // or retired, so only existence is checked for past seasons.
-    const isCurrentSeason = season.id === state.currentSeasonId;
     for (const playerId of season.freeAgentPlayerIds) {
       const player = state.players[playerId];
       if (!player) {

@@ -8,14 +8,14 @@ describe('seedPreCareerHistory', () => {
   it('occasionally leaves multi-season career breaks without inventing appearances during the gap', () => {
     const clubs = loadClubs();
     let careersWithBreaks = 0;
-    let sawThreeYearBreak = false;
+    let sawTwoYearBreak = false;
     let sawBreakBeforeCurrentJob = false;
     for (let i = 0; i < 1000; i += 1) {
       const result = seedPreCareerHistory(makePlayer({ birthDate: '1990-01-01' }), clubs, createRng(`player-break-${i}`), 2025);
       const years = result.clubHistory.map(entry => Number(entry.seasonId.slice(7, 11)));
       const gaps = years.slice(1).map((year, index) => year - years[index]);
       if (gaps.some(gap => gap > 1)) careersWithBreaks += 1;
-      if (gaps.some(gap => gap === 4)) sawThreeYearBreak = true;
+      if (gaps.some(gap => gap === 3)) sawTwoYearBreak = true;
       for (let j = 0; j < gaps.length; j += 1) {
         if (gaps[j] <= 1) continue;
         const returnSeasonId = result.clubHistory[j + 1].seasonId;
@@ -28,7 +28,7 @@ describe('seedPreCareerHistory', () => {
     }
     expect(careersWithBreaks).toBeGreaterThan(0);
     expect(careersWithBreaks).toBeLessThan(150);
-    expect(sawThreeYearBreak).toBe(true);
+    expect(sawTwoYearBreak).toBe(true);
     expect(sawBreakBeforeCurrentJob).toBe(true);
   });
 
@@ -107,8 +107,22 @@ describe('seedPreCareerHistory', () => {
     // Verify transfer history reflects transfers between clubs
     for (const transfer of a.transferHistory) {
       expect(transfer.transferId).toBeDefined();
+      expect(transfer.transferId.length).toBeLessThanOrEqual(32);
       expect(transfer.toClubId).toBeDefined();
       expect(clubs.some((club) => club.id === transfer.toClubId)).toBe(true);
+    }
+  });
+
+  it('seeds at most five seasons of pre-career history', () => {
+    const clubs = loadClubs();
+    for (let seedIndex = 0; seedIndex < 20; seedIndex += 1) {
+      const result = seedPreCareerHistory(
+        makePlayer({ birthDate: '1990-01-01' }),
+        clubs,
+        createRng(`history-depth-${seedIndex}`),
+        2025,
+      );
+      expect(result.clubHistory.length).toBeLessThanOrEqual(5);
     }
   });
 

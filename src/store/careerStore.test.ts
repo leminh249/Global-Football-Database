@@ -481,31 +481,45 @@ describe('career store actions', () => {
     });
 
     saveWorld.mockResolvedValue(undefined);
-    request.mockImplementation((_command, onProgress) => {
+    let calls = 0;
+    request.mockImplementation((command, onProgress) => {
+      calls += 1;
+      const weeks = (command as { weeks: number }).weeks;
       onProgress?.({
         id: 1,
         type: 'progress',
-        currentStep: 1,
-        totalSteps: 5,
+        currentStep: weeks,
+        totalSteps: weeks,
         currentWeek: 1,
         phase: 'regular',
-        label: 'Week 2/34',
+        label: `Week ${weeks}/34`,
       });
-      expect(useCareerStore.getState().simulationProgress).toEqual({
-        current: 1,
-        total: 5,
-        label: 'Week 2/34',
-      });
+      if (calls === 2) {
+        expect(useCareerStore.getState().simulationProgress).toEqual({
+          current: 5,
+          total: 5,
+          label: 'Week 1/34',
+        });
+      }
       return Promise.resolve({ id: 1, ok: true, state: finalState });
     });
 
     await useCareerStore.getState().simulateWeeks(5, false);
 
-    expect(request).toHaveBeenCalledWith(
-      { type: 'simulate-weeks', weeks: 5, includeOffseason: false },
+    // Large batches are split into 4-week chunks so no single delta carries
+    // a whole season of matches across the worker boundary.
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      { type: 'simulate-weeks', weeks: 4, includeOffseason: false },
       expect.any(Function),
     );
-    expect(saveWorld).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      { type: 'simulate-weeks', weeks: 1, includeOffseason: false },
+      expect.any(Function),
+    );
+    expect(saveWorld).toHaveBeenCalledTimes(2);
     await vi.waitFor(() => {
       expect(enqueueWorldSync).toHaveBeenCalledWith('world-batch');
     });

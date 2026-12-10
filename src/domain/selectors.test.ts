@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { makeGameState, makePlayer, makeStaff } from '../test/fixtures';
+import { makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../test/fixtures';
+import { assertReferentialIntegrity } from './schema';
 import {
+  archivePastSeasons,
+  archiveSeasonMatches,
   getAssistantCoach,
   getClub,
   getClubPlayers,
@@ -75,5 +78,212 @@ describe('selectors', () => {
     };
     const eligible = getClubYouthPlayers(players, 'club:eng-arsenal', '2026-09-01');
     expect(eligible.map((p) => p.id)).toEqual(['player:u19-ok']);
+  });
+});
+
+describe('season archiving', () => {
+  const goalEvent = { id: 'event:1', minute: 10, type: 'goal' as const, playerId: 'player:eng-001' };
+  const league = makeCompetition({ id: 'competition:league', type: 'league' });
+  const continental = makeCompetition({
+    id: 'competition:continental',
+    type: 'continental',
+    format: 'continental_league_phase',
+  });
+
+  function stateWith(season: ReturnType<typeof makeSeason>) {
+    return makeGameState({
+      competitions: { [league.id]: league, [continental.id]: continental },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+  }
+
+  it('drops domestic league match records but keeps their fixtures', () => {
+    const season = makeSeason({
+      fixtures: [makeFixture({
+        id: 'fixture:league',
+        competitionId: league.id,
+        status: 'completed',
+        homeScore: 2,
+        awayScore: 1,
+        matchId: 'match:league',
+      })],
+      matches: {
+        'match:league': makeMatch({
+          id: 'match:league',
+          competitionId: league.id,
+          events: [goalEvent],
+        }),
+      },
+    });
+    archiveSeasonMatches(stateWith(season), season);
+    expect(season.matches['match:league']).toBeUndefined();
+    expect(season.fixtures[0]).toMatchObject({ status: 'completed', homeScore: 2, awayScore: 1, matchId: null });
+  });
+
+  it('stubs continental matches: events cleared, ratings, scores, and lineups kept', () => {
+    const season = makeSeason({
+      matches: {
+        'match:cont': makeMatch({
+          id: 'match:cont',
+          competitionId: continental.id,
+          events: [goalEvent],
+        }),
+      },
+    });
+    archiveSeasonMatches(stateWith(season), season);
+    const match = season.matches['match:cont'];
+    expect(match.events).toEqual([]);
+    expect(match.playerRatings).toEqual({ 'player:eng-001': 7.4 });
+    expect(match.homeScore).toBe(2);
+    expect(match.homeLineup.starters).toHaveLength(11);
+  });
+
+  it('stubs domestic final matches so champions stay resolvable', () => {
+    const season = makeSeason({
+      fixtures: [makeFixture({
+        id: 'fixture:final',
+        competitionId: league.id,
+        stage: 'final',
+        status: 'completed',
+        matchId: 'match:final',
+      })],
+      matches: {
+        'match:final': makeMatch({
+          id: 'match:final',
+          competitionId: league.id,
+          homePenaltyScore: 4,
+          awayPenaltyScore: 3,
+          events: [goalEvent],
+        }),
+      },
+    });
+    archiveSeasonMatches(stateWith(season), season);
+    const match = season.matches['match:final'];
+    expect(match.events).toEqual([]);
+    expect(match.homePenaltyScore).toBe(4);
+    expect(match.awayPenaltyScore).toBe(3);
+  });
+
+  it('keeps international match detail intact', () => {
+    const season = makeSeason({
+      matches: {
+        'match:nt': makeMatch({
+          id: 'match:nt',
+          homeClubId: 'nt:senior:country:eng',
+          awayClubId: 'nt:senior:country:fra',
+          events: [goalEvent],
+        }),
+      },
+    });
+    archiveSeasonMatches(stateWith(season), season);
+    expect(season.matches['match:nt'].events).toEqual([goalEvent]);
+  });
+
+  it('archives only non-current seasons', () => {
+    const past = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      matches: {
+        'match:past': makeMatch({ id: 'match:past', competitionId: league.id, events: [goalEvent] }),
+      },
+    });
+    const current = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      matches: {
+        'match:current': makeMatch({ id: 'match:current', competitionId: league.id, events: [goalEvent] }),
+      },
+    });
+    const game = makeGameState({
+      competitions: { [league.id]: league, [continental.id]: continental },
+      seasons: [past, current],
+      currentSeasonId: current.id,
+    });
+    archivePastSeasons(game);
+    expect(past.matches['match:past']).toBeUndefined();
+    expect(current.matches['match:current'].events).toEqual([goalEvent]);
+  });
+
+  it('keeps third-place match stubs and passes referential integrity after archiving past seasons', () => {
+    const prem = makeCompetition({ id: 'competition:eng-premier-league', type: 'league', teamCount: 2 });
+    const arsenal = makeClub({ id: 'club:eng-arsenal', competitionId: prem.id });
+    const chelsea = makeClub({ id: 'club:eng-chelsea', competitionId: prem.id });
+    const past = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      competitionClubs: { [prem.id]: [arsenal.id, chelsea.id] },
+      fixtures: [
+        makeFixture({
+          id: 'fixture:past-league',
+          seasonId: 'season:2024-25',
+          competitionId: prem.id,
+          homeClubId: arsenal.id,
+          awayClubId: chelsea.id,
+          status: 'completed',
+          homeScore: 1,
+          awayScore: 0,
+          matchId: 'match:past-league',
+        }),
+        makeFixture({
+          id: 'fixture:past-third',
+          seasonId: 'season:2024-25',
+          competitionId: prem.id,
+          homeClubId: arsenal.id,
+          awayClubId: chelsea.id,
+          stage: 'third_place',
+          status: 'completed',
+          homeScore: 3,
+          awayScore: 2,
+          matchId: 'match:past-third',
+        }),
+      ],
+      matches: {
+        'match:past-league': makeMatch({
+          id: 'match:past-league',
+          fixtureId: 'fixture:past-league',
+          competitionId: prem.id,
+          homeClubId: arsenal.id,
+          awayClubId: chelsea.id,
+          events: [goalEvent],
+        }),
+        'match:past-third': makeMatch({
+          id: 'match:past-third',
+          fixtureId: 'fixture:past-third',
+          competitionId: prem.id,
+          homeClubId: arsenal.id,
+          awayClubId: chelsea.id,
+          homeCoachId: 'staff:eng-001',
+          awayCoachId: 'staff:eng-001',
+          homeLineup: { formation: '4-3-3', starters: ['player:eng-001'], bench: [], captainId: 'player:eng-001' },
+          awayLineup: { formation: '4-3-3', starters: ['player:eng-001'], bench: [], captainId: 'player:eng-001' },
+          homeScore: 3,
+          awayScore: 2,
+          events: [goalEvent],
+        }),
+      },
+      standings: { [prem.id]: [] },
+    });
+    const current = makeSeason({
+      id: 'season:2025-26',
+      year: 2025,
+      competitionClubs: { [prem.id]: [arsenal.id, chelsea.id] },
+      fixtures: [],
+      matches: {},
+      standings: { [prem.id]: [] },
+    });
+    const game = makeGameState({
+      competitions: { [prem.id]: prem },
+      clubs: { [arsenal.id]: arsenal, [chelsea.id]: chelsea },
+      seasons: [past, current],
+      currentSeasonId: current.id,
+    });
+
+    archivePastSeasons(game);
+    expect(past.matches['match:past-league']).toBeUndefined();
+    expect(past.fixtures[0].matchId).toBeNull();
+    expect(past.matches['match:past-third'].events).toEqual([]);
+    expect(past.fixtures[1].matchId).toBe('match:past-third');
+    expect(() => assertReferentialIntegrity(game)).not.toThrow();
   });
 });

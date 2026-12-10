@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createSimulationHandler, createWorkerWireHandler, handleSimulationRequest } from './worker';
+import { makeCompetition, makeFixture, makeGameState, makeSeason } from '../test/fixtures';
+import { createSimulationHandler, createWorkerWireHandler, handleSimulationRequest, trimWorkerSeasons } from './worker';
 import { applySimulationDelta } from './delta';
 
 describe('simulation worker protocol', () => {
@@ -222,4 +223,54 @@ describe('simulation worker protocol', () => {
     expect(reconstructed.seasons[0].currentWeek).toBe(2);
     expect(Object.keys(reconstructed.seasons[0].matches).length).toBeGreaterThan(0);
   }, 120_000);
+
+  it('trims worker seasons older than the lookback windows', () => {
+    const league = makeCompetition({ id: 'competition:league', type: 'league' });
+    const continental = makeCompetition({
+      id: 'competition:continental',
+      type: 'continental',
+      format: 'continental_league_phase',
+    });
+    const pastFixtures = [
+      makeFixture({ id: 'fixture:past-league', competitionId: league.id }),
+      makeFixture({ id: 'fixture:past-cont', competitionId: continental.id }),
+      makeFixture({ id: 'fixture:past-intl', competitionId: league.id, isInternational: true }),
+      makeFixture({ id: 'fixture:past-final', competitionId: league.id, stage: 'final' }),
+    ];
+    const transfer = (id: string, seasonId: string) => ({
+      id, seasonId, type: 'player' as const, window: 'offseason' as const, week: 1,
+      fromClubId: null, toClubId: null, fee: 0, salary: 0,
+    });
+    const seasons = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map((year) => makeSeason({
+      id: `season:${year}-${year + 1}`,
+      year,
+      fixtures: year === 2020
+        ? pastFixtures
+        : year === 2026
+          ? [makeFixture({ id: 'fixture:current-league', competitionId: league.id })]
+          : [],
+      transfers: year === 2020
+        ? [transfer('transfer:past', `season:${year}-${year + 1}`)]
+        : year === 2026
+          ? [transfer('transfer:current', `season:${year}-${year + 1}`)]
+          : [],
+    }));
+    const game = makeGameState({
+      competitions: { [league.id]: league, [continental.id]: continental },
+      seasons,
+      currentSeasonId: seasons[seasons.length - 1].id,
+    });
+    trimWorkerSeasons(game);
+    expect(game.seasons.map((season) => season.year)).toEqual([2020, 2021, 2022, 2023, 2024, 2025, 2026]);
+    const past = game.seasons.find((season) => season.year === 2020)!;
+    expect(past.fixtures.map((fixture) => fixture.id)).toEqual([
+      'fixture:past-cont',
+      'fixture:past-intl',
+      'fixture:past-final',
+    ]);
+    expect(past.transfers).toEqual([]);
+    const current = game.seasons[game.seasons.length - 1];
+    expect(current.fixtures.map((fixture) => fixture.id)).toEqual(['fixture:current-league']);
+    expect(current.transfers).toHaveLength(1);
+  });
 });
