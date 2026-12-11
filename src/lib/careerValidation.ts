@@ -1,6 +1,9 @@
 import { loadClubs, loadCompetitions } from '../data/seedData';
+import { FORMATION_SLOTS } from '../domain/constants';
+import { getOverallRating } from '../domain/ratings';
 import { assertReferentialIntegrity, parseGameStateFast } from '../domain/schema';
-import type { CountryId, GameState } from '../domain/types';
+import { isNationalTeamId } from '../domain/teams';
+import type { CountryId, GameState, Lineup } from '../domain/types';
 import { INTERNATIONAL_COMPETITIONS } from '../sim/international/competitions';
 import { registerInternationalCompetitions } from '../sim/international/index';
 import { normalizeCareerDisplayNames } from './personNames';
@@ -74,6 +77,59 @@ function repairDroppedResidencyNaturalizations(state: GameState): void {
   }
 }
 
+// Matches simulated before the goalkeeper call-up guarantee could start an
+// outfielder in the GK slot when every senior keeper was unavailable. Rewrite
+// only those lineups on load: a keeper already on that matchday bench swaps
+// into goal, otherwise the club's best current U19 keeper replaces the
+// emergency starter. Results, events, stats, and ratings stay exactly as
+// simulated. Idempotent — a repaired lineup already starts a keeper.
+function repairOutfieldKeepersInPastLineups(state: GameState): void {
+  const youthKeepersByClub = new Map<string, string[]>();
+  const youthKeepersOf = (clubId: string): string[] => {
+    let ids = youthKeepersByClub.get(clubId);
+    if (!ids) {
+      ids = Object.values(state.players)
+        .filter((p) => p.clubId === clubId && p.position === 'GK' && p.squad === 'u19' && !p.retired)
+        .sort((a, b) => getOverallRating(b) - getOverallRating(a) || a.id.localeCompare(b.id))
+        .map((p) => p.id);
+      youthKeepersByClub.set(clubId, ids);
+    }
+    return ids;
+  };
+
+  const repairLineup = (clubId: string, lineup: Lineup): void => {
+    const gkSlot = FORMATION_SLOTS[lineup.formation].indexOf('GK');
+    if (gkSlot < 0) return;
+    const emergencyId = lineup.starters[gkSlot];
+    const emergency = emergencyId ? state.players[emergencyId] : undefined;
+    if (!emergency || emergency.position === 'GK') return;
+    const keepers = youthKeepersOf(clubId);
+    if (keepers.length === 0) return;
+
+    let keeperId: string;
+    const benchIdx = lineup.bench.findIndex((id) => keepers.includes(id));
+    if (benchIdx >= 0) {
+      keeperId = lineup.bench[benchIdx];
+      lineup.bench[benchIdx] = emergencyId;
+      lineup.starters[gkSlot] = keeperId;
+    } else {
+      const keeper = keepers.find((id) => !lineup.starters.includes(id));
+      if (!keeper) return;
+      keeperId = keeper;
+      lineup.starters[gkSlot] = keeper;
+    }
+    if (lineup.captainId === emergencyId) lineup.captainId = keeperId;
+  };
+
+  for (const season of state.seasons) {
+    for (const matchId in season.matches) {
+      const match = season.matches[matchId];
+      if (!isNationalTeamId(match.homeClubId)) repairLineup(match.homeClubId, match.homeLineup);
+      if (!isNationalTeamId(match.awayClubId)) repairLineup(match.awayClubId, match.awayLineup);
+    }
+  }
+}
+
 export function validateCareer(value: unknown): GameState | null {
   if (value === undefined || value === null) return null;
   const parsed = parseGameStateFast(value);
@@ -85,6 +141,7 @@ export function validateCareer(value: unknown): GameState | null {
   }
   normalizeCareerDisplayNames(parsed);
   repairDroppedResidencyNaturalizations(parsed);
+  repairOutfieldKeepersInPastLineups(parsed);
   if (parsed.nationalTeams && Object.keys(parsed.nationalTeams).length > 0) {
     registerInternationalCompetitions(parsed);
   }

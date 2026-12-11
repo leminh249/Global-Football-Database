@@ -12,6 +12,21 @@ const club = loadClubs().find((c) => c.id === 'club:eng-arsenal')!;
 const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
 const namePools = loadNamePools();
 
+// Every probabilistic youth call-up roll fails, so only a guaranteed
+// goalkeeper call-up can put a keeper in the matchday squad.
+const noCallupRng = {
+  next: () => 0.99,
+  int: (min: number) => min,
+  chance: () => false,
+  pick: <T>(items: readonly T[]): T => items[0],
+  shuffle: <T>(items: readonly T[]): T[] => [...items],
+  weighted: <T>(items: readonly { value: T }[]): T => items[0].value,
+};
+
+const keeperAttributes = {
+  pace: 40, shooting: 10, passing: 60, dribbling: 20, defending: 30, physical: 70, goalkeeping: 85, potential: 85,
+};
+
 describe('selectLineup', () => {
   it('keeps input order when candidate scores tie', () => {
     const club = makeClub();
@@ -135,6 +150,104 @@ describe('selectLineup', () => {
     });
 
     expect(lineup.starters.some((id) => youthKeeperIds.includes(id))).toBe(true);
+  });
+
+  it('calls up a U19 goalkeeper when every senior goalkeeper is injured, even if the youth call-up roll fails', () => {
+    const club = makeClub();
+    const staff = [makeStaff({ clubId: club.id, preferredFormation: '4-4-2' })];
+    const outfield: Position[] = [
+      'LB', 'CB', 'CB', 'RB', 'LB', 'CB', 'RB', 'LW', 'LW', 'RW', 'RW',
+      'CM', 'CM', 'CM', 'DM', 'DM', 'AM', 'AM', 'ST', 'ST', 'ST', 'CB',
+    ];
+    const players = [
+      ...outfield.map((position, index) => makePlayer({
+        id: `player:senior-${index}`, clubId: club.id, position, fitness: 100,
+      })),
+      makePlayer({
+        id: 'player:senior-gk-1', clubId: club.id, position: 'GK', fitness: 100,
+        attributes: keeperAttributes, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 },
+      }),
+      makePlayer({
+        id: 'player:senior-gk-2', clubId: club.id, position: 'GK', fitness: 100,
+        attributes: keeperAttributes, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 },
+      }),
+    ];
+    const youthPlayers = [
+      makePlayer({
+        id: 'player:youth-gk-1', clubId: club.id, position: 'GK', fitness: 90, attributes: keeperAttributes,
+      }),
+      makePlayer({
+        id: 'player:youth-gk-2', clubId: club.id, position: 'GK', fitness: 90, attributes: keeperAttributes,
+      }),
+    ];
+
+    const lineup = selectLineup({
+      club, players, youthPlayers, staff, formation: '4-4-2', rng: noCallupRng,
+    });
+
+    expect(lineup.starters[0]).toBe('player:youth-gk-1');
+  });
+
+  it('names a U19 goalkeeper on the bench when only one senior goalkeeper is fit', () => {
+    const club = makeClub();
+    const staff = [makeStaff({ clubId: club.id, preferredFormation: '4-4-2' })];
+    const outfield: Position[] = [
+      'LB', 'CB', 'CB', 'RB', 'LB', 'CB', 'RB', 'LW', 'LW', 'RW', 'RW',
+      'CM', 'CM', 'CM', 'DM', 'DM', 'AM', 'AM', 'ST', 'ST', 'ST', 'CB',
+    ];
+    const players = [
+      ...outfield.map((position, index) => makePlayer({
+        id: `player:senior-${index}`, clubId: club.id, position, fitness: 100,
+      })),
+      makePlayer({
+        id: 'player:senior-gk-1', clubId: club.id, position: 'GK', fitness: 100, attributes: keeperAttributes,
+      }),
+      makePlayer({
+        id: 'player:senior-gk-2', clubId: club.id, position: 'GK', fitness: 100,
+        attributes: keeperAttributes, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 },
+      }),
+    ];
+    const youthPlayers = [
+      makePlayer({
+        id: 'player:youth-gk-1', clubId: club.id, position: 'GK', fitness: 90, attributes: keeperAttributes,
+      }),
+    ];
+
+    const lineup = selectLineup({
+      club, players, youthPlayers, staff, formation: '4-4-2', rng: noCallupRng,
+    });
+
+    expect(lineup.starters[0]).toBe('player:senior-gk-1');
+    expect(lineup.bench).toContain('player:youth-gk-1');
+  });
+
+  it('calls up a tired U19 goalkeeper rather than field an outfielder in goal', () => {
+    const club = makeClub();
+    const staff = [makeStaff({ clubId: club.id, preferredFormation: '4-4-2' })];
+    const outfield: Position[] = [
+      'LB', 'CB', 'CB', 'RB', 'LB', 'CB', 'RB', 'LW', 'LW', 'RW', 'RW',
+      'CM', 'CM', 'CM', 'DM', 'DM', 'AM', 'AM', 'ST', 'ST', 'ST', 'CB',
+    ];
+    const players = [
+      ...outfield.map((position, index) => makePlayer({
+        id: `player:senior-${index}`, clubId: club.id, position, fitness: 100,
+      })),
+      makePlayer({
+        id: 'player:senior-gk-1', clubId: club.id, position: 'GK', fitness: 100,
+        attributes: keeperAttributes, injury: { type: 'Knock', weeksOut: 2, occurredWeek: 1 },
+      }),
+    ];
+    const youthPlayers = [
+      makePlayer({
+        id: 'player:youth-gk-1', clubId: club.id, position: 'GK', fitness: 40, attributes: keeperAttributes,
+      }),
+    ];
+
+    const lineup = selectLineup({
+      club, players, youthPlayers, staff, formation: '4-4-2', rng: noCallupRng,
+    });
+
+    expect(lineup.starters[0]).toBe('player:youth-gk-1');
   });
 
   it('calls up an available U19 youth player when senior squad is depleted by injury', () => {

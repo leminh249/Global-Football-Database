@@ -80,12 +80,10 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
 
   const available: Player[] = [];
   const seniorUnavailable: Player[] = [];
-  let hasSeniorGoalkeeper = false;
 
   const isIntl = Boolean(input.isInternational);
   for (const player of input.players) {
     if ((!isIntl && player.clubId !== input.club.id) || player.retired) continue;
-    if (player.position === 'GK') hasSeniorGoalkeeper = true;
 
     const suspended = isIntl
       ? (player.internationalSuspensionMatches ?? 0) > 0
@@ -132,16 +130,35 @@ export function selectLineup(input: LineupSelectionInput): Lineup {
     }
   }
 
-  // A club whose senior squad has no keeper can still field its academy keeper.
-  // When even that is missing, the match engine falls back to an outfield keeper.
-  if (!isIntl && !hasSeniorGoalkeeper) {
-    const youthKeeper = bestBy(
-      eligibleYouth.filter(
-        (yp) => yp.position === 'GK' && !calledUpYouth.some((c) => c.id === yp.id),
-      ),
-      overallOf,
-    );
-    if (youthKeeper) calledUpYouth.push(youthKeeper);
+  // A matchday squad must never be short of keepers just because every senior
+  // keeper is unavailable: the probabilistic call-up above can miss, and its
+  // old fallback only fired when the club had no senior keeper at all, which
+  // sent the highest-rated outfielder into goal. Guarantee up to two keepers
+  // (starter + bench cover) from the U19s, using the senior availability bar
+  // (fitness >= 25) in a keeper crisis. When even that is missing, the match
+  // engine falls back to an outfield keeper rather than failing the match.
+  if (!isIntl) {
+    let keeperCount = 0;
+    for (const p of available) if (p.position === 'GK') keeperCount += 1;
+    for (const p of calledUpYouth) if (p.position === 'GK') keeperCount += 1;
+    if (keeperCount < 2) {
+      const youthKeepers = (input.youthPlayers ?? [])
+        .filter((yp) => (
+          !yp.retired
+          && yp.clubId === input.club.id
+          && yp.position === 'GK'
+          && yp.injury === null
+          && yp.suspensionMatches === 0
+          && yp.fitness >= 25
+          && !calledUpYouth.some((c) => c.id === yp.id)
+        ))
+        .sort((a, b) => overallOf(b) - overallOf(a));
+      for (const keeper of youthKeepers) {
+        if (keeperCount >= 2) break;
+        calledUpYouth.push(keeper);
+        keeperCount += 1;
+      }
+    }
   }
 
   const pool = calledUpYouth.length > 0 ? [...available, ...calledUpYouth] : available;
