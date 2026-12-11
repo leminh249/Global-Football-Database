@@ -24,7 +24,7 @@ import { nationalTeamIdFor, resolveTeamInfo } from '../../domain/teams';
 import type { Player } from '../../domain/types';
 import { normalizeText } from '../../lib/normalize';
 import { useCareerStore } from '../../store/careerStore';
-import { getCountryDisplay, getHonorPlacementMeta } from '../display';
+import { getCountryDisplay, getFixtureStageLabel, getHonorPlacementMeta } from '../display';
 import { HistoryFilterBar, ShowMoreFooter } from '../awards/HistoryControls';
 import { getPlayerInternationalTotals } from '../queries';
 import {
@@ -32,6 +32,13 @@ import {
   getClubFixtureOutcome,
   getClubScoreBadgeClasses,
 } from '../matches/scoreFormat';
+import { hasFixtureRound, KNOCKOUT_STAGES } from '../competitions/currentRound';
+import {
+  filterFixturesByRound,
+  getCompetitionOptions,
+  getRoundOptions,
+  shouldShowRoundFilter,
+} from './matchHistoryFilters';
 
 type Tab = 'squad' | 'regional_squad' | 'fixtures' | 'honors';
 type PositionFilter = 'all' | (typeof POSITION_GROUP_ORDER)[number];
@@ -310,6 +317,8 @@ export function NationalTeamPage() {
   const [query, setQuery] = useState('');
   const [positionFilter, setPositionFilter] = useState<PositionFilter>('all');
   const [fixtureSeasonId, setFixtureSeasonId] = useState('all');
+  const [fixtureCompetitionId, setFixtureCompetitionId] = useState('all');
+  const [fixtureRound, setFixtureRound] = useState('all');
   const career = useCareerStore((s) => s.career);
   const rawTab = searchParams.get('tab') as Tab | null;
   const tab: Tab = rawTab && NATIONAL_TEAM_TABS.has(rawTab) ? rawTab : 'squad';
@@ -380,6 +389,82 @@ export function NationalTeamPage() {
     fixtureSeasonId === 'all' || fixtureSeasons.some(({ season }) => season.id === fixtureSeasonId)
       ? fixtureSeasonId
       : 'all';
+
+  const seasonScopedFixtures = useMemo(
+    () => (effectiveFixtureSeasonId === 'all'
+      ? teamFixtures
+      : fixtureSeasons.find(({ season }) => season.id === effectiveFixtureSeasonId)?.fixtures ?? []),
+    [effectiveFixtureSeasonId, fixtureSeasons, teamFixtures],
+  );
+  const fixtureCompetitionOptions = useMemo(
+    () => getCompetitionOptions(seasonScopedFixtures, career?.competitions ?? {}),
+    [career?.competitions, seasonScopedFixtures],
+  );
+  const effectiveFixtureCompetitionId =
+    fixtureCompetitionId === 'all'
+    || fixtureCompetitionOptions.some((option) => option.value === fixtureCompetitionId)
+      ? fixtureCompetitionId
+      : 'all';
+  const selectedFixtureCompetition = effectiveFixtureCompetitionId !== 'all'
+    ? career?.competitions[effectiveFixtureCompetitionId]
+    : undefined;
+  const competitionScopedFixtures = useMemo(
+    () => (effectiveFixtureCompetitionId === 'all'
+      ? seasonScopedFixtures
+      : seasonScopedFixtures.filter((fixture) => fixture.competitionId === effectiveFixtureCompetitionId)),
+    [effectiveFixtureCompetitionId, seasonScopedFixtures],
+  );
+  const fixtureRoundOptions = useMemo(
+    () => (selectedFixtureCompetition
+      ? getRoundOptions(competitionScopedFixtures, selectedFixtureCompetition)
+      : []),
+    [competitionScopedFixtures, selectedFixtureCompetition],
+  );
+  const showFixtureRoundFilter = Boolean(
+    selectedFixtureCompetition
+    && shouldShowRoundFilter(competitionScopedFixtures, selectedFixtureCompetition),
+  );
+  const effectiveFixtureRound = fixtureRoundOptions.some((option) => option.value === fixtureRound)
+    ? fixtureRound
+    : 'all';
+  const multiRoundCompetitionIds = useMemo(() => {
+    const roundsByCompetition = new Map<string, Set<number>>();
+    for (const fixture of seasonScopedFixtures) {
+      const comp = career?.competitions[fixture.competitionId];
+      if (!comp || !hasFixtureRound(comp, fixture)) continue;
+      const rounds = roundsByCompetition.get(fixture.competitionId) ?? new Set<number>();
+      rounds.add(fixture.round);
+      roundsByCompetition.set(fixture.competitionId, rounds);
+    }
+    return new Set(
+      [...roundsByCompetition.entries()].filter(([, rounds]) => rounds.size > 1).map(([id]) => id),
+    );
+  }, [career?.competitions, seasonScopedFixtures]);
+
+  const handleFixtureSeasonChange = (value: string) => {
+    setFixtureSeasonId(value);
+    setFixtureCompetitionId('all');
+    setFixtureRound('all');
+  };
+  const handleFixtureCompetitionChange = (value: string) => {
+    setFixtureCompetitionId(value);
+    setFixtureRound('all');
+  };
+
+  const visibleFixtureSeasons = fixtureSeasons
+    .filter(({ season }) => effectiveFixtureSeasonId === 'all' || season.id === effectiveFixtureSeasonId)
+    .map(({ season, fixtures }) => ({
+      season,
+      fixtures: fixtures.filter((fixture) => {
+        if (effectiveFixtureCompetitionId !== 'all' && fixture.competitionId !== effectiveFixtureCompetitionId) {
+          return false;
+        }
+        if (effectiveFixtureRound === 'all') return true;
+        const comp = career?.competitions[fixture.competitionId];
+        return comp ? filterFixturesByRound([fixture], comp, effectiveFixtureRound).length > 0 : false;
+      }),
+    }))
+    .filter(({ fixtures }) => fixtures.length > 0);
 
   const recentMatches = useMemo(() => {
     const completed: typeof teamFixtures = [];
@@ -763,19 +848,49 @@ export function NationalTeamPage() {
 
       {activeTab === 'fixtures' ? (
         <div className="space-y-5">
-          <SeasonSelector
-            seasons={fixtureSeasons.map(({ season }) => season)}
-            value={effectiveFixtureSeasonId}
-            onChange={setFixtureSeasonId}
-            allOptionLabel="All seasons"
-            className="max-w-64"
-          />
+          <div className="flex flex-wrap items-end gap-4">
+            <SeasonSelector
+              seasons={fixtureSeasons.map(({ season }) => season)}
+              value={effectiveFixtureSeasonId}
+              onChange={handleFixtureSeasonChange}
+              allOptionLabel="All seasons"
+              className="max-w-64"
+            />
+            <Select
+              label="Competition"
+              value={effectiveFixtureCompetitionId}
+              onChange={(event) => handleFixtureCompetitionChange(event.target.value)}
+              className="w-56"
+            >
+              <option value="all">All competitions</option>
+              {fixtureCompetitionOptions.map((option) => (
+                <option key={option.value} value={option.value}>{option.label}</option>
+              ))}
+            </Select>
+            {showFixtureRoundFilter ? (
+              <Select
+                label="Round"
+                value={effectiveFixtureRound}
+                onChange={(event) => setFixtureRound(event.target.value)}
+                className="w-48"
+              >
+                <option value="all">All rounds</option>
+                {fixtureRoundOptions.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </Select>
+            ) : null}
+          </div>
           {teamFixtures.length === 0 ? (
             <div className="p-8 text-center text-sm text-[var(--muted)]">
               No international fixtures recorded yet.
             </div>
+          ) : visibleFixtureSeasons.length === 0 ? (
+            <div className="p-8 text-center text-sm text-[var(--muted)]">
+              No matches match the selected filters.
+            </div>
           ) : (
-            fixtureSeasons.filter(({ season }) => effectiveFixtureSeasonId === 'all' || season.id === effectiveFixtureSeasonId)
+            visibleFixtureSeasons
               .map(({ season, fixtures }) => (
               <section key={season.id} className="space-y-2" aria-label={`Fixtures ${formatSeasonLabel(season.year)}`}>
                 <h2 className="text-sm font-semibold text-[var(--text)]">{formatSeasonLabel(season.year)}</h2>
@@ -787,6 +902,12 @@ export function NationalTeamPage() {
                     const match = f.matchId ? season.matches[f.matchId] : null;
                     const formatted = formatMatchScore(match, f);
                     const outcome = getClubFixtureOutcome(nt.id, f, match);
+                    const stageLabel = f.stage && (KNOCKOUT_STAGES as readonly string[]).includes(f.stage)
+                      ? getFixtureStageLabel(f.stage)
+                      : null;
+                    const roundLabel = !stageLabel && comp && multiRoundCompetitionIds.has(f.competitionId) && hasFixtureRound(comp, f)
+                      ? `Round ${f.round}`
+                      : null;
                     return (
                       <div
                         key={f.id}
@@ -795,6 +916,7 @@ export function NationalTeamPage() {
                         <div className="truncate text-xs text-[var(--muted)]">
                           <span className="tabular-nums">{f.date}</span> ·{' '}
                           {comp?.shortName ?? f.competitionId}
+                          {stageLabel ?? roundLabel ? <> · {stageLabel ?? roundLabel}</> : null}
                         </div>
                         <div
                           data-testid="nt-fixture-matchup"
