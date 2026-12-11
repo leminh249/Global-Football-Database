@@ -55,7 +55,7 @@ function setup(options: SetupOptions = {}) {
     awayPenaltyScore: options.leadPenalties?.away ?? null,
     events: [
       { id: 'ev:1', minute: 12, type: 'goal', clubId: alpha.id, playerId: leagueAce.id, scoreAfter: { home: 1, away: 0 } },
-      { id: 'ev:2', minute: 44, type: 'own_goal', clubId: alpha.id, playerId: betaBack.id, scoreAfter: { home: 2, away: 0 } },
+      { id: 'ev:2', minute: 44, type: 'own_goal', clubId: beta.id, playerId: betaBack.id, scoreAfter: { home: 2, away: 0 } },
     ],
     playerRatings: { [leagueAce.id]: 8.4 },
   });
@@ -139,6 +139,8 @@ describe('DashboardPage', () => {
     expect(within(lead).getByText('3–1')).toBeInTheDocument();
     expect(within(lead).getByText('Alpha')).toBeInTheDocument();
     expect(within(lead).getByText(/OG/)).toBeInTheDocument();
+    expect(within(lead).getByText("12'")).toBeInTheDocument();
+    expect(within(lead).getByText('Beta Back')).toBeInTheDocument();
 
     const results = screen.getByRole('heading', { name: 'Last results' }).closest('section')!;
     expect(within(results).getByText('Gamma')).toBeInTheDocument();
@@ -151,7 +153,7 @@ describe('DashboardPage', () => {
     const focus = screen.getByRole('heading', { name: 'Focus league' }).closest('section')!;
     expect(within(focus).getByText('Alpha')).toBeInTheDocument();
 
-    expect(screen.getByText('League Ace')).toBeInTheDocument();
+    expect(screen.getAllByText('League Ace').length).toBeGreaterThan(0);
     expect(screen.getByText('UCL Hero')).toBeInTheDocument();
     expect(screen.queryByLabelText('Top scorers competition')).not.toBeInTheDocument();
     expect(screen.getByText(/window closed/i)).toBeInTheDocument();

@@ -8,6 +8,7 @@ import type {
   GameState,
   Match,
   MatchId,
+  PlayerId,
   Season,
   Standing,
   Transfer,
@@ -58,7 +59,7 @@ export function getLeagueOptions(game: GameState, season: Season): Competition[]
     });
 }
 
-function fixtureMarqueeScore(game: GameState, fixture: Fixture): number {
+export function fixtureMarqueeScore(game: GameState, fixture: Fixture): number {
   const homeRep = game.clubs[fixture.homeClubId]?.reputation ?? 0;
   const awayRep = game.clubs[fixture.awayClubId]?.reputation ?? 0;
   const competition = game.competitions[fixture.competitionId];
@@ -199,19 +200,44 @@ export function getWeekResults(
   return matches.sort((a, b) => compareMatches(game, a, b)).slice(0, limit);
 }
 
-export function getMatchScorers(game: GameState, match: Match): string[] {
-  return [...match.events]
+export interface ScorerGroup {
+  playerId: PlayerId;
+  name: string;
+  minutes: string[];
+}
+
+/** Goal scorers grouped by the team the goal counts for, minutes ascending. */
+export function getMatchScorers(game: GameState, match: Match): { home: ScorerGroup[]; away: ScorerGroup[] } {
+  const groups: Record<'home' | 'away', Map<PlayerId, ScorerGroup>> = {
+    home: new Map(),
+    away: new Map(),
+  };
+  const events = [...match.events]
     .filter((event) => event.type === 'goal' || event.type === 'penalty_goal' || event.type === 'own_goal')
-    .sort((a, b) => a.minute - b.minute)
-    .slice(0, 6)
-    .map((event) => {
-      const name = event.playerId ? game.players[event.playerId]?.displayName : null;
-      if (!name) return null;
-      if (event.type === 'own_goal') return `${name} (OG)`;
-      if (event.type === 'penalty_goal') return `${name} (pen)`;
-      return name;
-    })
-    .filter((name): name is string => name !== null);
+    .sort((a, b) => a.minute - b.minute || (a.stoppageMinute ?? 0) - (b.stoppageMinute ?? 0));
+
+  for (const event of events) {
+    if (!event.playerId) continue;
+    const player = game.players[event.playerId];
+    const name = player?.displayName;
+    if (!name) continue;
+    const clubId = event.clubId ?? player.clubId;
+    let side: 'home' | 'away';
+    if (clubId === match.homeClubId) side = 'home';
+    else if (clubId === match.awayClubId) side = 'away';
+    else continue;
+    // An own goal is credited to the opposing team.
+    if (event.type === 'own_goal') side = side === 'home' ? 'away' : 'home';
+
+    const suffix = event.type === 'penalty_goal' ? ' (pen)' : event.type === 'own_goal' ? ' (OG)' : '';
+    const minute = `${event.minute}${event.stoppageMinute ? `+${event.stoppageMinute}` : ''}'${suffix}`;
+    const byPlayer = groups[side];
+    const existing = byPlayer.get(event.playerId);
+    if (existing) existing.minutes.push(minute);
+    else byPlayer.set(event.playerId, { playerId: event.playerId, name, minutes: [minute] });
+  }
+
+  return { home: [...groups.home.values()], away: [...groups.away.values()] };
 }
 
 export function describeTransferWindow(season: Season): string {

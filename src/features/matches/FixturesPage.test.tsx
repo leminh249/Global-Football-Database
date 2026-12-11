@@ -96,7 +96,7 @@ describe('FixturesPage', () => {
 
     render(<MemoryRouter><FixturesPage /></MemoryRouter>);
     const list = screen.getByRole('list', { name: 'Fixtures for 09 Aug 2025' });
-    expect(within(list).getByText('Round of 16')).toBeInTheDocument();
+    expect(within(list).getByText(/Round of 16/)).toBeInTheDocument();
   });
 
   it('filters fixtures by round and free-text search', () => {
@@ -216,5 +216,64 @@ describe('FixturesPage', () => {
     await user.click(screen.getByRole('option', { name: 'Brazil' }));
     expect(screen.getByText('Team: Brazil')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Argentina' })).toBeInTheDocument();
+  });
+
+  it('defaults to the 24 featured matches of the week and shows everything under All fixtures', async () => {
+    const strongHome = makeClub({ id: 'club:strong-home', name: 'StrongAlpha', competitionId: competition.id, reputation: 95 });
+    const strongAway = makeClub({ id: 'club:strong-away', name: 'StrongBeta', competitionId: competition.id, reputation: 94 });
+    const weakClubs = Array.from({ length: 50 }, (_, index) => makeClub({
+      id: `club:weak-${index}`,
+      name: index % 2 === 0 ? `WeakHome${index / 2}` : `WeakAway${(index - 1) / 2}`,
+      competitionId: competition.id,
+      reputation: 40 - Math.floor(index / 2),
+    }));
+    const weakFixtures = Array.from({ length: 25 }, (_, index) => makeFixture({
+      id: `fixture:weak-${index}`,
+      seasonId: season.id,
+      competitionId: competition.id,
+      week: 1,
+      date: '2025-08-09',
+      homeClubId: weakClubs[index * 2].id,
+      awayClubId: weakClubs[index * 2 + 1].id,
+    }));
+    const allFixtures = [
+      makeFixture({
+        id: 'fixture:strong', seasonId: season.id, competitionId: competition.id,
+        week: 1, date: '2025-08-09', homeClubId: strongHome.id, awayClubId: strongAway.id,
+      }),
+      ...weakFixtures,
+    ];
+    const featuredSeason = makeSeason({
+      ...season,
+      competitionClubs: {
+        [competition.id]: [strongHome.id, strongAway.id, ...weakClubs.map((club) => club.id)],
+      },
+      fixtures: allFixtures,
+      matches: {},
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: {
+          [strongHome.id]: strongHome,
+          [strongAway.id]: strongAway,
+          ...Object.fromEntries(weakClubs.map((club) => [club.id, club])),
+        },
+        seasons: [featuredSeason],
+        currentSeasonId: featuredSeason.id,
+      }),
+    });
+
+    render(<MemoryRouter><FixturesPage /></MemoryRouter>);
+
+    expect(screen.getByText('StrongAlpha')).toBeInTheDocument();
+    expect(screen.getByText(/featured of 26 fixtures/)).toBeInTheDocument();
+    expect(screen.queryByText('WeakHome24')).not.toBeInTheDocument();
+    expect(screen.queryByText('WeakAway24')).not.toBeInTheDocument();
+
+    await userEvent.setup().click(screen.getByRole('button', { name: 'All fixtures' }));
+
+    expect(screen.getByText('WeakHome24')).toBeInTheDocument();
+    expect(screen.getByText('WeakAway24')).toBeInTheDocument();
   });
 });

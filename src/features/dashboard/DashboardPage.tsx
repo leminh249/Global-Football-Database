@@ -141,7 +141,7 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
   const home = getClubDisplay(game, fixture.homeClubId);
   const away = getClubDisplay(game, fixture.awayClubId);
   const competition = game.competitions[fixture.competitionId];
-  const scorers = leadMatch ? getMatchScorers(game, leadMatch) : [];
+  const scorers = leadMatch ? getMatchScorers(game, leadMatch) : { home: [], away: [] };
   const destination = leadMatch ? `/matches/${leadMatch.id}` : `/competitions/${fixture.competitionId}`;
   const kicker = leadMatch ? 'FT' : 'Next up';
 
@@ -193,8 +193,26 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
           </div>
         </div>
 
-        {scorers.length > 0 ? (
-          <p className="mt-5 text-center text-xs text-[var(--muted)]">{scorers.join(' · ')}</p>
+        {scorers.home.length > 0 || scorers.away.length > 0 ? (
+          <div className="mt-5 grid grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] gap-3" aria-label="Goal scorers">
+            <ul className="space-y-1 text-right">
+              {scorers.home.map((scorer) => (
+                <li key={scorer.playerId} className="text-xs">
+                  <span className="font-medium text-[var(--text)]">{scorer.name}</span>{' '}
+                  <span className="tabular-nums text-[var(--muted)]">{scorer.minutes.join(' ')}</span>
+                </li>
+              ))}
+            </ul>
+            <span aria-hidden="true" />
+            <ul className="space-y-1 text-left">
+              {scorers.away.map((scorer) => (
+                <li key={scorer.playerId} className="text-xs">
+                  <span className="font-medium text-[var(--text)]">{scorer.name}</span>{' '}
+                  <span className="tabular-nums text-[var(--muted)]">{scorer.minutes.join(' ')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ) : null}
       </div>
 
@@ -313,21 +331,23 @@ function NextUp({ game, upcoming }: { game: GameState; upcoming: Season['fixture
               <li key={fixture.id}>
                 <Link
                   to={`/competitions/${fixture.competitionId}`}
-                  className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
+                  className="block rounded-lg px-2 py-3 transition-colors hover:bg-[var(--surface-2)]"
                 >
-                  <div className="min-w-0">
-                    <p className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-[var(--text)]">
+                  <div className="grid grid-cols-[minmax(0,1fr)_1.25rem_minmax(0,1fr)] items-center gap-2">
+                    <div className="flex min-w-0 items-center justify-end gap-2 text-right">
+                      <span className="truncate text-sm font-medium text-[var(--text)]" title={home.name}>{home.name}</span>
                       <ClubLogo club={home} size={18} />
-                      <span className="truncate" title={home.name}>{home.name}</span>
-                      <span className="shrink-0 text-xs text-[var(--muted)]">v</span>
+                    </div>
+                    <span className="text-center text-xs text-[var(--muted)]" aria-hidden="true">v</span>
+                    <div className="flex min-w-0 items-center gap-2">
                       <ClubLogo club={away} size={18} />
-                      <span className="truncate" title={away.name}>{away.name}</span>
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--muted)]">
-                      {competition?.shortName ?? 'Fixture'} · Week {fixture.week}
-                    </p>
+                      <span className="truncate text-sm font-medium text-[var(--text)]" title={away.name}>{away.name}</span>
+                    </div>
                   </div>
-                  <span className="shrink-0 text-xs tabular-nums text-[var(--muted)]">{formatDate(fixture.date)}</span>
+                  <p className="mt-1 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+                    <span className="truncate">{competition?.shortName ?? 'Fixture'} · Week {fixture.week}</span>
+                    <span className="shrink-0 tabular-nums">{formatDate(fixture.date)}</span>
+                  </p>
                 </Link>
               </li>
             );
