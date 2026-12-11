@@ -6,6 +6,7 @@ import type {
   Competition,
   CompetitionId,
   GameState,
+  Match,
   NationalTeamId,
   Player,
   PlayerId,
@@ -116,8 +117,58 @@ export function archiveSeasonMatches(state: GameState, season: Season): void {
   }
 }
 
+/**
+ * Records a staff member's tenure row from a match they actually coached.
+ * This is the ground truth for history: finalize-time recording misses
+ * coaches appointed during the off-season (after week 0) who then coach
+ * summer tournaments such as the Club World Cup or a World Cup.
+ */
+export function recordMatchStaffHistory(state: GameState, season: Season, match: Match): void {
+  const sides = [
+    { staffId: match.homeCoachId, teamId: match.homeClubId },
+    { staffId: match.awayCoachId, teamId: match.awayClubId },
+    { staffId: match.homeAssistantCoachId, teamId: match.homeClubId },
+    { staffId: match.awayAssistantCoachId, teamId: match.awayClubId },
+  ];
+  for (const { staffId, teamId } of sides) {
+    if (!staffId) continue;
+    const staff = state.staff[staffId];
+    if (!staff) continue;
+    if (isNationalTeamId(teamId)) {
+      const history = staff.nationalTeamHistory ?? [];
+      if (!history.some((entry) => (
+        entry.seasonId === season.id && entry.nationalTeamId === teamId && entry.role === staff.role
+      ))) {
+        staff.nationalTeamHistory = [
+          ...history,
+          { seasonId: season.id, nationalTeamId: teamId, role: staff.role },
+        ];
+      }
+    } else if (!staff.clubHistory.some((entry) => (
+      entry.seasonId === season.id && entry.clubId === teamId && entry.role === staff.role
+    ))) {
+      staff.clubHistory.push({ seasonId: season.id, clubId: teamId, role: staff.role });
+    }
+  }
+}
+
+/**
+ * Backfills staff history rows from retained match records. Call when
+ * loading a save so tenures that predate match-time recording (or were
+ * missed by finalize-time recording) are repaired from the matches
+ * themselves. Idempotent; only ever adds missing rows.
+ */
+export function backfillStaffHistoryFromMatches(state: GameState): void {
+  for (const season of state.seasons ?? []) {
+    for (const match of Object.values(season.matches ?? {})) {
+      recordMatchStaffHistory(state, season, match);
+    }
+  }
+}
+
 /** Archives every season except the current one; call when loading a save. */
 export function archivePastSeasons(state: GameState): void {
+  backfillStaffHistoryFromMatches(state);
   for (const season of state.seasons ?? []) {
     if (season.id !== state.currentSeasonId) archiveSeasonMatches(state, season);
   }

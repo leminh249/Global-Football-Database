@@ -1,3 +1,4 @@
+import { recordMatchStaffHistory } from '../../domain/selectors';
 import { isNationalTeamId } from '../../domain/teams';
 import type { Fixture, FormResult, GameState } from '../../domain/types';
 import { updateFifaRankingsForMatch } from '../international/rankings';
@@ -8,6 +9,7 @@ export function applyMatchResult(state: GameState, fixture: Fixture, result: Mat
   if (!season) throw new Error('Current season not found');
   const match = result.match;
   season.matches[match.id] = match;
+  recordMatchStaffHistory(state, season, match);
 
   fixture.status = 'completed';
   fixture.homeScore = match.homeScore;

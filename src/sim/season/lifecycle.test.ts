@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { makeClub, makeCompetition, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
+import { makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../../test/fixtures';
 import { getOverallRating } from '../../domain/ratings';
 import { createRng, type Rng } from '../rng';
 import {
@@ -11,6 +11,8 @@ import {
   processRetirements,
   processYouthIntake,
 } from './lifecycle';
+import { recordMatchStaffHistory } from '../../domain/selectors';
+import { applyMatchResult } from './apply';
 
 function constantRng(value: number): Rng {
   return {
@@ -370,6 +372,103 @@ describe('lifecycle', () => {
       role: 'head_coach',
     });
     expect(history.filter((entry) => entry.seasonId === 'season:2025-26')).toHaveLength(1);
+  });
+
+  it('records match coaches in staff history from the match they actually coached, without duplicates', () => {
+    const head = makeStaff({ id: 'staff:match-head', clubId: club.id, role: 'head_coach', clubHistory: [] });
+    const assistant = makeStaff({ id: 'staff:match-assistant', clubId: club.id, role: 'assistant', clubHistory: [] });
+    const awayHead = makeStaff({ id: 'staff:match-away', clubId: 'club:b', role: 'head_coach', clubHistory: [] });
+    const game = gameWith([], [head, assistant, awayHead]);
+    const season = game.seasons[0];
+    const match = makeMatch({
+      id: 'match:staff-history',
+      competitionId: competition.id,
+      homeClubId: club.id,
+      awayClubId: 'club:b',
+      homeCoachId: head.id,
+      homeAssistantCoachId: assistant.id,
+      awayCoachId: awayHead.id,
+    });
+
+    recordMatchStaffHistory(game, season, match);
+    recordMatchStaffHistory(game, season, match);
+
+    expect(game.staff[head.id].clubHistory).toEqual([
+      { seasonId: season.id, clubId: club.id, role: 'head_coach' },
+    ]);
+    expect(game.staff[assistant.id].clubHistory).toEqual([
+      { seasonId: season.id, clubId: club.id, role: 'assistant' },
+    ]);
+    expect(game.staff[awayHead.id].clubHistory).toEqual([
+      { seasonId: season.id, clubId: 'club:b', role: 'head_coach' },
+    ]);
+  });
+
+  it('records national team coaches from matches and tolerates unknown staff ids', () => {
+    const ntCoach = makeStaff({
+      id: 'staff:match-nt',
+      clubId: null,
+      nationalTeamId: 'nt:senior:country:eng',
+      role: 'head_coach',
+      nationalTeamHistory: [],
+    });
+    const game = gameWith([], [ntCoach]);
+    const season = game.seasons[0];
+    const match = makeMatch({
+      id: 'match:staff-history-nt',
+      competitionId: competition.id,
+      homeClubId: 'nt:senior:country:eng',
+      awayClubId: 'nt:senior:country:fra',
+      homeCoachId: ntCoach.id,
+      awayCoachId: 'staff:missing',
+      homeAssistantCoachId: undefined,
+      awayAssistantCoachId: undefined,
+    });
+
+    recordMatchStaffHistory(game, season, match);
+
+    expect(game.staff[ntCoach.id].nationalTeamHistory).toEqual([
+      { seasonId: season.id, nationalTeamId: 'nt:senior:country:eng', role: 'head_coach' },
+    ]);
+    expect(game.staff[ntCoach.id].clubHistory).toEqual([]);
+  });
+
+  it('applyMatchResult records an offseason-appointed coach who coaches a summer match', () => {
+    // A coach hired during the off-season (after finalizeSeasonHistory ran at
+    // week 0) coaches a Club World Cup match: his history must still gain the
+    // row for that season at that club.
+    const lateHead = makeStaff({ id: 'staff:late-head', clubId: club.id, role: 'head_coach', clubHistory: [] });
+    const game = gameWith([], [lateHead]);
+    const season = game.seasons[0];
+    season.phase = 'offseason';
+    season.offseasonWeek = 3;
+    const match = makeMatch({
+      id: 'match:late-head',
+      competitionId: competition.id,
+      homeClubId: club.id,
+      awayClubId: 'club:b',
+      homeCoachId: lateHead.id,
+      awayCoachId: 'staff:missing',
+      week: 38,
+    });
+    const fixture = {
+      ...makeFixture({ id: 'fixture:late-head', competitionId: competition.id }),
+      homeClubId: club.id,
+      awayClubId: 'club:b',
+      stage: 'final' as const,
+    };
+
+    applyMatchResult(game, fixture, {
+      match,
+      playerUpdates: {},
+      refereeUpdate: { id: 'referee:eng-001', yellowCards: 0, redCards: 0, matches: 0, ratingSum: 0 } as never,
+    });
+
+    expect(game.staff[lateHead.id].clubHistory).toContainEqual({
+      seasonId: season.id,
+      clubId: club.id,
+      role: 'head_coach',
+    });
   });
 
   it('clears nationalTeamId when a national team coach retires and skips retired staff in finalizeSeasonHistory', () => {

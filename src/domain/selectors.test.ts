@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeClub, makeCompetition, makeFixture, makeGameState, makeMatch, makePlayer, makeSeason, makeStaff } from '../test/fixtures';
+import { backfillStaffHistoryFromMatches } from './selectors';
 import { assertReferentialIntegrity } from './schema';
 import {
   archivePastSeasons,
@@ -187,6 +188,46 @@ describe('season archiving', () => {
     expect(match.playerRatings).toEqual({ 'player:eng-001': 7.4 });
     expect(match.homeLineup.starters).toHaveLength(11);
     expect(match.awayLineup.starters).toHaveLength(11);
+  });
+
+  it('backfills staff history from retained matches of past seasons on load, without touching matches', () => {
+    const coach = makeStaff({ id: 'staff:late-coach', clubId: null, role: 'head_coach', clubHistory: [] });
+    const season = makeSeason({
+      id: 'season:2024-25',
+      year: 2024,
+      matches: {
+        'match:cwc-final': makeMatch({
+          id: 'match:cwc-final',
+          competitionId: clubWorldCup.id,
+          homeClubId: 'club:ger-bayern-munich',
+          awayClubId: 'club:ita-atalanta',
+          homeCoachId: coach.id,
+          awayCoachId: 'staff:missing',
+          homeScore: 3,
+          awayScore: 7,
+          events: [goalEvent],
+        }),
+      },
+    });
+    const current = makeSeason({ id: 'season:2025-26', year: 2025 });
+    const game = makeGameState({
+      competitions: { [clubWorldCup.id]: clubWorldCup },
+      staff: { [coach.id]: coach },
+      seasons: [season, current],
+      currentSeasonId: current.id,
+    });
+    const matchBefore = JSON.stringify(season.matches['match:cwc-final']);
+
+    archivePastSeasons(game);
+
+    expect(game.staff[coach.id].clubHistory).toEqual([
+      { seasonId: 'season:2024-25', clubId: 'club:ger-bayern-munich', role: 'head_coach' },
+    ]);
+    // Match record itself is untouched by the repair.
+    expect(JSON.stringify(season.matches['match:cwc-final'])).toBe(matchBefore);
+    // Idempotent on a second load.
+    backfillStaffHistoryFromMatches(game);
+    expect(game.staff[coach.id].clubHistory).toHaveLength(1);
   });
 
   it('keeps international match detail intact', () => {
