@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createExportEnvelope } from '../../domain/schema';
 import { makeCompetition, makeGameState, makeSeason } from '../../test/fixtures';
 import { useCareerStore } from '../../store/careerStore';
+import packageJson from '../../../package.json';
 import { WelcomePage } from './WelcomePage';
 
 const navigateMock = vi.fn();
@@ -95,6 +96,19 @@ describe('WelcomePage', () => {
     expect(screen.getByText('Global Football Database')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /New Game/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Load Game/i })).toBeInTheDocument();
+  });
+
+  it('shows the local-first footer with the current package version, not a stale one', () => {
+    render(
+      <MemoryRouter>
+        <WelcomePage />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByText(`Local-first single-player career · v${packageJson.version}`),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/v0\.1\.0/)).not.toBeInTheDocument();
   });
 
   it('opens New Game modal, allows typing world name, and creates career', async () => {

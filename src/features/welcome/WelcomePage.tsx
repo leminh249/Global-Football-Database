@@ -216,7 +216,7 @@ export function WelcomePage() {
         </div>
 
         <footer className="mt-7 text-center text-[11px] text-[var(--muted)]">
-          Single-player offline career · v{APP_VERSION}
+          Local-first single-player career · v{APP_VERSION}
         </footer>
       </div>
 
