@@ -223,7 +223,7 @@ function CompetitionGroup({
 
 const COMPETITIONS_TABS = new Set(['competitions', 'rankings']);
 const VALID_CATEGORIES = new Set<CompetitionCategory>([
-  'all', 'top', 'second', 'third', 'domestic_cups', 'super_cups', 'continental', 'youth', 'international',
+  'featured', 'all', 'top', 'second', 'third', 'domestic_cups', 'super_cups', 'continental', 'youth', 'international',
 ]);
 
 export function CompetitionsPage() {
@@ -248,7 +248,10 @@ export function CompetitionsPage() {
   const confederation = searchParams.get('conf') ?? 'all';
   const countryId = searchParams.get('country') ?? 'all';
   const rawCategory = searchParams.get('category') as CompetitionCategory | null;
-  const category: CompetitionCategory = rawCategory && VALID_CATEGORIES.has(rawCategory) ? rawCategory : 'all';
+  const hasSearchFilters = Boolean(search.trim() || confederation !== 'all' || countryId !== 'all');
+  const category: CompetitionCategory = rawCategory && VALID_CATEGORIES.has(rawCategory)
+    ? rawCategory
+    : (hasSearchFilters ? 'all' : 'featured');
   const rawTab = searchParams.get('tab');
   const activeTab = rawTab && COMPETITIONS_TABS.has(rawTab) ? rawTab : 'competitions';
 
@@ -265,7 +268,8 @@ export function CompetitionsPage() {
     [updateParams],
   );
   const setCategory = useCallback(
-    (value: CompetitionCategory) => updateParams((next) => { if (value !== 'all') next.set('category', value); else next.delete('category'); }),
+    // An absent category param means Featured, so picks (including 'all') stay explicit.
+    (value: CompetitionCategory) => updateParams((next) => { next.set('category', value); }),
     [updateParams],
   );
   const setActiveTab = useCallback(
@@ -314,8 +318,9 @@ export function CompetitionsPage() {
         onRemove: () => setCountryId('all'),
       });
     }
-    if (category !== 'all') {
+    if (category !== 'all' && (category !== 'featured' || rawCategory)) {
       const categoryLabels: Record<CompetitionCategory, string> = {
+        featured: 'Featured competitions',
         all: 'All categories',
         top: 'Top divisions',
         second: 'Second divisions',
@@ -332,7 +337,7 @@ export function CompetitionsPage() {
       });
     }
     return list;
-  }, [search, confederation, countryId, category, game, setSearch, setConfederation, setCountryId, setCategory]);
+  }, [search, confederation, countryId, category, rawCategory, game, setSearch, setConfederation, setCountryId, setCategory]);
 
   const filtered = useMemo(() => {
     if (!game) return [];
@@ -510,6 +515,7 @@ export function CompetitionsPage() {
             value={category}
             onChange={(event) => setCategory(event.target.value as CompetitionCategory)}
           >
+            <option value="featured">Featured</option>
             <option value="all">All categories</option>
             <option value="top">Top divisions</option>
             <option value="second">Second divisions</option>
@@ -551,9 +557,18 @@ export function CompetitionsPage() {
           </div>
         )}
 
-        <p className="mt-4 text-xs text-[var(--muted)]">
-          Showing {filtered.length} of {allCompetitions.length} competitions
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-[var(--muted)]">
+            {category === 'featured'
+              ? `Showing ${filtered.length} featured of ${allCompetitions.length} competitions`
+              : `Showing ${filtered.length} of ${allCompetitions.length} competitions`}
+          </p>
+          {category === 'featured' ? (
+            <Button type="button" variant="secondary" size="sm" onClick={() => setCategory('all')}>
+              Show all competitions
+            </Button>
+          ) : null}
+        </div>
       </Card>
 
       {filtered.length === 0 ? (

@@ -89,10 +89,15 @@ describe('season archiving', () => {
     type: 'continental',
     format: 'continental_league_phase',
   });
+  const clubWorldCup = makeCompetition({
+    id: 'competition:fifa-club-world-cup',
+    type: 'club_world_cup',
+    format: 'world_cup_32',
+  });
 
   function stateWith(season: ReturnType<typeof makeSeason>) {
     return makeGameState({
-      competitions: { [league.id]: league, [continental.id]: continental },
+      competitions: { [league.id]: league, [continental.id]: continental, [clubWorldCup.id]: clubWorldCup },
       seasons: [season],
       currentSeasonId: season.id,
     });
@@ -163,6 +168,25 @@ describe('season archiving', () => {
     expect(match.events).toEqual([]);
     expect(match.homePenaltyScore).toBe(4);
     expect(match.awayPenaltyScore).toBe(3);
+  });
+
+  it('keeps Club World Cup match detail fully intact (events, lineups, ratings)', () => {
+    const season = makeSeason({
+      matches: {
+        'match:cwc': makeMatch({
+          id: 'match:cwc',
+          competitionId: clubWorldCup.id,
+          events: [goalEvent],
+        }),
+      },
+    });
+    archiveSeasonMatches(stateWith(season), season);
+    const match = season.matches['match:cwc'];
+    expect(match).toBeDefined();
+    expect(match.events).toEqual([goalEvent]);
+    expect(match.playerRatings).toEqual({ 'player:eng-001': 7.4 });
+    expect(match.homeLineup.starters).toHaveLength(11);
+    expect(match.awayLineup.starters).toHaveLength(11);
   });
 
   it('keeps international match detail intact', () => {

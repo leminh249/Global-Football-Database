@@ -123,9 +123,49 @@ beforeEach(() => {
 });
 
 describe('CompetitionsPage', () => {
-  it('renders all competition groups with their tournaments and initial counts', () => {
+  it('shows only featured popular competitions by default and reveals all on Show all', async () => {
+    const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={['/competitions']}>
+        <Routes>
+          <Route path="/competitions" element={<CompetitionsPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByText('UEFA Champions League')).toBeInTheDocument();
+    expect(screen.getByText('Copa Libertadores')).toBeInTheDocument();
+    expect(screen.queryByText('Premier League')).not.toBeInTheDocument();
+    expect(screen.queryByText('Championship')).not.toBeInTheDocument();
+    expect(screen.queryByText('FA Cup')).not.toBeInTheDocument();
+    expect(screen.getByText(/Showing 2 featured of 7 competitions/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Show all competitions/i }));
+
+    expect(screen.getByText('Premier League')).toBeInTheDocument();
+    expect(screen.getByText('Championship')).toBeInTheDocument();
+    expect(screen.getByText(/Showing 7 of 7 competitions/)).toBeInTheDocument();
+  });
+
+  it('searching from the featured default searches every competition, not only featured ones', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/competitions']}>
+        <Routes>
+          <Route path="/competitions" element={<CompetitionsPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    await user.type(screen.getByRole('searchbox', { name: /Search competitions/i }), 'Championship');
+
+    expect(screen.getByText('Championship')).toBeInTheDocument();
+    expect(screen.queryByText('UEFA Champions League')).not.toBeInTheDocument();
+  });
+
+  it('renders all competition groups with their tournaments and initial counts', () => {
+    render(
+      <MemoryRouter initialEntries={['/competitions?category=all']}>
         <Routes>
           <Route path="/competitions" element={<CompetitionsPage />} />
         </Routes>
@@ -249,9 +289,11 @@ describe('CompetitionsPage', () => {
     const resetButton = screen.getByRole('button', { name: /Clear filters/i });
     await user.click(resetButton);
 
-    expect(screen.getByText('Premier League')).toBeInTheDocument();
-    expect(screen.getByText('Championship')).toBeInTheDocument();
-    expect(screen.getByText(/Showing 7 of 7 competitions/)).toBeInTheDocument();
+    // Clearing filters returns to the featured default, not to every competition.
+    expect(screen.getByText('UEFA Champions League')).toBeInTheDocument();
+    expect(screen.queryByText('Premier League')).not.toBeInTheDocument();
+    expect(screen.queryByText('Championship')).not.toBeInTheDocument();
+    expect(screen.getByText(/Showing 2 featured of 7 competitions/)).toBeInTheDocument();
   });
 
   it('renders active filter pills and allows removing them individually or clearing all', async () => {
@@ -286,7 +328,7 @@ describe('CompetitionsPage', () => {
     await user.click(clearAllBtn);
 
     expect(screen.queryByText('Active filters:')).not.toBeInTheDocument();
-    expect(screen.getByText(/Showing 7 of 7 competitions/)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 2 featured of 7 competitions/)).toBeInTheDocument();
   });
 
   it('renders Third divisions group, third category filter, and dormant league target', () => {
@@ -313,7 +355,7 @@ describe('CompetitionsPage', () => {
     });
 
     render(
-      <MemoryRouter initialEntries={['/competitions']}>
+      <MemoryRouter initialEntries={['/competitions?category=all']}>
         <Routes>
           <Route path="/competitions" element={<CompetitionsPage />} />
         </Routes>

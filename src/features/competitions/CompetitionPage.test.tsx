@@ -83,6 +83,32 @@ describe('CompetitionPage', () => {
       }
     },
   );
+  it('lands on Fixtures at the current round by default, and All rounds stays selectable', () => {
+    const fixtures = [
+      makeFixture({ id: 'r1', competitionId: competition.id, week: 1, round: 1, status: 'completed', homeScore: 2, awayScore: 1 }),
+      makeFixture({ id: 'r2', competitionId: competition.id, week: 2, round: 2 }),
+    ];
+    const career = useCareerStore.getState().career!;
+    useCareerStore.setState({ career: { ...career, seasons: [{ ...season, fixtures }] } });
+    render(<MemoryRouter initialEntries={[`/competitions/${competition.id}`]}>
+      <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
+    </MemoryRouter>);
+
+    expect(screen.getByRole('tab', { name: 'Fixtures' })).toHaveAttribute('aria-selected', 'true');
+    const roundSelect = screen.getByRole('combobox', { name: 'Round' });
+    expect(roundSelect).toHaveValue('2');
+    expect(screen.getByRole('heading', { name: 'Week 2 · Round 2' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Week 1 · Round 1' })).not.toBeInTheDocument();
+
+    fireEvent.change(roundSelect, { target: { value: 'all' } });
+    expect(roundSelect).toHaveValue('all');
+    expect(screen.getByRole('heading', { name: 'Week 1 · Round 1' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Table' }));
+    expect(screen.getByRole('tab', { name: 'Table' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('table', { name: 'Mini League table' })).toBeInTheDocument();
+  });
+
   it('separates midweek and weekend league rounds within the selected week', () => {
     const fixture = { competitionId: competition.id, week: 4, stage: null, homeClubId: a.id, awayClubId: b.id };
     const fixtures = [
@@ -966,7 +992,7 @@ describe('CompetitionPage', () => {
     });
 
     render(
-      <MemoryRouter initialEntries={['/competitions/competition:uefa-champions-league']}>
+      <MemoryRouter initialEntries={['/competitions/competition:uefa-champions-league?tab=table']}>
         <Routes>
           <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
           <Route path="/matches/:matchId" element={<MatchPage />} />
@@ -1394,7 +1420,7 @@ describe('CompetitionPage', () => {
     });
 
     render(
-      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc']}>
+      <MemoryRouter initialEntries={['/competitions/competition:wcq-afc?tab=table']}>
         <Routes>
           <Route path="/competitions/:competitionId" element={<CompetitionPage />} />
         </Routes>
@@ -1608,7 +1634,7 @@ describe('CompetitionPage', () => {
     });
 
     render(
-      <MemoryRouter initialEntries={['/competitions/competition:u20q-ofc']}>
+      <MemoryRouter initialEntries={['/competitions/competition:u20q-ofc?tab=table']}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -1820,7 +1846,7 @@ describe('CompetitionPage', () => {
       init: async () => undefined,
     });
     const { unmount } = render(
-      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}`]}>
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}?tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -1845,7 +1871,7 @@ describe('CompetitionPage', () => {
       init: async () => undefined,
     });
     const offCycleView = render(
-      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}`]}>
+      <MemoryRouter initialEntries={[`/competitions/${arabComp.id}?tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -1994,7 +2020,7 @@ describe('CompetitionPage', () => {
 
     // 1. Explicit off-year deep link 2026/27 shows completed 2026 banner, Best group winners table, and Preliminary round bracket
     const offYear = render(
-      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2026-27`]}>
+      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2026-27&tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -2005,7 +2031,7 @@ describe('CompetitionPage', () => {
 
     // 2. Historical 2025/26 viewed via season selector still renders Best group winners & runners-up tables
     render(
-      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2025-26`]}>
+      <MemoryRouter initialEntries={[`/competitions/${wcqAfc.id}?season=season:2025-26&tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -2032,7 +2058,7 @@ describe('CompetitionPage', () => {
       init: async () => undefined,
     });
     const beforeFirst = render(
-      <MemoryRouter initialEntries={[`/competitions/${wc.id}`]}>
+      <MemoryRouter initialEntries={[`/competitions/${wc.id}?tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );
@@ -2052,7 +2078,7 @@ describe('CompetitionPage', () => {
       init: async () => undefined,
     });
     render(
-      <MemoryRouter initialEntries={[`/competitions/${wc.id}`]}>
+      <MemoryRouter initialEntries={[`/competitions/${wc.id}?tab=table`]}>
         <Routes><Route path="/competitions/:competitionId" element={<CompetitionPage />} /></Routes>
       </MemoryRouter>,
     );

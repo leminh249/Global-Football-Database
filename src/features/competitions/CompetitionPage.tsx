@@ -51,6 +51,7 @@ import {
   type BestRankedRow,
 } from '../../sim/international';
 import { getCompetitionSeasons } from './competitionSeasons';
+import { getCurrentKnockoutStage, getCurrentRoundValue, hasFixtureRound, KNOCKOUT_STAGES } from './currentRound';
 import { getClubDisplay, getCountryDisplay, getFixtureStageLabel, getFixtureVenueLabel, getTeamHref } from '../display';
 import {
   getCompetitionFixtures,
@@ -1038,18 +1039,6 @@ function FixtureRow({ game, fixture, match }: { game: GameState; fixture: Fixtur
   );
 }
 
-const KNOCKOUT_STAGES: readonly FixtureStage[] = [
-  'preliminary', 'round_of_32', 'round_of_16', 'quarter_final', 'semi_final', 'third_place', 'final',
-];
-
-function hasFixtureRound(competition: Competition, fixture: Fixture) {
-  return fixture.round > 0 && (
-    (competition.type === 'league' && fixture.stage == null)
-    || fixture.stage === 'group_stage'
-    || fixture.stage === 'league_phase'
-  );
-}
-
 function FixturesPanel({
   game,
   season,
@@ -1470,14 +1459,19 @@ export function CompetitionPage() {
     ...(hasPathwayTab ? ['pathway'] : []),
   ]);
   const rawTab = searchParams.get('tab');
-  const activeTab = rawTab && validTabs.has(rawTab) ? rawTab : 'table';
-  const activeStage = searchParams.get('stage');
+  const competitionFixtures = season.fixtures.filter((fixture) => fixture.competitionId === competition.id);
+  const defaultTab = competitionFixtures.length > 0 ? 'fixtures' : 'table';
+  const activeTab = rawTab && validTabs.has(rawTab) ? rawTab : defaultTab;
+  const activeStage = searchParams.get('stage') ?? getCurrentKnockoutStage(season, competition);
   const activeWeek = searchParams.get('week') ?? 'all';
+  const requestedRound = searchParams.get('round');
+  const activeRound = requestedRound
+    ?? (searchParams.get('week') ? 'all' : (getCurrentRoundValue(season, competition) ?? 'all'));
   const activeTeam = searchParams.get('team') ?? 'all';
 
   const changeTab = (nextTab: string) => {
     const next = new URLSearchParams(searchParams);
-    if (nextTab === 'table') next.delete('tab');
+    if (nextTab === defaultTab) next.delete('tab');
     else next.set('tab', nextTab);
     setSearchParams(next, { replace: true });
   };
@@ -1507,8 +1501,8 @@ export function CompetitionPage() {
 
   const changeRound = (nextRound: string) => {
     const next = new URLSearchParams(searchParams);
-    if (nextRound === 'all') next.delete('round');
-    else next.set('round', nextRound);
+    // Keep 'all' explicit: an absent round param means the current round.
+    next.set('round', nextRound);
     setSearchParams(next, { replace: true });
   };
 
@@ -1593,7 +1587,7 @@ export function CompetitionPage() {
                 competition={competition}
                 week={activeWeek}
                 onWeekChange={changeWeek}
-                round={searchParams.get('round') ?? 'all'}
+                round={activeRound}
                 onRoundChange={changeRound}
                 teamId={activeTeam}
                 onTeamChange={changeTeam}

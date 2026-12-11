@@ -6,6 +6,7 @@ import { getCompetitionConfederation } from '../../domain/competitionConfederati
 export { getCompetitionConfederation };
 
 export type CompetitionCategory =
+  | 'featured'
   | 'all'
   | 'top'
   | 'second'
@@ -15,6 +16,30 @@ export type CompetitionCategory =
   | 'continental'
   | 'youth'
   | 'international';
+
+/** Popular club and international competitions shown before the user filters or asks to see all. */
+export const FEATURED_COMPETITION_IDS: readonly string[] = [
+  'competition:eng-premier-league',
+  'competition:esp-la-liga',
+  'competition:ita-serie-a',
+  'competition:ger-bundesliga',
+  'competition:fra-ligue-1',
+  'competition:bra-serie-a',
+  'competition:uefa-champions-league',
+  'competition:uefa-europa-league',
+  'competition:conmebol-libertadores',
+  'competition:afc-champions-league-elite',
+  'competition:fifa-club-world-cup',
+  'competition:fifa-world-cup',
+  'competition:uefa-euro',
+  'competition:conmebol-copa-america',
+  'competition:afc-asian-cup',
+  'competition:caf-afcon',
+  'competition:concacaf-gold-cup',
+  'competition:fifa-u20-world-cup',
+];
+
+const FEATURED_COMPETITION_ID_SET = new Set(FEATURED_COMPETITION_IDS);
 
 export interface CompetitionFilterCriteria {
   search?: string;
@@ -28,6 +53,8 @@ export interface CompetitionFilterCriteria {
  */
 export function matchesCategory(competition: Competition, category: CompetitionCategory): boolean {
   switch (category) {
+    case 'featured':
+      return FEATURED_COMPETITION_ID_SET.has(competition.id);
     case 'top':
       return competition.type === 'league' && competition.tier === 1;
     case 'second':

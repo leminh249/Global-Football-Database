@@ -131,6 +131,15 @@ describe('competitionFilters', () => {
       expect(matchesCategory(communityShield, 'super_cups')).toBe(true);
     });
 
+    it('matches only the featured popular competitions', () => {
+      expect(matchesCategory(pl, 'featured')).toBe(true);
+      expect(matchesCategory(ucl, 'featured')).toBe(true);
+      expect(matchesCategory(libertadores, 'featured')).toBe(true);
+      expect(matchesCategory(champ, 'featured')).toBe(false);
+      expect(matchesCategory(vLeague, 'featured')).toBe(false);
+      expect(matchesCategory(faCup, 'featured')).toBe(false);
+    });
+
     it('matches continental and youth correctly', () => {
       expect(matchesCategory(ucl, 'continental')).toBe(true);
       expect(matchesCategory(uefayouth, 'youth')).toBe(true);
@@ -188,6 +197,10 @@ describe('competitionFilters', () => {
 
     it('filters by countryId', () => {
       expect(filterCompetitions(allComps, countries, { countryId: 'country:vnm' })).toEqual([vLeague]);
+    });
+
+    it('filters by the featured category', () => {
+      expect(filterCompetitions(allComps, countries, { category: 'featured' })).toEqual([pl, ucl, libertadores]);
     });
 
     it('filters by category', () => {

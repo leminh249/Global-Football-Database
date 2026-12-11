@@ -80,8 +80,10 @@ export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
  * scores); continental matches and cup finals stay as stubs with scores,
  * penalties, lineups, ratings, and stats because coefficients, CWC/supercup
  * seeding, and achievement indexes read them for past seasons — only their
- * timelines go. International matches stay intact (few per season; NT
- * indexes derive goals and honors from their events).
+ * timelines go. International matches and FIFA Club World Cup matches stay
+ * intact (few per season — CWC is 63 matches every 4 years; NT indexes derive
+ * goals and honors from their events, and CWC editions are kept as complete
+ * historical records: lineups, timelines, stats, and ratings).
  */
 export function archiveSeasonMatches(state: GameState, season: Season): void {
   const finalMatchIds = new Set<string>();
@@ -93,14 +95,13 @@ export function archiveSeasonMatches(state: GameState, season: Season): void {
   const kept: Season['matches'] = {};
   for (const id in season.matches) {
     const match = season.matches[id];
-    if (isNationalTeamId(match.homeClubId) || isNationalTeamId(match.awayClubId)) {
+    const type = state.competitions[match.competitionId]?.type;
+    if (isNationalTeamId(match.homeClubId) || isNationalTeamId(match.awayClubId) || type === 'club_world_cup') {
       kept[id] = match;
       continue;
     }
-    const type = state.competitions[match.competitionId]?.type;
     const keepStub = type === 'continental'
       || type === 'continental_super_cup'
-      || type === 'club_world_cup'
       || finalMatchIds.has(id);
     if (keepStub) {
       match.events = [];
