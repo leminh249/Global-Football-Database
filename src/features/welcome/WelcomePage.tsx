@@ -135,9 +135,9 @@ export function WelcomePage() {
   };
 
   return (
-    <div className="welcome-stadium relative flex min-h-screen select-none flex-col items-center overflow-hidden px-5 py-10 text-[var(--text)]">
-      <div className="relative z-10 flex w-full max-w-sm flex-1 flex-col justify-center">
-        <header className="text-center">
+    <div className="welcome-page welcome-stadium relative flex min-h-screen select-none flex-col items-center overflow-hidden px-5 py-10 text-[var(--text)]">
+      <div className="welcome-panel relative z-10 flex w-full max-w-sm flex-1 flex-col justify-center">
+        <header className="welcome-brand text-center">
           <img
             src="/assets/brand/logo-crest-rounded.png"
             alt="Global Football Database logo"
@@ -148,7 +148,7 @@ export function WelcomePage() {
           </h1>
         </header>
 
-        <main className="mt-8 flex flex-col gap-2.5">
+        <main className="welcome-actions mt-8 flex flex-col gap-2.5">
           <button
             type="button"
             onClick={handleContinue}
@@ -183,13 +183,13 @@ export function WelcomePage() {
           </button>
         </main>
 
-        <p className="mt-4 text-center text-xs text-[var(--muted)]">
+        <p className="welcome-current mt-4 text-center text-xs text-[var(--muted)]">
           {hasActiveCareer ? (
             <>Current world <span className="text-[var(--text)]">{ongoingWorldName}</span></>
           ) : 'No saved data'}
         </p>
 
-        <div className="mt-7 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t border-[var(--border)] pt-5 text-xs">
+        <div className="welcome-links mt-7 flex flex-wrap justify-center gap-x-4 gap-y-2 border-t border-[var(--border)] pt-5 text-xs">
           <button
             type="button"
             onClick={handleOpenEditor}
@@ -215,7 +215,7 @@ export function WelcomePage() {
           </button>
         </div>
 
-        <footer className="mt-7 text-center text-[11px] text-[var(--muted)]">
+        <footer className="welcome-foot mt-7 text-center text-[11px] text-[var(--muted)]">
           Local-first single-player career · v{APP_VERSION}
         </footer>
       </div>
@@ -229,8 +229,8 @@ export function WelcomePage() {
 
       {/* Modal: New Game */}
       {showNewGameModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="modal-panel w-full max-w-md rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
               <h2 className="text-lg font-bold text-emerald-100">Create new world</h2>
               <button
@@ -324,8 +324,8 @@ export function WelcomePage() {
 
       {/* Modal: Load Game */}
       {showLoadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div className="modal-panel flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-emerald-500/30 bg-[#092214] p-6 text-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-emerald-500/20 pb-3">
               <h2 className="text-lg font-bold text-emerald-100">Saved worlds</h2>
               <button

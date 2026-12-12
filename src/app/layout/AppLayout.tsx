@@ -31,14 +31,14 @@ export function AppLayout() {
         Skip to main content
       </a>
 
-      <div className="md:grid md:min-h-screen md:grid-cols-[15rem_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)]">
+      <div className="app-shell-grid md:grid md:min-h-screen md:grid-cols-[15rem_minmax(0,1fr)] md:grid-rows-[auto_minmax(0,1fr)]">
         <Sidebar />
         <TopBar />
 
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8"
+          className="app-main min-w-0 px-4 py-6 focus:outline-none sm:px-6 lg:px-8 lg:py-8"
         >
           <div className="mx-auto w-full max-w-7xl">
             <ErrorBanner />

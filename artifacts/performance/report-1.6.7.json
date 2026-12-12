@@ -1,0 +1,112 @@
+{
+  "measurements": [
+    {
+      "label": "cold welcome",
+      "elapsedMs": 708,
+      "maxLongTaskMs": 96,
+      "blockingMs": 46
+    },
+    {
+      "label": "create full world and save",
+      "elapsedMs": 7146,
+      "maxLongTaskMs": 1038,
+      "blockingMs": 1308
+    },
+    {
+      "label": "navigate players",
+      "elapsedMs": 520,
+      "maxLongTaskMs": 79,
+      "blockingMs": 57
+    },
+    {
+      "label": "navigate clubs",
+      "elapsedMs": 187,
+      "maxLongTaskMs": 86,
+      "blockingMs": 36
+    },
+    {
+      "label": "navigate staff",
+      "elapsedMs": 234,
+      "maxLongTaskMs": 75,
+      "blockingMs": 25
+    },
+    {
+      "label": "navigate competitions",
+      "elapsedMs": 118,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "navigate fixtures",
+      "elapsedMs": 453,
+      "maxLongTaskMs": 111,
+      "blockingMs": 61
+    },
+    {
+      "label": "navigate national-teams",
+      "elapsedMs": 522,
+      "maxLongTaskMs": 76,
+      "blockingMs": 26
+    },
+    {
+      "label": "navigate dashboard",
+      "elapsedMs": 608,
+      "maxLongTaskMs": 131,
+      "blockingMs": 81
+    },
+    {
+      "label": "simulate one week and autosave",
+      "elapsedMs": 2614,
+      "maxLongTaskMs": 529,
+      "blockingMs": 484
+    },
+    {
+      "label": "reload saved world",
+      "elapsedMs": 5633,
+      "maxLongTaskMs": 76,
+      "blockingMs": 26
+    },
+    {
+      "label": "mobile 4x CPU navigate players",
+      "elapsedMs": 1352,
+      "maxLongTaskMs": 434,
+      "blockingMs": 571
+    },
+    {
+      "label": "mobile 4x CPU player search",
+      "elapsedMs": 1958,
+      "maxLongTaskMs": 243,
+      "blockingMs": 249
+    },
+    {
+      "label": "4x CPU global search",
+      "elapsedMs": 1038,
+      "maxLongTaskMs": 226,
+      "blockingMs": 176
+    }
+  ],
+  "resources": [
+    {
+      "url": "index-C2rXuR4y.js",
+      "bytes": 289942
+    },
+    {
+      "url": "seedData-CVWFJFWu.js",
+      "bytes": 1483760
+    },
+    {
+      "url": "storage-Dk_erUbA.js",
+      "bytes": 1602710
+    },
+    {
+      "url": "normalize-CKSCLjVx.js",
+      "bytes": 167
+    },
+    {
+      "url": "careerStore-CyAORWl9.js",
+      "bytes": 155004
+    }
+  ],
+  "errors": [],
+  "mobileOverflow": false
+}

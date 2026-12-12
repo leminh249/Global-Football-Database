@@ -1,0 +1,160 @@
+{
+  "measurements": [
+    {
+      "label": "cold welcome",
+      "elapsedMs": 606,
+      "maxLongTaskMs": 81,
+      "blockingMs": 31
+    },
+    {
+      "label": "create full world and save",
+      "elapsedMs": 7851,
+      "maxLongTaskMs": 1031,
+      "blockingMs": 1358
+    },
+    {
+      "label": "navigate players",
+      "elapsedMs": 598,
+      "maxLongTaskMs": 125,
+      "blockingMs": 83
+    },
+    {
+      "label": "navigate clubs",
+      "elapsedMs": 247,
+      "maxLongTaskMs": 137,
+      "blockingMs": 87
+    },
+    {
+      "label": "navigate staff",
+      "elapsedMs": 301,
+      "maxLongTaskMs": 89,
+      "blockingMs": 39
+    },
+    {
+      "label": "navigate competitions",
+      "elapsedMs": 152,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "navigate fixtures",
+      "elapsedMs": 581,
+      "maxLongTaskMs": 137,
+      "blockingMs": 87
+    },
+    {
+      "label": "navigate national-teams",
+      "elapsedMs": 1005,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "navigate dashboard",
+      "elapsedMs": 353,
+      "maxLongTaskMs": 164,
+      "blockingMs": 114
+    },
+    {
+      "label": "simulate one week and autosave",
+      "elapsedMs": 2482,
+      "maxLongTaskMs": 576,
+      "blockingMs": 535
+    },
+    {
+      "label": "reload saved world",
+      "elapsedMs": 6390,
+      "maxLongTaskMs": 178,
+      "blockingMs": 132
+    },
+    {
+      "label": "mobile 4x CPU navigate players",
+      "elapsedMs": 3799,
+      "maxLongTaskMs": 1239,
+      "blockingMs": 1706
+    },
+    {
+      "label": "mobile 4x CPU player search",
+      "elapsedMs": 8648,
+      "maxLongTaskMs": 1723,
+      "blockingMs": 1981
+    },
+    {
+      "label": "4x CPU global search",
+      "elapsedMs": 2507,
+      "maxLongTaskMs": 744,
+      "blockingMs": 694
+    }
+  ],
+  "resources": [
+    {
+      "url": "index-DB7xQHWK.js",
+      "bytes": 267183
+    },
+    {
+      "url": "react-DrE1smQy.js",
+      "bytes": 9104
+    },
+    {
+      "url": "selectors-DzhVkVra.js",
+      "bytes": 3993
+    },
+    {
+      "url": "normalize-CKSCLjVx.js",
+      "bytes": 167
+    },
+    {
+      "url": "personName-CP8Jh_RZ.js",
+      "bytes": 494
+    },
+    {
+      "url": "worldChunks-Bs7L0Od3.js",
+      "bytes": 1206
+    },
+    {
+      "url": "careerStore-honK7_kD.js",
+      "bytes": 137313
+    },
+    {
+      "url": "storage-DuioMCkv.js",
+      "bytes": 18073
+    },
+    {
+      "url": "schema-Bo4RHLbh.js",
+      "bytes": 122437
+    },
+    {
+      "url": "clubs-Bt-6IMmY.js",
+      "bytes": 612
+    },
+    {
+      "url": "international-hLmKNuYW.js",
+      "bytes": 1448892
+    },
+    {
+      "url": "ratings-L5PRfKkd.js",
+      "bytes": 1199
+    },
+    {
+      "url": "standings-XK8jXcss.js",
+      "bytes": 447
+    },
+    {
+      "url": "calendar-PxLcwoIt.js",
+      "bytes": 365
+    },
+    {
+      "url": "rng-DFBBG4dK.js",
+      "bytes": 1076
+    },
+    {
+      "url": "seedData-BIGIe7U9.js",
+      "bytes": 1483143
+    },
+    {
+      "url": "delta-CnUmEMDG.js",
+      "bytes": 5344
+    }
+  ],
+  "errors": [],
+  "mobileOverflow": false
+}

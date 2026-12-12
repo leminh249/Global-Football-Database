@@ -63,7 +63,7 @@ export function Modal({
     // close button inside the dialog are the keyboard paths.
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -76,7 +76,7 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/40 focus-visible:outline-none',
+          'modal-panel w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/40 focus-visible:outline-none',
           className,
         )}
       >

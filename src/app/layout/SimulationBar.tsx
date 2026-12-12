@@ -34,7 +34,7 @@ export function SimulationBar() {
     return (
       <section
         aria-label="Matchweek simulation controls"
-        className="relative mb-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5"
+        className="sim-bar relative mb-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -85,7 +85,7 @@ export function SimulationBar() {
   return (
     <section
       aria-label="Matchweek simulation controls"
-      className="relative mb-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5"
+      className="sim-bar relative mb-6 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
         {/* Primary row on mobile & right-aligned controls on desktop */}

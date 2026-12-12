@@ -56,7 +56,7 @@ export function TopBar() {
   return (
     <header
       aria-label="Career status"
-      className="relative z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8"
+      className="app-topbar relative z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:px-6 md:sticky md:top-0 lg:px-8"
     >
       <div className="mx-auto grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)_auto] lg:items-center lg:gap-6">
         <div aria-live="polite" className="col-start-1 row-start-1 min-w-0">
@@ -99,7 +99,7 @@ export function TopBar() {
           />
         </form>
 
-        <div className="col-start-2 row-start-1 flex items-center justify-end gap-2 lg:col-start-3">
+        <div className="topbar-actions col-start-2 row-start-1 flex items-center justify-end gap-2 lg:col-start-3">
           {career || switching ? (
             <Button
               type="button"
@@ -112,11 +112,12 @@ export function TopBar() {
               }}
               disabled={simulating || switching}
               loading={switching}
+              aria-label={switching ? 'Switching…' : 'Switch world'}
               title={currentWorldName ? `World: ${currentWorldName} (Click to switch)` : 'Switch world'}
               className="inline-flex items-center gap-1.5 text-xs"
             >
               <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-              <span>{switching ? 'Switching…' : 'Switch world'}</span>
+              <span className="topbar-switch-label">{switching ? 'Switching…' : 'Switch world'}</span>
             </Button>
           ) : status === 'loading' ? (
             <div

@@ -95,7 +95,7 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
         </div>
         {champion ? (
           <>
-            <div className="flex items-center gap-4 px-5 py-6">
+            <div className="lead-body flex items-center gap-4 px-5 py-6">
               <ClubLogo club={champion} size={56} />
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Champions</p>
@@ -120,7 +120,7 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
             ) : null}
           </>
         ) : (
-          <div className="px-5 py-6">
+          <div className="lead-body px-5 py-6">
             <h2 className="text-lg font-semibold text-[var(--text)]">Season complete</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">No champion decided for the focus league.</p>
           </div>
@@ -157,7 +157,7 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
         </p>
       </div>
 
-      <div className="px-5 py-6">
+      <div className="lead-body px-5 py-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
           <div className="flex min-w-0 flex-col items-center gap-2 text-center">
             <ClubLogo club={home} size={40} />
@@ -169,7 +169,7 @@ function LeadStory({ game, model, offseason }: { game: GameState; model: Dashboa
           <div className="flex flex-col items-center">
             <span
               className={cn(
-                'font-semibold tabular-nums tracking-tight text-[var(--text)]',
+                'lead-score font-semibold tabular-nums tracking-tight text-[var(--text)]',
                 leadMatch ? 'text-4xl sm:text-5xl' : 'text-3xl text-[var(--muted)]',
               )}
             >
@@ -578,7 +578,7 @@ export function DashboardPage() {
       : `Week ${season.currentWeek} · Regular season`;
 
   return (
-    <div className="space-y-6">
+    <div className="dashboard-page space-y-6">
       <PageHeader
         title="Matchday briefing"
         eyebrow={formatSeasonLabel(season.year)}
@@ -621,7 +621,7 @@ export function DashboardPage() {
         }
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="dashboard-grid grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-6">
           <LeadStory game={game} model={model} offseason={offseason} />
           {midseason ? (

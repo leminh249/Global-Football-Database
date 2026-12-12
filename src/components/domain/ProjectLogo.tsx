@@ -61,7 +61,7 @@ export function ProjectLogo({
   return (
     <div className="flex items-center gap-3">
       {imageElement}
-      <div className="min-w-0">
+      <div className="project-logo-text min-w-0">
         <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
           Global
         </span>

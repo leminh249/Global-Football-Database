@@ -43,14 +43,14 @@ const NAV_GROUPS: NavItem[][] = [
 
 export function Sidebar() {
   return (
-    <aside className="border-b border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:row-span-2 md:flex md:h-screen md:flex-col md:border-b-0 md:border-r">
+    <aside className="app-sidebar border-b border-[var(--border)] bg-[var(--surface)] md:sticky md:top-0 md:row-span-2 md:flex md:h-screen md:flex-col md:border-b-0 md:border-r">
       <div className="flex items-center justify-between px-4 pb-2 pt-3 md:px-5 md:py-6">
         <ProjectLogo size={34} showText={true} />
       </div>
 
       <nav
         aria-label="Primary"
-        className="flex items-center gap-1.5 overflow-x-auto px-3 pb-3 pt-1 md:flex-1 md:flex-col md:items-stretch md:gap-0 md:overflow-y-auto md:pb-4"
+        className="app-nav flex items-center gap-1.5 overflow-x-auto px-3 pb-3 pt-1 md:flex-1 md:flex-col md:items-stretch md:gap-0 md:overflow-y-auto md:pb-4"
       >
         {NAV_GROUPS.map((group, groupIndex) => (
           <div
@@ -65,6 +65,8 @@ export function Sidebar() {
                 key={to}
                 to={to}
                 end={end}
+                aria-label={label}
+                title={label}
                 className={({ isActive }) =>
                   cn(
                     'group inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-inset md:flex md:min-h-0 md:gap-3 md:py-2.5',
@@ -83,7 +85,7 @@ export function Sidebar() {
                       )}
                       aria-hidden="true"
                     />
-                    <span className="whitespace-nowrap">{label}</span>
+                    <span className="app-nav-label whitespace-nowrap">{label}</span>
                   </>
                 )}
               </NavLink>
@@ -92,7 +94,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="hidden border-t border-[var(--border)] px-5 py-4 md:block">
+      <div className="app-sidebar-foot hidden border-t border-[var(--border)] px-5 py-4 md:block">
         <p className="text-[11px] leading-5 text-[var(--muted)]">
           Local-first simulation.
           <br />

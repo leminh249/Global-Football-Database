@@ -1,0 +1,112 @@
+{
+  "measurements": [
+    {
+      "label": "cold welcome",
+      "elapsedMs": 565,
+      "maxLongTaskMs": 87,
+      "blockingMs": 37
+    },
+    {
+      "label": "create full world and save",
+      "elapsedMs": 6596,
+      "maxLongTaskMs": 930,
+      "blockingMs": 1173
+    },
+    {
+      "label": "navigate players",
+      "elapsedMs": 439,
+      "maxLongTaskMs": 74,
+      "blockingMs": 24
+    },
+    {
+      "label": "navigate clubs",
+      "elapsedMs": 174,
+      "maxLongTaskMs": 74,
+      "blockingMs": 24
+    },
+    {
+      "label": "navigate staff",
+      "elapsedMs": 223,
+      "maxLongTaskMs": 69,
+      "blockingMs": 19
+    },
+    {
+      "label": "navigate competitions",
+      "elapsedMs": 102,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "navigate fixtures",
+      "elapsedMs": 391,
+      "maxLongTaskMs": 105,
+      "blockingMs": 55
+    },
+    {
+      "label": "navigate national-teams",
+      "elapsedMs": 796,
+      "maxLongTaskMs": 0,
+      "blockingMs": 0
+    },
+    {
+      "label": "navigate dashboard",
+      "elapsedMs": 255,
+      "maxLongTaskMs": 119,
+      "blockingMs": 69
+    },
+    {
+      "label": "simulate one week and autosave",
+      "elapsedMs": 2184,
+      "maxLongTaskMs": 438,
+      "blockingMs": 388
+    },
+    {
+      "label": "reload saved world",
+      "elapsedMs": 5150,
+      "maxLongTaskMs": 59,
+      "blockingMs": 9
+    },
+    {
+      "label": "mobile 4x CPU navigate players",
+      "elapsedMs": 1324,
+      "maxLongTaskMs": 344,
+      "blockingMs": 515
+    },
+    {
+      "label": "mobile 4x CPU player search",
+      "elapsedMs": 1812,
+      "maxLongTaskMs": 220,
+      "blockingMs": 216
+    },
+    {
+      "label": "4x CPU global search",
+      "elapsedMs": 1024,
+      "maxLongTaskMs": 201,
+      "blockingMs": 151
+    }
+  ],
+  "resources": [
+    {
+      "url": "index-CyJiCckS.js",
+      "bytes": 289942
+    },
+    {
+      "url": "seedData-CVWFJFWu.js",
+      "bytes": 1483760
+    },
+    {
+      "url": "storage-DiLYmgDi.js",
+      "bytes": 1602832
+    },
+    {
+      "url": "normalize-CKSCLjVx.js",
+      "bytes": 167
+    },
+    {
+      "url": "careerStore-XD70aYdh.js",
+      "bytes": 155004
+    }
+  ],
+  "errors": [],
+  "mobileOverflow": false
+}
