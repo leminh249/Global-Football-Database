@@ -23,6 +23,7 @@ import {
   isCompressedWcqCycle,
   isWorldCupQualificationComplete,
   recordIntercontinentalPlayoffWinners,
+  resolveWcqCycleView,
   resolveWorldCupQualifiedTeams,
   scheduleIntercontinentalPlayoffs,
   selectWorldCupHosts,
@@ -256,6 +257,56 @@ describe('sim/international/qualifiers & friendlies', () => {
     }
   });
 
+  it('reports New Zealand and Australia as 2026 hosts even when the stored cycle chose others', () => {
+    const state = makeQualifiersState(2025);
+    state.internationalCycle = {
+      targetWorldCupYear: 2026,
+      worldCupHostId: 'nt:senior:country:bra',
+      worldCupHostIds: ['nt:senior:country:bra'],
+      lastHostConfederationIndex: 1,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    expect(getWorldCupHostIds(state)).toEqual(['nt:senior:country:nzl', 'nt:senior:country:aus']);
+  });
+
+  it('shows New Zealand and Australia as hosts in historical 2026 WCQ cycle views', () => {
+    const state = makeQualifiersState(2025);
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: 5,
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+      wcqCycleSnapshots: {
+        2026: {
+          targetWorldCupYear: 2026,
+          worldCupHostIds: ['nt:senior:country:bra'],
+          isCompressed: true,
+          qualifierStage: {},
+          qualifierRound1Groups: {},
+          qualifierRound1Standings: {},
+          qualifierRound2Groups: {},
+          qualifierRound2Standings: {},
+          qualifierDirectQualified: {},
+          qualifierPlayoffCandidate: {},
+          continentalQualifiers: {},
+        },
+      },
+    };
+
+    const view = resolveWcqCycleView(state, state.seasons[0], 'competition:wcq-afc');
+    expect(view?.worldCupHostIds).toEqual(['nt:senior:country:nzl', 'nt:senior:country:aus']);
+  });
+
   it('keeps the random host rotation for World Cups after 2026', () => {
     const state = makeQualifiersState(2025);
     const kept = new Set(['nt:senior:country:ven', 'nt:senior:country:bra']);
@@ -342,6 +393,10 @@ describe('sim/international/qualifiers & friendlies', () => {
 
   function stagePlayoffs() {
     const state = makeQualifiersState(2025);
+    // Base scenario has no hosts; deactivate the fixed 2026 co-hosts so the
+    // getter falls back to the cleared cycle hosts below.
+    state.nationalTeams!['nt:senior:country:nzl'].active = false;
+    state.nationalTeams!['nt:senior:country:aus'].active = false;
     const season = state.seasons[0];
     initializeWorldCupQualifiersForSeason(state, season, createRng('wcq-pairing'));
     const cycle = state.internationalCycle!;
@@ -394,6 +449,9 @@ describe('sim/international/qualifiers & friendlies', () => {
     const hosts = activeByConf('AFC').slice(0, 2);
     cycle.worldCupHostId = hosts[0].id;
     cycle.worldCupHostIds = hosts.map((host) => host.id);
+    // 2026 hosts are fixed to NZ+AUS; deactivate NZL so this scenario's
+    // preset AFC co-hosts are the ones the getter reports.
+    state.nationalTeams!['nt:senior:country:nzl'].active = false;
 
     const setStandings = (
       conf: 'AFC' | 'CONMEBOL' | 'CONCACAF' | 'OFC',
@@ -1205,6 +1263,10 @@ describe('sim/international/qualifiers & friendlies', () => {
     for (const nt of Object.values(compressed.nationalTeams!)) {
       if (nt.tier === 'senior') nt.active = true;
     }
+    // This scenario presets France as host below; deactivate the fixed 2026
+    // co-hosts so the getter falls back to that preset.
+    compressed.nationalTeams!['nt:senior:country:nzl'].active = false;
+    compressed.nationalTeams!['nt:senior:country:aus'].active = false;
     initializeWorldCupQualifiersForSeason(compressed, compressed.seasons[0], createRng('leaders-comp-2025'));
     advancePreliminaryWeek(compressed, compressed.seasons[0], 'leaders-comp-2025-prelim');
     compressed.internationalCycle!.worldCupHostId = 'nt:senior:country:fra';

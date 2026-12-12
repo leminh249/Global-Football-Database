@@ -1306,7 +1306,7 @@ describe('CompetitionPage', () => {
     expect(screen.getAllByText('Qualified')).toHaveLength(20);
   });
 
-  it('shows Round 1 / Round 2 toggle, Best runners-up table, Asian Cup badges, and play-off bracket on WCQ AFC', () => {
+  it('shows group tables for every WCQ round stacked, with Best runners-up table and play-off bracket on WCQ AFC', () => {
     const wcqAfc = makeCompetition({
       id: 'competition:wcq-afc',
       name: 'World Cup Qualifiers (AFC)',
@@ -1427,15 +1427,16 @@ describe('CompetitionPage', () => {
       </MemoryRouter>,
     );
 
-    // Defaults to Round 2 when Round 2 exists, and shows play-off bracket
-    expect(screen.getByRole('button', { name: 'Round 1' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Round 2' })).toBeInTheDocument();
+    // Every round's group tables are shown stacked (no toggle), plus the play-off bracket
+    expect(screen.getByRole('heading', { name: 'Round 1' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Round 2' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Round 1' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Round 2' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: 'Group A' }).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
 
-    // Switch to Round 1 -> shows Best runners-up table (pure WCQ, no Asian Cup badges)
-    fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
+    // Round 1's Best runners-up table is visible without switching rounds
     expect(screen.getByText('Best runners-up (Round 2 qualification)')).toBeInTheDocument();
-    expect(screen.queryByText('Asian Cup')).not.toBeInTheDocument();
   });
 
   it('renders 48-team FIFA U-20 World Cup with 12 groups, top-8 best third-placed table, and Round of 32 copy', () => {

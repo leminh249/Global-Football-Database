@@ -1,6 +1,6 @@
 import Award from 'lucide-react/icons/award';
 import CalendarDays from 'lucide-react/icons/calendar-days';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ClubLogo, CompetitionLogo, Flag, FormBadge, NationalTeamLogo, SeasonSelector } from '../../components/domain';
 import {
@@ -369,7 +369,6 @@ function TablePanel({
   activeStage?: string | null;
   onStageChange?: (stage: string) => void;
 }) {
-  const [wcqRoundChoice, setWcqRoundChoice] = useState<1 | 2 | null>(null);
   const continentalZoneInfo = useMemo(
     () => getContinentalZoneInfoForLeague(game, season, competition),
     [game, season, competition],
@@ -446,7 +445,7 @@ function TablePanel({
     const r1Standings = isConfedQualifier
       ? (wcqView ? wcqView.r1Standings : (season.standings[competition.id] ?? []))
       : [];
-    const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? (wcqRoundChoice ?? 2) : 1;
+    const activeWcqRound: 1 | 2 = hasRound2Groups && r1Standings.length > 0 ? 2 : 1;
 
     const qualifierDetailedStatuses = isConfedQualifier && wcqView
       ? getQualifierDetailedStatuses(game, season, competition.id, activeWcqRound)
@@ -510,7 +509,7 @@ function TablePanel({
     const wcqBestSpecs = isConfedQualifier && wcqView
       ? getWcqBestRankedSpecs(game, competition.id, activeWcqRound, season)
       : [];
-    const wcqR1Fixtures = isConfedQualifier && wcqView && activeWcqRound === 1
+    const wcqR1Fixtures = isConfedQualifier && wcqView
       ? getWcqRound1Fixtures(game, competition.id, wcqView.cycleSeasons)
       : undefined;
     const wcqBestTables = wcqBestSpecs
@@ -537,17 +536,26 @@ function TablePanel({
       || wcqBracketSeason.fixtures.some((f) => f.competitionId === competition.id && f.stage === 'preliminary'),
     );
     const wcqRound1Label =
-      competition.id === 'competition:wcq-afc' && hasWcqPrelim
+      hasWcqPrelim && ['competition:wcq-afc', 'competition:wcq-caf', 'competition:wcq-ofc'].includes(competition.id)
         ? 'Round 2 (Groups)'
         : competition.id === 'competition:wcq-concacaf' && hasWcqPrelim
           ? 'Round 1 (Groups)'
           : 'Round 1';
     const wcqRound2Label =
-      competition.id === 'competition:wcq-afc' && hasWcqPrelim
+      hasWcqPrelim && ['competition:wcq-afc', 'competition:wcq-ofc'].includes(competition.id)
         ? 'Round 3 (Final)'
-        : competition.id === 'competition:wcq-concacaf' && hasWcqPrelim
-          ? 'Round 3 (Octagonal)'
-          : 'Round 2';
+        : competition.id === 'competition:wcq-caf' && hasWcqPrelim
+          ? 'Round 3 (Play-off Ties)'
+          : competition.id === 'competition:wcq-concacaf' && hasWcqPrelim
+            ? 'Round 3 (Octagonal)'
+            : 'Round 2';
+    // All WCQ rounds are shown stacked (not just the latest), for every confederation.
+    const wcqRoundSections = isConfedQualifier && wcqView
+      ? ([
+        { round: 1 as const, label: wcqRound1Label, standings: r1Standings },
+        { round: 2 as const, label: wcqRound2Label, standings: r2Standings },
+      ]).filter((section) => section.standings.length > 0)
+      : [];
 
     const groupColumns: Array<DataTableColumn<Standing>> = [
       {
@@ -692,7 +700,7 @@ function TablePanel({
                       : isConfedQualifier
                         ? groupKeys.length === 0 && hasWcqKnockoutFixtures
                           ? 'World Cup qualification · Preliminary round knockout ties determine the remaining group-stage entrants.'
-                          : `World Cup qualification${hasRound2Groups ? ` · ${activeWcqRound === 1 ? wcqRound1Label : wcqRound2Label}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                          : `World Cup qualification${hasRound2Groups ? ' · all rounds shown below' : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams in the latest round.`
                         : competition.id === 'competition:asean-club-championship'
                           ? `${stageLabel(season.continentalStages[competition.id] ?? 'league_phase')}. ASEAN Club Championship (Shopee Cup): 16 Southeast Asian clubs in a single league phase. Top 4 advance directly to the quarter-finals; 5th–12th enter two-legged play-offs.`
                         : isIntl
@@ -718,33 +726,96 @@ function TablePanel({
               </p>
             ) : null}
           </div>
-          {hasRound2Groups ? (
-            <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1">
-              <button
-                type="button"
-                onClick={() => setWcqRoundChoice(1)}
-                className={buttonClasses({
-                  variant: activeWcqRound === 1 ? 'primary' : 'ghost',
-                  size: 'sm',
-                })}
-              >
-                {wcqRound1Label}
-              </button>
-              <button
-                type="button"
-                onClick={() => setWcqRoundChoice(2)}
-                className={buttonClasses({
-                  variant: activeWcqRound === 2 ? 'primary' : 'ghost',
-                  size: 'sm',
-                })}
-              >
-                {wcqRound2Label}
-              </button>
-            </div>
-          ) : null}
         </div>
 
-        {groupKeys.length > 0 ? (
+        {isConfedQualifier && wcqView && wcqRoundSections.length > 0 ? (
+          wcqRoundSections.map((section) => {
+            const sectionByGroup = new Map<string, Standing[]>();
+            for (const row of section.standings) {
+              const g = row.group ?? 'A';
+              const list = sectionByGroup.get(g) ?? [];
+              list.push(row);
+              sectionByGroup.set(g, list);
+            }
+            const sectionGroupKeys = [...sectionByGroup.keys()].sort();
+            const sectionStatuses = getQualifierDetailedStatuses(game, season, competition.id, section.round);
+            const sectionColumns = groupColumns.map((col) => col.key === 'zone' ? {
+              ...col,
+              render: (row: Standing) => {
+                const detail = sectionStatuses.get(row.clubId);
+                if (!detail) return <span className="text-xs text-[var(--muted)]">—</span>;
+                const badges = [];
+                if (detail.wcStatus === 'host') {
+                  badges.push(<Badge key="wc" tone="info">Host</Badge>);
+                } else if (detail.wcStatus === 'qualified') {
+                  badges.push(<Badge key="wc" tone="success">Qualified</Badge>);
+                } else if (detail.wcStatus === 'round2') {
+                  badges.push(<Badge key="wc" tone="success">Round 2</Badge>);
+                } else if (detail.wcStatus === 'playoff') {
+                  badges.push(<Badge key="wc" tone="warning">Play-off</Badge>);
+                }
+                if (section.round === 1 && detail.continentalQualified && detail.continentalLabel) {
+                  badges.push(
+                    <Badge key="cont" tone="info">{detail.continentalLabel}</Badge>,
+                  );
+                }
+                if (badges.length === 0) {
+                  return <span className="text-xs text-[var(--muted)]">—</span>;
+                }
+                return <div className="flex flex-wrap items-center gap-1">{badges}</div>;
+              },
+            } : col);
+            const sectionBestTables = getWcqBestRankedSpecs(game, competition.id, section.round, season)
+              .map((spec) => ({
+                spec,
+                rows: getBestRankedTierRows(
+                  section.standings,
+                  spec.tierIndex,
+                  spec.qualifyingCount,
+                  spec.excludedTeamIds,
+                  section.round === 1 ? wcqR1Fixtures : undefined,
+                  spec.playoffCount ?? 0,
+                ),
+              }))
+              .filter((entry) => entry.rows.length > 0);
+            return (
+              <section key={section.round} className="space-y-4">
+                <h3 className="text-base font-semibold text-[var(--text)]">{section.label}</h3>
+                <div className={sectionGroupKeys.length === 1 ? 'grid grid-cols-1 gap-6' : 'grid grid-cols-1 gap-6 lg:grid-cols-2'}>
+                  {sectionGroupKeys.map((group) => {
+                    const rows = [...(sectionByGroup.get(group) ?? [])].sort((a, b) => (
+                      b.points - a.points
+                      || (b.goalsFor - b.goalsAgainst) - (a.goalsFor - a.goalsAgainst)
+                      || b.goalsFor - a.goalsFor
+                      || a.clubId.localeCompare(b.clubId)
+                    ));
+                    const groupTitle = `Group ${group}`;
+                    return (
+                      <Card key={`${section.round}-${group}`} title={groupTitle}>
+                        <DataTable
+                          caption={`${section.label} · ${groupTitle} table`}
+                          columns={sectionColumns}
+                          rows={rows}
+                          getRowKey={(row) => row.clubId}
+                        />
+                      </Card>
+                    );
+                  })}
+                </div>
+                {sectionBestTables.map(({ spec, rows }) => (
+                  <BestRankedTableCard
+                    key={`${section.round}-${spec.tierIndex}-${spec.title}`}
+                    game={game}
+                    title={spec.title}
+                    rows={rows}
+                    qualificationLabel={spec.qualificationLabel}
+                    playoffLabel={spec.playoffLabel}
+                  />
+                ))}
+              </section>
+            );
+          })
+        ) : groupKeys.length > 0 ? (
           <div className={groupKeys.length === 1 ? 'grid grid-cols-1 gap-6' : 'grid grid-cols-1 gap-6 lg:grid-cols-2'}>
             {groupKeys.map((group) => {
               const rows = [...(byGroup.get(group) ?? [])].sort((a, b) => (
@@ -796,7 +867,7 @@ function TablePanel({
           />
         ) : null}
 
-        {wcqBestTables.map(({ spec, rows }) => (
+        {!isConfedQualifier && wcqBestTables.map(({ spec, rows }) => (
           <BestRankedTableCard
             key={`${activeWcqRound}-${spec.tierIndex}-${spec.title}`}
             game={game}
@@ -1426,12 +1497,11 @@ export function CompetitionPage() {
                           ? 'International friendlies'
                           : `Tier ${competition.tier ?? '—'}`;
   const seasonHosts = season.tournamentHosts?.[competition.id] ?? [];
-  const effectiveHosts = seasonHosts.length > 0
-    ? seasonHosts
-    : competition.id === 'competition:fifa-world-cup'
-      && season.year + 1 === game.internationalCycle?.targetWorldCupYear
-      ? getWorldCupHostIds(game)
-      : [];
+  const cycleHosts = competition.id === 'competition:fifa-world-cup'
+    && season.year + 1 === game.internationalCycle?.targetWorldCupYear
+    ? getWorldCupHostIds(game)
+    : [];
+  const effectiveHosts = cycleHosts.length > 0 ? cycleHosts : seasonHosts;
   const hostNames = effectiveHosts
     .map((hostId) => getClubDisplay(game, hostId).name);
   const hostLabel = hostNames.length > 0

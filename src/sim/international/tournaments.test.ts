@@ -1427,12 +1427,14 @@ describe('sim/international/tournaments early draw', () => {
   });
 
   it('stages a full World Cup across 8-12 distinct stadiums with marquee Opening/Final and >=60k Semi-Finals', () => {
-    const state = makeTournamentState(2025, 211);
+    // Generic multi-host staging scenario on the 2030 rotation cycle
+    // (the 2026 hosts are fixed to New Zealand + Australia).
+    const state = makeTournamentState(2029, 211);
     state.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
     const season = state.seasons[0];
     const coHosts = ['nt:senior:country:usa', 'nt:senior:country:can', 'nt:senior:country:mex'];
     state.internationalCycle = {
-      targetWorldCupYear: 2026,
+      targetWorldCupYear: 2030,
       worldCupHostId: coHosts[0],
       worldCupHostIds: coHosts,
       lastHostConfederationIndex: 2,

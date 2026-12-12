@@ -88,9 +88,24 @@ function getActiveSeniorTeams(state: GameState): NationalTeam[] {
     .sort((a, b) => a.fifaRank - b.fifaRank || a.id.localeCompare(b.id));
 }
 
+const FIXED_2026_HOST_COUNTRY_IDS = ['country:nzl', 'country:aus'] as const;
+
+/** The 2025/26 World Cup (2026) is always co-hosted by New Zealand and Australia. */
+function getFixed2026WorldCupHostIds(state: GameState): NationalTeamId[] | null {
+  const ids = FIXED_2026_HOST_COUNTRY_IDS
+    .map((countryId) => Object.values(state.nationalTeams ?? {})
+      .find((team) => team.tier === 'senior' && team.countryId === countryId && team.active)?.id)
+    .filter((id): id is NationalTeamId => Boolean(id));
+  return ids.length === FIXED_2026_HOST_COUNTRY_IDS.length ? ids : null;
+}
+
 export function getWorldCupHostIds(state: GameState): NationalTeamId[] {
   const cycle = state.internationalCycle;
   if (!cycle) return [];
+  if (cycle.targetWorldCupYear === 2026) {
+    const fixed = getFixed2026WorldCupHostIds(state);
+    if (fixed) return fixed;
+  }
   if (cycle.worldCupHostIds && cycle.worldCupHostIds.length > 0) {
     return cycle.worldCupHostIds;
   }
@@ -123,11 +138,8 @@ export function selectWorldCupHosts(
   // later editions keep the random rotation below. Custom/synthetic worlds
   // missing either fixed host fall through to the rotation.
   if (targetWorldCupYear === 2026) {
-    const fixed = (['country:nzl', 'country:aus'] as const)
-      .map((countryId) => active.find((team) => team.countryId === countryId))
-      .filter((team): team is NationalTeam => Boolean(team));
-    if (fixed.length === 2) {
-      const hosts = fixed.map((team) => team.id);
+    const hosts = getFixed2026WorldCupHostIds(state);
+    if (hosts) {
       if (state.internationalCycle) {
         const primaryConf = getPrimaryHostConfederation(state, hosts);
         const primaryIdx = primaryConf ? CONFEDERATIONS.indexOf(primaryConf) : -1;
@@ -2299,6 +2311,9 @@ export function resolveWcqCycleView(
 ): WcqCycleView | null {
   const conf = WCQ_CONFEDERATION_BY_COMPETITION[competitionId];
   if (!conf) return null;
+  const fixed2026Hosts = getFixed2026WorldCupHostIds(state);
+  const hostsForTarget = (targetYear: number, fallback: NationalTeamId[]): NationalTeamId[] =>
+    targetYear === 2026 && fixed2026Hosts ? fixed2026Hosts : fallback;
   const cycle = state.internationalCycle;
   const activeTarget = cycle?.targetWorldCupYear;
   const isActiveCycleSeason = Boolean(
@@ -2356,7 +2371,7 @@ export function resolveWcqCycleView(
       const r2Standings = snap.qualifierRound2Standings[competitionId] ?? [];
       return {
         targetWorldCupYear: snap.targetWorldCupYear,
-        worldCupHostIds: snap.worldCupHostIds,
+        worldCupHostIds: hostsForTarget(snap.targetWorldCupYear, snap.worldCupHostIds),
         isCompressed: snap.isCompressed,
         isHistorical: true,
         isOffYearFallback: true,
@@ -2384,7 +2399,7 @@ export function resolveWcqCycleView(
       const hosts = wcSeason?.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
       return {
         targetWorldCupYear: priorTarget,
-        worldCupHostIds: hosts,
+        worldCupHostIds: hostsForTarget(priorTarget, hosts),
         isCompressed: isCompressedWcqCycle(state, priorTarget),
         isHistorical: true,
         isOffYearFallback: true,
@@ -2412,7 +2427,7 @@ export function resolveWcqCycleView(
     const r2Standings = snap.qualifierRound2Standings[competitionId] ?? [];
     return {
       targetWorldCupYear: snap.targetWorldCupYear,
-      worldCupHostIds: snap.worldCupHostIds,
+      worldCupHostIds: hostsForTarget(snap.targetWorldCupYear, snap.worldCupHostIds),
       isCompressed: snap.isCompressed,
       isHistorical: true,
       isOffYearFallback: false,
@@ -2435,7 +2450,7 @@ export function resolveWcqCycleView(
   const hosts = wcSeason?.tournamentHosts?.['competition:fifa-world-cup'] ?? [];
   return {
     targetWorldCupYear: seasonTargetYear,
-    worldCupHostIds: hosts,
+    worldCupHostIds: hostsForTarget(seasonTargetYear, hosts),
     isCompressed: isCompressedWcqCycle(state, seasonTargetYear),
     isHistorical: true,
     isOffYearFallback: false,

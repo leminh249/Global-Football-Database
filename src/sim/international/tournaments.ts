@@ -441,7 +441,15 @@ export function ensureMidseasonTournamentHosts(state: GameState, season: Season)
 export function ensureSummerTournamentHosts(state: GameState, season: Season): void {
   season.tournamentHosts ??= {};
   for (const spec of getSummerTournamentsForYear(season.year + 1)) {
-    if (!state.competitions[spec.competitionId] || season.tournamentHosts[spec.competitionId]) continue;
+    if (!state.competitions[spec.competitionId]) continue;
+    // The 2025/26 World Cup hosts are fixed (New Zealand + Australia), so
+    // refresh any previously stored hosts instead of keeping stale ones.
+    if (spec.kind === 'world_cup' && season.year + 1 === 2026) {
+      const hosts = getWorldCupHostIds(state);
+      if (hosts.length > 0) season.tournamentHosts[spec.competitionId] = hosts;
+      continue;
+    }
+    if (season.tournamentHosts[spec.competitionId]) continue;
     const draw = season.tournamentDraws?.[spec.competitionId];
     // Existing fixtures retain their recorded hosts when loading older careers.
     if (!draw && season.fixtures.some((fixture) => fixture.competitionId === spec.competitionId)) continue;
