@@ -84,7 +84,9 @@ export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
  * timelines go. National-team matches of the World Cup, the U-20 World Cup,
  * and the six senior/U-20 continental championships stay intact; every other
  * international match (qualifiers, Nations Leagues, friendlies, regional
- * cups) is stubbed the same way so a long career cannot grow without bound.
+ * cups) is stubbed the same way so a long career cannot grow without bound —
+ * except goal events, which stay so top scorers and Team-of-the-Tournament
+ * tallies remain derivable for past seasons.
  * FIFA Club World Cup matches also stay intact (63 matches every 4 years,
  * kept as complete historical records: lineups, timelines, stats, ratings).
  */
@@ -109,7 +111,13 @@ export function archiveSeasonMatches(state: GameState, season: Season): void {
         || (type === 'international_u20'
           && competition?.format !== 'u20_qualifier'
           && competition?.format !== 'international_friendly');
-      if (!keepTimeline) match.events = [];
+      if (!keepTimeline) {
+        // Keep goal events so top scorers, assists, and Team-of-the-Tournament
+        // tallies stay derivable for past seasons; the rest of the timeline goes.
+        match.events = match.events.filter(
+          (event) => event.type === 'goal' || event.type === 'penalty_goal',
+        );
+      }
       kept[id] = match;
       continue;
     }
