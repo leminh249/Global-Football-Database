@@ -1210,6 +1210,17 @@
     "format": "continental_league_phase"
   },
   {
+    "id": "competition:asean-club-championship",
+    "name": "ASEAN Club Championship",
+    "shortName": "Shopee Cup",
+    "type": "continental",
+    "countryId": null,
+    "tier": null,
+    "logo": "/assets/competitions/asean-club-championship.svg",
+    "teamCount": 16,
+    "format": "continental_league_phase"
+  },
+  {
     "id": "competition:afc-super-cup",
     "name": "Asian Super Cup",
     "shortName": "AFC Super Cup",

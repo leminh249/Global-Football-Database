@@ -693,6 +693,8 @@ function TablePanel({
                         ? groupKeys.length === 0 && hasWcqKnockoutFixtures
                           ? 'World Cup qualification · Preliminary round knockout ties determine the remaining group-stage entrants.'
                           : `World Cup qualification${hasRound2Groups ? ` · ${activeWcqRound === 1 ? wcqRound1Label : wcqRound2Label}` : ''}. ${groupKeys.length} group${groupKeys.length === 1 ? '' : 's'} of ${firstGroupSize} teams.`
+                        : competition.id === 'competition:asean-club-championship'
+                          ? `${stageLabel(season.continentalStages[competition.id] ?? 'league_phase')}. ASEAN Club Championship (Shopee Cup): 16 Southeast Asian clubs in a single league phase. Top 4 advance directly to the quarter-finals; 5th–12th enter two-legged play-offs.`
                         : isIntl
                           ? groupKeys.length === 0
                             ? competition.type === 'international_regional'

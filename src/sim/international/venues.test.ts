@@ -294,6 +294,48 @@ describe('sim/international/venues merged major stadiums & stage-aware allocatio
     expect(groupStadiums.size).toBeGreaterThanOrEqual(10);
   });
 
+  it('puts the opening match at the first host main stadium when co-hosts exist', () => {
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const usa = nationalTeam({ id: 'nt:senior:country:usa', countryId: 'country:usa' });
+    const can = nationalTeam({ id: 'nt:senior:country:can', countryId: 'country:can' });
+    const mex = nationalTeam({ id: 'nt:senior:country:mex', countryId: 'country:mex' });
+    const state = makeGameState({
+      countries,
+      clubs,
+      nationalTeams: { [usa.id]: usa, [can.id]: can, [mex.id]: mex },
+    });
+    const wcPoolOpts = {
+      venuePoolMin: 8,
+      venuePoolMax: 12,
+      baseMatchMinCapacity: 40_000,
+      minStadiumsPerCoHost: 1,
+    };
+    const coHosts = [mex.id, usa.id, can.id];
+    const pool = selectTournamentVenuePool(state, coHosts, wcPoolOpts);
+    const mexMain = pool.find((v) => v.hostId === mex.id)!;
+    const baseOptions = {
+      stage: 'group_stage' as const,
+      isOpeningMatch: true,
+      fixtureIndex: 0,
+      poolOptions: wcPoolOpts,
+      marqueeMinCapacity: 75_000,
+      semiFinalMinCapacity: 60_000,
+    };
+
+    // A co-host other than the first plays the opener: still first host's stadium.
+    const coHostPlays = pickFixtureVenue(state, coHosts, usa.id, 'nt:senior:country:bra', createRng('open-usa'), baseOptions);
+    expect(coHostPlays).not.toBeNull();
+    expect(coHostPlays!.venueHostId).toBe(mex.id);
+    expect(coHostPlays!.venueStadium).toBe(mexMain.stadium);
+
+    // Neither host plays: still first host's stadium.
+    const neutral = pickFixtureVenue(state, coHosts, 'nt:senior:country:bra', 'nt:senior:country:fra', createRng('open-neutral'), baseOptions);
+    expect(neutral).not.toBeNull();
+    expect(neutral!.venueHostId).toBe(mex.id);
+    expect(neutral!.venueStadium).toBe(mexMain.stadium);
+  });
+
   it('deduplicates Spain Estadio Gran Canaria and New Caledonia Stade Numa-Daly Magenta against club data', () => {
     const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
     const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));

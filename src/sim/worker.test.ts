@@ -14,7 +14,7 @@ describe('simulation worker protocol', () => {
     if (!response.ok) throw new Error(response.error);
     expect(Object.keys(response.state.players)).toHaveLength(160279);
     expect(Object.values(response.state.staff).filter((s) => s.clubId !== null)).toHaveLength(6542);
-    expect(response.state.seasons[0].fixtures.filter((f) => !f.isInternational)).toHaveLength(35430);
+    expect(response.state.seasons[0].fixtures.filter((f) => !f.isInternational)).toHaveLength(35494);
     expect(progress.length).toBeGreaterThan(100);
     expect(progress[0]).toMatchObject({ id: 1, type: 'progress', currentStep: 0 });
     expect(progress.at(-1)).toMatchObject({ id: 1, type: 'progress', label: 'World created' });

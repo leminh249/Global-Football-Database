@@ -112,7 +112,7 @@ describe('off-season and season rollover', () => {
     expect(oldSeason.offseasonWeek).toBe(8);
     expect(() => startNextSeason(game)).toThrow(/Start next season is only available/);
 
-    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35430);
+    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35494);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UCL)).toHaveLength(14);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UEL)).toHaveLength(16);
     expect(nextSeason.fixtures.filter((fixture) => fixture.competitionId === UECL)).toHaveLength(16);

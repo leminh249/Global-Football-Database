@@ -72,7 +72,7 @@ describe('full career', () => {
 
     const nextSeason = startNextSeason(game);
     expect(game.seasons.map((season) => season.id)).toEqual([oldSeason.id, nextSeason.id]);
-    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35430);
+    expect(nextSeason.fixtures.filter(f => !f.isInternational)).toHaveLength(35494);
     expect(findMatch(game, oldMatchId)?.season.id).toBe(oldSeason.id);
     // Rollover archives the outgoing season: club timelines are dropped to
     // bound memory, but the match, its score, and its ratings survive.

@@ -5,6 +5,7 @@ const CONFEDERATION_PREFIXES: Record<string, Confederation> = {
   conmebol: 'CONMEBOL',
   concacaf: 'CONCACAF',
   afc: 'AFC',
+  asean: 'AFC',
   caf: 'CAF',
   ofc: 'OFC',
   aff: 'AFC',

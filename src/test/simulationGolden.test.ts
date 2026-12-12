@@ -5,8 +5,8 @@ import type { GameState } from '../domain/types';
 import { createNewGame } from '../sim/generation/world';
 import { advanceWeek } from '../sim/season/advance';
 
-const GOLDEN_HASH = 'e4a43f62fae005f73a0b3fcb5e4d6716a9a43990d52d67232c0ed3196609756b';
-const GOLDEN_BYTES = 135_011_025;
+const GOLDEN_HASH = '6d911c7609f2d172f27e958c9d7797256eb9d3cb697c206ca33c40ac8c1e6009';
+const GOLDEN_BYTES = 135_103_902;
 
 function canonicalSnapshot(game: GameState): string {
   const season = currentSeason(game);

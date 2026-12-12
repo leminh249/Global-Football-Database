@@ -332,6 +332,60 @@ describe('initializeContinentalCompetitions', () => {
       expect(game.seasons[0].competitionClubs[competitionId]).not.toContain(customClub.id);
     }
   });
+
+  it('initializes the ASEAN Club Championship: 16 AFF clubs in an 8-round league phase', () => {
+    const ACC = 'competition:asean-club-championship';
+    const game = makeGameState({
+      clubs: Object.fromEntries(clubs.map((club) => [club.id, club])),
+      competitions: Object.fromEntries(competitions.map((competition) => [competition.id, competition])),
+      seasons: [structuredClone(season)],
+      currentSeasonId: season.id,
+    });
+    const current = game.seasons[0];
+
+    initializeContinentalCompetitions(game, createRng('asean-club-init'));
+
+    expect(game.competitions[ACC]).toMatchObject({ type: 'continental', format: 'continental_league_phase', teamCount: 16 });
+    expect(current.continentalStages[ACC]).toBe('league_phase');
+    const accClubs = current.competitionClubs[ACC] ?? [];
+    expect(accClubs).toHaveLength(16);
+    expect(new Set(accClubs).size).toBe(16);
+    const affCountries = new Set([
+      'country:vie', 'country:tha', 'country:idn', 'country:mas', 'country:sgp',
+      'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru', 'country:tls',
+    ]);
+    const byId = new Map(clubs.map((club) => [club.id, club]));
+    expect(accClubs.every((id) => affCountries.has(byId.get(id)!.countryId))).toBe(true);
+    // One continental competition per club: no overlap with the AFC pyramids.
+    const afcClubs = new Set([
+      ...(current.competitionClubs['competition:afc-champions-league-elite'] ?? []),
+      ...(current.competitionClubs['competition:afc-champions-league-two'] ?? []),
+      ...(current.competitionClubs['competition:afc-challenge-league'] ?? []),
+    ]);
+    expect(accClubs.some((id) => afcClubs.has(id))).toBe(false);
+    const fixtures = current.fixtures.filter((f) => f.competitionId === ACC);
+    expect(fixtures).toHaveLength(64);
+    expect(fixtures.every((f) => f.stage === 'league_phase')).toBe(true);
+    expect(current.standings[ACC]).toHaveLength(16);
+  });
+
+  it('registers the ASEAN Club Championship on legacy saves without it', () => {
+    const ACC = 'competition:asean-club-championship';
+    const legacyCompetitions = Object.fromEntries(
+      competitions.filter((c) => c.id !== ACC).map((c) => [c.id, c]),
+    );
+    const game = makeGameState({
+      clubs: Object.fromEntries(clubs.map((club) => [club.id, club])),
+      competitions: legacyCompetitions,
+      seasons: [structuredClone(season)],
+      currentSeasonId: season.id,
+    });
+
+    initializeContinentalCompetitions(game, createRng('asean-club-legacy'));
+
+    expect(game.competitions[ACC]).toBeDefined();
+    expect(game.seasons[0].competitionClubs[ACC]).toHaveLength(16);
+  });
 });
 
 describe('combined calendar', () => {

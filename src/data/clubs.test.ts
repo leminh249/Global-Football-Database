@@ -19,8 +19,8 @@ const NEW_LEAGUE_PREFIXES = [
 ].map((code) => `club:${code}-`);
 
 describe('club seed data', () => {
-  it('has 665 competitions and 3,271 clubs across 6 confederations', () => {
-    expect(loadCompetitions()).toHaveLength(665);
+  it('has 666 competitions and 3,271 clubs across 6 confederations', () => {
+    expect(loadCompetitions()).toHaveLength(666);
     const clubs = loadClubs();
     expect(clubs).toHaveLength(3271);
     expect(new Set(clubs.map((c) => c.id)).size).toBe(3271);
@@ -49,13 +49,13 @@ describe('club seed data', () => {
 describe('competition seed data', () => {
   const competitions = loadCompetitions();
 
-  it('contains all 665 expected competitions with valid sizes and formats', () => {
-    expect(new Set(competitions.map((c) => c.id)).size).toBe(665);
+  it('contains all 666 expected competitions with valid sizes and formats', () => {
+    expect(new Set(competitions.map((c) => c.id)).size).toBe(666);
     expect(competitions.filter((c) => c.type === 'league' && c.tier === 1)).toHaveLength(211);
     expect(competitions.filter((c) => c.type === 'league' && c.tier === 2)).toHaveLength(106);
     expect(competitions.filter((c) => c.type === 'cup' || c.type === 'domestic_cup')).toHaveLength(211);
     expect(competitions.filter((c) => c.type === 'domestic_super_cup')).toHaveLength(107);
-    expect(competitions.filter((c) => c.type === 'continental')).toHaveLength(18);
+    expect(competitions.filter((c) => c.type === 'continental')).toHaveLength(19);
     expect(competitions.filter((c) => c.type === 'continental_super_cup')).toHaveLength(6);
     expect(competitions.filter((c) => c.type === 'youth')).toHaveLength(6);
     for (const comp of competitions) {
@@ -65,7 +65,7 @@ describe('competition seed data', () => {
     }
   });
 
-  it('has local logo files for all 665 competitions', () => {
+  it('has local logo files for all 666 competitions', () => {
     const manifestCompetitionPaths = new Set(
       Object.keys((manifest as { competitions: Record<string, string> }).competitions),
     );

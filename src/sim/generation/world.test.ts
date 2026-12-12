@@ -394,7 +394,7 @@ describe('createNewGame', () => {
     expect(season.currentWeek).toBe(1);
     expect(season.phase).toBe('regular');
     expect(season.offseasonWeek).toBe(0);
-    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(35430);
+    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(35494);
     expect(season.matches).toEqual({});
     expect(season.transfers).toEqual([]);
     expect(season.freeAgentPlayerIds).toEqual([]);
@@ -416,7 +416,8 @@ describe('createNewGame', () => {
         && row.form.length === 0)).toBe(true);
     }
 
-    expect(Object.keys(season.continentalStages)).toHaveLength(360);
+    expect(Object.keys(season.continentalStages)).toHaveLength(361);
+    expect(season.continentalStages['competition:asean-club-championship']).toBe('league_phase');
     expect(season.continentalStages['competition:uefa-champions-league']).toBe('preliminary');
     expect(season.continentalStages['competition:conmebol-libertadores']).toBe('preliminary');
     expect(season.continentalStages['competition:concacaf-champions-cup']).toBe('preliminary');
@@ -452,7 +453,7 @@ describe('createNewGame', () => {
   it('transitions from qualification to all three 36-team UEFA league phases after Week 2', () => {
     const game = createNewGame('world-seed');
     const season = game.seasons[0];
-    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(35430);
+    expect(season.fixtures.filter((f) => !f.isInternational)).toHaveLength(35494);
     advanceWeek(game);
     advanceWeek(game);
     expect(season.continentalStages['competition:uefa-champions-league']).toBe('league_phase');

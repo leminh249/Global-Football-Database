@@ -230,19 +230,61 @@ describe('season archiving', () => {
     expect(game.staff[coach.id].clubHistory).toHaveLength(1);
   });
 
-  it('keeps international match detail intact', () => {
+  it('keeps World Cup, continental finals, and U-20 finals detail fully intact', () => {
+    const wc = makeCompetition({ id: 'competition:fifa-world-cup', type: 'international_tournament', format: 'world_cup_32' });
+    const asianCup = makeCompetition({ id: 'competition:afc-asian-cup', type: 'international_tournament', format: 'group_knockout' });
+    const u20Wc = makeCompetition({ id: 'competition:fifa-u20-world-cup', type: 'international_u20', format: 'world_cup_48' });
+    const euroU19 = makeCompetition({ id: 'competition:uefa-u19-championship', type: 'international_u20', format: 'group_knockout' });
     const season = makeSeason({
       matches: {
-        'match:nt': makeMatch({
-          id: 'match:nt',
-          homeClubId: 'nt:senior:country:eng',
-          awayClubId: 'nt:senior:country:fra',
-          events: [goalEvent],
-        }),
+        'match:wc': makeMatch({ id: 'match:wc', competitionId: wc.id, homeClubId: 'nt:senior:country:eng', awayClubId: 'nt:senior:country:fra', events: [goalEvent] }),
+        'match:asian': makeMatch({ id: 'match:asian', competitionId: asianCup.id, homeClubId: 'nt:senior:country:jpn', awayClubId: 'nt:senior:country:kor', events: [goalEvent] }),
+        'match:u20wc': makeMatch({ id: 'match:u20wc', competitionId: u20Wc.id, homeClubId: 'nt:u20:country:eng', awayClubId: 'nt:u20:country:fra', events: [goalEvent] }),
+        'match:u19': makeMatch({ id: 'match:u19', competitionId: euroU19.id, homeClubId: 'nt:u20:country:eng', awayClubId: 'nt:u20:country:fra', events: [goalEvent] }),
       },
     });
-    archiveSeasonMatches(stateWith(season), season);
-    expect(season.matches['match:nt'].events).toEqual([goalEvent]);
+    const game = makeGameState({
+      competitions: { [wc.id]: wc, [asianCup.id]: asianCup, [u20Wc.id]: u20Wc, [euroU19.id]: euroU19 },
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+    archiveSeasonMatches(game, season);
+    for (const id of ['match:wc', 'match:asian', 'match:u20wc', 'match:u19']) {
+      expect(season.matches[id].events).toEqual([goalEvent]);
+    }
+  });
+
+  it('stubs past qualifier, Nations League, friendly, and regional matches: events cleared, ratings and lineups kept', () => {
+    const wcq = makeCompetition({ id: 'competition:wcq-uefa', type: 'international_qualifier', format: 'wc_qualifier' });
+    const nationsLeague = makeCompetition({ id: 'competition:uefa-nations-league', type: 'international_nations_league', format: 'nations_league' });
+    const friendly = makeCompetition({ id: 'competition:international-friendlies', type: 'international_friendly', format: 'international_friendly' });
+    const regional = makeCompetition({ id: 'competition:aff-championship', type: 'international_regional', format: 'group_knockout' });
+    const u20q = makeCompetition({ id: 'competition:u20q-uefa', type: 'international_u20', format: 'u20_qualifier' });
+    const u20Friendly = makeCompetition({ id: 'competition:u20-international-friendlies', type: 'international_u20', format: 'international_friendly' });
+    const comps = [wcq, nationsLeague, friendly, regional, u20q, u20Friendly];
+    const season = makeSeason({
+      matches: Object.fromEntries(comps.map((comp) => [`match:${comp.id}`, makeMatch({
+        id: `match:${comp.id}`,
+        competitionId: comp.id,
+        homeClubId: 'nt:senior:country:eng',
+        awayClubId: 'nt:senior:country:fra',
+        events: [goalEvent],
+      })])),
+    });
+    const game = makeGameState({
+      competitions: Object.fromEntries(comps.map((comp) => [comp.id, comp])),
+      seasons: [season],
+      currentSeasonId: season.id,
+    });
+    archiveSeasonMatches(game, season);
+    for (const comp of comps) {
+      const match = season.matches[`match:${comp.id}`];
+      expect(match, comp.id).toBeDefined();
+      expect(match.events).toEqual([]);
+      expect(match.playerRatings).toEqual({ 'player:eng-001': 7.4 });
+      expect(match.homeLineup.starters).toHaveLength(11);
+      expect(match.homeScore).toBe(2);
+    }
   });
 
   it('archives only non-current seasons', () => {

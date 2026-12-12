@@ -3,6 +3,7 @@ import type {
   ClubId,
   Competition,
   CompetitionId,
+  CountryId,
   Fixture,
   GameState,
   Season,
@@ -10,6 +11,7 @@ import type {
   Standing,
 } from '../../domain/types';
 import { SANCTIONED_COUNTRIES } from '../../domain/constants';
+import { getMatchWinner } from '../match/knockout';
 import type { Rng } from '../rng';
 import { getEuropeanDate } from './calendar';
 import { buildRankedSlotTable, computeConfederationCoefficientTable } from './coefficients';
@@ -949,6 +951,147 @@ function createZeroStandings(competitionId: CompetitionId, clubIds: readonly Clu
   }));
 }
 
+export const ASEAN_CLUB_CHAMPIONSHIP_ID: CompetitionId = 'competition:asean-club-championship';
+
+/** Shopee Cup berths per ASEAN league (Wikipedia 2024–25/2025–26 allocation). */
+const ASEAN_CLUB_SLOTS: Readonly<Record<CompetitionId, number>> = {
+  'competition:tha-thai-league-1': 2,
+  'competition:vie-v-league-1': 2,
+  'competition:mas-super-league': 2,
+  'competition:sgp-premier-league': 2,
+  'competition:idn-liga-1': 2,
+  'competition:phi-pfl': 2,
+  'competition:cam-premier-league': 1,
+  'competition:bru-super-league': 1,
+  'competition:lao-league-1': 1,
+  'competition:mya-m-league': 1,
+};
+
+const AFF_COUNTRY_IDS: readonly CountryId[] = [
+  'country:tha', 'country:vie', 'country:mas', 'country:sgp', 'country:idn',
+  'country:phi', 'country:mya', 'country:cam', 'country:lao', 'country:bru', 'country:tls',
+];
+
+const ASEAN_CLUB_COMPETITION: Competition = {
+  id: ASEAN_CLUB_CHAMPIONSHIP_ID,
+  name: 'ASEAN Club Championship',
+  shortName: 'Shopee Cup',
+  type: 'continental',
+  countryId: null,
+  tier: null,
+  logo: '/assets/competitions/asean-club-championship.svg',
+  teamCount: 16,
+  format: 'continental_league_phase',
+};
+
+function previousAseanChampion(previousSeason?: Season): ClubId | null {
+  if (!previousSeason) return null;
+  const final = previousSeason.fixtures.find(
+    (f) => f.competitionId === ASEAN_CLUB_CHAMPIONSHIP_ID && f.stage === 'final' && f.matchId,
+  );
+  const match = final?.matchId ? previousSeason.matches[final.matchId] : undefined;
+  return match ? getMatchWinner(match) : null;
+}
+
+/**
+ * Runs the ASEAN Club Championship (Shopee Cup) as a 16-club continental
+ * league phase through the shared continental progression. Clubs already
+ * selected into the AFC pyramids are excluded, keeping the one-continental-
+ * competition-per-club invariant (and therefore the shared calendar) intact.
+ * On legacy saves the competition is registered here, so it first appears at
+ * the next season initialization without any schema change.
+ */
+function initializeAseanClubChampionship(
+  state: GameState,
+  rng: Rng,
+  previousSeason?: Season,
+): void {
+  if (!state.competitions[ASEAN_CLUB_CHAMPIONSHIP_ID]) {
+    state.competitions[ASEAN_CLUB_CHAMPIONSHIP_ID] = { ...ASEAN_CLUB_COMPETITION };
+  }
+  const season = state.seasons.find((candidate) => candidate.id === state.currentSeasonId);
+  if (!season || season.competitionClubs[ASEAN_CLUB_CHAMPIONSHIP_ID]?.length) return;
+  if (season.fixtures.some((f) => f.competitionId === ASEAN_CLUB_CHAMPIONSHIP_ID)) return;
+
+  const afcSelected = new Set<ClubId>([
+    ...(season.competitionClubs['competition:afc-champions-league-elite'] ?? []),
+    ...(season.competitionClubs['competition:afc-champions-league-two'] ?? []),
+    ...(season.competitionClubs['competition:afc-challenge-league'] ?? []),
+  ]);
+  const eligible = Object.values(state.clubs).filter((club) => (
+    club.tier === 1
+    && !SANCTIONED_COUNTRIES.has(club.countryId)
+    && !isCustomLeagueClub(club, state.competitions)
+    && !afcSelected.has(club.id)
+  ));
+  const byId = new Map(eligible.map((club) => [club.id, club]));
+
+  const rankedForLeague = (leagueId: CompetitionId): Club[] => {
+    const rankPos = new Map(previousRanking(leagueId, season, previousSeason).map((id, i) => [id, i]));
+    return eligible
+      .filter((club) => club.competitionId === leagueId)
+      .sort((a, b) => {
+        const aRank = rankPos.get(a.id);
+        const bRank = rankPos.get(b.id);
+        if (aRank !== undefined || bRank !== undefined) {
+          if (aRank === undefined) return 1;
+          if (bRank === undefined) return -1;
+          if (aRank !== bRank) return aRank - bRank;
+        }
+        return b.reputation - a.reputation || a.name.localeCompare(b.name);
+      });
+  };
+
+  const selected: ClubId[] = [];
+  const seen = new Set<ClubId>();
+  const push = (club: Club | undefined) => {
+    if (!club || seen.has(club.id)) return;
+    seen.add(club.id);
+    selected.push(club.id);
+  };
+
+  const champion = previousAseanChampion(previousSeason);
+  if (champion) push(byId.get(champion));
+
+  for (const [leagueId, slots] of Object.entries(ASEAN_CLUB_SLOTS) as Array<[CompetitionId, number]>) {
+    let taken = selected.filter((id) => byId.get(id)?.competitionId === leagueId).length;
+    for (const club of rankedForLeague(leagueId)) {
+      if (taken >= slots) break;
+      if (!seen.has(club.id)) taken += 1;
+      push(club);
+    }
+  }
+
+  if (selected.length < 16) {
+    const affSet = new Set<CountryId>(AFF_COUNTRY_IDS);
+    const fill = eligible
+      .filter((club) => affSet.has(club.countryId))
+      .sort((a, b) => b.reputation - a.reputation || a.name.localeCompare(b.name));
+    for (const club of fill) {
+      if (selected.length >= 16) break;
+      push(club);
+    }
+  }
+  if (selected.length !== 16) return;
+
+  try {
+    const { fixtures, standings } = generateContinentalLeaguePhase({
+      competitionId: ASEAN_CLUB_CHAMPIONSHIP_ID,
+      clubIds: selected,
+      clubs: state.clubs,
+      seasonId: season.id,
+      seasonYear: season.year,
+      rng,
+    });
+    season.competitionClubs[ASEAN_CLUB_CHAMPIONSHIP_ID] = selected;
+    season.standings[ASEAN_CLUB_CHAMPIONSHIP_ID] = standings;
+    season.fixtures.push(...fixtures);
+    season.continentalStages[ASEAN_CLUB_CHAMPIONSHIP_ID] = 'league_phase';
+  } catch {
+    // Undrawable field (e.g. too many clubs from one league): skip this season.
+  }
+}
+
 export function initializeContinentalCompetitions(
   state: GameState,
   rng: Rng,
@@ -1056,5 +1199,6 @@ export function initializeContinentalCompetitions(
     season.continentalStages[config.c2] = 'preliminary';
     season.continentalStages[config.c3] = 'preliminary';
   }
+  initializeAseanClubChampionship(state, rng, previousSeason);
   return state;
 }

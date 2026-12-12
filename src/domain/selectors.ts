@@ -81,10 +81,12 @@ export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
  * scores); continental matches and cup finals stay as stubs with scores,
  * penalties, lineups, ratings, and stats because coefficients, CWC/supercup
  * seeding, and achievement indexes read them for past seasons — only their
- * timelines go. International matches and FIFA Club World Cup matches stay
- * intact (few per season — CWC is 63 matches every 4 years; NT indexes derive
- * goals and honors from their events, and CWC editions are kept as complete
- * historical records: lineups, timelines, stats, and ratings).
+ * timelines go. National-team matches of the World Cup, the U-20 World Cup,
+ * and the six senior/U-20 continental championships stay intact; every other
+ * international match (qualifiers, Nations Leagues, friendlies, regional
+ * cups) is stubbed the same way so a long career cannot grow without bound.
+ * FIFA Club World Cup matches also stay intact (63 matches every 4 years,
+ * kept as complete historical records: lineups, timelines, stats, ratings).
  */
 export function archiveSeasonMatches(state: GameState, season: Season): void {
   const finalMatchIds = new Set<string>();
@@ -96,8 +98,18 @@ export function archiveSeasonMatches(state: GameState, season: Season): void {
   const kept: Season['matches'] = {};
   for (const id in season.matches) {
     const match = season.matches[id];
-    const type = state.competitions[match.competitionId]?.type;
-    if (isNationalTeamId(match.homeClubId) || isNationalTeamId(match.awayClubId) || type === 'club_world_cup') {
+    const competition = state.competitions[match.competitionId];
+    const type = competition?.type;
+    if (type === 'club_world_cup') {
+      kept[id] = match;
+      continue;
+    }
+    if (isNationalTeamId(match.homeClubId) || isNationalTeamId(match.awayClubId)) {
+      const keepTimeline = type === 'international_tournament'
+        || (type === 'international_u20'
+          && competition?.format !== 'u20_qualifier'
+          && competition?.format !== 'international_friendly');
+      if (!keepTimeline) match.events = [];
       kept[id] = match;
       continue;
     }
