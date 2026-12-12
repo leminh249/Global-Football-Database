@@ -85,8 +85,9 @@ export function getSeason(state: GameState, seasonId: SeasonId): Season | null {
  * and the six senior/U-20 continental championships stay intact; every other
  * international match (qualifiers, Nations Leagues, friendlies, regional
  * cups) is stubbed the same way so a long career cannot grow without bound —
- * except goal events, which stay so top scorers and Team-of-the-Tournament
- * tallies remain derivable for past seasons.
+ * except goals, cards, substitutions, and injuries, which stay so past
+ * matches remain reviewable and top scorers / Team-of-the-Tournament tallies
+ * remain derivable for past seasons.
  * FIFA Club World Cup matches also stay intact (63 matches every 4 years,
  * kept as complete historical records: lineups, timelines, stats, ratings).
  */
@@ -112,11 +113,15 @@ export function archiveSeasonMatches(state: GameState, season: Season): void {
           && competition?.format !== 'u20_qualifier'
           && competition?.format !== 'international_friendly');
       if (!keepTimeline) {
-        // Keep goal events so top scorers, assists, and Team-of-the-Tournament
-        // tallies stay derivable for past seasons; the rest of the timeline goes.
-        match.events = match.events.filter(
-          (event) => event.type === 'goal' || event.type === 'penalty_goal',
-        );
+        // Keep goals (so top scorers, assists, and Team-of-the-Tournament
+        // tallies stay derivable), cards, substitutions, and injuries so past
+        // matches stay reviewable; VAR/marker/miss events are dropped.
+        const keepTypes = new Set([
+          'goal', 'own_goal', 'penalty_goal', 'penalty_shootout_goal',
+          'yellow_card', 'second_yellow', 'red_card',
+          'substitution', 'injury',
+        ]);
+        match.events = match.events.filter((event) => keepTypes.has(event.type));
       }
       kept[id] = match;
       continue;

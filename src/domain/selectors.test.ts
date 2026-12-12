@@ -254,7 +254,7 @@ describe('season archiving', () => {
     }
   });
 
-  it('stubs past qualifier, Nations League, friendly, and regional matches: timeline cleared except goals, ratings and lineups kept', () => {
+  it('stubs past qualifier, Nations League, friendly, and regional matches: goals/cards/subs/injuries kept, other timeline events cleared, ratings and lineups kept', () => {
     const wcq = makeCompetition({ id: 'competition:wcq-uefa', type: 'international_qualifier', format: 'wc_qualifier' });
     const nationsLeague = makeCompetition({ id: 'competition:uefa-nations-league', type: 'international_nations_league', format: 'nations_league' });
     const friendly = makeCompetition({ id: 'competition:international-friendlies', type: 'international_friendly', format: 'international_friendly' });
@@ -263,14 +263,17 @@ describe('season archiving', () => {
     const u20Friendly = makeCompetition({ id: 'competition:u20-international-friendlies', type: 'international_u20', format: 'international_friendly' });
     const comps = [wcq, nationsLeague, friendly, regional, u20q, u20Friendly];
     const cardEvent = { id: 'event:card', minute: 55, type: 'yellow_card' as const, playerId: 'player:eng-001' };
+    const redEvent = { id: 'event:red', minute: 80, type: 'red_card' as const, playerId: 'player:eng-003' };
     const subEvent = { id: 'event:sub', minute: 70, type: 'substitution' as const, playerId: 'player:eng-001', relatedPlayerId: 'player:eng-002' };
+    const injuryEvent = { id: 'event:injury', minute: 33, type: 'injury' as const, playerId: 'player:eng-004' };
+    const varEvent = { id: 'event:var', minute: 41, type: 'var_goal_awarded' as const, playerId: 'player:eng-001' };
     const season = makeSeason({
       matches: Object.fromEntries(comps.map((comp) => [`match:${comp.id}`, makeMatch({
         id: `match:${comp.id}`,
         competitionId: comp.id,
         homeClubId: 'nt:senior:country:eng',
         awayClubId: 'nt:senior:country:fra',
-        events: [goalEvent, cardEvent, subEvent],
+        events: [goalEvent, cardEvent, injuryEvent, subEvent, varEvent, redEvent],
       })])),
     });
     const game = makeGameState({
@@ -282,9 +285,10 @@ describe('season archiving', () => {
     for (const comp of comps) {
       const match = season.matches[`match:${comp.id}`];
       expect(match, comp.id).toBeDefined();
-      // Goal events survive so top-scorer and Team-of-the-Tournament tallies
-      // stay derivable; every other timeline event is dropped.
-      expect(match.events).toEqual([goalEvent]);
+      // Goals (with assists), cards, substitutions, and injuries survive so
+      // past matches stay reviewable and scorer/TOT tallies stay derivable;
+      // VAR and other timeline events are dropped.
+      expect(match.events).toEqual([goalEvent, cardEvent, injuryEvent, subEvent, redEvent]);
       expect(match.playerRatings).toEqual({ 'player:eng-001': 7.4 });
       expect(match.homeLineup.starters).toHaveLength(11);
       expect(match.homeScore).toBe(2);
