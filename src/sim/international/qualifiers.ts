@@ -119,6 +119,27 @@ export function selectWorldCupHosts(
   const active = getActiveSeniorTeams(state);
   if (active.length === 0) return [];
 
+  // The 2025/26 World Cup (2026) is co-hosted by New Zealand and Australia;
+  // later editions keep the random rotation below. Custom/synthetic worlds
+  // missing either fixed host fall through to the rotation.
+  if (targetWorldCupYear === 2026) {
+    const fixed = (['country:nzl', 'country:aus'] as const)
+      .map((countryId) => active.find((team) => team.countryId === countryId))
+      .filter((team): team is NationalTeam => Boolean(team));
+    if (fixed.length === 2) {
+      const hosts = fixed.map((team) => team.id);
+      if (state.internationalCycle) {
+        const primaryConf = getPrimaryHostConfederation(state, hosts);
+        const primaryIdx = primaryConf ? CONFEDERATIONS.indexOf(primaryConf) : -1;
+        if (primaryIdx >= 0) state.internationalCycle.lastHostConfederationIndex = primaryIdx;
+        state.internationalCycle.targetWorldCupYear = targetWorldCupYear;
+        state.internationalCycle.worldCupHostId = hosts[0] ?? null;
+        state.internationalCycle.worldCupHostIds = hosts;
+      }
+      return hosts;
+    }
+  }
+
   const lastIdx = state.internationalCycle?.lastHostConfederationIndex ?? -1;
   const isFreshSave = lastIdx < 0;
   // A fresh save opens outside UEFA so Europe is not the default host every time.

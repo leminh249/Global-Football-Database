@@ -150,23 +150,10 @@ export function createSimulationHandler(
               if (isNowOffseason && !includeOffseason) {
                 break;
               }
-              // The transfer window is part of the path to week 34, not a
-              // stopping point. Run it without spending regular-season weeks
-              // when the batch still has weeks left to simulate.
-              if (isNowMidseason && step < targetWeeks) {
-                while (currentSeason(state).phase === 'midseason') {
-                  const windowWeek = currentSeason(state).midseasonWeek + 1;
-                  advanceMidseasonWeek(state);
-                  postProgress?.({
-                    id: request.id,
-                    type: 'progress',
-                    currentStep: step,
-                    totalSteps: targetWeeks,
-                    currentWeek: 17 + windowWeek,
-                    phase: 'midseason',
-                    label: `Mid-season week ${windowWeek}/4`,
-                  });
-                }
+              // Week 18 is reachable only after the player finishes the
+              // mid-season window explicitly, so batches stop at the boundary.
+              if (isNowMidseason) {
+                break;
               }
             } else if (season.phase === 'midseason') {
               if (season.midseasonWeek >= 4) {

@@ -125,7 +125,7 @@ describe('simulation worker protocol', () => {
     expect(advanced.currentWeek).toBe(17);
   }, 60_000);
 
-  it('carries a batch through the mid-season window to week 34 instead of stopping at week 17', () => {
+  it('stops a batch at the mid-season window instead of carrying through to week 18', () => {
     const handle = createSimulationHandler();
     const created = handle({ id: 1, type: 'new-game', seed: 'worker-midseason-batch' });
     if (!created.ok) throw new Error(created.error);
@@ -136,9 +136,10 @@ describe('simulation worker protocol', () => {
     expect(response.ok).toBe(true);
     if (!response.ok) throw new Error(response.error);
     const season = response.state.seasons[0];
-    expect(season.phase).toBe('offseason');
-    expect(season.currentWeek).toBe(34);
-    expect(season.transfers.some((transfer) => transfer.window === 'midseason')).toBe(true);
+    expect(season.phase).toBe('midseason');
+    expect(season.midseasonWeek).toBe(0);
+    expect(season.currentWeek).toBe(17);
+    expect(season.transfers.some((transfer) => transfer.window === 'midseason')).toBe(false);
   }, 300_000);
 
   it('stops at the mid-season window when the batch budget ends at week 17', () => {

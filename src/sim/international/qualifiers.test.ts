@@ -234,6 +234,49 @@ describe('sim/international/qualifiers & friendlies', () => {
     expect(hosts).toEqual(['nt:senior:country:bra']);
   });
 
+  it('hosts the 2025/26 World Cup (2026) in New Zealand and Australia by default', () => {
+    for (const seed of ['wc2026-a', 'wc2026-b']) {
+      const state = makeQualifiersState(2025);
+      state.internationalCycle = {
+        targetWorldCupYear: 2026,
+        worldCupHostId: null,
+        worldCupHostIds: [],
+        lastHostConfederationIndex: -1,
+        qualifierStandings: {},
+        qualifierGroups: {},
+        playoffParticipants: [],
+        playoffWinners: [],
+        completedTournaments: {},
+      };
+
+      const hosts = selectWorldCupHosts(state, 2026, createRng(seed));
+
+      expect(hosts, seed).toEqual(['nt:senior:country:nzl', 'nt:senior:country:aus']);
+      expect(getWorldCupHostIds(state)).toEqual(['nt:senior:country:nzl', 'nt:senior:country:aus']);
+    }
+  });
+
+  it('keeps the random host rotation for World Cups after 2026', () => {
+    const state = makeQualifiersState(2025);
+    const kept = new Set(['nt:senior:country:ven', 'nt:senior:country:bra']);
+    for (const team of Object.values(state.nationalTeams!)) {
+      if (team.tier === 'senior') team.active = kept.has(team.id);
+    }
+    state.internationalCycle = {
+      targetWorldCupYear: 2030,
+      worldCupHostId: null,
+      worldCupHostIds: [],
+      lastHostConfederationIndex: 0, // next rotation is CONMEBOL
+      qualifierStandings: {},
+      qualifierGroups: {},
+      playoffParticipants: [],
+      playoffWinners: [],
+      completedTournaments: {},
+    };
+
+    expect(selectWorldCupHosts(state, 2030, createRng('host-2030'))).toEqual(['nt:senior:country:bra']);
+  });
+
   it('starts a fresh World Cup cycle outside UEFA', () => {
     for (const seed of ['fresh-a', 'fresh-b', 'fresh-c']) {
       const state = makeQualifiersState(2025);

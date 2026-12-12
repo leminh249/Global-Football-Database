@@ -458,6 +458,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       try {
         const client = await getSimulationClient();
         while (consumed < targetWeeks) {
+          const phaseBeforeChunk = currentSeason(latest).phase;
           const chunkWeeks = Math.min(SIMULATE_CHUNK_WEEKS, targetWeeks - consumed);
           let chunkConsumed = 0;
           const response = await client.request(
@@ -498,6 +499,10 @@ export const useCareerStore = create<CareerStore>((set, get) => {
           // The worker stops short only at a phase boundary the caller did
           // not ask to cross; a single-shot request would stop there too.
           if (chunkConsumed < chunkWeeks) break;
+          // Never continue a chunked batch across the mid-season window:
+          // entering it (or finishing it) ends this simulate request, so
+          // week 18 waits for an explicit advance after the window.
+          if (phaseBeforeChunk === 'midseason' || currentSeason(next).phase === 'midseason') break;
         }
         set({ status: 'ready', simulationProgress: null, error: null });
       } catch (error) {
