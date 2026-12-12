@@ -31,6 +31,7 @@ export function getMatchImportanceWeight(
   stage: FixtureStage | null,
   isWorldCup = false,
 ): number {
+  if (competitionType === 'international_u20') return 0;
   if (competitionType === 'international_friendly') return 10;
   const isKnockout = stage !== null && (KNOCKOUT_STAGES.has(stage) || stage === 'playoff');
   if (competitionType === 'international_nations_league') {
@@ -115,6 +116,8 @@ export function updateFifaRankingsForMatch(
   stage: FixtureStage | null,
   isWorldCup = false,
 ): void {
+  // U20 matches never count toward FIFA rankings, whatever the teams' ids.
+  if (competitionType === 'international_u20') return;
   const nationalTeams = state.nationalTeams;
   if (!nationalTeams) return;
   const home = nationalTeams[homeId];

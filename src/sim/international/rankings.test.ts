@@ -60,6 +60,37 @@ describe('sim/international/rankings', () => {
     expect(getMatchImportanceWeight('international_tournament', 'quarter_final', false)).toBe(40);
     expect(getMatchImportanceWeight('international_tournament', 'group_stage', true)).toBe(50);
     expect(getMatchImportanceWeight('international_tournament', 'final', true)).toBe(60);
+    expect(getMatchImportanceWeight('international_u20', 'group_stage')).toBe(0);
+    expect(getMatchImportanceWeight('international_u20', 'final')).toBe(0);
+  });
+
+  it('never moves FIFA points for U20 competition types, even between senior teams', () => {
+    const c1 = makeCountry('country:aaa', 'Team A', 1);
+    const c2 = makeCountry('country:bbb', 'Team B', 2);
+    const nt1 = makeNt('country:aaa', 1, 1500);
+    const nt2 = makeNt('country:bbb', 2, 1495);
+    const state = {
+      countries: { [c1.id]: c1, [c2.id]: c2 },
+      nationalTeams: { [nt1.id]: nt1, [nt2.id]: nt2 },
+    } as unknown as GameState;
+
+    updateFifaRankingsForMatch(
+      state,
+      nt1.id,
+      nt2.id,
+      0,
+      5,
+      null,
+      null,
+      'international_u20',
+      'group_stage',
+      false,
+    );
+
+    expect(state.nationalTeams![nt1.id].fifaPoints).toBe(1500);
+    expect(state.nationalTeams![nt2.id].fifaPoints).toBe(1495);
+    expect(state.nationalTeams![nt1.id].fifaRank).toBe(1);
+    expect(state.nationalTeams![nt2.id].fifaRank).toBe(2);
   });
 
   it('awards more points to underdog beating favorite and protects knockout losers', () => {
