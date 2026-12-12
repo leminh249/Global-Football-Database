@@ -336,6 +336,46 @@ describe('sim/international/venues merged major stadiums & stage-aware allocatio
     expect(neutral!.venueStadium).toBe(mexMain.stadium);
   });
 
+  it('puts the opening match at the first host main stadium even when it has no marquee stadium (NZL + AUS)', () => {
+    const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
+    const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
+    const nzl = nationalTeam({ id: 'nt:senior:country:nzl', countryId: 'country:nzl' });
+    const aus = nationalTeam({ id: 'nt:senior:country:aus', countryId: 'country:aus' });
+    const state = makeGameState({
+      countries,
+      clubs,
+      nationalTeams: { [nzl.id]: nzl, [aus.id]: aus },
+    });
+    const wcPoolOpts = {
+      venuePoolMin: 8,
+      venuePoolMax: 12,
+      baseMatchMinCapacity: 40_000,
+      minStadiumsPerCoHost: 1,
+    };
+    const coHosts = [nzl.id, aus.id];
+    const pool = selectTournamentVenuePool(state, coHosts, wcPoolOpts);
+    const nzlMain = pool.find((v) => v.hostId === nzl.id)!;
+    expect(nzlMain.capacity).toBeLessThan(75_000);
+    const baseOptions = {
+      stage: 'group_stage' as const,
+      isOpeningMatch: true,
+      fixtureIndex: 0,
+      poolOptions: wcPoolOpts,
+      marqueeMinCapacity: 75_000,
+      semiFinalMinCapacity: 60_000,
+    };
+
+    const nzlPlays = pickFixtureVenue(state, coHosts, nzl.id, 'nt:senior:country:bra', createRng('open-nzl'), baseOptions);
+    expect(nzlPlays).not.toBeNull();
+    expect(nzlPlays!.venueHostId).toBe(nzl.id);
+    expect(nzlPlays!.venueStadium).toBe(nzlMain.stadium);
+
+    const ausPlays = pickFixtureVenue(state, coHosts, aus.id, 'nt:senior:country:bra', createRng('open-aus'), baseOptions);
+    expect(ausPlays).not.toBeNull();
+    expect(ausPlays!.venueHostId).toBe(nzl.id);
+    expect(ausPlays!.venueStadium).toBe(nzlMain.stadium);
+  });
+
   it('deduplicates Spain Estadio Gran Canaria and New Caledonia Stade Numa-Daly Magenta against club data', () => {
     const countries = Object.fromEntries(loadCountries().map((c) => [c.id, c]));
     const clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));

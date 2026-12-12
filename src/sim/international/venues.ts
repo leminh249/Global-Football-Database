@@ -305,10 +305,12 @@ export function pickFixtureVenue(
     const marquee = pool.filter((v) => v.capacity >= minCap);
     const candidates = marquee.length > 0 ? marquee : pool.slice(0, Math.min(2, pool.length));
     if (options.isOpeningMatch) {
-      // The opener always belongs to the first host's main stadium; only fall
-      // back to a playing host when the first host has no marquee venue.
-      const firstHostMarquee = candidates.filter((v) => v.hostId === hosts[0]);
-      if (firstHostMarquee.length > 0) return toResult(firstHostMarquee[0]);
+      // The opener always belongs to the first host's main stadium (its
+      // largest pool venue), even when that stadium is below the marquee
+      // threshold — e.g. New Zealand co-hosting with Australia opens at Eden
+      // Park, not the MCG. Only fall back when the first host has no venue.
+      const firstHostVenues = pool.filter((v) => v.hostId === hosts[0]);
+      if (firstHostVenues.length > 0) return toResult(firstHostVenues[0]);
       if (playingHost) {
         const hostMarquee = candidates.filter((v) => v.hostId === playingHost);
         if (hostMarquee.length > 0) return toResult(hostMarquee[0]);
