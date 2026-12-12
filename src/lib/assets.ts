@@ -1,7 +1,15 @@
 import type { Club, Competition } from '../domain/types';
 
+/** Flags flagcdn does not carry in the wanted variant, bundled locally. */
+const BUNDLED_FLAG_URLS: Readonly<Record<string, string>> = {
+  // Peru state flag: national coat of arms centered on the triband.
+  pe: '/assets/flags/pe-state-flag.svg',
+  // Chinese Taipei sports flag: plum blossom on a white field.
+  tw: '/assets/flags/chinese-taipei.svg',
+};
+
 export function getFlagUrl(flagCode: string, width: 20 | 40 | 80 | 160 = 80): string {
-  return `https://flagcdn.com/w${width}/${flagCode}.png`;
+  return BUNDLED_FLAG_URLS[flagCode] ?? `https://flagcdn.com/w${width}/${flagCode}.png`;
 }
 
 export function getClubLogoSrc(club: Pick<Club, 'logo'>): string | null {

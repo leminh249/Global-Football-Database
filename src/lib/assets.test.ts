@@ -11,6 +11,17 @@ describe('asset URLs', () => {
     expect(getFlagUrl('bra', 40)).toBe('https://flagcdn.com/w40/bra.png');
   });
 
+  it('serves bundled state variants for Peru (coat of arms) and Chinese Taipei (white field)', () => {
+    expect(getFlagUrl('pe')).toBe('/assets/flags/pe-state-flag.svg');
+    expect(getFlagUrl('tw')).toBe('/assets/flags/chinese-taipei.svg');
+    for (const bundled of ['pe-state-flag.svg', 'chinese-taipei.svg']) {
+      const path = resolve('public/assets/flags', bundled);
+      expect(existsSync(path), bundled).toBe(true);
+      expect(statSync(path).size).toBeGreaterThan(1000);
+      expect(readFileSync(path, 'utf8')).toContain('<svg');
+    }
+  });
+
   it('returns local logos or null', () => {
     expect(getClubLogoSrc({ logo: '/assets/clubs/eng-arsenal.png' })).toBe('/assets/clubs/eng-arsenal.png');
     expect(getClubLogoSrc({ logo: null })).toBeNull();
