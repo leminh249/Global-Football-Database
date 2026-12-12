@@ -12,6 +12,8 @@ export type SimulationCommand =
       type: 'simulate-weeks';
       weeks: number;
       includeOffseason?: boolean;
+      /** Run through the mid-season window instead of stopping at week 17 (Full season preset). */
+      crossMidseason?: boolean;
       state?: GameState;
     };
 

@@ -96,7 +96,7 @@ describe('TopBar and SimulationBar', () => {
     render(<SimulationBar />);
 
     fireEvent.click(screen.getByRole('button', { name: /simulate transfer week/i }));
-    expect(simulateWeeksMock).toHaveBeenCalledWith(1, false);
+    expect(simulateWeeksMock).toHaveBeenCalledWith(1, false, false);
     expect(screen.queryByLabelText(/include off-season/i)).not.toBeInTheDocument();
   });
 
@@ -122,7 +122,7 @@ describe('TopBar and SimulationBar', () => {
     const simulateBtn = screen.getByRole('button', { name: /simulate 3 weeks/i });
     fireEvent.click(simulateBtn);
 
-    expect(simulateWeeksMock).toHaveBeenCalledWith(3, false);
+    expect(simulateWeeksMock).toHaveBeenCalledWith(3, false, false);
   });
 
   it('calculates remaining regular weeks when clicking "Through week 34"', () => {
@@ -164,7 +164,26 @@ describe('TopBar and SimulationBar', () => {
     const simulateBtn = screen.getByRole('button', { name: /simulate 23 weeks/i });
     fireEvent.click(simulateBtn);
 
-    expect(simulateWeeksMock).toHaveBeenCalledWith(23, true);
+    expect(simulateWeeksMock).toHaveBeenCalledWith(23, true, true);
+  });
+
+  it('simulates into the mid-season window when clicking "To mid-season"', () => {
+    const season = makeSeason({ currentWeek: 10, phase: 'regular' });
+    useCareerStore.setState({
+      career: makeGameState({ seasons: [season], currentSeasonId: season.id }),
+      status: 'ready',
+    });
+
+    render(<SimulationBar />);
+
+    fireEvent.click(screen.getByRole('button', { name: /to mid-season/i }));
+
+    const input = screen.getByLabelText(/^weeks$/i);
+    // 17 - 10 + 1 = 8 weeks to play week 17 and stop at the window
+    expect(input).toHaveValue(8);
+
+    fireEvent.click(screen.getByRole('button', { name: /simulate 8 weeks/i }));
+    expect(simulateWeeksMock).toHaveBeenCalledWith(8, false, false);
   });
 
   it('shows progress label and progress bar when simulation is in progress', () => {

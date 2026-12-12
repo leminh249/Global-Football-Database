@@ -65,6 +65,10 @@ export function SimulationBar() {
   const fullSeason = remainingRegular + OFFSEASON_WEEKS;
   const maxWeeks = isOffseason ? remainingOffseason : isMidseason ? remainingMidseason : 42;
   const activeWeeks = Math.min(Math.max(1, weeksInput), maxWeeks);
+  const weeksToMidseason = Math.max(1, 17 - season.currentWeek + 1);
+  // The Full season preset runs straight through the mid-season window;
+  // every other batch stops at week 17 for the player to work the window.
+  const crossMidseason = !isOffseason && !isMidseason && includeOffseason && activeWeeks === fullSeason;
 
   const updateWeeks = (next: number) => {
     const clamped = Math.max(1, Math.min(maxWeeks, next));
@@ -188,6 +192,19 @@ export function SimulationBar() {
                 >
                   Through week 34
                 </button>
+                {!isMidseason && season.currentWeek <= 17 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWeeksInput(weeksToMidseason);
+                      setIncludeOffseason(false);
+                    }}
+                    disabled={simulating}
+                    className={presetButtonClass(activeWeeks === weeksToMidseason && !includeOffseason && weeksToMidseason > 1)}
+                  >
+                    To mid-season
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
@@ -221,7 +238,7 @@ export function SimulationBar() {
           ) : null}
 
           <Button
-            onClick={() => void simulateWeeks(activeWeeks, isOffseason ? true : isMidseason ? false : includeOffseason)}
+            onClick={() => void simulateWeeks(activeWeeks, isOffseason ? true : isMidseason ? false : includeOffseason, crossMidseason)}
             disabled={status !== 'ready'}
             loading={simulating}
             className="h-10 w-full sm:h-9 sm:w-auto sm:min-w-[10.5rem]"

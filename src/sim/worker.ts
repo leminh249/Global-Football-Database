@@ -111,6 +111,7 @@ export function createSimulationHandler(
           heldState = state;
           const requestedWeeks = Math.max(1, Math.floor(request.weeks));
           const includeOffseason = Boolean(request.includeOffseason);
+          const crossMidseason = Boolean(request.crossMidseason);
           const initialSeason = currentSeason(state);
 
           let maxSteps = requestedWeeks;
@@ -118,7 +119,11 @@ export function createSimulationHandler(
             const remRegular = Math.max(1, 34 - initialSeason.currentWeek + 1);
             maxSteps = includeOffseason ? remRegular + 8 : remRegular;
           } else if (initialSeason.phase === 'midseason') {
-            maxSteps = Math.max(1, 4 - initialSeason.midseasonWeek);
+            // Crossing batches treat the window as free and continue into the
+            // regular weeks that follow it (weeks 18-34 from week 18).
+            maxSteps = crossMidseason
+              ? 17 + (includeOffseason ? 8 : 0)
+              : Math.max(1, 4 - initialSeason.midseasonWeek);
           } else if (initialSeason.phase === 'offseason') {
             maxSteps = Math.max(1, 8 - initialSeason.offseasonWeek);
           }
@@ -150,12 +155,45 @@ export function createSimulationHandler(
               if (isNowOffseason && !includeOffseason) {
                 break;
               }
-              // Week 18 is reachable only after the player finishes the
-              // mid-season window explicitly, so batches stop at the boundary.
+              // Normal batches stop at the mid-season boundary: week 18 is
+              // reachable only after the player finishes the window explicitly.
+              // Full-season batches (crossMidseason) run the window without
+              // spending regular-season weeks and continue to week 18.
               if (isNowMidseason) {
-                break;
+                if (!crossMidseason) {
+                  break;
+                }
+                while (currentSeason(state).phase === 'midseason') {
+                  const windowWeek = currentSeason(state).midseasonWeek + 1;
+                  advanceMidseasonWeek(state);
+                  postProgress?.({
+                    id: request.id,
+                    type: 'progress',
+                    currentStep: step,
+                    totalSteps: targetWeeks,
+                    currentWeek: 17 + windowWeek,
+                    phase: 'midseason',
+                    label: `Mid-season week ${windowWeek}/4`,
+                  });
+                }
               }
             } else if (season.phase === 'midseason') {
+              if (crossMidseason) {
+                while (currentSeason(state).phase === 'midseason') {
+                  const windowWeek = currentSeason(state).midseasonWeek + 1;
+                  advanceMidseasonWeek(state);
+                  postProgress?.({
+                    id: request.id,
+                    type: 'progress',
+                    currentStep: step,
+                    totalSteps: targetWeeks,
+                    currentWeek: 17 + windowWeek,
+                    phase: 'midseason',
+                    label: `Mid-season week ${windowWeek}/4`,
+                  });
+                }
+                continue;
+              }
               if (season.midseasonWeek >= 4) {
                 break;
               }

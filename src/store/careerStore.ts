@@ -44,7 +44,7 @@ export interface CareerStore {
   advanceWeek(): Promise<void>;
   advanceOffseasonWeek(): Promise<void>;
   startNextSeason(): Promise<void>;
-  simulateWeeks(weeks: number, includeOffseason?: boolean): Promise<void>;
+  simulateWeeks(weeks: number, includeOffseason?: boolean, crossMidseason?: boolean): Promise<void>;
   replaceCareer(career: GameState): Promise<void>;
   loadGlobalTemplate(): Promise<WorldTemplate>;
   applyTemplateEdit(edit: (draft: WorldTemplate) => void): Promise<boolean>;
@@ -435,7 +435,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
       await runCommand(() => ({ type: 'start-season' }));
     },
 
-    async simulateWeeks(weeks, includeOffseason) {
+    async simulateWeeks(weeks, includeOffseason, crossMidseason) {
       const career = get().career;
       if (!career) {
         set({ error: 'Create or import a career first' });
@@ -466,6 +466,7 @@ export const useCareerStore = create<CareerStore>((set, get) => {
               type: 'simulate-weeks',
               weeks: chunkWeeks,
               includeOffseason: Boolean(includeOffseason),
+              ...(crossMidseason ? { crossMidseason: true } : {}),
             },
             (progress) => {
               chunkConsumed = Math.max(chunkConsumed, progress.currentStep);
@@ -501,8 +502,9 @@ export const useCareerStore = create<CareerStore>((set, get) => {
           if (chunkConsumed < chunkWeeks) break;
           // Never continue a chunked batch across the mid-season window:
           // entering it (or finishing it) ends this simulate request, so
-          // week 18 waits for an explicit advance after the window.
-          if (phaseBeforeChunk === 'midseason' || currentSeason(next).phase === 'midseason') break;
+          // week 18 waits for an explicit advance after the window. Full-season
+          // batches (crossMidseason) are the exception and run straight through.
+          if (!crossMidseason && (phaseBeforeChunk === 'midseason' || currentSeason(next).phase === 'midseason')) break;
         }
         set({ status: 'ready', simulationProgress: null, error: null });
       } catch (error) {

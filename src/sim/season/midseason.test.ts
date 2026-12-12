@@ -151,6 +151,47 @@ describe('mid-season gate before week 18', () => {
     expect(season.fixtures.find((f) => f.week === 18)?.status).toBe('scheduled');
   });
 
+  it('crossMidseason batch from week 17 runs the window and plays week 18 (Full season)', () => {
+    const game = makeLeagueGame({ phase: 'regular', currentWeek: 17 });
+    const handle = createSimulationHandler();
+
+    const response = handle({ id: 1, type: 'simulate-weeks', weeks: 2, includeOffseason: false, crossMidseason: true, state: game });
+
+    expect(response.ok).toBe(true);
+    const season = game.seasons[0];
+    expect(season.fixtures.find((f) => f.week === 17)?.status).toBe('completed');
+    expect(season.fixtures.find((f) => f.week === 18)?.status).toBe('completed');
+    expect(season.phase).toBe('regular');
+    expect(season.currentWeek).toBe(19);
+  });
+
+  it('crossMidseason batch starting in the window finishes it and plays regular weeks', () => {
+    const game = makeLeagueGame({ phase: 'midseason', currentWeek: 17, midseasonWeek: 0 });
+    const handle = createSimulationHandler();
+
+    const response = handle({ id: 1, type: 'simulate-weeks', weeks: 1, includeOffseason: false, crossMidseason: true, state: game });
+
+    expect(response.ok).toBe(true);
+    const season = game.seasons[0];
+    expect(season.fixtures.find((f) => f.week === 18)?.status).toBe('completed');
+    expect(season.phase).toBe('regular');
+    expect(season.currentWeek).toBe(19);
+  });
+
+  it('exact budget to week 17 stops at the mid-season window (simulate into mid-season)', () => {
+    const game = makeLeagueGame({ phase: 'regular', currentWeek: 17 });
+    const handle = createSimulationHandler();
+
+    const response = handle({ id: 1, type: 'simulate-weeks', weeks: 1, state: game });
+
+    expect(response.ok).toBe(true);
+    const season = game.seasons[0];
+    expect(season.phase).toBe('midseason');
+    expect(season.midseasonWeek).toBe(0);
+    expect(season.currentWeek).toBe(17);
+    expect(season.fixtures.find((f) => f.week === 18)?.status).toBe('scheduled');
+  });
+
   it('explicit mid-season simulation finishes the window but does not play week 18 in the same batch', () => {
     const game = makeLeagueGame({ phase: 'midseason', currentWeek: 17, midseasonWeek: 0 });
     const handle = createSimulationHandler();

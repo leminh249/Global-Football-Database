@@ -528,6 +528,56 @@ describe('career store actions', () => {
     expect(useCareerStore.getState().status).toBe('ready');
   });
 
+  it('continues chunked batches across the mid-season window when crossMidseason is set', async () => {
+    const initialState = makeGameState({
+      seasons: [makeSeason({ currentWeek: 10 })],
+    });
+    const midseasonState = makeGameState({
+      seasons: [makeSeason({ currentWeek: 17, phase: 'midseason', midseasonWeek: 0 })],
+    });
+    const afterState = makeGameState({
+      seasons: [makeSeason({ currentWeek: 19, phase: 'regular' })],
+    });
+
+    useCareerStore.setState({
+      career: initialState,
+      currentWorldId: 'world-cross',
+      currentWorldName: 'Cross World',
+    });
+
+    saveWorld.mockResolvedValue(undefined);
+    let calls = 0;
+    request.mockImplementation((command, onProgress) => {
+      calls += 1;
+      const weeks = (command as { weeks: number }).weeks;
+      onProgress?.({
+        id: 1,
+        type: 'progress',
+        currentStep: weeks,
+        totalSteps: weeks,
+        currentWeek: 17,
+        phase: calls === 1 ? 'midseason' : 'regular',
+        label: calls === 1 ? 'Mid-season window open' : 'Week 19/34',
+      });
+      return Promise.resolve({ id: 1, ok: true, state: calls === 1 ? midseasonState : afterState });
+    });
+
+    await useCareerStore.getState().simulateWeeks(5, false, true);
+
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(request).toHaveBeenNthCalledWith(
+      1,
+      { type: 'simulate-weeks', weeks: 4, includeOffseason: false, crossMidseason: true },
+      expect.any(Function),
+    );
+    expect(request).toHaveBeenNthCalledWith(
+      2,
+      { type: 'simulate-weeks', weeks: 1, includeOffseason: false, crossMidseason: true },
+      expect.any(Function),
+    );
+    expect(useCareerStore.getState().career?.seasons[0].currentWeek).toBe(19);
+  });
+
   it('forwards compact simulation delta to saveWorld when returned by simulation client', async () => {
     const initialState = makeGameState({ seasons: [makeSeason({ currentWeek: 1 })] });
     const nextState = makeGameState({ seasons: [makeSeason({ currentWeek: 2 })] });
