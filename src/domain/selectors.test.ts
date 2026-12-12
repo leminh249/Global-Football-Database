@@ -83,7 +83,7 @@ describe('selectors', () => {
 });
 
 describe('season archiving', () => {
-  const goalEvent = { id: 'event:1', minute: 10, type: 'goal' as const, playerId: 'player:eng-001' };
+  const goalEvent = { id: 'event:1', minute: 10, type: 'goal' as const, playerId: 'player:eng-001', relatedPlayerId: 'player:eng-002' };
   const league = makeCompetition({ id: 'competition:league', type: 'league' });
   const continental = makeCompetition({
     id: 'competition:continental',
