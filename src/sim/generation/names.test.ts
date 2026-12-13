@@ -58,6 +58,21 @@ describe('generatePersonName', () => {
     expect(generatePersonName(country, pool, rng).firstName).toBe('FictionalGiven');
   });
 
+  it('never generates the Chinese surname Zhang for Japanese players', () => {
+    const country = loadCountries().find((c) => c.id === 'country:jpn')!;
+    const pool = loadNamePools()['country:jpn'];
+    expect(pool.lastNames).not.toContain('Zhang');
+    // Non-Chinese countries must not carry the Chinese surname either
+    // (China/Hong Kong/Macau/Taiwan pools legitimately do).
+    for (const countryId of ['country:kor', 'country:prk', 'country:mng']) {
+      expect(loadNamePools()[countryId]?.lastNames ?? [], countryId).not.toContain('Zhang');
+    }
+    const rng = createRng('jpn-no-zhang');
+    for (let i = 0; i < 500; i += 1) {
+      expect(generatePersonName(country, pool, rng).lastName).not.toBe('Zhang');
+    }
+  });
+
   it.each([['country:bra', 0.03, 0.09], ['country:idn', 0.01, 0.05]] as const)(
     'occasionally uses a one-word football name for %s while retaining the full name',
     (countryId, minimum, maximum) => {
