@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { makeClub, makeCountry } from '../../test/fixtures';
-import { ClubLogo, Flag } from './index';
+import { makeClub, makeCompetition, makeCountry } from '../../test/fixtures';
+import { ClubLogo, CompetitionLogo, Flag } from './index';
 
 describe('domain media components', () => {
   it('renders a flagcdn image with an accessible country name', () => {
@@ -31,6 +31,34 @@ describe('domain media components', () => {
     expect(image).toHaveAttribute('height', '44');
     expect(image).toHaveStyle({ width: '44px', height: '44px' });
     expect(image.className).toContain('object-contain');
+  });
+
+  it('renders dark monochrome club logos as white silhouettes visible on dark backgrounds', () => {
+    const club = makeClub({ name: 'Juventus', shortName: 'Juventus', logo: '/assets/clubs/ita-juventus.svg' });
+    render(<ClubLogo club={club} size={44} />);
+    const image = screen.getByRole('img', { name: 'Juventus logo' });
+    expect(image.style.filter).toContain('brightness(0)');
+    expect(image.style.filter).toContain('invert(1)');
+  });
+
+  it('renders the dark Champions League logo as a white silhouette', () => {
+    const competition = makeCompetition({
+      id: 'competition:uefa-champions-league',
+      name: 'UEFA Champions League',
+      shortName: 'UCL',
+      logo: '/assets/competitions/uefa-champions-league.svg',
+    });
+    render(<CompetitionLogo competition={competition} size={44} />);
+    const image = screen.getByRole('img', { name: 'UEFA Champions League logo' });
+    expect(image.style.filter).toContain('brightness(0)');
+    expect(image.style.filter).toContain('invert(1)');
+  });
+
+  it('keeps colorful club logos unfiltered', () => {
+    const club = makeClub({ name: 'Arsenal', shortName: 'Arsenal', logo: '/assets/clubs/eng-arsenal.svg' });
+    render(<ClubLogo club={club} size={44} />);
+    const image = screen.getByRole('img', { name: 'Arsenal logo' });
+    expect(image.style.filter).toBe('');
   });
 
   it('defers sizing to explicit Tailwind size classes when provided', () => {

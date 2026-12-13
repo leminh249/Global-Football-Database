@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Club } from '../../domain/types';
 import { cn, getInitials } from '../../domain/format';
-import { getClubLogoSrc } from '../../lib/assets';
+import { getClubLogoSrc, isWhiteSilhouetteLogo } from '../../lib/assets';
 
 export interface ClubLogoProps {
   club: Pick<Club, 'name' | 'shortName' | 'logo' | 'colors'>;
@@ -49,7 +49,10 @@ export function ClubLogo({ club, size = 24, className }: ClubLogoProps) {
       decoding="async"
       onError={() => setFailedSrc(src)}
       // Override Tailwind preflight's `img { height: auto }` so crests of any aspect ratio share an equal bounding box.
-      style={hasSizeClass ? undefined : { width: size, height: size }}
+      style={{
+        ...(hasSizeClass ? undefined : { width: size, height: size }),
+        ...(isWhiteSilhouetteLogo(src) ? { filter: 'brightness(0) invert(1)' } : undefined),
+      }}
       className={cn('shrink-0 rounded-md object-contain', className)}
     />
   );

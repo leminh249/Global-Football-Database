@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Competition } from '../../domain/types';
 import { cn, getInitials } from '../../domain/format';
-import { getCompetitionLogoSrc } from '../../lib/assets';
+import { getCompetitionLogoSrc, isWhiteSilhouetteLogo } from '../../lib/assets';
 
 export interface CompetitionLogoProps {
   competition: Pick<Competition, 'name' | 'shortName' | 'logo'> & Partial<Pick<Competition, 'id'>>;
@@ -40,6 +40,7 @@ export function CompetitionLogo({ competition, size = 28, className }: Competiti
       loading="lazy"
       decoding="async"
       onError={() => setFailedSrc(src)}
+      style={isWhiteSilhouetteLogo(src) ? { filter: 'brightness(0) invert(1)' } : undefined}
       className={cn(
         'shrink-0 rounded-md object-contain',
         (src === '/assets/competitions/fifa-world-cup.png' || src === '/assets/competitions/fifa-club-world-cup.svg') && 'bg-white p-0.5',
