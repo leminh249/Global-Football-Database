@@ -939,6 +939,17 @@ function pickTournamentHosts(
   }
   if (eligibleTeams.length === 0) return [];
 
+  if (spec.competitionId === 'competition:uefa-euro') {
+    // The first Euro of a career is hosted by Austria; later editions rotate.
+    const isFirstEuro = !state.seasons.some(
+      (s) => s.year < seasonYear && (s.tournamentHosts?.['competition:uefa-euro']?.length ?? 0) > 0,
+    );
+    if (isFirstEuro) {
+      const austria = eligibleTeams.find((team) => team.countryId === 'country:aut');
+      if (austria) return [austria.id];
+    }
+  }
+
   const previousHostIds = getPreviousCompetitionHostIds(state, spec.competitionId, seasonYear);
   return selectQualifiedTournamentHosts(state, spec.competitionId, eligibleTeams, rng, {
     previousHostIds,

@@ -1492,6 +1492,23 @@ describe('sim/international/tournaments early draw', () => {
     }
   });
 
+  it('hosts the first UEFA Euro in Austria, then rotates to other hosts', () => {
+    const state = makeTournamentState(2023, 211);
+    const season = state.seasons[0];
+
+    ensureSummerTournamentHosts(state, season);
+    expect(season.tournamentHosts?.['competition:uefa-euro']).toEqual(['nt:senior:country:aut']);
+
+    const nextSeason: Season = { ...season, id: '2027-28', year: 2027, tournamentHosts: {} };
+    state.seasons = [season, nextSeason];
+    state.currentSeasonId = nextSeason.id;
+
+    ensureSummerTournamentHosts(state, nextSeason);
+    const nextHosts = nextSeason.tournamentHosts?.['competition:uefa-euro'] ?? [];
+    expect(nextHosts.length).toBeGreaterThanOrEqual(1);
+    expect(nextHosts).not.toContain('nt:senior:country:aut');
+  });
+
   it('picks criteria-qualified hosts from qualified teams and spreads Euro/Asian Cup/AFCON across multi-stadium pools', () => {
     const runContinentalCheck = (
       seasonYear: number,
@@ -1501,6 +1518,11 @@ describe('sim/international/tournaments early draw', () => {
       minFinalCap: number,
     ) => {
       const state = makeTournamentState(seasonYear, 211);
+      // The first Euro is hosted by Austria (covered by its own test); this
+      // generic criteria check needs the rotation to pick the hosts instead.
+      if (compId === 'competition:uefa-euro') {
+        state.nationalTeams!['nt:senior:country:aut'].active = false;
+      }
       state.clubs = Object.fromEntries(loadClubs().map((c) => [c.id, c]));
       const season = state.seasons[0];
 

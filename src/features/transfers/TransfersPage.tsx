@@ -14,7 +14,7 @@ import { useDebouncedValue } from '../../lib/useDebouncedValue';
 import { useCareerStore } from '../../store/careerStore';
 import { getClubDisplay, getCountryDisplay } from '../display';
 import { getTransferWindowStatus } from '../queries';
-import { getTransferClubName, getTransferPerson } from './transferDisplay';
+import { getFeaturedTransfers, getTransferClubName, getTransferPerson } from './transferDisplay';
 
 const PAGE_SIZE = 100;
 const WINDOW_LABELS: Record<TransferWindow, string> = {
@@ -187,6 +187,11 @@ export function TransfersPage() {
 
     return result;
   }, [clubId, debouncedSearch, game, seasonId, seasons, sortedTransfersBySeason, typeFilter, windowFilter]);
+
+  const featuredTransfers = useMemo(
+    () => (game ? getFeaturedTransfers(game, rows.map((row) => row.transfer)) : []),
+    [game, rows],
+  );
 
   const totals = useMemo(() => {
     if (!game) return { totalFees: 0, playerTransfers: 0, loanCount: 0, transferCount: 0 };
@@ -432,6 +437,17 @@ export function TransfersPage() {
           </div>
         )}
       </Card>
+
+      {featuredTransfers.length > 0 ? (
+        <Card title="Featured transfers">
+          <DataTable
+            caption="Featured transfers list"
+            columns={columns}
+            rows={featuredTransfers}
+            getRowKey={(transfer) => transfer.id}
+          />
+        </Card>
+      ) : null}
 
       {rows.length === 0 ? (
         <EmptyState

@@ -151,4 +151,55 @@ describe('TransfersPage', () => {
       'href', '/national-teams/nt:senior:country:eng',
     );
   });
+
+  it('shows featured transfers: high fees to prominent clubs only, biggest first', () => {
+    const bigClub = makeClub({ id: 'club:big', name: 'Big Club', competitionId: competition.id, reputation: 90 });
+    const smallClub = makeClub({ id: 'club:small', name: 'Small Club', competitionId: competition.id, reputation: 60 });
+    const seller = makeClub({ id: 'club:seller', name: 'Seller FC', competitionId: competition.id, reputation: 70 });
+    const star = makePlayer({ id: 'player:star', clubId: bigClub.id, displayName: 'Star Signing' });
+    const bigSigning = makePlayer({ id: 'player:big-signing', clubId: bigClub.id, displayName: 'Big Signing' });
+    const smallStar = makePlayer({ id: 'player:small-star', clubId: smallClub.id, displayName: 'Small Club Star' });
+    const cheap = makePlayer({ id: 'player:cheap', clubId: bigClub.id, displayName: 'Cheap Signing' });
+    const loaned = makePlayer({ id: 'player:loaned', clubId: bigClub.id, displayName: 'Loaned Star' });
+    const coach = makeStaff({ id: 'staff:star', role: 'head_coach', clubId: bigClub.id, displayName: 'Star Coach' });
+    const base = { seasonId: 'season:2025-26', window: 'offseason' as const, week: 2, salary: 100_000 };
+    const featuredSeason = makeSeason({
+      id: 'season:2025-26', year: 2025, currentWeek: 18,
+      competitionClubs: { [competition.id]: [seller.id, bigClub.id, smallClub.id] },
+      transfers: [
+        { ...base, id: 'transfer:star', type: 'player' as const, playerId: star.id, fromClubId: seller.id, toClubId: bigClub.id, fee: 80_000_000 },
+        { ...base, id: 'transfer:big-signing', type: 'player' as const, playerId: bigSigning.id, fromClubId: seller.id, toClubId: bigClub.id, fee: 25_000_000 },
+        { ...base, id: 'transfer:small-star', type: 'player' as const, playerId: smallStar.id, fromClubId: seller.id, toClubId: smallClub.id, fee: 90_000_000 },
+        { ...base, id: 'transfer:cheap', type: 'player' as const, playerId: cheap.id, fromClubId: seller.id, toClubId: bigClub.id, fee: 5_000_000 },
+        { ...base, id: 'transfer:loaned', type: 'loan' as const, playerId: loaned.id, fromClubId: seller.id, toClubId: bigClub.id, fee: 0, loanUntilSeason: 2026 },
+        { ...base, id: 'transfer:coach', type: 'staff' as const, playerId: undefined, staffId: coach.id, fromClubId: seller.id, toClubId: bigClub.id, fee: 30_000_000 },
+      ],
+    });
+    useCareerStore.setState({
+      career: makeGameState({
+        competitions: { [competition.id]: competition },
+        clubs: { [seller.id]: seller, [bigClub.id]: bigClub, [smallClub.id]: smallClub },
+        players: Object.fromEntries([star, bigSigning, smallStar, cheap, loaned].map((p) => [p.id, p])),
+        staff: { [coach.id]: coach },
+        seasons: [featuredSeason], currentSeasonId: featuredSeason.id,
+      }),
+      status: 'ready', error: null, restoredFromBackup: false, init: async () => undefined,
+    });
+
+    render(<MemoryRouter><TransfersPage /></MemoryRouter>);
+
+    expect(screen.getByText('Featured transfers')).toBeInTheDocument();
+    const featuredTable = screen.getByRole('table', { name: /featured transfers/i });
+    const featuredRows = within(featuredTable).getAllByRole('row');
+    // Only the two high-fee moves to the prominent club, biggest fee first.
+    expect(featuredRows).toHaveLength(3); // header + 2
+    expect(within(featuredRows[1]).getByText('Star Signing')).toBeInTheDocument();
+    expect(within(featuredRows[2]).getByText('Big Signing')).toBeInTheDocument();
+    expect(within(featuredTable).queryByText('Small Club Star')).not.toBeInTheDocument();
+    expect(within(featuredTable).queryByText('Cheap Signing')).not.toBeInTheDocument();
+    expect(within(featuredTable).queryByText('Loaned Star')).not.toBeInTheDocument();
+    expect(within(featuredTable).queryByText('Star Coach')).not.toBeInTheDocument();
+    // The full list below still contains every transfer.
+    expect(screen.getAllByText('Small Club Star').length).toBeGreaterThan(0);
+  });
 });

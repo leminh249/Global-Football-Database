@@ -1306,7 +1306,7 @@ describe('CompetitionPage', () => {
     expect(screen.getAllByText('Qualified')).toHaveLength(20);
   });
 
-  it('shows group tables for every WCQ round stacked, with Best runners-up table and play-off bracket on WCQ AFC', () => {
+  it('shows Round 1 / Round 2 buttons switching WCQ tables, Best runners-up table, and play-off bracket on WCQ AFC', () => {
     const wcqAfc = makeCompetition({
       id: 'competition:wcq-afc',
       name: 'World Cup Qualifiers (AFC)',
@@ -1427,16 +1427,21 @@ describe('CompetitionPage', () => {
       </MemoryRouter>,
     );
 
-    // Every round's group tables are shown stacked (no toggle), plus the play-off bracket
-    expect(screen.getByRole('heading', { name: 'Round 1' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Round 2' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Round 1' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Round 2' })).not.toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { name: 'Group A' }).length).toBeGreaterThanOrEqual(2);
+    // Buttons appear for each round that exists; the latest round shows first
+    expect(screen.getByRole('button', { name: 'Round 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Round 2' })).toBeInTheDocument();
     expect(screen.getByText('Knockout bracket')).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { name: 'Group A' }).length).toBe(1);
+    expect(screen.queryByRole('heading', { name: 'Group D' })).not.toBeInTheDocument();
 
-    // Round 1's Best runners-up table is visible without switching rounds
+    // Round 1 button shows the Round 1 tables (groups A-D) and its Best runners-up table
+    fireEvent.click(screen.getByRole('button', { name: 'Round 1' }));
+    expect(screen.getByRole('heading', { name: 'Group D' })).toBeInTheDocument();
     expect(screen.getByText('Best runners-up (Round 2 qualification)')).toBeInTheDocument();
+
+    // Round 2 button switches back to the latest round's tables
+    fireEvent.click(screen.getByRole('button', { name: 'Round 2' }));
+    expect(screen.queryByRole('heading', { name: 'Group D' })).not.toBeInTheDocument();
   });
 
   it('renders 48-team FIFA U-20 World Cup with 12 groups, top-8 best third-placed table, and Round of 32 copy', () => {
