@@ -918,6 +918,15 @@ function generateFixedSlotGroupRounds(
   return null;
 }
 
+/** Fixed hosts for the first edition of each senior continental cup in a career. */
+const FIRST_EDITION_HOST_COUNTRY_IDS: Readonly<Partial<Record<string, string>>> = {
+  'competition:uefa-euro': 'country:aut',
+  'competition:afc-asian-cup': 'country:qat',
+  'competition:caf-afcon': 'country:civ',
+  'competition:concacaf-gold-cup': 'country:crc',
+  'competition:conmebol-copa-america': 'country:chi',
+};
+
 function pickTournamentHosts(
   state: GameState,
   participants: NationalTeamId[],
@@ -939,14 +948,15 @@ function pickTournamentHosts(
   }
   if (eligibleTeams.length === 0) return [];
 
-  if (spec.competitionId === 'competition:uefa-euro') {
-    // The first Euro of a career is hosted by Austria; later editions rotate.
-    const isFirstEuro = !state.seasons.some(
-      (s) => s.year < seasonYear && (s.tournamentHosts?.['competition:uefa-euro']?.length ?? 0) > 0,
+  const firstEditionHostCountryId = FIRST_EDITION_HOST_COUNTRY_IDS[spec.competitionId];
+  if (firstEditionHostCountryId) {
+    // The first edition of a career goes to its fixed host; later editions rotate.
+    const isFirstEdition = !state.seasons.some(
+      (s) => s.year < seasonYear && (s.tournamentHosts?.[spec.competitionId]?.length ?? 0) > 0,
     );
-    if (isFirstEuro) {
-      const austria = eligibleTeams.find((team) => team.countryId === 'country:aut');
-      if (austria) return [austria.id];
+    if (isFirstEdition) {
+      const fixedHost = eligibleTeams.find((team) => team.countryId === firstEditionHostCountryId);
+      if (fixedHost) return [fixedHost.id];
     }
   }
 

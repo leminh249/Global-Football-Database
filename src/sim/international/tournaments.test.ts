@@ -1492,21 +1492,31 @@ describe('sim/international/tournaments early draw', () => {
     }
   });
 
-  it('hosts the first UEFA Euro in Austria, then rotates to other hosts', () => {
-    const state = makeTournamentState(2023, 211);
-    const season = state.seasons[0];
+  it('hosts the first edition of each continental cup in its fixed host, then rotates', () => {
+    const cases = [
+      [2022, 'competition:afc-asian-cup', 'nt:senior:country:qat'],
+      [2022, 'competition:caf-afcon', 'nt:senior:country:civ'],
+      [2022, 'competition:concacaf-gold-cup', 'nt:senior:country:crc'],
+      [2023, 'competition:conmebol-copa-america', 'nt:senior:country:chi'],
+      [2023, 'competition:uefa-euro', 'nt:senior:country:aut'],
+    ] as const;
+    for (const [seasonYear, compId, hostId] of cases) {
+      const state = makeTournamentState(seasonYear, 211);
+      ensureSummerTournamentHosts(state, state.seasons[0]);
+      expect(state.seasons[0].tournamentHosts?.[compId], compId).toEqual([hostId]);
+    }
 
-    ensureSummerTournamentHosts(state, season);
-    expect(season.tournamentHosts?.['competition:uefa-euro']).toEqual(['nt:senior:country:aut']);
-
-    const nextSeason: Season = { ...season, id: '2027-28', year: 2027, tournamentHosts: {} };
-    state.seasons = [season, nextSeason];
+    // Later editions rotate randomly (previous hosts excluded), e.g. Asian Cup 2027.
+    const state = makeTournamentState(2022, 211);
+    const firstSeason = state.seasons[0];
+    ensureSummerTournamentHosts(state, firstSeason);
+    const nextSeason: Season = { ...firstSeason, id: '2026-27', year: 2026, tournamentHosts: {} };
+    state.seasons = [firstSeason, nextSeason];
     state.currentSeasonId = nextSeason.id;
-
     ensureSummerTournamentHosts(state, nextSeason);
-    const nextHosts = nextSeason.tournamentHosts?.['competition:uefa-euro'] ?? [];
+    const nextHosts = nextSeason.tournamentHosts?.['competition:afc-asian-cup'] ?? [];
     expect(nextHosts.length).toBeGreaterThanOrEqual(1);
-    expect(nextHosts).not.toContain('nt:senior:country:aut');
+    expect(nextHosts).not.toContain('nt:senior:country:qat');
   });
 
   it('picks criteria-qualified hosts from qualified teams and spreads Euro/Asian Cup/AFCON across multi-stadium pools', () => {

@@ -140,6 +140,10 @@ describe('TopBar and SimulationBar', () => {
     const input = screen.getByLabelText(/^weeks$/i);
     // 34 - 20 + 1 = 15
     expect(input).toHaveValue(15);
+
+    // The preset simulates straight through to week 34, across the mid-season window
+    fireEvent.click(screen.getByRole('button', { name: /simulate 15 weeks/i }));
+    expect(simulateWeeksMock).toHaveBeenCalledWith(15, false, true);
   });
 
   it('calculates full season weeks and checks offseason checkbox when clicking "Full season"', () => {

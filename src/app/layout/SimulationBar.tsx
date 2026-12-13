@@ -66,9 +66,13 @@ export function SimulationBar() {
   const maxWeeks = isOffseason ? remainingOffseason : isMidseason ? remainingMidseason : 42;
   const activeWeeks = Math.min(Math.max(1, weeksInput), maxWeeks);
   const weeksToMidseason = Math.max(1, 17 - season.currentWeek + 1);
-  // The Full season preset runs straight through the mid-season window;
-  // every other batch stops at week 17 for the player to work the window.
-  const crossMidseason = !isOffseason && !isMidseason && includeOffseason && activeWeeks === fullSeason;
+  // The Full season and Through week 34 presets run straight through the
+  // mid-season window; every other batch stops at week 17 for the player
+  // to work the window explicitly.
+  const crossMidseason = !isOffseason && !isMidseason && (
+    (includeOffseason && activeWeeks === fullSeason)
+    || (!includeOffseason && activeWeeks === remainingRegular)
+  );
 
   const updateWeeks = (next: number) => {
     const clamped = Math.max(1, Math.min(maxWeeks, next));
