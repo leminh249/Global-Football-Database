@@ -54,6 +54,26 @@ describe('domain media components', () => {
     expect(image.style.filter).toContain('invert(1)');
   });
 
+  it('renders the truly dark Europa League and Premier League logos as white silhouettes', () => {
+    const uel = makeCompetition({
+      id: 'competition:uefa-europa-league',
+      name: 'UEFA Europa League',
+      shortName: 'UEL',
+      logo: '/assets/competitions/uefa-europa-league.svg',
+    });
+    render(<CompetitionLogo competition={uel} size={44} />);
+    expect(screen.getByRole('img', { name: 'UEFA Europa League logo' }).style.filter).toContain('brightness(0)');
+
+    const pl = makeCompetition({
+      id: 'competition:eng-premier-league',
+      name: 'Premier League',
+      shortName: 'PL',
+      logo: '/assets/competitions/eng-premier-league.svg',
+    });
+    render(<CompetitionLogo competition={pl} size={44} />);
+    expect(screen.getByRole('img', { name: 'Premier League logo' }).style.filter).toContain('brightness(0)');
+  });
+
   it('keeps the colourful World Cup emblem unfiltered', () => {
     const competition = makeCompetition({
       id: 'competition:fifa-world-cup',
