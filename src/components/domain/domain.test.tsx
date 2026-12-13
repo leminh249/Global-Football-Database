@@ -54,6 +54,25 @@ describe('domain media components', () => {
     expect(image.style.filter).toContain('invert(1)');
   });
 
+  it('keeps the colourful World Cup emblem unfiltered', () => {
+    const competition = makeCompetition({
+      id: 'competition:fifa-world-cup',
+      name: 'FIFA World Cup',
+      shortName: 'WC',
+      logo: '/assets/competitions/fifa-world-cup.png',
+    });
+    render(<CompetitionLogo competition={competition} size={44} />);
+    const image = screen.getByRole('img', { name: 'FIFA World Cup logo' });
+    expect(image.style.filter).toBe('');
+  });
+
+  it('keeps River Plate colorful crest unfiltered', () => {
+    const club = makeClub({ name: 'River Plate', shortName: 'River Plate', logo: '/assets/clubs/arg-river-plate.svg' });
+    render(<ClubLogo club={club} size={44} />);
+    const image = screen.getByRole('img', { name: 'River Plate logo' });
+    expect(image.style.filter).toBe('');
+  });
+
   it('keeps colorful club logos unfiltered', () => {
     const club = makeClub({ name: 'Arsenal', shortName: 'Arsenal', logo: '/assets/clubs/eng-arsenal.svg' });
     render(<ClubLogo club={club} size={44} />);
